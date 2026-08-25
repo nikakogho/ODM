@@ -152,6 +152,13 @@ python simulation/scripts/run_stage_09b3.py
 python -m unittest simulation.tests.test_stage09b3_changed_geometry_motion_3d -v
 ```
 
+## Run Stage 10A distributed flexible-cable benchmarks
+
+```powershell
+python simulation/scripts/run_stage_10a.py
+python -m unittest simulation.tests.test_stage10a_flexible_cable_benchmarks -v
+```
+
 This reconstructs the old pre-ascent pose with the physical Stage 9B-2 cable
 eyes and yoke mass distribution, performs a supported zero-command settle, and
 repeats the bounded motion, convergence, fault and sensitivity campaigns. The

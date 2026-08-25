@@ -167,11 +167,18 @@ and Stage 9 harness interface are independently valid.
 It must join the main timeline before Stage 11 fault campaigns; Stage 12 may
 not start with a teleport or reset between launch, attachment and retraction.
 
-### Stage 10A — flexible-cable benchmark
+### Stage 10A — flexible-cable benchmark (passed)
 
 Implement a short distributed-cable model and validate it against analytic or
 published axial-wave, sag, pendulum and bending cases. Run mesh and timestep
 refinement and compare it with the current massless axial element.
+
+**Result:** the tension-only distributed kernel passes 18/18 development gates,
+29/29 focused tests and the 415/415 complete repository regression. Fixed-end
+wave, catenary sag, elastic-pendulum, tension-plus-bending and pure-bending
+reductions converge, while 3D action/reaction, rotation, translation, energy,
+mass and unilateral-slack checks close. The properties remain provisional and
+the kernel is not yet substituted into Stage 9B-3. See `docs/stage-10a.md`.
 
 ### Stage 10B — guides, terminations and capstan/drum interaction
 
@@ -233,12 +240,12 @@ At every stage, preserve and extend:
   renderer-to-physics feedback;
 - a red-team review before sealing each major integration checkpoint.
 
-## Immediate next gate after Stage 9B-3
+## Immediate next gate after Stage 10A
 
-Begin Stage 10A only after explicit approval. Implement a bounded distributed
-cable model and validate it independently against axial-wave travel, static sag
-and pendulum reductions with mesh and timestep refinement. Only after those
-benchmarks pass may it replace the present massless `EA/L` cable in the moving
-Stage 9B-3 boundary. Exact body, harness, yoke and connector inputs remain
-replaceable. Track A6 attachment refinement continues in parallel and must join
-the main timeline before Stage 11 fault campaigns.
+Proceed to Stage 10B under the user's instruction to complete all of Stage 10.
+Add guide reactions/friction, termination compliance, capstan traction and
+storage-drum winding. Validate detailed versus reduced behavior over slack
+pickup, launch payout, capture loading and supported retrieval before replacing
+the present massless `EA/L` cable in the moving Stage 9B-3 boundary. Exact body,
+harness, yoke and connector inputs remain replaceable. Track A6 attachment
+refinement continues in parallel and must join before Stage 11 fault campaigns.

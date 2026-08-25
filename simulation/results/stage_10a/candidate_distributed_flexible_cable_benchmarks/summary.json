@@ -1,0 +1,374 @@
+{
+  "scenario_id": "stage_10a_flexible_cable_benchmarks",
+  "run_id": "candidate_distributed_flexible_cable_benchmarks",
+  "generated_utc": "2026-08-25T13:40:58.705581+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "integrated_with_stage09b3": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_10a_flexible_cable_benchmarks.json",
+  "scenario_sha256": "c65440eee0332cc89e295eecc0fb41f5c604aa6b36786b8abaae5852eda50638",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage10a_flexible_cable_benchmarks.py",
+  "model_sha256": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+  "dependencies": {
+    "stage09b3_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09b3\\candidate_changed_yoke_supported_motion_3d\\stage_09b3_checkpoint.json",
+      "sha256": "4d1c3f170e0035e488a22da9c42b610ff84cc552d7833f6fa7ff0670ecb50c39",
+      "integrity_sha256": "936cf792b1aec8fe97094ef93bc3604992a3e11d9d894e15e946e4d5fc33d943"
+    },
+    "cable_component": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\components\\cable_d12_5mm_candidate.json",
+      "sha256": "55c6c4914a274d7e8587532eea06f1517de33b92f635834233336e2ba4bd0494"
+    }
+  },
+  "sources": [
+    {
+      "id": "mit_wave_equation",
+      "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/22ead9d70b36836a68d13c7393e19649_waveeqni.pdf",
+      "use": "one-dimensional wave equation and fixed-end normal-mode reduction"
+    },
+    {
+      "id": "mit_catenary",
+      "url": "https://www.ocw.mit.edu/courses/2-019-design-of-ocean-systems-spring-2011/0d0caa7a8c2fb697e4507b2be378a925_MIT2_019S11_MD2.pdf",
+      "use": "static catenary geometry and horizontal-tension reduction"
+    },
+    {
+      "id": "fhwa_beam_string_fem",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD2-PURL-gpo54097/pdf/GOVPUB-TD2-PURL-gpo54097.pdf",
+      "use": "taut-string and Euler-Bernoulli finite-element frequency comparisons"
+    }
+  ],
+  "solver": {
+    "axial": "uniform lumped masses and linear springs; velocity Verlet",
+    "catenary": "discrete force equilibrium with extensible segment lengths; bisection in horizontal tension",
+    "pendulum": "elastic polar equations; fourth-order Runge-Kutta",
+    "bending": "centered second/fourth-difference modal eigenvalue"
+  },
+  "audit": {
+    "boundary": {
+      "simulation_only": true,
+      "integrated_with_stage09b3": false,
+      "parent_status": "STAGE_09B3_CHANGED_GEOMETRY_SUPPORTED_MOTION_PASSED",
+      "candidate_properties_are_provisional": true
+    },
+    "kernel_3d": {
+      "internal_force_residual_n": 2.2737367544323206e-13,
+      "internal_moment_residual_n_m": 1.878414837149001e-12,
+      "rotation_covariance_error_n": 1.4551915228366852e-11,
+      "translation_invariance_error_n": 4.428372384907708e-09,
+      "slack_segment_tension_n": 0.0,
+      "one_segment_tension_n": 25000.000000000022,
+      "one_segment_expected_tension_n": 25000.0,
+      "one_segment_reduction_error_n": 2.1827872842550278e-11,
+      "lumped_mass_sum_kg": 0.03,
+      "expected_mass_kg": 0.03
+    },
+    "axial_wave": {
+      "mesh_refinement": [
+        {
+          "segments": 16,
+          "mode": 1,
+          "wave_speed_m_per_s": 12909.944487358058,
+          "continuum_frequency_hz": 258.19888974716116,
+          "discrete_frequency_hz": 257.78432381158757,
+          "relative_error": 0.0016056069643816118,
+          "wave_travel_time_s": 0.0019364916731037082
+        },
+        {
+          "segments": 32,
+          "mode": 1,
+          "wave_speed_m_per_s": 12909.944487358058,
+          "continuum_frequency_hz": 258.19888974716116,
+          "discrete_frequency_hz": 258.0952107962268,
+          "relative_error": 0.0004015468503210107,
+          "wave_travel_time_s": 0.0019364916731037082
+        },
+        {
+          "segments": 64,
+          "mode": 1,
+          "wave_speed_m_per_s": 12909.944487358058,
+          "continuum_frequency_hz": 258.19888974716116,
+          "discrete_frequency_hz": 258.1729676672337,
+          "relative_error": 0.00010039578385823145,
+          "wave_travel_time_s": 0.0019364916731037082
+        },
+        {
+          "segments": 128,
+          "mode": 1,
+          "wave_speed_m_per_s": 12909.944487358058,
+          "continuum_frequency_hz": 258.19888974716116,
+          "discrete_frequency_hz": 258.1924090807843,
+          "relative_error": 2.50995129500442e-05,
+          "wave_travel_time_s": 0.0019364916731037082
+        }
+      ],
+      "time_integration": {
+        "segments": 64,
+        "mode": 1,
+        "wave_speed_m_per_s": 12909.944487358058,
+        "continuum_frequency_hz": 258.19888974716116,
+        "discrete_frequency_hz": 258.1729676672337,
+        "relative_error": 0.00010039578385823145,
+        "wave_travel_time_s": 0.0019364916731037082,
+        "time_step_s": 2.4206145913796353e-06,
+        "steps": 12802,
+        "expected_discrete_period_s": 0.0038733722164472606,
+        "measured_period_s": 0.0038733697281491592,
+        "measured_period_relative_error": 6.424113052627689e-07,
+        "maximum_energy_relative_drift": 3.8545401430667425e-06
+      },
+      "half_timestep_integration": {
+        "segments": 64,
+        "mode": 1,
+        "wave_speed_m_per_s": 12909.944487358058,
+        "continuum_frequency_hz": 258.19888974716116,
+        "discrete_frequency_hz": 258.1729676672337,
+        "relative_error": 0.00010039578385823145,
+        "wave_travel_time_s": 0.0019364916731037082,
+        "time_step_s": 1.2103072956898177e-06,
+        "steps": 25603,
+        "expected_discrete_period_s": 0.0038733722164472606,
+        "measured_period_s": 0.003873371594362521,
+        "measured_period_relative_error": 1.6060546337293147e-07,
+        "maximum_energy_relative_drift": 9.636350363217971e-07
+      },
+      "timestep_period_difference_s": 1.8662133617966536e-09
+    },
+    "catenary": {
+      "analytic": {
+        "parameter_a_m": 28.889139017363924,
+        "sag_m": 0.433769742930961,
+        "horizontal_tension_n": 4.249585127169478,
+        "support_vertical_n": 0.7391762437499999,
+        "support_tension_n": 4.313392547912187
+      },
+      "mesh_refinement": [
+        {
+          "segments": 16,
+          "horizontal_tension_n": 4.240691510883133,
+          "sag_m": 0.4346917325628848,
+          "analytic_inextensible_sag_m": 0.433769742930961,
+          "sag_relative_error": 0.0021255277643248416,
+          "maximum_node_force_residual_n": 6.938893903907228e-17,
+          "endpoint_height_error_m": 0.0,
+          "support_tension_n": 4.296938750167955,
+          "maximum_axial_strain": 1.718775500067182e-06
+        },
+        {
+          "segments": 32,
+          "horizontal_tension_n": 4.2468115968431235,
+          "sag_m": 0.43405581240188207,
+          "analytic_inextensible_sag_m": 0.433769742930961,
+          "sag_relative_error": 0.0006594961395605115,
+          "maximum_node_force_residual_n": 3.469446951953614e-17,
+          "endpoint_height_error_m": 2.7755575615628914e-17,
+          "support_tension_n": 4.306759221172028,
+          "maximum_axial_strain": 1.7227036884688112e-06
+        },
+        {
+          "segments": 64,
+          "horizontal_tension_n": 4.248340245207759,
+          "sag_m": 0.4338972677901184,
+          "analytic_inextensible_sag_m": 0.433769742930961,
+          "sag_relative_error": 0.00029399205738900314,
+          "maximum_node_force_residual_n": 6.591949208711867e-17,
+          "endpoint_height_error_m": 6.938893903907228e-18,
+          "support_tension_n": 4.310201309663275,
+          "maximum_axial_strain": 1.72408052386531e-06
+        },
+        {
+          "segments": 128,
+          "horizontal_tension_n": 4.2487223216391925,
+          "sag_m": 0.4338576587646052,
+          "analytic_inextensible_sag_m": 0.433769742930961,
+          "sag_relative_error": 0.00020267857561973024,
+          "maximum_node_force_residual_n": 7.806255641895632e-17,
+          "endpoint_height_error_m": 2.949029909160572e-17,
+          "support_tension_n": 4.311556450165236,
+          "maximum_axial_strain": 1.7246225800660945e-06
+        }
+      ],
+      "length_sweep": [
+        {
+          "segments": 128,
+          "horizontal_tension_n": 9.478365742509297,
+          "sag_m": 0.19409072079202935,
+          "analytic_inextensible_sag_m": 0.1937169314182572,
+          "sag_relative_error": 0.0019295648090000839,
+          "maximum_node_force_residual_n": 8.500145032286355e-17,
+          "endpoint_height_error_m": 1.3010426069826053e-17,
+          "support_tension_n": 9.50647262199691,
+          "maximum_axial_strain": 3.802589048798764e-06
+        },
+        {
+          "segments": 128,
+          "horizontal_tension_n": 4.2487223216391925,
+          "sag_m": 0.4338576587646052,
+          "analytic_inextensible_sag_m": 0.433769742930961,
+          "sag_relative_error": 0.00020267857561973024,
+          "maximum_node_force_residual_n": 7.806255641895632e-17,
+          "endpoint_height_error_m": 2.949029909160572e-17,
+          "support_tension_n": 4.311556450165236,
+          "maximum_axial_strain": 1.7246225800660945e-06
+        },
+        {
+          "segments": 128,
+          "horizontal_tension_n": 2.1294329135926207,
+          "sag_m": 0.872110275274812,
+          "analytic_inextensible_sag_m": 0.8720643215937858,
+          "sag_relative_error": 5.269528851070682e-05,
+          "maximum_node_force_residual_n": 1.0408340855860843e-16,
+          "endpoint_height_error_m": 1.734723475976807e-17,
+          "support_tension_n": 2.2557788146828956,
+          "maximum_axial_strain": 9.023115258731583e-07
+        }
+      ]
+    },
+    "pendulum": {
+      "small_angle_period_s": 2.8374912332508284,
+      "measured_period_s": 2.8389548896450334,
+      "period_relative_error": 0.0005158276357133396,
+      "maximum_energy_relative_drift": 7.49957658133045e-14,
+      "maximum_extension_m": 0.00015810109762259827,
+      "time_step_s": 0.0002,
+      "steps": 70938,
+      "half_timestep": {
+        "small_angle_period_s": 2.8374912332508284,
+        "measured_period_s": 2.838954889645038,
+        "period_relative_error": 0.0005158276357148939,
+        "maximum_energy_relative_drift": 7.604781062431279e-14,
+        "maximum_extension_m": 0.00015810109754088586,
+        "time_step_s": 0.0001,
+        "steps": 141875
+      },
+      "timestep_period_difference_s": 4.440892098500626e-15
+    },
+    "bending": {
+      "mesh_refinement": [
+        {
+          "segments": 16,
+          "mode": 1,
+          "continuum_frequency_hz": 11.547019629330622,
+          "discrete_frequency_hz": 11.52847960856059,
+          "relative_error": 0.0016056109165120125,
+          "bending_contribution_fraction": 2.4673950122191715e-06
+        },
+        {
+          "segments": 32,
+          "mode": 1,
+          "continuum_frequency_hz": 11.547019629330622,
+          "discrete_frequency_hz": 11.542382948534266,
+          "relative_error": 0.0004015478404988393,
+          "bending_contribution_fraction": 2.4673950122191715e-06
+        },
+        {
+          "segments": 64,
+          "mode": 1,
+          "continuum_frequency_hz": 11.547019629330622,
+          "discrete_frequency_hz": 11.545860354383759,
+          "relative_error": 0.00010039603153688681,
+          "bending_contribution_fraction": 2.4673950122191715e-06
+        },
+        {
+          "segments": 128,
+          "mode": 1,
+          "continuum_frequency_hz": 11.547019629330622,
+          "discrete_frequency_hz": 11.546729804046818,
+          "relative_error": 2.5099574877951447e-05,
+          "bending_contribution_fraction": 2.4673950122191715e-06
+        }
+      ],
+      "pure_bending_mesh_refinement": [
+        {
+          "segments": 16,
+          "mode": 1,
+          "continuum_frequency_hz": 0.01813799364234218,
+          "discrete_frequency_hz": 0.01807979542378909,
+          "relative_error": 0.003208635955039174,
+          "bending_contribution_fraction": 1.0
+        },
+        {
+          "segments": 32,
+          "mode": 1,
+          "continuum_frequency_hz": 0.01813799364234218,
+          "discrete_frequency_hz": 0.018123430058473528,
+          "relative_error": 0.0008029324607686794,
+          "bending_contribution_fraction": 1.0
+        },
+        {
+          "segments": 64,
+          "mode": 1,
+          "continuum_frequency_hz": 0.01813799364234218,
+          "discrete_frequency_hz": 0.01813435186898203,
+          "relative_error": 0.00020078148840285692,
+          "bending_contribution_fraction": 1.0
+        },
+        {
+          "segments": 128,
+          "mode": 1,
+          "continuum_frequency_hz": 0.01813799364234218,
+          "discrete_frequency_hz": 0.01813708314415623,
+          "relative_error": 5.019839591435815e-05,
+          "bending_contribution_fraction": 1.0
+        }
+      ]
+    },
+    "sensitivity_cases": {
+      "ea_half": {
+        "ea_n": 1250000.0,
+        "linear_density_kg_per_m": 0.015,
+        "wave_speed_m_per_s": 9128.70929175277,
+        "frequency_hz": 182.57418583505537
+      },
+      "ea_double": {
+        "ea_n": 5000000.0,
+        "linear_density_kg_per_m": 0.015,
+        "wave_speed_m_per_s": 18257.41858350554,
+        "frequency_hz": 365.14837167011075
+      },
+      "density_minus_25pct": {
+        "ea_n": 2500000.0,
+        "linear_density_kg_per_m": 0.01125,
+        "wave_speed_m_per_s": 14907.119849998599,
+        "frequency_hz": 298.142396999972
+      },
+      "density_plus_25pct": {
+        "ea_n": 2500000.0,
+        "linear_density_kg_per_m": 0.01875,
+        "wave_speed_m_per_s": 11547.005383792515,
+        "frequency_hz": 230.9401076758503
+      }
+    }
+  },
+  "acceptance": {
+    "sealed_stage09b3_dependency_is_fresh_and_passed": true,
+    "distributed_kernel_is_unilateral_and_reduces_to_ea_over_length": true,
+    "distributed_kernel_internal_force_and_moment_close": true,
+    "distributed_kernel_is_rotation_and_translation_covariant": true,
+    "lumped_mass_exactly_preserves_linear_density": true,
+    "axial_mesh_refines_to_continuum_frequency": true,
+    "axial_time_integration_matches_discrete_mode_and_conserves_energy": true,
+    "axial_time_integration_refines_with_half_timestep": true,
+    "catenary_mesh_refines_to_closed_form_sag": true,
+    "catenary_discrete_force_and_endpoint_residuals_close": true,
+    "catenary_length_sweep_changes_sag_and_horizontal_tension_physically": true,
+    "elastic_pendulum_reduces_to_small_angle_period": true,
+    "elastic_pendulum_energy_closes": true,
+    "elastic_pendulum_refines_with_half_timestep": true,
+    "tension_plus_bending_operator_refines_to_continuum_frequency": true,
+    "pure_bending_operator_refines_without_tension_term": true,
+    "property_sensitivity_changes_wave_speed_in_closed_form_direction": true,
+    "stage10a_remains_independent_and_nonpredictive": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_10a\\candidate_distributed_flexible_cable_benchmarks\\stage_10a_checkpoint.json",
+  "not_modeled": [
+    "guide, capstan, storage-drum or termination contact",
+    "braid hysteresis, creep, constructional stretch or rate-dependent measured rope behavior",
+    "air drag, aerodynamic galloping, wet or temperature-dependent cable properties",
+    "contact with body, wall, obstacles or a severed cable whip",
+    "integration with the moving body, winches or attachment system"
+  ]
+}

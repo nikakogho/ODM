@@ -183,3 +183,10 @@ dynamic strap/contact validation or a human-use result. See
 The next main-track gate is Stage 10A, the flexible-cable benchmark. It must
 validate distributed axial waves, sag and pendulum behavior before a flexible
 cable replaces the current massless axial line in the moving 3D system.
+
+Stage 10A now passes its independent distributed-cable benchmark. The current
+candidate inputs imply a `12.91 km/s` axial wave speed, but `EA`, linear density,
+damping and bending rigidity remain provisional until coupon measurements. The
+kernel is tension-only, mass-distributed and numerically converged; it has not
+yet been routed through guides, terminations or capstan/storage contact and has
+not yet replaced the Stage 9B-3 moving-line law. See `docs/stage-10a.md`.

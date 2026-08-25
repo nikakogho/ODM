@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "STAGE_10A_FLEXIBLE_CABLE_BENCHMARKS_PASSED",
+  "acceptance_evaluated": true,
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "integrated_with_stage09b3": false,
+  "provenance": {
+    "scenario_sha256": "c65440eee0332cc89e295eecc0fb41f5c604aa6b36786b8abaae5852eda50638",
+    "model_sha256": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "input_stage09b3_checkpoint_sha256": "4d1c3f170e0035e488a22da9c42b610ff84cc552d7833f6fa7ff0670ecb50c39",
+    "input_stage09b3_integrity_sha256": "936cf792b1aec8fe97094ef93bc3604992a3e11d9d894e15e946e4d5fc33d943",
+    "cable_component_sha256": "55c6c4914a274d7e8587532eea06f1517de33b92f635834233336e2ba4bd0494"
+  },
+  "benchmark_summary": {
+    "wave_speed_m_per_s": 12909.944487358058,
+    "wave_travel_time_s": 0.0019364916731037082,
+    "catenary_sag_m": 0.4338576587646052,
+    "pendulum_period_s": 2.8389548896450334,
+    "bending_operator_frequency_hz": 11.546729804046818
+  },
+  "acceptance": {
+    "sealed_stage09b3_dependency_is_fresh_and_passed": true,
+    "distributed_kernel_is_unilateral_and_reduces_to_ea_over_length": true,
+    "distributed_kernel_internal_force_and_moment_close": true,
+    "distributed_kernel_is_rotation_and_translation_covariant": true,
+    "lumped_mass_exactly_preserves_linear_density": true,
+    "axial_mesh_refines_to_continuum_frequency": true,
+    "axial_time_integration_matches_discrete_mode_and_conserves_energy": true,
+    "axial_time_integration_refines_with_half_timestep": true,
+    "catenary_mesh_refines_to_closed_form_sag": true,
+    "catenary_discrete_force_and_endpoint_residuals_close": true,
+    "catenary_length_sweep_changes_sag_and_horizontal_tension_physically": true,
+    "elastic_pendulum_reduces_to_small_angle_period": true,
+    "elastic_pendulum_energy_closes": true,
+    "elastic_pendulum_refines_with_half_timestep": true,
+    "tension_plus_bending_operator_refines_to_continuum_frequency": true,
+    "pure_bending_operator_refines_without_tension_term": true,
+    "property_sensitivity_changes_wave_speed_in_closed_form_direction": true,
+    "stage10a_remains_independent_and_nonpredictive": true
+  },
+  "not_modeled": [
+    "guide, capstan, storage-drum or termination contact",
+    "braid hysteresis, creep, constructional stretch or rate-dependent measured rope behavior",
+    "air drag, aerodynamic galloping, wet or temperature-dependent cable properties",
+    "contact with body, wall, obstacles or a severed cable whip",
+    "integration with the moving body, winches or attachment system"
+  ],
+  "integrity_sha256": "79d313e1ef43e15e2852e339b3a95d253a41e263d46098cf8d3856031b84ba7d"
+}

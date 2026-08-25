@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_10a_flexible_cable_benchmarks",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "purpose": "Validate a parameterized distributed flexible-cable kernel independently against axial-wave, catenary, elastic-pendulum and tension-plus-bending reductions before it is allowed into the moving Stage 9B-3 system.",
+  "dependencies": {
+    "stage_09b3_checkpoint": "results/stage_09b3/candidate_changed_yoke_supported_motion_3d/stage_09b3_checkpoint.json",
+    "stage_09b3_scenario": "scenarios/stage_09b3_changed_geometry_motion_3d.json",
+    "stage_09b3_model": "src/odm_sim/stage09b3_changed_geometry_motion_3d.py",
+    "cable_component": "components/cable_d12_5mm_candidate.json"
+  },
+  "sources": [
+    {
+      "id": "mit_wave_equation",
+      "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/22ead9d70b36836a68d13c7393e19649_waveeqni.pdf",
+      "use": "one-dimensional wave equation and fixed-end normal-mode reduction"
+    },
+    {
+      "id": "mit_catenary",
+      "url": "https://www.ocw.mit.edu/courses/2-019-design-of-ocean-systems-spring-2011/0d0caa7a8c2fb697e4507b2be378a925_MIT2_019S11_MD2.pdf",
+      "use": "static catenary geometry and horizontal-tension reduction"
+    },
+    {
+      "id": "fhwa_beam_string_fem",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD2-PURL-gpo54097/pdf/GOVPUB-TD2-PURL-gpo54097.pdf",
+      "use": "taut-string and Euler-Bernoulli finite-element frequency comparisons"
+    }
+  ],
+  "cable": {
+    "rest_length_m": 25.0,
+    "axial_rigidity_ea_n": 2500000.0,
+    "linear_density_kg_per_m": 0.015,
+    "axial_damping_n_s_per_m": 0.0,
+    "provisional_bending_rigidity_n_m2": 0.02,
+    "note": "EA, damping, linear density and bending rigidity remain provisional inputs. The benchmark validates equations and numerics, not the candidate rope data."
+  },
+  "axial_wave": {
+    "mesh_segments": [16, 32, 64, 128],
+    "simulated_mesh_segments": 64,
+    "mode_number": 1,
+    "initial_amplitude_m": 0.001,
+    "periods": 8.0,
+    "courant_fraction": 0.08
+  },
+  "catenary": {
+    "horizontal_span_m": 10.0,
+    "rest_length_m": 10.05,
+    "mesh_segments": [16, 32, 64, 128],
+    "gravity_m_per_s2": 9.80665
+  },
+  "pendulum": {
+    "rest_length_m": 2.0,
+    "tip_mass_kg": 20.0,
+    "initial_angle_deg": 5.0,
+    "duration_periods": 5.0,
+    "time_step_s": 0.0002,
+    "gravity_m_per_s2": 9.80665
+  },
+  "bending": {
+    "length_m": 10.0,
+    "tension_n": 800.0,
+    "mode_number": 1,
+    "mesh_segments": [16, 32, 64, 128]
+  },
+  "sensitivity_cases": {
+    "ea_half": {"ea_scale": 0.5, "density_scale": 1.0},
+    "ea_double": {"ea_scale": 2.0, "density_scale": 1.0},
+    "density_minus_25pct": {"ea_scale": 1.0, "density_scale": 0.75},
+    "density_plus_25pct": {"ea_scale": 1.0, "density_scale": 1.25}
+  },
+  "development_gates": {
+    "required_mesh_level_count": 4,
+    "maximum_finest_axial_frequency_relative_error": 0.0001,
+    "maximum_simulated_vs_discrete_axial_period_relative_error": 0.001,
+    "maximum_axial_timestep_period_difference_s": 1e-8,
+    "maximum_axial_energy_relative_drift": 0.0001,
+    "maximum_finest_catenary_sag_relative_error": 0.003,
+    "maximum_catenary_node_force_residual_n": 1e-9,
+    "maximum_catenary_endpoint_height_error_m": 1e-10,
+    "maximum_pendulum_period_relative_error": 0.005,
+    "maximum_pendulum_energy_relative_drift": 0.0001,
+    "maximum_pendulum_timestep_period_difference_s": 1e-7,
+    "maximum_finest_bending_frequency_relative_error": 0.0001,
+    "maximum_3d_internal_force_residual_n": 1e-9,
+    "maximum_3d_internal_moment_residual_n_m": 1e-9,
+    "maximum_3d_rotation_covariance_error_n": 1e-8,
+    "maximum_one_segment_reduction_error_n": 1e-9,
+    "required_sensitivity_case_count": 4
+  },
+  "forbidden": [
+    "substitution into Stage 9B-3 before every Stage 10A benchmark passes",
+    "using prescribed cable motion as a force solution",
+    "allowing axial cable elements to carry compression",
+    "treating provisional cable properties as measured hardware data",
+    "hardware prediction, build authorization or human-safety conclusion"
+  ],
+  "not_modeled": [
+    "guide, capstan, storage-drum or termination contact",
+    "braid hysteresis, creep, constructional stretch or rate-dependent measured rope behavior",
+    "air drag, aerodynamic galloping, wet or temperature-dependent cable properties",
+    "contact with body, wall, obstacles or a severed cable whip",
+    "integration with the moving body, winches or attachment system"
+  ]
+}
