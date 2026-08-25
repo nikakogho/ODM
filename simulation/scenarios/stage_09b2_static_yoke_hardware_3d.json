@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_09b2_demountable_s355_square_tube_pelvic_yoke_static_hardware_3d",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "purpose": "Replace the Stage 9B-1 massless rigid-yoke envelope with an editable, buildable-in-principle static hardware candidate: two welded S355J2H square-tube side frames, removable front/rear bolted crossbars, plate clevises, smooth-shank pins and explicit cable/webbing termination interfaces. Screen linear-elastic member actions, nominal yield, Euler buckling, provisional fatigue range, weld groups, flange bolts, lugs, pins, clearances, tolerances and assembly without advancing body motion.",
+  "dependencies": {
+    "stage_09b1_scenario": "scenarios/stage_09b1_routed_static_harness_3d.json",
+    "stage_09b1_model": "src/odm_sim/stage09b1_routed_static_harness_3d.py",
+    "stage_09b1_checkpoint": "results/stage_09b1/candidate_bilateral_pelvic_yoke_3d/stage_09b1_checkpoint.json"
+  },
+  "sources": {
+    "stage_09b1_sealed_topology": {
+      "type": "simulation_checkpoint",
+      "confidence": "D",
+      "reference": "simulation/results/stage_09b1/candidate_bilateral_pelvic_yoke_3d/stage_09b1_checkpoint.json",
+      "note": "Supplies the frozen static cable/body load boundary and eight routed webbing branches. It is not physical test data."
+    },
+    "arcelormittal_en10219_range": {
+      "type": "manufacturer_published_range",
+      "confidence": "B",
+      "reference": "https://tubular.arcelormittal.com/sites/default/files/2023-12/condesa_fabril_-_es.pdf",
+      "note": "Manufacturer range lists EN 10219 S355J2H square hollow sections from 25x25 mm, wall thickness from 2 mm, and cuttable stock lengths. Exact local stock and mill certificate remain procurement checks."
+    },
+    "ssab_s355j2h_properties": {
+      "type": "manufacturer_published_material_data",
+      "confidence": "B",
+      "reference": "https://www.ssab.com/en-gb/brands-and-products/ssab-domex/product-offer/tube-double-grade",
+      "note": "S355J2H minimum 0.2 percent proof strength 355 MPa for 2-2.99 mm wall and published EN 10219 dimensional tolerances."
+    },
+    "ssab_elastic_constants": {
+      "type": "manufacturer_engineering_handbook",
+      "confidence": "B",
+      "reference": "https://www.ssab.com/-/media/files/en/infra/news-and-articles/ssab-domex-tube-structural-hollow-sections-en-1993-handbook.pdf",
+      "note": "Uses E=210 GPa, nu=0.3 and density 7850 kg/m3 for structural hollow-section steel."
+    },
+    "bossard_iso898_fastener_properties": {
+      "type": "manufacturer_technical_data",
+      "confidence": "B",
+      "reference": "https://media.bossard.com/ro-en/-/media/bossard-group/website/documents/technical-resources/en/f-004-en.pdf",
+      "note": "Uses property-class 8.8 nominal 0.2 percent proof strength 640 MPa and proof stress 580 MPa. Exact shoulder-bolt products remain unselected."
+    },
+    "provisional_yoke_hardware_v1": {
+      "type": "provisional_design_input",
+      "confidence": "D",
+      "reference": "ODM Stage 9B-2 demountable welded-and-bolted yoke candidate",
+      "note": "Geometry, weld detail, fatigue category, load amplification, termination capacities and manufacturing allowances are editable development inputs, not certified values."
+    }
+  },
+  "topology": {
+    "name": "two_welded_side_frames_with_removable_front_and_rear_crossbars",
+    "cable_eye_lateral_halfspan": {"value": 0.355, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "front_crossbar_depth": {"value": 0.235, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "rear_crossbar_depth": {"value": -0.220, "unit": "m", "source": "stage_09b1_sealed_topology"},
+    "frame_members": [
+      ["left_upper_depth", "left_waist_front", "left_waist_back", "welded"],
+      ["left_lower_depth", "left_leg_front", "left_leg_back", "welded"],
+      ["left_front_vertical", "left_waist_front", "left_leg_front", "welded"],
+      ["left_rear_vertical", "left_waist_back", "left_leg_back", "welded"],
+      ["left_eye_to_front", "left_cable_eye", "left_waist_front", "welded"],
+      ["left_eye_to_back", "left_cable_eye", "left_waist_back", "welded"],
+      ["left_rear_upper_link", "left_rear_crossbar", "left_waist_back", "welded"],
+      ["left_rear_lower_link", "left_rear_crossbar", "left_leg_back", "welded"],
+      ["left_front_upper_link", "left_front_crossbar", "left_waist_front", "welded"],
+      ["left_front_lower_link", "left_front_crossbar", "left_leg_front", "welded"],
+      ["right_upper_depth", "right_waist_front", "right_waist_back", "welded"],
+      ["right_lower_depth", "right_leg_front", "right_leg_back", "welded"],
+      ["right_front_vertical", "right_waist_front", "right_leg_front", "welded"],
+      ["right_rear_vertical", "right_waist_back", "right_leg_back", "welded"],
+      ["right_eye_to_front", "right_cable_eye", "right_waist_front", "welded"],
+      ["right_eye_to_back", "right_cable_eye", "right_waist_back", "welded"],
+      ["right_rear_upper_link", "right_rear_crossbar", "right_waist_back", "welded"],
+      ["right_rear_lower_link", "right_rear_crossbar", "right_leg_back", "welded"],
+      ["right_front_upper_link", "right_front_crossbar", "right_waist_front", "welded"],
+      ["right_front_lower_link", "right_front_crossbar", "right_leg_front", "welded"],
+      ["front_crossbar", "left_front_crossbar", "right_front_crossbar", "bolted_flange"],
+      ["rear_crossbar", "left_rear_crossbar", "right_rear_crossbar", "bolted_flange"]
+    ]
+  },
+  "tube_section": {
+    "shape": "square_hollow_sharp_corner_screen",
+    "outside_width": {"value": 0.025, "unit": "m", "source": "arcelormittal_en10219_range"},
+    "wall_thickness": {"value": 0.002, "unit": "m", "source": "arcelormittal_en10219_range"},
+    "young_modulus": {"value": 210000000000.0, "unit": "Pa", "source": "ssab_elastic_constants"},
+    "poisson_ratio": {"value": 0.30, "unit": "ratio", "source": "ssab_elastic_constants"},
+    "density": {"value": 7850.0, "unit": "kg_per_m3", "source": "ssab_elastic_constants"},
+    "yield_strength": {"value": 355000000.0, "unit": "Pa", "source": "ssab_s355j2h_properties"},
+    "member_yield_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "euler_effective_length_factor": {"value": 1.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "buckling_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "provisional_fatigue_reference_range": {"value": 80000000.0, "unit": "Pa", "source": "provisional_yoke_hardware_v1"},
+    "fatigue_reference_cycles": {"value": 2000000.0, "unit": "cycle", "source": "provisional_yoke_hardware_v1"}
+  },
+  "welded_joints": {
+    "continuous_perimeter_fillet_leg": {"value": 0.003, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "effective_throat_factor": {"value": 0.707, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "weld_nominal_strength": {"value": 355000000.0, "unit": "Pa", "source": "provisional_yoke_hardware_v1"},
+    "weld_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "inspection_requirement": "qualified WPS, full accessible perimeter, visual inspection and dimensional inspection; fatigue hot-spot validation remains required"
+  },
+  "crossbar_flange": {
+    "plate_side": {"value": 0.066, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "plate_thickness": {"value": 0.006, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bolt_count": 4,
+    "bolt_nominal_diameter": {"value": 0.008, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bolt_hole_diameter": {"value": 0.0085, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bolt_pattern_halfspacing": {"value": 0.0195, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bolt_proof_stress": {"value": 580000000.0, "unit": "Pa", "source": "bossard_iso898_fastener_properties"},
+    "bolt_yield_strength": {"value": 640000000.0, "unit": "Pa", "source": "bossard_iso898_fastener_properties"},
+    "bolt_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "plate_yield_strength": {"value": 355000000.0, "unit": "Pa", "source": "provisional_yoke_hardware_v1"},
+    "minimum_center_edge_distance_diameters": {"value": 1.5, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "minimum_center_spacing_diameters": {"value": 3.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"}
+  },
+  "cable_eye_interface": {
+    "lug_count": 2,
+    "lug_plate_thickness": {"value": 0.006, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "lug_width": {"value": 0.032, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "hole_center_edge_distance": {"value": 0.022, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "clevis_gap": {"value": 0.016, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "pin_diameter": {"value": 0.012, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "hole_diameter": {"value": 0.0125, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "termination_body_thickness": {"value": 0.012, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "minimum_each_side_assembly_clearance": {"value": 0.0015, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "pin_yield_strength": {"value": 640000000.0, "unit": "Pa", "source": "bossard_iso898_fastener_properties"},
+    "plate_yield_strength": {"value": 355000000.0, "unit": "Pa", "source": "provisional_yoke_hardware_v1"},
+    "interface_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "minimum_declared_termination_capacity": {"value": 12000.0, "unit": "N", "source": "provisional_yoke_hardware_v1"},
+    "hardware_envelope_radius": {"value": 0.030, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "termination_description": "replaceable smooth-shank M12 shoulder pin through a double-shear plate clevis and a supplier-rated captured cable eye or thimble; no thread in bearing plane"
+  },
+  "webbing_eye_interface": {
+    "lug_count": 2,
+    "lug_plate_thickness": {"value": 0.006, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "lug_width": {"value": 0.034, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "hole_center_edge_distance": {"value": 0.024, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "clear_span": {"value": 0.050, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bar_diameter": {"value": 0.020, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "hole_diameter": {"value": 0.0205, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "webbing_width": {"value": 0.045, "unit": "m", "source": "stage_09b1_sealed_topology"},
+    "minimum_each_side_assembly_clearance": {"value": 0.002, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "bar_yield_strength": {"value": 640000000.0, "unit": "Pa", "source": "bossard_iso898_fastener_properties"},
+    "plate_yield_strength": {"value": 355000000.0, "unit": "Pa", "source": "provisional_yoke_hardware_v1"},
+    "interface_design_factor": {"value": 2.0, "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "minimum_declared_loop_capacity": {"value": 10000.0, "unit": "N", "source": "provisional_yoke_hardware_v1"},
+    "hardware_envelope_radius": {"value": 0.032, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "termination_description": "45 mm webbing folded around a removable smooth 20 mm crossbar between two lugs; stitch pattern and selected webbing assembly must later supply a traceable rated capacity"
+  },
+  "manufacturing_and_assembly": {
+    "tube_outside_widths": {"value": [0.0245, 0.0250, 0.0255], "unit": "m", "source": "ssab_s355j2h_properties"},
+    "tube_wall_thicknesses": {"value": [0.0018, 0.0020, 0.0022], "unit": "m", "source": "ssab_s355j2h_properties"},
+    "hole_diameter_offsets": {"value": [-0.0002, 0.0, 0.0002], "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "plate_thicknesses": {"value": [0.0057, 0.0060, 0.0063], "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "fabrication_position_errors": {"value": [0.0, 0.001, 0.002], "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "fit_scales": {"value": [0.90, 1.00, 1.10], "unit": "ratio", "source": "stage_09b1_sealed_topology"},
+    "frame_halfspans": {"value": [0.350, 0.355, 0.360], "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "minimum_tool_clearance": {"value": 0.008, "unit": "m", "source": "provisional_yoke_hardware_v1"},
+    "assembly_sequence": [
+      "attach the left and right side frames to the unoccupied harness interfaces",
+      "insert the rear crossbar flange bolts and captive locking hardware",
+      "insert the front crossbar flange bolts and captive locking hardware",
+      "fit the four webbing crossbars per side with no webbing twist and fit the cable-eye shoulder pins",
+      "perform independent fastener retention, pin capture, route-clearance and symmetry inspections"
+    ]
+  },
+  "load_cases": {
+    "independent_cable_multipliers": {"value": [0.80, 1.00, 1.20], "unit": "ratio", "source": "stage_09b1_sealed_topology"},
+    "static_development_load_multipliers": {"value": [1.0, 2.0, 2.5], "unit": "ratio", "source": "provisional_yoke_hardware_v1"},
+    "load_multiplier_semantics": "development stress envelope applied to the sealed 160 kg static cable/body load boundary; it is not a regulatory safety factor, dynamic shock prediction or human-use rating"
+  },
+  "development_gates": {
+    "maximum_checkpoint_import_error": 1e-12,
+    "maximum_nodal_force_residual_n": 1e-5,
+    "maximum_nodal_moment_residual_n_m": 1e-5,
+    "maximum_artificial_support_reaction_n": 1e-4,
+    "maximum_artificial_support_reaction_n_m": 1e-4,
+    "maximum_member_yield_utilization": 1.0,
+    "maximum_member_buckling_utilization": 1.0,
+    "maximum_nominal_fatigue_utilization": 1.0,
+    "maximum_weld_utilization": 1.0,
+    "maximum_flange_bolt_utilization": 1.0,
+    "maximum_lug_pin_utilization": 1.0,
+    "maximum_elastic_displacement_m": 0.005,
+    "minimum_member_body_clearance_m": 0.015,
+    "minimum_interface_body_clearance_m": 0.015,
+    "minimum_termination_capacity_margin": 3.0,
+    "minimum_pin_hole_diametral_clearance_m": 0.0002,
+    "maximum_pin_hole_diametral_clearance_m": 0.0010,
+    "required_load_cases": 27,
+    "required_manufacturing_cases": 27,
+    "required_clearance_cases": 27,
+    "maximum_runtime_state_change": 0.0
+  },
+  "not_modeled": [
+    "nonlinear large-deflection shell or solid finite-element behavior, local weld-toe stress concentration and residual welding stress",
+    "code-qualified fatigue detail category, welded hot-spot stress, crack growth, corrosion or impact damage",
+    "bolt preload scatter, slip-critical friction, prying, thread-root fatigue, loosening, locking-device reliability or flange contact separation",
+    "selected cable termination product, splice efficiency, thimble contact, cable bend fatigue or supplier proof-test data",
+    "selected harness product, webbing weave, stitch pattern, buckle, adjuster, loop efficiency, creep, wear, moisture or temperature data",
+    "finite-width body contact, soft tissue, clothing, comfort, injury or human acceptance criteria",
+    "dynamic shock, snag, slack pickup, whipping, body motion or support release with the relocated cable eyes",
+    "manufacturing quality system, welder qualification, NDT acceptance, exact stock certificate, procurement order code or cost quote",
+    "independent backup or fall-arrest path, rescue behavior, regulatory compliance, hardware rating or human-use approval"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scenario_id": "integration_i1_a3_to_stage05_continuous_handoff",
+  "hardware_predictive": false,
+  "purpose": "Couple two mirrored approved A3 capture endpoints directly to the two Stage 5 drive axes and the Stage 6 symmetric 2D geometry without resetting paid-out line, free slack, output speed, body recoil, receiver state, battery state, or thermal state.",
+  "dependencies": {
+    "anchor_a3_summary": "results/anchor_a3/candidate_engineered_receiver/summary.json",
+    "anchor_a3_case": "nominal_engineered_receiver",
+    "stage_05_scenario": "scenarios/stage_05_controller_thermal.json"
+  },
+  "handoff_contract": {
+    "required_a3_terminal_state": "READY_FOR_I1_HANDOFF",
+    "endpoint_path_length_at_capture": {"value": 8.6220728346, "unit": "m", "confidence": "D"},
+    "maximum_length_continuity_error": {"value": 0.000001, "unit": "m", "confidence": "D"},
+    "maximum_stopped_output_speed": {"value": 0.005, "unit": "m_per_s", "confidence": "D"},
+    "initial_battery_state_of_charge": {"value": 0.65, "unit": "ratio", "confidence": "D"},
+    "initial_temperature": {"value": 25.0, "unit": "degC", "confidence": "D"},
+    "note": "The one simulated A3 side is mirrored for the second side at this symmetric I1 reduction. A3 did not consume the Stage 5 electrical source, so SOC and temperatures cross unchanged. The A3 prescribed receiver proof is retained as an offline qualification flag, not injected as a fictitious runtime line force."
+  },
+  "runtime_sequence": {
+    "clutch_request_time": {"value": 0.10, "unit": "s", "confidence": "D"},
+    "payout_brake_release_time": {"value": 0.20, "unit": "s", "confidence": "D"},
+    "holding_brake_release_time": {"value": 0.25, "unit": "s", "confidence": "D"},
+    "pickup_start_time": {"value": 0.35, "unit": "s", "confidence": "D"},
+    "seat_check_tension": {"value": 300.0, "unit": "N", "confidence": "D"},
+    "seat_check_hold_time": {"value": 0.25, "unit": "s", "confidence": "D"},
+    "initial_ascent_distance": {"value": 0.50, "unit": "m", "confidence": "D"},
+    "receiver_release_detection_tension": {"value": 100.0, "unit": "N", "confidence": "D"},
+    "duration": {"value": 8.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "nominal_continuous_handoff": {"fault": "none", "fault_time_s": null, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": null, "capstan_mu_override": null},
+    "moving_output_rejected": {"fault": "none", "fault_time_s": null, "initial_output_speed_m_per_s": 0.50, "paid_out_length_override_m": null, "capstan_mu_override": null},
+    "keeper_state_missing": {"fault": "keeper_missing", "fault_time_s": 0.0, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": null, "capstan_mu_override": null},
+    "manual_slack_reset_rejected": {"fault": "none", "fault_time_s": null, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": 8.6520728346, "capstan_mu_override": null},
+    "remote_loss_during_pickup": {"fault": "remote_loss", "fault_time_s": 2.0, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": null, "capstan_mu_override": null},
+    "receiver_releases_during_seat_check": {"fault": "receiver_release", "fault_time_s": null, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": null, "capstan_mu_override": null},
+    "insufficient_capstan_traction": {"fault": "none", "fault_time_s": null, "initial_output_speed_m_per_s": null, "paid_out_length_override_m": null, "capstan_mu_override": 0.08}
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.00025, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.005, "unit": "s", "confidence": "D"}
+  },
+  "unresolved_for_hardware_prediction": [
+    "exact paid-out rope length and endpoint path geometry",
+    "measured rope stiffness damping and capstan traction map",
+    "actual A3 output-brake hardware torque speed energy timing wear and switch behavior",
+    "actual positive keeper sensor and load qualification method",
+    "owned ESC identity firmware current control and thermal behavior",
+    "selected gearbox brake clutch limiter battery sensors and dimensions",
+    "3D guides body recoil harness routing and two-axis coupling"
+  ]
+}

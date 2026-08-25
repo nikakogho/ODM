@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "scenario_id": "anchor_a1_prescribed_1d_launch_and_payout",
+  "hardware_predictive": false,
+  "anchor_a0_status": "approved",
+  "development_status": "approved_2026-07-19",
+  "purpose": "Check a synthetic one-dimensional tethered-projectile launch, free/support-coupled recoil, flaked-rope payout, rotating open-clutch hardware, energy flow and component speed without inventing a real launcher or attachment law.",
+  "geometry_and_mass": {
+    "target_distance": {"value": 8.0, "unit": "m", "confidence": "D"},
+    "projectile_mass": {"value": 0.450, "unit": "kg", "confidence": "D"},
+    "recoil_body_mass_excluding_projectile_and_tether": {"value": 159.175, "unit": "kg", "confidence": "D"},
+    "total_tether_length": {"value": 25.0, "unit": "m", "confidence": "D"},
+    "tether_linear_density": {"value": 0.015, "unit": "kg_per_m", "confidence": "D"},
+    "launch_axis_angle_above_horizontal": {"value": 0.0, "unit": "deg", "confidence": "D"}
+  },
+  "synthetic_launcher": {
+    "curve": "linearly_decreasing_force_vs_projectile_travel",
+    "peak_force": {"value": 350.0, "unit": "N", "confidence": "D"},
+    "stroke": {"value": 0.450, "unit": "m", "confidence": "D"},
+    "trigger_request_time": {"value": 0.000, "unit": "s", "confidence": "D"},
+    "trigger_authorized_time": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "physical_force_start_time": {"value": 0.100, "unit": "s", "confidence": "D"},
+    "note": "This force curve is an auditable toy input, not a pneumatic, spring, pyrotechnic or other construction proposal."
+  },
+  "payout_path": {
+    "storage_mode": "manually_flaked_bag",
+    "constant_guide_drag": {"value": 2.0, "unit": "N", "confidence": "D"},
+    "drag_sweep": {"value": [0.5, 2.0, 5.0], "unit": "N", "confidence": "D"},
+    "rotating_capstan_and_output_clutch_half_inertia": {"value": 0.00018, "unit": "kg_m2", "confidence": "D"},
+    "capstan_effective_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "custom_output_rotor_speed_screen": {"value": 6500.0, "unit": "rpm", "confidence": "D"},
+    "commercial_reference_clutch_speed": {"value": 1000.0, "unit": "rpm", "confidence": "C"},
+    "motor_and_gearbox_side_inertia": {"value": 0.0030, "unit": "kg_m2", "confidence": "D"},
+    "motor_and_gearbox_side_speed_during_launch": {"value": 0.0, "unit": "rpm", "confidence": "D"},
+    "optional_storage_spool_enabled": false,
+    "optional_storage_spool_inertia": {"value": 0.00012, "unit": "kg_m2", "confidence": "D"},
+    "optional_storage_spool_core_radius": {"value": 0.020, "unit": "m", "confidence": "D"},
+    "optional_storage_spool_speed_screen": {"value": 5000.0, "unit": "rpm", "confidence": "D"}
+  },
+  "recoil_support": {
+    "linear_stiffness": {"value": 0.0, "unit": "N_per_m", "confidence": "D"},
+    "linear_damping": {"value": 0.0, "unit": "N_s_per_m", "confidence": "D"},
+    "note": "Zero is a free horizontal recoil benchmark. Later body, stance and harness models replace this reduced support."
+  },
+  "environment": {
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "aerodynamic_drag": "excluded_until_A2"
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.00005, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.001, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 5.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "nominal_flaked_horizontal": {},
+    "minimum_launch_drag": {"constant_guide_drag_N": 0.5},
+    "maximum_launch_drag": {"constant_guide_drag_N": 5.0},
+    "insufficient_launcher_energy": {"peak_force_N": 45.0},
+    "supported_15_degree_upward": {"launch_axis_angle_deg": 15.0, "recoil_stiffness_N_per_m": 8000.0, "recoil_damping_N_s_per_m": 800.0},
+    "optional_high_speed_storage_spool": {"optional_storage_spool_enabled": true},
+    "commercial_1000_rpm_clutch_reference": {"capstan_speed_screen_rpm": 1000.0}
+  },
+  "development_gates": {
+    "arrival_requires_reaching_target_before_timeout": true,
+    "maximum_energy_residual_J": 0.05,
+    "maximum_horizontal_free_recoil_momentum_residual_kg_m_per_s": 0.001,
+    "custom_rotor_speed_screen_is_hard": true,
+    "commercial_reference_failure_must_be_visible": true,
+    "motor_gearbox_side_must_remain_stationary": true
+  },
+  "not_modeled": [
+    "attachment_geometry_contact_capture_or_wall_capacity",
+    "two_or_three_dimensional_trajectory_and_aim_error",
+    "aerodynamic_drag_lift_spin_or_projectile_attitude",
+    "flexible_tether_waves_slack_whip_or_bending",
+    "guide_contact_fouling_or_rope_bag_entanglement_probability",
+    "real_energy_source_pressure_flow_spring_or_valve_dynamics",
+    "human_injury_or_launcher_containment"
+  ]
+}

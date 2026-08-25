@@ -1,0 +1,4290 @@
+{
+  "scenario_id": "integration_i2_2b_supported_transition_3d",
+  "run_id": "candidate_supported_transition_3d",
+  "generated_utc": "2026-08-24T18:46:25.654163+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\integration_i2_supported_transition_3d.json",
+  "scenario_sha256": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\integration_i2_supported_transition_3d.py",
+  "model_sha256": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+  "dependencies": {
+    "i2_1_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\integration_i2_braced_hold_3d.json",
+      "sha256": "91430a3c8a972f5a09ea4d3279d9c2d87ff1e2c1c2fb99ee5fb7068bdff3bc8f"
+    },
+    "i2_1_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\integration_i2_braced_hold_3d.py",
+      "sha256": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba"
+    },
+    "i2_1_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\integration_i2\\candidate_braced_hold_3d\\i2_1_checkpoint.json",
+      "sha256": "eb7913e0885b9329264f41631e6ecb40e42c0450e8df4b411f8f3939a9e69b07",
+      "integrity_sha256": "0a28b719505b5ad76127f56d52bba322be4872ed9e14bd813a4c28eba73eb9a1"
+    },
+    "i2_2a_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\integration_i2_motion_geometry_3d.json",
+      "sha256": "8d6da388f3acc6a13241ed85f7332902ced83b0492ab07f7f1e0dbc99d2c1733"
+    },
+    "i2_2a_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\integration_i2_motion_geometry_3d.py",
+      "sha256": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869"
+    },
+    "i2_2a_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\integration_i2_geometry\\candidate_motion_geometry_3d\\summary.json",
+      "sha256": "1086f30112cac49f94bafe932e3caa7b628a49d8bc85f335753936295cff25bf"
+    }
+  },
+  "solver": {
+    "physics_time_step_s": 0.001,
+    "fine_physics_time_step_s": 0.0005,
+    "controller_period_s": 0.005,
+    "output_interval_s": 0.05,
+    "duration_s": 60.0,
+    "body_state_dimension": 26,
+    "retained_projectile_mode": "rigid_keeper_constraint_at_exact_sealed_pose",
+    "integration_method": "classical RK4 body dynamics with paid-length transport evaluated at every RK stage; generalized axes and electrical states at physics step"
+  },
+  "cases": {
+    "nominal_supported_transition": {
+      "case": "nominal_supported_transition",
+      "terminal_state": "I2_2B_SUPPORTED_TRANSITION_COMPLETE",
+      "fault_code": "NONE",
+      "completed": true,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 68.335199999965,
+      "elapsed_time_s": 59.99999999996143,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        8.116879909514071e-14,
+        1.2000031432429212,
+        7.555443591712408
+      ],
+      "final_com_velocity_m_per_s": [
+        9.99843114268616e-14,
+        -6.328078607899574e-14,
+        2.0077940634008185e-14
+      ],
+      "final_com_position_error_m": 3.1432429212774346e-06,
+      "final_com_speed_m_per_s": 1.2001851573145715e-13,
+      "final_body_angular_speed_rad_per_s": 1.866712447016691e-12,
+      "final_left_tension_n": 801.1272889013833,
+      "final_right_tension_n": 801.1272889012688,
+      "final_full_support_target_n": 801.1272889013961,
+      "final_ground_normal_n": 0.0,
+      "final_wall_normal_n": 163.3077513722949,
+      "final_wall_penetration_m": 0.005443591712408491,
+      "maximum_tension_n": 801.2050060812952,
+      "maximum_tension_overshoot_n": 0.07771717989908211,
+      "maximum_tension_tracking_error_n": 60.0,
+      "maximum_left_right_tension_mismatch_n": 6.926104845206282e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.31630778111595775,
+      "maximum_phase_current_a": 23.448998435296623,
+      "maximum_ground_utilization": 0.7952800803488383,
+      "maximum_wall_utilization": 0.21915668732099616,
+      "maximum_wall_penetration_m": 0.006300217981024758,
+      "maximum_wall_contact_force_n": 190.5169825587712,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 47.478864534231015,
+      "maximum_body_speed_m_per_s": 0.3500000000000003,
+      "maximum_body_angular_speed_rad_per_s": 0.15198748373534238,
+      "maximum_joint_position_gap_m": 9.358198888203669e-14,
+      "maximum_joint_velocity_gap_m_per_s": 8.352457872037846e-13,
+      "maximum_cable_transport_or_endpoint_residual": 4.380940055170868e-12,
+      "maximum_linear_momentum_residual_n_s": 7.554591116518802e-13,
+      "maximum_angular_momentum_residual_n_m_s": 1.2064453784647837e-11,
+      "maximum_mechanical_energy_residual_j": 0.012405541630869266,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1924.8407389733275,
+        "external_work_j": -805.9359029569007,
+        "capstan_cable_boundary_work_j": 787.6695556027895,
+        "internal_damping_loss_j": 1.6270342607496988,
+        "joint_constraint_work_j": -2.330563539034208e-10,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7990094400281942,
+      "peak_motor_temperature_deg_c": 25.381840146321597,
+      "peak_esc_temperature_deg_c": 25.651234939503958,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "support_feedback_loss": {
+      "case": "support_feedback_loss",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "SUPPORT_FEEDBACK_LOSS",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 11.335200000001901,
+      "elapsed_time_s": 2.9999999999983373,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -2.0556714623160067e-14,
+        1.2001622834098669,
+        0.003884461276564166
+      ],
+      "final_com_velocity_m_per_s": [
+        1.4265884768762858e-14,
+        -0.000428291158464459,
+        -0.0001555948984947514
+      ],
+      "final_com_position_error_m": 7.546115540468433,
+      "final_com_speed_m_per_s": 0.00045567871231430194,
+      "final_body_angular_speed_rad_per_s": 0.0772570272719745,
+      "final_left_tension_n": 0.0,
+      "final_right_tension_n": 0.0,
+      "final_full_support_target_n": 2076.166737217478,
+      "final_ground_normal_n": 1569.2321019505355,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 123.0331226633983,
+      "maximum_left_right_tension_mismatch_n": 3.4280134286746033e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.005478413022964831,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 1.0,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 1.8096722100234095,
+      "maximum_body_speed_m_per_s": 0.004188473313524977,
+      "maximum_body_angular_speed_rad_per_s": 0.1363441234273459,
+      "maximum_joint_position_gap_m": 9.651548069720497e-12,
+      "maximum_joint_velocity_gap_m_per_s": 6.459551763654362e-11,
+      "maximum_cable_transport_or_endpoint_residual": 4.359179683888215e-12,
+      "maximum_linear_momentum_residual_n_s": 1.734923407540719e-14,
+      "maximum_angular_momentum_residual_n_m_s": 5.363760548045674e-10,
+      "maximum_mechanical_energy_residual_j": 0.00018134492847821093,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1930.8966988890613,
+        "external_work_j": -11.48354674864289,
+        "capstan_cable_boundary_work_j": -1.4554328733042678,
+        "internal_damping_loss_j": 0.8858596900799498,
+        "joint_constraint_work_j": -3.916432493346247e-10,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1467.074990045289,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7998763634301884,
+      "peak_motor_temperature_deg_c": 25.081304358626372,
+      "peak_esc_temperature_deg_c": 25.14598213191939,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "right_encoder_stuck": {
+      "case": "right_encoder_stuck",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "RIGHT_ENCODER_DISAGREEMENT",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 23.46520000000844,
+      "elapsed_time_s": 15.130000000004877,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -1.1011209636044916e-17,
+        1.2000017781255086,
+        0.025573299720528953
+      ],
+      "final_com_velocity_m_per_s": [
+        2.5377322529155708e-17,
+        -5.1758288209600996e-06,
+        0.0035524070907811804
+      ],
+      "final_com_position_error_m": 7.524426700279681,
+      "final_com_speed_m_per_s": 0.0035524108613498515,
+      "final_body_angular_speed_rad_per_s": 0.04293590349891599,
+      "final_left_tension_n": 0.0,
+      "final_right_tension_n": 0.0,
+      "final_full_support_target_n": 2070.931251749655,
+      "final_ground_normal_n": 1569.0663829273028,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 67.77188377905019,
+      "maximum_left_right_tension_mismatch_n": 6.926104845206282e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.03696112191561328,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 0.6673284244353963,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 6.210057056387664,
+      "maximum_body_speed_m_per_s": 0.041166598833149645,
+      "maximum_body_angular_speed_rad_per_s": 0.15198748373534238,
+      "maximum_joint_position_gap_m": 2.903817251612919e-14,
+      "maximum_joint_velocity_gap_m_per_s": 7.825308962490111e-13,
+      "maximum_cable_transport_or_endpoint_residual": 4.359179683888215e-12,
+      "maximum_linear_momentum_residual_n_s": 4.710995239319516e-14,
+      "maximum_angular_momentum_residual_n_m_s": 6.309734416969046e-13,
+      "maximum_mechanical_energy_residual_j": 0.0013630356290832424,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1929.8791592076955,
+        "external_work_j": -13.245444795178734,
+        "capstan_cable_boundary_work_j": -0.2859967647719097,
+        "internal_damping_loss_j": 1.3097557431238003,
+        "joint_constraint_work_j": -9.823588307272197e-12,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7997947504266641,
+      "peak_motor_temperature_deg_c": 25.0877116588783,
+      "peak_esc_temperature_deg_c": 25.282823966317512,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "right_keeper_feedback_loss": {
+      "case": "right_keeper_feedback_loss",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "RIGHT_KEEPER_FEEDBACK_LOSS",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 19.335200000003393,
+      "elapsed_time_s": 10.99999999999983,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -1.8129416070912966e-15,
+        1.200053691051166,
+        0.001389110865744378
+      ],
+      "final_com_velocity_m_per_s": [
+        1.3858610692141145e-15,
+        -0.0001402394853242516,
+        1.704286636532437e-05
+      ],
+      "final_com_position_error_m": 7.548610889325199,
+      "final_com_speed_m_per_s": 0.00014127127286875165,
+      "final_body_angular_speed_rad_per_s": 0.10332413068551434,
+      "final_left_tension_n": 80.91441234064408,
+      "final_right_tension_n": 80.91441233724062,
+      "final_full_support_target_n": 2074.49276872963,
+      "final_ground_normal_n": 1507.9175311574604,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 75.41441234064408,
+      "maximum_left_right_tension_mismatch_n": 6.926104845206282e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.008906592882047202,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 0.6537474925000821,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 1.8096722100234095,
+      "maximum_body_speed_m_per_s": 0.00450827851700248,
+      "maximum_body_angular_speed_rad_per_s": 0.15198748373534238,
+      "maximum_joint_position_gap_m": 3.627985067269611e-14,
+      "maximum_joint_velocity_gap_m_per_s": 1.6806174066953656e-12,
+      "maximum_cable_transport_or_endpoint_residual": 4.359179683888215e-12,
+      "maximum_linear_momentum_residual_n_s": 2.437750195707682e-14,
+      "maximum_angular_momentum_residual_n_m_s": 2.435962888755733e-12,
+      "maximum_mechanical_energy_residual_j": 0.00044974474621994887,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1925.9243483388889,
+        "external_work_j": -17.12535535151968,
+        "capstan_cable_boundary_work_j": -0.5759541897691114,
+        "internal_damping_loss_j": 1.0962648275751643,
+        "joint_constraint_work_j": -3.0240877364427324e-11,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7998222064583764,
+      "peak_motor_temperature_deg_c": 25.08607919765703,
+      "peak_esc_temperature_deg_c": 25.23888577776046,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "wall_contact_sensor_stuck_low": {
+      "case": "wall_contact_sensor_stuck_low",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "WALL_CONTACT_SENSOR_DISAGREEMENT",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 48.655199999980056,
+      "elapsed_time_s": 40.31999999997649,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -1.9868293915267718e-20,
+        1.1999999999999993,
+        7.546008432201098
+      ],
+      "final_com_velocity_m_per_s": [
+        -1.2488831640161479e-20,
+        1.3537782006523004e-15,
+        -0.0016167215100792499
+      ],
+      "final_com_position_error_m": 0.003991567798902196,
+      "final_com_speed_m_per_s": 0.0016167215100792499,
+      "final_body_angular_speed_rad_per_s": 0.3804907587455717,
+      "final_left_tension_n": 516.098324140016,
+      "final_right_tension_n": 516.0983241368976,
+      "final_full_support_target_n": 801.3800375741055,
+      "final_ground_normal_n": 558.5680269316658,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 529.0498637443093,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 404.9171157571309,
+      "maximum_left_right_tension_mismatch_n": 6.926104845206282e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.31630778111595775,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 1.0,
+      "maximum_wall_utilization": 0.20439468424788318,
+      "maximum_wall_penetration_m": 0.000980283820107175,
+      "maximum_wall_contact_force_n": 45.17783934436173,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 47.478864534231015,
+      "maximum_body_speed_m_per_s": 0.3500000000000003,
+      "maximum_body_angular_speed_rad_per_s": 0.3674889376771957,
+      "maximum_joint_position_gap_m": 2.3697226082194295e-13,
+      "maximum_joint_velocity_gap_m_per_s": 5.44273496957069e-12,
+      "maximum_cable_transport_or_endpoint_residual": 4.377387341492067e-12,
+      "maximum_linear_momentum_residual_n_s": 7.554591116518802e-13,
+      "maximum_angular_momentum_residual_n_m_s": 6.168042704481513e-12,
+      "maximum_mechanical_energy_residual_j": 0.01230510109212446,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1925.658045377677,
+        "external_work_j": -803.3713566200701,
+        "capstan_cable_boundary_work_j": 786.8228564583046,
+        "internal_damping_loss_j": 2.5274774817823715,
+        "joint_constraint_work_j": 3.089218162340819e-11,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7993980275855002,
+      "peak_motor_temperature_deg_c": 25.098242020634018,
+      "peak_esc_temperature_deg_c": 25.515001681270054,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "remote_heartbeat_loss": {
+      "case": "remote_heartbeat_loss",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "REMOTE_TIMEOUT",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 18.585200000002477,
+      "elapsed_time_s": 10.249999999998913,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -3.4305607837263136e-15,
+        1.2000494893294302,
+        0.0012584666090989462
+      ],
+      "final_com_velocity_m_per_s": [
+        2.129105919696251e-15,
+        -0.00012959972011338216,
+        8.071655556635138e-07
+      ],
+      "final_com_position_error_m": 7.548741533553126,
+      "final_com_speed_m_per_s": 0.00012960223366015436,
+      "final_body_angular_speed_rad_per_s": 0.12195434739199262,
+      "final_left_tension_n": 114.20366145241611,
+      "final_right_tension_n": 114.20366145055932,
+      "final_full_support_target_n": 2074.5099381575756,
+      "final_ground_normal_n": 1482.7357299520181,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 107.20366145241611,
+      "maximum_left_right_tension_mismatch_n": 6.926104845206282e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.008906592882047202,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 0.9355424981513633,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 1.8096722100234095,
+      "maximum_body_speed_m_per_s": 0.00450827851700248,
+      "maximum_body_angular_speed_rad_per_s": 0.15198748373534238,
+      "maximum_joint_position_gap_m": 3.828354475207031e-14,
+      "maximum_joint_velocity_gap_m_per_s": 1.7804048191345571e-12,
+      "maximum_cable_transport_or_endpoint_residual": 4.359179683888215e-12,
+      "maximum_linear_momentum_residual_n_s": 2.2380091274201173e-14,
+      "maximum_angular_momentum_residual_n_m_s": 2.571163079151588e-12,
+      "maximum_mechanical_energy_residual_j": 0.0004495518612657179,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1925.935109934862,
+        "external_work_j": -17.09083513859894,
+        "capstan_cable_boundary_work_j": -0.5758641156985267,
+        "internal_damping_loss_j": 1.120058230458381,
+        "joint_constraint_work_j": -2.4489870124227397e-11,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.79982638345968,
+      "peak_motor_temperature_deg_c": 25.086696253153278,
+      "peak_esc_temperature_deg_c": 25.230687080800855,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "excessive_motion_command": {
+      "case": "excessive_motion_command",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "COMMAND_RANGE_REJECTED",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 10.335200000002455,
+      "elapsed_time_s": 1.9999999999988916,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        -1.4543173276122093e-14,
+        1.200226978360029,
+        0.005698499568319821
+      ],
+      "final_com_velocity_m_per_s": [
+        8.814456270607175e-15,
+        -0.0005962722116035793,
+        -7.487551651249592e-05
+      ],
+      "final_com_position_error_m": 7.544301503846123,
+      "final_com_speed_m_per_s": 0.000600954984423656,
+      "final_body_angular_speed_rad_per_s": 0.09962129116941082,
+      "final_left_tension_n": 0.0,
+      "final_right_tension_n": 0.0,
+      "final_full_support_target_n": 2076.2294596946113,
+      "final_ground_normal_n": 1569.2960264257401,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 213.89889281843296,
+      "maximum_left_right_tension_mismatch_n": 1.8548178104538238e-08,
+      "maximum_axis_surface_speed_m_per_s": 0.005478413022964831,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 1.0,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 1.8096722100234095,
+      "maximum_body_speed_m_per_s": 0.004188473313524977,
+      "maximum_body_angular_speed_rad_per_s": 0.14242310252072735,
+      "maximum_joint_position_gap_m": 2.893483089638592e-11,
+      "maximum_joint_velocity_gap_m_per_s": 2.7808572608643706e-10,
+      "maximum_cable_transport_or_endpoint_residual": 4.353850613370014e-12,
+      "maximum_linear_momentum_residual_n_s": 1.448676525402785e-14,
+      "maximum_angular_momentum_residual_n_m_s": 1.8431509651941931e-09,
+      "maximum_mechanical_energy_residual_j": 0.00015229412724693248,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1932.126818965807,
+        "external_work_j": -11.016406983999007,
+        "capstan_cable_boundary_work_j": -0.673601579817656,
+        "internal_damping_loss_j": 0.9048413981742808,
+        "joint_constraint_work_j": -1.7024706528083014e-09,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1454.5875868434196,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7998894346950148,
+      "peak_motor_temperature_deg_c": 25.07230440637856,
+      "peak_esc_temperature_deg_c": 25.133121893754986,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    },
+    "right_tension_bias_low": {
+      "case": "right_tension_bias_low",
+      "terminal_state": "I2_2B_FAULT_STOPPED",
+      "fault_code": "LINE_TENSION_MISMATCH",
+      "completed": false,
+      "initial_absolute_time_s": 8.335200000003564,
+      "final_absolute_time_s": 30.89520000001752,
+      "elapsed_time_s": 22.560000000013957,
+      "checkpoint_import_max_abs_error": 0.0,
+      "initial_com_m": [
+        -7.94217389646003e-15,
+        1.20190727341644,
+        0.007006037423879119
+      ],
+      "final_com_m": [
+        2.2768245622195594e-19,
+        1.2000000000000002,
+        2.5142680069190066
+      ],
+      "final_com_velocity_m_per_s": [
+        -8.673617379884036e-20,
+        -1.0179357357031905e-15,
+        0.05150311613353451
+      ],
+      "final_com_position_error_m": 5.035731993080994,
+      "final_com_speed_m_per_s": 0.05150311613353451,
+      "final_body_angular_speed_rad_per_s": 0.0690123294997195,
+      "final_left_tension_n": 0.0,
+      "final_right_tension_n": 0.0,
+      "final_full_support_target_n": 1532.6755847015395,
+      "final_ground_normal_n": 1569.0640000000005,
+      "final_wall_normal_n": 0.0,
+      "final_wall_penetration_m": 0.0,
+      "maximum_tension_n": 303.39889281843296,
+      "maximum_tension_overshoot_n": 0.0,
+      "maximum_tension_tracking_error_n": 148.92955924810332,
+      "maximum_left_right_tension_mismatch_n": 161.12640651891095,
+      "maximum_axis_surface_speed_m_per_s": 0.31630778111595775,
+      "maximum_phase_current_a": 8.419884701029122,
+      "maximum_ground_utilization": 1.0,
+      "maximum_wall_utilization": 0.0,
+      "maximum_wall_penetration_m": 0.0,
+      "maximum_wall_contact_force_n": 0.0,
+      "maximum_locomotion_force_n": 450.00000000000006,
+      "maximum_locomotion_power_w": 86.4849911925238,
+      "maximum_body_speed_m_per_s": 0.34999998430076157,
+      "maximum_body_angular_speed_rad_per_s": 0.15198748373534238,
+      "maximum_joint_position_gap_m": 1.029025173706082e-12,
+      "maximum_joint_velocity_gap_m_per_s": 2.2536732613128472e-11,
+      "maximum_cable_transport_or_endpoint_residual": 4.373390538603417e-12,
+      "maximum_linear_momentum_residual_n_s": 1.418371000691777e-12,
+      "maximum_angular_momentum_residual_n_m_s": 1.5402586575958106e-10,
+      "maximum_mechanical_energy_residual_j": 0.005137996294251934,
+      "energy_ledger": {
+        "initial_mechanical_energy_j": 1944.7217195464086,
+        "final_mechanical_energy_j": 1935.3883588771912,
+        "external_work_j": -319.802340970421,
+        "capstan_cable_boundary_work_j": 312.1055176529838,
+        "internal_damping_loss_j": 1.6402691651650734,
+        "joint_constraint_work_j": -3.18207041943058e-10,
+        "final_generalized_axis_kinetic_energy_j": 0.0
+      },
+      "maximum_receiver_radial_offset_m": 0.006030149435032579,
+      "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+      "receiver_seated_throughout": true,
+      "minimum_ground_normal_n": 0.0,
+      "maximum_brace_force_n": 1532.8579325750668,
+      "mechanical_limiter_ever_tripped": false,
+      "battery_regen_limited": false,
+      "final_battery_soc": 0.7996315235681797,
+      "peak_motor_temperature_deg_c": 25.094738461387323,
+      "peak_esc_temperature_deg_c": 25.363916154019183,
+      "support_release_occurred": false,
+      "unsupported_ascent_occurred": false,
+      "body_position_prescribed": false,
+      "clutch_unlock_occurred": false,
+      "model_boundaries": {
+        "body": "continuous 26-state articulated-body RK4",
+        "retained_projectiles": "exact sealed poses retained by explicit rigid keeper constraints; receiver reactions recomputed every force evaluation",
+        "capstan_axes": "two generalized output coordinates with Stage-5 J_eq",
+        "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown",
+        "ground_driver": "bounded external contact force, not prescribed motion",
+        "wall": "unilateral finite-stiffness finite-damping normal pad with finite patch"
+      }
+    }
+  },
+  "events": {
+    "nominal_supported_transition": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "low_tension_settled",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "state_brace_to_ground_transfer",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "brace_load_zero_ground_support_and_low_tension_verified",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "state_force_driven_ground_approach",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "compliant_wall_contact_confirmed",
+        "elapsed_i2_2b_s": 39.515
+      },
+      {
+        "event": "state_ground_to_cable_wall_load_transfer",
+        "elapsed_i2_2b_s": 39.515
+      },
+      {
+        "event": "full_vertical_cable_load_and_wall_contact_settled",
+        "elapsed_i2_2b_s": 47.230000000000004
+      },
+      {
+        "event": "state_supported_brake_hold",
+        "elapsed_i2_2b_s": 47.230000000000004
+      }
+    ],
+    "support_feedback_loss": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "fault_support_feedback_loss",
+        "elapsed_i2_2b_s": 2.0
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 3.0
+      }
+    ],
+    "right_encoder_stuck": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "low_tension_settled",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "state_brace_to_ground_transfer",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "brace_load_zero_ground_support_and_low_tension_verified",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "state_force_driven_ground_approach",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "fault_right_encoder_disagreement",
+        "elapsed_i2_2b_s": 14.13
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 15.13
+      }
+    ],
+    "right_keeper_feedback_loss": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "fault_right_keeper_feedback_loss",
+        "elapsed_i2_2b_s": 10.0
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 11.0
+      }
+    ],
+    "wall_contact_sensor_stuck_low": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "low_tension_settled",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "state_brace_to_ground_transfer",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "brace_load_zero_ground_support_and_low_tension_verified",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "state_force_driven_ground_approach",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "fault_wall_contact_sensor_disagreement",
+        "elapsed_i2_2b_s": 39.32
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 40.32
+      }
+    ],
+    "remote_heartbeat_loss": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "fault_remote_timeout",
+        "elapsed_i2_2b_s": 9.25
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 10.25
+      }
+    ],
+    "excessive_motion_command": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "fault_command_range_rejected",
+        "elapsed_i2_2b_s": 1.0
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 2.0
+      }
+    ],
+    "right_tension_bias_low": [
+      {
+        "event": "sealed_i2_1_checkpoint_imported_field_exact",
+        "elapsed_i2_2b_s": 0.0,
+        "absolute_time_s": 8.335200000003564
+      },
+      {
+        "event": "brace_support_and_both_holding_brakes_verified",
+        "elapsed_i2_2b_s": 0.0
+      },
+      {
+        "event": "state_brake_release_clutch_retained",
+        "elapsed_i2_2b_s": 0.25
+      },
+      {
+        "event": "state_controlled_proof_tension_reduction",
+        "elapsed_i2_2b_s": 0.6
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.1950000000000003
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.34
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.35
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.73
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.88
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 3.895
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 3.91
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.125
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.325
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.675
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.69
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 4.73
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 4.8500000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.08
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.095
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.115
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.13
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.1450000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.16
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.195
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.21
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.24
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.26
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.275
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.295
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.3100000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.33
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.345
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.365
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.38
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.455
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.47
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.485
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.515
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.53
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.545
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.5600000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.575
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.59
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.605
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.62
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.635
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.65
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.67
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.6850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.705
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.72
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.775
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.79
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.825
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.845
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.86
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.885
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.9
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.925
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.94
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 5.965
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 5.98
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.0200000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.140000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.155
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.1850000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.2
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.23
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.245
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.28
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.29
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.355
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.37
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.3950000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.41
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.4350000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.445
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5200000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.535
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.5600000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.575
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.6000000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.61
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.7
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.715
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.74
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.755
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.785
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.795
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.905
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.92
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.945
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 6.96
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 6.995
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.17
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.1850000000000005
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.215
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.23
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.485
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.765000000000001
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.78
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 7.8100000000000005
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 7.82
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.05
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.065
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.095
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.105
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.425
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.44
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 8.47
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 8.48
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.055
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.07
+      },
+      {
+        "event": "low_tension_capture_released_for_correction",
+        "elapsed_i2_2b_s": 9.105
+      },
+      {
+        "event": "low_tension_brake_capture",
+        "elapsed_i2_2b_s": 9.115
+      },
+      {
+        "event": "low_tension_settled",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "state_brace_to_ground_transfer",
+        "elapsed_i2_2b_s": 10.635
+      },
+      {
+        "event": "brace_load_zero_ground_support_and_low_tension_verified",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "state_force_driven_ground_approach",
+        "elapsed_i2_2b_s": 13.63
+      },
+      {
+        "event": "fault_line_tension_mismatch",
+        "elapsed_i2_2b_s": 21.56
+      },
+      {
+        "event": "coordinated_fault_stop_observation_complete",
+        "elapsed_i2_2b_s": 22.56
+      }
+    ]
+  },
+  "convergence": {
+    "final_position_difference_m": 2.3513538237105982e-08,
+    "peak_tension_difference_n": 0.1296254116007276,
+    "absolute_wall_contact_event_time_difference_s": 0.48499999999999943,
+    "approach_start_event_time_difference_s": 0.4850000000000012,
+    "wall_contact_event_time_difference_s": 3.552713678800501e-15
+  },
+  "acceptance": {
+    "sealed_state_import_is_field_exact": true,
+    "nominal_reaches_supported_brake_hold": true,
+    "no_support_release_or_unsupported_ascent": true,
+    "body_motion_is_force_driven_not_prescribed": true,
+    "clutches_remain_verified_locked": true,
+    "cable_transport_and_endpoint_pairs_close": true,
+    "multibody_joint_closure_stays_bounded": true,
+    "final_body_is_at_wall_and_settled": true,
+    "tension_control_stays_inside_dynamic_gates": true,
+    "ground_and_wall_contacts_stay_inside_declared_gates": true,
+    "receiver_retention_survives_transition": true,
+    "drive_current_speed_and_limiter_stay_nominal": true,
+    "momentum_and_energy_ledgers_are_bounded": true,
+    "all_injected_faults_are_detected_and_coordinated_stopped": true,
+    "fault_cases_never_release_support": true,
+    "time_step_refinement_is_converged": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\integration_i2_supported_transition\\candidate_supported_transition_3d\\i2_2b_checkpoint.json"
+}

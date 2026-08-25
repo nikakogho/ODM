@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_08b_coupled_independent_dual_winch_3d",
+  "hardware_predictive": false,
+  "stage_08a_status": "approved_for_actuator_coupling",
+  "purpose": "Replace Stage 8A ideal cable-length commands with two independent Stage 5 winch axes and the I1 clutch, brake, pickup and fault sequencing while retaining the same 3D articulated body and cable endpoint state.",
+  "dependencies": {
+    "stage_08a_scenario": "scenarios/stage_08a_multibody_3d.json",
+    "stage_08a_summary": "results/stage_08a/candidate_mechanics_kernel/summary.json",
+    "stage_05_scenario": "scenarios/stage_05_controller_thermal.json",
+    "stage_05_summary": "results/stage_05/candidate_sampled_controller/summary.json",
+    "integration_i1_scenario": "scenarios/integration_i1_deployment_retraction.json",
+    "integration_i1_summary": "results/integration_i1/candidate_continuous_handoff/summary.json",
+    "stage_08a_centered_case": "planar_centered_stage07_reduction",
+    "stage_08a_forward_case": "right_pickup_forward_0_12m",
+    "stage_08a_backward_case": "right_pickup_backward_0_12m_mirror"
+  },
+  "coupling": {
+    "target_position_gain": {"value": 0.8, "unit": "per_s", "confidence": "D"},
+    "target_position_tolerance": {"value": 0.008, "unit": "m", "confidence": "D"},
+    "target_speed_tolerance": {"value": 0.012, "unit": "m_per_s", "confidence": "D"},
+    "settled_hold_time": {"value": 0.20, "unit": "s", "confidence": "D"},
+    "coordinated_fault_stop": true,
+    "note": "Positive capstan surface speed retrieves rope. Each cable rest length equals its initial Stage 8A static rest length minus that axis actual rope transport. No operational case receives an ideal rest-length override."
+  },
+  "runtime_sequence": {
+    "clutch_request_time": {"value": 0.10, "unit": "s", "confidence": "D"},
+    "payout_brake_release_time": {"value": 0.20, "unit": "s", "confidence": "D"},
+    "holding_brake_release_time": {"value": 0.25, "unit": "s", "confidence": "D"},
+    "motion_start_time": {"value": 0.35, "unit": "s", "confidence": "D"},
+    "duration": {"value": 8.0, "unit": "s", "confidence": "D"}
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.0005, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "body_integrator": "fixed-step classical RK4 with actuator states held over each mechanical substep",
+    "actuator_integrator": "semi-implicit fixed-step update",
+    "controller": "zero-order hold at Stage 5 200 Hz"
+  },
+  "cases": {
+    "centered_nominal_coupled_lift": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "centered_yawed_30deg": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "world_yaw_rad": 0.5235987756,
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "right_pickup_forward_coupled": {
+      "mechanics_case": "right_pickup_forward_0_12m",
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "right_pickup_backward_coupled_mirror": {
+      "mechanics_case": "right_pickup_backward_0_12m_mirror",
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "right_remote_timeout": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "fault": "remote_loss",
+      "fault_side": "right",
+      "fault_time_s": 2.0,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "right_encoder_stuck": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "fault": "encoder_stuck",
+      "fault_side": "right",
+      "fault_time_s": 2.0,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": null
+    },
+    "right_preheated_motor": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 88.0,
+      "right_capstan_mu_override": null
+    },
+    "right_insufficient_traction_preflight": {
+      "mechanics_case": "planar_centered_stage07_reduction",
+      "fault": "none",
+      "fault_side": null,
+      "fault_time_s": null,
+      "right_motor_initial_temperature_degC": 25.0,
+      "right_capstan_mu_override": 0.08
+    }
+  },
+  "development_gates": {
+    "nominal_target_error_m": 0.025,
+    "coordinate_rotation_error_m": 0.0002,
+    "mirror_position_error_m": 0.005,
+    "mirror_rotation_error_rad": 0.005,
+    "maximum_joint_position_gap_m": 0.0003,
+    "maximum_joint_velocity_gap_m_per_s": 0.003,
+    "maximum_quaternion_norm_error": 0.00000001,
+    "maximum_harness_force_closure_N": 0.000001,
+    "maximum_harness_moment_closure_N_m": 0.000001,
+    "maximum_mechanical_energy_residual_J": 2.0,
+    "maximum_electrical_bus_power_residual_W": 1.0,
+    "maximum_time_step_final_com_difference_m": 0.003,
+    "maximum_time_step_peak_tension_difference_N": 12.0,
+    "maximum_fault_target_progress_m": 0.015
+  },
+  "handoff_geometry_decision": {
+    "i1_state_machine_reused": true,
+    "i1_absolute_paid_out_length_injected_into_stage_08a_geometry": false,
+    "reason": "I1 ends at an 8.836 m point-mass chord plus slack, while the current Stage 8A reduced-harness anchors produce about 4.4 m endpoint paths. Resetting one to the other would hide a geometry discontinuity. Exact A5-to-8B 3D line continuity remains an Integration I2 requirement."
+  },
+  "not_modeled": [
+    "exact motor ESC gearbox brake clutch limiter battery or sensor hardware maps",
+    "A5 launcher projectile target contact and the exact A3 to 3D harness path transformation",
+    "detailed harness straps body contact anatomical segments or independent fall arrest",
+    "cable mass sag bending guide contact storage spool dynamics or capstan thermal wear",
+    "chassis anchor wall structural compliance or failure",
+    "ground obstacle equipment or self contact"
+  ]
+}

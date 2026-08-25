@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_09b3_changed_geometry_supported_motion_3d",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "purpose": "Reconstruct, rather than field-exactly continue, the supported coupled 3D body/cable/winch state with the Stage 9B-2 physical pelvic-yoke cable eyes and explicit yoke mass distribution, then repeat the bounded supported ascent, numerical, sensitivity and fault checks.",
+  "dependencies": {
+    "stage_09b2_scenario": "scenarios/stage_09b2_static_yoke_hardware_3d.json",
+    "stage_09b2_model": "src/odm_sim/stage09b2_static_yoke_hardware_3d.py",
+    "stage_09b2_checkpoint": "results/stage_09b2/candidate_demountable_s355_yoke_static_hardware_3d/stage_09b2_checkpoint.json",
+    "baseline_motion_scenario": "scenarios/integration_i2_supported_ascent_3d.json",
+    "baseline_motion_model": "src/odm_sim/integration_i2_supported_ascent_3d.py",
+    "baseline_motion_checkpoint": "results/integration_i2_supported_ascent/candidate_short_supported_ascent_3d/i2_2c_checkpoint.json",
+    "baseline_motion_summary": "results/integration_i2_supported_ascent/candidate_short_supported_ascent_3d/summary.json"
+  },
+  "mass_accounting": {
+    "maximum_person_mass": {"value": 120.0, "unit": "kg", "source": "user_requirement"},
+    "total_carried_system_allowance": {"value": 40.0, "unit": "kg", "source": "existing_160kg_boundary"},
+    "person_lower_allocation": {"value": 58.0, "unit": "kg", "source": "stage_09a_mass_ledger"},
+    "person_upper_allocation": {"value": 62.0, "unit": "kg", "source": "stage_09a_mass_ledger"},
+    "carried_lower_allocation": {"value": 20.0, "unit": "kg", "source": "stage_09a_mass_ledger"},
+    "carried_upper_allocation": {"value": 20.0, "unit": "kg", "source": "stage_09a_mass_ledger"},
+    "yoke_mass_mode": "replace_equal_point_mass_at_old_lower_com_inside_existing_carried_lower_allocation",
+    "note": "The Stage 9B-2 yoke is part of, not additional to, the existing 40 kg equipment allowance. Total worst-case modeled mass therefore remains 160 kg. The replaced placeholder was mass at the old lower-body COM with zero separately resolved inertia; this assumption is explicit and provisional."
+  },
+  "mass_property_reduction": {
+    "tube_members": "uniform_slender_rods_from_stage09b2_member_centerlines",
+    "flanges_lugs_and_pins": "point_masses_at_their_stage09b2_interface_nodes",
+    "body_solver_tensor_mode": "retain_diagonal_terms_in_lower_body_axes_and_report_discarded_products_of_inertia",
+    "component_mass_tolerance": {"value": 1e-9, "unit": "kg", "source": "numerical_gate"}
+  },
+  "reconstruction": {
+    "source_pose": "sealed_i2_2b_pre_ascent_pose_used_by_the_baseline_i2_2c_motion",
+    "old_motion_use": "comparison_only_not_a_valid_continuation_state",
+    "pretension_mode": "solve_paid_length_from_EA_chord_and_equal_static_vertical_support_tension",
+    "supported_settle_duration": {"value": 4.0, "unit": "s", "source": "provisional_stage09b3_numerical_protocol"},
+    "supported_settle_time_step": {"value": 0.001, "unit": "s", "source": "inherits_baseline_physics_resolution"},
+    "infinitesimal_step": {"value": 0.0001, "unit": "s", "source": "stage09b3_numerical_protocol"},
+    "main_initial_verify_duration": {"value": 0.75, "unit": "s", "source": "provisional_stage09b3_numerical_protocol"},
+    "main_maximum_duration": {"value": 14.0, "unit": "s", "source": "provisional_stage09b3_numerical_protocol"}
+  },
+  "sensitivity_cases": {
+    "halfspan_350mm": {"halfspan_m": 0.350, "yoke_mass_scale": 1.0, "yoke_inertia_scale": 1.0},
+    "halfspan_360mm": {"halfspan_m": 0.360, "yoke_mass_scale": 1.0, "yoke_inertia_scale": 1.0},
+    "yoke_mass_minus_25pct": {"halfspan_m": 0.355, "yoke_mass_scale": 0.75, "yoke_inertia_scale": 0.75},
+    "yoke_mass_plus_25pct": {"halfspan_m": 0.355, "yoke_mass_scale": 1.25, "yoke_inertia_scale": 1.25},
+    "yoke_inertia_plus_50pct": {"halfspan_m": 0.355, "yoke_mass_scale": 1.0, "yoke_inertia_scale": 1.50}
+  },
+  "development_gates": {
+    "maximum_dependency_import_error": 1e-12,
+    "required_total_mass_kg": 160.0,
+    "maximum_mass_ledger_error_kg": 1e-9,
+    "maximum_yoke_mass_fraction_of_lower_carried_allowance": 1.0,
+    "required_nominal_halfspan_m": 0.355,
+    "maximum_cable_eye_local_reconstruction_error_m": 1e-10,
+    "maximum_discarded_product_inertia_ratio": 0.10,
+    "maximum_infinitesimal_full_vs_two_half_step_difference": 1e-8,
+    "maximum_settle_com_displacement_m": 0.060,
+    "maximum_settle_final_com_speed_m_per_s": 0.005,
+    "maximum_settle_final_angular_speed_rad_per_s": 0.010,
+    "maximum_settle_joint_position_gap_m": 0.001,
+    "maximum_nominal_peak_tension_change_fraction_from_baseline": 0.25,
+    "maximum_nominal_peak_current_change_fraction_from_baseline": 0.35,
+    "maximum_nominal_height_overshoot_m": 0.075,
+    "maximum_dynamic_tension_fraction_of_stage09b2_development_envelope": 1.0,
+    "required_fault_case_count": 7,
+    "required_sensitivity_case_count": 5
+  },
+  "forbidden": [
+    "field-exact continuation of the old motion across the changed connector geometry",
+    "restoring the rejected virtual 55/45 upper/lower connector",
+    "adding the yoke mass on top of the existing 40 kg carried-system allowance",
+    "ground reacquisition, wall-support release or prescribed body position",
+    "hardware prediction, build authorization or human-safety conclusion"
+  ],
+  "not_modeled": [
+    "independent yoke rigid-body degrees of freedom or joint compliance relative to the pelvis",
+    "dynamic strap stretch, sliding, hysteresis, route migration or soft-tissue motion",
+    "full off-diagonal yoke inertia in the present diagonal-inertia body kernel",
+    "distributed cable mass, sag, waves, bending, whip, guides or termination compliance",
+    "nonlinear yoke joints, bolt preload, weld hot spots, fatigue life or impact damage",
+    "measured motor, gearbox, brake, clutch, limiter, harness or body parameters",
+    "support release, free ascent, falls, injury criteria or real-world human use"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_09a_parameterized_human_harness_geometry_3d",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "purpose": "Replace the opaque four-point reduced harness picture with an editable, provenance-tagged 3D human/harness geometry and prove its transforms, routes, symmetry and exact reduction to the sealed I2-2C load interface without adding motion or strap/contact mechanics.",
+  "dependencies": {
+    "i2_2c_scenario": "scenarios/integration_i2_supported_ascent_3d.json",
+    "i2_2c_model": "src/odm_sim/integration_i2_supported_ascent_3d.py",
+    "i2_2c_checkpoint": "results/integration_i2_supported_ascent/candidate_short_supported_ascent_3d/i2_2c_checkpoint.json"
+  },
+  "sources": {
+    "i2_2c_sealed_state": {
+      "type": "simulation_checkpoint",
+      "confidence": "D",
+      "reference": "simulation/results/integration_i2_supported_ascent/candidate_short_supported_ascent_3d/i2_2c_checkpoint.json",
+      "note": "Audited development state, not physical measurement."
+    },
+    "stage_08a_reduced_interface": {
+      "type": "inherited_model_boundary",
+      "confidence": "D",
+      "reference": "simulation/scenarios/stage_08a_multibody_3d.json#reduced_harness",
+      "note": "Normalized load nodes are chosen so the default geometry exactly reproduces the existing four reduced attachment coordinates."
+    },
+    "provisional_geometry_v1": {
+      "type": "provisional_design_input",
+      "confidence": "D",
+      "reference": "ODM Stage 9A placeholder geometry; replace with measured body and selected harness data",
+      "note": "Plausible visualization and software-development values only; no fit, comfort, injury or rating conclusion."
+    }
+  },
+  "coordinate_system": {
+    "x_axis": "person right/lateral",
+    "y_axis": "up/vertical",
+    "z_axis": "anterior/forward toward the current receiver wall",
+    "handedness": "right_handed",
+    "quaternion_order": "w_x_y_z",
+    "quaternion_maps": "local_to_parent"
+  },
+  "person_and_load_case": {
+    "person_mass": {"value": 120.0, "unit": "kg", "source": "provisional_geometry_v1"},
+    "carried_system_mass": {"value": 40.0, "unit": "kg", "source": "provisional_geometry_v1"},
+    "standing_height": {"value": 1.90, "unit": "m", "source": "provisional_geometry_v1"},
+    "shoulder_breadth": {"value": 0.50, "unit": "m", "source": "provisional_geometry_v1"},
+    "torso_depth": {"value": 0.32, "unit": "m", "source": "provisional_geometry_v1"},
+    "note": "The 120 kg person plus 40 kg carried-system allocation preserves the existing 160 kg dynamics case. Exact body segment data remains an input, not a code constant."
+  },
+  "mass_regions": {
+    "person_upper": {"parent_body": "upper_body", "mass": {"value": 62.0, "unit": "kg", "source": "provisional_geometry_v1"}},
+    "person_lower": {"parent_body": "lower_body", "mass": {"value": 58.0, "unit": "kg", "source": "provisional_geometry_v1"}},
+    "equipment_upper": {"parent_body": "upper_body", "mass": {"value": 20.0, "unit": "kg", "source": "provisional_geometry_v1"}},
+    "equipment_lower": {"parent_body": "lower_body", "mass": {"value": 20.0, "unit": "kg", "source": "provisional_geometry_v1"}}
+  },
+  "body_geometry_proxies": {
+    "torso": {"parent_body": "upper_body", "shape": "box", "center_local": {"value": [0.0, 0.05, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.30, 0.40, 0.16], "unit": "m", "source": "provisional_geometry_v1"}},
+    "head": {"parent_body": "upper_body", "shape": "ellipsoid", "center_local": {"value": [0.0, 0.59, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.115, 0.14, 0.11], "unit": "m", "source": "provisional_geometry_v1"}},
+    "left_arm": {"parent_body": "upper_body", "shape": "capsule_proxy", "center_local": {"value": [-0.40, 0.05, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.10, 0.36, 0.10], "unit": "m", "source": "provisional_geometry_v1"}},
+    "right_arm": {"parent_body": "upper_body", "shape": "capsule_proxy", "center_local": {"value": [0.40, 0.05, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.10, 0.36, 0.10], "unit": "m", "source": "provisional_geometry_v1"}},
+    "pelvis": {"parent_body": "lower_body", "shape": "box", "center_local": {"value": [0.0, 0.18, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.23, 0.18, 0.15], "unit": "m", "source": "provisional_geometry_v1"}},
+    "left_leg": {"parent_body": "lower_body", "shape": "capsule_proxy", "center_local": {"value": [-0.11, -0.38, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.09, 0.55, 0.10], "unit": "m", "source": "provisional_geometry_v1"}},
+    "right_leg": {"parent_body": "lower_body", "shape": "capsule_proxy", "center_local": {"value": [0.11, -0.38, 0.0], "unit": "m", "source": "provisional_geometry_v1"}, "half_dimensions": {"value": [0.09, 0.55, 0.10], "unit": "m", "source": "provisional_geometry_v1"}}
+  },
+  "harness_frames": {
+    "torso_harness": {
+      "parent_body": "upper_body",
+      "origin_parent_local": {"value": [0.0, 0.05, 0.0], "unit": "m", "source": "provisional_geometry_v1"},
+      "orientation_parent_local": {"value": [1.0, 0.0, 0.0, 0.0], "unit": "quaternion", "source": "provisional_geometry_v1"},
+      "fit_half_dimensions": {"value": [0.30, 0.40, 0.16], "unit": "m", "source": "provisional_geometry_v1"}
+    },
+    "pelvis_harness": {
+      "parent_body": "lower_body",
+      "origin_parent_local": {"value": [0.0, 0.18, 0.0], "unit": "m", "source": "provisional_geometry_v1"},
+      "orientation_parent_local": {"value": [1.0, 0.0, 0.0, 0.0], "unit": "quaternion", "source": "provisional_geometry_v1"},
+      "fit_half_dimensions": {"value": [0.23, 0.18, 0.15], "unit": "m", "source": "provisional_geometry_v1"}
+    }
+  },
+  "harness_nodes": {
+    "sternal": {"frame": "torso_harness", "normalized_position": {"value": [0.0, 0.20, 1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "dorsal": {"frame": "torso_harness", "normalized_position": {"value": [0.0, 0.20, -1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_shoulder": {"frame": "torso_harness", "normalized_position": {"value": [-0.80, 0.82, 0.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "right_shoulder": {"frame": "torso_harness", "normalized_position": {"value": [0.80, 0.82, 0.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "chest_front_left": {"frame": "torso_harness", "normalized_position": {"value": [-0.73, 0.18, 1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "chest_front_right": {"frame": "torso_harness", "normalized_position": {"value": [0.73, 0.18, 1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "chest_back_left": {"frame": "torso_harness", "normalized_position": {"value": [-0.73, 0.18, -1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "chest_back_right": {"frame": "torso_harness", "normalized_position": {"value": [0.73, 0.18, -1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_upper_load": {"frame": "torso_harness", "normalized_position": {"value": [-0.60, -0.50, 0.0], "unit": "ratio", "source": "stage_08a_reduced_interface"}},
+    "right_upper_load": {"frame": "torso_harness", "normalized_position": {"value": [0.60, -0.50, 0.0], "unit": "ratio", "source": "stage_08a_reduced_interface"}},
+    "waist_front_left": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.91, 0.20, 1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "waist_front_right": {"frame": "pelvis_harness", "normalized_position": {"value": [0.91, 0.20, 1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "waist_back_left": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.91, 0.20, -1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "waist_back_right": {"frame": "pelvis_harness", "normalized_position": {"value": [0.91, 0.20, -1.0], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_lower_load": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.6086956521739131, -0.16666666666666666, 0.0], "unit": "ratio", "source": "stage_08a_reduced_interface"}},
+    "right_lower_load": {"frame": "pelvis_harness", "normalized_position": {"value": [0.6086956521739131, -0.16666666666666666, 0.0], "unit": "ratio", "source": "stage_08a_reduced_interface"}},
+    "left_leg_front_outer": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.96, -0.82, 0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_leg_front_inner": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.20, -0.82, 0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_leg_back_inner": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.20, -0.82, -0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "left_leg_back_outer": {"frame": "pelvis_harness", "normalized_position": {"value": [-0.96, -0.82, -0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "right_leg_front_inner": {"frame": "pelvis_harness", "normalized_position": {"value": [0.20, -0.82, 0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "right_leg_front_outer": {"frame": "pelvis_harness", "normalized_position": {"value": [0.96, -0.82, 0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "right_leg_back_outer": {"frame": "pelvis_harness", "normalized_position": {"value": [0.96, -0.82, -0.80], "unit": "ratio", "source": "provisional_geometry_v1"}},
+    "right_leg_back_inner": {"frame": "pelvis_harness", "normalized_position": {"value": [0.20, -0.82, -0.80], "unit": "ratio", "source": "provisional_geometry_v1"}}
+  },
+  "derived_nodes": {
+    "left_connector": {"type": "weighted_centroid", "upper_node": "left_upper_load", "lower_node": "left_lower_load"},
+    "right_connector": {"type": "weighted_centroid", "upper_node": "right_upper_load", "lower_node": "right_lower_load"}
+  },
+  "load_paths": {
+    "left": {"connector_node": "left_connector", "upper_node": "left_upper_load", "lower_node": "left_lower_load", "upper_force_fraction": {"value": 0.55, "unit": "ratio", "source": "stage_08a_reduced_interface"}},
+    "right": {"connector_node": "right_connector", "upper_node": "right_upper_load", "lower_node": "right_lower_load", "upper_force_fraction": {"value": 0.55, "unit": "ratio", "source": "stage_08a_reduced_interface"}}
+  },
+  "routes": {
+    "chest_loop": {"category": "chest_loop", "closed": true, "nodes": ["chest_front_left", "chest_front_right", "chest_back_right", "chest_back_left"]},
+    "waist_belt": {"category": "waist_loop", "closed": true, "nodes": ["waist_front_left", "waist_front_right", "waist_back_right", "waist_back_left"]},
+    "left_leg_loop": {"category": "leg_loop", "closed": true, "nodes": ["left_leg_front_outer", "left_leg_front_inner", "left_leg_back_inner", "left_leg_back_outer"]},
+    "right_leg_loop": {"category": "leg_loop", "closed": true, "nodes": ["right_leg_front_inner", "right_leg_front_outer", "right_leg_back_outer", "right_leg_back_inner"]},
+    "left_shoulder_strap": {"category": "shoulder_strap", "closed": false, "nodes": ["chest_front_left", "left_shoulder", "chest_back_left"]},
+    "right_shoulder_strap": {"category": "shoulder_strap", "closed": false, "nodes": ["chest_front_right", "right_shoulder", "chest_back_right"]},
+    "sternal_to_dorsal_route": {"category": "torso_bridge", "closed": false, "nodes": ["sternal", "left_shoulder", "dorsal", "right_shoulder", "sternal"]},
+    "left_load_bridle": {"category": "load_bridle", "closed": false, "nodes": ["left_upper_load", "left_connector", "left_lower_load"]},
+    "right_load_bridle": {"category": "load_bridle", "closed": false, "nodes": ["right_upper_load", "right_connector", "right_lower_load"]}
+  },
+  "mirror_node_pairs": {
+    "left_shoulder": "right_shoulder",
+    "chest_front_left": "chest_front_right",
+    "chest_back_left": "chest_back_right",
+    "left_upper_load": "right_upper_load",
+    "waist_front_left": "waist_front_right",
+    "waist_back_left": "waist_back_right",
+    "left_lower_load": "right_lower_load",
+    "left_leg_front_outer": "right_leg_front_outer",
+    "left_leg_front_inner": "right_leg_front_inner",
+    "left_leg_back_inner": "right_leg_back_inner",
+    "left_leg_back_outer": "right_leg_back_outer",
+    "left_connector": "right_connector"
+  },
+  "required_landmarks": ["sternal", "dorsal", "left_shoulder", "right_shoulder", "waist_front_left", "waist_front_right", "left_leg_front_outer", "right_leg_front_outer"],
+  "required_route_categories": ["chest_loop", "waist_loop", "leg_loop", "shoulder_strap", "load_bridle"],
+  "sensitivity_cases": {
+    "compact_fit_90pct": {"torso_scale": [0.90, 0.90, 0.90], "pelvis_scale": [0.90, 0.90, 0.90]},
+    "large_fit_110pct": {"torso_scale": [1.10, 1.10, 1.10], "pelvis_scale": [1.10, 1.10, 1.10]},
+    "harness_shift_forward_50mm": {"torso_origin_shift_m": [0.0, 0.0, 0.05], "pelvis_origin_shift_m": [0.0, 0.0, 0.05]},
+    "harness_shift_right_50mm": {"torso_origin_shift_m": [0.05, 0.0, 0.0], "pelvis_origin_shift_m": [0.05, 0.0, 0.0]}
+  },
+  "development_gates": {
+    "maximum_checkpoint_import_error": 1e-12,
+    "maximum_transform_roundtrip_error_m": 1e-12,
+    "maximum_mirror_error_m": 1e-12,
+    "maximum_reduced_connector_error_m": 1e-12,
+    "maximum_force_closure_n": 1e-9,
+    "maximum_moment_closure_n_m": 1e-9,
+    "maximum_rigid_transform_length_error_m": 1e-12,
+    "maximum_rigid_transform_force_error_n": 1e-9,
+    "maximum_rigid_transform_moment_error_n_m": 1e-9,
+    "minimum_route_segment_length_m": 0.01,
+    "minimum_dimension_response_m": 0.001,
+    "maximum_mass_total_error_kg": 1e-12
+  },
+  "not_modeled": [
+    "strap stiffness damping tension redistribution sliding friction or one-way adjusters",
+    "body or clothing contact pressure comfort injury or anatomy-based acceptance criteria",
+    "independent head arm leg dynamics; the visible proxies remain attached to the existing upper/lower rigid bodies",
+    "connector dimensions rotations clearances hardware strength or certification",
+    "distributed cable mass sag bending guide contact or winding",
+    "physical motion; the exact I2-2C body cable drive battery and thermal state is not advanced"
+  ]
+}

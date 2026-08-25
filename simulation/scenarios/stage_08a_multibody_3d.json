@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_08a_constrained_two_body_dual_cable_3d",
+  "hardware_predictive": false,
+  "stage_07_status": "approved_for_3d_development_after_audit",
+  "purpose": "Lift the audited Stage 7 two-body and reduced-harness mechanics into three dimensions with two rigid bodies, a stabilized exact ball-joint constraint, quaternion orientations, unilateral cables, independent length commands and explicit 3D momentum, energy and constraint ledgers.",
+  "dependencies": {
+    "stage_07_scenario": "scenarios/stage_07_articulated_body_2d.json",
+    "stage_07_summary": "results/stage_07/candidate_audited_harness/summary.json",
+    "stage_07_centered_case": "centered_harness_vertical_lift",
+    "stage_07_shifted_case": "pickup_shift_right_0_12m"
+  },
+  "coordinate_system": {
+    "x_axis": "right/lateral",
+    "y_axis": "up/vertical",
+    "z_axis": "forward/out_of_front_view_plane",
+    "handedness": "right_handed",
+    "quaternion_order": "w_x_y_z",
+    "quaternion_maps": "body_local_to_world"
+  },
+  "body": {
+    "lower_mass": {"value": 78.0, "unit": "kg", "confidence": "D"},
+    "upper_mass": {"value": 82.0, "unit": "kg", "confidence": "D"},
+    "lower_principal_inertia": {"value": [6.0, 10.5, 10.5], "unit": "kg_m2", "confidence": "D"},
+    "upper_principal_inertia": {"value": [5.0, 8.0, 8.0], "unit": "kg_m2", "confidence": "D"},
+    "lower_com_to_joint_local": {"value": [0.0, 0.32, 0.0], "unit": "m", "confidence": "D"},
+    "joint_to_upper_com_local": {"value": [0.0, 0.28, 0.0], "unit": "m", "confidence": "D"},
+    "initial_whole_body_com": {"value": [0.0, 0.0, 0.0], "unit": "m", "confidence": "D"},
+    "initial_whole_body_velocity": {"value": [0.0, 0.0, 0.0], "unit": "m_per_s", "confidence": "D"}
+  },
+  "ball_joint": {
+    "relative_rotation_stiffness_local": {"value": [300.0, 300.0, 450.0], "unit": "N_m_per_rad", "confidence": "D"},
+    "relative_rotation_damping_local": {"value": [60.0, 60.0, 90.0], "unit": "N_m_s_per_rad", "confidence": "D"},
+    "relative_soft_limit_local": {"value": [0.3490658504, 0.3490658504, 0.3490658504], "unit": "rad", "confidence": "D"},
+    "limit_stiffness_local": {"value": [2500.0, 2500.0, 2500.0], "unit": "N_m_per_rad", "confidence": "D"},
+    "limit_damping_local": {"value": [120.0, 120.0, 120.0], "unit": "N_m_s_per_rad", "confidence": "D"},
+    "baumgarte_natural_frequency": {"value": 18.0, "unit": "rad_per_s", "confidence": "D"},
+    "baumgarte_damping_ratio": {"value": 1.0, "unit": "ratio", "confidence": "D"},
+    "note": "The translational joint is enforced at acceleration level with Baumgarte drift control. Rotational laws are provisional sensitivity inputs, not anatomical limits."
+  },
+  "reduced_harness": {
+    "upper_load_fraction": {"value": 0.55, "unit": "ratio", "confidence": "D"},
+    "left_upper_attachment_local": {"value": [-0.18, -0.15, 0.0], "unit": "m", "confidence": "D"},
+    "right_upper_attachment_local": {"value": [0.18, -0.15, 0.0], "unit": "m", "confidence": "D"},
+    "left_lower_attachment_local": {"value": [-0.14, 0.15, 0.0], "unit": "m", "confidence": "D"},
+    "right_lower_attachment_local": {"value": [0.14, 0.15, 0.0], "unit": "m", "confidence": "D"}
+  },
+  "anchors_and_cables": {
+    "left_anchor_world": {"value": [-2.0, 4.0, 0.0], "unit": "m", "confidence": "D"},
+    "right_anchor_world": {"value": [2.0, 4.0, 0.0], "unit": "m", "confidence": "D"},
+    "axial_stiffness": {"value": 100000.0, "unit": "N_per_m", "confidence": "D"},
+    "axial_damping": {"value": 1200.0, "unit": "N_s_per_m", "confidence": "D"},
+    "maximum_commanded_reel_speed_each": {"value": 0.15, "unit": "m_per_s", "confidence": "D"},
+    "maximum_operational_tension_each": {"value": 3500.0, "unit": "N", "confidence": "D"},
+    "initial_hold_time": {"value": 0.5, "unit": "s", "confidence": "D"},
+    "settling_time_after_command": {"value": 3.0, "unit": "s", "confidence": "D"}
+  },
+  "environment_and_solver": {
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "linear_air_drag_each_body": {"value": 0.0, "unit": "N_s_per_m", "confidence": "D"},
+    "physics_time_step": {"value": 0.001, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.01, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 8.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "planar_centered_stage07_reduction": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0]
+    },
+    "planar_shift_right_stage07_reduction": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "left_pickup_shift_local_m": [0.12, 0.0, 0.0],
+      "right_pickup_shift_local_m": [0.12, 0.0, 0.0]
+    },
+    "symmetric_out_of_plane_anchor_pair": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "left_anchor_offset_world_m": [0.0, 0.0, -0.6],
+      "right_anchor_offset_world_m": [0.0, 0.0, 0.6]
+    },
+    "right_pickup_forward_0_12m": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "right_pickup_shift_local_m": [0.0, 0.0, 0.12],
+      "right_anchor_offset_world_m": [0.0, 0.0, 0.12]
+    },
+    "right_pickup_backward_0_12m_mirror": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "right_pickup_shift_local_m": [0.0, 0.0, -0.12],
+      "right_anchor_offset_world_m": [0.0, 0.0, -0.12]
+    },
+    "generic_noncoplanar_two_cable_equilibrium_rejected": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "right_pickup_shift_local_m": [0.0, 0.0, 0.12]
+    },
+    "planar_geometry_rotated_30deg_about_vertical": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "world_yaw_rad": 0.5235987756
+    },
+    "right_line_cut_3d": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5, 0.0],
+      "left_anchor_offset_world_m": [0.0, 0.0, -0.6],
+      "right_anchor_offset_world_m": [0.0, 0.0, 0.6],
+      "right_line_cut_time_s": 2.0
+    },
+    "free_fall_3d": {
+      "mode": "free_fall",
+      "initial_com_m": [0.0, 1.0, 0.2],
+      "initial_velocity_m_per_s": [1.5, 2.0, -0.4],
+      "duration_s": 0.5
+    },
+    "torque_free_principal_axis_spin": {
+      "mode": "torque_free",
+      "initial_com_m": [0.0, 1.0, 0.0],
+      "initial_common_angular_velocity_world_rad_per_s": [0.0, 0.0, 0.3],
+      "duration_s": 2.0,
+      "gravity_enabled": false
+    }
+  },
+  "development_gates": {
+    "stage07_centered_final_com_difference_m": 0.003,
+    "stage07_centered_peak_tension_difference_N": 8.0,
+    "stage07_shifted_final_com_difference_m": 0.01,
+    "stage07_shifted_peak_tension_difference_N": 20.0,
+    "maximum_joint_position_gap_m": 0.0002,
+    "maximum_joint_velocity_gap_m_per_s": 0.002,
+    "maximum_quaternion_norm_error": 0.00000001,
+    "maximum_harness_force_closure_N": 0.000001,
+    "maximum_harness_moment_closure_N_m": 0.000001,
+    "maximum_linear_momentum_residual_N_s": 0.1,
+    "maximum_angular_momentum_residual_N_m_s": 0.1,
+    "maximum_energy_residual_J": 0.5,
+    "free_fall_position_error_m": 0.00001,
+    "torque_free_angular_momentum_change_N_m_s": 0.001,
+    "mirror_position_difference_m": 0.002,
+    "mirror_rotation_difference_rad": 0.002,
+    "time_step_final_com_difference_m": 0.002,
+    "time_step_peak_tension_difference_N": 5.0
+  },
+  "not_modeled": [
+    "individual head arms legs or anatomical joint contact",
+    "exact harness webbing sliding friction pressure connector or fit",
+    "ground wall obstacle equipment or self contact",
+    "full Stage 5 motor ESC battery brake clutch limiter and thermal coupling; Stage 8A uses independent ideal line-length commands",
+    "A5 launch projectiles target contact or capture on the same 3D timeline",
+    "cable mass sag bending torsion guide contact or helical winding",
+    "anchor compliance structural capacity or wall failure",
+    "validated body inertia joint laws or biomechanical criteria"
+  ]
+}

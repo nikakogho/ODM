@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scenario_id": "anchor_a4_dual_command_interlocks_and_faults",
+  "hardware_predictive": false,
+  "purpose": "Put two independent launch channels, hand commands, heartbeat, arming, abort, recovery and rewind authorization around the approved A2/A3/I1 dynamics without granting a radio packet direct authority over launch or retraction.",
+  "dependencies": {
+    "anchor_a2_summary": "results/anchor_a2/candidate_reduced_tether/summary.json",
+    "anchor_a2_case": "nominal_33_5_degree",
+    "anchor_a3_summary": "results/anchor_a3/candidate_engineered_receiver/summary.json",
+    "anchor_a3_case": "nominal_engineered_receiver",
+    "integration_i1_scenario": "scenarios/integration_i1_deployment_retraction.json",
+    "integration_i1_case": "nominal_continuous_handoff"
+  },
+  "control": {
+    "controller_period": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.010, "unit": "s", "confidence": "D"},
+    "duration": {"value": 14.0, "unit": "s", "confidence": "D"},
+    "arm_stable_hold": {"value": 0.500, "unit": "s", "confidence": "D"},
+    "trigger_deliberate_hold": {"value": 0.100, "unit": "s", "confidence": "D"},
+    "launcher_actuation_delay": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "misfire_detection_timeout": {"value": 0.100, "unit": "s", "confidence": "D"},
+    "rewind_deliberate_hold": {"value": 0.200, "unit": "s", "confidence": "D"},
+    "remote_heartbeat_timeout": {"value": 0.100, "unit": "s", "confidence": "D"},
+    "failed_shot_output_stop_time": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "partial_launch_detection_after_force": {"value": 0.400, "unit": "s", "confidence": "D"},
+    "snag_detection_after_force": {"value": 0.250, "unit": "s", "confidence": "D"},
+    "premature_contact_after_force": {"value": 0.300, "unit": "s", "confidence": "D"}
+  },
+  "interlocks": {
+    "arm_requires": ["master_enable", "valid_heartbeat", "both_triggers_released", "both_launchers_loaded", "both_lines_staged", "both_drive_clutches_open", "both_drive_brakes_applied"],
+    "launch_requires": ["channel_armed", "deliberate_trigger_hold", "output_catch_brake_released", "clutch_open", "drive_brake_applied", "line_staged"],
+    "rewind_requires": ["both_receivers_qualified", "both_outputs_stopped", "both_paid_lengths_continuous", "both_keeper_states_valid", "valid_heartbeat", "deliberate_rewind_hold"],
+    "reset_requires": ["master_enable_removed", "trigger_released", "output_stopped", "physical_inspection_acknowledged", "projectile_reloaded", "line_restowed_and_length_verified"],
+    "note": "The owned VX1 may provide a command input in later hardware studies, but A4 does not credit one radio packet or one software boolean as the sole proof of a mechanical state."
+  },
+  "cases": {
+    "nominal_sequential_dual_capture": {
+      "left_outcome": "capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200]
+    },
+    "trigger_held_during_arm": {
+      "left_outcome": "capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.0, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200], "trigger_held_at_arm": true
+    },
+    "misfire_reset_retry_success": {
+      "left_outcome": "misfire_then_capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "reset_request_s": 2.500, "physical_reset_confirm_s": 3.000,
+      "rearm_time_s": 3.500, "retry_trigger_press_s": 4.000,
+      "rewind_request_times_s": [2.200, 5.100]
+    },
+    "partial_launch_recovery_required": {
+      "left_outcome": "partial_launch", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200], "reset_request_s": 2.500
+    },
+    "tether_snag_during_left_flight": {
+      "left_outcome": "snag", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200]
+    },
+    "premature_contact_left": {
+      "left_outcome": "premature_contact", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200]
+    },
+    "left_contacts_but_does_not_capture": {
+      "left_outcome": "no_capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200]
+    },
+    "accidental_rewind_during_flight": {
+      "left_outcome": "capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [1.300, 2.200]
+    },
+    "capture_switch_stuck_true": {
+      "left_outcome": "capture_sensor_stuck_true", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "rewind_request_times_s": [2.200]
+    },
+    "remote_loss_while_arming": {
+      "left_outcome": "capture", "right_outcome": "capture",
+      "left_trigger_press_s": 0.800, "right_trigger_press_s": 1.100,
+      "remote_loss_s": 0.250, "rewind_request_times_s": [2.200]
+    }
+  },
+  "not_modeled": [
+    "actual hand-controller electrical schematic enclosure ergonomics or communication protocol",
+    "independent left/right A1-A3 continuous mechanics beyond replaying verified event durations and outcome classes",
+    "human reaction time distribution accidental-button probability or cybersecurity",
+    "3D launcher pose recoil moments body articulation harness routing or off-axis attachment",
+    "physical reset procedure details or proof that a failed line is safe to approach",
+    "real receiver wall projectile launcher brake sensor or battery data"
+  ]
+}

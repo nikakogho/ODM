@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_04c_event_driven_traction_dynamics",
+  "hardware_predictive": false,
+  "purpose": "Resolve the first dynamic launch-disconnect-to-retraction subsystem with explicit clutch, brake, torque limiter, capstan slip, elastic slack line, and storage-tail states.",
+  "requirements": {
+    "moving_mass": {"value": 160.0, "unit": "kg", "confidence": "D"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"}
+  },
+  "line": {
+    "component": "../components/cable_d12_5mm_candidate.json",
+    "initial_slack": {"value": 0.030, "unit": "m", "confidence": "D"}
+  },
+  "capstan": {
+    "effective_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "loaded_wraps": {"value": 6.0, "unit": "turn", "confidence": "D"},
+    "tail_tension_target": {"value": 40.0, "unit": "N", "confidence": "D"},
+    "tail_tension_time_constant": {"value": 0.050, "unit": "s", "confidence": "D"}
+  },
+  "drive": {
+    "motor": "owned Flipsky 63100 140KV",
+    "gearbox": "Neugart PLE-class 16:1 screen; exact order code and adapter open",
+    "gearbox_ratio": {"value": 16.0, "unit": "ratio", "confidence": "A"},
+    "gearbox_efficiency": {"value": 0.92, "unit": "ratio", "confidence": "A"},
+    "gearbox_continuous_output_torque": {"value": 102.0, "unit": "N_m", "confidence": "C"},
+    "gearbox_max_output_torque": {"value": 192.0, "unit": "N_m", "confidence": "C"},
+    "combined_output_referred_inertia": {"value": 0.33, "unit": "kg_m2", "confidence": "D"},
+    "motor_torque_constant": {"value": 0.072, "unit": "N_m_per_A", "confidence": "B"},
+    "motor_no_load_current": {"value": 1.5, "unit": "A", "confidence": "B"},
+    "motor_current_limit": {"value": 100.0, "unit": "A", "confidence": "B"}
+  },
+  "clutch": {
+    "identity": "Mönninghoff Type 556 M1 size 23 bistable tooth-clutch class",
+    "rated_torque": {"value": 250.0, "unit": "N_m", "confidence": "A"},
+    "required_torque_safety_factor": {"value": 1.5, "unit": "ratio", "confidence": "A"},
+    "engagement_relative_speed_limit": {"value": 0.50, "unit": "rad_per_s", "confidence": "D"}
+  },
+  "brake": {
+    "identity": "Mayr ROBA-servostop Classic 9.8 N m class on gearbox input shaft downstream of torque limiter",
+    "rated_input_shaft_torque": {"value": 9.8, "unit": "N_m", "confidence": "A"},
+    "release_duration": {"value": 0.10, "unit": "s", "confidence": "D"},
+    "fault_detection_to_application_delay": {"value": 0.060, "unit": "s", "confidence": "D"},
+    "application_duration": {"value": 0.050, "unit": "s", "confidence": "D"}
+  },
+  "torque_limiter": {
+    "identity": "Mayr EAS-compact size 01 class, load-disconnecting, switch monitored",
+    "input_shaft_trip_setting": {"value": 6.5, "unit": "N_m", "confidence": "C"},
+    "trip_delay": {"value": 0.010, "unit": "s", "confidence": "D"}
+  },
+  "storage": {
+    "identity": "separate low-tension level-wind take-up spool",
+    "core_radius": {"value": 0.020, "unit": "m", "confidence": "D"},
+    "usable_width": {"value": 0.080, "unit": "m", "confidence": "D"},
+    "packing_factor": {"value": 0.85, "unit": "ratio", "confidence": "D"}
+  },
+  "sequence": {
+    "clutch_engage_request": {"value": 0.40, "unit": "s", "confidence": "D"},
+    "brake_release_start": {"value": 0.50, "unit": "s", "confidence": "D"},
+    "slack_pickup_start": {"value": 0.65, "unit": "s", "confidence": "D"},
+    "slack_pickup_speed": {"value": 0.080, "unit": "m_per_s", "confidence": "D"},
+    "ascent_speed": {"value": 0.20, "unit": "m_per_s", "confidence": "D"},
+    "ascent_transition_height": {"value": 0.010, "unit": "m", "confidence": "D"},
+    "line_speed_slew_rate": {"value": 0.50, "unit": "m_per_s2", "confidence": "D"},
+    "reduced_speed_gain": {"value": 10.0, "unit": "N_m_per_rad_per_s", "confidence": "D"}
+  },
+  "cases": {
+    "nominal_takeup_and_ascent": {
+      "friction_coefficient": {"value": 0.12, "unit": "ratio", "confidence": "D"},
+      "power_loss_time": null,
+      "snag_time": null
+    },
+    "low_friction_contamination": {
+      "friction_coefficient": {"value": 0.08, "unit": "ratio", "confidence": "D"},
+      "power_loss_time": null,
+      "snag_time": null
+    },
+    "power_loss_fail_safe_stop": {
+      "friction_coefficient": {"value": 0.12, "unit": "ratio", "confidence": "D"},
+      "power_loss_time": {"value": 3.00, "unit": "s", "confidence": "D"},
+      "snag_time": null
+    },
+    "snag_torque_limiter_trip": {
+      "friction_coefficient": {"value": 0.12, "unit": "ratio", "confidence": "D"},
+      "power_loss_time": null,
+      "snag_time": {"value": 3.00, "unit": "s", "confidence": "D"}
+    }
+  },
+  "solver": {
+    "duration": {"value": 5.0, "unit": "s", "confidence": "D"},
+    "base_time_step": {"value": 0.0002, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.002, "unit": "s", "confidence": "D"}
+  },
+  "unresolved_for_hardware_prediction": [
+    "measured_motor_shaft_variant_length_runout_key_or_D_geometry_and_mounting_face",
+    "gearbox_exact_order_code_motor_adapter_continuous_duty_efficiency_and_inertia",
+    "clutch_exact_order_code_engagement_window_switch_time_position_sensor_and_inertia",
+    "brake_exact_order_code_release_voltage_switch_time_wear_airgap_and_emergency_stop_energy",
+    "torque_limiter_exact_order_code_trip_tolerance_reset_behavior_and_switch_latency",
+    "line_force_extension_hysteresis_damping_bend_fatigue_and_termination_test_data",
+    "capstan_rope_specific_static_and_kinetic_traction_map_over_contamination_temperature_and_wear",
+    "storage_take_up_motor_control_level_wind_inertia_drag_and_fouling_data"
+  ]
+}

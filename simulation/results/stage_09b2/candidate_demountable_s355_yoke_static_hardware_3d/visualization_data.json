@@ -1,0 +1,807 @@
+{
+  "status": "PASS",
+  "simulation_only": true,
+  "geometry": {
+    "center_world_m": [
+      -9.999487413551543e-13,
+      1.6057819766803363,
+      7.542069447580697
+    ],
+    "orientation_world": [
+      0.9994213518247751,
+      0.034014137013004146,
+      9.54653174741026e-14,
+      -2.5257689478958895e-12
+    ],
+    "body_proxies": {
+      "torso": {
+        "parent_body": "upper_body",
+        "shape": "box",
+        "center_world_m": [
+          1.5530149963475104e-12,
+          2.0361481455977173,
+          7.6006172057576125
+        ],
+        "orientation_world": [
+          0.995905132794136,
+          0.09040446047786829,
+          1.7697558303444077e-15,
+          -3.2252739833934173e-12
+        ],
+        "half_dimensions_m": [
+          0.3,
+          0.4,
+          0.16
+        ]
+      },
+      "head": {
+        "parent_body": "upper_body",
+        "shape": "ellipsoid",
+        "center_world_m": [
+          5.022220057581415e-12,
+          2.567321341805479,
+          7.6978542132723975
+        ],
+        "orientation_world": [
+          0.995905132794136,
+          0.09040446047786829,
+          1.7697558303444077e-15,
+          -3.2252739833934173e-12
+        ],
+        "half_dimensions_m": [
+          0.115,
+          0.14,
+          0.11
+        ]
+      },
+      "left_arm": {
+        "parent_body": "upper_body",
+        "shape": "capsule_proxy",
+        "center_world_m": [
+          -0.399999999998447,
+          2.036148145600287,
+          7.600617205757847
+        ],
+        "orientation_world": [
+          0.995905132794136,
+          0.09040446047786829,
+          1.7697558303444077e-15,
+          -3.2252739833934173e-12
+        ],
+        "half_dimensions_m": [
+          0.1,
+          0.36,
+          0.1
+        ]
+      },
+      "right_arm": {
+        "parent_body": "upper_body",
+        "shape": "capsule_proxy",
+        "center_world_m": [
+          0.40000000000155306,
+          2.036148145595148,
+          7.600617205757378
+        ],
+        "orientation_world": [
+          0.995905132794136,
+          0.09040446047786829,
+          1.7697558303444077e-15,
+          -3.2252739833934173e-12
+        ],
+        "half_dimensions_m": [
+          0.1,
+          0.36,
+          0.1
+        ]
+      },
+      "pelvis": {
+        "parent_body": "lower_body",
+        "shape": "box",
+        "center_world_m": [
+          -1.274770047569107e-12,
+          1.5718662526954386,
+          7.531676142711623
+        ],
+        "orientation_world": [
+          0.9994213518247751,
+          0.034014137013004146,
+          9.54653174741026e-14,
+          -2.5257689478958895e-12
+        ],
+        "half_dimensions_m": [
+          0.23,
+          0.18,
+          0.15
+        ]
+      },
+      "left_leg": {
+        "parent_body": "lower_body",
+        "shape": "capsule_proxy",
+        "center_world_m": [
+          -0.11000000000410562,
+          1.0131620495947413,
+          7.49360235334161
+        ],
+        "orientation_world": [
+          0.9994213518247751,
+          0.034014137013004146,
+          9.54653174741026e-14,
+          -2.5257689478958895e-12
+        ],
+        "half_dimensions_m": [
+          0.09,
+          0.55,
+          0.1
+        ]
+      },
+      "right_leg": {
+        "parent_body": "lower_body",
+        "shape": "capsule_proxy",
+        "center_world_m": [
+          0.10999999999589438,
+          1.0131620495936322,
+          7.49360235334153
+        ],
+        "orientation_world": [
+          0.9994213518247751,
+          0.034014137013004146,
+          9.54653174741026e-14,
+          -2.5257689478958895e-12
+        ],
+        "half_dimensions_m": [
+          0.09,
+          0.55,
+          0.1
+        ]
+      }
+    },
+    "nodes_world_m": {
+      "left_cable_eye": [
+        -0.3550000000009999,
+        1.6057819766821262,
+        7.542069447580825
+      ],
+      "left_waist_front": [
+        -0.3550000000007453,
+        1.6488673895715142,
+        7.645237500756947
+      ],
+      "left_waist_back": [
+        -0.3550000000010018,
+        1.6125808676410642,
+        7.442300839884173
+      ],
+      "left_leg_front": [
+        -0.3550000000012498,
+        1.5456993363953933,
+        7.688322913646335
+      ],
+      "left_leg_back": [
+        -0.3550000000012555,
+        1.5660960092722072,
+        7.389017090556378
+      ],
+      "left_front_crossbar": [
+        -0.35500000000099546,
+        1.589804582928622,
+        7.7765256756679575
+      ],
+      "left_rear_crossbar": [
+        -0.35500000000100407,
+        1.6207395367917896,
+        7.32257851064819
+      ],
+      "right_cable_eye": [
+        0.35499999999900006,
+        1.6057819766785464,
+        7.542069447580568
+      ],
+      "right_waist_front": [
+        0.3549999999992547,
+        1.6488673895679344,
+        7.645237500756689
+      ],
+      "right_waist_back": [
+        0.3549999999989982,
+        1.6125808676374842,
+        7.442300839883916
+      ],
+      "right_leg_front": [
+        0.35499999999875015,
+        1.5456993363918134,
+        7.688322913646077
+      ],
+      "right_leg_back": [
+        0.3549999999987445,
+        1.5660960092686271,
+        7.389017090556121
+      ],
+      "right_front_crossbar": [
+        0.3549999999990045,
+        1.5898045829250422,
+        7.776525675667701
+      ],
+      "right_rear_crossbar": [
+        0.3549999999989959,
+        1.6207395367882098,
+        7.322578510647933
+      ]
+    },
+    "members": [
+      {
+        "name": "left_upper_depth",
+        "start": "left_waist_front",
+        "end": "left_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000007453,
+          1.6488673895715142,
+          7.645237500756947
+        ],
+        "end_world_m": [
+          -0.3550000000010018,
+          1.6125808676410642,
+          7.442300839884173
+        ]
+      },
+      {
+        "name": "left_lower_depth",
+        "start": "left_leg_front",
+        "end": "left_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000012498,
+          1.5456993363953933,
+          7.688322913646335
+        ],
+        "end_world_m": [
+          -0.3550000000012555,
+          1.5660960092722072,
+          7.389017090556378
+        ]
+      },
+      {
+        "name": "left_front_vertical",
+        "start": "left_waist_front",
+        "end": "left_leg_front",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000007453,
+          1.6488673895715142,
+          7.645237500756947
+        ],
+        "end_world_m": [
+          -0.3550000000012498,
+          1.5456993363953933,
+          7.688322913646335
+        ]
+      },
+      {
+        "name": "left_rear_vertical",
+        "start": "left_waist_back",
+        "end": "left_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000010018,
+          1.6125808676410642,
+          7.442300839884173
+        ],
+        "end_world_m": [
+          -0.3550000000012555,
+          1.5660960092722072,
+          7.389017090556378
+        ]
+      },
+      {
+        "name": "left_eye_to_front",
+        "start": "left_cable_eye",
+        "end": "left_waist_front",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000009999,
+          1.6057819766821262,
+          7.542069447580825
+        ],
+        "end_world_m": [
+          -0.3550000000007453,
+          1.6488673895715142,
+          7.645237500756947
+        ]
+      },
+      {
+        "name": "left_eye_to_back",
+        "start": "left_cable_eye",
+        "end": "left_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.3550000000009999,
+          1.6057819766821262,
+          7.542069447580825
+        ],
+        "end_world_m": [
+          -0.3550000000010018,
+          1.6125808676410642,
+          7.442300839884173
+        ]
+      },
+      {
+        "name": "left_rear_upper_link",
+        "start": "left_rear_crossbar",
+        "end": "left_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.35500000000100407,
+          1.6207395367917896,
+          7.32257851064819
+        ],
+        "end_world_m": [
+          -0.3550000000010018,
+          1.6125808676410642,
+          7.442300839884173
+        ]
+      },
+      {
+        "name": "left_rear_lower_link",
+        "start": "left_rear_crossbar",
+        "end": "left_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          -0.35500000000100407,
+          1.6207395367917896,
+          7.32257851064819
+        ],
+        "end_world_m": [
+          -0.3550000000012555,
+          1.5660960092722072,
+          7.389017090556378
+        ]
+      },
+      {
+        "name": "left_front_upper_link",
+        "start": "left_front_crossbar",
+        "end": "left_waist_front",
+        "connection": "welded",
+        "start_world_m": [
+          -0.35500000000099546,
+          1.589804582928622,
+          7.7765256756679575
+        ],
+        "end_world_m": [
+          -0.3550000000007453,
+          1.6488673895715142,
+          7.645237500756947
+        ]
+      },
+      {
+        "name": "left_front_lower_link",
+        "start": "left_front_crossbar",
+        "end": "left_leg_front",
+        "connection": "welded",
+        "start_world_m": [
+          -0.35500000000099546,
+          1.589804582928622,
+          7.7765256756679575
+        ],
+        "end_world_m": [
+          -0.3550000000012498,
+          1.5456993363953933,
+          7.688322913646335
+        ]
+      },
+      {
+        "name": "right_upper_depth",
+        "start": "right_waist_front",
+        "end": "right_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999992547,
+          1.6488673895679344,
+          7.645237500756689
+        ],
+        "end_world_m": [
+          0.3549999999989982,
+          1.6125808676374842,
+          7.442300839883916
+        ]
+      },
+      {
+        "name": "right_lower_depth",
+        "start": "right_leg_front",
+        "end": "right_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.35499999999875015,
+          1.5456993363918134,
+          7.688322913646077
+        ],
+        "end_world_m": [
+          0.3549999999987445,
+          1.5660960092686271,
+          7.389017090556121
+        ]
+      },
+      {
+        "name": "right_front_vertical",
+        "start": "right_waist_front",
+        "end": "right_leg_front",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999992547,
+          1.6488673895679344,
+          7.645237500756689
+        ],
+        "end_world_m": [
+          0.35499999999875015,
+          1.5456993363918134,
+          7.688322913646077
+        ]
+      },
+      {
+        "name": "right_rear_vertical",
+        "start": "right_waist_back",
+        "end": "right_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999989982,
+          1.6125808676374842,
+          7.442300839883916
+        ],
+        "end_world_m": [
+          0.3549999999987445,
+          1.5660960092686271,
+          7.389017090556121
+        ]
+      },
+      {
+        "name": "right_eye_to_front",
+        "start": "right_cable_eye",
+        "end": "right_waist_front",
+        "connection": "welded",
+        "start_world_m": [
+          0.35499999999900006,
+          1.6057819766785464,
+          7.542069447580568
+        ],
+        "end_world_m": [
+          0.3549999999992547,
+          1.6488673895679344,
+          7.645237500756689
+        ]
+      },
+      {
+        "name": "right_eye_to_back",
+        "start": "right_cable_eye",
+        "end": "right_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.35499999999900006,
+          1.6057819766785464,
+          7.542069447580568
+        ],
+        "end_world_m": [
+          0.3549999999989982,
+          1.6125808676374842,
+          7.442300839883916
+        ]
+      },
+      {
+        "name": "right_rear_upper_link",
+        "start": "right_rear_crossbar",
+        "end": "right_waist_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999989959,
+          1.6207395367882098,
+          7.322578510647933
+        ],
+        "end_world_m": [
+          0.3549999999989982,
+          1.6125808676374842,
+          7.442300839883916
+        ]
+      },
+      {
+        "name": "right_rear_lower_link",
+        "start": "right_rear_crossbar",
+        "end": "right_leg_back",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999989959,
+          1.6207395367882098,
+          7.322578510647933
+        ],
+        "end_world_m": [
+          0.3549999999987445,
+          1.5660960092686271,
+          7.389017090556121
+        ]
+      },
+      {
+        "name": "right_front_upper_link",
+        "start": "right_front_crossbar",
+        "end": "right_waist_front",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999990045,
+          1.5898045829250422,
+          7.776525675667701
+        ],
+        "end_world_m": [
+          0.3549999999992547,
+          1.6488673895679344,
+          7.645237500756689
+        ]
+      },
+      {
+        "name": "right_front_lower_link",
+        "start": "right_front_crossbar",
+        "end": "right_leg_front",
+        "connection": "welded",
+        "start_world_m": [
+          0.3549999999990045,
+          1.5898045829250422,
+          7.776525675667701
+        ],
+        "end_world_m": [
+          0.35499999999875015,
+          1.5456993363918134,
+          7.688322913646077
+        ]
+      },
+      {
+        "name": "front_crossbar",
+        "start": "left_front_crossbar",
+        "end": "right_front_crossbar",
+        "connection": "bolted_flange",
+        "start_world_m": [
+          -0.35500000000099546,
+          1.589804582928622,
+          7.7765256756679575
+        ],
+        "end_world_m": [
+          0.3549999999990045,
+          1.5898045829250422,
+          7.776525675667701
+        ]
+      },
+      {
+        "name": "rear_crossbar",
+        "start": "left_rear_crossbar",
+        "end": "right_rear_crossbar",
+        "connection": "bolted_flange",
+        "start_world_m": [
+          -0.35500000000100407,
+          1.6207395367917896,
+          7.32257851064819
+        ],
+        "end_world_m": [
+          0.3549999999989959,
+          1.6207395367882098,
+          7.322578510647933
+        ]
+      }
+    ]
+  },
+  "section": {
+    "area_m2": 0.00018400000000000008,
+    "iy_m4": 1.6345333333333334e-08,
+    "iz_m4": 1.6345333333333334e-08,
+    "j_m4": 2.4333999999999998e-08,
+    "outer_fiber_m": 0.0125,
+    "envelope_radius_m": 0.017677669529663688,
+    "young_pa": 210000000000.0,
+    "shear_pa": 80769230769.23077,
+    "density_kg_m3": 7850.0,
+    "mass_per_length_kg_m": 1.4444000000000006,
+    "flat_width_to_thickness": 9.500000000000002
+  },
+  "mass": {
+    "tube_length_m": 4.118146449850807,
+    "tube_mass_kg": 5.9482507321645075,
+    "flange_plate_mass_kg": 0.8206704,
+    "cable_lug_mass_kg": 0.2652672,
+    "webbing_lug_mass_kg": 1.2298752000000002,
+    "pin_mass_kg": 1.2729281043003724,
+    "estimated_modeled_hardware_mass_kg": 9.53699163646488
+  },
+  "nominal_member_results": {
+    "left_upper_depth": {
+      "yield_utilization": 0.0712331757543796,
+      "buckling_utilization": 0.0019277601650693503,
+      "maximum_von_mises_pa": 12643888.696402378
+    },
+    "left_lower_depth": {
+      "yield_utilization": 0.07045909329795544,
+      "buckling_utilization": 0.0022102538838114894,
+      "maximum_von_mises_pa": 12506489.06038709
+    },
+    "left_front_vertical": {
+      "yield_utilization": 0.06142445726546154,
+      "buckling_utilization": 0.00034258582943492354,
+      "maximum_von_mises_pa": 10902841.164619423
+    },
+    "left_rear_vertical": {
+      "yield_utilization": 0.051617218207992865,
+      "buckling_utilization": 0.00016344971014170065,
+      "maximum_von_mises_pa": 9162056.231918734
+    },
+    "left_eye_to_front": {
+      "yield_utilization": 0.11166623893062724,
+      "buckling_utilization": 0.00043791355081290517,
+      "maximum_von_mises_pa": 19820757.410186335
+    },
+    "left_eye_to_back": {
+      "yield_utilization": 0.10160434881227634,
+      "buckling_utilization": 0.0002113722006266409,
+      "maximum_von_mises_pa": 18034771.91417905
+    },
+    "left_rear_upper_link": {
+      "yield_utilization": 0.07359355688162784,
+      "buckling_utilization": 3.661111008660698e-06,
+      "maximum_von_mises_pa": 13062856.346488941
+    },
+    "left_rear_lower_link": {
+      "yield_utilization": 0.09511926289466129,
+      "buckling_utilization": 1.508690062792445e-08,
+      "maximum_von_mises_pa": 16883669.163802378
+    },
+    "left_front_upper_link": {
+      "yield_utilization": 0.07756067757669768,
+      "buckling_utilization": 1.0001141601762767e-05,
+      "maximum_von_mises_pa": 13767020.269863838
+    },
+    "left_front_lower_link": {
+      "yield_utilization": 0.09560746087237261,
+      "buckling_utilization": 2.4555041050497262e-05,
+      "maximum_von_mises_pa": 16970324.304846138
+    },
+    "right_upper_depth": {
+      "yield_utilization": 0.07123317575446682,
+      "buckling_utilization": 0.0019277601650681973,
+      "maximum_von_mises_pa": 12643888.69641786
+    },
+    "right_lower_depth": {
+      "yield_utilization": 0.07045909329795909,
+      "buckling_utilization": 0.0022102538838188303,
+      "maximum_von_mises_pa": 12506489.060387738
+    },
+    "right_front_vertical": {
+      "yield_utilization": 0.061424457265161984,
+      "buckling_utilization": 0.00034258582943533797,
+      "maximum_von_mises_pa": 10902841.164566252
+    },
+    "right_rear_vertical": {
+      "yield_utilization": 0.051617218207781174,
+      "buckling_utilization": 0.00016344971014220538,
+      "maximum_von_mises_pa": 9162056.231881158
+    },
+    "right_eye_to_front": {
+      "yield_utilization": 0.11166623893093706,
+      "buckling_utilization": 0.0004379135508127019,
+      "maximum_von_mises_pa": 19820757.41024133
+    },
+    "right_eye_to_back": {
+      "yield_utilization": 0.10160434881247499,
+      "buckling_utilization": 0.00021137220062662578,
+      "maximum_von_mises_pa": 18034771.91421431
+    },
+    "right_rear_upper_link": {
+      "yield_utilization": 0.07359355688136937,
+      "buckling_utilization": 3.661111009233496e-06,
+      "maximum_von_mises_pa": 13062856.346443063
+    },
+    "right_rear_lower_link": {
+      "yield_utilization": 0.09511926289489979,
+      "buckling_utilization": 1.5086900875632604e-08,
+      "maximum_von_mises_pa": 16883669.163844712
+    },
+    "right_front_upper_link": {
+      "yield_utilization": 0.0775606775761212,
+      "buckling_utilization": 1.0001141603538468e-05,
+      "maximum_von_mises_pa": 13767020.269761514
+    },
+    "right_front_lower_link": {
+      "yield_utilization": 0.09560746087338792,
+      "buckling_utilization": 2.4555041051385484e-05,
+      "maximum_von_mises_pa": 16970324.305026356
+    },
+    "front_crossbar": {
+      "yield_utilization": 0.08318119115010571,
+      "buckling_utilization": 0.012731413619247466,
+      "maximum_von_mises_pa": 14764661.429143764
+    },
+    "rear_crossbar": {
+      "yield_utilization": 0.09215656373795617,
+      "buckling_utilization": 0.014483770050944034,
+      "maximum_von_mises_pa": 16357790.063487219
+    }
+  },
+  "load_campaign": {
+    "case_count": 27,
+    "worst_case": {
+      "left_cable_multiplier": 1.2,
+      "right_cable_multiplier": 1.2,
+      "static_development_multiplier": 2.5,
+      "maximum_cable_load_n": 2422.8057912073173,
+      "maximum_webbing_load_n": 1744.2241687912433,
+      "maximum_member_yield_utilization": 0.33499871679280907,
+      "maximum_member_buckling_utilization": 0.04345131015283211,
+      "maximum_weld_utilization": 0.2660574989390312,
+      "maximum_flange_utilization": 0.05301086050977999,
+      "maximum_displacement_m": 0.0004558279679510447,
+      "external_force_residual_n": 8.50227551891591e-13,
+      "external_moment_residual_n_m": 1.537138960314901e-13,
+      "support_force_resultant_n": 1.0019987942829466e-11,
+      "support_moment_resultant_n_m": 1.6877932874586465e-11,
+      "governing_utilization": 0.33499871679280907
+    },
+    "maximum_member_yield_utilization": 0.33499871679280907,
+    "maximum_member_buckling_utilization": 0.04345131015283211,
+    "maximum_weld_utilization": 0.2660574989390312,
+    "maximum_flange_utilization": 0.05301086050977999,
+    "maximum_displacement_m": 0.0005278520326358232,
+    "maximum_cable_load_n": 2422.8057912073173,
+    "maximum_webbing_load_n": 1744.2241687912433,
+    "nominal_fatigue_utilization": 0.29731136115361945
+  },
+  "manufacturing_campaign": {
+    "case_count": 27,
+    "maximum_member_yield_utilization": 0.3776364166141904,
+    "maximum_member_buckling_utilization": 0.05028251511593119,
+    "maximum_weld_utilization": 0.30526397691220925,
+    "maximum_flange_utilization": 0.05301484752370926,
+    "maximum_displacement_m": 0.0005266460301300542,
+    "maximum_cable_interface_utilization": 0.18769738353338086,
+    "maximum_webbing_interface_utilization": 0.08804223638589817,
+    "minimum_cable_termination_capacity_margin": 4.952935164489695,
+    "minimum_webbing_termination_capacity_margin": 5.7332080239032885,
+    "minimum_pin_hole_clearance_m": 0.0002999999999999999,
+    "maximum_pin_hole_clearance_m": 0.000700000000000001
+  },
+  "clearance_campaign": {
+    "case_count": 27,
+    "minimum_member_body_clearance_m": 0.019905414609866758,
+    "minimum_interface_body_clearance_m": 0.0159999999998284
+  },
+  "assembly": {
+    "cable_pin_hole_clearance_range_m": [
+      0.0002999999999999999,
+      0.000700000000000001
+    ],
+    "webbing_bar_hole_clearance_range_m": [
+      0.00030000000000000165,
+      0.0006999999999999992
+    ],
+    "cable_each_side_assembly_clearance_m": 0.002,
+    "webbing_each_side_assembly_clearance_m": 0.0025000000000000022,
+    "flange_center_edge_ratio": 1.5882352941176472,
+    "flange_center_spacing_ratio": 4.588235294117647,
+    "flange_tool_radial_clearance_m": 0.009500000000000001,
+    "assembly_sequence": [
+      "attach the left and right side frames to the unoccupied harness interfaces",
+      "insert the rear crossbar flange bolts and captive locking hardware",
+      "insert the front crossbar flange bolts and captive locking hardware",
+      "fit the four webbing crossbars per side with no webbing twist and fit the cable-eye shoulder pins",
+      "perform independent fastener retention, pin capture, route-clearance and symmetry inspections"
+    ]
+  },
+  "acceptance": {
+    "sealed_stage09b1_dependency_is_fresh_field_exact_and_passed": true,
+    "static_gate_does_not_advance_or_change_parent_runtime": true,
+    "all_numeric_hardware_inputs_have_declared_provenance": true,
+    "free_body_loads_and_artificial_support_reactions_close": true,
+    "member_nominal_yield_and_euler_buckling_screens_pass": true,
+    "operational_nominal_member_and_weld_group_fatigue_range_screens_pass": true,
+    "continuous_perimeter_weld_group_screen_passes": true,
+    "removable_crossbar_flange_bolt_and_plate_screen_passes": true,
+    "cable_and_webbing_pin_lug_screens_pass": true,
+    "termination_capacity_inputs_have_development_headroom": true,
+    "elastic_deflection_stays_inside_development_limit": true,
+    "fit_geometry_and_fabrication_clearance_sweep_passes": true,
+    "pin_hole_clearances_and_interface_gaps_are_assemblable": true,
+    "load_and_manufacturing_campaigns_are_complete": true,
+    "connector_relocation_remains_explicit_and_old_motion_stays_stale": true,
+    "hardware_prediction_motion_support_release_and_human_use_remain_prohibited": true
+  },
+  "upstream_motion_revalidation_required": true
+}

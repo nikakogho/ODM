@@ -1,0 +1,555 @@
+{
+  "scenario_id": "integration_i1_a3_to_stage05_continuous_handoff",
+  "run_id": "candidate_continuous_handoff",
+  "generated_utc": "2026-07-19T22:04:46.916236+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\integration_i1_deployment_retraction.json",
+  "scenario_sha256": "7d1f9304ea6e34e0fe85092935de2dfe67486dc9ee2f388a9c5a68cc501bfe74",
+  "a3_summary_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a3\\candidate_engineered_receiver\\summary.json",
+  "a3_summary_sha256": "64413707164fb2805f4589ed54fdc1cc4614a3219f3c8c7a898db345cff919a2",
+  "stage05_scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_05_controller_thermal.json",
+  "stage05_scenario_sha256": "2e60f82e6ed8521ef3242d37ab392d76051aefe8f01d4d107d8aa9aa7ef9298c",
+  "model_sha256": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+  "solver": {
+    "physics_time_step_s": 0.00025,
+    "output_interval_s": 0.005
+  },
+  "handoff": {
+    "terminal_state": "READY_FOR_I1_HANDOFF",
+    "receiver_captured": true,
+    "receiver_qualification_passed": true,
+    "paid_out_length_m": 8.835770414168403,
+    "payout_speed_m_per_s": 0.0,
+    "a3_added_slack_m": 0.216792720168403,
+    "a3_output_brake_work_j": 9.918774325865305,
+    "a3_proof_load_n": 2593.596,
+    "structural_requirement_n": 22200.0,
+    "endpoint_horizontal_offset_m": 7.965742090251507,
+    "endpoint_vertical_offset_m": 3.299559503354423,
+    "recoil_x_m": 0.0007093526102331394,
+    "recoil_y_m": 0.00043906282954141456,
+    "recoil_vx_m_per_s": -0.00616110915954381,
+    "recoil_vy_m_per_s": -0.003925362015605749,
+    "shared_tether_stiffness_n_per_m": 100000.0
+  },
+  "cases": {
+    "nominal_continuous_handoff": {
+      "case": "nominal_continuous_handoff",
+      "final_supervisor_state": "HOLD",
+      "fault_code": "NONE",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": true,
+      "seat_check_time_s": 3.565,
+      "liftoff_time_s": 3.73775,
+      "initial_ascent_complete": true,
+      "initial_ascent_complete_time_s": 6.885,
+      "final_payload_position_m": 0.4973272633136695,
+      "final_retrieved_length_m": 0.41519562594570275,
+      "final_remaining_slack_m": 0.0,
+      "peak_line_tension_n": 2555.3266485062672,
+      "peak_total_vertical_cable_force_n": 1951.3836662782592,
+      "peak_phase_current_a": 78.57350384238691,
+      "peak_battery_current_a": 57.104507851641074,
+      "minimum_bus_voltage_v": 46.916438315758484,
+      "peak_motor_temperature_deg_c": 28.066670002446106,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "moving_output_rejected": {
+      "case": "moving_output_rejected",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "HANDOFF_OUTPUT_MOVING",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.5,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.000125,
+      "final_remaining_slack_m": 0.21357257956840198,
+      "peak_line_tension_n": 0.0,
+      "peak_total_vertical_cable_force_n": 0.0,
+      "peak_phase_current_a": 0.0,
+      "peak_battery_current_a": 0.18903817942679152,
+      "minimum_bus_voltage_v": 52.89936683860056,
+      "peak_motor_temperature_deg_c": 25.0,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "keeper_state_missing": {
+      "case": "keeper_state_missing",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "KEEPER_STATE_INVALID",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.0,
+      "final_remaining_slack_m": 0.21369757956840196,
+      "peak_line_tension_n": 0.0,
+      "peak_total_vertical_cable_force_n": 0.0,
+      "peak_phase_current_a": 0.0,
+      "peak_battery_current_a": 0.18903817942679152,
+      "minimum_bus_voltage_v": 52.89936683860056,
+      "peak_motor_temperature_deg_c": 25.0,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "manual_slack_reset_rejected": {
+      "case": "manual_slack_reset_rejected",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "HANDOFF_LENGTH_DISCONTINUITY",
+      "handoff_paid_out_length_m": 8.6520728346,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": -0.1836975795684026,
+      "inherited_slack_m": 0.02999999999999936,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.0,
+      "final_remaining_slack_m": 0.02999999999999936,
+      "peak_line_tension_n": 0.0,
+      "peak_total_vertical_cable_force_n": 0.0,
+      "peak_phase_current_a": 0.0,
+      "peak_battery_current_a": 0.18903817942679152,
+      "minimum_bus_voltage_v": 52.89936683860056,
+      "peak_motor_temperature_deg_c": 25.0,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "remote_loss_during_pickup": {
+      "case": "remote_loss_during_pickup",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "REMOTE_TIMEOUT",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.12653761517986933,
+      "final_remaining_slack_m": 0.08715996438853263,
+      "peak_line_tension_n": 0.0,
+      "peak_total_vertical_cable_force_n": 0.0,
+      "peak_phase_current_a": 6.706861032618941,
+      "peak_battery_current_a": 0.9106889264366541,
+      "minimum_bus_voltage_v": 52.824297258436125,
+      "peak_motor_temperature_deg_c": 25.002020740992172,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "receiver_releases_during_seat_check": {
+      "case": "receiver_releases_during_seat_check",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "KEEPER_OPEN_UNDER_LOAD",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.2584384326001158,
+      "final_remaining_slack_m": 0.0,
+      "peak_line_tension_n": 317.4068935999339,
+      "peak_total_vertical_cable_force_n": 242.93530159222885,
+      "peak_phase_current_a": 10.215076068172827,
+      "peak_battery_current_a": 0.9106889264366541,
+      "minimum_bus_voltage_v": 52.824297258436125,
+      "peak_motor_temperature_deg_c": 25.003049903646673,
+      "traction_capacity_n": 3687.7539839635874,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    },
+    "insufficient_capstan_traction": {
+      "case": "insufficient_capstan_traction",
+      "final_supervisor_state": "FAULT_STOP",
+      "fault_code": "TRACTION_CAPACITY_BELOW_STATIC_LOAD",
+      "handoff_paid_out_length_m": 8.835770414168403,
+      "source_handoff_paid_out_length_m": 8.835770414168403,
+      "length_continuity_error_m": 0.0,
+      "inherited_slack_m": 0.21369757956840196,
+      "a3_added_slack_m": 0.216792720168403,
+      "initial_output_speed_m_per_s": 0.0,
+      "receiver_qualification_carried_across": true,
+      "mirrored_axes": 2.0,
+      "anchor_horizontal_offset_each_m": 7.965742090251507,
+      "anchor_vertical_offset_each_m": 3.299559503354423,
+      "initial_line_angle_above_horizontal_deg": 22.500252300117836,
+      "initial_static_tension_required_each_n": 2050.059117943433,
+      "initial_recoil_x_m": 0.0007093526102331394,
+      "initial_recoil_y_m": 0.00043906282954141456,
+      "initial_recoil_vx_m_per_s": -0.00616110915954381,
+      "initial_recoil_vy_m_per_s": -0.003925362015605749,
+      "seat_check_completed": false,
+      "seat_check_time_s": -1.0,
+      "liftoff_time_s": -1.0,
+      "initial_ascent_complete": false,
+      "initial_ascent_complete_time_s": -1.0,
+      "final_payload_position_m": 0.0,
+      "final_retrieved_length_m": 0.0,
+      "final_remaining_slack_m": 0.21369757956840196,
+      "peak_line_tension_n": 0.0,
+      "peak_total_vertical_cable_force_n": 0.0,
+      "peak_phase_current_a": 0.0,
+      "peak_battery_current_a": 0.18903817942679152,
+      "minimum_bus_voltage_v": 52.89936683860056,
+      "peak_motor_temperature_deg_c": 25.0,
+      "traction_capacity_n": 816.321605381953,
+      "limiter_tripped": false,
+      "a3_prescribed_proof_load_n": 2593.596,
+      "runtime_stationary_check_target_n": 300.0,
+      "structural_requirement_n": 22200.0,
+      "structural_requirement_demonstrated": false
+    }
+  },
+  "events": {
+    "nominal_continuous_handoff": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "clutch_verified_locked",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_CLUTCH_VERIFY",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 0.2
+      },
+      {
+        "event": "state_HOLDING_BRAKE_RELEASE",
+        "time_s": 0.25
+      },
+      {
+        "event": "state_SLACK_PICKUP",
+        "time_s": 0.35000000000000003
+      },
+      {
+        "event": "slack_removed_line_contact",
+        "time_s": 3.24
+      },
+      {
+        "event": "state_SEAT_APPROACH",
+        "time_s": 3.24
+      },
+      {
+        "event": "actual_line_seat_load_reached",
+        "time_s": 3.315
+      },
+      {
+        "event": "state_SEAT_CHECK",
+        "time_s": 3.315
+      },
+      {
+        "event": "seat_check_passed",
+        "time_s": 3.565
+      },
+      {
+        "event": "state_INITIAL_ASCENT",
+        "time_s": 3.565
+      },
+      {
+        "event": "payload_liftoff",
+        "time_s": 3.73775
+      },
+      {
+        "event": "target_height_first_crossing",
+        "time_s": 4.785
+      },
+      {
+        "event": "state_POSITION_SETTLE",
+        "time_s": 4.785
+      },
+      {
+        "event": "initial_ascent_complete",
+        "time_s": 6.885
+      },
+      {
+        "event": "state_HOLD",
+        "time_s": 6.885
+      }
+    ],
+    "moving_output_rejected": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "fault_HANDOFF_OUTPUT_MOVING",
+        "time_s": 0.0
+      }
+    ],
+    "keeper_state_missing": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "fault_KEEPER_STATE_INVALID",
+        "time_s": 0.0
+      }
+    ],
+    "manual_slack_reset_rejected": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "fault_HANDOFF_LENGTH_DISCONTINUITY",
+        "time_s": 0.0
+      }
+    ],
+    "remote_loss_during_pickup": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "clutch_verified_locked",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_CLUTCH_VERIFY",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 0.2
+      },
+      {
+        "event": "state_HOLDING_BRAKE_RELEASE",
+        "time_s": 0.25
+      },
+      {
+        "event": "state_SLACK_PICKUP",
+        "time_s": 0.35000000000000003
+      },
+      {
+        "event": "fault_REMOTE_TIMEOUT",
+        "time_s": 2.1
+      },
+      {
+        "event": "state_FAULT_STOP",
+        "time_s": 2.1
+      }
+    ],
+    "receiver_releases_during_seat_check": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "clutch_verified_locked",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_CLUTCH_VERIFY",
+        "time_s": 0.1
+      },
+      {
+        "event": "state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 0.2
+      },
+      {
+        "event": "state_HOLDING_BRAKE_RELEASE",
+        "time_s": 0.25
+      },
+      {
+        "event": "state_SLACK_PICKUP",
+        "time_s": 0.35000000000000003
+      },
+      {
+        "event": "slack_removed_line_contact",
+        "time_s": 3.24
+      },
+      {
+        "event": "state_SEAT_APPROACH",
+        "time_s": 3.24
+      },
+      {
+        "event": "actual_line_seat_load_reached",
+        "time_s": 3.315
+      },
+      {
+        "event": "state_SEAT_CHECK",
+        "time_s": 3.315
+      },
+      {
+        "event": "receiver_keeper_opened",
+        "time_s": 3.3200000000000003
+      },
+      {
+        "event": "fault_KEEPER_OPEN_UNDER_LOAD",
+        "time_s": 3.3200000000000003
+      },
+      {
+        "event": "state_FAULT_STOP",
+        "time_s": 3.3200000000000003
+      }
+    ],
+    "insufficient_capstan_traction": [
+      {
+        "event": "a3_state_loaded_without_reset",
+        "time_s": 0.0
+      },
+      {
+        "event": "fault_TRACTION_CAPACITY_BELOW_STATIC_LOAD",
+        "time_s": 0.0
+      }
+    ]
+  },
+  "proof_interpretation": {
+    "payload_weight_n": 1569.0639999999999,
+    "a3_prescribed_proof_n": 2593.596,
+    "runtime_seat_check_n": 300.0,
+    "anchor_angle_above_horizontal_deg": 22.500252300027434,
+    "one_side_proof_horizontal_force_n": 2396.165889413576,
+    "one_side_proof_vertical_force_n": 992.5367708934498,
+    "minimum_ground_friction_coefficient_for_unrestrained_one_side_proof": 4.156205931724921,
+    "simultaneous_two_side_proof_would_lift": true,
+    "decision": "retain A3 proof as offline restrained qualification; use a low-load runtime seat check and actual line force during symmetric lift"
+  },
+  "convergence": {
+    "final_position_difference_m": 3.3503944351642723e-06,
+    "peak_tension_difference_n": 0.017171338973184902,
+    "seat_check_time_difference_s": 0.0
+  },
+  "acceptance": {
+    "exact_a3_paid_out_length_is_loaded": true,
+    "a3_slack_is_not_reset": true,
+    "nominal_sequence_seats_lifts_and_holds": true,
+    "nominal_respects_operating_limits": true,
+    "moving_output_is_rejected_before_clutch": true,
+    "missing_keeper_state_blocks_retraction": true,
+    "manual_length_reset_is_detected": true,
+    "remote_loss_stops_before_liftoff": true,
+    "keeper_release_under_load_is_detected": true,
+    "insufficient_traction_is_rejected_preflight": true,
+    "runtime_check_is_not_misrepresented_as_structural_proof": true,
+    "time_step_refinement_is_converged": true
+  }
+}

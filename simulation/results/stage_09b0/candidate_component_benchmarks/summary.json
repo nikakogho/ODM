@@ -1,0 +1,368 @@
+{
+  "scenario_id": "stage_09b0_strap_and_contact_component_benchmarks",
+  "run_id": "candidate_component_benchmarks",
+  "generated_utc": "2026-08-25T01:32:23.880336+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_09b0_strap_contact_benchmarks.json",
+  "scenario_sha256": "63078de602d8eeb3c4589aa26f0bba12ae2cf0748d9c5e10ed4917c34f2e5c58",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage09b0_strap_contact_benchmarks.py",
+  "model_sha256": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+  "dependencies": {
+    "stage_09a_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_09a_harness_geometry_3d.json",
+      "sha256": "bed2cff3889b78e322dd92c95e8a652069eaff69c290c2f68d8bc4d306dcd30b"
+    },
+    "stage_09a_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage09a_harness_geometry_3d.py",
+      "sha256": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105"
+    },
+    "stage_09a_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09a\\candidate_parameterized_harness_3d\\stage_09a_checkpoint.json",
+      "sha256": "46c89f4397cab5e9f73ff85141a56bea29b262fe157b014ff3e768eac2aeaa67",
+      "integrity_sha256": "49eff2b2efb4247506a94b654351ca72ef4dbd60a9ef980e8bd502e70a05947e"
+    }
+  },
+  "solver": {
+    "body_motion_duration_s": 0.0,
+    "strap_dynamic_time_step_s": 0.0005,
+    "fine_strap_dynamic_time_step_s": 0.00025,
+    "strap_integrator": "classical RK4 with work and dissipation states",
+    "parallel_solver": "monotone bisection over unilateral branches",
+    "contact_solver": "midpoint integration of a circular membrane-contact reference"
+  },
+  "audit": {
+    "target_load_n": 807.6019304018807,
+    "stage09a_checkpoint_import_error": 0.0,
+    "runtime_state_changed": false,
+    "parent_stage09a_state_advanced": false,
+    "measurement_count": 19,
+    "measurement_source_counts": {
+      "stage_09a_sealed_interface": 0,
+      "analytic_mechanics_reference": 0,
+      "provisional_webbing_contact_v1": 19
+    },
+    "unilateral_examples": {
+      "compression_force_n": 0.0,
+      "zero_extension_force_n": 0.0,
+      "tension_force_n": 807.6019304018807
+    },
+    "static": {
+      "stiffness_n_per_m": 100000.0,
+      "analytic_extension_m": 0.008076019304018807,
+      "implemented_force_n": 807.6019304018807,
+      "extension_error_m": 0.0
+    },
+    "dynamic": {
+      "target_load_n": 807.6019304018807,
+      "dt_s": 0.0005,
+      "expected_static_extension_m": 0.008076019304018807,
+      "final_extension_m": 0.008076019304018626,
+      "final_extension_error_m": 1.8041124150158794e-16,
+      "final_speed_m_per_s": 5.3357209156198945e-15,
+      "maximum_extension_m": 0.008225209272259738,
+      "maximum_tension_n": 823.1390395677728,
+      "maximum_energy_residual_j": 7.291589554370148e-11,
+      "minimum_sampled_tension_n": 0.0
+    },
+    "convergence": {
+      "coarse_dt_s": 0.0005,
+      "fine_dt_s": 0.00025,
+      "final_extension_difference_m": 3.469446951953614e-18,
+      "fine_final_extension_m": 0.00807601930401863
+    },
+    "parallel_load_sharing": {
+      "equal_branches": {
+        "total_load_n": 807.6019304018807,
+        "common_displacement_m": 0.0020190048260047017,
+        "branch_forces_n": [
+          403.80096520094037,
+          403.80096520094037
+        ],
+        "force_closure_n": 0.0,
+        "active_branches": [
+          true,
+          true
+        ]
+      },
+      "right_2mm_loose": {
+        "total_load_n": 807.6019304018807,
+        "common_displacement_m": 0.0030190048260047017,
+        "branch_forces_n": [
+          603.8009652009404,
+          203.80096520094034
+        ],
+        "force_closure_n": 0.0,
+        "active_branches": [
+          true,
+          true
+        ]
+      },
+      "right_10mm_loose": {
+        "total_load_n": 807.6019304018807,
+        "common_displacement_m": 0.0040380096520094035,
+        "branch_forces_n": [
+          807.6019304018807,
+          0.0
+        ],
+        "force_closure_n": 0.0,
+        "active_branches": [
+          true,
+          false
+        ]
+      },
+      "right_half_stiffness": {
+        "total_load_n": 807.6019304018807,
+        "common_displacement_m": 0.002692006434672935,
+        "branch_forces_n": [
+          538.401286934587,
+          269.2006434672935
+        ],
+        "force_closure_n": 2.2737367544323206e-13,
+        "active_branches": [
+          true,
+          true
+        ]
+      }
+    },
+    "friction_wrap": {
+      "stick_case": {
+        "demand_high_n": 807.6019304018807,
+        "tail_tension_n": 500.0,
+        "capacity_high_n": 937.228043792669,
+        "transferred_high_n": 807.6019304018807,
+        "unsupported_load_n": 0.0,
+        "state": "STICK",
+        "capacity_identity_error_n": 0.0
+      },
+      "slip_case": {
+        "demand_high_n": 807.6019304018807,
+        "tail_tension_n": 250.0,
+        "capacity_high_n": 468.6140218963345,
+        "transferred_high_n": 468.6140218963345,
+        "unsupported_load_n": 338.9879085055462,
+        "state": "SLIP",
+        "capacity_identity_error_n": 0.0
+      },
+      "zero_friction_case": {
+        "demand_high_n": 807.6019304018807,
+        "tail_tension_n": 250.0,
+        "capacity_high_n": 250.0,
+        "transferred_high_n": 250.0,
+        "unsupported_load_n": 557.6019304018807,
+        "state": "SLIP",
+        "capacity_identity_error_n": 0.0
+      }
+    },
+    "direct_two_branch_bridle_feasibility": {
+      "left": {
+        "upper_direction": [
+          -0.13236760771961278,
+          0.9844233978695005,
+          0.11571253239668573
+        ],
+        "lower_direction": [
+          0.13236760771961278,
+          -0.9844233978694998,
+          -0.115712532396691
+        ],
+        "best_upper_tension_n": 0.0,
+        "best_lower_tension_n": 805.3928293763739,
+        "residual_force_n": [
+          -59.02259985833044,
+          -8.31614632731089,
+          3.2315313849510687
+        ],
+        "residual_norm_n": 59.69311835434432,
+        "relative_residual": 0.07391403624381929,
+        "branch_direction_dot_product": -1.0000000000000002
+      },
+      "right": {
+        "upper_direction": [
+          0.13236760773102538,
+          0.9844233978679877,
+          0.11571253239649897
+        ],
+        "lower_direction": [
+          -0.13236760773102552,
+          -0.9844233978679883,
+          -0.11571253239649495
+        ],
+        "best_upper_tension_n": 0.0,
+        "best_lower_tension_n": 805.3928293759334,
+        "residual_force_n": [
+          59.022599849126706,
+          -8.316146326776334,
+          3.231531385007571
+        ],
+        "residual_norm_n": 59.69311834517256,
+        "relative_residual": 0.07391403623256475,
+        "branch_direction_dot_product": -1.0
+      }
+    },
+    "contact": {
+      "meshes": {
+        "8": {
+          "segments": 8,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1402.810274132311,
+            -5.684341886080802e-14,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 4.002698385549365,
+          "resultant_relative_error": 0.002861507511790892,
+          "pressure_identity_error_pa": 0.0
+        },
+        "16": {
+          "segments": 16,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1399.8067496537178,
+            -9.947598300641403e-14,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 0.99917390695623,
+          "resultant_relative_error": 0.0007143040431581986,
+          "pressure_identity_error_pa": 0.0
+        },
+        "32": {
+          "segments": 32,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1399.0572755892852,
+            -1.2079226507921703e-13,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 0.2496998425235688,
+          "resultant_relative_error": 0.00017850907219333945,
+          "pressure_identity_error_pa": 0.0
+        },
+        "64": {
+          "segments": 64,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1398.8699948577319,
+            3.552713678800501e-15,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 0.062419110970267866,
+          "resultant_relative_error": 4.4623086157468844e-05,
+          "pressure_identity_error_pa": 0.0
+        },
+        "128": {
+          "segments": 128,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1398.823180158939,
+            5.5067062021407764e-14,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 0.015604412177481208,
+          "resultant_relative_error": 1.1155510198856838e-05,
+          "pressure_identity_error_pa": 0.0
+        },
+        "256": {
+          "segments": 256,
+          "pressure_pa": 112166.934778039,
+          "penetration_m": 0.005608346738901949,
+          "contact_area_m2": 0.015079644737231005,
+          "discrete_resultant_n": [
+            1398.8114768269572,
+            -1.0658141036401503e-14,
+            0.0
+          ],
+          "analytic_resultant_n": [
+            1398.8075757467616,
+            0.0,
+            0.0
+          ],
+          "resultant_error_n": 0.0039010801956465,
+          "resultant_relative_error": 2.7888612152846582e-06,
+          "pressure_identity_error_pa": 0.0
+        }
+      },
+      "refinement_error_ratios": [
+        4.006007720660692,
+        4.0014999483306415,
+        4.0003748634373935,
+        4.000093708133726,
+        4.000023428099558
+      ],
+      "finest_relative_error": 2.7888612152846582e-06,
+      "pressure_pa": 112166.934778039,
+      "penetration_m": 0.005608346738901949,
+      "contact_area_m2": 0.015079644737231005,
+      "rotation_covariance_error_n": 1.902344653294848e-12,
+      "pressure_semantics": "descriptive_model_pressure_only_no_injury_comfort_or_acceptability_threshold"
+    }
+  },
+  "acceptance": {
+    "sealed_stage09a_checkpoint_is_fresh_and_field_exact": true,
+    "benchmark_does_not_advance_or_change_parent_runtime": true,
+    "all_measurements_have_declared_units_and_provenance": true,
+    "strap_is_strictly_unilateral": true,
+    "static_webbing_extension_matches_hooke_solution": true,
+    "damped_dynamic_strap_settles_to_static_solution": true,
+    "dynamic_energy_ledger_and_half_step_refinement_close": true,
+    "equal_parallel_branches_split_load_equally": true,
+    "small_adjustment_offset_changes_load_share_without_losing_closure": true,
+    "sufficient_slack_makes_one_branch_inactive_not_compressive": true,
+    "stiffness_asymmetry_changes_share_in_analytic_ratio": true,
+    "naive_direct_two_branch_hardware_mapping_is_explicitly_rejected": true,
+    "friction_wrap_distinguishes_stick_slip_and_zero_friction": true,
+    "circular_contact_resultant_converges_to_membrane_solution": true,
+    "contact_pressure_identity_and_rotation_covariance_close": true,
+    "pressure_is_descriptive_and_has_no_biomechanical_acceptance_gate": true,
+    "routed_harness_motion_and_human_use_remain_explicitly_out_of_scope": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09b0\\candidate_component_benchmarks\\stage_09b0_checkpoint.json",
+  "not_modeled": [
+    "the complete Stage 9A routed harness network or connector surfaces",
+    "webbing bending torsion weave hysteresis creep wear temperature moisture or stitching",
+    "finite-width edge effects nonuniform curvature or body anatomy",
+    "strap sliding distance heat stick-slip dynamics or one-way adjuster internals",
+    "clothing layers skin tissue pressure injury comfort or acceptability criteria",
+    "independent body-segment motion or any advance of the sealed Stage 9A runtime",
+    "hardware strength rating certification manufacturing tolerance or human use"
+  ]
+}

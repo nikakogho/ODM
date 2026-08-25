@@ -1,0 +1,170 @@
+{
+  "checks": {
+    "all_load_cases_fit_inverter_voltage_budget_at_minimum_battery_ocv": true,
+    "all_load_cases_respect_candidate_battery_current": true,
+    "all_load_cases_respect_candidate_cable_working_load": true,
+    "all_load_cases_respect_gearbox_output_torque": true,
+    "all_load_cases_respect_motor_and_esc_current": true,
+    "all_load_cases_respect_motor_and_gearbox_input_speed": true,
+    "battery_voltage_range_is_inside_candidate_esc_range": true,
+    "drum_core_respects_cable_minimum_bend_radius": true,
+    "drum_stores_required_cable_length": true,
+    "maximum_person_mass_is_at_least_120_kg": true,
+    "unknown_exact_inputs_remain_explicit": true
+  },
+  "code_sha256": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+  "created_utc": "2026-07-19T10:59:35.257008+00:00",
+  "development_checks_passed": true,
+  "hardware_prediction_gate_passed": false,
+  "hardware_predictive": false,
+  "interpretation": "A pass means only that the algebraic candidate clears the declared provisional envelopes.",
+  "load_cases": [
+    {
+      "active_lines": 2,
+      "battery_current_a": 25.774861967116774,
+      "battery_current_ok": true,
+      "case": "normal_two_line_ascent",
+      "loaded_bus_voltage_v": 58.62675414098649,
+      "moving_mass_kg": 135.0,
+      "required_force_per_line_n": 869.6235937499999,
+      "states": [
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.025,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 5729.5779513082325,
+          "required_gearbox_output_torque_n_m": 21.74058984375,
+          "required_line_force_n": 869.6235937499999,
+          "required_motor_current_a": 14.081359863281252,
+          "required_motor_torque_n_m": 0.9058579101562501,
+          "required_motor_voltage_v": 44.206239171534726,
+          "spool_state": "empty_drum"
+        },
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.065,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 2203.683827426243,
+          "required_gearbox_output_torque_n_m": 56.52553359375,
+          "required_line_force_n": 869.6235937499999,
+          "required_motor_current_a": 34.21153564453125,
+          "required_motor_torque_n_m": 2.35523056640625,
+          "required_motor_voltage_v": 21.28030170621488,
+          "spool_state": "full_drum"
+        }
+      ],
+      "total_dc_power_w_conservative": 1511.0964955640197
+    },
+    {
+      "active_lines": 1,
+      "battery_current_a": 6.893499073114503,
+      "battery_current_ok": true,
+      "case": "single_line_static_hold",
+      "loaded_bus_voltage_v": 59.19319502780657,
+      "moving_mass_kg": 135.0,
+      "required_force_per_line_n": 1323.8977499999999,
+      "states": [
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.025,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 0.0,
+          "required_gearbox_output_torque_n_m": 33.09744375,
+          "required_line_force_n": 1323.8977499999999,
+          "required_motor_current_a": 20.65361328125,
+          "required_motor_torque_n_m": 1.3790601562499998,
+          "required_motor_voltage_v": 3.068317664809656,
+          "spool_state": "empty_drum"
+        },
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.065,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 0.0,
+          "required_gearbox_output_torque_n_m": 86.05335375,
+          "required_line_force_n": 1323.8977499999999,
+          "required_motor_current_a": 51.29939453125,
+          "required_motor_torque_n_m": 3.58555640625,
+          "required_motor_voltage_v": 7.621079967502321,
+          "spool_state": "full_drum"
+        }
+      ],
+      "total_dc_power_w_conservative": 408.04823505887373
+    },
+    {
+      "active_lines": 1,
+      "battery_current_a": 28.019311316220197,
+      "battery_current_ok": true,
+      "case": "single_line_conservative_transient",
+      "loaded_bus_voltage_v": 58.559420660513396,
+      "moving_mass_kg": 135.0,
+      "required_force_per_line_n": 2188.3466249999997,
+      "states": [
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.025,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 2291.831180523293,
+          "required_gearbox_output_torque_n_m": 54.708665624999995,
+          "required_line_force_n": 2188.3466249999997,
+          "required_motor_current_a": 33.160107421875,
+          "required_motor_torque_n_m": 2.279527734375,
+          "required_motor_voltage_v": 21.77201299103729,
+          "spool_state": "empty_drum"
+        },
+        {
+          "cable_load_ok": true,
+          "effective_radius_m": 0.065,
+          "gearbox_torque_ok": true,
+          "inverter_voltage_ok": true,
+          "motor_current_ok": true,
+          "motor_speed_ok": true,
+          "motor_speed_rpm": 881.4735309704972,
+          "required_gearbox_output_torque_n_m": 142.24253062499997,
+          "required_line_force_n": 2188.3466249999997,
+          "required_motor_current_a": 83.81627929687498,
+          "required_motor_torque_n_m": 5.9267721093749985,
+          "required_motor_voltage_v": 18.930938144185113,
+          "spool_state": "full_drum"
+        }
+      ],
+      "total_dc_power_w_conservative": 1640.794637984416
+    }
+  ],
+  "moving_mass_kg": 135.0,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "run_id": "candidate_baseline",
+  "scenario_id": "stage_04_parameterized_sizing",
+  "scenario_sha256": "3a714ad79c8f2134a736a4bb60a7bc6a71d7d11f0cae34623a33df557751460e",
+  "spool_capacity_m": 76.34070148223198,
+  "unresolved_exact_inputs": [
+    "owned_esc.exact_sku",
+    "owned_esc.hardware_revision",
+    "owned_esc.firmware",
+    "motor.exact_sku_and_shaft",
+    "battery.cell_model_and_topology",
+    "gearbox.exact_model_and_maps",
+    "drum.measured_geometry_and_inertia",
+    "cable.exact_product_and_material_curve",
+    "harness.model_size_adjustment_and_3d_transform",
+    "launcher.geometry_energy_source_projectile_and_tether_path",
+    "anchor.interface_geometry_wall_material_and_attachment_model"
+  ],
+  "user_approval": "pending"
+}

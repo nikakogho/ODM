@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scenario_id": "anchor_a3_engineered_receiver_contact_capture",
+  "hardware_predictive": false,
+  "anchor_a2_status": "approved_2026-07-19",
+  "purpose": "Resolve a planar impact against an explicitly engineered receiver, positive keeper timing, rebound/failure, post-impact output rotation, and a prescribed receiver proof state without treating arbitrary wall contact as capture.",
+  "a2_impact_handoff": {
+    "source_run": "simulation/results/anchor_a2/candidate_reduced_tether",
+    "projectile_mass": {"value": 0.450, "unit": "kg", "confidence": "D"},
+    "normal_impact_speed": {"value": 10.6726402535, "unit": "m_per_s", "confidence": "D"},
+    "tangential_impact_speed": {"value": 1.0449149643, "unit": "m_per_s", "confidence": "D"},
+    "impact_height": {"value": 4.4975017523, "unit": "m", "confidence": "D"},
+    "receiver_centre_height": {"value": 4.500, "unit": "m", "confidence": "D"},
+    "projectile_orientation_to_receiver": {"value": 0.0, "unit": "deg", "confidence": "D"},
+    "projectile_angular_speed": {"value": 0.0, "unit": "rad_per_s", "confidence": "D"},
+    "projectile_planar_inertia": {"value": 0.00060, "unit": "kg_m2", "confidence": "D"},
+    "deployed_tether_length": {"value": 8.6189776940, "unit": "m", "confidence": "D"},
+    "tether_chord_length": {"value": 8.6189954005, "unit": "m", "confidence": "D"},
+    "shared_tether_stiffness": {"value": 100000.0, "unit": "N_per_m", "confidence": "D"},
+    "payout_speed": {"value": 10.2619402430, "unit": "m_per_s", "confidence": "D"},
+    "capstan_output_speed": {"value": 3266.4770308, "unit": "rpm", "confidence": "D"},
+    "tether_tension": {"value": 1.7707390824, "unit": "N", "confidence": "D"}
+  },
+  "body_recoil_handoff": {
+    "guide_base_world_position": {"value": [0.0, 1.20], "unit": "m", "confidence": "D"},
+    "receiver_contact_centre_x": {"value": 7.965, "unit": "m", "confidence": "D"},
+    "recoil_position": {"value": [0.0013753934667, 0.0008724374243], "unit": "m", "confidence": "D"},
+    "recoil_velocity": {"value": [-0.0009591896506, -0.0007330991774], "unit": "m_per_s", "confidence": "D"},
+    "effective_recoil_mass": {"value": 159.485, "unit": "kg", "confidence": "D"},
+    "support_stiffness": {"value": 8000.0, "unit": "N_per_m", "confidence": "D"},
+    "support_damping": {"value": 800.0, "unit": "N_s_per_m", "confidence": "D"},
+    "note": "These are the exact nominal A2 terminal recoil coordinates, continued through A3 instead of reset."
+  },
+  "engineered_receiver": {
+    "type": "steel_pocket_with_positive_keeper_and_replaceable_bumper",
+    "pocket_depth": {"value": 0.050, "unit": "m", "confidence": "D"},
+    "keeper_depth": {"value": 0.015, "unit": "m", "confidence": "D"},
+    "throat_half_height": {"value": 0.050, "unit": "m", "confidence": "D"},
+    "maximum_entry_orientation": {"value": 20.0, "unit": "deg", "confidence": "D"},
+    "normal_bumper_stiffness": {"value": 80000.0, "unit": "N_per_m", "confidence": "D"},
+    "normal_bumper_damping": {"value": 120.0, "unit": "N_s_per_m", "confidence": "D"},
+    "funnel_tangential_stiffness": {"value": 20000.0, "unit": "N_per_m", "confidence": "D"},
+    "funnel_tangential_damping": {"value": 40.0, "unit": "N_s_per_m", "confidence": "D"},
+    "funnel_friction_coefficient": {"value": 0.35, "unit": "one", "confidence": "D"},
+    "orientation_stiffness": {"value": 2.0, "unit": "N_m_per_rad", "confidence": "D"},
+    "orientation_damping": {"value": 0.030, "unit": "N_m_s_per_rad", "confidence": "D"},
+    "keeper_close_delay": {"value": 0.0020, "unit": "s", "confidence": "D"},
+    "keeper_stiffness": {"value": 200000.0, "unit": "N_per_m", "confidence": "D"},
+    "keeper_damping": {"value": 180.0, "unit": "N_s_per_m", "confidence": "D"},
+    "keeper_capacity": {"value": 4000.0, "unit": "N", "confidence": "D"},
+    "receiver_peak_impact_capacity": {"value": 6000.0, "unit": "N", "confidence": "D"},
+    "structural_anchor_requirement_from_stage_4b": {"value": 22200.0, "unit": "N", "confidence": "D"},
+    "note": "Geometry and properties are synthetic parameters for a known receiver, not a claim about arbitrary masonry or a released fabrication drawing."
+  },
+  "post_contact_payout": {
+    "total_stored_tether": {"value": 25.0, "unit": "m", "confidence": "D"},
+    "open_output_equivalent_mass": {"value": 0.200, "unit": "kg", "confidence": "D"},
+    "capstan_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "guide_drag": {"value": 2.0, "unit": "N", "confidence": "D"},
+    "payout_damping": {"value": 0.10, "unit": "N_s_per_m", "confidence": "D"},
+    "post_flight_output_brake_force": {"value": 80.0, "unit": "N", "confidence": "D"},
+    "brake_engage_delay_after_keeper_close": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "note": "The output-side brake is a functional requirement discovered here; exact mechanism, actuation, rating and fault behavior remain open."
+  },
+  "proof_state": {
+    "prescribed_single_line_transient_load": {"value": 2593.596, "unit": "N", "confidence": "D"},
+    "proof_ramp_duration": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "proof_hold_duration": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "proof_start_delay_after_output_stop": {"value": 0.020, "unit": "s", "confidence": "D"},
+    "note": "A3 applies an abstract receiver proof boundary after payout stops. I1 must replace it with the actual Stage 4/5 winch and preserve the recorded slack."
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.00001, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.0005, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 0.400, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "nominal_engineered_receiver": {},
+    "flat_wall_no_receiver": {"keeper_enabled": false},
+    "keeper_too_slow": {"keeper_close_delay_s": 0.030},
+    "outside_receiver_throat": {"initial_tangential_offset_m": 0.080},
+    "bad_head_orientation": {"initial_orientation_deg": 35.0},
+    "weak_keeper": {"keeper_capacity_n": 1800.0},
+    "receiver_impact_overload": {"normal_impact_speed_m_per_s": 40.0},
+    "no_output_brake": {"output_brake_force_n": 0.0},
+    "no_proof_load": {"proof_load_n": 0.0}
+  },
+  "development_gates": {
+    "nominal_must_reach_ready_for_i1_handoff": true,
+    "arbitrary_wall_must_not_capture": true,
+    "failed_geometry_timing_strength_and_overload_must_not_pass": true,
+    "proof_load_must_not_exceed_keeper_capacity": true,
+    "saved_handoff_must_include_payout_slack_and_output_speed": true
+  },
+  "not_modeled": [
+    "real_receiver_material_plasticity_weld_bolt_or_wall_capacity",
+    "hook_gate_flexibility_contact_mesh_wear_or_fatigue",
+    "three_dimensional_roll_yaw_or_off_plane_contact",
+    "actual_proof_load_generated_by_the_stage_4_5_winch",
+    "flexible_tether_wave_after_projectile_impact",
+    "articulated_human_body_harness_or_launcher_recoil_moment",
+    "arbitrary_wall_capture"
+  ]
+}

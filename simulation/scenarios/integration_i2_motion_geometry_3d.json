@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scenario_id": "integration_i2_2a_static_motion_geometry_3d",
+  "hardware_predictive": false,
+  "purpose": "Compare three parameterized no-motion 3D support and receiver paths from the sealed I2-1 state before any motor command or support release is permitted.",
+  "dependencies": {
+    "i2_1_scenario": "scenarios/integration_i2_braced_hold_3d.json",
+    "i2_1_model": "src/odm_sim/integration_i2_braced_hold_3d.py",
+    "i2_1_checkpoint": "results/integration_i2/candidate_braced_hold_3d/i2_1_checkpoint.json",
+    "cable_component": "components/cable_d12_5mm_candidate.json",
+    "architecture_scenario": "scenarios/stage_04b_feasible_architecture.json"
+  },
+  "editable_geometry": {
+    "left_receiver_center_world": {"value": [-0.75, 4.5, 8.0], "unit": "m", "confidence": "D"},
+    "right_receiver_center_world": {"value": [0.75, 4.5, 8.0], "unit": "m", "confidence": "D"},
+    "ground_plane_y": {"value": 0.0, "unit": "m", "confidence": "D"},
+    "ground_support_half_width": {"value": 0.15, "unit": "m", "confidence": "D"},
+    "ground_support_half_length": {"value": 0.18, "unit": "m", "confidence": "D"},
+    "ground_friction_coefficient": {"value": 0.60, "unit": "ratio", "confidence": "D"},
+    "wall_plane_z": {"value": 8.0, "unit": "m", "confidence": "D"},
+    "wall_contact_com_standoff": {"value": 0.45, "unit": "m", "confidence": "D"},
+    "wall_contact_half_width": {"value": 0.35, "unit": "m", "confidence": "D"},
+    "wall_contact_half_height": {"value": 0.60, "unit": "m", "confidence": "D"},
+    "wall_contact_normal_capacity": {"value": 6000.0, "unit": "N", "confidence": "D"},
+    "structural_brace_horizontal_capacity": {"value": 6000.0, "unit": "N", "confidence": "D"},
+    "structural_brace_resultant_moment_capacity": {"value": 1000.0, "unit": "N_m", "confidence": "D"},
+    "note": "Every dimension is an input. Ground values are screening assumptions, not a shoe or gait model. Brace and wall-contact capacities are requirements to be designed and validated, not owned hardware ratings."
+  },
+  "comparison": {
+    "current_seat_proof_tension_each": {"value": 300.0, "unit": "N", "confidence": "D"},
+    "approach_low_tension_each": {"value": 75.0, "unit": "N", "confidence": "D"},
+    "approach_station_count": 33,
+    "wall_ascent_target": {"value": 2.0, "unit": "m", "confidence": "D"},
+    "wall_ascent_station_count": 41,
+    "support_fraction_station_count": 201,
+    "revised_receiver_sweep": {
+      "minimum_forward_offset_from_initial_fairlead": {"value": 0.25, "unit": "m", "confidence": "D"},
+      "maximum_forward_offset_from_initial_fairlead": {"value": 8.0, "unit": "m", "confidence": "D"},
+      "forward_station_count": 63,
+      "minimum_receiver_height": {"value": 4.5, "unit": "m", "confidence": "D"},
+      "maximum_receiver_height": {"value": 12.0, "unit": "m", "confidence": "D"},
+      "height_station_count": 61,
+      "receiver_half_spacing": {"value": 0.75, "unit": "m", "confidence": "D"}
+    }
+  },
+  "development_gates": {
+    "maximum_equilibrium_closure_residual_n": 1e-8,
+    "maximum_moment_closure_residual_n_m": 1e-8,
+    "maximum_lateral_symmetry_residual_n": 1e-8,
+    "maximum_capacity_utilization": 0.80,
+    "maximum_ground_contact_utilization": 0.80,
+    "maximum_airborne_force_residual_n": 1.0,
+    "maximum_airborne_moment_residual_n_m": 1.0,
+    "minimum_required_wall_ascent_m": 2.0,
+    "minimum_revised_forward_force_reduction_fraction": 0.90,
+    "minimum_structural_load_factor": 1.50
+  },
+  "forbidden_in_i2_2a": [
+    "motor motion command",
+    "brake or clutch release",
+    "support release",
+    "body time integration",
+    "claim of human safety or hardware certification"
+  ],
+  "not_modeled": [
+    "human gait or deliberate stepping during ground approach",
+    "dynamic ground-to-wall load transfer",
+    "distributed cable mass sag waves bending whip or guide contact",
+    "detailed wall pad geometry compliance friction pressure or injury",
+    "measured harness routing strap pressure or anatomical response",
+    "wall receiver frame fastener or substrate structural response",
+    "real component tolerances fatigue wear thermal drift or certification"
+  ]
+}

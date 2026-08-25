@@ -1,0 +1,104 @@
+{
+  "acceptance": {
+    "checks": {
+      "equilibrium_energy_residual": true,
+      "equilibrium_position_drift": true,
+      "equilibrium_velocity_drift": true,
+      "negative_tension_rejected": true,
+      "primary_energy_residual": true,
+      "primary_position_error": true,
+      "primary_velocity_error": true,
+      "step_halving_position_change": true,
+      "step_halving_velocity_change": true
+    },
+    "passed": true
+  },
+  "cases": {
+    "equilibrium": {
+      "case": "equilibrium",
+      "dt_s": 0.01,
+      "endpoint_acceleration_m_per_s2": 1.7763568394002505e-15,
+      "endpoint_cable_work_j": 3.484021959820896e-13,
+      "endpoint_energy_residual_j": 0.0,
+      "endpoint_kinetic_energy_j": 6.310887241768103e-29,
+      "endpoint_position_m": 3.552713678800503e-15,
+      "endpoint_potential_energy_j": 3.4840219598208954e-13,
+      "endpoint_velocity_m_per_s": 3.552713678800503e-15,
+      "max_abs_position_error_m": 3.1554436208840472e-30,
+      "max_abs_velocity_error_m_per_s": 2.7610131682735413e-30,
+      "max_normalized_energy_residual": 2.0194839173657902e-28,
+      "steps": 200
+    },
+    "primary_constant_tension": {
+      "case": "primary_constant_tension",
+      "dt_s": 0.01,
+      "endpoint_acceleration_m_per_s2": 2.1933500000000006,
+      "endpoint_cable_work_j": 526.4039999999993,
+      "endpoint_energy_residual_j": 1.1368683772161603e-13,
+      "endpoint_kinetic_energy_j": 96.21568444999966,
+      "endpoint_position_m": 4.386699999999996,
+      "endpoint_potential_energy_j": 430.1883155499996,
+      "endpoint_velocity_m_per_s": 4.386699999999992,
+      "max_abs_position_error_m": 5.773159728050814e-15,
+      "max_abs_velocity_error_m_per_s": 1.3322676295501878e-14,
+      "max_normalized_energy_residual": 1.0318315640406258e-15,
+      "steps": 200
+    }
+  },
+  "code_sha256": {
+    "run_stage_01.py": "1592e7af329b286b7a8792dfee01f1ca48b50fce07d7d4651f0947ea13c5adb6",
+    "stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+    "svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44"
+  },
+  "convergence": [
+    {
+      "dt_s": 0.04,
+      "endpoint_energy_residual_j": -1.1368683772161603e-13,
+      "endpoint_position_m": 4.386700000000003,
+      "endpoint_velocity_m_per_s": 4.386700000000005,
+      "position_change_from_coarser_m": 0.0,
+      "steps": 50,
+      "velocity_change_from_coarser_m_per_s": 0.0
+    },
+    {
+      "dt_s": 0.02,
+      "endpoint_energy_residual_j": -1.1368683772161603e-13,
+      "endpoint_position_m": 4.386700000000005,
+      "endpoint_velocity_m_per_s": 4.386700000000004,
+      "position_change_from_coarser_m": 1.7763568394002505e-15,
+      "steps": 100,
+      "velocity_change_from_coarser_m_per_s": 8.881784197001252e-16
+    },
+    {
+      "dt_s": 0.01,
+      "endpoint_energy_residual_j": 1.1368683772161603e-13,
+      "endpoint_position_m": 4.386699999999996,
+      "endpoint_velocity_m_per_s": 4.386699999999992,
+      "position_change_from_coarser_m": 8.881784197001252e-15,
+      "steps": 200,
+      "velocity_change_from_coarser_m_per_s": 1.1546319456101628e-14
+    }
+  ],
+  "created_utc": "2026-07-15T23:29:09.776895+00:00",
+  "hardware_predictive": false,
+  "run_id": "approved_baseline",
+  "scenario_id": "stage_01_toy_1d",
+  "scenario_sha256": "8dcbcae8d6735053afd5b959bd553e8bbcc3633d5f9193d159981bdb574aaec6",
+  "solver": {
+    "baseline_dt_s": 0.01,
+    "convergence_dt_s": [
+      0.04,
+      0.02,
+      0.01
+    ],
+    "name": "classical_fixed_step_rk4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+    "random_seed": null
+  },
+  "stage_gate": {
+    "machine_checks_passed": true,
+    "status": "awaiting_user_approval",
+    "user_approval": "pending"
+  }
+}

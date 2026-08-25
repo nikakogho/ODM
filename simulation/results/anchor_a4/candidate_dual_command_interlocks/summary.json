@@ -1,0 +1,1248 @@
+{
+  "scenario_id": "anchor_a4_dual_command_interlocks_and_faults",
+  "run_id": "candidate_dual_command_interlocks",
+  "generated_utc": "2026-07-19T22:19:18.284834+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a4_remote_faults.json",
+  "scenario_sha256": "79a415611d024845d569003e9559c1aa6300bafea296f49fc4fcb53727542daa",
+  "a2_summary_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a2\\candidate_reduced_tether\\summary.json",
+  "a2_summary_sha256": "3141985160c8b8b49e7bdde2a400c2c893f7cb5a696118cfb3c175d794e3f26e",
+  "a3_summary_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a3\\candidate_engineered_receiver\\summary.json",
+  "a3_summary_sha256": "64413707164fb2805f4589ed54fdc1cc4614a3219f3c8c7a898db345cff919a2",
+  "i1_scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\integration_i1_deployment_retraction.json",
+  "i1_scenario_sha256": "7d1f9304ea6e34e0fe85092935de2dfe67486dc9ee2f388a9c5a68cc501bfe74",
+  "model_sha256": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+  "controller": {
+    "period_s": 0.005,
+    "output_interval_s": 0.01
+  },
+  "cases": {
+    "nominal_sequential_dual_capture": {
+      "case": "nominal_sequential_dual_capture",
+      "final_global_state": "I1_HOLD",
+      "system_fault": "NONE",
+      "final_left_state": "HOLD",
+      "final_right_state": "HOLD",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 0,
+      "retraction_started": true,
+      "retraction_start_time_s": 2.4,
+      "both_receivers_qualified": true,
+      "final_payload_height_m": 0.4973272633136695,
+      "peak_line_tension_each_n": 2555.1973859772183,
+      "peak_phase_current_each_a": 78.57350384238691,
+      "peak_battery_current_a": 57.09374290180266,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 8.4205747882227,
+      "final_right_paid_length_m": 8.4205747882227,
+      "reset_completed": false,
+      "recovery_required": false
+    },
+    "trigger_held_during_arm": {
+      "case": "trigger_held_during_arm",
+      "final_global_state": "ARM_BLOCKED",
+      "system_fault": "TRIGGER_RELEASE_REQUIRED",
+      "final_left_state": "SAFE",
+      "final_right_state": "SAFE",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 0.45693456,
+      "final_right_paid_length_m": 0.45693456,
+      "reset_completed": false,
+      "recovery_required": false
+    },
+    "misfire_reset_retry_success": {
+      "case": "misfire_reset_retry_success",
+      "final_global_state": "I1_HOLD",
+      "system_fault": "NONE",
+      "final_left_state": "HOLD",
+      "final_right_state": "HOLD",
+      "left_attempts": 2,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": true,
+      "retraction_start_time_s": 5.3,
+      "both_receivers_qualified": true,
+      "final_payload_height_m": 0.4973272633136695,
+      "peak_line_tension_each_n": 2555.1973859772183,
+      "peak_phase_current_each_a": 78.57350384238691,
+      "peak_battery_current_a": 57.09374290180266,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 8.4205747882227,
+      "final_right_paid_length_m": 8.4205747882227,
+      "reset_completed": true,
+      "recovery_required": true
+    },
+    "partial_launch_recovery_required": {
+      "case": "partial_launch_recovery_required",
+      "final_global_state": "RECOVERY_REQUIRED",
+      "system_fault": "NONE",
+      "final_left_state": "RECOVERY_REQUIRED",
+      "final_right_state": "READY_FOR_RETRACTION",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 4.5,
+      "final_right_paid_length_m": 8.835770414168403,
+      "reset_completed": false,
+      "recovery_required": true
+    },
+    "tether_snag_during_left_flight": {
+      "case": "tether_snag_during_left_flight",
+      "final_global_state": "RECOVERY_REQUIRED",
+      "system_fault": "NONE",
+      "final_left_state": "RECOVERY_REQUIRED",
+      "final_right_state": "READY_FOR_RETRACTION",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 3.624375944190436,
+      "final_right_paid_length_m": 8.835770414168403,
+      "reset_completed": false,
+      "recovery_required": true
+    },
+    "premature_contact_left": {
+      "case": "premature_contact_left",
+      "final_global_state": "RECOVERY_REQUIRED",
+      "system_fault": "NONE",
+      "final_left_state": "RECOVERY_REQUIRED",
+      "final_right_state": "READY_FOR_RETRACTION",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 4.257864221028524,
+      "final_right_paid_length_m": 8.835770414168403,
+      "reset_completed": false,
+      "recovery_required": true
+    },
+    "left_contacts_but_does_not_capture": {
+      "case": "left_contacts_but_does_not_capture",
+      "final_global_state": "RECOVERY_REQUIRED",
+      "system_fault": "NONE",
+      "final_left_state": "RECOVERY_REQUIRED",
+      "final_right_state": "READY_FOR_RETRACTION",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 8.622072834567158,
+      "final_right_paid_length_m": 8.835770414168403,
+      "reset_completed": false,
+      "recovery_required": true
+    },
+    "accidental_rewind_during_flight": {
+      "case": "accidental_rewind_during_flight",
+      "final_global_state": "I1_HOLD",
+      "system_fault": "NONE",
+      "final_left_state": "HOLD",
+      "final_right_state": "HOLD",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": true,
+      "retraction_start_time_s": 2.4,
+      "both_receivers_qualified": true,
+      "final_payload_height_m": 0.4973272633136695,
+      "peak_line_tension_each_n": 2555.1973859772183,
+      "peak_phase_current_each_a": 78.57350384238691,
+      "peak_battery_current_a": 57.09374290180266,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 8.4205747882227,
+      "final_right_paid_length_m": 8.4205747882227,
+      "reset_completed": false,
+      "recovery_required": false
+    },
+    "capture_switch_stuck_true": {
+      "case": "capture_switch_stuck_true",
+      "final_global_state": "RECOVERY_REQUIRED",
+      "system_fault": "NONE",
+      "final_left_state": "RECOVERY_REQUIRED",
+      "final_right_state": "READY_FOR_RETRACTION",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 8.622072834567158,
+      "final_right_paid_length_m": 8.835770414168403,
+      "reset_completed": false,
+      "recovery_required": true
+    },
+    "remote_loss_while_arming": {
+      "case": "remote_loss_while_arming",
+      "final_global_state": "FAULT_LATCHED",
+      "system_fault": "REMOTE_TIMEOUT",
+      "final_left_state": "FAULT_LATCHED",
+      "final_right_state": "FAULT_LATCHED",
+      "left_attempts": 1,
+      "right_attempts": 1,
+      "rewind_denied_count": 1,
+      "retraction_started": false,
+      "retraction_start_time_s": -1.0,
+      "both_receivers_qualified": false,
+      "final_payload_height_m": 0.0,
+      "peak_line_tension_each_n": 0.0,
+      "peak_phase_current_each_a": 0.0,
+      "peak_battery_current_a": 0.0,
+      "drive_current_before_rewind_a": 0.0,
+      "final_left_paid_length_m": 0.45693456,
+      "final_right_paid_length_m": 0.45693456,
+      "reset_completed": false,
+      "recovery_required": false
+    }
+  },
+  "events": {
+    "nominal_sequential_dual_capture": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.595,
+        "side": "left"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 1.75,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_command_validating",
+        "time_s": 2.2,
+        "side": "system"
+      },
+      {
+        "event": "rewind_authorized_i1_started",
+        "time_s": 2.4,
+        "side": "system"
+      },
+      {
+        "event": "i1_a3_state_loaded_without_reset",
+        "time_s": 2.4,
+        "side": "system"
+      },
+      {
+        "event": "i1_clutch_verified_locked",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_CLUTCH_VERIFY",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 2.6,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLDING_BRAKE_RELEASE",
+        "time_s": 2.65,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SLACK_PICKUP",
+        "time_s": 2.75,
+        "side": "system"
+      },
+      {
+        "event": "i1_slack_removed_line_contact",
+        "time_s": 5.640000000000001,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_APPROACH",
+        "time_s": 5.640000000000001,
+        "side": "system"
+      },
+      {
+        "event": "i1_actual_line_seat_load_reached",
+        "time_s": 5.715,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_CHECK",
+        "time_s": 5.715,
+        "side": "system"
+      },
+      {
+        "event": "i1_seat_check_passed",
+        "time_s": 5.965,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_INITIAL_ASCENT",
+        "time_s": 5.965,
+        "side": "system"
+      },
+      {
+        "event": "i1_payload_liftoff",
+        "time_s": 6.1377500000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_target_height_first_crossing",
+        "time_s": 7.1850000000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_POSITION_SETTLE",
+        "time_s": 7.1850000000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_initial_ascent_complete",
+        "time_s": 9.285,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLD",
+        "time_s": 9.285,
+        "side": "system"
+      }
+    ],
+    "trigger_held_during_arm": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "arm_blocked_trigger_not_released",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ],
+    "misfire_reset_retry_success": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "fault_MISFIRE_NO_MUZZLE_EXIT",
+        "time_s": 1.05,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      },
+      {
+        "event": "reset_requested",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "physical_reset_confirmed",
+        "time_s": 3.0,
+        "side": "left"
+      },
+      {
+        "event": "left_channel_rearmed",
+        "time_s": 3.5,
+        "side": "left"
+      },
+      {
+        "event": "retry_trigger_requested",
+        "time_s": 4.0,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 4.1,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 4.15,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 4.15,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 4.795,
+        "side": "left"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 4.95,
+        "side": "left"
+      },
+      {
+        "event": "rewind_command_validating",
+        "time_s": 5.1000000000000005,
+        "side": "system"
+      },
+      {
+        "event": "rewind_authorized_i1_started",
+        "time_s": 5.3,
+        "side": "system"
+      },
+      {
+        "event": "i1_a3_state_loaded_without_reset",
+        "time_s": 5.3,
+        "side": "system"
+      },
+      {
+        "event": "i1_clutch_verified_locked",
+        "time_s": 5.3999999999999995,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_CLUTCH_VERIFY",
+        "time_s": 5.3999999999999995,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 5.5,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLDING_BRAKE_RELEASE",
+        "time_s": 5.55,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SLACK_PICKUP",
+        "time_s": 5.6499999999999995,
+        "side": "system"
+      },
+      {
+        "event": "i1_slack_removed_line_contact",
+        "time_s": 8.54,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_APPROACH",
+        "time_s": 8.54,
+        "side": "system"
+      },
+      {
+        "event": "i1_actual_line_seat_load_reached",
+        "time_s": 8.615,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_CHECK",
+        "time_s": 8.615,
+        "side": "system"
+      },
+      {
+        "event": "i1_seat_check_passed",
+        "time_s": 8.865,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_INITIAL_ASCENT",
+        "time_s": 8.865,
+        "side": "system"
+      },
+      {
+        "event": "i1_payload_liftoff",
+        "time_s": 9.037749999999999,
+        "side": "system"
+      },
+      {
+        "event": "i1_target_height_first_crossing",
+        "time_s": 10.085,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_POSITION_SETTLE",
+        "time_s": 10.085,
+        "side": "system"
+      },
+      {
+        "event": "i1_initial_ascent_complete",
+        "time_s": 12.184999999999999,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLD",
+        "time_s": 12.184999999999999,
+        "side": "system"
+      }
+    ],
+    "partial_launch_recovery_required": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "fault_PARTIAL_LAUNCH",
+        "time_s": 1.35,
+        "side": "left"
+      },
+      {
+        "event": "failed_shot_output_stopped",
+        "time_s": 1.4000000000000001,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      },
+      {
+        "event": "reset_requested",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "reset_denied_physical_recovery_missing",
+        "time_s": 2.5,
+        "side": "system"
+      }
+    ],
+    "tether_snag_during_left_flight": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "fault_TETHER_SNAG_DETECTED",
+        "time_s": 1.2,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "failed_shot_output_stopped",
+        "time_s": 1.25,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ],
+    "premature_contact_left": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "fault_PREMATURE_CONTACT",
+        "time_s": 1.25,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "failed_shot_output_stopped",
+        "time_s": 1.3,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ],
+    "left_contacts_but_does_not_capture": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "target_contact_no_capture",
+        "time_s": 1.595,
+        "side": "left"
+      },
+      {
+        "event": "failed_shot_output_stopped",
+        "time_s": 1.645,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ],
+    "accidental_rewind_during_flight": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 1.3,
+        "side": "system"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.595,
+        "side": "left"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 1.75,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_command_validating",
+        "time_s": 2.2,
+        "side": "system"
+      },
+      {
+        "event": "rewind_authorized_i1_started",
+        "time_s": 2.4,
+        "side": "system"
+      },
+      {
+        "event": "i1_a3_state_loaded_without_reset",
+        "time_s": 2.4,
+        "side": "system"
+      },
+      {
+        "event": "i1_clutch_verified_locked",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_CLUTCH_VERIFY",
+        "time_s": 2.5,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_PAYOUT_BRAKE_RELEASE",
+        "time_s": 2.6,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLDING_BRAKE_RELEASE",
+        "time_s": 2.65,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SLACK_PICKUP",
+        "time_s": 2.75,
+        "side": "system"
+      },
+      {
+        "event": "i1_slack_removed_line_contact",
+        "time_s": 5.640000000000001,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_APPROACH",
+        "time_s": 5.640000000000001,
+        "side": "system"
+      },
+      {
+        "event": "i1_actual_line_seat_load_reached",
+        "time_s": 5.715,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_SEAT_CHECK",
+        "time_s": 5.715,
+        "side": "system"
+      },
+      {
+        "event": "i1_seat_check_passed",
+        "time_s": 5.965,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_INITIAL_ASCENT",
+        "time_s": 5.965,
+        "side": "system"
+      },
+      {
+        "event": "i1_payload_liftoff",
+        "time_s": 6.1377500000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_target_height_first_crossing",
+        "time_s": 7.1850000000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_POSITION_SETTLE",
+        "time_s": 7.1850000000000005,
+        "side": "system"
+      },
+      {
+        "event": "i1_initial_ascent_complete",
+        "time_s": 9.285,
+        "side": "system"
+      },
+      {
+        "event": "i1_state_HOLD",
+        "time_s": 9.285,
+        "side": "system"
+      }
+    ],
+    "capture_switch_stuck_true": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "system_armed",
+        "time_s": 0.5,
+        "side": "system"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 0.9,
+        "side": "left"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 0.9500000000000001,
+        "side": "left"
+      },
+      {
+        "event": "trigger_requested",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "trigger_authorized",
+        "time_s": 1.2,
+        "side": "right"
+      },
+      {
+        "event": "physical_launch_command",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "muzzle_exit_detected",
+        "time_s": 1.25,
+        "side": "right"
+      },
+      {
+        "event": "fault_CAPTURE_SENSOR_DISAGREEMENT",
+        "time_s": 1.595,
+        "side": "left"
+      },
+      {
+        "event": "failed_shot_output_stopped",
+        "time_s": 1.645,
+        "side": "left"
+      },
+      {
+        "event": "target_contact",
+        "time_s": 1.895,
+        "side": "right"
+      },
+      {
+        "event": "receiver_qualified_output_stopped",
+        "time_s": 2.05,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ],
+    "remote_loss_while_arming": [
+      {
+        "event": "master_arm_requested",
+        "time_s": 0.0,
+        "side": "system"
+      },
+      {
+        "event": "fault_REMOTE_TIMEOUT",
+        "time_s": 0.35000000000000003,
+        "side": "system"
+      },
+      {
+        "event": "trigger_rejected_not_armed",
+        "time_s": 0.8,
+        "side": "left"
+      },
+      {
+        "event": "trigger_rejected_not_armed",
+        "time_s": 1.1,
+        "side": "right"
+      },
+      {
+        "event": "rewind_denied_interlocks_not_satisfied",
+        "time_s": 2.2,
+        "side": "system"
+      }
+    ]
+  },
+  "convergence": {
+    "retraction_start_difference_s": 0.0,
+    "final_height_difference_m": 0.0,
+    "peak_tension_difference_n": 0.0
+  },
+  "acceptance": {
+    "nominal_two_channels_reach_i1_hold": true,
+    "launch_command_never_energizes_rewind_drive": true,
+    "held_trigger_blocks_arming_and_launch": true,
+    "misfire_requires_reset_then_retry": true,
+    "partial_launch_cannot_auto_reset_or_rewind": true,
+    "snag_and_premature_contact_block_rewind": true,
+    "contact_without_capture_blocks_rewind": true,
+    "accidental_early_rewind_is_denied_but_later_valid_request_works": true,
+    "stuck_capture_switch_is_not_accepted_as_qualification": true,
+    "remote_timeout_while_arming_prevents_launch": true,
+    "inherited_i1_limits_remain_respected": true,
+    "controller_step_refinement_is_stable": true
+  }
+}

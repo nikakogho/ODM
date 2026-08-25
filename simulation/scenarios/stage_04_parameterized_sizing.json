@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_04_parameterized_sizing",
+  "stage_3_development_status": "approved",
+  "hardware_predictive": false,
+  "purpose": "Exercise a completely input-driven 1D feasibility and sizing model before adding detailed spool, cable, and gearbox dynamics.",
+  "requirements": {
+    "maximum_person_mass": {"value": 120.0, "unit": "kg", "confidence": "user"},
+    "carried_system_mass_allowance": {"value": 15.0, "unit": "kg", "confidence": "D"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "required_stored_cable_per_side": {"value": 25.0, "unit": "m", "confidence": "D"},
+    "load_cases": {
+      "normal_two_line_ascent": {
+        "active_lines": 2,
+        "upward_acceleration": {"value": 0.5, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.5, "unit": "m_per_s", "confidence": "D"},
+        "transient_load_multiplier": {"value": 1.25, "unit": "ratio", "confidence": "D"}
+      },
+      "single_line_static_hold": {
+        "active_lines": 1,
+        "upward_acceleration": {"value": 0.0, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.0, "unit": "m_per_s", "confidence": "D"},
+        "transient_load_multiplier": {"value": 1.0, "unit": "ratio", "confidence": "D"}
+      },
+      "single_line_conservative_transient": {
+        "active_lines": 1,
+        "upward_acceleration": {"value": 1.0, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.2, "unit": "m_per_s", "confidence": "D"},
+        "transient_load_multiplier": {"value": 1.5, "unit": "ratio", "confidence": "D"}
+      }
+    }
+  },
+  "candidate_design": {
+    "motor": {
+      "identity": "Flipsky 63100 140KV curve-calibrated equivalent",
+      "quantity": 2,
+      "torque_constant": {"value": 0.072, "unit": "N_m_per_A", "confidence": "B"},
+      "no_load_current": {"value": 1.5, "unit": "A", "confidence": "B"},
+      "equivalent_resistance": {"value": 0.14856081708449395, "unit": "ohm", "confidence": "B"},
+      "back_emf_constant": {"value": 0.07019050140764145, "unit": "V_s_per_rad", "confidence": "B"},
+      "operating_current_limit": {"value": 100.0, "unit": "A", "confidence": "B"},
+      "speed_limit": {"value": 10000.0, "unit": "rpm", "confidence": "B"}
+    },
+    "esc": {
+      "identity": "unresolved owned dual controller; provisional per-channel envelope",
+      "channel_count": 2,
+      "motor_current_limit_per_channel": {"value": 100.0, "unit": "A", "confidence": "C"},
+      "bus_voltage_range": {"value": [14.0, 84.0], "unit": "V", "confidence": "C"},
+      "modulation_utilization": {"value": 0.95, "unit": "ratio", "confidence": "D"},
+      "efficiency": {"value": 0.97, "unit": "ratio", "confidence": "D"},
+      "idle_power_per_active_channel": {"value": 5.0, "unit": "W", "confidence": "D"}
+    },
+    "battery": {
+      "identity": "selectable synthetic 18S candidate",
+      "series_cells": 18,
+      "minimum_open_circuit_voltage": {"value": 59.4, "unit": "V", "confidence": "D"},
+      "maximum_open_circuit_voltage": {"value": 75.6, "unit": "V", "confidence": "D"},
+      "internal_resistance": {"value": 0.03, "unit": "ohm", "confidence": "D"},
+      "discharge_current_limit": {"value": 120.0, "unit": "A", "confidence": "D"}
+    },
+    "gearbox": {
+      "identity": "selectable provisional 30:1 candidate",
+      "ratio": {"value": 30.0, "unit": "ratio", "confidence": "D"},
+      "worst_case_motoring_efficiency": {"value": 0.8, "unit": "ratio", "confidence": "D"},
+      "input_speed_limit": {"value": 10000.0, "unit": "rpm", "confidence": "D"},
+      "continuous_output_torque_limit": {"value": 160.0, "unit": "N_m", "confidence": "D"}
+    },
+    "drum": {
+      "identity": "selectable provisional grooved drum",
+      "core_radius": {"value": 0.025, "unit": "m", "confidence": "D"},
+      "flange_radius": {"value": 0.065, "unit": "m", "confidence": "D"},
+      "usable_width": {"value": 0.12, "unit": "m", "confidence": "D"},
+      "packing_factor": {"value": 0.9, "unit": "ratio", "confidence": "D"}
+    },
+    "cable": {
+      "identity": "selectable provisional tether",
+      "diameter": {"value": 0.004, "unit": "m", "confidence": "D"},
+      "working_load_limit": {"value": 2500.0, "unit": "N", "confidence": "D"},
+      "minimum_bend_radius": {"value": 0.02, "unit": "m", "confidence": "D"}
+    }
+  },
+  "unresolved_exact_inputs": [
+    "owned_esc.exact_sku",
+    "owned_esc.hardware_revision",
+    "owned_esc.firmware",
+    "motor.exact_sku_and_shaft",
+    "battery.cell_model_and_topology",
+    "gearbox.exact_model_and_maps",
+    "drum.measured_geometry_and_inertia",
+    "cable.exact_product_and_material_curve",
+    "harness.model_size_adjustment_and_3d_transform",
+    "launcher.geometry_energy_source_projectile_and_tether_path",
+    "anchor.interface_geometry_wall_material_and_attachment_model"
+  ]
+}

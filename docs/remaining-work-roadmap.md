@@ -1,0 +1,244 @@
+# Remaining simulation work after Stage 9A
+
+## Purpose
+
+This file is the forward work breakdown from the current shared-state 3D model
+to the final parameter-complete 3D simulation. Passing an intermediate gate is
+evidence about that model boundary only. It is never authorization to build,
+wear, launch, lift, or release support in reality.
+
+The end state is not “a convincing animation.” It is one continuous,
+force-driven, auditable simulation whose geometry and component properties are
+explicit inputs, whose important numerical ledgers close, and whose uncertain
+inputs produce outcome ranges rather than a single falsely precise answer.
+
+## What the model already contains
+
+- A 160 kg worst-case articulated 3D body represented by two exactly joined
+  rigid assemblies and 26 continuously integrated body states.
+- Two independent cable paths, captured projectiles/receivers, capstan axes,
+  motor/ESC channels, clutches, holding brakes, mechanical limiters, one shared
+  battery, and thermal/electrical states.
+- The sealed deployment-to-capture and braced-to-wall-supported state lineage;
+  absolute time and runtime fields are carried forward rather than recreated.
+- Unilateral finite ground and wall contact, explicit force/moment application,
+  receiver reactions, sampled control, fault detection, and brake-stop logic.
+- Conservation, constraint, cable-transport, electrical, thermal, symmetry,
+  fault, perturbation, and timestep checks appropriate to the present reduced
+  model.
+- A bounded short wall-supported ascent gate. Detailed I2-2C results are
+  sealed with its acceptance run.
+- A static parameterized 3D person/harness scene with explicit frames,
+  landmarks and routes whose four load nodes reproduce the sealed cable forces
+  and moments exactly. See `docs/stage-09a.md`.
+
+## What is still simplified or absent
+
+| Area | Present representation | Required final representation |
+|---|---|---|
+| Human | Two rigid assemblies and one joint | Editable articulated segments, dimensions, masses, inertias, pose, and joint properties |
+| Harness | Reduced force pickup points | Exact harness size/adjustment, 3D strap paths, connectors, sliding, elasticity, body contact and load sharing |
+| Cable | Massless axial `EA/L` line | Validated distributed mass, sag/waves, bending where relevant, guide and capstan contact, termination behavior |
+| Attachment | Captured projectile with reduced keeper constraint | Selected attachment geometry, material/contact behavior, wall-layer uncertainty, miss/marginal/failure cases |
+| Drivetrain | Parameterized motors, gearing, capstans, brakes and lumped inertia | Exact geometry plus measured or bounded maps, inertias, backlash/compliance, brake and limiter behavior |
+| Structure | Reaction accounting without chassis/fastener stress | Frame, mounts, receiver structure and substrate compliance or bounded reduced equivalents |
+| Electrical | Shared battery, limits, losses and thermal nodes | Exact cells/topology, BMS, conductors/connectors/fuses/contactors, latency and measured thermal/electrical maps |
+| Environment | Gravity plus limited contact boundaries | Wind/drag, obstacle and ground geometry, temperature range and selected environmental cases |
+| Validation | Analytic and cross-stage numerical checks | Bench/coupon/subsystem data calibration with held-out validation and uncertainty accounting |
+
+## Parameter-complete input contract
+
+Unknown hardware does not block software construction. Every unknown becomes a
+validated input with units, source, confidence grade, allowed range and whether
+it was measured, published, inferred, or provisional. The simulator must reject
+missing fields required by the selected fidelity instead of silently choosing
+hidden defaults.
+
+Measurements needed later include:
+
+- user segment dimensions/masses and pose range, plus total carried mass;
+- harness make/model/size, adjustment lengths, strap widths/thicknesses,
+  connector geometry, anatomical landmark transforms and candidate routing;
+- receiver/attachment/wall geometry and material/contact test data;
+- cable diameter, linear density, axial and bending response, damping,
+  terminations, bend limits, friction and environmental condition;
+- motor variant and winding, torque constant, resistance, inertia and
+  temperature-dependent limits;
+- gearbox ratio, efficiency maps in both directions, backlash, stiffness,
+  rated/peak torque, input/output inertias and mounting drawings;
+- capstan, bearing, shaft, brake, clutch and limiter geometry, mass properties,
+  friction/torque curves and switching times;
+- battery cells/topology, capacity, resistance/OCV maps, BMS and current limits;
+- ESC hardware/firmware identity, current sensing, switching/control limits and
+  command/telemetry latency;
+- chassis, fastener and receiver/substrate stiffness/strength evidence where
+  a reduced compliance model is used.
+
+## Remaining gated sequence
+
+### Stage 9A — editable 3D human and harness geometry (passed)
+
+Build the input schema and visible reference frames first. Import exact body
+dimensions and mass properties when available; until then use clearly labeled
+provisional values and broad sweeps. Represent every harness attachment and
+guide in harness, body-segment and world coordinates.
+
+Pass only if transforms round-trip, closed routes have consistent length,
+left/right mirrors agree, total harness reactions close to cable reactions,
+and changing any declared dimension updates geometry without source edits.
+
+**Result:** 17/17 development checks, 14 focused tests and 81 broad
+fit/placement stress cases pass. This is a
+zero-duration geometry/interface gate; all current dimensions are provisional
+and no strap/contact or human-safety conclusion is present. The full repository
+regression passes 305/305 tests.
+
+### Stage 9B — strap mechanics, routing and body contact
+
+Add discretized elastic webbing, connector/contact geometry, friction or
+one-way sliding where selected, strap load sharing, and body/clothing contact.
+Sweep fit, adjustment, body pose, pickup position and routing.
+
+Pass only after strap/contact refinement converges, no route tunnels through a
+body or component, forces and moments close, and local pressure outputs remain
+descriptive rather than injury/safety claims without validated criteria.
+
+#### Stage 9B-0 — component-law benchmarks (passed)
+
+The unilateral elastic element, parallel slack/stiffness load sharing,
+friction-wrap boundary and circular compliant-contact reference pass 17/17
+gates, 19 focused tests and the 324/324 full repository regression without
+body/runtime advance. The direct physical
+two-branch interpretation of the old virtual 55/45 connector is rejected by a
+7.39% best-equilibrium residual. See `docs/stage-09b0.md`.
+
+#### Stage 9B-1 — routed static 3D harness (passed)
+
+The selected simulation candidate is a bilateral rigid pelvic yoke with eight
+tension-only routed branches. It passes 17/17 gates, 21/21 focused tests,
+345/345 full repository tests, all 27 fit/halfspan/friction cases and nine
+independent cable-load cases without advancing the body. The old virtual
+connectors are 65.5 mm inside a provisional body proxy; the new cable eyes move
+about 204 mm and therefore invalidate every older motion result. See
+`docs/stage-09b1.md`.
+
+#### Stage 9B-2 — static hardware detail and structural screen (passed)
+
+Replace the massless rigid-yoke envelope with parameterized candidate sections,
+materials, joints, fasteners, pins/bearings, cable terminations, webbing
+terminations and manufacturing tolerances. Calculate member and joint reactions,
+yield/buckling/fatigue screens, interface clearances and assembly constraints.
+No body motion is authorized in this substage.
+
+**Result:** a demountable welded/bolted S355J2H square-tube candidate passes
+16/16 development checks and 23/23 focused tests, plus 27 load, 27 manufacturing
+and 27 clearance cases. Its easily fabricated steel baseline is approximately
+9.54 kg and retains only 1 mm of modeled interface-clearance margin over the
+development gate, so neither the mass nor packaging is final. See
+`docs/stage-09b2.md`.
+
+#### Stage 9B-3 — changed-geometry motion reintegration (passed)
+
+Rebuild the coupled body, harness, cable and winch boundary using the moved
+cable-eye geometry. Begin with supported zero-motion and infinitesimal-step
+reductions, then repeat convergence, energy, fault and motion checks. The old
+motion checkpoint may be used only as a comparison load case, not as a valid
+continuation state across the geometry change.
+
+**Result:** the reconstructed physical-eye boundary preserves the 120 kg person
+plus 40 kg equipment mass ledger, imports the 9.537 kg yoke distribution and
+355 mm halfspan, and passes 15/15 development gates plus 18/18 focused tests.
+The full historical regression passes 386/386 tests.
+The nominal supported 0.50 m rise peaks at 804.5 N and 24.26 A. Seven fault
+cases and five geometry/mass/inertia sensitivities retain wall support, avoid
+ground support and end in their declared terminal states. Peak nominal body
+angular speed rises from 0.00360 to 0.00843 rad/s relative to the stale virtual
+connector comparison, confirming that the old motion was not reusable. See
+`docs/stage-09b3.md`.
+
+### Stage A6 — detailed attachment and target uncertainty, in parallel
+
+Replace the reduced receiver constraint with candidate-specific geometry and
+rate-dependent contact/material behavior. Model aim and wall-layer uncertainty,
+no-capture, marginal capture, local damage proxy, keeper closure, cycling and
+post-capture retention. Keep this track separate until both its output state
+and Stage 9 harness interface are independently valid.
+
+It must join the main timeline before Stage 11 fault campaigns; Stage 12 may
+not start with a teleport or reset between launch, attachment and retraction.
+
+### Stage 10A — flexible-cable benchmark
+
+Implement a short distributed-cable model and validate it against analytic or
+published axial-wave, sag, pendulum and bending cases. Run mesh and timestep
+refinement and compare it with the current massless axial element.
+
+### Stage 10B — guides, terminations and capstan/drum interaction
+
+Add the selected guide path, guide contact/friction, termination compliance and
+the traction-capstan/storage interface. Use high-resolution helical winding
+only in bounded submodels if a validated reduced drum law reproduces the
+quantities that matter to the full event.
+
+Stage 10 passes only when the reduced/high-fidelity difference is converged and
+explained over slack pickup, launch, capture and loaded retrieval cases.
+
+### Stage 11A — environment, structure and contacts
+
+Add selected wall/ground/obstacle geometry, substrate/receiver/chassis
+compliance, wind/drag and environmental ranges. Structural FEA may be a coupled
+submodel or validated reduced compliance; it must not be implied by a rigid
+constraint.
+
+### Stage 11B — sensing, controller and full fault campaign
+
+Add sensor noise/bias/dropout, latency/jitter, saturation, one-channel and
+common-power faults, brake/keeper/limiter failures, cable snag/cut/slack pickup,
+regeneration limits and deliberately chosen recovery states. Each fault needs a
+trigger, detector, response, terminal criterion and pass/fail reason.
+
+### Stage 12A — one continuous integrated 3D timeline
+
+Unite hand command, both launches, flight, target contact, keeper closure,
+cable state, wall/body/harness contacts, both drivetrains and supported ascent
+without resetting time, position, velocity, cable length, electrical state or
+thermal state.
+
+### Stage 12B — calibration, validation and uncertainty campaign
+
+Calibrate only against traceable bench/coupon/subsystem data, then test against
+held-out measurements. Run structured worst cases and Monte Carlo/interval
+sweeps for influential uncertain inputs. Report distributions, sensitivity and
+failure regions rather than only the nominal animation.
+
+### Stage 12C — final auditable simulation and visualization
+
+Deliver an interactive 3D view synchronized to traces and events, a complete
+input/source manifest, scope matrix, solver/convergence report, validation
+report, nominal and failure cases, and reproducible run commands. The physics
+model remains the source of truth; the renderer only displays saved states.
+
+## Cross-cutting checks that remain mandatory
+
+At every stage, preserve and extend:
+
+- exact checkpoint lineage, hashes, units and coordinate-frame definitions;
+- analytic reductions to earlier 1D/2D/3D cases when the new effect is off;
+- force, moment, momentum, energy and electrical/thermal accounting;
+- joint, strap, cable, contact and state-machine constraint residuals;
+- timestep, mesh/contact and parameter refinement;
+- rotation, mirror and left/right symmetry tests;
+- nominal, boundary, deliberately invalid, sensor and physical-fault cases;
+- no `NaN`, hidden clamp, silent reset, prescribed-motion shortcut or
+  renderer-to-physics feedback;
+- a red-team review before sealing each major integration checkpoint.
+
+## Immediate next gate after Stage 9B-3
+
+Begin Stage 10A only after explicit approval. Implement a bounded distributed
+cable model and validate it independently against axial-wave travel, static sag
+and pendulum reductions with mesh and timestep refinement. Only after those
+benchmarks pass may it replace the present massless `EA/L` cable in the moving
+Stage 9B-3 boundary. Exact body, harness, yoke and connector inputs remain
+replaceable. Track A6 attachment refinement continues in parallel and must join
+the main timeline before Stage 11 fault campaigns.

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "scenario_id": "integration_i2_2b_supported_transition_3d",
+  "hardware_predictive": false,
+  "purpose": "Continuously advance the sealed I2-1 state through controlled proof-tension reduction, brace-to-ground transfer, a force-driven ground approach, compliant wall-contact acquisition, vertical cable load transfer, and a brake-held supported final state.",
+  "dependencies": {
+    "i2_1_scenario": "scenarios/integration_i2_braced_hold_3d.json",
+    "i2_1_model": "src/odm_sim/integration_i2_braced_hold_3d.py",
+    "i2_1_checkpoint": "results/integration_i2/candidate_braced_hold_3d/i2_1_checkpoint.json",
+    "i2_2a_scenario": "scenarios/integration_i2_motion_geometry_3d.json",
+    "i2_2a_model": "src/odm_sim/integration_i2_motion_geometry_3d.py",
+    "i2_2a_summary": "results/integration_i2_geometry/candidate_motion_geometry_3d/summary.json"
+  },
+  "runtime": {
+    "duration": {"value": 60.0, "unit": "s"},
+    "physics_time_step": {"value": 0.001, "unit": "s"},
+    "controller_period": {"value": 0.005, "unit": "s"},
+    "output_interval": {"value": 0.05, "unit": "s"},
+    "initial_verify_duration": {"value": 0.25, "unit": "s"},
+    "brake_release_duration": {"value": 0.35, "unit": "s"},
+    "minimum_low_tension_settle": {"value": 0.50, "unit": "s"},
+    "brace_to_ground_transfer_duration": {"value": 2.50, "unit": "s"},
+    "load_transfer_duration": {"value": 6.0, "unit": "s"},
+    "final_hold_duration": {"value": 1.0, "unit": "s"}
+  },
+  "motion_and_tension_control": {
+    "low_tension_each": {"value": 75.0, "unit": "N", "confidence": "D"},
+    "low_tension_tolerance": {"value": 15.0, "unit": "N", "confidence": "D"},
+    "maximum_tension_command_slew": {"value": 100.0, "unit": "N_per_s", "confidence": "D"},
+    "maximum_retrieval_speed": {"value": 0.40, "unit": "m_per_s", "confidence": "D"},
+    "maximum_retrieval_acceleration": {"value": 2.00, "unit": "m_per_s2", "confidence": "D"},
+    "cable_length_position_gain": {"value": 5.0, "unit": "per_s", "confidence": "D"},
+    "tension_trim_gain": {"value": 0.000005, "unit": "m_per_N_s", "confidence": "D"},
+    "axis_speed_servo_bandwidth": {"value": 80.0, "unit": "per_s", "confidence": "D"},
+    "approach_cruise_speed": {"value": 0.35, "unit": "m_per_s", "confidence": "D"},
+    "approach_acceleration_limit": {"value": 0.20, "unit": "m_per_s2", "confidence": "D"},
+    "approach_deceleration_limit": {"value": 0.35, "unit": "m_per_s2", "confidence": "D"},
+    "approach_velocity_gain": {"value": 2.5, "unit": "per_s", "confidence": "D"},
+    "lateral_position_gain": {"value": 2.0, "unit": "per_s2", "confidence": "D"},
+    "lateral_velocity_gain": {"value": 3.0, "unit": "per_s", "confidence": "D"},
+    "vertical_position_gain": {"value": 12.0, "unit": "per_s2", "confidence": "D"},
+    "vertical_velocity_gain": {"value": 7.0, "unit": "per_s", "confidence": "D"},
+    "maximum_locomotion_force": {"value": 450.0, "unit": "N", "confidence": "D"},
+    "maximum_locomotion_power": {"value": 180.0, "unit": "W", "confidence": "D"},
+    "note": "The approach target is followed through a finite external ground-contact force. COM position is integrated from forces and is never assigned to the target path. Cable speed uses measured chord-rate feedforward plus a small tension-error trim, followed by a finite-bandwidth torque/current loop."
+  },
+  "ground_contact": {
+    "plane_y": {"value": 0.0, "unit": "m", "confidence": "D"},
+    "support_half_width": {"value": 0.15, "unit": "m", "confidence": "D"},
+    "support_half_length": {"value": 0.18, "unit": "m", "confidence": "D"},
+    "friction_coefficient": {"value": 0.60, "unit": "ratio", "confidence": "D"},
+    "torsional_friction_radius": {"value": 0.08, "unit": "m", "confidence": "D"},
+    "maximum_gate_utilization": {"value": 0.80, "unit": "ratio", "confidence": "D"}
+  },
+  "wall_contact": {
+    "plane_z": {"value": 8.0, "unit": "m", "confidence": "D"},
+    "com_standoff": {"value": 0.45, "unit": "m", "confidence": "D"},
+    "normal_stiffness": {"value": 30000.0, "unit": "N_per_m", "confidence": "D"},
+    "normal_damping": {"value": 2000.0, "unit": "N_s_per_m", "confidence": "D"},
+    "normal_capacity": {"value": 6000.0, "unit": "N", "confidence": "D"},
+    "contact_half_width": {"value": 0.35, "unit": "m", "confidence": "D"},
+    "contact_half_height": {"value": 0.60, "unit": "m", "confidence": "D"},
+    "contact_detect_force": {"value": 10.0, "unit": "N", "confidence": "D"},
+    "contact_confirm_duration": {"value": 0.20, "unit": "s", "confidence": "D"},
+    "maximum_gate_utilization": {"value": 0.80, "unit": "ratio", "confidence": "D"},
+    "note": "This is a finite compliant body-to-wall pad reduced model. It is not a human-hand contact, receiver reaction, or hardware rating."
+  },
+  "retained_receiver_boundary": {
+    "mode": "rigid_keeper_constraint_at_exact_sealed_pose",
+    "structural_reaction_capacity_each": {"value": 22200.0, "unit": "N", "confidence": "D"},
+    "note": "A5B already resolved impact and keeper closure with microsecond-scale contact steps. I2-2B is a slow load-transfer stage, so it retains each projectile at its exact sealed pose and recomputes the receiver constraint reaction from cable and gravity. Reusing the stiff impact penalty at the 1 ms slow-stage step is numerically invalid."
+  },
+  "attitude_control": {
+    "rotation_stiffness": {"value": [650.0, 350.0, 650.0], "unit": "N_m_per_rad", "confidence": "D"},
+    "rotation_damping": {"value": [260.0, 160.0, 260.0], "unit": "N_m_s_per_rad", "confidence": "D"}
+  },
+  "fault_detection": {
+    "heartbeat_timeout": {"value": 0.25, "unit": "s"},
+    "encoder_disagreement_speed": {"value": 0.03, "unit": "m_per_s"},
+    "encoder_disagreement_duration": {"value": 0.08, "unit": "s"},
+    "line_mismatch_limit": {"value": 100.0, "unit": "N"},
+    "line_mismatch_duration": {"value": 0.10, "unit": "s"},
+    "maximum_line_tension": {"value": 2800.0, "unit": "N"},
+    "maximum_body_speed": {"value": 0.75, "unit": "m_per_s"},
+    "maximum_body_tilt": {"value": 0.20, "unit": "rad"},
+    "minimum_receiver_stop_margin": {"value": 0.035, "unit": "rad"}
+  },
+  "development_gates": {
+    "maximum_state_import_error": 1e-12,
+    "maximum_cable_transport_residual_m": 1e-8,
+    "maximum_joint_position_gap_m": 0.001,
+    "maximum_joint_velocity_gap_m_per_s": 0.01,
+    "maximum_tension_overshoot_n": 125.0,
+    "maximum_tension_tracking_error_n": 60.0,
+    "maximum_left_right_tension_mismatch_n": 40.0,
+    "maximum_final_com_position_error_m": 0.025,
+    "maximum_final_com_speed_m_per_s": 0.02,
+    "maximum_final_body_angular_speed_rad_per_s": 0.03,
+    "maximum_wall_penetration_m": 0.025,
+    "maximum_wall_contact_force_n": 1000.0,
+    "maximum_ground_utilization": 0.80,
+    "maximum_wall_utilization": 0.80,
+    "maximum_momentum_residual_n_s": 0.8,
+    "maximum_angular_momentum_residual_n_m_s": 1.0,
+    "maximum_mechanical_energy_residual_j": 8.0,
+    "maximum_timestep_final_position_difference_m": 0.004,
+    "maximum_timestep_peak_tension_difference_n": 12.0,
+    "maximum_timestep_event_time_difference_s": 0.03
+  },
+  "cases": {
+    "nominal_supported_transition": {"fault": "none"},
+    "support_feedback_loss": {"fault": "support_feedback_loss", "fault_time_s": 2.0},
+    "right_encoder_stuck": {"fault": "right_encoder_stuck", "fault_time_s": 8.0},
+    "right_keeper_feedback_loss": {"fault": "right_keeper_feedback_loss", "fault_time_s": 10.0},
+    "wall_contact_sensor_stuck_low": {"fault": "wall_contact_sensor_stuck_low", "fault_time_s": 23.0},
+    "remote_heartbeat_loss": {"fault": "remote_heartbeat_loss", "fault_time_s": 9.0},
+    "excessive_motion_command": {"fault": "excessive_motion_command", "fault_time_s": 1.0},
+    "right_tension_bias_low": {"fault": "right_tension_bias_low", "fault_time_s": 21.5}
+  },
+  "forbidden": [
+    "support-boundary removal",
+    "unsupported ascent",
+    "prescribed body-position assignment",
+    "receiver relocation",
+    "silent state or clock reset",
+    "claim of hardware or human safety validation"
+  ],
+  "not_modeled": [
+    "human gait, foot stepping, ankle biomechanics, or balance recovery",
+    "distributed cable mass, sag, waves, bending, whip, or guide contact",
+    "detailed wall-pad pressure distribution, anatomy, comfort, or injury",
+    "component tolerances, backlash, gear mesh dynamics, fatigue, wear, or certification",
+    "measured physical rotor, gearbox, capstan, and motor inertias",
+    "wall substrate, receiver frame, fastener, harness textile, or anchor structural FEA"
+  ]
+}

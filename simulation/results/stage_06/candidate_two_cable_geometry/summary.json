@@ -1,0 +1,350 @@
+{
+  "scenario_id": "stage_06_two_independent_cables_2d_point_mass",
+  "run_id": "candidate_two_cable_geometry",
+  "generated_utc": "2026-07-19T18:31:41.713251+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_06_two_cable_2d.json",
+  "scenario_sha256": "5a9176763c1e713902c2005b48133a29f7a1f888e4c2fe691ea7e17c3a2cfe5c",
+  "model_sha256": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+  "solver": {
+    "physics_time_step_s": 0.0005,
+    "output_interval_s": 0.005
+  },
+  "command_plans": {
+    "symmetric_vertical_lift": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.46336462058696,
+        4.46336462058696
+      ],
+      "target_rest_m": [
+        4.022093018155291,
+        4.022093018155291
+      ],
+      "initial_tension_n": [
+        877.1334412619324,
+        877.1334412619324
+      ],
+      "target_tension_n": [
+        903.5855993983081,
+        903.5855993983081
+      ],
+      "motion_duration_s": 4.620985414790419,
+      "reason": "two-line static endpoints"
+    },
+    "lateral_target_right": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.46336462058696,
+        4.46336462058696
+      ],
+      "target_rest_m": [
+        4.375757770804076,
+        3.8893761291666666
+      ],
+      "initial_tension_n": [
+        877.1334412619324,
+        877.1334412619324
+      ],
+      "target_tension_n": [
+        716.3629358150147,
+        1062.387083333333
+      ],
+      "motion_duration_s": 6.0107934263036045,
+      "reason": "two-line static endpoints"
+    },
+    "lateral_target_left_mirror": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.46336462058696,
+        4.46336462058696
+      ],
+      "target_rest_m": [
+        3.8893761291666666,
+        4.375757770804076
+      ],
+      "initial_tension_n": [
+        877.1334412619324,
+        877.1334412619324
+      ],
+      "target_tension_n": [
+        1062.387083333333,
+        716.3629358150147
+      ],
+      "motion_duration_s": 6.0107934263036045,
+      "reason": "two-line static endpoints"
+    },
+    "right_line_cut_during_lift": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.46336462058696,
+        4.46336462058696
+      ],
+      "target_rest_m": [
+        4.022093018155291,
+        4.022093018155291
+      ],
+      "initial_tension_n": [
+        877.1334412619324,
+        877.1334412619324
+      ],
+      "target_tension_n": [
+        903.5855993983081,
+        903.5855993983081
+      ],
+      "motion_duration_s": 4.620985414790419,
+      "reason": "two-line static endpoints"
+    },
+    "single_left_line_pendulum": {
+      "feasible": true,
+      "initial_rest_m": [
+        3.98430936,
+        10.0
+      ],
+      "target_rest_m": [
+        3.98430936,
+        10.0
+      ],
+      "initial_tension_n": [
+        1569.0639999999999,
+        0.0
+      ],
+      "target_tension_n": [
+        1569.0639999999999,
+        0.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "single left line"
+    },
+    "both_lines_slack_ballistic": {
+      "feasible": true,
+      "initial_rest_m": [
+        10.0,
+        10.0
+      ],
+      "target_rest_m": [
+        10.0,
+        10.0
+      ],
+      "initial_tension_n": [
+        0.0,
+        0.0
+      ],
+      "target_tension_n": [
+        0.0,
+        0.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "both lines disabled"
+    },
+    "outside_tension_cone_target": {
+      "feasible": false,
+      "initial_rest_m": [
+        0.0,
+        0.0
+      ],
+      "target_rest_m": [
+        0.0,
+        0.0
+      ],
+      "initial_tension_n": [
+        0.0,
+        0.0
+      ],
+      "target_tension_n": [
+        0.0,
+        0.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "target lies outside the positive-tension cone"
+    }
+  },
+  "cases": {
+    "symmetric_vertical_lift": {
+      "case": "symmetric_vertical_lift",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": 0.0,
+      "final_position_y_m": 0.5000000000033913,
+      "target_position_error_m": 3.391287251020003e-12,
+      "maximum_absolute_x_m": 0.0,
+      "peak_speed_m_per_s": 0.1699792931615395,
+      "peak_acceleration_m_per_s2": 0.18065005879766893,
+      "peak_left_tension_n": 910.0055615560796,
+      "peak_right_tension_n": 910.0055615560796,
+      "minimum_left_tension_n": 877.1334412618698,
+      "minimum_right_tension_n": 877.1334412618698,
+      "peak_commanded_reel_speed_m_per_s": 0.14999999158469285,
+      "left_slack_ever": false,
+      "right_slack_ever": false,
+      "peak_left_anchor_load_n": 910.0055615560796,
+      "peak_right_anchor_load_n": 910.0055615560796,
+      "actuator_work_j": 785.0052430633026,
+      "cable_damping_loss_j": 0.002211322596945205,
+      "cut_release_energy_j": 0.0,
+      "maximum_absolute_energy_residual_j": 7.520483336520556e-06,
+      "pendulum_half_period_s": -1.0
+    },
+    "lateral_target_right": {
+      "case": "lateral_target_right",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": 0.5000180247758076,
+      "final_position_y_m": 0.40000193069594825,
+      "target_position_error_m": 1.8127882660652587e-05,
+      "maximum_absolute_x_m": 0.5002299396330122,
+      "peak_speed_m_per_s": 0.16760056886729513,
+      "peak_acceleration_m_per_s2": 0.13364344570694806,
+      "peak_left_tension_n": 877.4684223134997,
+      "peak_right_tension_n": 1070.0669494692563,
+      "minimum_left_tension_n": 706.6092848580757,
+      "minimum_right_tension_n": 877.1334412618698,
+      "peak_commanded_reel_speed_m_per_s": 0.14999999677558748,
+      "left_slack_ever": false,
+      "right_slack_ever": false,
+      "peak_left_anchor_load_n": 877.4684223134997,
+      "peak_right_anchor_load_n": 1070.0669494692563,
+      "actuator_work_j": 628.145728481748,
+      "cable_damping_loss_j": 0.004541429259721498,
+      "cut_release_energy_j": 0.0,
+      "maximum_absolute_energy_residual_j": 3.540424700076983e-06,
+      "pendulum_half_period_s": -1.0
+    },
+    "lateral_target_left_mirror": {
+      "case": "lateral_target_left_mirror",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": -0.5000180247758076,
+      "final_position_y_m": 0.40000193069594825,
+      "target_position_error_m": 1.8127882660652587e-05,
+      "maximum_absolute_x_m": 0.5002299396330122,
+      "peak_speed_m_per_s": 0.16760056886729513,
+      "peak_acceleration_m_per_s2": 0.13364344570694806,
+      "peak_left_tension_n": 1070.0669494692563,
+      "peak_right_tension_n": 877.4684223134997,
+      "minimum_left_tension_n": 877.1334412618698,
+      "minimum_right_tension_n": 706.6092848580757,
+      "peak_commanded_reel_speed_m_per_s": 0.14999999677558748,
+      "left_slack_ever": false,
+      "right_slack_ever": false,
+      "peak_left_anchor_load_n": 1070.0669494692563,
+      "peak_right_anchor_load_n": 877.4684223134997,
+      "actuator_work_j": 628.145728481748,
+      "cable_damping_loss_j": 0.004541429259721498,
+      "cut_release_energy_j": 0.0,
+      "maximum_absolute_energy_residual_j": 3.540424700076983e-06,
+      "pendulum_half_period_s": -1.0
+    },
+    "right_line_cut_during_lift": {
+      "case": "right_line_cut_during_lift",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": -3.8648397536692927,
+      "final_position_y_m": 0.420204103300018,
+      "target_position_error_m": 3.865663423873407,
+      "maximum_absolute_x_m": 3.9668055179939854,
+      "peak_speed_m_per_s": 3.1417876345012514,
+      "peak_acceleration_m_per_s2": 5.4946784918791,
+      "peak_left_tension_n": 1964.3389218424074,
+      "peak_right_tension_n": 893.3042075386036,
+      "minimum_left_tension_n": 877.1334412618698,
+      "minimum_right_tension_n": 0.0,
+      "peak_commanded_reel_speed_m_per_s": 0.14999999158469285,
+      "left_slack_ever": false,
+      "right_slack_ever": true,
+      "peak_left_anchor_load_n": 1964.3389218424074,
+      "peak_right_anchor_load_n": 893.3042075386036,
+      "actuator_work_j": 741.0903406731361,
+      "cable_damping_loss_j": 1.6016405259677142,
+      "cut_release_energy_j": 3.942819177384321,
+      "maximum_absolute_energy_residual_j": 0.01894918910772958,
+      "pendulum_half_period_s": -1.0
+    },
+    "single_left_line_pendulum": {
+      "case": "single_left_line_pendulum",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": -1.9117880810501267,
+      "final_position_y_m": 0.0009677605029437357,
+      "target_position_error_m": -1.0,
+      "maximum_absolute_x_m": 2.1277151844454876,
+      "peak_speed_m_per_s": 0.2,
+      "peak_acceleration_m_per_s2": 0.31311519100159046,
+      "peak_left_tension_n": 1571.6562435637884,
+      "peak_right_tension_n": 0.0,
+      "minimum_left_tension_n": 1568.2075390833936,
+      "minimum_right_tension_n": 0.0,
+      "peak_commanded_reel_speed_m_per_s": 0.0,
+      "left_slack_ever": false,
+      "right_slack_ever": true,
+      "peak_left_anchor_load_n": 1571.6562435637884,
+      "peak_right_anchor_load_n": 0.0,
+      "actuator_work_j": 0.0,
+      "cable_damping_loss_j": 1.6973544728025187e-05,
+      "cut_release_energy_j": 0.0,
+      "maximum_absolute_energy_residual_j": 7.043432503905933e-11,
+      "pendulum_half_period_s": 2.007
+    },
+    "both_lines_slack_ballistic": {
+      "case": "both_lines_slack_ballistic",
+      "terminal_state": "COMPLETED",
+      "feasible": true,
+      "final_position_x_m": 0.7500000000000007,
+      "final_position_y_m": 0.7741687500000116,
+      "target_position_error_m": -1.0,
+      "maximum_absolute_x_m": 0.7500000000000007,
+      "peak_speed_m_per_s": 3.267919224158499,
+      "peak_acceleration_m_per_s2": 9.80665,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 0.0,
+      "minimum_left_tension_n": 0.0,
+      "minimum_right_tension_n": 0.0,
+      "peak_commanded_reel_speed_m_per_s": 0.0,
+      "left_slack_ever": true,
+      "right_slack_ever": true,
+      "peak_left_anchor_load_n": 0.0,
+      "peak_right_anchor_load_n": 0.0,
+      "actuator_work_j": 0.0,
+      "cable_damping_loss_j": 0.0,
+      "cut_release_energy_j": 0.0,
+      "maximum_absolute_energy_residual_j": 6.821210263296962e-12,
+      "pendulum_half_period_s": -1.0
+    },
+    "outside_tension_cone_target": {
+      "case": "outside_tension_cone_target",
+      "terminal_state": "INFEASIBLE_STATIC_TARGET",
+      "feasible": false,
+      "reason": "target lies outside the positive-tension cone"
+    }
+  },
+  "ballistic_hand_check": {
+    "expected_x_m": 0.75,
+    "expected_y_m": 0.7741687500000001,
+    "position_error_m": 1.156551889201422e-14
+  },
+  "pendulum_hand_check": {
+    "expected_small_angle_half_period_s": 2.0064092925890407,
+    "simulated_half_period_s": 2.007,
+    "absolute_error_s": 0.0005907074109594568
+  },
+  "convergence": {
+    "final_position_difference_m": 3.3306690738754696e-16,
+    "peak_left_tension_difference_n": 9.956431767932372e-08,
+    "actuator_work_difference_j": 5.30838588019833e-06
+  },
+  "acceptance": {
+    "symmetric_case_remains_on_vertical_axis": true,
+    "symmetric_case_settles_at_target": true,
+    "mirrored_lateral_targets_are_symmetric": true,
+    "lateral_cases_settle_at_targets": true,
+    "right_line_cut_is_explicit_and_goes_slack": true,
+    "all_two_line_operational_tensions_respect_boundary": true,
+    "all_commanded_reel_speeds_respect_limit": true,
+    "ballistic_slack_case_matches_hand_solution": true,
+    "single_line_case_matches_small_angle_pendulum": true,
+    "outside_tension_cone_target_is_rejected": true,
+    "energy_ledgers_close": true,
+    "time_step_refinement_is_converged": true
+  }
+}

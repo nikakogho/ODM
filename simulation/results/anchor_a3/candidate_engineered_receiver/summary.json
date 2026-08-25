@@ -1,0 +1,568 @@
+{
+  "scenario_id": "anchor_a3_engineered_receiver_contact_capture",
+  "run_id": "candidate_engineered_receiver",
+  "generated_utc": "2026-07-19T21:58:36.527451+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a3_contact_capture.json",
+  "scenario_sha256": "82e43d6246924f7d4aa94093d1f873c2cf08c726275f3a4fedd479cdb9ae01e8",
+  "model_sha256": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+  "solver": {
+    "physics_time_step_s": 1e-05,
+    "output_interval_s": 0.0005
+  },
+  "cases": {
+    "nominal_engineered_receiver": {
+      "case": "nominal_engineered_receiver",
+      "terminal_state": "READY_FOR_I1_HANDOFF",
+      "captured": true,
+      "proof_passed": true,
+      "ready_for_i1_handoff": true,
+      "terminal_time_s": 0.15360000000000001,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 74.2070405622354,
+      "peak_keeper_force_n": 2734.494791825973,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003383779445107195,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": 8.257358370291035e-09,
+      "final_tangential_velocity_m_per_s": 0.0011783206261634187,
+      "normal_impulse_n_s": -4.802688110359187,
+      "proof_impulse_n_s": 194.37705221999104,
+      "normal_momentum_residual_kg_m_per_s": -8.881784197001252e-16,
+      "bumper_damping_loss_j": 16.634520137462687,
+      "output_brake_work_j": 9.918774325865305,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 0.0,
+      "added_slack_after_impact_m": 0.216792720168403,
+      "handoff_deployed_tether_length_m": 8.835770414168403,
+      "handoff_payout_speed_m_per_s": 0.0,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.622072834567158,
+      "handoff_endpoint_horizontal_offset_m": 7.965742090251507,
+      "handoff_endpoint_vertical_offset_m": 3.299559503354423,
+      "handoff_free_slack_m": 0.21369757960124502,
+      "handoff_recoil_x_m": 0.0007093526102331394,
+      "handoff_recoil_y_m": 0.00043906282954141456,
+      "handoff_recoil_vx_m_per_s": -0.00616110915954381,
+      "handoff_recoil_vy_m_per_s": -0.003925362015605749,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "flat_wall_no_receiver": {
+      "case": "flat_wall_no_receiver",
+      "terminal_state": "BOUNCED_OR_RELEASED",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.007750000000000001,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 71.53159890606909,
+      "peak_keeper_force_n": 0.0,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003515005578286408,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -4.645284846099455,
+      "final_tangential_velocity_m_per_s": 0.4931459163986652,
+      "normal_impulse_n_s": -6.8930662948197625,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": 7.993605777301127e-15,
+      "bumper_damping_loss_j": 18.760330460763893,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 3229.222550137378,
+      "added_slack_after_impact_m": 0.07907563497987269,
+      "handoff_deployed_tether_length_m": 8.698053328979872,
+      "handoff_payout_speed_m_per_s": 10.144901840318084,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.621267273086273,
+      "handoff_endpoint_horizontal_offset_m": 7.9635893976138155,
+      "handoff_endpoint_vertical_offset_m": 3.302649436467826,
+      "handoff_free_slack_m": 0.07678605589359933,
+      "handoff_recoil_x_m": 0.0013660587549404486,
+      "handoff_recoil_y_m": 0.0008655691104605331,
+      "handoff_recoil_vx_m_per_s": -0.0014453857210757252,
+      "handoff_recoil_vy_m_per_s": -0.0010365659932823396,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "keeper_too_slow": {
+      "case": "keeper_too_slow",
+      "terminal_state": "BOUNCED_OR_RELEASED",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.007750000000000001,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 71.53159890606909,
+      "peak_keeper_force_n": 0.0,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003515005578286408,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -4.645284846099455,
+      "final_tangential_velocity_m_per_s": 0.4931459163986652,
+      "normal_impulse_n_s": -6.8930662948197625,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": 7.993605777301127e-15,
+      "bumper_damping_loss_j": 18.760330460763893,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 3229.222550137378,
+      "added_slack_after_impact_m": 0.07907563497987269,
+      "handoff_deployed_tether_length_m": 8.698053328979872,
+      "handoff_payout_speed_m_per_s": 10.144901840318084,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.621267273086273,
+      "handoff_endpoint_horizontal_offset_m": 7.9635893976138155,
+      "handoff_endpoint_vertical_offset_m": 3.302649436467826,
+      "handoff_free_slack_m": 0.07678605589359933,
+      "handoff_recoil_x_m": 0.0013660587549404486,
+      "handoff_recoil_y_m": 0.0008655691104605331,
+      "handoff_recoil_vx_m_per_s": -0.0014453857210757252,
+      "handoff_recoil_vy_m_per_s": -0.0010365659932823396,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "outside_receiver_throat": {
+      "case": "outside_receiver_throat",
+      "terminal_state": "BOUNCED_OR_RELEASED",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.007750000000000001,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 580.4057515901076,
+      "peak_keeper_force_n": 0.0,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.08049574291944644,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -4.645284846099455,
+      "final_tangential_velocity_m_per_s": -4.316358820559804,
+      "normal_impulse_n_s": -6.8930662948197625,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": 7.993605777301127e-15,
+      "bumper_damping_loss_j": 18.760330460763893,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 3229.222550137378,
+      "added_slack_after_impact_m": 0.07907563497987269,
+      "handoff_deployed_tether_length_m": 8.698053328979872,
+      "handoff_payout_speed_m_per_s": 10.144901840318084,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.642726189661717,
+      "handoff_endpoint_horizontal_offset_m": 7.9635893976138155,
+      "handoff_endpoint_vertical_offset_m": 3.3582673949043107,
+      "handoff_free_slack_m": 0.05532713931815536,
+      "handoff_recoil_x_m": 0.0013660587549404486,
+      "handoff_recoil_y_m": 0.0008655691104605331,
+      "handoff_recoil_vx_m_per_s": -0.0014453857210757252,
+      "handoff_recoil_vy_m_per_s": -0.0010365659932823396,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "bad_head_orientation": {
+      "case": "bad_head_orientation",
+      "terminal_state": "BOUNCED_OR_RELEASED",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.007750000000000001,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 71.53159890606909,
+      "peak_keeper_force_n": 0.0,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003515005578286408,
+      "maximum_orientation_deg": 35.0,
+      "final_normal_velocity_m_per_s": -4.645284846099455,
+      "final_tangential_velocity_m_per_s": 0.4931459163986652,
+      "normal_impulse_n_s": -6.8930662948197625,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": 7.993605777301127e-15,
+      "bumper_damping_loss_j": 18.760330460763893,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 3229.222550137378,
+      "added_slack_after_impact_m": 0.07907563497987269,
+      "handoff_deployed_tether_length_m": 8.698053328979872,
+      "handoff_payout_speed_m_per_s": 10.144901840318084,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.621267273086273,
+      "handoff_endpoint_horizontal_offset_m": 7.9635893976138155,
+      "handoff_endpoint_vertical_offset_m": 3.302649436467826,
+      "handoff_free_slack_m": 0.07678605589359933,
+      "handoff_recoil_x_m": 0.0013660587549404486,
+      "handoff_recoil_y_m": 0.0008655691104605331,
+      "handoff_recoil_vx_m_per_s": -0.0014453857210757252,
+      "handoff_recoil_vy_m_per_s": -0.0010365659932823396,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "weak_keeper": {
+      "case": "weak_keeper",
+      "terminal_state": "KEEPER_CAPACITY_EXCEEDED_RELEASED",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.07928,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 74.2070405622354,
+      "peak_keeper_force_n": 1800.052915735718,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003383779445107195,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -0.18523407053264077,
+      "final_tangential_velocity_m_per_s": -0.03028067748148412,
+      "normal_impulse_n_s": -4.8860434458146775,
+      "proof_impulse_n_s": 17.030604335976008,
+      "normal_momentum_residual_kg_m_per_s": -1.0658141036401503e-14,
+      "bumper_damping_loss_j": 16.52887171128511,
+      "output_brake_work_j": 9.918774325865305,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 0.0,
+      "added_slack_after_impact_m": 0.216792720168403,
+      "handoff_deployed_tether_length_m": 8.835770414168403,
+      "handoff_payout_speed_m_per_s": 0.0,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.625928531047931,
+      "handoff_endpoint_horizontal_offset_m": 7.9700346277470375,
+      "handoff_endpoint_vertical_offset_m": 3.2992712915521007,
+      "handoff_free_slack_m": 0.2098418831204718,
+      "handoff_recoil_x_m": 0.0011299661317410413,
+      "handoff_recoil_y_m": 0.0007090243706838858,
+      "handoff_recoil_vx_m_per_s": -0.0048112985113960855,
+      "handoff_recoil_vy_m_per_s": -0.003120917780670909,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 1800.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "receiver_impact_overload": {
+      "case": "receiver_impact_overload",
+      "terminal_state": "RECEIVER_IMPACT_OVERLOAD",
+      "captured": false,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.00092,
+      "peak_normal_contact_force_n": 6005.13295837323,
+      "peak_tangential_contact_force_n": 10.765045857914863,
+      "peak_keeper_force_n": 0.0,
+      "maximum_normal_penetration_m": 0.03185851204899898,
+      "maximum_tangential_offset_m": 0.002498247700000178,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": 28.862737471177155,
+      "final_tangential_velocity_m_per_s": 1.0418189018784134,
+      "normal_impulse_n_s": -5.011768137970273,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": -7.105427357601002e-15,
+      "bumper_damping_loss_j": 131.64141709525344,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 360.0,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 3262.0470082953666,
+      "added_slack_after_impact_m": 0.009434512976174148,
+      "handoff_deployed_tether_length_m": 8.628412206976174,
+      "handoff_payout_speed_m_per_s": 10.248022916925287,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.648808194137196,
+      "handoff_endpoint_horizontal_offset_m": 7.995484028445048,
+      "handoff_endpoint_vertical_offset_m": 3.297592808376262,
+      "handoff_free_slack_m": 0.0,
+      "handoff_recoil_x_m": 0.0013744836039507986,
+      "handoff_recoil_y_m": 0.0008717458554134978,
+      "handoff_recoil_vx_m_per_s": -0.0010180804438829037,
+      "handoff_recoil_vy_m_per_s": -0.0007698780719925718,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "no_output_brake": {
+      "case": "no_output_brake",
+      "terminal_state": "CAPTURED_OUTPUT_STILL_MOVING",
+      "captured": true,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.4,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 74.2070405622354,
+      "peak_keeper_force_n": 1238.491490818692,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003383779445107195,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -1.4685868619679215e-14,
+      "final_tangential_velocity_m_per_s": 1.830327008136461e-08,
+      "normal_impulse_n_s": -4.802688114074923,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": -8.348877145181177e-14,
+      "bumper_damping_loss_j": 16.42685497497571,
+      "output_brake_work_j": 0.0,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 1520.365388894608,
+      "added_slack_after_impact_m": 2.971088157237732,
+      "handoff_deployed_tether_length_m": 11.590065851237732,
+      "handoff_payout_speed_m_per_s": 4.776368736523489,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.63189893207748,
+      "handoff_endpoint_horizontal_offset_m": 7.9760936235706,
+      "handoff_endpoint_vertical_offset_m": 3.300243882145189,
+      "handoff_free_slack_m": 2.958166919160252,
+      "handoff_recoil_x_m": -0.00037933785631418475,
+      "handoff_recoil_y_m": -0.00024388211969116565,
+      "handoff_recoil_vx_m_per_s": -0.0014319139626809752,
+      "handoff_recoil_vy_m_per_s": -0.0008598225427468678,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 2593.596,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    },
+    "no_proof_load": {
+      "case": "no_proof_load",
+      "terminal_state": "CAPTURED_UNPROVEN",
+      "captured": true,
+      "proof_passed": false,
+      "ready_for_i1_handoff": false,
+      "terminal_time_s": 0.4,
+      "peak_normal_contact_force_n": 1658.3021474003076,
+      "peak_tangential_contact_force_n": 74.2070405622354,
+      "peak_keeper_force_n": 1238.491490818692,
+      "maximum_normal_penetration_m": 0.016677826567840573,
+      "maximum_tangential_offset_m": 0.003383779445107195,
+      "maximum_orientation_deg": 0.0,
+      "final_normal_velocity_m_per_s": -1.4685868619679215e-14,
+      "final_tangential_velocity_m_per_s": 1.830327008136461e-08,
+      "normal_impulse_n_s": -4.802688114074923,
+      "proof_impulse_n_s": 0.0,
+      "normal_momentum_residual_kg_m_per_s": -8.348877145181177e-14,
+      "bumper_damping_loss_j": 16.42685497497571,
+      "output_brake_work_j": 9.918774325865305,
+      "impact_normal_kinetic_energy_j": 25.62868124564142,
+      "initial_capstan_output_speed_rpm": 3266.4770307741915,
+      "final_capstan_output_speed_rpm": 0.0,
+      "added_slack_after_impact_m": 0.216792720168403,
+      "handoff_deployed_tether_length_m": 8.835770414168403,
+      "handoff_payout_speed_m_per_s": 0.0,
+      "handoff_initial_tether_tension_n": 1.7707390824,
+      "handoff_endpoint_chord_length_m": 8.63189893207748,
+      "handoff_endpoint_horizontal_offset_m": 7.9760936235706,
+      "handoff_endpoint_vertical_offset_m": 3.300243882145189,
+      "handoff_free_slack_m": 0.2038714820909231,
+      "handoff_recoil_x_m": -0.00037933785631418475,
+      "handoff_recoil_y_m": -0.00024388211969116565,
+      "handoff_recoil_vx_m_per_s": -0.0014319139626809752,
+      "handoff_recoil_vy_m_per_s": -0.0008598225427468678,
+      "shared_tether_stiffness_n_per_m": 100000.0,
+      "keeper_capacity_n": 4000.0,
+      "proof_load_n": 0.0,
+      "structural_anchor_requirement_n": 22200.0,
+      "structural_anchor_requirement_demonstrated": false
+    }
+  },
+  "events": {
+    "nominal_engineered_receiver": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "positive_keeper_closed",
+        "time_s": 0.00412
+      },
+      {
+        "event": "keeper_bearing_contact",
+        "time_s": 0.00413
+      },
+      {
+        "event": "output_payout_stopped",
+        "time_s": 0.03366
+      },
+      {
+        "event": "prescribed_receiver_proof_passed",
+        "time_s": 0.15360000000000001
+      }
+    ],
+    "flat_wall_no_receiver": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "projectile_left_receiver",
+        "time_s": 0.007750000000000001
+      }
+    ],
+    "keeper_too_slow": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "projectile_left_receiver",
+        "time_s": 0.007750000000000001
+      }
+    ],
+    "outside_receiver_throat": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "projectile_left_receiver",
+        "time_s": 0.007750000000000001
+      }
+    ],
+    "bad_head_orientation": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "projectile_left_receiver",
+        "time_s": 0.007750000000000001
+      }
+    ],
+    "weak_keeper": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "positive_keeper_closed",
+        "time_s": 0.00412
+      },
+      {
+        "event": "keeper_bearing_contact",
+        "time_s": 0.00413
+      },
+      {
+        "event": "output_payout_stopped",
+        "time_s": 0.03366
+      },
+      {
+        "event": "keeper_capacity_exceeded",
+        "time_s": 0.07928
+      }
+    ],
+    "receiver_impact_overload": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.00041000000000000005
+      },
+      {
+        "event": "receiver_impact_capacity_exceeded",
+        "time_s": 0.00092
+      }
+    ],
+    "no_output_brake": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "positive_keeper_closed",
+        "time_s": 0.00412
+      },
+      {
+        "event": "keeper_bearing_contact",
+        "time_s": 0.00413
+      }
+    ],
+    "no_proof_load": [
+      {
+        "event": "a2_impact_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "keeper_depth_crossed",
+        "time_s": 0.0021100000000000003
+      },
+      {
+        "event": "positive_keeper_closed",
+        "time_s": 0.00412
+      },
+      {
+        "event": "keeper_bearing_contact",
+        "time_s": 0.00413
+      },
+      {
+        "event": "output_payout_stopped",
+        "time_s": 0.03366
+      }
+    ]
+  },
+  "convergence": {
+    "peak_contact_force_difference_n": 1.724065329917039,
+    "peak_keeper_force_difference_n": 0.0041897707719726895,
+    "added_slack_difference_m": 0.00012054445777032186
+  },
+  "acceptance": {
+    "nominal_reaches_proved_i1_handoff": true,
+    "nominal_proof_stays_within_keeper_capacity": true,
+    "flat_wall_never_becomes_capture": true,
+    "slow_keeper_bounces_or_releases": true,
+    "bad_offset_and_orientation_do_not_capture": true,
+    "weak_keeper_fails_under_proof": true,
+    "impact_overload_is_explicit": true,
+    "missing_output_brake_blocks_ready_state": true,
+    "missing_proof_load_blocks_ready_state": true,
+    "nominal_handoff_preserves_slack_and_stopped_output": true,
+    "normal_impulse_momentum_ledger_closes": true,
+    "time_step_refinement_is_converged": true
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "cases": {
+    "low_friction_contamination": {
+      "accumulated_slip_m": 0.5707578648347906,
+      "brake_output_rating_n_m": 144.25600000000003,
+      "case": "low_friction_contamination",
+      "clutch_engagement_rejected": false,
+      "clutch_locked": true,
+      "drop_after_fault_m": 0.0,
+      "energy_residual_j": 1.2098814662619857,
+      "final_payload_position_m": 0.0,
+      "final_payload_velocity_m_per_s": 0.0,
+      "gearbox_continuous_torque_n_m": 102.0,
+      "gearbox_max_torque_n_m": 192.0,
+      "limiter_tripped": false,
+      "line_operating_limit_n": 6864.655000000001,
+      "max_brake_output_torque_n_m": 0.0,
+      "max_clutch_transmitted_torque_n_m": 51.127348189675395,
+      "max_line_tension_n": 816.321605381953,
+      "max_motor_current_a": 49.740628953120655,
+      "max_slip_speed_m_per_s": 0.151346815515605,
+      "maximum_clutch_allowed_working_torque_n_m": 166.66666666666666,
+      "relative_energy_residual": 0.0026726932327419614
+    },
+    "nominal_takeup_and_ascent": {
+      "accumulated_slip_m": 0.0,
+      "brake_output_rating_n_m": 144.25600000000003,
+      "case": "nominal_takeup_and_ascent",
+      "clutch_engagement_rejected": false,
+      "clutch_locked": true,
+      "drop_after_fault_m": 0.0,
+      "energy_residual_j": 1.223572445740274,
+      "final_payload_position_m": 0.7198091527785265,
+      "final_payload_velocity_m_per_s": 0.20359999999993905,
+      "gearbox_continuous_torque_n_m": 102.0,
+      "gearbox_max_torque_n_m": 192.0,
+      "limiter_tripped": false,
+      "line_operating_limit_n": 6864.655000000001,
+      "max_brake_output_torque_n_m": 0.0,
+      "max_clutch_transmitted_torque_n_m": 54.95005615330933,
+      "max_line_tension_n": 1820.126046615437,
+      "max_motor_current_a": 53.34750165431512,
+      "max_slip_speed_m_per_s": 0.0,
+      "maximum_clutch_allowed_working_torque_n_m": 166.66666666666666,
+      "relative_energy_residual": 0.0010581405012885766
+    },
+    "power_loss_fail_safe_stop": {
+      "accumulated_slip_m": 0.0,
+      "brake_output_rating_n_m": 144.25600000000003,
+      "case": "power_loss_fail_safe_stop",
+      "clutch_engagement_rejected": false,
+      "clutch_locked": true,
+      "drop_after_fault_m": 0.0,
+      "energy_residual_j": 1.2149128510869787,
+      "final_payload_position_m": 0.31800555090564886,
+      "final_payload_velocity_m_per_s": 2.566923266230892e-05,
+      "gearbox_continuous_torque_n_m": 102.0,
+      "gearbox_max_torque_n_m": 192.0,
+      "limiter_tripped": false,
+      "line_operating_limit_n": 6864.655000000001,
+      "max_brake_output_torque_n_m": 57.81628231230278,
+      "max_clutch_transmitted_torque_n_m": 57.81628231230278,
+      "max_line_tension_n": 1967.209410410093,
+      "max_motor_current_a": 53.34750165431512,
+      "max_slip_speed_m_per_s": 0.0,
+      "maximum_clutch_allowed_working_torque_n_m": 166.66666666666666,
+      "relative_energy_residual": 0.0023470122878468027
+    },
+    "snag_torque_limiter_trip": {
+      "accumulated_slip_m": 0.0,
+      "brake_output_rating_n_m": 144.25600000000003,
+      "case": "snag_torque_limiter_trip",
+      "clutch_engagement_rejected": false,
+      "clutch_locked": true,
+      "drop_after_fault_m": 0.0,
+      "energy_residual_j": 5.660353967691208,
+      "final_payload_position_m": 0.31260915882151286,
+      "final_payload_velocity_m_per_s": 0.0,
+      "gearbox_continuous_torque_n_m": 102.0,
+      "gearbox_max_torque_n_m": 192.0,
+      "limiter_tripped": true,
+      "line_operating_limit_n": 6864.655000000001,
+      "max_brake_output_torque_n_m": 144.25600000000003,
+      "max_clutch_transmitted_torque_n_m": 144.25600000000003,
+      "max_line_tension_n": 3498.5354387743505,
+      "max_motor_current_a": 91.77777777777779,
+      "max_slip_speed_m_per_s": 0.0,
+      "maximum_clutch_allowed_working_torque_n_m": 166.66666666666666,
+      "relative_energy_residual": 0.010101779539919321
+    }
+  },
+  "checks": {
+    "all_transient_output_torque_stays_below_gearbox_maximum": true,
+    "brake_torque_never_exceeds_rating": true,
+    "clutch_torque_in_all_cases_has_required_safety_factor": true,
+    "energy_ledger_closes_within_two_percent": true,
+    "low_friction_case_exposes_slip_and_prevents_lift": true,
+    "nominal_ascent_reaches_half_metre": true,
+    "nominal_capstan_does_not_materially_slip": true,
+    "nominal_clutch_engages_only_at_low_relative_speed": true,
+    "nominal_current_stays_inside_motor_limit": true,
+    "nominal_line_tension_stays_inside_operating_limit": true,
+    "nominal_time_step_refinement_is_converged": true,
+    "power_loss_brake_stops_with_small_drop": true,
+    "snag_trips_limiter_and_applies_stop": true
+  },
+  "code_sha256": "5737e87f0f152f01e20893d9e977e26b6d2812f7ba09035cfb90fe82b9f4972c",
+  "component_screen": {
+    "brake_output_equivalent_torque_n_m": 144.25600000000003,
+    "brake_rated_input_torque_n_m": 9.8,
+    "clutch_rated_output_torque_n_m": 250.0,
+    "gearbox_continuous_output_torque_n_m": 102.0,
+    "gearbox_max_output_torque_n_m": 192.0,
+    "torque_limiter_input_setting_n_m": 6.5,
+    "torque_limiter_output_equivalent_torque_n_m": 95.68
+  },
+  "convergence": {
+    "base_to_fine_final_position_m": 4.231372201335404e-05,
+    "base_to_fine_peak_tension_n": 0.1499216738798168,
+    "coarse_to_base_final_position_m": 1.445312968040291e-05,
+    "coarse_to_base_peak_tension_n": 0.24616275054336256
+  },
+  "created_utc": "2026-07-19T13:17:16.232038+00:00",
+  "development_checks_passed": true,
+  "events": {
+    "low_friction_contamination": [
+      {
+        "event": "clutch_locked",
+        "time_s": 0.4
+      },
+      {
+        "event": "line_taut",
+        "time_s": 1.1380000000000001
+      }
+    ],
+    "nominal_takeup_and_ascent": [
+      {
+        "event": "clutch_locked",
+        "time_s": 0.4
+      },
+      {
+        "event": "line_taut",
+        "time_s": 1.1380000000000001
+      },
+      {
+        "event": "payload_lift_off",
+        "time_s": 1.2852000000000001
+      }
+    ],
+    "power_loss_fail_safe_stop": [
+      {
+        "event": "clutch_locked",
+        "time_s": 0.4
+      },
+      {
+        "event": "line_taut",
+        "time_s": 1.1380000000000001
+      },
+      {
+        "event": "payload_lift_off",
+        "time_s": 1.2852000000000001
+      },
+      {
+        "event": "power_loss",
+        "time_s": 3.0
+      },
+      {
+        "event": "capstan_stopped",
+        "time_s": 3.0604
+      }
+    ],
+    "snag_torque_limiter_trip": [
+      {
+        "event": "clutch_locked",
+        "time_s": 0.4
+      },
+      {
+        "event": "line_taut",
+        "time_s": 1.1380000000000001
+      },
+      {
+        "event": "payload_lift_off",
+        "time_s": 1.2852000000000001
+      },
+      {
+        "event": "line_snag",
+        "time_s": 3.0
+      },
+      {
+        "event": "torque_limiter_tripped",
+        "time_s": 3.1572
+      },
+      {
+        "event": "capstan_stopped",
+        "time_s": 3.2812
+      }
+    ]
+  },
+  "hardware_prediction_gate_passed": false,
+  "human_use_gate_passed": false,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "run_id": "candidate_real_components",
+  "scenario_id": "stage_04c_event_driven_traction_dynamics",
+  "scenario_sha256": "1150cab172121255f46abd4195f13134a7ee7bb3e4b182815073524c4aa4c00e",
+  "solver": {
+    "base_time_step_s": 0.0002,
+    "duration_s": 5.0,
+    "method": "event-driven semi-implicit fixed-step",
+    "output_interval_s": 0.002
+  },
+  "user_approval": "pending"
+}

@@ -1,0 +1,120 @@
+{
+  "acceptance": {
+    "checks": {
+      "analytic_position": true,
+      "analytic_velocity": true,
+      "backdrive_limitation_explicit": true,
+      "drum_force_balance": true,
+      "energy_balance": true,
+      "force_speed_power_identity": true,
+      "gearbox_output_power_equals_efficiency_times_input": true,
+      "invalid_parameters_rejected": true,
+      "motor_power_splits_into_rotor_and_gearbox": true,
+      "payload_force_balance": true,
+      "stage_1_zero_loss_zero_inertia_reduction": true,
+      "step_halving_position_change": true,
+      "step_halving_velocity_change": true,
+      "unity_efficiency_has_zero_declared_loss": true,
+      "unity_efficiency_input_equals_mechanical_energy": true
+    },
+    "passed": true,
+    "stage_1_reduction": {
+      "acceleration_abs_error_m_per_s2": 8.881784197001252e-16,
+      "acceleration_m_per_s2": 2.193350000000001,
+      "drive_force_n": 120.0,
+      "position_abs_error_m": 4.440892098500626e-15,
+      "position_m": 4.386699999999996,
+      "velocity_abs_error_m_per_s": 7.993605777301127e-15,
+      "velocity_m_per_s": 4.386699999999992
+    },
+    "unity_efficiency_input_energy_error_j": 1.5916157281026244e-12
+  },
+  "code_sha256": {
+    "run_stage_02.py": "46aa334bc3c3209df775c87739973ff870fcffd98e2db36dd49d8d2e9443dc0f",
+    "stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+    "stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7"
+  },
+  "convergence": [
+    {
+      "dt_s": 0.04,
+      "endpoint_energy_residual_j": 0.0,
+      "endpoint_position_m": 4.21578309078309,
+      "endpoint_velocity_m_per_s": 4.215783090783093,
+      "position_change_from_coarser_m": 0.0,
+      "steps": 50,
+      "velocity_change_from_coarser_m_per_s": 0.0
+    },
+    {
+      "dt_s": 0.02,
+      "endpoint_energy_residual_j": -1.1368683772161603e-13,
+      "endpoint_position_m": 4.215783090783094,
+      "endpoint_velocity_m_per_s": 4.215783090783096,
+      "position_change_from_coarser_m": 3.552713678800501e-15,
+      "steps": 100,
+      "velocity_change_from_coarser_m_per_s": 2.6645352591003757e-15
+    },
+    {
+      "dt_s": 0.01,
+      "endpoint_energy_residual_j": 1.1368683772161603e-13,
+      "endpoint_position_m": 4.215783090783095,
+      "endpoint_velocity_m_per_s": 4.215783090783097,
+      "position_change_from_coarser_m": 8.881784197001252e-16,
+      "steps": 200,
+      "velocity_change_from_coarser_m_per_s": 8.881784197001252e-16
+    }
+  ],
+  "created_utc": "2026-07-16T00:02:01.522139+00:00",
+  "force_speed_sweep_rows": 72,
+  "hardware_predictive": false,
+  "inertia_sweep_rows": 4,
+  "model_domain": {
+    "backdriving_or_regeneration_present": false,
+    "drum_radius": "fixed",
+    "line": "taut_massless_inextensible_no_slip",
+    "motor_electrical_model_present": false,
+    "power_flow": "motoring_only",
+    "reference_motor_speed_is_dynamic_limit": false
+  },
+  "primary_case": {
+    "case_name": "primary_constant_motor_torque",
+    "dt_s": 0.01,
+    "effective_mass_kg": 11.544,
+    "endpoint_acceleration_m_per_s2": 2.1078915453915443,
+    "endpoint_energy_residual_j": 1.1368683772161603e-13,
+    "endpoint_gearbox_loss_j": 89.14144943751334,
+    "endpoint_mechanical_energy_change_j": 517.9313156352524,
+    "endpoint_motor_input_work_j": 607.0727650727658,
+    "endpoint_motor_speed_rpm": 4830.93156888978,
+    "endpoint_position_m": 4.215783090783095,
+    "endpoint_velocity_m_per_s": 4.215783090783097,
+    "gearbox_input_torque_n_m": 1.1747053014553015,
+    "gearbox_output_force_n": 119.81994074844074,
+    "max_abs_position_error_m": 7.549516567451064e-15,
+    "max_abs_velocity_error_m_per_s": 7.993605777301127e-15,
+    "max_normalized_energy_residual": 8.35202909284338e-16,
+    "payload_line_tension_n": 119.14541545391543,
+    "reflected_rotating_mass_kg": 1.5439999999999996,
+    "static_drive_force_n": 122.39999999999998,
+    "steps": 200
+  },
+  "run_id": "candidate_baseline",
+  "scenario_id": "stage_02_ideal_winch",
+  "scenario_sha256": "9a05b45a30bb3a603132089bed83e97ca6bd6531d904efd81cdeb92aa8d55947",
+  "solver": {
+    "baseline_dt_s": 0.01,
+    "convergence_dt_s": [
+      0.04,
+      0.02,
+      0.01
+    ],
+    "name": "classical_fixed_step_rk4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+    "random_seed": null
+  },
+  "stage_gate": {
+    "machine_checks_passed": true,
+    "status": "awaiting_user_approval",
+    "user_approval": "pending"
+  }
+}

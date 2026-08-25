@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_05_sampled_controller_electrical_thermal",
+  "hardware_predictive": false,
+  "stage_04c_status": "approved",
+  "purpose": "Join the approved traction dynamics to an explicit sampled supervisor, VESC-like current actuation, 14S battery with bounded regeneration, thermal states, sensor plausibility, and deterministic fault stops.",
+  "requirements": {
+    "moving_mass": {"value": 160.0, "unit": "kg", "confidence": "D"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "maximum_line_tension": {"value": 3500.0, "unit": "N", "confidence": "D"},
+    "nominal_ascent_speed": {"value": 0.20, "unit": "m_per_s", "confidence": "D"},
+    "slack_pickup_speed": {"value": 0.08, "unit": "m_per_s", "confidence": "D"},
+    "normal_stop_time": {"value": 8.0, "unit": "s", "confidence": "D"}
+    ,"controlled_descent_end_time": {"value": 10.0, "unit": "s", "confidence": "D"}
+    ,"controlled_descent_speed": {"value": 0.25, "unit": "m_per_s", "confidence": "D"}
+  },
+  "mechanics": {
+    "line_stiffness": {"value": 100000.0, "unit": "N_per_m", "confidence": "D"},
+    "line_damping": {"value": 1200.0, "unit": "N_s_per_m", "confidence": "D"},
+    "initial_slack": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "capstan_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "capstan_wraps": {"value": 6.0, "unit": "turn", "confidence": "D"},
+    "capstan_friction_coefficient": {"value": 0.12, "unit": "ratio", "confidence": "D"},
+    "tail_tension": {"value": 40.0, "unit": "N", "confidence": "D"},
+    "output_referred_inertia": {"value": 0.33, "unit": "kg_m2", "confidence": "D"},
+    "gearbox_ratio": {"value": 16.0, "unit": "ratio", "confidence": "C"},
+    "belt_ratio": {"value": 1.0, "unit": "ratio", "confidence": "D"},
+    "gearbox_motoring_efficiency": {"value": 0.92, "unit": "ratio", "confidence": "A"},
+    "gearbox_backdrive_efficiency": {"value": 0.85, "unit": "ratio", "confidence": "D"},
+    "gearbox_continuous_output_torque": {"value": 102.0, "unit": "N_m", "confidence": "C"},
+    "gearbox_maximum_output_torque": {"value": 192.0, "unit": "N_m", "confidence": "C"},
+    "brake_input_torque": {"value": 9.8, "unit": "N_m", "confidence": "A"},
+    "brake_detection_delay": {"value": 0.060, "unit": "s", "confidence": "D"},
+    "brake_application_time": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "limiter_input_setting": {"value": 6.5, "unit": "N_m", "confidence": "C"},
+    "limiter_trip_delay": {"value": 0.010, "unit": "s", "confidence": "D"},
+    "clutch_engagement_speed_limit": {"value": 0.50, "unit": "rad_per_s", "confidence": "D"}
+  },
+  "motor_and_esc": {
+    "motor": "owned Flipsky 63100 140KV",
+    "esc": "owned Flipsky Dual 75100; exact board revision still unresolved",
+    "motor_torque_constant": {"value": 0.072, "unit": "N_m_per_A", "confidence": "B"},
+    "motor_back_emf_constant": {"value": 0.0701905014, "unit": "V_s_per_rad", "confidence": "B"},
+    "motor_equivalent_resistance": {"value": 0.1485608171, "unit": "ohm", "confidence": "B"},
+    "motor_no_load_current": {"value": 1.5, "unit": "A", "confidence": "B"},
+    "motor_phase_current_limit": {"value": 100.0, "unit": "A", "confidence": "B"},
+    "motor_phase_brake_current_limit": {"value": 60.0, "unit": "A", "confidence": "D"},
+    "motor_speed_limit": {"value": 10000.0, "unit": "rpm", "confidence": "B"},
+    "esc_minimum_bus_voltage": {"value": 14.0, "unit": "V", "confidence": "C"},
+    "esc_maximum_bus_voltage": {"value": 84.0, "unit": "V", "confidence": "C"},
+    "esc_modulation_utilization": {"value": 0.95, "unit": "ratio", "confidence": "D"},
+    "esc_efficiency": {"value": 0.97, "unit": "ratio", "confidence": "D"},
+    "esc_idle_power": {"value": 5.0, "unit": "W", "confidence": "D"},
+    "current_loop_time_constant": {"value": 0.002, "unit": "s", "confidence": "D"}
+  },
+  "battery": {
+    "identity": "selectable 14S2P Molicel P45B screening pack; cheaper compatible pack allowed if all limits are replaced",
+    "series_cells": 14,
+    "parallel_cells": 2,
+    "cell_capacity": {"value": 4.5, "unit": "A_h", "confidence": "A"},
+    "cell_empty_ocv": {"value": 3.0, "unit": "V", "confidence": "D"},
+    "cell_full_ocv": {"value": 4.2, "unit": "V", "confidence": "A"},
+    "cell_dc_resistance": {"value": 0.015, "unit": "ohm", "confidence": "A"},
+    "pack_discharge_current_limit": {"value": 90.0, "unit": "A", "confidence": "D"},
+    "pack_regen_current_limit": {"value": 9.0, "unit": "A", "confidence": "D"},
+    "regen_taper_start_voltage": {"value": 57.4, "unit": "V", "confidence": "D"},
+    "regen_cutoff_voltage": {"value": 58.2, "unit": "V", "confidence": "D"},
+    "initial_state_of_charge": {"value": 0.65, "unit": "ratio", "confidence": "D"}
+  },
+  "controller": {
+    "supervisor_sample_period": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "remote_heartbeat_timeout": {"value": 0.100, "unit": "s", "confidence": "D"},
+    "sensor_disagreement_timeout": {"value": 0.050, "unit": "s", "confidence": "D"},
+    "speed_proportional_gain": {"value": 300.0, "unit": "A_per_m_per_s", "confidence": "D"},
+    "speed_integral_gain": {"value": 80.0, "unit": "A_per_m", "confidence": "D"},
+    "integral_current_limit": {"value": 25.0, "unit": "A", "confidence": "D"},
+    "line_speed_slew_rate": {"value": 0.50, "unit": "m_per_s2", "confidence": "D"},
+    "tension_soft_limit": {"value": 2800.0, "unit": "N", "confidence": "D"},
+    "encoder_disagreement_speed": {"value": 0.050, "unit": "m_per_s", "confidence": "D"},
+    "clutch_request_time": {"value": 0.40, "unit": "s", "confidence": "D"},
+    "brake_release_time": {"value": 0.50, "unit": "s", "confidence": "D"},
+    "pickup_start_time": {"value": 0.65, "unit": "s", "confidence": "D"}
+  },
+  "thermal": {
+    "ambient_temperature": {"value": 25.0, "unit": "degC", "confidence": "D"},
+    "motor_thermal_capacitance": {"value": 700.0, "unit": "J_per_K", "confidence": "D"},
+    "motor_thermal_resistance": {"value": 0.15, "unit": "K_per_W", "confidence": "D"},
+    "motor_derate_start": {"value": 80.0, "unit": "degC", "confidence": "D"},
+    "motor_shutdown": {"value": 100.0, "unit": "degC", "confidence": "D"},
+    "esc_thermal_capacitance": {"value": 350.0, "unit": "J_per_K", "confidence": "D"},
+    "esc_thermal_resistance": {"value": 0.20, "unit": "K_per_W", "confidence": "D"},
+    "esc_derate_start": {"value": 75.0, "unit": "degC", "confidence": "D"},
+    "esc_shutdown": {"value": 90.0, "unit": "degC", "confidence": "D"},
+    "battery_thermal_capacitance": {"value": 1900.0, "unit": "J_per_K", "confidence": "D"},
+    "battery_thermal_resistance": {"value": 0.35, "unit": "K_per_W", "confidence": "D"},
+    "battery_shutdown": {"value": 60.0, "unit": "degC", "confidence": "D"}
+  },
+  "sensors": {
+    "minimum_set": [
+      "motor_hall_speed_each_axis",
+      "capstan_shaft_encoder_each_axis",
+      "line_tension_load_cell_each_axis",
+      "motor_temperature_each_axis",
+      "esc_temperature_each_channel",
+      "pack_voltage_and_current",
+      "brake_release_switch_each_axis",
+      "clutch_position_switch_each_axis",
+      "torque_limiter_trip_switch_each_axis",
+      "hardwired_enable_and_remote_heartbeat"
+    ],
+    "note": "No single remote, software value, encoder, or tension sensor is accepted as proof of a safe mechanical state."
+  },
+  "cases": {
+    "nominal_ascent_and_regen_stop": {"duration_s": 12.0, "initial_soc": 0.65, "fault": "none", "fault_time_s": null, "snag_time_s": null, "initial_motor_temperature_degC": 25.0},
+    "remote_heartbeat_loss": {"duration_s": 12.0, "initial_soc": 0.65, "fault": "remote_loss", "fault_time_s": 5.0, "snag_time_s": null, "initial_motor_temperature_degC": 25.0},
+    "capstan_encoder_stuck": {"duration_s": 12.0, "initial_soc": 0.65, "fault": "encoder_stuck", "fault_time_s": 5.0, "snag_time_s": null, "initial_motor_temperature_degC": 25.0},
+    "tension_sensor_stuck_low_during_snag": {"duration_s": 12.0, "initial_soc": 0.65, "fault": "tension_stuck_low", "fault_time_s": 4.8, "snag_time_s": 5.0, "initial_motor_temperature_degC": 25.0},
+    "full_battery_regen_unavailable": {"duration_s": 12.0, "initial_soc": 1.0, "fault": "none", "fault_time_s": null, "snag_time_s": null, "initial_motor_temperature_degC": 25.0},
+    "preheated_motor_derating": {"duration_s": 12.0, "initial_soc": 0.65, "fault": "none", "fault_time_s": null, "snag_time_s": null, "initial_motor_temperature_degC": 88.0}
+  },
+  "solver": {
+    "duration_default": {"value": 12.0, "unit": "s", "confidence": "D"},
+    "physics_time_step": {"value": 0.0005, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.005, "unit": "s", "confidence": "D"}
+  },
+  "cost_and_buildability_targets": {
+    "strategy": "Retain industrial parts only as rating references. Prefer a Chinese standard planetary gearbox with custom adapter, commodity 24 V power-off servo brake, stock ball-detent limiter, and locally or Chinese-CNC machined positive dog clutch/capstan cartridge.",
+    "target_new_mechanical_parts_cost_per_axis_usd": {"value": [350, 700], "confidence": "D"},
+    "target_two_axis_battery_protection_sensors_and_wiring_usd": {"value": [350, 700], "confidence": "D"},
+    "note": "Targets exclude bought motors, ESC, remote and telemetry. Marketplace prices are discovery evidence only; no component is accepted without drawings and sample tests."
+  },
+  "unresolved_for_hardware_prediction": [
+    "owned_ESC_exact_identity_firmware_and_measured_current_voltage_temperature_behavior",
+    "motor_phase_resistance_inductance_pole_pairs_hall_alignment_and_thermal_network",
+    "battery_exact_pack_BMS_cell_interconnect_fuse_contactor_precharge_charger_and_regen_behavior",
+    "controller_processor_IO_watchdog_power_supply_software_and_hardwired_enable_architecture",
+    "exact_sensor_models_calibration_noise_latency_diagnostics_and_mounting",
+    "gearbox_efficiency_backdrive_and_thermal_maps",
+    "brake_switch_time_stop_energy_wear_and_temperature",
+    "torque_limiter_trip_distribution_and_switch_latency",
+    "clutch_engagement_time_geometry_and_position_sensor",
+    "rope_capstan_measured_traction_map_and_line_constitutive_data"
+  ]
+}

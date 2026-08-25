@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_09b0_strap_and_contact_component_benchmarks",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "purpose": "Validate the unilateral elastic-webbing, parallel load-sharing, frictional wrap and compliant body-contact laws in hand-solvable zero-body-motion benchmarks before assembling the routed 3D harness.",
+  "dependencies": {
+    "stage_09a_scenario": "scenarios/stage_09a_harness_geometry_3d.json",
+    "stage_09a_model": "src/odm_sim/stage09a_harness_geometry_3d.py",
+    "stage_09a_checkpoint": "results/stage_09a/candidate_parameterized_harness_3d/stage_09a_checkpoint.json"
+  },
+  "sources": {
+    "stage_09a_sealed_interface": {
+      "type": "simulation_checkpoint",
+      "confidence": "D",
+      "reference": "simulation/results/stage_09a/candidate_parameterized_harness_3d/stage_09a_checkpoint.json",
+      "note": "Supplies the exact static pose and current left/right line loads; it is development evidence, not a physical measurement."
+    },
+    "analytic_mechanics_reference": {
+      "type": "analytic_reference",
+      "confidence": "B",
+      "reference": "Hooke/Kelvin-Voigt axial element, Euler-Eytelwein capstan inequality, and membrane equilibrium on a circular arc",
+      "note": "Closed-form identities used only to test the implementation."
+    },
+    "provisional_webbing_contact_v1": {
+      "type": "provisional_design_input",
+      "confidence": "D",
+      "reference": "ODM Stage 9B-0 placeholder strap/contact law inputs; replace with selected-product and coupon/contact data",
+      "note": "Plausible software-benchmark values only; no fit, comfort, injury, lifting-rating or certification conclusion."
+    }
+  },
+  "coordinate_system": {
+    "strap_axis": "positive extension and applied load",
+    "contact_arc_axis": "arc angle about a circular body proxy; zero at the outward bisector",
+    "force_vectors": "right_handed_3d"
+  },
+  "inherited_load": {
+    "mode": "mean_left_right_stage_09a_line_tension",
+    "source": "stage_09a_sealed_interface"
+  },
+  "webbing": {
+    "reference_length": {"value": 1.0, "unit": "m", "source": "provisional_webbing_contact_v1"},
+    "width": {"value": 0.045, "unit": "m", "source": "provisional_webbing_contact_v1"},
+    "thickness": {"value": 0.002, "unit": "m", "source": "provisional_webbing_contact_v1"},
+    "axial_rigidity": {"value": 100000.0, "unit": "N", "source": "provisional_webbing_contact_v1"},
+    "axial_damping": {"value": 400.0, "unit": "N_s_per_m", "source": "provisional_webbing_contact_v1"},
+    "linear_density": {"value": 0.040, "unit": "kg_per_m", "source": "provisional_webbing_contact_v1"},
+    "law": "unilateral_kelvin_voigt_force_equals_max_zero_EA_over_L_times_extension_plus_c_times_extension_rate"
+  },
+  "dynamic_benchmark": {
+    "effective_mass": {"value": 20.0, "unit": "kg", "source": "provisional_webbing_contact_v1"},
+    "load_ramp_duration": {"value": 0.25, "unit": "s", "source": "provisional_webbing_contact_v1"},
+    "duration": {"value": 3.0, "unit": "s", "source": "provisional_webbing_contact_v1"},
+    "time_step": {"value": 0.0005, "unit": "s", "source": "provisional_webbing_contact_v1"},
+    "output_interval": {"value": 0.005, "unit": "s", "source": "provisional_webbing_contact_v1"}
+  },
+  "parallel_load_sharing": {
+    "branch_reference_length": {"value": 0.50, "unit": "m", "source": "provisional_webbing_contact_v1"},
+    "cases": {
+      "equal_branches": {
+        "left_axial_rigidity_scale": 1.0,
+        "right_axial_rigidity_scale": 1.0,
+        "right_extra_slack_m": 0.0
+      },
+      "right_2mm_loose": {
+        "left_axial_rigidity_scale": 1.0,
+        "right_axial_rigidity_scale": 1.0,
+        "right_extra_slack_m": 0.002
+      },
+      "right_10mm_loose": {
+        "left_axial_rigidity_scale": 1.0,
+        "right_axial_rigidity_scale": 1.0,
+        "right_extra_slack_m": 0.010
+      },
+      "right_half_stiffness": {
+        "left_axial_rigidity_scale": 1.0,
+        "right_axial_rigidity_scale": 0.5,
+        "right_extra_slack_m": 0.0
+      }
+    }
+  },
+  "friction_wrap": {
+    "wrap_angle": {"value": 2.0943951023931953, "unit": "rad", "source": "provisional_webbing_contact_v1"},
+    "friction_coefficient": {"value": 0.30, "unit": "ratio", "source": "provisional_webbing_contact_v1"},
+    "stick_tail_tension": {"value": 500.0, "unit": "N", "source": "provisional_webbing_contact_v1"},
+    "slip_tail_tension": {"value": 250.0, "unit": "N", "source": "provisional_webbing_contact_v1"},
+    "law": "demanded_tension_ratio_must_not_exceed_exp_mu_theta_for_stick"
+  },
+  "circular_contact_benchmark": {
+    "body_proxy_radius": {"value": 0.16, "unit": "m", "source": "provisional_webbing_contact_v1"},
+    "wrap_angle": {"value": 2.0943951023931953, "unit": "rad", "source": "provisional_webbing_contact_v1"},
+    "foundation_modulus": {"value": 20000000.0, "unit": "Pa_per_m", "source": "provisional_webbing_contact_v1"},
+    "mesh_segment_counts": [8, 16, 32, 64, 128, 256],
+    "pressure_output_semantics": "descriptive_model_pressure_only_no_injury_comfort_or_acceptability_threshold"
+  },
+  "development_gates": {
+    "maximum_checkpoint_import_error": 1e-12,
+    "maximum_static_extension_error_m": 1e-12,
+    "maximum_final_dynamic_extension_error_m": 0.00001,
+    "maximum_dynamic_final_speed_m_per_s": 0.00005,
+    "maximum_dynamic_energy_residual_j": 0.002,
+    "maximum_half_step_final_extension_difference_m": 0.000001,
+    "maximum_parallel_force_closure_n": 1e-9,
+    "maximum_equal_branch_imbalance_n": 1e-9,
+    "maximum_feasible_direct_bridle_relative_residual": 0.01,
+    "maximum_friction_boundary_error_n": 1e-12,
+    "maximum_contact_resultant_relative_error": 0.00001,
+    "minimum_contact_refinement_error_ratio": 3.5,
+    "maximum_contact_refinement_error_ratio": 4.5,
+    "maximum_contact_force_rotation_error_n": 1e-9,
+    "maximum_contact_pressure_identity_error_pa": 1e-9,
+    "maximum_runtime_state_change": 0.0
+  },
+  "not_modeled": [
+    "the complete Stage 9A routed harness network or connector surfaces",
+    "webbing bending torsion weave hysteresis creep wear temperature moisture or stitching",
+    "finite-width edge effects nonuniform curvature or body anatomy",
+    "strap sliding distance heat stick-slip dynamics or one-way adjuster internals",
+    "clothing layers skin tissue pressure injury comfort or acceptability criteria",
+    "independent body-segment motion or any advance of the sealed Stage 9A runtime",
+    "hardware strength rating certification manufacturing tolerance or human use"
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "scenario_id": "stage_08a_constrained_two_body_dual_cable_3d",
+  "run_id": "candidate_mechanics_kernel",
+  "generated_utc": "2026-08-14T01:49:32.533130+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_08a_multibody_3d.json",
+  "scenario_sha256": "185c87d7cc1f64523ecd652bbc2f09813e2ab5b8fdd29e8dbf277397a559e261",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage08a_multibody_3d.py",
+  "model_sha256": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+  "stage07_scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_07_articulated_body_2d.json",
+  "stage07_scenario_sha256": "4be30c180fed3bb9590ee116a285043fc6dde085da12a204a81a480a334a8713",
+  "stage07_summary_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_07\\candidate_audited_harness\\summary.json",
+  "stage07_summary_sha256": "8ec966b926268d2febe7562d2debe0125162ed9d2f8c6c835ce1c2241c28d8d5",
+  "solver": {
+    "method": "fixed-step classical RK4",
+    "physics_time_step_s": 0.001,
+    "output_interval_s": 0.01
+  },
+  "body": {
+    "total_mass_kg": 160.0,
+    "lower_mass_kg": 78.0,
+    "upper_mass_kg": 82.0
+  },
+  "command_plans": {
+    "planar_centered_stage07_reduction": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "planar_shift_right_stage07_reduction": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.438608897264094,
+        4.337346110085824
+      ],
+      "target_rest_m": [
+        3.9955062043424214,
+        3.882867975342566
+      ],
+      "motion_duration_s": 4.759283897755375,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "symmetric_out_of_plane_anchor_pair": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.4273061726813365,
+        4.4273061726813365
+      ],
+      "target_rest_m": [
+        3.9829996756320214,
+        3.9829996756320214
+      ],
+      "motion_duration_s": 4.652766756907813,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "right_pickup_forward_0_12m": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "right_pickup_backward_0_12m_mirror": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "generic_noncoplanar_two_cable_equilibrium_rejected": {
+      "feasible": false,
+      "initial_rest_m": [
+        0.0,
+        0.0
+      ],
+      "target_rest_m": [
+        0.0,
+        0.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "target lies outside the two-cable 3D force plane"
+    },
+    "planar_geometry_rotated_30deg_about_vertical": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "right_line_cut_3d": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.4273061726813365,
+        4.4273061726813365
+      ],
+      "target_rest_m": [
+        3.9829996756320214,
+        3.9829996756320214
+      ],
+      "motion_duration_s": 4.652766756907813,
+      "reason": "3D translational-force-plane endpoint lengths; rotational equilibrium is not solved"
+    },
+    "free_fall_3d": {
+      "feasible": true,
+      "initial_rest_m": [
+        10.0,
+        10.0
+      ],
+      "target_rest_m": [
+        10.0,
+        10.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "both cables disabled"
+    },
+    "torque_free_principal_axis_spin": {
+      "feasible": true,
+      "initial_rest_m": [
+        10.0,
+        10.0
+      ],
+      "target_rest_m": [
+        10.0,
+        10.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "both cables disabled"
+    }
+  },
+  "cases": {
+    "planar_centered_stage07_reduction": {
+      "case": "planar_centered_stage07_reduction",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.4999999999957334,
+      "final_com_z_m": 0.0,
+      "target_com_error_m": 4.2665870836344766e-12,
+      "peak_left_tension_n": 892.5774763856957,
+      "peak_right_tension_n": 892.5774763856957,
+      "peak_joint_force_n": 59.885187894909905,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_relative_rotation_rad": 0.0,
+      "peak_out_of_plane_com_m": 0.0,
+      "maximum_joint_position_gap_m": 9.43689570931383e-16,
+      "maximum_joint_velocity_gap_m_per_s": 6.9111383282915995e-15,
+      "maximum_quaternion_norm_error": 0.0,
+      "maximum_harness_force_closure_n": 0.0,
+      "maximum_harness_moment_closure_n_m": 5.684341886080802e-14,
+      "maximum_linear_momentum_residual_n_s": 1.1723955140041653e-13,
+      "maximum_angular_momentum_residual_n_m_s": 0.0,
+      "maximum_energy_residual_j": 5.027563929616008e-06,
+      "maximum_absolute_constraint_work_j": 1.69584970562933e-13,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "planar_shift_right_stage07_reduction": {
+      "case": "planar_shift_right_stage07_reduction",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -0.04453757154067499,
+      "final_com_y_m": 0.4810534545168643,
+      "final_com_z_m": 0.0,
+      "target_com_error_m": 0.048400070914052094,
+      "peak_left_tension_n": 1191.4745845042341,
+      "peak_right_tension_n": 1447.949359794169,
+      "peak_joint_force_n": 193.6340365541924,
+      "peak_joint_torque_n_m": 115.4021202874704,
+      "peak_relative_rotation_rad": 0.207558873396714,
+      "peak_out_of_plane_com_m": 0.0,
+      "maximum_joint_position_gap_m": 1.4114194362250579e-11,
+      "maximum_joint_velocity_gap_m_per_s": 4.311253062552314e-10,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "maximum_harness_force_closure_n": 1.2710574864626038e-13,
+      "maximum_harness_moment_closure_n_m": 1.1368683772161603e-13,
+      "maximum_linear_momentum_residual_n_s": 3.2203572357612966e-13,
+      "maximum_angular_momentum_residual_n_m_s": 5.82141979066364e-09,
+      "maximum_energy_residual_j": 1.1283709682174958e-06,
+      "maximum_absolute_constraint_work_j": 6.712365559802824e-09,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "symmetric_out_of_plane_anchor_pair": {
+      "case": "symmetric_out_of_plane_anchor_pair",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.49912450358651905,
+      "final_com_z_m": 0.0,
+      "target_com_error_m": 0.0008754964134809473,
+      "peak_left_tension_n": 906.7616363532621,
+      "peak_right_tension_n": 906.7616363532621,
+      "peak_joint_force_n": 60.22089622226763,
+      "peak_joint_torque_n_m": 7.129972501036557,
+      "peak_relative_rotation_rad": 0.020764408580405885,
+      "peak_out_of_plane_com_m": 0.0,
+      "maximum_joint_position_gap_m": 9.992007221626409e-16,
+      "maximum_joint_velocity_gap_m_per_s": 7.925084200000043e-15,
+      "maximum_quaternion_norm_error": 0.0,
+      "maximum_harness_force_closure_n": 1.4210854715202004e-14,
+      "maximum_harness_moment_closure_n_m": 7.32410687763558e-14,
+      "maximum_linear_momentum_residual_n_s": 8.171241461241152e-14,
+      "maximum_angular_momentum_residual_n_m_s": 4.085620730620576e-14,
+      "maximum_energy_residual_j": 2.1047849259048235e-06,
+      "maximum_absolute_constraint_work_j": 1.5655525667124072e-13,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "right_pickup_forward_0_12m": {
+      "case": "right_pickup_forward_0_12m",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -0.043457549537326993,
+      "final_com_y_m": 0.4567136044196809,
+      "final_com_z_m": -0.09848250370691303,
+      "target_com_error_m": 0.11602186944928632,
+      "peak_left_tension_n": 992.2297609116189,
+      "peak_right_tension_n": 1017.3305798469218,
+      "peak_joint_force_n": 213.25323607956432,
+      "peak_joint_torque_n_m": 117.04847272958621,
+      "peak_relative_rotation_rad": 0.3504084348257873,
+      "peak_out_of_plane_com_m": 0.2474925759316265,
+      "maximum_joint_position_gap_m": 1.7698466844562318e-11,
+      "maximum_joint_velocity_gap_m_per_s": 5.554007352377801e-10,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "maximum_harness_force_closure_n": 5.684341886080802e-14,
+      "maximum_harness_moment_closure_n_m": 1.1457157353758233e-13,
+      "maximum_linear_momentum_residual_n_s": 2.601801914036222e-13,
+      "maximum_angular_momentum_residual_n_m_s": 1.2980007166772235e-09,
+      "maximum_energy_residual_j": 5.019666673433676e-06,
+      "maximum_absolute_constraint_work_j": 6.703696266768437e-09,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "right_pickup_backward_0_12m_mirror": {
+      "case": "right_pickup_backward_0_12m_mirror",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -0.043457549537326993,
+      "final_com_y_m": 0.4567136044196809,
+      "final_com_z_m": 0.09848250370691303,
+      "target_com_error_m": 0.11602186944928632,
+      "peak_left_tension_n": 992.2297609116189,
+      "peak_right_tension_n": 1017.3305798469218,
+      "peak_joint_force_n": 213.25323607956432,
+      "peak_joint_torque_n_m": 117.04847272958621,
+      "peak_relative_rotation_rad": 0.3504084348257873,
+      "peak_out_of_plane_com_m": 0.2474925759316265,
+      "maximum_joint_position_gap_m": 1.7698466844562318e-11,
+      "maximum_joint_velocity_gap_m_per_s": 5.554007352377801e-10,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "maximum_harness_force_closure_n": 5.684341886080802e-14,
+      "maximum_harness_moment_closure_n_m": 1.1457157353758233e-13,
+      "maximum_linear_momentum_residual_n_s": 2.601801914036222e-13,
+      "maximum_angular_momentum_residual_n_m_s": 1.2980007166772235e-09,
+      "maximum_energy_residual_j": 5.019666673433676e-06,
+      "maximum_absolute_constraint_work_j": 6.703696266768437e-09,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "generic_noncoplanar_two_cable_equilibrium_rejected": {
+      "case": "generic_noncoplanar_two_cable_equilibrium_rejected",
+      "feasible": false,
+      "terminal_state": "INFEASIBLE_3D_FORCE_PLANE",
+      "reason": "target lies outside the two-cable 3D force plane"
+    },
+    "planar_geometry_rotated_30deg_about_vertical": {
+      "case": "planar_geometry_rotated_30deg_about_vertical",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.4999999999957333,
+      "final_com_z_m": 0.0,
+      "target_com_error_m": 4.266698105936939e-12,
+      "peak_left_tension_n": 892.5774763856538,
+      "peak_right_tension_n": 892.5774763856538,
+      "peak_joint_force_n": 59.88518789490989,
+      "peak_joint_torque_n_m": 1.450087183975089e-15,
+      "peak_relative_rotation_rad": 0.0,
+      "peak_out_of_plane_com_m": 0.0,
+      "maximum_joint_position_gap_m": 8.881784197001252e-16,
+      "maximum_joint_velocity_gap_m_per_s": 6.5780714209040525e-15,
+      "maximum_quaternion_norm_error": 0.0,
+      "maximum_harness_force_closure_n": 0.0,
+      "maximum_harness_moment_closure_n_m": 5.861977570020827e-14,
+      "maximum_linear_momentum_residual_n_s": 8.171241461241152e-14,
+      "maximum_angular_momentum_residual_n_m_s": 5.4498627832799924e-14,
+      "maximum_energy_residual_j": 5.027564043302846e-06,
+      "maximum_absolute_constraint_work_j": 1.2003548464432429e-13,
+      "right_line_slack_ever": false,
+      "command_completed_before_end": true
+    },
+    "right_line_cut_3d": {
+      "case": "right_line_cut_3d",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -3.786844934012299,
+      "final_com_y_m": 0.2705719240676062,
+      "final_com_z_m": -1.1522460334430062,
+      "target_com_error_m": 3.964908916717482,
+      "peak_left_tension_n": 2023.6006709256528,
+      "peak_right_tension_n": 891.3568524937747,
+      "peak_joint_force_n": 261.3542909330748,
+      "peak_joint_torque_n_m": 129.96764904432717,
+      "peak_relative_rotation_rad": 0.2643496403811685,
+      "peak_out_of_plane_com_m": 1.1831900300283784,
+      "maximum_joint_position_gap_m": 2.4043229845895876e-11,
+      "maximum_joint_velocity_gap_m_per_s": 7.284555817971202e-10,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "maximum_harness_force_closure_n": 2.3437142008433856e-13,
+      "maximum_harness_moment_closure_n_m": 1.8749713606747085e-12,
+      "maximum_linear_momentum_residual_n_s": 1.825915112807598e-12,
+      "maximum_angular_momentum_residual_n_m_s": 1.1664472374478172e-08,
+      "maximum_energy_residual_j": 0.00023208296215670998,
+      "maximum_absolute_constraint_work_j": 1.1511107268995839e-08,
+      "right_line_slack_ever": true,
+      "command_completed_before_end": true
+    },
+    "free_fall_3d": {
+      "case": "free_fall_3d",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.7499999999999913,
+      "final_com_y_m": 0.774168749999999,
+      "final_com_z_m": -1.594861395726177e-15,
+      "target_com_error_m": -1.0,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 0.0,
+      "peak_joint_force_n": 3.834532691371351e-12,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_relative_rotation_rad": 0.0,
+      "peak_out_of_plane_com_m": 0.2,
+      "maximum_joint_position_gap_m": 4.440892098500626e-16,
+      "maximum_joint_velocity_gap_m_per_s": 1.3322676295501878e-15,
+      "maximum_quaternion_norm_error": 0.0,
+      "maximum_harness_force_closure_n": 0.0,
+      "maximum_harness_moment_closure_n_m": 0.0,
+      "maximum_linear_momentum_residual_n_s": 9.663381206337363e-12,
+      "maximum_angular_momentum_residual_n_m_s": 4.398741620937891e-12,
+      "maximum_energy_residual_j": 5.4569682106375694e-12,
+      "maximum_absolute_constraint_work_j": 6.310891440942358e-29,
+      "right_line_slack_ever": true,
+      "command_completed_before_end": true
+    },
+    "torque_free_principal_axis_spin": {
+      "case": "torque_free_principal_axis_spin",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -1.2212453270876723e-16,
+      "final_com_y_m": 0.9999999999999999,
+      "final_com_z_m": 0.0,
+      "target_com_error_m": -1.0,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 0.0,
+      "peak_joint_force_n": 2.15865,
+      "peak_joint_torque_n_m": 2.807754029277021e-12,
+      "peak_relative_rotation_rad": 0.0,
+      "peak_out_of_plane_com_m": 0.0,
+      "maximum_joint_position_gap_m": 2.1015283690010495e-13,
+      "maximum_joint_velocity_gap_m_per_s": 6.814570164811762e-12,
+      "maximum_quaternion_norm_error": 0.0,
+      "maximum_harness_force_closure_n": 0.0,
+      "maximum_harness_moment_closure_n_m": 0.0,
+      "maximum_linear_momentum_residual_n_s": 2.4904655924746694e-14,
+      "maximum_angular_momentum_residual_n_m_s": 3.375077994860476e-14,
+      "maximum_energy_residual_j": 6.972200594645983e-14,
+      "maximum_absolute_constraint_work_j": 4.703758651336752e-13,
+      "right_line_slack_ever": true,
+      "command_completed_before_end": true
+    }
+  },
+  "stage07_reduction": {
+    "centered_final_com_difference_m": 5.551115123125783e-17,
+    "centered_peak_tension_difference_n": 3.4219738154206425e-11,
+    "shifted_final_com_difference_m": 9.962434337287195e-12,
+    "shifted_peak_tension_difference_n": 2.8057229428668506e-07
+  },
+  "coordinate_rotation": {
+    "final_com_rotation_error_m": 1.1102230246251565e-16,
+    "peak_left_tension_difference_n": 4.1950443119276315e-11,
+    "peak_right_tension_difference_n": 4.1950443119276315e-11
+  },
+  "free_fall_hand_check": {
+    "expected_x_m": 0.75,
+    "expected_y_m": 0.7741687500000001,
+    "expected_z_m": 0.0,
+    "position_error_m": 8.87509255380235e-15
+  },
+  "convergence": {
+    "final_com_difference_m": 1.9625964102254217e-11,
+    "peak_tension_difference_n": 6.885717311888584e-07
+  },
+  "acceptance": {
+    "all_expected_dynamic_cases_are_feasible": true,
+    "masses_and_planar_inertias_preserve_stage07": true,
+    "centered_planar_case_reduces_to_stage07": true,
+    "shifted_planar_case_reduces_to_stage07": true,
+    "coordinate_rotation_preserves_solution": true,
+    "out_of_plane_pickup_mirror_is_symmetric": true,
+    "ball_joint_constraint_is_bounded": true,
+    "quaternions_remain_normalized": true,
+    "harness_force_and_moment_close": true,
+    "linear_and_angular_momentum_ledgers_close": true,
+    "energy_ledgers_close": true,
+    "free_fall_matches_analytic_3d_solution": true,
+    "torque_free_principal_spin_preserves_rate_and_momentum": true,
+    "line_cut_is_explicit_and_surviving_tension_bounded": true,
+    "generic_two_cable_noncoplanar_equilibrium_is_rejected": true,
+    "all_command_profiles_finish": true,
+    "time_step_refinement_is_converged": true
+  }
+}

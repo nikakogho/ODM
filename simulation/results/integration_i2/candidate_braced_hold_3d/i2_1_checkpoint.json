@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "status": "I2_1_BRACED_HOLD_PASSED",
+  "acceptance_evaluated": true,
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "time_s": 8.335200000003564,
+  "elapsed_i2_s": 2.000000000001253,
+  "provenance": {
+    "scenario_id": "integration_i2_braced_hold_continuation_3d",
+    "scenario_sha256": "91430a3c8a972f5a09ea4d3279d9c2d87ff1e2c1c2fb99ee5fb7068bdff3bc8f",
+    "model_sha256": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+    "input_a5b_snapshot_sha256": "a11c95308b561964abe3518f43e4fc629f42d74f70b3045d0387d10cd13b5b0f",
+    "input_a5b_snapshot_integrity_sha256": "9e3d3e984ce7552752fe380a30c819519b5e82669c20a1d4f25be7e91bb51edc"
+  },
+  "support": {
+    "active": true,
+    "physical_interpretation": "provisional_braced_test_fixture_not_unrestrained_human_feet"
+  },
+  "commands": {
+    "left_m_per_s": 0.0,
+    "right_m_per_s": 0.0
+  },
+  "drivetrain_mount_assumptions": {
+    "confidence": "D",
+    "left_mount_point_upper_local_m": [
+      -0.25,
+      -0.2925,
+      0.0
+    ],
+    "right_mount_point_upper_local_m": [
+      0.25,
+      -0.2925,
+      0.0
+    ],
+    "left_shaft_axis_upper_local": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "right_shaft_axis_upper_local": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "left_positive_retrieval_radial_upper_local": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "right_positive_retrieval_radial_upper_local": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "canonical_stationary_run_exercises_placement": false
+  },
+  "model_boundaries": {
+    "physical_momentum_system": "stage8_body_and_housings_plus_two_projectiles",
+    "drivetrain_physical_angular_momentum_modeled": false,
+    "distributed_cable_mass_modeled": false,
+    "moving_paid_length_energy_validated": false
+  },
+  "runtime": {
+    "case_name": "nominal_supported_dual",
+    "body_state_26": [
+      -4.557373159673417e-13,
+      0.9074583003920342,
+      -0.06310406618673696,
+      0.999421240221757,
+      0.03401741603363172,
+      6.163428929933261e-13,
+      -1.2791866273622525e-13,
+      -4.636840438039084e-16,
+      1.737514035615215e-09,
+      -8.13413657187438e-09,
+      2.6291195125711494e-08,
+      1.6278283773534574e-15,
+      -1.3266866984091551e-17,
+      4.1800930270754935e-13,
+      1.4819928819030697,
+      0.07369613598031881,
+      0.9776750662111467,
+      0.21012249976865857,
+      1.7246702184508269e-12,
+      -1.0512695869276322e-12,
+      3.1453920551520893e-16,
+      -1.851758897107527e-09,
+      6.954720845036886e-09,
+      2.6227171338285867e-08,
+      4.287752007777379e-15,
+      -9.609175743944135e-16
+    ],
+    "projectiles": {
+      "left": {
+        "side": "left",
+        "p": [
+          -0.7466052034550652,
+          4.480699972453692,
+          7.977449547098578
+        ],
+        "q": [
+          0.6801396141350433,
+          0.059580196642725854,
+          -0.6481225201086415,
+          0.33733885690840937
+        ],
+        "v": [
+          -4.041296397379394e-11,
+          2.2445621726123685e-10,
+          4.0692870564588185e-11
+        ],
+        "w": [
+          -1.3871006277450048e-10,
+          -1.4147778152012447e-11,
+          -4.4548049539597665e-12
+        ],
+        "paid_length_m": 8.554407159449617,
+        "output_angle_rad": 285.14690531484354,
+        "output_omega_rad_per_s": -0.0,
+        "state": "OPERATIONAL_SEAT_PROOF",
+        "contact_time_s": 0.5976999999999424,
+        "pocket_time_s": 0.5993949999999532,
+        "keeper_close_time_s": 0.6013949999999663,
+        "output_stop_time_s": 0.6351600000001875,
+        "paid_length_at_clutch_m": 8.80267548630848,
+        "retained_reference_q": [
+          0.679651381402868,
+          0.055492089046293165,
+          -0.6470635391398051,
+          0.3410328490429065
+        ],
+        "keeper_closed": true,
+        "geometry_eligible": true,
+        "contact_lateral_m": null,
+        "contact_vertical_m": null,
+        "contact_alignment_rad": null,
+        "contact_incidence_rad": null,
+        "peak_contact_n": 1839.282175493925,
+        "peak_keeper_n": 1201.2998663323194,
+        "last_tension_n": 303.39889281843296,
+        "last_chord_m": 8.55544533071226,
+        "last_payout_m_per_s": -0.0,
+        "contact_impulse": [
+          -85.55528672308992,
+          504.235446547072,
+          1168.048867729476
+        ],
+        "target_impulse": [
+          85.55528672308992,
+          -504.235446547072,
+          -1168.048867729476
+        ],
+        "contact_damping_loss_j": 27.361686744788408,
+        "cable_damping_loss_j": 0.08120118088423621,
+        "brake_work_j": 13.632305310216767
+      },
+      "right": {
+        "side": "right",
+        "p": [
+          0.7466052034550953,
+          4.480699972453869,
+          7.977449547098611
+        ],
+        "q": [
+          0.7285003703295925,
+          0.0561027261540834,
+          -0.6089032782678878,
+          0.3088308473296442
+        ],
+        "v": [
+          4.041652420895252e-11,
+          2.2437472418042589e-10,
+          4.086476573863597e-11
+        ],
+        "w": [
+          -1.3508924026052032e-10,
+          1.354083176171256e-11,
+          4.443003479913496e-12
+        ],
+        "paid_length_m": 8.554407159450726,
+        "output_angle_rad": 285.1469053148794,
+        "output_omega_rad_per_s": -0.0,
+        "state": "OPERATIONAL_SEAT_PROOF",
+        "contact_time_s": 0.5976999999999424,
+        "pocket_time_s": 0.5993949999999532,
+        "keeper_close_time_s": 0.6013949999999663,
+        "output_stop_time_s": 0.6351600000001875,
+        "paid_length_at_clutch_m": 8.802675486308676,
+        "retained_reference_q": [
+          0.7295533779981195,
+          0.05240702683837282,
+          -0.6063284649698891,
+          0.31204353022735953
+        ],
+        "keeper_closed": true,
+        "geometry_eligible": true,
+        "contact_lateral_m": null,
+        "contact_vertical_m": null,
+        "contact_alignment_rad": null,
+        "contact_incidence_rad": null,
+        "peak_contact_n": 1839.2821755006335,
+        "peak_keeper_n": 1201.2998663295969,
+        "last_tension_n": 303.3988928086831,
+        "last_chord_m": 8.555445330713336,
+        "last_payout_m_per_s": -0.0,
+        "contact_impulse": [
+          85.55528672129894,
+          504.235446536907,
+          1168.0488677045837
+        ],
+        "target_impulse": [
+          -85.55528672129894,
+          -504.235446536907,
+          -1168.0488677045837
+        ],
+        "contact_damping_loss_j": 27.361686744662453,
+        "cable_damping_loss_j": 0.08120118089872211,
+        "brake_work_j": 13.632305310217294
+      }
+    },
+    "drive_axes": {
+      "left": {
+        "omega_rad_per_s": 0.0,
+        "retrieved_m": 0.24826832686070185,
+        "phase_current_a": 1.5e-323,
+        "integral_a": 0.0,
+        "command_speed_m_per_s": 0.0,
+        "phase_command_a": 0.0,
+        "motor_temperature_deg_c": 25.065566012538802,
+        "esc_temperature_deg_c": 25.107517469429606,
+        "clutch_locked": true,
+        "limiter_tripped": false,
+        "overload_time_s": 0.0,
+        "disagreement_time_s": 0.0,
+        "fault_code": "NONE",
+        "fault_detected_time_s": null,
+        "brake_energy_j": 0.0,
+        "gearbox_loss_j": 0.9023846091804879,
+        "motor_loss_j": 47.99439584489403,
+        "esc_loss_j": 39.75725608548735
+      },
+      "right": {
+        "omega_rad_per_s": 0.0,
+        "retrieved_m": 0.24826832685984696,
+        "phase_current_a": 1.5e-323,
+        "integral_a": 0.0,
+        "command_speed_m_per_s": 0.0,
+        "phase_command_a": 0.0,
+        "motor_temperature_deg_c": 25.06556601253709,
+        "esc_temperature_deg_c": 25.107517469429503,
+        "clutch_locked": true,
+        "limiter_tripped": false,
+        "overload_time_s": 0.0,
+        "disagreement_time_s": 0.0,
+        "fault_code": "NONE",
+        "fault_detected_time_s": null,
+        "brake_energy_j": 0.0,
+        "gearbox_loss_j": 0.9023846091703993,
+        "motor_loss_j": 47.994395843636184,
+        "esc_loss_j": 39.75725608543985
+      }
+    },
+    "battery": {
+      "soc": 0.7999067463067021,
+      "temperature_deg_c": 25.00011563448917,
+      "bus_voltage_v": 55.419486957151285
+    },
+    "supervisor_state": "I2_BRACED_HOLD_COMPLETE",
+    "holding_brake_applied": true
+  },
+  "derived_state": {
+    "com_m": [
+      -7.94217389646003e-15,
+      1.20190727341644,
+      0.007006037423879119
+    ],
+    "com_velocity_m_per_s": [
+      -6.484462852786079e-17,
+      -1.019883424051902e-10,
+      -4.0109714570735527e-10
+    ],
+    "maximum_body_speed_m_per_s": 8.317639857186915e-09,
+    "maximum_body_angular_speed_rad_per_s": 2.6291195125711544e-08,
+    "maximum_body_acceleration_m_per_s2": 2.887224973251972e-08,
+    "maximum_body_angular_acceleration_rad_per_s2": 9.127576798547543e-08,
+    "joint_position_gap_m": 4.545902364027965e-16,
+    "joint_velocity_gap_m_per_s": 2.4927224721831753e-15,
+    "support_force_n": [
+      6.358926687450253e-10,
+      1340.191191047079,
+      -560.4829907015524
+    ],
+    "support_torque_n_m": [
+      -272.19187307480655,
+      -1.2334119992180953e-09,
+      1.0235626923177356e-09
+    ],
+    "support_horizontal_utilization": 0.6970186970905897,
+    "support_moment_utilization": 0.2721918730748066,
+    "support_saturated": false,
+    "sides": {
+      "left": {
+        "tension_n": 303.39889281843296,
+        "chord_m": 8.555445318514144,
+        "paid_length_m": 8.554407159449617,
+        "payout_speed_m_per_s": -0.0,
+        "projectile_position_m": [
+          -0.7466052034550652,
+          4.480699972453692,
+          7.977449547098578
+        ],
+        "projectile_q": [
+          0.6801396141350433,
+          0.059580196642725854,
+          -0.6481225201086415,
+          0.33733885690840937
+        ],
+        "projectile_speed_m_per_s": 2.3166724161857033e-10,
+        "projectile_angular_speed_rad_per_s": 1.3950084741220123e-10,
+        "projectile_acceleration_m_per_s2": 7.241601739119394e-10,
+        "projectile_angular_acceleration_rad_per_s2": 5.169222625491126e-09,
+        "capture_point_speed_m_per_s": 2.325509298661611e-10,
+        "receiver_seated": true,
+        "receiver_radial_offset_m": 0.006030149435032579,
+        "receiver_axis_misalignment_rad": 0.3980334262519503,
+        "receiver_stop_margin_rad": 0.21283181194606499,
+        "keeper_bearing_deflection_m": 0.005286576769609183,
+        "contact_force_n": 777.073858435922,
+        "keeper_force_n": 1057.3153539024336,
+        "axis_speed_rad_per_s": 0.0,
+        "axis_command_speed_m_per_s": 0.0,
+        "axis_phase_current_a": 1.5e-323
+      },
+      "right": {
+        "tension_n": 303.3988928086831,
+        "chord_m": 8.555445318515218,
+        "paid_length_m": 8.554407159450726,
+        "payout_speed_m_per_s": -0.0,
+        "projectile_position_m": [
+          0.7466052034550953,
+          4.480699972453869,
+          7.977449547098611
+        ],
+        "projectile_q": [
+          0.7285003703295925,
+          0.0561027261540834,
+          -0.6089032782678878,
+          0.3088308473296442
+        ],
+        "projectile_speed_m_per_s": 2.3161917312487029e-10,
+        "projectile_angular_speed_rad_per_s": 1.3583886497937955e-10,
+        "projectile_acceleration_m_per_s2": 1.2357447083324926e-09,
+        "projectile_angular_acceleration_rad_per_s2": 7.671429015002698e-09,
+        "capture_point_speed_m_per_s": 2.3235288176609933e-10,
+        "receiver_seated": true,
+        "receiver_radial_offset_m": 0.00603014943484863,
+        "receiver_axis_misalignment_rad": 0.39803342625210986,
+        "receiver_stop_margin_rad": 0.21283181194590545,
+        "keeper_bearing_deflection_m": 0.005286576769578985,
+        "contact_force_n": 777.0738584383645,
+        "keeper_force_n": 1057.3153538962829,
+        "axis_speed_rad_per_s": 0.0,
+        "axis_command_speed_m_per_s": 0.0,
+        "axis_phase_current_a": 1.5e-323
+      }
+    }
+  },
+  "continuity_and_ledgers": {
+    "maximum_body_com_excursion_m": 1.2353828159081974e-07,
+    "maximum_projectile_position_excursion_m": 6.904678470461998e-08,
+    "maximum_projectile_attitude_excursion_rad": 2.039064523608758e-08,
+    "maximum_tension_span_n": 0.003512996506401578,
+    "maximum_paid_length_change_m": 0.0,
+    "maximum_axis_speed_rad_per_s": 0.0,
+    "maximum_axis_displacement_rad": 0.0,
+    "maximum_axis_acceleration_rad_per_s2": 0.0,
+    "maximum_generalized_axis_power_w": 0.0,
+    "maximum_motor_mechanical_power_w": 0.0,
+    "maximum_gearbox_exported_heat_rate_w": 0.0,
+    "maximum_body_speed_m_per_s": 8.621358039313947e-06,
+    "maximum_body_angular_speed_rad_per_s": 2.7253940169204104e-05,
+    "maximum_body_acceleration_m_per_s2": 3.0062178436265927e-05,
+    "maximum_body_angular_acceleration_rad_per_s2": 9.53069307115584e-05,
+    "maximum_projectile_speed_m_per_s": 2.4072064899444397e-07,
+    "maximum_projectile_angular_speed_rad_per_s": 1.494314080631197e-07,
+    "maximum_projectile_acceleration_m_per_s2": 1.1739268900459573e-05,
+    "maximum_projectile_angular_acceleration_rad_per_s2": 2.5633668383128402e-05,
+    "maximum_capture_point_speed_m_per_s": 2.4161195293403736e-07,
+    "maximum_raw_tension_rate_n_per_s": 0.02115575489369803,
+    "maximum_contact_force_n": 777.0738584383645,
+    "maximum_keeper_force_n": 1057.3176651021304,
+    "maximum_joint_position_gap_m": 3.1279253044920363e-15,
+    "maximum_joint_velocity_gap_m_per_s": 2.1759003490845083e-14,
+    "maximum_receiver_radial_offset_m": 0.006030218704146123,
+    "maximum_support_horizontal_utilization": 0.6970278366162492,
+    "maximum_support_moment_utilization": 0.2721931933371533,
+    "maximum_step_force_residual_n": 2.090920477724622e-13,
+    "maximum_step_moment_residual_n_m": 1.2053004499950201e-12,
+    "final_physical_body_projectile_linear_momentum_residual_n_s": 5.7781927307119734e-15,
+    "final_physical_body_projectile_angular_momentum_residual_n_m_s": 7.695111323070859e-14,
+    "final_mechanical_energy_residual_j": 1.5825207810848951e-10,
+    "maximum_sampled_physical_body_projectile_linear_momentum_residual_n_s": 5.854475768735224e-15,
+    "maximum_sampled_physical_body_projectile_angular_momentum_residual_n_m_s": 9.761460139233159e-14,
+    "maximum_sampled_mechanical_energy_residual_j": 1.5938894648570567e-10,
+    "maximum_electrical_power_residual_w": 1.892030802863598e-12,
+    "maximum_thermal_energy_residual_j": 8.007505769569434e-11,
+    "maximum_rotor_housing_internal_torque_residual_n_m": 0.0,
+    "maximum_internal_torque_pair_residual_n_m": 0.0,
+    "maximum_cable_total_length_residual_m": 0.0,
+    "maximum_cable_clutch_transport_residual_m": 1.8971491044794675e-12,
+    "maximum_cable_rotor_transport_residual_m": 4.343192472333612e-12,
+    "maximum_internal_line_force_residual_n": 0.0,
+    "maximum_internal_line_moment_residual_n_m": 4.043387748970463e-13,
+    "maximum_cable_constitutive_tension_residual_n": 0.0,
+    "final_left_tension_n": 303.39889281843296,
+    "final_right_tension_n": 303.3988928086831,
+    "final_body_com_m": [
+      -7.94217389646003e-15,
+      1.20190727341644,
+      0.007006037423879119
+    ],
+    "final_left_projectile_position_m": [
+      -0.7466052034550652,
+      4.480699972453692,
+      7.977449547098578
+    ],
+    "final_right_projectile_position_m": [
+      0.7466052034550953,
+      4.480699972453869,
+      7.977449547098611
+    ],
+    "final_left_projectile_q": [
+      0.6801396141350433,
+      0.059580196642725854,
+      -0.6481225201086415,
+      0.33733885690840937
+    ],
+    "final_right_projectile_q": [
+      0.7285003703295925,
+      0.0561027261540834,
+      -0.6089032782678878,
+      0.3088308473296442
+    ],
+    "final_battery_soc": 0.7999067463067021,
+    "final_battery_temperature_deg_c": 25.00011563448917,
+    "final_left_motor_temperature_deg_c": 25.065566012538802,
+    "final_right_motor_temperature_deg_c": 25.06556601253709,
+    "final_left_esc_temperature_deg_c": 25.107517469429606,
+    "final_right_esc_temperature_deg_c": 25.107517469429503,
+    "final_bus_voltage_v": 55.419486957151285
+  },
+  "acceptance": {
+    "a5b_snapshot_import_is_field_exact": true,
+    "nominal_completes_full_braced_zero_command_hold": true,
+    "support_brakes_zero_commands_and_receivers_remain_interlocked": true,
+    "body_projectiles_tension_and_transport_remain_stationary": true,
+    "a5b_stationarity_and_receiver_load_gates_hold_for_full_continuation": true,
+    "body_constraint_and_receiver_geometry_remain_valid": true,
+    "braced_fixture_demand_stays_unsaturated_with_margin": true,
+    "rotor_housing_reactions_close_without_double_counting_static_line_torque": true,
+    "nonzero_drivetrain_geometry_and_torque_algebra_fixtures_pass": true,
+    "cable_topology_transport_constitutive_force_and_moment_invariants_close": true,
+    "force_moment_momentum_and_energy_ledgers_close": true,
+    "electrical_bus_balance_closes_during_idle_hold": true,
+    "support_brake_motion_and_receiver_faults_block_continuation": true,
+    "initial_support_interlock_blocks_before_rhs_or_clock_advance": true,
+    "half_step_solution_is_converged": true,
+    "candidate_keeps_motion_and_support_release_unauthorized": true
+  },
+  "integrity_sha256": "0a28b719505b5ad76127f56d52bba322be4872ed9e14bd813a4c28eba73eb9a1"
+}

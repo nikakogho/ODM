@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_09b1_bilateral_pelvic_yoke_routed_static_harness_3d",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "purpose": "Replace the impossible Stage 9A direct two-strap interpretation with an explicit, editable bilateral rigid pelvic yoke and eight tension-only routed webbing branches; solve the zero-body-motion 3D frame and body wrench balance, contact routing, friction capacity, fit sensitivity and mesh refinement before revalidating any motion.",
+  "dependencies": {
+    "stage_09a_scenario": "scenarios/stage_09a_harness_geometry_3d.json",
+    "stage_09a_model": "src/odm_sim/stage09a_harness_geometry_3d.py",
+    "stage_09a_checkpoint": "results/stage_09a/candidate_parameterized_harness_3d/stage_09a_checkpoint.json",
+    "stage_09b0_scenario": "scenarios/stage_09b0_strap_contact_benchmarks.json",
+    "stage_09b0_model": "src/odm_sim/stage09b0_strap_contact_benchmarks.py",
+    "stage_09b0_checkpoint": "results/stage_09b0/candidate_component_benchmarks/stage_09b0_checkpoint.json"
+  },
+  "sources": {
+    "stage_09a_sealed_geometry": {
+      "type": "simulation_checkpoint",
+      "confidence": "D",
+      "reference": "simulation/results/stage_09a/candidate_parameterized_harness_3d/stage_09a_checkpoint.json",
+      "note": "Supplies the exact frozen body pose, receiver attachment locations, cable loads, body proxies and harness landmarks. It is not a physical measurement."
+    },
+    "stage_09b0_tested_laws": {
+      "type": "tested_model_component",
+      "confidence": "D",
+      "reference": "simulation/results/stage_09b0/candidate_component_benchmarks/stage_09b0_checkpoint.json",
+      "note": "Supplies software-validated unilateral webbing, friction-wrap and descriptive circular-contact laws."
+    },
+    "provisional_bilateral_yoke_v1": {
+      "type": "provisional_design_input",
+      "confidence": "D",
+      "reference": "ODM Stage 9B-1 bilateral pelvic-yoke candidate",
+      "note": "A buildable-in-principle topology for simulation comparison only. Dimensions, material, fasteners, stitching, clearances and ratings require later selected-part and manufacturing data."
+    }
+  },
+  "coordinate_system": {
+    "parent_frame": "pelvis_harness",
+    "x_axis": "person right/lateral",
+    "y_axis": "up/vertical",
+    "z_axis": "anterior/forward",
+    "handedness": "right_handed",
+    "frame_center_mode": "midpoint_of_sealed_stage09a_left_right_connectors",
+    "orientation_mode": "sealed_stage09a_pelvis_harness_orientation"
+  },
+  "topology": {
+    "name": "bilateral_rigid_pelvic_yoke_with_eight_routed_tension_branches",
+    "description": "Two external cable eyes are joined by a rigid U-shaped pelvic yoke that clears the provisional body envelope. Four mirrored branch pairs connect front/rear waist and outer leg-loop junctions. The rigid yoke, not a virtual free ring, transfers the bilateral cable wrench into the routed webbing.",
+    "cable_eye_lateral_halfspan": {"value": 0.340, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "frame_center_vertical_offset": {"value": -0.100, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "rear_crossbar_offset": {"value": -0.220, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "frame_tube_radius": {"value": 0.009, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "strap_eye_offsets": {
+      "waist_front": {"value": [0.340, 0.050, 0.100], "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+      "waist_back": {"value": [0.340, 0.000, -0.100], "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+      "leg_front": {"value": [0.340, -0.050, 0.150], "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+      "leg_back": {"value": [0.340, -0.050, -0.150], "unit": "m", "source": "provisional_bilateral_yoke_v1"}
+    },
+    "branches": {
+      "left_waist_front": {"side": "left", "eye_type": "waist_front", "body_anchor": "waist_front_left", "contact_proxies": ["torso", "pelvis"], "contact_group": "waist"},
+      "left_waist_back": {"side": "left", "eye_type": "waist_back", "body_anchor": "waist_back_left", "contact_proxies": ["torso", "pelvis"], "contact_group": "waist"},
+      "left_leg_front": {"side": "left", "eye_type": "leg_front", "body_anchor": "left_leg_front_outer", "contact_proxies": ["pelvis", "left_leg"], "contact_group": "leg"},
+      "left_leg_back": {"side": "left", "eye_type": "leg_back", "body_anchor": "left_leg_back_outer", "contact_proxies": ["pelvis", "left_leg"], "contact_group": "leg"},
+      "right_waist_front": {"side": "right", "eye_type": "waist_front", "body_anchor": "waist_front_right", "contact_proxies": ["torso", "pelvis"], "contact_group": "waist"},
+      "right_waist_back": {"side": "right", "eye_type": "waist_back", "body_anchor": "waist_back_right", "contact_proxies": ["torso", "pelvis"], "contact_group": "waist"},
+      "right_leg_front": {"side": "right", "eye_type": "leg_front", "body_anchor": "right_leg_front_outer", "contact_proxies": ["pelvis", "right_leg"], "contact_group": "leg"},
+      "right_leg_back": {"side": "right", "eye_type": "leg_back", "body_anchor": "right_leg_back_outer", "contact_proxies": ["pelvis", "right_leg"], "contact_group": "leg"}
+    }
+  },
+  "webbing": {
+    "axial_rigidity": {"value": 100000.0, "unit": "N", "source": "stage_09b0_tested_laws"},
+    "width": {"value": 0.045, "unit": "m", "source": "stage_09b0_tested_laws"},
+    "thickness": {"value": 0.002, "unit": "m", "source": "stage_09b0_tested_laws"},
+    "adjuster_available_travel": {"value": 0.015, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "law": "unilateral_axial_webbing_with_reference_length_sized_from_static_tension_and_no_compression"
+  },
+  "contact_and_friction": {
+    "friction_coefficient": {"value": 0.30, "unit": "ratio", "source": "stage_09b0_tested_laws"},
+    "effective_wrap_angles": {
+      "waist": {"value": 2.0943951023931953, "unit": "rad", "source": "provisional_bilateral_yoke_v1"},
+      "leg": {"value": 1.7453292519943295, "unit": "rad", "source": "provisional_bilateral_yoke_v1"}
+    },
+    "effective_contact_radii": {
+      "waist": {"value": 0.160, "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+      "leg": {"value": 0.110, "unit": "m", "source": "provisional_bilateral_yoke_v1"}
+    },
+    "foundation_modulus": {"value": 20000000.0, "unit": "Pa_per_m", "source": "stage_09b0_tested_laws"},
+    "route_mesh_counts": [32, 64, 128, 256],
+    "pressure_output_semantics": "descriptive_model_pressure_only_no_injury_comfort_or_acceptability_threshold"
+  },
+  "design_sweeps": {
+    "fit_scales": {"value": [0.90, 1.00, 1.10], "unit": "ratio", "source": "provisional_bilateral_yoke_v1"},
+    "frame_halfspans": {"value": [0.330, 0.340, 0.350], "unit": "m", "source": "provisional_bilateral_yoke_v1"},
+    "friction_coefficients": {"value": [0.25, 0.30, 0.35], "unit": "ratio", "source": "provisional_bilateral_yoke_v1"},
+    "independent_cable_load_multipliers": {"value": [0.80, 1.00, 1.20], "unit": "ratio", "source": "provisional_bilateral_yoke_v1"}
+  },
+  "development_gates": {
+    "maximum_checkpoint_import_error": 1e-12,
+    "minimum_cable_eye_body_clearance_m": 0.025,
+    "minimum_frame_member_body_clearance_m": 0.015,
+    "maximum_frame_force_residual_n": 1e-8,
+    "maximum_frame_moment_residual_n_m": 1e-8,
+    "maximum_body_force_closure_n": 1e-8,
+    "maximum_body_moment_closure_n_m": 1e-8,
+    "maximum_unmodeled_route_penetration_m": 1e-9,
+    "maximum_corrected_contact_penetration_m": 1e-9,
+    "maximum_declared_route_chord_penetration_m": 1e-6,
+    "maximum_route_mesh_length_difference_m": 0.002,
+    "maximum_left_right_tension_mirror_error_n": 1e-7,
+    "maximum_rigid_transform_force_error_n": 1e-8,
+    "maximum_rigid_transform_moment_error_n_m": 1e-8,
+    "minimum_friction_capacity_ratio_margin": 1.05,
+    "minimum_branch_tension_n": 1.0,
+    "maximum_numerical_branch_tension_n": 10000.0,
+    "maximum_runtime_state_change": 0.0,
+    "required_stress_sweep_cases": 27,
+    "required_load_imbalance_cases": 9
+  },
+  "not_modeled": [
+    "rigid yoke material section strength buckling fatigue fasteners welds stitching or certification",
+    "selected harness product geometry webbing weave hysteresis creep wear moisture temperature or manufacturing tolerance",
+    "anatomical soft tissue clothing pressure injury comfort or acceptability criteria",
+    "nonuniform finite-width contact edge loading and measured body surface curvature",
+    "sliding distance heat wear stick-slip transients or adjuster internal geometry",
+    "dynamic frame body motion cable elasticity changes caused by the relocated cable eyes or any support release",
+    "independent head arm leg soft-body or clothing dynamics",
+    "hardware rating procurement human use or real-world safety approval"
+  ]
+}

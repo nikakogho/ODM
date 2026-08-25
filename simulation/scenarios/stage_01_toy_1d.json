@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_01_toy_1d",
+  "stage_0_status": "approved",
+  "purpose": "Verify units, signs, integration and energy accounting with a hand-solvable 1D model.",
+  "hardware_predictive": false,
+  "coordinate_system": {
+    "dimension": 1,
+    "coordinate": "y",
+    "positive_direction": "upward",
+    "origin": "Initial mass position",
+    "unit": "m"
+  },
+  "model": {
+    "body": "point_mass",
+    "gravity": "uniform_constant",
+    "line": "massless_inextensible_variable_length",
+    "actuator": "prescribed_tension",
+    "tension_constraint": "T >= 0",
+    "line_kinematics_note": "Paid-out length is not a state; the ideal source retracts or pays out as required.",
+    "included": [
+      "point_mass_translation",
+      "gravity",
+      "prescribed_upward_tension"
+    ],
+    "excluded": [
+      "motor",
+      "esc",
+      "battery",
+      "gearbox",
+      "drum",
+      "cable_mass",
+      "cable_elasticity",
+      "slack_transition",
+      "drag",
+      "rotation",
+      "second_line",
+      "contact",
+      "thermal_state",
+      "controller"
+    ]
+  },
+  "equation": {
+    "text": "m * y_ddot = T(t) - m * g",
+    "potential_energy": "U = m * g * y",
+    "cable_power": "P_T = T * y_dot"
+  },
+  "common_parameters": {
+    "mass": {"value": 10.0, "unit": "kg", "confidence": "D", "source_id": "SRC-STAGE-00"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B", "source_id": "SRC-STAGE-00"},
+    "initial_position": {"value": 0.0, "unit": "m", "confidence": "D", "source_id": "SRC-STAGE-00"},
+    "initial_velocity": {"value": 0.0, "unit": "m_per_s", "confidence": "D", "source_id": "SRC-STAGE-00"},
+    "duration": {"value": 2.0, "unit": "s", "confidence": "D", "source_id": "SRC-STAGE-00"}
+  },
+  "cases": {
+    "primary_constant_tension": {
+      "tension": {"value": 120.0, "unit": "N", "confidence": "D"},
+      "analytic_endpoint": {
+        "acceleration": {"value": 2.19335, "unit": "m_per_s2"},
+        "velocity": {"value": 4.38670, "unit": "m_per_s"},
+        "position": {"value": 4.38670, "unit": "m"},
+        "kinetic_energy": {"value": 96.21568445, "unit": "J"},
+        "potential_energy": {"value": 430.18831555, "unit": "J"},
+        "cable_work": {"value": 526.404, "unit": "J"},
+        "energy_residual": {"value": 0.0, "unit": "J"}
+      }
+    },
+    "equilibrium": {
+      "tension": {"value": 98.0665, "unit": "N", "confidence": "D"},
+      "analytic_endpoint": {
+        "acceleration": {"value": 0.0, "unit": "m_per_s2"},
+        "velocity": {"value": 0.0, "unit": "m_per_s"},
+        "position": {"value": 0.0, "unit": "m"}
+      }
+    }
+  },
+  "required_outputs": [
+    "time",
+    "position",
+    "velocity",
+    "acceleration",
+    "tension",
+    "gravitational_force",
+    "kinetic_energy",
+    "potential_energy",
+    "cumulative_cable_work",
+    "energy_residual",
+    "analytic_error",
+    "solver_metadata"
+  ],
+  "acceptance": {
+    "primary_endpoint_position_abs_error_max": {"value": 1.0e-8, "unit": "m"},
+    "primary_endpoint_velocity_abs_error_max": {"value": 1.0e-8, "unit": "m_per_s"},
+    "equilibrium_position_abs_max": {"value": 1.0e-10, "unit": "m"},
+    "equilibrium_velocity_abs_max": {"value": 1.0e-10, "unit": "m_per_s"},
+    "normalized_energy_residual_max": 1.0e-10,
+    "step_halving_position_change_max": {"value": 1.0e-9, "unit": "m"},
+    "step_halving_velocity_change_max": {"value": 1.0e-9, "unit": "m_per_s"},
+    "negative_tension_must_be_rejected": true,
+    "plot_units_required": true,
+    "user_explanation_and_approval_required": true
+  }
+}

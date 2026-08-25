@@ -1,0 +1,321 @@
+{
+  "scenario_id": "stage_07_articulated_body_and_reduced_harness_2d",
+  "run_id": "candidate_reduced_harness",
+  "generated_utc": "2026-07-19T22:58:11.303057+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_07_articulated_body_2d.json",
+  "scenario_sha256": "2bbaf6f62935f06699156c64689f87ef040dbd5a64e4af389f991c5fbf3795ac",
+  "stage06_scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_06_two_cable_2d.json",
+  "stage06_scenario_sha256": "5a9176763c1e713902c2005b48133a29f7a1f888e4c2fe691ea7e17c3a2cfe5c",
+  "stage06_summary_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_06\\candidate_two_cable_geometry\\summary.json",
+  "stage06_summary_sha256": "148e6d217324e62b747e9dde9c4d5a04ada897d7474e725ccc1fe066fa7aae4f",
+  "model_sha256": "e8aaf1e5627ac277f8af43223e3b78916b22b9f7c29d503202c56d5a5fd03e11",
+  "solver": {
+    "physics_time_step_s": 0.001,
+    "output_interval_s": 0.01
+  },
+  "body": {
+    "total_mass_kg": 160.0,
+    "lower_mass_kg": 78.0,
+    "upper_mass_kg": 82.0
+  },
+  "command_plans": {
+    "com_attachment_stage06_reduction": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.46336462058696,
+        4.46336462058696
+      ],
+      "target_rest_m": [
+        4.022093018155291,
+        4.022093018155291
+      ],
+      "motion_duration_s": 4.620985414790419,
+      "reason": "static endpoint rest lengths"
+    },
+    "centered_harness_vertical_lift": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "static endpoint rest lengths"
+    },
+    "pickup_shift_right_0_12m": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.438608897264094,
+        4.337346110085824
+      ],
+      "target_rest_m": [
+        3.9955062043424214,
+        3.8828679753425663
+      ],
+      "motion_duration_s": 4.7592838977553695,
+      "reason": "static endpoint rest lengths"
+    },
+    "pickup_shift_left_0_12m_mirror": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.337346110085824,
+        4.438608897264094
+      ],
+      "target_rest_m": [
+        3.8828679753425663,
+        3.9955062043424214
+      ],
+      "motion_duration_s": 4.7592838977553695,
+      "reason": "static endpoint rest lengths"
+    },
+    "pickup_raised_0_20m": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.205697654011126,
+        4.205697654011126
+      ],
+      "target_rest_m": [
+        3.7617974810360377,
+        3.7617974810360377
+      ],
+      "motion_duration_s": 4.648511741152585,
+      "reason": "static endpoint rest lengths"
+    },
+    "right_line_cut_centered_harness": {
+      "feasible": true,
+      "initial_rest_m": [
+        4.386622090740247,
+        4.386622090740247
+      ],
+      "target_rest_m": [
+        3.9377534152980376,
+        3.9377534152980376
+      ],
+      "motion_duration_s": 4.700541777319425,
+      "reason": "static endpoint rest lengths"
+    },
+    "free_fall_articulated_body": {
+      "feasible": true,
+      "initial_rest_m": [
+        10.0,
+        10.0
+      ],
+      "target_rest_m": [
+        10.0,
+        10.0
+      ],
+      "motion_duration_s": 0.0,
+      "reason": "both cables disabled"
+    }
+  },
+  "cases": {
+    "com_attachment_stage06_reduction": {
+      "case": "com_attachment_stage06_reduction",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.500000000003391,
+      "target_com_error_m": 3.3909541841126156e-12,
+      "final_lower_angle_rad": 0.0,
+      "final_upper_angle_rad": 0.0,
+      "peak_absolute_lower_angle_rad": 0.0,
+      "peak_absolute_upper_angle_rad": 0.0,
+      "peak_absolute_relative_joint_angle_rad": 0.0,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_joint_force_n": 1.0835776720341528e-13,
+      "peak_left_tension_n": 909.9964501510107,
+      "peak_right_tension_n": 909.9964501510107,
+      "peak_com_acceleration_m_per_s2": 0.18065006146762527,
+      "peak_com_jerk_m_per_s3": 2.969766364459616,
+      "maximum_harness_wrench_closure_n": 1.2710574864626038e-13,
+      "maximum_angular_momentum_residual_n_m_s": 0.0,
+      "maximum_energy_residual_j": 3.008192561537726e-05,
+      "right_line_slack_ever": false,
+      "actuator_work_j": 785.0052211658683
+    },
+    "centered_harness_vertical_lift": {
+      "case": "centered_harness_vertical_lift",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.49999999999573347,
+      "target_com_error_m": 4.266531572483245e-12,
+      "final_lower_angle_rad": 0.0,
+      "final_upper_angle_rad": 0.0,
+      "peak_absolute_lower_angle_rad": 0.0,
+      "peak_absolute_upper_angle_rad": 0.0,
+      "peak_absolute_relative_joint_angle_rad": 0.0,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_joint_force_n": 59.885187894909876,
+      "peak_left_tension_n": 892.5774763856615,
+      "peak_right_tension_n": 892.5774763856615,
+      "peak_com_acceleration_m_per_s2": 0.17421464915163795,
+      "peak_com_jerk_m_per_s3": 2.9099103167540363,
+      "maximum_harness_wrench_closure_n": 0.0,
+      "maximum_angular_momentum_residual_n_m_s": 0.0,
+      "maximum_energy_residual_j": 2.9072972893118276e-05,
+      "right_line_slack_ever": false,
+      "actuator_work_j": 784.9342174241795
+    },
+    "pickup_shift_right_0_12m": {
+      "case": "pickup_shift_right_0_12m",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -0.04453757154982728,
+      "final_com_y_m": 0.48105345451292914,
+      "target_com_error_m": 0.04840007092401446,
+      "final_lower_angle_rad": 0.14033373276265435,
+      "final_upper_angle_rad": 0.17379972982175454,
+      "peak_absolute_lower_angle_rad": 1.7353252845591485,
+      "peak_absolute_upper_angle_rad": 1.9317023690452477,
+      "peak_absolute_relative_joint_angle_rad": 0.2075588733822794,
+      "peak_joint_torque_n_m": 115.40212033902233,
+      "peak_joint_force_n": 193.63403694777165,
+      "peak_left_tension_n": 1191.474584640089,
+      "peak_right_tension_n": 1447.9493600747412,
+      "peak_com_acceleration_m_per_s2": 3.326939029556063,
+      "peak_com_jerk_m_per_s3": 27.5222434424594,
+      "maximum_harness_wrench_closure_n": 1.2710574864626038e-13,
+      "maximum_angular_momentum_residual_n_m_s": 0.00015678550795428237,
+      "maximum_energy_residual_j": 3.6981365724386706e-05,
+      "right_line_slack_ever": false,
+      "actuator_work_j": 795.0159463608536
+    },
+    "pickup_shift_left_0_12m_mirror": {
+      "case": "pickup_shift_left_0_12m_mirror",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.04453757154982728,
+      "final_com_y_m": 0.48105345451292914,
+      "target_com_error_m": 0.04840007092401446,
+      "final_lower_angle_rad": -0.14033373276265435,
+      "final_upper_angle_rad": -0.17379972982175454,
+      "peak_absolute_lower_angle_rad": 1.7353252845591485,
+      "peak_absolute_upper_angle_rad": 1.9317023690452477,
+      "peak_absolute_relative_joint_angle_rad": 0.2075588733822794,
+      "peak_joint_torque_n_m": 115.40212033902233,
+      "peak_joint_force_n": 193.63403694777165,
+      "peak_left_tension_n": 1447.9493600747412,
+      "peak_right_tension_n": 1191.474584640089,
+      "peak_com_acceleration_m_per_s2": 3.326939029556063,
+      "peak_com_jerk_m_per_s3": 27.5222434424594,
+      "maximum_harness_wrench_closure_n": 1.2710574864626038e-13,
+      "maximum_angular_momentum_residual_n_m_s": 0.00015678550795428237,
+      "maximum_energy_residual_j": 3.6981365724386706e-05,
+      "right_line_slack_ever": false,
+      "actuator_work_j": 795.0159463608536
+    },
+    "pickup_raised_0_20m": {
+      "case": "pickup_raised_0_20m",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.0,
+      "final_com_y_m": 0.49999999999956984,
+      "target_com_error_m": 4.301559108910169e-13,
+      "final_lower_angle_rad": 0.0,
+      "final_upper_angle_rad": 0.0,
+      "peak_absolute_lower_angle_rad": 0.0,
+      "peak_absolute_upper_angle_rad": 0.0,
+      "peak_absolute_relative_joint_angle_rad": 0.0,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_joint_force_n": 59.90935683830972,
+      "peak_left_tension_n": 904.8040994719098,
+      "peak_right_tension_n": 904.8040994719098,
+      "peak_com_acceleration_m_per_s2": 0.1782428063849423,
+      "peak_com_jerk_m_per_s3": 2.937347032176092,
+      "maximum_harness_wrench_closure_n": 0.0,
+      "maximum_angular_momentum_residual_n_m_s": 0.0,
+      "maximum_energy_residual_j": 2.9730741971434327e-05,
+      "right_line_slack_ever": false,
+      "actuator_work_j": 785.0065382734414
+    },
+    "right_line_cut_centered_harness": {
+      "case": "right_line_cut_centered_harness",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": -3.80365184064284,
+      "final_com_y_m": 0.29685280761368776,
+      "target_com_error_m": 3.809072867063599,
+      "final_lower_angle_rad": -2.19266157543625,
+      "final_upper_angle_rad": -2.352520550924437,
+      "peak_absolute_lower_angle_rad": 2.488269483653875,
+      "peak_absolute_upper_angle_rad": 2.622405281937129,
+      "peak_absolute_relative_joint_angle_rad": 0.27006550675069385,
+      "peak_joint_torque_n_m": 136.1091808830497,
+      "peak_joint_force_n": 306.5370505330707,
+      "peak_left_tension_n": 2133.4630636267657,
+      "peak_right_tension_n": 879.0288050537938,
+      "peak_com_acceleration_m_per_s2": 5.4031269390506065,
+      "peak_com_jerk_m_per_s3": 545.8400203471199,
+      "maximum_harness_wrench_closure_n": 2.2737367544323206e-13,
+      "maximum_angular_momentum_residual_n_m_s": 0.027989042018759847,
+      "maximum_energy_residual_j": 0.03692254925738325,
+      "right_line_slack_ever": true,
+      "actuator_work_j": 751.9721486193342
+    },
+    "free_fall_articulated_body": {
+      "case": "free_fall_articulated_body",
+      "feasible": true,
+      "terminal_state": "COMPLETED",
+      "final_com_x_m": 0.7499999999999913,
+      "final_com_y_m": 0.7741687499999994,
+      "target_com_error_m": -1.0,
+      "final_lower_angle_rad": 0.0,
+      "final_upper_angle_rad": 0.0,
+      "peak_absolute_lower_angle_rad": 0.0,
+      "peak_absolute_upper_angle_rad": 0.0,
+      "peak_absolute_relative_joint_angle_rad": 0.0,
+      "peak_joint_torque_n_m": 0.0,
+      "peak_joint_force_n": 0.0,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 0.0,
+      "peak_com_acceleration_m_per_s2": 9.80665,
+      "peak_com_jerk_m_per_s3": 0.0,
+      "maximum_harness_wrench_closure_n": 0.0,
+      "maximum_angular_momentum_residual_n_m_s": 4.490630090003833e-12,
+      "maximum_energy_residual_j": 5.9117155615240335e-12,
+      "right_line_slack_ever": true,
+      "actuator_work_j": 0.0
+    }
+  },
+  "stage06_reduction": {
+    "final_position_difference_m": 3.3306690738754696e-16,
+    "peak_left_tension_difference_n": 0.009111405068892964,
+    "peak_right_tension_difference_n": 0.009111405068892964
+  },
+  "free_fall_hand_check": {
+    "expected_x_m": 0.75,
+    "expected_y_m": 0.7741687500000001,
+    "position_error_m": 8.685322334937215e-15
+  },
+  "pendulum_benchmark": {
+    "simulated_half_period_s": 2.00699999999989,
+    "expected_small_angle_half_period_s": 2.0064092925890407,
+    "absolute_error_s": 0.0005907074108493227
+  },
+  "convergence": {
+    "final_com_difference_m": 1.1102230246251565e-16,
+    "peak_tension_difference_n": 8.834548452796298e-07,
+    "peak_joint_force_difference_n": 1.6731220853216655e-08
+  },
+  "acceptance": {
+    "segment_masses_sum_to_160_kg": true,
+    "com_attachment_reduces_to_stage06": true,
+    "centered_harness_preserves_planar_symmetry": true,
+    "shifted_pickups_are_mirrored": true,
+    "pickup_position_changes_joint_load": true,
+    "harness_resultant_force_closes": true,
+    "angular_momentum_balance_closes": true,
+    "energy_ledgers_close": true,
+    "free_fall_matches_hand_solution_and_keeps_pose": true,
+    "pendulum_integrator_matches_small_angle_solution": true,
+    "line_cut_is_explicit_and_rotates_body": true,
+    "joint_soft_limit_not_crossed_in_nominal_sweeps": true,
+    "time_step_refinement_is_converged": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_07_articulated_body_and_reduced_harness_2d",
+  "hardware_predictive": false,
+  "stage_06_status": "approved",
+  "purpose": "Replace the Stage 6 point mass with a two-segment planar body, an exact lumbar joint, body-fixed provisional harness load points and explicit whole-body force and angular-momentum ledgers while preserving the editable 160 kg design case.",
+  "dependencies": {
+    "stage_06_scenario": "scenarios/stage_06_two_cable_2d.json",
+    "stage_06_summary": "results/stage_06/candidate_two_cable_geometry/summary.json",
+    "stage_06_reduction_case": "symmetric_vertical_lift"
+  },
+  "body": {
+    "lower_assembly_mass": {"value": 78.0, "unit": "kg", "confidence": "D"},
+    "upper_assembly_mass": {"value": 82.0, "unit": "kg", "confidence": "D"},
+    "lower_assembly_inertia_about_com": {"value": 10.5, "unit": "kg_m2", "confidence": "D"},
+    "upper_assembly_inertia_about_com": {"value": 8.0, "unit": "kg_m2", "confidence": "D"},
+    "lower_com_to_lumbar": {"value": [0.0, 0.32], "unit": "m", "confidence": "D"},
+    "lumbar_to_upper_com": {"value": [0.0, 0.28], "unit": "m", "confidence": "D"},
+    "initial_whole_body_com": {"value": [0.0, 0.0], "unit": "m", "confidence": "D"},
+    "initial_whole_body_velocity": {"value": [0.0, 0.0], "unit": "m_per_s", "confidence": "D"},
+    "initial_lower_angle": {"value": 0.0, "unit": "rad", "confidence": "D"},
+    "initial_upper_angle": {"value": 0.0, "unit": "rad", "confidence": "D"},
+    "note": "Masses include the 120 kg worst-case person plus a provisional 40 kg equipment allowance. Segment properties are editable Grade-D placeholders, not a biometric claim."
+  },
+  "lumbar_joint": {
+    "rest_relative_angle": {"value": 0.0, "unit": "rad", "confidence": "D"},
+    "rotational_stiffness": {"value": 450.0, "unit": "N_m_per_rad", "confidence": "D"},
+    "rotational_damping": {"value": 90.0, "unit": "N_m_s_per_rad", "confidence": "D"},
+    "soft_limit_absolute_angle": {"value": 0.3490658504, "unit": "rad", "confidence": "D"},
+    "limit_stiffness": {"value": 2500.0, "unit": "N_m_per_rad", "confidence": "D"},
+    "limit_damping": {"value": 120.0, "unit": "N_m_s_per_rad", "confidence": "D"},
+    "note": "The joint law exists to expose load-path sensitivity. It is not an injury, comfort or anatomical-tolerance model."
+  },
+  "reduced_harness": {
+    "upper_load_fraction": {"value": 0.55, "unit": "ratio", "confidence": "D"},
+    "left_upper_attachment_from_upper_com": {"value": [-0.18, -0.15], "unit": "m", "confidence": "D"},
+    "right_upper_attachment_from_upper_com": {"value": [0.18, -0.15], "unit": "m", "confidence": "D"},
+    "left_lower_attachment_from_lower_com": {"value": [-0.14, 0.15], "unit": "m", "confidence": "D"},
+    "right_lower_attachment_from_lower_com": {"value": [0.14, 0.15], "unit": "m", "confidence": "D"},
+    "note": "Each cable force is split between one upper and one lower body-fixed point. The weighted point is used for cable length, so the split preserves the cable resultant force and moment exactly. This is a reduced bridle/load-path model, not webbing contact."
+  },
+  "environment_and_solver": {
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "linear_air_drag_each_assembly": {"value": 0.0, "unit": "N_s_per_m", "confidence": "D"},
+    "physics_time_step": {"value": 0.001, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.01, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 8.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "com_attachment_stage06_reduction": {
+      "mode": "com_reduction",
+      "target_com_m": [0.0, 0.5]
+    },
+    "centered_harness_vertical_lift": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5]
+    },
+    "pickup_shift_right_0_12m": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5],
+      "pickup_horizontal_shift_m": 0.12
+    },
+    "pickup_shift_left_0_12m_mirror": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5],
+      "pickup_horizontal_shift_m": -0.12
+    },
+    "pickup_raised_0_20m": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5],
+      "pickup_vertical_shift_m": 0.20
+    },
+    "right_line_cut_centered_harness": {
+      "mode": "harness",
+      "target_com_m": [0.0, 0.5],
+      "right_line_cut_time_s": 2.0
+    },
+    "free_fall_articulated_body": {
+      "mode": "free_fall",
+      "initial_com_m": [0.0, 1.0],
+      "initial_velocity_m_per_s": [1.5, 2.0],
+      "duration_s": 0.5
+    },
+    "single_left_line_pendulum": {
+      "mode": "single_left_pendulum",
+      "initial_com_m": [-2.0, 0.0],
+      "initial_velocity_m_per_s": [0.2, 0.0],
+      "duration_s": 4.5
+    }
+  },
+  "development_gates": {
+    "stage_06_reduction_position_difference_m": 0.002,
+    "stage_06_reduction_tension_difference_N": 5.0,
+    "mirror_position_difference_m": 0.002,
+    "mirror_angle_difference_rad": 0.002,
+    "maximum_angular_momentum_residual_N_m_s": 0.5,
+    "maximum_linear_momentum_residual_N_s": 0.05,
+    "maximum_harness_wrench_closure_N": 0.000001,
+    "maximum_harness_moment_closure_N_m": 0.000001,
+    "maximum_energy_residual_J": 0.5,
+    "free_fall_position_error_m": 0.00001,
+    "maximum_relative_joint_angle_rad": 0.3490658504
+  },
+  "not_modeled": [
+    "out_of_plane_translation_pitch_yaw_or twisting; planar rotation is about the front-view z axis",
+    "individual head_arm_leg motion or anatomical joint contact",
+    "webbing elasticity sliding friction body pressure comfort or injury",
+    "exact harness model size fit adjustment routing or connector geometry",
+    "ground wall obstacle or self contact",
+    "motor ESC battery brake clutch thermal or radio states",
+    "anchor compliance cable mass sag bending contact or failure strength",
+    "biomechanical safety criteria"
+  ]
+}

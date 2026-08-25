@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_04b_constant_radius_traction_architecture",
+  "hardware_predictive": false,
+  "purpose": "Replace the marginal high-tension storage drum with a constant-radius traction capstan, separate low-tension storage spool, launch disconnect, fail-safe hold brake, and independent fall-protection boundary.",
+  "requirements": {
+    "maximum_person_mass": {"value": 120.0, "unit": "kg", "confidence": "user"},
+    "carried_system_mass_allowance": {"value": 40.0, "unit": "kg", "confidence": "D"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "required_line_length_per_side": {"value": 25.0, "unit": "m", "confidence": "D"},
+    "load_cases": {
+      "normal_two_line_ascent": {
+        "active_lines": 2,
+        "upward_acceleration": {"value": 0.5, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.5, "unit": "m_per_s", "confidence": "D"},
+        "load_multiplier": {"value": 1.25, "unit": "ratio", "confidence": "D"}
+      },
+      "single_line_static_hold": {
+        "active_lines": 1,
+        "upward_acceleration": {"value": 0.0, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.0, "unit": "m_per_s", "confidence": "D"},
+        "load_multiplier": {"value": 1.0, "unit": "ratio", "confidence": "D"}
+      },
+      "single_line_conservative_transient": {
+        "active_lines": 1,
+        "upward_acceleration": {"value": 1.0, "unit": "m_per_s2", "confidence": "D"},
+        "line_speed": {"value": 0.2, "unit": "m_per_s", "confidence": "D"},
+        "load_multiplier": {"value": 1.5, "unit": "ratio", "confidence": "D"}
+      }
+    }
+  },
+  "candidate_architecture": {
+    "motor": {
+      "identity": "two owned Flipsky 63100 140KV motors; Stage 3 curve-calibrated equivalent",
+      "torque_constant": {"value": 0.072, "unit": "N_m_per_A", "confidence": "B"},
+      "no_load_current": {"value": 1.5, "unit": "A", "confidence": "B"},
+      "equivalent_resistance": {"value": 0.14856081708449395, "unit": "ohm", "confidence": "B"},
+      "back_emf_constant": {"value": 0.07019050140764145, "unit": "V_s_per_rad", "confidence": "B"},
+      "operating_current_limit": {"value": 100.0, "unit": "A", "confidence": "B"},
+      "speed_limit": {"value": 10000.0, "unit": "rpm", "confidence": "B"},
+      "maximum_series_cells": {"value": 14, "unit": "count", "confidence": "B"}
+    },
+    "esc": {
+      "identity": "owned Flipsky Dual 75100 Pro; exact revision still unresolved",
+      "motor_current_limit_per_channel": {"value": 100.0, "unit": "A", "confidence": "C"},
+      "bus_voltage_range": {"value": [14.0, 84.0], "unit": "V", "confidence": "C"},
+      "modulation_utilization": {"value": 0.95, "unit": "ratio", "confidence": "D"},
+      "efficiency": {"value": 0.97, "unit": "ratio", "confidence": "D"},
+      "idle_power_per_active_channel": {"value": 5.0, "unit": "W", "confidence": "D"}
+    },
+    "battery": {
+      "identity": "screening pack using Molicel INR-21700-P45B cell data",
+      "series_cells": 14,
+      "parallel_cells": 2,
+      "cell_capacity": {"value": 4.5, "unit": "A_h", "confidence": "A"},
+      "cell_mass": {"value": 0.070, "unit": "kg", "confidence": "A"},
+      "minimum_cell_open_circuit_voltage": {"value": 3.0, "unit": "V", "confidence": "D"},
+      "maximum_cell_open_circuit_voltage": {"value": 4.2, "unit": "V", "confidence": "A"},
+      "cell_dc_resistance": {"value": 0.015, "unit": "ohm", "confidence": "A"},
+      "cell_continuous_current": {"value": 45.0, "unit": "A", "confidence": "A"},
+      "pack_discharge_current_limit": {"value": 90.0, "unit": "A", "confidence": "D"}
+    },
+    "gearbox": {
+      "identity": "real industrial planetary family screen; Neugart PLE-class or equivalent, exact configuration required",
+      "ratio": {"value": 16.0, "unit": "ratio", "confidence": "C"},
+      "worst_case_motoring_efficiency": {"value": 0.92, "unit": "ratio", "confidence": "A"},
+      "continuous_input_speed_screen": {"value": 3000.0, "unit": "rpm", "confidence": "C"},
+      "continuous_output_torque_screen": {"value": 102.0, "unit": "N_m", "confidence": "C"}
+    },
+    "traction_capstan": {
+      "identity": "custom constant-radius multi-wrap traction element on a separately supported shaft",
+      "effective_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+      "loaded_wraps": {"value": 6.0, "unit": "turn", "confidence": "D"},
+      "minimum_friction_coefficient_screen": {"value": 0.12, "unit": "ratio", "confidence": "D"},
+      "tail_tension": {"value": 40.0, "unit": "N", "confidence": "D"}
+    },
+    "storage_spool": {
+      "identity": "low-tension freewheel/level-wind spool; never part of the human-load torque path",
+      "core_radius": {"value": 0.020, "unit": "m", "confidence": "D"},
+      "flange_radius": {"value": 0.070, "unit": "m", "confidence": "D"},
+      "usable_width": {"value": 0.080, "unit": "m", "confidence": "D"},
+      "packing_factor": {"value": 0.85, "unit": "ratio", "confidence": "D"}
+    },
+    "working_line": {
+      "identity": "Marlow D12 Max 99 5 mm screening line; not certified here for personnel lifting",
+      "diameter": {"value": 0.005, "unit": "m", "confidence": "A"},
+      "mass_per_length": {"value": 0.0156, "unit": "kg_per_m", "confidence": "B"},
+      "minimum_breaking_strength": {"value": 34323.275, "unit": "N", "confidence": "A"},
+      "operating_design_factor": {"value": 5.0, "unit": "ratio", "confidence": "D"},
+      "minimum_capstan_diameter_to_line_diameter_screen": {"value": 10.0, "unit": "ratio", "confidence": "D"}
+    },
+    "protection": {
+      "spring_applied_motor_shaft_brake_torque": {"value": 9.8, "unit": "N_m", "confidence": "A"},
+      "motor_shaft_torque_limiter_setting": {"value": 6.5, "unit": "N_m", "confidence": "C"},
+      "maximum_fall_arrest_force": {"value": 6000.0, "unit": "N", "confidence": "B"},
+      "structural_anchor_requirement": {"value": 22200.0, "unit": "N", "confidence": "B"}
+    }
+  },
+  "operating_sequence": [
+    "launch: capstan-to-gearbox clutch open, spring brake applied to drivetrain, storage spool freewheels under controlled payout drag",
+    "capture_unproven: no lifting command is accepted",
+    "proof_and_state_check: attachment and independent backup path must be verified while the person remains supported",
+    "slack_pickup: clutch engages only after proof state; controller applies low tension and low jerk",
+    "traction: constant-radius capstan carries working-line tension; storage spool receives only a low-tension tail",
+    "hold_or_power_loss: spring-applied brake holds the drivetrain; independent backup line/fall arrester remains the protection against drivetrain or working-line failure"
+  ],
+  "unresolved_safety_critical_inputs": [
+    "gearbox.exact_order_code_adapter_ratings_and_duty_map",
+    "traction_capstan.measured_rope_specific_force_slip_wear_and_temperature_map",
+    "working_line.personnel_lifting_suitability_cover_chafe_end_termination_and_inspection_regime",
+    "spring_brake.exact_model_release_monitoring_emergency_stop_energy_and_mount",
+    "clutch_and_torque_limiter.exact_models_fault_states_and_ratings",
+    "storage_spool.level_wind_payout_drag_and_fouling_behavior",
+    "battery.pack_bms_fusing_contactor_precharge_enclosure_thermal_and_regen_design",
+    "anchor.engineered_target_receiver_hook_latch_proof_test_and_independent_capacity",
+    "backup_system.independent_anchor_EN1891A_rope_EN353_2_fall_arrester_energy_absorber_and_rescue_plan",
+    "harness.exact_EN361_EN813_model_fit_routing_and_attachment_coordinates",
+    "launcher.projectile_mass_force_curve_recoil_accuracy_and_exclusion_zone",
+    "whole_system.mass_properties_dimensions_guards_and_failure_analysis"
+  ]
+}

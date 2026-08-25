@@ -1,0 +1,202 @@
+{
+  "acceptance": {
+    "checks": {
+      "battery_current_limit_respected": true,
+      "esc_bus_voltage_range_contains_candidate_battery": true,
+      "esc_current_limit_respected": true,
+      "every_saved_sample_exposes_limit_flags": true,
+      "invalid_parameters_rejected": true,
+      "manufacturer_curve_efficiency_reproduced": true,
+      "manufacturer_curve_power_reproduced": true,
+      "manufacturer_curve_torque_reproduced": true,
+      "manufacturer_no_load_point_reproduced": true,
+      "motor_current_limit_respected": true,
+      "primary_energy_balance": true,
+      "primary_has_no_limit_saturation": true,
+      "stage_2_steady_torque_reduction": true,
+      "step_halving_position_change": true,
+      "step_halving_velocity_change": true,
+      "voltage_case_activates_voltage_limit": true,
+      "voltage_case_energy_balance": true
+    },
+    "hardware_gate": {
+      "candidate_battery_has_exact_cell_and_pack_data": false,
+      "exact_owned_esc_identity_resolved": false,
+      "motor_inductance_measured_or_exact_model_sourced": false,
+      "motor_pole_pairs_known_for_erpm_check": false
+    },
+    "hardware_gate_passed": false,
+    "no_load_fit": {
+      "absolute_error_rpm": 0.0,
+      "model_no_load_speed_rpm": 6500.0,
+      "reference_no_load_speed_rpm": 6500.0
+    },
+    "passed": true,
+    "stage_2_reduction": {
+      "absolute_error_m_per_s2": 0.0,
+      "acceleration_m_per_s2": 2.1078915453915443,
+      "current_a": 18.166666666666668,
+      "motor_torque_n_m": 1.2,
+      "reference_stage_2_acceleration_m_per_s2": 2.1078915453915443
+    }
+  },
+  "code_sha256": {
+    "run_stage_03.py": "f427cc588e64135d680421604304723b21a2eec19c977dd5de75e9775208f868",
+    "stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+    "stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb"
+  },
+  "convergence": [
+    {
+      "dt_s": 0.001,
+      "endpoint_energy_residual_j": -4.5713363761024084e-08,
+      "endpoint_position_m": 4.194756872617742,
+      "endpoint_velocity_m_per_s": 4.205243633056016,
+      "position_change_from_coarser_m": 0.0,
+      "steps": 2000,
+      "velocity_change_from_coarser_m_per_s": 0.0
+    },
+    {
+      "dt_s": 0.0005,
+      "endpoint_energy_residual_j": -2.6811903808265924e-09,
+      "endpoint_position_m": 4.194756872617858,
+      "endpoint_velocity_m_per_s": 4.205243633056253,
+      "position_change_from_coarser_m": 1.1546319456101628e-13,
+      "steps": 4000,
+      "velocity_change_from_coarser_m_per_s": 2.3714363805993344e-13
+    },
+    {
+      "dt_s": 0.00025,
+      "endpoint_energy_residual_j": -1.4881607057759538e-10,
+      "endpoint_position_m": 4.194756872617586,
+      "endpoint_velocity_m_per_s": 4.205243633055751,
+      "position_change_from_coarser_m": 2.717825964282383e-13,
+      "steps": 8000,
+      "velocity_change_from_coarser_m_per_s": 5.018208071305708e-13
+    }
+  ],
+  "created_utc": "2026-07-19T10:39:45.003668+00:00",
+  "curve_validation": [
+    {
+      "allowed_operating_point": true,
+      "current_a": 22.5,
+      "efficiency_abs_error": 0.0002515213913929504,
+      "model_efficiency": 0.8907484786086071,
+      "model_output_power_w": 962.3678474853456,
+      "model_torque_n_m": 1.5119999999999998,
+      "model_voltage_v": 48.01793700449968,
+      "output_power_relative_error": 0.00048637850644100316,
+      "point": "maximum_efficiency",
+      "reference_efficiency": 0.891,
+      "reference_output_power_w": 961.9,
+      "reference_torque_n_m": 1.5114,
+      "speed_rpm": 6078.0,
+      "torque_relative_error": 0.00039698292973383076
+    },
+    {
+      "allowed_operating_point": false,
+      "current_a": 163.0,
+      "efficiency_abs_error": 0.0012826038440132415,
+      "model_efficiency": 0.5047173961559868,
+      "model_output_power_w": 3957.464265727062,
+      "model_torque_n_m": 11.627999999999998,
+      "model_voltage_v": 48.10399257195915,
+      "output_power_relative_error": 0.00014260297886271213,
+      "point": "maximum_output",
+      "reference_efficiency": 0.506,
+      "reference_output_power_w": 3956.9,
+      "reference_torque_n_m": 11.6265,
+      "speed_rpm": 3250.0,
+      "torque_relative_error": 0.00012901561088876968
+    }
+  ],
+  "envelope_rows": 41,
+  "hardware_predictive": false,
+  "model_domain": "positive_motoring_only",
+  "primary_case": {
+    "battery_current_limit_activated": false,
+    "case_name": "primary_stage_2_torque",
+    "current_limit_activated": false,
+    "dt_s": 0.001,
+    "endpoint_acceleration_m_per_s2": 2.10789154539148,
+    "endpoint_battery_chemical_energy_j": 782.5993030473196,
+    "endpoint_battery_current_a": 15.191415073286407,
+    "endpoint_battery_internal_loss_j": 9.877927774153672,
+    "endpoint_battery_soc": 0.7995493373496699,
+    "endpoint_bus_voltage_v": 47.32364793897925,
+    "endpoint_energy_residual_j": -4.5713363761024084e-08,
+    "endpoint_esc_loss_j": 32.881641258194996,
+    "endpoint_gearbox_loss_j": 88.6967553063,
+    "endpoint_motor_current_a": 18.166666666666565,
+    "endpoint_motor_internal_loss_j": 135.7900283170818,
+    "endpoint_motor_speed_rpm": 4818.854239967414,
+    "endpoint_motor_torque_n_m": 1.1999999999999926,
+    "endpoint_payload_line_tension_n": 119.1454154539148,
+    "endpoint_position_m": 4.194756872617742,
+    "endpoint_stored_energy_change_j": 515.3529504373024,
+    "endpoint_velocity_m_per_s": 4.205243633056016,
+    "first_battery_current_limit_time_s": "never",
+    "first_current_limit_time_s": "never",
+    "first_voltage_limit_time_s": "never",
+    "initial_current_a": 14.853281590413944,
+    "max_battery_current_a": 15.191415073286407,
+    "max_motor_current_a": 18.166666666666757,
+    "max_normalized_energy_residual": 4.568163334411901e-08,
+    "minimum_bus_voltage_v": 47.32364793897925,
+    "steps": 2000,
+    "voltage_limit_activated": false
+  },
+  "run_id": "candidate_baseline",
+  "scenario_id": "stage_03_electrical_1d",
+  "scenario_sha256": "bf80c60a4bed35db7a90c65b691b42f0dd140e674cc7ab220751b0c0d7fe633e",
+  "solver": {
+    "baseline_dt_s": 0.001,
+    "convergence_dt_s": [
+      0.001,
+      0.0005,
+      0.00025
+    ],
+    "name": "classical_fixed_step_rk4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+    "random_seed": null
+  },
+  "stage_gate": {
+    "hardware_data_gate_passed": false,
+    "machine_checks_passed": true,
+    "status": "awaiting_hardware_data_and_user_approval",
+    "user_approval": "pending"
+  },
+  "voltage_case": {
+    "battery_current_limit_activated": false,
+    "case_name": "voltage_ceiling",
+    "current_limit_activated": false,
+    "dt_s": 0.001,
+    "endpoint_acceleration_m_per_s2": -0.0004958344428491008,
+    "endpoint_battery_chemical_energy_j": 2942.8104737602744,
+    "endpoint_battery_current_a": 14.651878196824047,
+    "endpoint_battery_internal_loss_j": 50.09586872967442,
+    "endpoint_battery_soc": 0.7983051358368402,
+    "endpoint_bus_voltage_v": 47.342582775228436,
+    "endpoint_energy_residual_j": -1.0162398211832624e-07,
+    "endpoint_esc_loss_j": 111.03143815091833,
+    "endpoint_gearbox_loss_j": 356.572796163066,
+    "endpoint_motor_current_a": 14.852502190521754,
+    "endpoint_motor_internal_loss_j": 385.96723609607795,
+    "endpoint_motor_speed_rpm": 5818.642352766335,
+    "endpoint_motor_torque_n_m": 0.9613801577175662,
+    "endpoint_payload_line_tension_n": 98.06154165557149,
+    "endpoint_position_m": 19.247525731424442,
+    "endpoint_stored_energy_change_j": 2039.1431347221617,
+    "endpoint_velocity_m_per_s": 5.077723352588097,
+    "first_battery_current_limit_time_s": "never",
+    "first_current_limit_time_s": "never",
+    "first_voltage_limit_time_s": 2.3770000000000002,
+    "initial_current_a": 14.853281590413944,
+    "max_battery_current_a": 17.895399348740604,
+    "max_motor_current_a": 18.166666666666757,
+    "max_normalized_energy_residual": 4.568163334411901e-08,
+    "minimum_bus_voltage_v": 47.15954296752125,
+    "steps": 5000,
+    "voltage_limit_activated": true
+  }
+}

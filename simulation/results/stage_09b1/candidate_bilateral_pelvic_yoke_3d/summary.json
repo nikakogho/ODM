@@ -1,0 +1,1190 @@
+{
+  "scenario_id": "stage_09b1_bilateral_pelvic_yoke_routed_static_harness_3d",
+  "run_id": "candidate_bilateral_pelvic_yoke_3d",
+  "generated_utc": "2026-08-25T03:58:18.071801+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_09b1_routed_static_harness_3d.json",
+  "scenario_sha256": "79d8e633801208c498e91b2b54a7c8970cf12115146bb06b19fa9e5dd26a2990",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage09b1_routed_static_harness_3d.py",
+  "model_sha256": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+  "dependencies": {
+    "stage_09a_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_09a_harness_geometry_3d.json",
+      "sha256": "bed2cff3889b78e322dd92c95e8a652069eaff69c290c2f68d8bc4d306dcd30b"
+    },
+    "stage_09a_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage09a_harness_geometry_3d.py",
+      "sha256": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105"
+    },
+    "stage_09a_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09a\\candidate_parameterized_harness_3d\\stage_09a_checkpoint.json",
+      "sha256": "46c89f4397cab5e9f73ff85141a56bea29b262fe157b014ff3e768eac2aeaa67",
+      "integrity_sha256": "49eff2b2efb4247506a94b654351ca72ef4dbd60a9ef980e8bd502e70a05947e"
+    },
+    "stage_09b0_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_09b0_strap_contact_benchmarks.json",
+      "sha256": "63078de602d8eeb3c4589aa26f0bba12ae2cf0748d9c5e10ed4917c34f2e5c58"
+    },
+    "stage_09b0_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage09b0_strap_contact_benchmarks.py",
+      "sha256": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4"
+    },
+    "stage_09b0_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09b0\\candidate_component_benchmarks\\stage_09b0_checkpoint.json",
+      "sha256": "99322d79986010de927937bc41902f5a7dc5ada0179e5615b8bfad3abee63617",
+      "integrity_sha256": "325e4e7f552c93fe89f436d050fb9c8b0ded17d38e0bd71d8eebf388abe71f99"
+    }
+  },
+  "solver": {
+    "body_motion_duration_s": 0.0,
+    "frame_equilibrium": "all active-set combinations; minimum branch strain energy under exact 6D wrench closure and nonnegative tensions",
+    "route_contact": "surface-projected piecewise route with equal-tension turning reactions and force/moment ledgers",
+    "friction": "capstan stick-capacity audit using explicit effective wrap angles",
+    "mesh_counts": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "audit": {
+    "stage09a_checkpoint_import_error": 0.0,
+    "stage09a_stage09b0_runtime_mismatch": 0.0,
+    "parent_stage09a_acceptance_all_true": true,
+    "parent_stage09a_audit_state_advanced": false,
+    "runtime_state_changed": false,
+    "absolute_time_before_s": 78.54520000001375,
+    "absolute_time_after_s": 78.54520000001375,
+    "measurement_count": 22,
+    "measurement_source_counts": {
+      "stage_09a_sealed_geometry": 0,
+      "stage_09b0_tested_laws": 5,
+      "provisional_bilateral_yoke_v1": 17
+    },
+    "geometry": {
+      "center_world_m": [
+        -9.999487413551543e-13,
+        1.6057819766803363,
+        7.542069447580697
+      ],
+      "orientation_world": [
+        0.9994213518247751,
+        0.034014137013004146,
+        9.54653174741026e-14,
+        -2.5257689478958895e-12
+      ],
+      "body_com_world_m": [
+        -4.3374267158941777e-13,
+        1.6970576340858519,
+        7.5564281545625835
+      ],
+      "body_proxies": {
+        "torso": {
+          "parent_body": "upper_body",
+          "shape": "box",
+          "center_world_m": [
+            1.5530149963475104e-12,
+            2.0361481455977173,
+            7.6006172057576125
+          ],
+          "orientation_world": [
+            0.995905132794136,
+            0.09040446047786829,
+            1.7697558303444077e-15,
+            -3.2252739833934173e-12
+          ],
+          "half_dimensions_m": [
+            0.3,
+            0.4,
+            0.16
+          ]
+        },
+        "head": {
+          "parent_body": "upper_body",
+          "shape": "ellipsoid",
+          "center_world_m": [
+            5.022220057581415e-12,
+            2.567321341805479,
+            7.6978542132723975
+          ],
+          "orientation_world": [
+            0.995905132794136,
+            0.09040446047786829,
+            1.7697558303444077e-15,
+            -3.2252739833934173e-12
+          ],
+          "half_dimensions_m": [
+            0.115,
+            0.14,
+            0.11
+          ]
+        },
+        "left_arm": {
+          "parent_body": "upper_body",
+          "shape": "capsule_proxy",
+          "center_world_m": [
+            -0.399999999998447,
+            2.036148145600287,
+            7.600617205757847
+          ],
+          "orientation_world": [
+            0.995905132794136,
+            0.09040446047786829,
+            1.7697558303444077e-15,
+            -3.2252739833934173e-12
+          ],
+          "half_dimensions_m": [
+            0.1,
+            0.36,
+            0.1
+          ]
+        },
+        "right_arm": {
+          "parent_body": "upper_body",
+          "shape": "capsule_proxy",
+          "center_world_m": [
+            0.40000000000155306,
+            2.036148145595148,
+            7.600617205757378
+          ],
+          "orientation_world": [
+            0.995905132794136,
+            0.09040446047786829,
+            1.7697558303444077e-15,
+            -3.2252739833934173e-12
+          ],
+          "half_dimensions_m": [
+            0.1,
+            0.36,
+            0.1
+          ]
+        },
+        "pelvis": {
+          "parent_body": "lower_body",
+          "shape": "box",
+          "center_world_m": [
+            -1.274770047569107e-12,
+            1.5718662526954386,
+            7.531676142711623
+          ],
+          "orientation_world": [
+            0.9994213518247751,
+            0.034014137013004146,
+            9.54653174741026e-14,
+            -2.5257689478958895e-12
+          ],
+          "half_dimensions_m": [
+            0.23,
+            0.18,
+            0.15
+          ]
+        },
+        "left_leg": {
+          "parent_body": "lower_body",
+          "shape": "capsule_proxy",
+          "center_world_m": [
+            -0.11000000000410562,
+            1.0131620495947413,
+            7.49360235334161
+          ],
+          "orientation_world": [
+            0.9994213518247751,
+            0.034014137013004146,
+            9.54653174741026e-14,
+            -2.5257689478958895e-12
+          ],
+          "half_dimensions_m": [
+            0.09,
+            0.55,
+            0.1
+          ]
+        },
+        "right_leg": {
+          "parent_body": "lower_body",
+          "shape": "capsule_proxy",
+          "center_world_m": [
+            0.10999999999589438,
+            1.0131620495936322,
+            7.49360235334153
+          ],
+          "orientation_world": [
+            0.9994213518247751,
+            0.034014137013004146,
+            9.54653174741026e-14,
+            -2.5257689478958895e-12
+          ],
+          "half_dimensions_m": [
+            0.09,
+            0.55,
+            0.1
+          ]
+        }
+      },
+      "cable_eyes_world_m": {
+        "left": [
+          -0.34000000000099995,
+          1.6057819766820507,
+          7.54206944758082
+        ],
+        "right": [
+          0.3399999999990001,
+          1.6057819766786219,
+          7.542069447580573
+        ]
+      },
+      "strap_eyes_world_m": {
+        "left_waist_front": [
+          -0.3400000000007453,
+          1.6488673895714387,
+          7.645237500756941
+        ],
+        "left_waist_back": [
+          -0.34000000000100183,
+          1.6125808676409885,
+          7.442300839884168
+        ],
+        "left_leg_front": [
+          -0.34000000000124986,
+          1.5456993363953175,
+          7.68832291364633
+        ],
+        "left_leg_back": [
+          -0.3400000000012555,
+          1.5660960092721314,
+          7.389017090556373
+        ],
+        "right_waist_front": [
+          0.33999999999925473,
+          1.6488673895680102,
+          7.645237500756695
+        ],
+        "right_waist_back": [
+          0.3399999999989982,
+          1.61258086763756,
+          7.442300839883921
+        ],
+        "right_leg_front": [
+          0.3399999999987502,
+          1.545699336391889,
+          7.688322913646083
+        ],
+        "right_leg_back": [
+          0.33999999999874453,
+          1.5660960092687028,
+          7.389017090556126
+        ]
+      },
+      "rear_nodes_world_m": {
+        "left": [
+          -0.3400000000010041,
+          1.6207395367917141,
+          7.322578510648185
+        ],
+        "right": [
+          0.33999999999899594,
+          1.6207395367882855,
+          7.322578510647939
+        ]
+      },
+      "members": [
+        {
+          "name": "left_upper_depth",
+          "start_world_m": [
+            -0.3400000000007453,
+            1.6488673895714387,
+            7.645237500756941
+          ],
+          "end_world_m": [
+            -0.34000000000100183,
+            1.6125808676409885,
+            7.442300839884168
+          ]
+        },
+        {
+          "name": "left_lower_depth",
+          "start_world_m": [
+            -0.34000000000124986,
+            1.5456993363953175,
+            7.68832291364633
+          ],
+          "end_world_m": [
+            -0.3400000000012555,
+            1.5660960092721314,
+            7.389017090556373
+          ]
+        },
+        {
+          "name": "left_front_vertical",
+          "start_world_m": [
+            -0.3400000000007453,
+            1.6488673895714387,
+            7.645237500756941
+          ],
+          "end_world_m": [
+            -0.34000000000124986,
+            1.5456993363953175,
+            7.68832291364633
+          ]
+        },
+        {
+          "name": "left_rear_vertical",
+          "start_world_m": [
+            -0.34000000000100183,
+            1.6125808676409885,
+            7.442300839884168
+          ],
+          "end_world_m": [
+            -0.3400000000012555,
+            1.5660960092721314,
+            7.389017090556373
+          ]
+        },
+        {
+          "name": "left_eye_to_front",
+          "start_world_m": [
+            -0.34000000000099995,
+            1.6057819766820507,
+            7.54206944758082
+          ],
+          "end_world_m": [
+            -0.3400000000007453,
+            1.6488673895714387,
+            7.645237500756941
+          ]
+        },
+        {
+          "name": "left_eye_to_back",
+          "start_world_m": [
+            -0.34000000000099995,
+            1.6057819766820507,
+            7.54206944758082
+          ],
+          "end_world_m": [
+            -0.34000000000100183,
+            1.6125808676409885,
+            7.442300839884168
+          ]
+        },
+        {
+          "name": "left_rear_link",
+          "start_world_m": [
+            -0.3400000000010041,
+            1.6207395367917141,
+            7.322578510648185
+          ],
+          "end_world_m": [
+            -0.34000000000100183,
+            1.6125808676409885,
+            7.442300839884168
+          ]
+        },
+        {
+          "name": "right_upper_depth",
+          "start_world_m": [
+            0.33999999999925473,
+            1.6488673895680102,
+            7.645237500756695
+          ],
+          "end_world_m": [
+            0.3399999999989982,
+            1.61258086763756,
+            7.442300839883921
+          ]
+        },
+        {
+          "name": "right_lower_depth",
+          "start_world_m": [
+            0.3399999999987502,
+            1.545699336391889,
+            7.688322913646083
+          ],
+          "end_world_m": [
+            0.33999999999874453,
+            1.5660960092687028,
+            7.389017090556126
+          ]
+        },
+        {
+          "name": "right_front_vertical",
+          "start_world_m": [
+            0.33999999999925473,
+            1.6488673895680102,
+            7.645237500756695
+          ],
+          "end_world_m": [
+            0.3399999999987502,
+            1.545699336391889,
+            7.688322913646083
+          ]
+        },
+        {
+          "name": "right_rear_vertical",
+          "start_world_m": [
+            0.3399999999989982,
+            1.61258086763756,
+            7.442300839883921
+          ],
+          "end_world_m": [
+            0.33999999999874453,
+            1.5660960092687028,
+            7.389017090556126
+          ]
+        },
+        {
+          "name": "right_eye_to_front",
+          "start_world_m": [
+            0.3399999999990001,
+            1.6057819766786219,
+            7.542069447580573
+          ],
+          "end_world_m": [
+            0.33999999999925473,
+            1.6488673895680102,
+            7.645237500756695
+          ]
+        },
+        {
+          "name": "right_eye_to_back",
+          "start_world_m": [
+            0.3399999999990001,
+            1.6057819766786219,
+            7.542069447580573
+          ],
+          "end_world_m": [
+            0.3399999999989982,
+            1.61258086763756,
+            7.442300839883921
+          ]
+        },
+        {
+          "name": "right_rear_link",
+          "start_world_m": [
+            0.33999999999899594,
+            1.6207395367882855,
+            7.322578510647939
+          ],
+          "end_world_m": [
+            0.3399999999989982,
+            1.61258086763756,
+            7.442300839883921
+          ]
+        },
+        {
+          "name": "rear_crossbar",
+          "start_world_m": [
+            -0.3400000000010041,
+            1.6207395367917141,
+            7.322578510648185
+          ],
+          "end_world_m": [
+            0.33999999999899594,
+            1.6207395367882855,
+            7.322578510647939
+          ]
+        }
+      ],
+      "inherited_connectors_world_m": {
+        "left": [
+          -0.16200000000049444,
+          1.7055505843779422,
+          7.548868338539715
+        ],
+        "right": [
+          0.16199999999950557,
+          1.7055505843760348,
+          7.5488683385395525
+        ]
+      },
+      "minimum_inherited_connector_body_clearance_m": -0.06548802177293622,
+      "minimum_cable_eye_body_clearance_m": 0.0524161298828289,
+      "minimum_frame_member_body_clearance_m": 0.03099999999979936,
+      "minimum_connector_relocation_m": 0.20416659863937692,
+      "maximum_connector_relocation_m": 0.20416659863951203
+    },
+    "frame_equilibrium": {
+      "cable_wrench_about_frame_center": [
+        2.6281554710294586e-10,
+        1588.0401456447726,
+        192.1251007887618,
+        1.6795643843947804e-22,
+        3.3864466786326375e-11,
+        -7.844391802791506e-12
+      ],
+      "cables": {
+        "left": {
+          "eye_world_m": [
+            -0.34000000000099995,
+            1.6057819766820507,
+            7.54206944758082
+          ],
+          "attachment_world_m": [
+            -0.7398331423646155,
+            4.442535521898934,
+            7.885267043864826
+          ],
+          "direction_world": [
+            -0.1385770516288947,
+            0.9831824849988791,
+            0.1189478959598351
+          ],
+          "inherited_tension_n": 807.6019304024394,
+          "force_world_n": [
+            -111.91509440497386,
+            794.0200728229621,
+            96.06255039447134
+          ],
+          "wrench_about_frame_center": [
+            -111.91509440497386,
+            794.0200728229621,
+            96.06255039447134,
+            6.66630730852594e-11,
+            32.66126713410644,
+            -269.9668247596153
+          ]
+        },
+        "right": {
+          "eye_world_m": [
+            0.3399999999990001,
+            1.6057819766786219,
+            7.542069447580573
+          ],
+          "attachment_world_m": [
+            0.7398331423646407,
+            4.442535521899097,
+            7.885267043864865
+          ],
+          "direction_world": [
+            0.13857705162941183,
+            0.9831824849988133,
+            0.11894789595977567
+          ],
+          "inherited_tension_n": 807.6019304013221,
+          "force_world_n": [
+            111.91509440523667,
+            794.0200728218106,
+            96.06255039429045
+          ],
+          "wrench_about_frame_center": [
+            111.91509440523667,
+            794.0200728218106,
+            96.06255039429045,
+            -6.666307308509144e-11,
+            -32.661267134072574,
+            269.96682475960745
+          ]
+        }
+      },
+      "branches": {
+        "left_waist_front": {
+          "name": "left_waist_front",
+          "side": "left",
+          "eye_type": "waist_front",
+          "body_anchor": "waist_front_left",
+          "contact_group": "waist",
+          "contact_proxies": [
+            "torso",
+            "pelvis"
+          ],
+          "eye_world_m": [
+            -0.3400000000007453,
+            1.6488673895714387,
+            7.645237500756941
+          ],
+          "anchor_world_m": [
+            -0.20930000000108995,
+            1.5975846150288817,
+            7.683776655001894
+          ],
+          "straight_span_m": 0.14559422850720763,
+          "direction_from_frame": [
+            0.897700419444752,
+            -0.352230820331029,
+            0.2647024860813485
+          ],
+          "wrench_per_newton": [
+            0.897700419444752,
+            -0.352230820331029,
+            0.2647024860813485,
+            0.047743783908339846,
+            0.18261284987720383,
+            0.08108068568816718
+          ],
+          "linear_stiffness_n_per_m": 686840.412736893,
+          "tension_n": 149.38383892446004,
+          "force_on_frame_n": [
+            134.10193486075505,
+            -52.61759212856086,
+            39.54227354368029
+          ],
+          "wrench_on_frame": [
+            134.10193486075505,
+            -52.61759212856086,
+            39.54227354368029,
+            7.132149725007666,
+            27.27940855159282,
+            12.112144090725938
+          ],
+          "sized_reference_length_m": 0.1453770586760419,
+          "required_take_up_m": 0.00021716983116573663,
+          "elastic_extension_m": 0.0002171698311657362
+        },
+        "left_waist_back": {
+          "name": "left_waist_back",
+          "side": "left",
+          "eye_type": "waist_back",
+          "body_anchor": "waist_back_left",
+          "contact_group": "waist",
+          "contact_proxies": [
+            "torso",
+            "pelvis"
+          ],
+          "eye_world_m": [
+            -0.34000000000100183,
+            1.6125808676409885,
+            7.442300839884168
+          ],
+          "anchor_world_m": [
+            -0.20930000000109567,
+            1.6179812879056956,
+            7.384470831911938
+          ],
+          "straight_span_m": 0.143024348839906,
+          "direction_from_frame": [
+            0.9138304146114654,
+            0.03775874743364191,
+            -0.4043368030779286
+          ],
+          "wrench_per_newton": [
+            0.9138304146114654,
+            0.03775874743364191,
+            -0.4043368030779286,
+            0.0010180958243137831,
+            -0.22864610118302398,
+            -0.01905100747290929
+          ],
+          "linear_stiffness_n_per_m": 699181.648517308,
+          "tension_n": 129.435268794564,
+          "force_on_frame_n": [
+            118.28188534788289,
+            4.887313623419494,
+            -52.335442789926375
+          ],
+          "wrench_on_frame": [
+            118.28188534788289,
+            4.887313623419494,
+            -52.335442789926375,
+            0.1317775066786777,
+            -29.594869565453784,
+            -2.4658722730632614
+          ],
+          "sized_reference_length_m": 0.14283946419547985,
+          "required_take_up_m": 0.0001848846444261476,
+          "elastic_extension_m": 0.00018488464442613435
+        },
+        "left_leg_front": {
+          "name": "left_leg_front",
+          "side": "left",
+          "eye_type": "leg_front",
+          "body_anchor": "left_leg_front_outer",
+          "contact_group": "leg",
+          "contact_proxies": [
+            "pelvis",
+            "left_leg"
+          ],
+          "eye_world_m": [
+            -0.34000000000124986,
+            1.5456993363953175,
+            7.68832291364633
+          ],
+          "anchor_world_m": [
+            -0.22080000000201863,
+            1.4164491185855679,
+            7.641363308892292
+          ],
+          "straight_span_m": 0.1819875360631597,
+          "direction_from_frame": [
+            0.6549899107258766,
+            -0.7102146696732721,
+            -0.2580374775651652
+          ],
+          "wrench_per_newton": [
+            0.6549899107258766,
+            -0.7102146696732721,
+            -0.2580374775651652,
+            0.11937493003497603,
+            0.008061802309458285,
+            0.2808265108855494
+          ],
+          "linear_stiffness_n_per_m": 549488.1801427022,
+          "tension_n": 475.83308673148343,
+          "force_on_frame_n": [
+            311.66587099867263,
+            -337.9436385126139,
+            -122.78276944223846
+          ],
+          "wrench_on_frame": [
+            311.66587099867263,
+            -337.9436385126139,
+            -122.78276944223846,
+            56.80254143689751,
+            3.8360722775285376,
+            133.6265455107035
+          ],
+          "sized_reference_length_m": 0.18112568014844593,
+          "required_take_up_m": 0.0008618559147137717,
+          "elastic_extension_m": 0.0008618559147137439
+        },
+        "left_leg_back": {
+          "name": "left_leg_back",
+          "side": "left",
+          "eye_type": "leg_back",
+          "body_anchor": "left_leg_back_outer",
+          "contact_group": "leg",
+          "contact_proxies": [
+            "pelvis",
+            "left_leg"
+          ],
+          "eye_world_m": [
+            -0.3400000000012555,
+            1.5660960092721314,
+            7.389017090556373
+          ],
+          "anchor_world_m": [
+            -0.22080000000202318,
+            1.4327664568870189,
+            7.401918650420328
+          ],
+          "straight_span_m": 0.17930939681442987,
+          "direction_from_frame": [
+            0.6647727454160939,
+            -0.743572588797995,
+            0.07195138734032222
+          ],
+          "wrench_per_newton": [
+            0.6647727454160939,
+            -0.743572588797995,
+            0.07195138734032222,
+            -0.11666099774717448,
+            -0.07728156387573586,
+            0.27919682969995435
+          ],
+          "linear_stiffness_n_per_m": 557695.2562251469,
+          "tension_n": 549.1678444870313,
+          "force_on_frame_n": [
+            365.07181567388227,
+            -408.3461558098366,
+            39.513388293536224
+          ],
+          "wrench_on_frame": [
+            365.07181567388227,
+            -408.3461558098366,
+            39.513388293536224,
+            -64.06646866852222,
+            -42.440549852224684,
+            153.3259211539367
+          ],
+          "sized_reference_length_m": 0.1783300654379917,
+          "required_take_up_m": 0.0009793313764381584,
+          "elastic_extension_m": 0.0009793313764381315
+        },
+        "right_waist_front": {
+          "name": "right_waist_front",
+          "side": "right",
+          "eye_type": "waist_front",
+          "body_anchor": "waist_front_right",
+          "contact_group": "waist",
+          "contact_proxies": [
+            "torso",
+            "pelvis"
+          ],
+          "eye_world_m": [
+            0.33999999999925473,
+            1.6488673895680102,
+            7.645237500756695
+          ],
+          "anchor_world_m": [
+            0.20929999999891008,
+            1.5975846150267712,
+            7.683776655001743
+          ],
+          "straight_span_m": 0.14559422850738707,
+          "direction_from_frame": [
+            -0.89770041944838,
+            -0.35223082032154196,
+            0.2647024860816689
+          ],
+          "wrench_per_newton": [
+            -0.89770041944838,
+            -0.35223082032154196,
+            0.2647024860816689,
+            0.047743783906380684,
+            -0.18261284987760099,
+            -0.0810806856880425
+          ],
+          "linear_stiffness_n_per_m": 686840.4127360465,
+          "tension_n": 149.3838389186709,
+          "force_on_frame_n": [
+            -134.1019348561001,
+            -52.61759212510454,
+            39.54227354219576
+          ],
+          "wrench_on_frame": [
+            -134.1019348561001,
+            -52.61759212510454,
+            39.54227354219576,
+            7.132149724438604,
+            -27.279408550594976,
+            -12.112144090237926
+          ],
+          "sized_reference_length_m": 0.14537705867622946,
+          "required_take_up_m": 0.00021716983115760424,
+          "elastic_extension_m": 0.0002171698311576003
+        },
+        "right_waist_back": {
+          "name": "right_waist_back",
+          "side": "right",
+          "eye_type": "waist_back",
+          "body_anchor": "waist_back_right",
+          "contact_group": "waist",
+          "contact_proxies": [
+            "torso",
+            "pelvis"
+          ],
+          "eye_world_m": [
+            0.3399999999989982,
+            1.61258086763756,
+            7.442300839883921
+          ],
+          "anchor_world_m": [
+            0.20929999999890436,
+            1.6179812879035849,
+            7.384470831911786
+          ],
+          "straight_span_m": 0.14302434884008883,
+          "direction_from_frame": [
+            -0.9138304146116095,
+            0.0377587474428077,
+            -0.40433680307674724
+          ],
+          "wrench_per_newton": [
+            -0.9138304146116095,
+            0.0377587474428077,
+            -0.40433680307674724,
+            0.0010180958266319015,
+            0.22864610118286083,
+            0.019051007472893344
+          ],
+          "linear_stiffness_n_per_m": 699181.6485164142,
+          "tension_n": 129.43526878952275,
+          "force_on_frame_n": [
+            -118.2818853432947,
+            4.88731362441552,
+            -52.33544278773511
+          ],
+          "wrench_on_frame": [
+            -118.2818853432947,
+            4.88731362441552,
+            -52.33544278773511,
+            0.13177750697359153,
+            29.594869564280007,
+            2.4658722729651568
+          ],
+          "sized_reference_length_m": 0.14283946419566965,
+          "required_take_up_m": 0.00018488464441918095,
+          "elastic_extension_m": 0.0001848846444191791
+        },
+        "right_leg_front": {
+          "name": "right_leg_front",
+          "side": "right",
+          "eye_type": "leg_front",
+          "body_anchor": "right_leg_front_outer",
+          "contact_group": "leg",
+          "contact_proxies": [
+            "pelvis",
+            "right_leg"
+          ],
+          "eye_world_m": [
+            0.3399999999987502,
+            1.545699336391889,
+            7.688322913646083
+          ],
+          "anchor_world_m": [
+            0.22079999999798136,
+            1.4164491185833412,
+            7.6413633088921324
+          ],
+          "straight_span_m": 0.1819875360632907,
+          "direction_from_frame": [
+            -0.6549899107338542,
+            -0.7102146696661564,
+            -0.2580374775645012
+          ],
+          "wrench_per_newton": [
+            -0.6549899107338542,
+            -0.7102146696661564,
+            -0.2580374775645012,
+            0.11937493003460478,
+            -0.008061802310818045,
+            -0.2808265108855001
+          ],
+          "linear_stiffness_n_per_m": 549488.1801423066,
+          "tension_n": 475.83308673228436,
+          "force_on_frame_n": [
+            -311.6658710029932,
+            -337.94363850979687,
+            -122.78276944212917
+          ],
+          "wrench_on_frame": [
+            -311.6658710029932,
+            -337.94363850979687,
+            -122.78276944212917,
+            56.802541436816476,
+            -3.836072278182013,
+            -133.62654551090498
+          ],
+          "sized_reference_length_m": 0.18112568014857489,
+          "required_take_up_m": 0.0008618559147158256,
+          "elastic_extension_m": 0.0008618559147158083
+        },
+        "right_leg_back": {
+          "name": "right_leg_back",
+          "side": "right",
+          "eye_type": "leg_back",
+          "body_anchor": "right_leg_back_outer",
+          "contact_group": "leg",
+          "contact_proxies": [
+            "pelvis",
+            "right_leg"
+          ],
+          "eye_world_m": [
+            0.33999999999874453,
+            1.5660960092687028,
+            7.389017090556126
+          ],
+          "anchor_world_m": [
+            0.2207999999979768,
+            1.4327664568847924,
+            7.401918650420168
+          ],
+          "straight_span_m": 0.17930939681456293,
+          "direction_from_frame": [
+            -0.6647727454241633,
+            -0.7435725887907388,
+            0.07195138734075424
+          ],
+          "wrench_per_newton": [
+            -0.6647727454241633,
+            -0.7435725887907388,
+            0.07195138734075424,
+            -0.11666099774651133,
+            0.07728156387702494,
+            -0.27919682969970666
+          ],
+          "linear_stiffness_n_per_m": 557695.2562247331,
+          "tension_n": 549.1678444881652,
+          "force_on_frame_n": [
+            -365.0718156790675,
+            -408.34615580669487,
+            39.51338829385506
+          ],
+          "wrench_on_frame": [
+            -365.0718156790675,
+            -408.34615580669487,
+            39.51338829385506,
+            -64.06646866829033,
+            42.44054985302024,
+            -153.32592115411725
+          ],
+          "sized_reference_length_m": 0.17833006543812205,
+          "required_take_up_m": 0.0009793313764408784,
+          "elastic_extension_m": 0.0009793313764408693
+        }
+      },
+      "branch_wrench_about_frame_center": [
+        -2.6261659513693303e-10,
+        -1588.0401456447728,
+        -192.12510078876178,
+        -2.842170943040401e-14,
+        -3.3857361358968774e-11,
+        7.87281351222191e-12
+      ],
+      "residual_wrench": [
+        1.9895196601282805e-13,
+        -2.2737367544323206e-13,
+        2.842170943040401e-14,
+        -2.842170926244757e-14,
+        7.105427357601002e-15,
+        2.842170943040401e-14
+      ],
+      "force_residual_n": 3.0346081564491985e-13,
+      "moment_residual_n_m": 4.081757246921427e-14,
+      "solver": {
+        "tensions_n": [
+          149.38383892446004,
+          129.435268794564,
+          475.83308673148343,
+          549.1678444870313,
+          149.3838389186709,
+          129.43526878952275,
+          475.83308673228436,
+          549.1678444881652
+        ],
+        "residual_6d_norm": 1.6087695729562988e-13,
+        "strain_energy_twice_j": 2.018546928567668,
+        "active_mask": 255,
+        "active_branches": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "route_network": {
+      "finest_mesh_count": 256,
+      "maximum_last_refinement_route_length_difference_m": 0.00015693171887604107,
+      "maximum_unmodeled_penetration_m": 0.0,
+      "maximum_corrected_contact_penetration_m": 4.718447854656915e-16,
+      "maximum_declared_polyline_chord_penetration_m": 8.049116928532385e-16,
+      "maximum_raw_declared_contact_penetration_m": 0.010260290360653457,
+      "maximum_contact_projection_m": 0.010260290360653469,
+      "maximum_route_force_closure_n": 3.6230712748823524e-14,
+      "maximum_route_moment_closure_n_m": 3.256115871121665e-14,
+      "body_force_world_n": [
+        2.902424967032857e-10,
+        1588.0401456447394,
+        192.1251007888552
+      ],
+      "cable_force_world_n": [
+        2.6281554710294586e-10,
+        1588.0401456447726,
+        192.1251007887618
+      ],
+      "body_force_closure_n": 1.0284278818396562e-10,
+      "body_moment_about_com_n_m": [
+        5.265858248180265,
+        1.5768364391988143e-10,
+        -9.353300356451655e-10
+      ],
+      "cable_moment_about_com_n_m": [
+        5.265858248191121,
+        1.3886136684959638e-10,
+        -8.828351383272093e-10
+      ],
+      "body_moment_closure_n_m": 5.6813997025460544e-11
+    },
+    "friction": {
+      "friction_coefficient": 0.3,
+      "groups": {
+        "left_waist": {
+          "front_tension_n": 149.38383892446004,
+          "back_tension_n": 129.435268794564,
+          "demanded_ratio": 1.154120050243476,
+          "capacity_ratio": 1.874456087585338,
+          "capacity_margin_ratio": 1.6241430752285242,
+          "state": "STICK"
+        },
+        "left_leg": {
+          "front_tension_n": 475.83308673148343,
+          "back_tension_n": 549.1678444870313,
+          "demanded_ratio": 1.1541186600942093,
+          "capacity_ratio": 1.6880917949644685,
+          "capacity_margin_ratio": 1.4626674477533113,
+          "state": "STICK"
+        },
+        "right_waist": {
+          "front_tension_n": 149.3838389186709,
+          "back_tension_n": 129.43526878952275,
+          "demanded_ratio": 1.1541200502437008,
+          "capacity_ratio": 1.874456087585338,
+          "capacity_margin_ratio": 1.6241430752282078,
+          "state": "STICK"
+        },
+        "right_leg": {
+          "front_tension_n": 475.83308673228436,
+          "back_tension_n": 549.1678444881652,
+          "demanded_ratio": 1.1541186600946496,
+          "capacity_ratio": 1.6880917949644685,
+          "capacity_margin_ratio": 1.4626674477527533,
+          "state": "STICK"
+        }
+      },
+      "minimum_capacity_margin_ratio": 1.4626674477527533,
+      "all_stick": true
+    },
+    "sizing": {
+      "minimum_branch_tension_n": 129.43526878952275,
+      "maximum_branch_tension_n": 549.1678444881652,
+      "minimum_sized_reference_length_m": 0.14283946419547985,
+      "maximum_required_take_up_m": 0.0009793313764408784,
+      "adjuster_available_travel_m": 0.015
+    },
+    "left_right_tension_mirror_error_n": 5.789132728750701e-09,
+    "rigid_transform": {
+      "force_covariance_error_n": 2.616694606013905e-13,
+      "moment_covariance_error_n_m": 1.2898909700765342e-12,
+      "transformed_force_residual_n": 2.1842689291331962e-13,
+      "transformed_moment_residual_n_m": 1.1876058133439175e-12
+    },
+    "stress_sweep": {
+      "case_count": 27,
+      "feasible_case_count": 27,
+      "all_feasible": true,
+      "maximum_tension_n": 586.2588486690396,
+      "minimum_tension_n": 59.20946040352342,
+      "minimum_cable_eye_clearance_m": 0.03692770184047922,
+      "minimum_frame_clearance_m": 0.020999999999783643,
+      "minimum_friction_capacity_margin_ratio": 1.2368601906222239
+    },
+    "load_imbalance_sweep": {
+      "case_count": 9,
+      "feasible_case_count": 9,
+      "all_feasible": true,
+      "minimum_branch_tension_n": 69.92008301022784,
+      "maximum_branch_tension_n": 659.8368161139881,
+      "minimum_friction_capacity_margin_ratio": 1.4554379337155896
+    },
+    "connector_geometry_changed": true,
+    "upstream_motion_revalidation_required": true,
+    "pressure_semantics": "descriptive_model_pressure_only_no_injury_comfort_or_acceptability_threshold"
+  },
+  "acceptance": {
+    "sealed_stage09a_and_stage09b0_dependencies_are_fresh_and_field_exact": true,
+    "static_gate_does_not_advance_or_change_parent_runtime": true,
+    "all_numeric_design_inputs_have_declared_provenance": true,
+    "physical_cable_eyes_and_rigid_frame_clear_the_provisional_body": true,
+    "eight_tension_only_branches_close_the_full_rigid_yoke_wrench": true,
+    "routed_webbing_force_and_moment_ledgers_close_on_the_body": true,
+    "declared_contact_is_projected_and_unmodeled_tunneling_is_absent": true,
+    "route_contact_mesh_is_refined": true,
+    "waist_and_leg_wraps_remain_inside_the_tested_stick_capacity": true,
+    "sized_reference_lengths_are_positive_and_inside_adjuster_travel": true,
+    "mirrored_inputs_produce_mirrored_branch_tensions": true,
+    "arbitrary_rigid_transform_preserves_the_static_wrench": true,
+    "fit_frame_and_placement_stress_sweep_remains_feasible": true,
+    "independent_cable_load_and_imbalance_sweep_remains_feasible": true,
+    "connector_relocation_is_explicit_and_invalidates_stale_motion": true,
+    "pressure_is_descriptive_and_has_no_biomechanical_acceptance_gate": true,
+    "motion_support_release_hardware_and_human_use_remain_prohibited": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_09b1\\candidate_bilateral_pelvic_yoke_3d\\stage_09b1_checkpoint.json",
+  "not_modeled": [
+    "rigid yoke material section strength buckling fatigue fasteners welds stitching or certification",
+    "selected harness product geometry webbing weave hysteresis creep wear moisture temperature or manufacturing tolerance",
+    "anatomical soft tissue clothing pressure injury comfort or acceptability criteria",
+    "nonuniform finite-width contact edge loading and measured body surface curvature",
+    "sliding distance heat wear stick-slip transients or adjuster internal geometry",
+    "dynamic frame body motion cable elasticity changes caused by the relocated cable eyes or any support release",
+    "independent head arm leg soft-body or clothing dynamics",
+    "hardware rating procurement human use or real-world safety approval"
+  ]
+}

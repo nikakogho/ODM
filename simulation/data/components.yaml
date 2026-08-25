@@ -1,0 +1,197 @@
+schema_version: 1
+updated: "2026-07-19"
+unit_system: SI
+
+confidence_grades:
+  A: "Exact independent test data for the exact component and operating condition"
+  B: "Exact-model manufacturer data or curve"
+  C: "Related-model data, secondary source, or identity not yet confirmed"
+  D: "Explicit toy/design assumption; not hardware-predictive"
+
+project_requirements:
+  maximum_person_mass:
+    value: 120.0
+    unit: kg
+    confidence: user
+    source_ids: [SRC-USER-120KG]
+    note: "Carried system mass is added separately; this value is not a complete design load or safety criterion."
+  input_policy:
+    exact_dimensions_replaceable_without_code_changes: true
+    unknown_values_remain_null_or_explicitly_provisional: true
+    development_may_continue_with_open_hardware_prediction_gate: true
+
+bought_components:
+  motors:
+    status: purchased
+    manufacturer: Flipsky
+    family: "63100"
+    quantity: 2
+    kv:
+      value: 140.0
+      unit: rpm_per_volt
+      confidence: B
+      source_ids: [SRC-USER-140KV, SRC-MOTOR-PAGE, SRC-MOTOR-CURVE]
+    exact_sku: null
+    shaft_variant: null
+    identity_note: "140KV confirmed by user; 8 mm/10 mm and round/D-shaft option not yet recorded."
+    manufacturer_page_claims:
+      voltage_range:
+        value: [4, 14]
+        unit: series_cells
+        confidence: B
+        source_ids: [SRC-MOTOR-PAGE]
+      max_power:
+        value: 5500.0
+        unit: W
+        confidence: B
+        condition: "Manufacturer maximum; duration/thermal condition not specified on product page"
+        source_ids: [SRC-MOTOR-PAGE]
+      max_current:
+        value: 100.0
+        unit: A
+        confidence: B
+        condition: "Manufacturer page maximum; not assumed continuous"
+        source_ids: [SRC-MOTOR-PAGE]
+      max_torque:
+        value: 10.0
+        unit: N_m
+        confidence: B
+        condition: "Very short time, no more than 30 s"
+        source_ids: [SRC-MOTOR-PAGE]
+      high_efficiency_speed_upper:
+        value: 8000.0
+        unit: rpm
+        confidence: B
+        source_ids: [SRC-MOTOR-PAGE]
+      stated_speed_ceiling:
+        value: 10000.0
+        unit: rpm
+        confidence: B
+        relation: less_than
+        source_ids: [SRC-MOTOR-PAGE]
+      mass_each:
+        value: 1.4
+        unit: kg
+        confidence: B
+        source_ids: [SRC-MOTOR-PAGE]
+    manufacturer_48V_curve:
+      applicability_note: "Curve names SKU 90-063100-010-000 (10 mm D-shaft). Electromagnetic applicability to purchased shaft variant must be confirmed."
+      test_voltage:
+        value: 48.0
+        unit: V
+        confidence: B
+      ambient_temperature:
+        value: [25.0, 30.0]
+        unit: degC
+        confidence: B
+      test_note: "Manufacturer states testing was rapid to prevent significant temperature rise."
+      no_load_speed:
+        value: 6500.0
+        unit: rpm
+        confidence: B
+      no_load_current:
+        value: 1.5
+        unit: A
+        confidence: B
+      phase_resistance:
+        value: 0.0335
+        unit: ohm
+        confidence: B
+        convention_note: "Manufacturer says phase resistance; exact measurement convention to confirm."
+      published_torque_constant:
+        value: 0.072
+        unit: N_m_per_A
+        confidence: B
+      ideal_torque_constant_from_140KV:
+        value: 0.0682092613
+        unit: N_m_per_A
+        confidence: D
+        formula: "60 / (2*pi*KV)"
+        note: "Cross-check only; 5.56% below the published curve value because conventions/real behavior differ."
+      maximum_efficiency_point:
+        efficiency: {value: 0.891, unit: ratio, confidence: B}
+        speed: {value: 6078.0, unit: rpm, confidence: B}
+        torque: {value: 1.5114, unit: N_m, confidence: B}
+        current: {value: 22.5, unit: A, confidence: B}
+        output_power: {value: 961.9, unit: W, confidence: B}
+      maximum_output_point:
+        speed: {value: 3250.0, unit: rpm, confidence: B}
+        torque: {value: 11.6265, unit: N_m, confidence: B}
+        current: {value: 163.0, unit: A, confidence: B}
+        output_power: {value: 3956.9, unit: W, confidence: B}
+        efficiency: {value: 0.506, unit: ratio, confidence: B}
+        warning: "Rapid curve point exceeds product-page 100 A maximum and is not an allowed operating point."
+      source_ids: [SRC-MOTOR-CURVE]
+
+  motor_controller:
+    status: purchased
+    quantity: 1
+    manufacturer: Flipsky
+    user_reported_model: "Dual 75100 Pro VESC"
+    exact_sku: null
+    hardware_revision: null
+    firmware_version: null
+    identity_status: unresolved
+    candidate_match:
+      model: "Dual 75100 With Aluminum PCB"
+      sku: "VA-75D-N-100"
+      confidence: C
+      note: "Manufacturer currently separates Dual 75100 from single-channel 75100 Pro. Do not apply candidate specs until board identity is confirmed."
+      published_voltage_range: {value: [14.0, 84.0], unit: V, confidence: C}
+      published_cell_range: {value: [4, 20], unit: series_cells, confidence: C}
+      published_continuous_current_per_channel: {value: 100.0, unit: A, confidence: C}
+      published_continuous_current_dual: {value: 200.0, unit: A, confidence: C}
+      current_condition: "Manufacturer says values depend on mounting and ambient temperature."
+      erpm_limit: {value: 150000.0, unit: electrical_rpm, confidence: C}
+      phase_filter_present: {value: false, unit: boolean, confidence: C}
+      regenerative_capability: {value: true, unit: boolean, confidence: C}
+      factory_firmware_advice: "Manufacturer recommends keeping factory firmware 5.2 for the candidate product."
+      source_ids: [SRC-ESC-DUAL-PAGE]
+
+  remote:
+    status: purchased
+    manufacturer: Flipsky
+    model: "VX1 Pro"
+    exact_receiver_variant: null
+    confidence: C
+    source_ids: [SRC-PARTS]
+
+  bluetooth_module:
+    status: purchased
+    manufacturer: Flipsky
+    exact_model: null
+    confidence: C
+    source_ids: [SRC-PARTS]
+
+open_design_variables:
+  battery:
+    status: open
+    note: "6S is provisional, not purchased. Voltage, chemistry, cells, topology, BMS, capacity, resistance, current and regen limits remain selectable."
+  gearbox:
+    status: open
+    note: "20:1 is provisional. Ratio, type, efficiency map, backlash, inertia, torque limits and passive holding remain selectable."
+  drums:
+    status: open
+    note: "Core/flange radius, width, inertia, material, level-wind and capacity remain selectable."
+  cable:
+    status: open
+    note: "Material, construction, diameter, stiffness, damping, mass, bend radius, terminations, fatigue and rated loads remain selectable."
+  chassis:
+    status: open
+    note: "Layout, structure, motor placement and mass properties remain selectable."
+  anchor_and_launcher:
+    status: open
+    note: "Initial simulation assumes pre-attached fixed anchors. Deployment/attachment is a separate future subsystem."
+  harness:
+    status: open
+    note: "Harness type, rating, fit, attachment coordinates, bridle/pulley routing and frame interface remain selectable."
+  braking_and_holding:
+    status: open
+    note: "Active, regenerative, passive and mechanical options remain selectable."
+  controller_and_sensors:
+    status: open
+    note: "Command interface, tension/length/speed sensing, coupled control and fault behavior remain selectable."
+
+toy_stage_01:
+  applicability: "Synthetic verification model only; purchased hardware is not used"
+  source_ids: [SRC-STAGE-00]

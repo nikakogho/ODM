@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scenario_id": "anchor_a2_two_dimensional_tethered_projectile",
+  "hardware_predictive": false,
+  "anchor_a1_status": "approved_2026-07-19",
+  "purpose": "Resolve a parameterized planar projectile trajectory, reduced tether payout/drag/sag, launcher-body recoil and finite geometric intersections without treating contact as capture.",
+  "a1_muzzle_exit_handoff": {
+    "source_run": "simulation/results/anchor_a1/candidate_flaked_rope",
+    "projectile_speed": {"value": 15.4199422083, "unit": "m_per_s", "confidence": "D"},
+    "relative_payout_speed": {"value": 15.4637652636, "unit": "m_per_s", "confidence": "D"},
+    "deployed_tether_length": {"value": 0.4569345600, "unit": "m", "confidence": "D"},
+    "recoil_displacement_along_launch_axis": {"value": -0.0012900220, "unit": "m", "confidence": "D"},
+    "recoil_speed_along_launch_axis": {"value": -0.0438230552, "unit": "m_per_s", "confidence": "D"},
+    "projectile_tether_tension": {"value": 1.7921808558, "unit": "N", "confidence": "D"}
+  },
+  "geometry": {
+    "launcher_guide_world_position": {"value": [0.0, 1.20], "unit": "m", "confidence": "D"},
+    "launcher_stroke": {"value": 0.450, "unit": "m", "confidence": "D"},
+    "baseline_launch_angle_above_horizontal": {"value": 33.5, "unit": "deg", "confidence": "D"},
+    "target_vertical_plane_x": {"value": 8.0, "unit": "m", "confidence": "D"},
+    "target_vertical_interval_y": {"value": [4.30, 4.70], "unit": "m", "confidence": "D"},
+    "ground_y": {"value": 0.0, "unit": "m", "confidence": "D"},
+    "projectile_collision_radius": {"value": 0.035, "unit": "m", "confidence": "D"}
+  },
+  "mass_and_aerodynamics": {
+    "projectile_mass": {"value": 0.450, "unit": "kg", "confidence": "D"},
+    "recoil_body_mass_excluding_tether": {"value": 159.175, "unit": "kg", "confidence": "D"},
+    "projectile_reference_area": {"value": 0.0030, "unit": "m2", "confidence": "D"},
+    "projectile_drag_coefficient": {"value": 0.70, "unit": "one", "confidence": "D"},
+    "air_density": {"value": 1.225, "unit": "kg_per_m3", "confidence": "C"},
+    "wind_velocity": {"value": [0.0, 0.0], "unit": "m_per_s", "confidence": "D"}
+  },
+  "reduced_tether": {
+    "total_stored_length": {"value": 25.0, "unit": "m", "confidence": "D"},
+    "linear_density": {"value": 0.015, "unit": "kg_per_m", "confidence": "D"},
+    "diameter": {"value": 0.0030, "unit": "m", "confidence": "D"},
+    "normal_drag_coefficient": {"value": 1.20, "unit": "one", "confidence": "D"},
+    "axial_stiffness": {"value": 100000.0, "unit": "N_per_m", "confidence": "D"},
+    "axial_damping": {"value": 20.0, "unit": "N_s_per_m", "confidence": "D"},
+    "constant_guide_drag": {"value": 2.0, "unit": "N", "confidence": "D"},
+    "payout_path_damping": {"value": 0.10, "unit": "N_s_per_m", "confidence": "D"},
+    "open_output_equivalent_inertia": {"value": 0.200, "unit": "kg", "confidence": "D"},
+    "capstan_effective_radius": {"value": 0.030, "unit": "m", "confidence": "D"},
+    "sag_tension_floor": {"value": 2.0, "unit": "N", "confidence": "D"},
+    "note": "The 100 kN/m development value is now shared with Stage 5 at I1. The force model uses a tension-only straight chord. A distributed-load parabolic sag estimate is recorded and its validity ratio is exposed; a segmented flexible tether is deferred to A5/Stage 10."
+  },
+  "recoil_support": {
+    "isotropic_linear_stiffness": {"value": 8000.0, "unit": "N_per_m", "confidence": "D"},
+    "isotropic_linear_damping": {"value": 800.0, "unit": "N_s_per_m", "confidence": "D"}
+  },
+  "environment": {
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"}
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.00010, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.002, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 2.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "nominal_33_5_degree": {},
+    "low_27_degree": {"launch_angle_deg": 27.0},
+    "high_40_degree": {"launch_angle_deg": 40.0},
+    "large_projectile_drag": {"projectile_area_m2": 0.0120, "projectile_cd": 1.10},
+    "five_metre_tether": {"total_tether_length_m": 5.0},
+    "midcourse_obstacle": {"obstacle": {"x_min_m": 3.5, "x_max_m": 4.3, "y_min_m": 3.00, "y_max_m": 4.40}},
+    "vacuum_no_tether": {"tether_enabled": false, "air_density_kg_per_m3": 0.0},
+    "zero_g_mirror_up": {"launch_angle_deg": 4.0, "gravity_scale": 0.0, "target_y_interval_m": [-10.0, 10.0]},
+    "zero_g_mirror_down": {"launch_angle_deg": -4.0, "gravity_scale": 0.0, "target_y_interval_m": [-10.0, 10.0]},
+    "five_m_per_s_headwind": {"wind_velocity_m_per_s": [-5.0, 0.0]}
+  },
+  "development_gates": {
+    "vacuum_ballistic_position_tolerance_m": 0.00001,
+    "mirror_position_tolerance_m": 0.00001,
+    "maximum_convergence_target_y_difference_m": 0.0005,
+    "maximum_convergence_impact_speed_difference_m_per_s": 0.002,
+    "target_contact_is_not_capture": true
+  },
+  "not_modeled": [
+    "capture_attachment_or_wall_failure",
+    "projectile_rotation_lift_or_spin",
+    "large_sag_segmented_flexible_tether_waves_and_whip",
+    "rope_bag_fouling_probability",
+    "three_dimensional_wind_or_out_of_plane_motion",
+    "body_articulation_harness_or_launcher_recoil_moment",
+    "real_launcher_energy_source_or_construction"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_06_two_independent_cables_2d_point_mass",
+  "hardware_predictive": false,
+  "stage_05_status": "approved",
+  "anchor_a1_status": "approved",
+  "purpose": "Add planar anchor geometry, two independent tension-only cable states, bounded rest-length commands, anchor reactions, symmetry, single-line and ballistic reductions while retaining the 160 kg moving-mass requirement.",
+  "payload": {
+    "mass": {"value": 160.0, "unit": "kg", "confidence": "D"},
+    "initial_position": {"value": [0.0, 0.0], "unit": "m", "confidence": "D"},
+    "initial_velocity": {"value": [0.0, 0.0], "unit": "m_per_s", "confidence": "D"}
+  },
+  "anchors": {
+    "left_position": {"value": [-2.0, 4.0], "unit": "m", "confidence": "D"},
+    "right_position": {"value": [2.0, 4.0], "unit": "m", "confidence": "D"},
+    "note": "Coordinates are editable placeholders. Each recorded anchor load is the force the cable applies to its support."
+  },
+  "cables_and_ideal_length_actuators": {
+    "axial_stiffness": {"value": 100000.0, "unit": "N_per_m", "confidence": "D"},
+    "axial_damping": {"value": 1200.0, "unit": "N_s_per_m", "confidence": "D"},
+    "maximum_commanded_reel_speed_each": {"value": 0.15, "unit": "m_per_s", "confidence": "D"},
+    "maximum_operational_tension_each": {"value": 3500.0, "unit": "N", "confidence": "D"},
+    "initial_hold_time": {"value": 0.50, "unit": "s", "confidence": "D"},
+    "settling_time_after_command": {"value": 3.0, "unit": "s", "confidence": "D"},
+    "command_profile": "shared-duration half-cosine interpolation between static-equilibrium rest lengths",
+    "note": "The actuator prescribes cable rest length only. Stage 6 does not repeat Stage 5 electrical, brake, clutch or thermal dynamics."
+  },
+  "environment": {
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B"},
+    "linear_air_drag": {"value": 0.0, "unit": "N_s_per_m", "confidence": "D"}
+  },
+  "solver": {
+    "physics_time_step": {"value": 0.0005, "unit": "s", "confidence": "D"},
+    "output_interval": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "maximum_duration": {"value": 8.0, "unit": "s", "confidence": "D"}
+  },
+  "cases": {
+    "symmetric_vertical_lift": {
+      "mode": "two_cable_target",
+      "target_position_m": [0.0, 0.50]
+    },
+    "lateral_target_right": {
+      "mode": "two_cable_target",
+      "target_position_m": [0.50, 0.40]
+    },
+    "lateral_target_left_mirror": {
+      "mode": "two_cable_target",
+      "target_position_m": [-0.50, 0.40]
+    },
+    "right_line_cut_during_lift": {
+      "mode": "two_cable_target",
+      "target_position_m": [0.0, 0.50],
+      "right_line_cut_time_s": 2.0
+    },
+    "single_left_line_pendulum": {
+      "mode": "single_line_pendulum",
+      "initial_position_m": [-2.0, 0.0],
+      "initial_velocity_m_per_s": [0.20, 0.0],
+      "duration_s": 4.5
+    },
+    "both_lines_slack_ballistic": {
+      "mode": "ballistic",
+      "initial_position_m": [0.0, 1.0],
+      "initial_velocity_m_per_s": [1.50, 2.0],
+      "duration_s": 0.50
+    },
+    "outside_tension_cone_target": {
+      "mode": "two_cable_target",
+      "target_position_m": [3.0, 1.0]
+    }
+  },
+  "development_gates": {
+    "symmetric_horizontal_drift_m": 0.000001,
+    "settled_target_position_error_m": 0.01,
+    "maximum_tension_N": 3500.0,
+    "maximum_reel_speed_m_per_s": 0.15,
+    "maximum_energy_residual_J": 0.10,
+    "ballistic_position_error_m": 0.00001,
+    "single_line_half_period_error_s": 0.03
+  },
+  "not_modeled": [
+    "body_orientation_segments_harness_pickup_offsets_or_joint_loads",
+    "winch_motor_ESC_battery_brake_clutch_or_thermal_states_reused_from_stage_05",
+    "anchor_compliance_or_failure",
+    "cable_mass_sag_bending_contact_or_wave_propagation",
+    "ground_wall_or_obstacle_contact",
+    "aerodynamic_lift_or_quadratic_drag",
+    "launcher_or_attachment_dynamics"
+  ]
+}

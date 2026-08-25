@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_03_electrical_1d",
+  "stage_2_status": "approved",
+  "hardware_predictive": false,
+  "purpose": "Add a curve-calibrated 140KV motor, averaged current loop, provisional ESC limits, and a synthetic candidate battery to the verified Stage 2 mechanics.",
+  "question": "Can the provisional electrical system produce the requested motor torque as speed rises, and which voltage, current, or battery limit becomes active?",
+  "model_domain": {
+    "power_flow": "positive_motoring_only",
+    "motor_model": "averaged current-controlled equivalent terminal model calibrated to the manufacturer 48 V curve",
+    "battery_model": "synthetic 12S linear-OCV source with lumped resistance and coulomb-counted state of charge",
+    "esc_model": "single-channel averaged inverter with current, bus-voltage, modulation, and battery-current limits",
+    "included": [
+      "motor_back_emf",
+      "curve_calibrated_equivalent_resistance",
+      "motor_inductance",
+      "first_order_current_controller",
+      "motor_and_esc_current_limits",
+      "inverter_voltage_limit",
+      "battery_sag",
+      "battery_state_of_charge",
+      "battery_esc_motor_gearbox_mechanical_energy_audit",
+      "stage_02_drivetrain_and_payload_mechanics"
+    ],
+    "excluded": [
+      "negative_torque_and_regeneration",
+      "backdriving_and_payout",
+      "field_weakening",
+      "phase_resolved_pwm_and_commutation",
+      "saliency_and_dq_cross_coupling",
+      "hall_sensor_switching",
+      "temperature_dependent_parameters",
+      "motor_esc_battery_thermal_states",
+      "real_battery_cell_curve_and_bms",
+      "wiring_and_connector_resistance",
+      "dual_channel_coupling",
+      "controller_command_latency",
+      "changing_drum_radius",
+      "cable_slack_or_elasticity"
+    ]
+  },
+  "mechanics": {
+    "mass": {"value": 10.0, "unit": "kg", "confidence": "D", "source_id": "SRC-STAGE-00"},
+    "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B", "source_id": "SRC-STAGE-00"},
+    "gear_ratio": {"value": 3.0, "unit": "dimensionless", "confidence": "D"},
+    "drum_radius": {"value": 0.025, "unit": "m", "confidence": "D"},
+    "gearbox_efficiency": {"value": 0.85, "unit": "dimensionless", "confidence": "D"},
+    "motor_inertia": {"value": 0.0001, "unit": "kg_m2", "confidence": "D"},
+    "drum_inertia": {"value": 0.0002, "unit": "kg_m2", "confidence": "D"},
+    "initial_position": {"value": 0.0, "unit": "m", "confidence": "D"},
+    "initial_velocity": {"value": 0.0, "unit": "m_per_s", "confidence": "D"}
+  },
+  "motor": {
+    "identity": "Flipsky 63100 140KV; manufacturer curve model 90-063100-010-000",
+    "curve_test_voltage": {"value": 48.0, "unit": "V", "confidence": "B", "source_id": "SRC-MOTOR-CURVE"},
+    "no_load_speed": {"value": 6500.0, "unit": "rpm", "confidence": "B", "source_id": "SRC-MOTOR-CURVE"},
+    "no_load_current": {"value": 1.5, "unit": "A", "confidence": "B", "source_id": "SRC-MOTOR-CURVE"},
+    "stall_extrapolation_current": {"value": 323.1, "unit": "A", "confidence": "B", "source_id": "SRC-MOTOR-CURVE"},
+    "published_phase_resistance": {"value": 0.0335, "unit": "ohm", "confidence": "B", "source_id": "SRC-MOTOR-CURVE", "use": "ledger_only_pending_measurement_convention"},
+    "published_torque_constant": {"value": 0.072, "unit": "N_m_per_A", "confidence": "B", "source_id": "SRC-MOTOR-CURVE"},
+    "equivalent_resistance": {"value": 0.14856081708449395, "unit": "ohm", "confidence": "B", "derivation": "48 V divided by the manufacturer's extrapolated 323.1 A stall current", "note": "Curve-calibration parameter; it is not the published phase resistance."},
+    "equivalent_back_emf_constant": {"value": 0.07019050140764145, "unit": "V_s_per_rad", "confidence": "B", "derivation": "Chosen with equivalent resistance to reproduce 48 V, 6500 rpm, 1.5 A no load"},
+    "inductance": {"value": 0.0001, "unit": "H", "confidence": "D", "note": "Provisional until exact motor measurement."},
+    "current_loop_time_constant": {"value": 0.005, "unit": "s", "confidence": "D"},
+    "operating_current_limit": {"value": 100.0, "unit": "A", "confidence": "B", "source_id": "SRC-MOTOR-PAGE", "note": "Manufacturer page maximum, not assumed continuous."},
+    "curve_validation_points": {
+      "maximum_efficiency": {"speed_rpm": 6078.0, "current_A": 22.5, "torque_N_m": 1.5114, "output_power_W": 961.9, "efficiency": 0.891},
+      "maximum_output": {"speed_rpm": 3250.0, "current_A": 163.0, "torque_N_m": 11.6265, "output_power_W": 3956.9, "efficiency": 0.506, "allowed_operating_point": false}
+    }
+  },
+  "esc": {
+    "identity": "Provisional candidate: Flipsky Dual 75100 aluminum-PCB channel",
+    "identity_resolved": false,
+    "continuous_motor_current_limit": {"value": 100.0, "unit": "A", "confidence": "C", "source_id": "SRC-ESC-DUAL-PAGE"},
+    "bus_voltage_range": {"value": [14.0, 84.0], "unit": "V", "confidence": "C", "source_id": "SRC-ESC-DUAL-PAGE"},
+    "erpm_limit": {"value": 150000.0, "unit": "electrical_rpm", "confidence": "C", "source_id": "SRC-ESC-DUAL-PAGE"},
+    "inverter_efficiency": {"value": 0.97, "unit": "dimensionless", "confidence": "D"},
+    "idle_power": {"value": 5.0, "unit": "W", "confidence": "D"},
+    "modulation_utilization": {"value": 0.95, "unit": "dimensionless", "confidence": "D"}
+  },
+  "candidate_battery": {
+    "identity": "Synthetic selectable 12S pack; not a purchase specification",
+    "series_cells": {"value": 12, "unit": "count", "confidence": "D"},
+    "capacity": {"value": 10.0, "unit": "A_h", "confidence": "D"},
+    "initial_state_of_charge": {"value": 0.8, "unit": "ratio", "confidence": "D"},
+    "empty_open_circuit_voltage": {"value": 39.6, "unit": "V", "confidence": "D"},
+    "full_open_circuit_voltage": {"value": 50.4, "unit": "V", "confidence": "D"},
+    "internal_resistance": {"value": 0.06, "unit": "ohm", "confidence": "D"},
+    "discharge_current_limit": {"value": 80.0, "unit": "A", "confidence": "D"}
+  },
+  "cases": {
+    "primary_stage_2_torque": {
+      "commanded_motor_torque": {"value": 1.2, "unit": "N_m", "confidence": "D"},
+      "duration": {"value": 2.0, "unit": "s", "confidence": "D"},
+      "initial_current": "static_hold_current"
+    },
+    "voltage_ceiling": {
+      "commanded_motor_torque": {"value": 1.2, "unit": "N_m", "confidence": "D"},
+      "duration": {"value": 5.0, "unit": "s", "confidence": "D"},
+      "initial_current": "static_hold_current"
+    }
+  },
+  "acceptance": {
+    "curve_torque_relative_error_max": 0.001,
+    "curve_output_power_relative_error_max": 0.001,
+    "curve_efficiency_abs_error_max": 0.002,
+    "stage_2_steady_acceleration_abs_error_max": {"value": 1.0e-10, "unit": "m_per_s2"},
+    "normalized_energy_residual_max": 1.0e-7,
+    "step_position_change_max": {"value": 2.0e-5, "unit": "m"},
+    "step_velocity_change_max": {"value": 2.0e-5, "unit": "m_per_s"},
+    "all_limits_must_be_visible": true,
+    "invalid_parameters_must_be_rejected": true,
+    "hardware_identity_and_battery_data_required_for_hardware_gate": true,
+    "user_explanation_and_approval_required": true
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_02_ideal_winch",
+  "stage_1_status": "approved",
+  "purpose": "Verify how prescribed motor torque and speed map through an idealized reduction and fixed-radius drum into line force and speed.",
+  "hardware_predictive": false,
+  "question": "How do motor torque and speed become line force and line speed, and how do reflected inertias change acceleration?",
+  "coordinate_system": {
+    "coordinate": "y",
+    "positive_direction": "upward and line retraction",
+    "drum_positive_direction": "retracts line",
+    "unit": "m"
+  },
+  "gear_ratio_convention": {
+    "symbol": "N",
+    "definition": "N = motor angular speed / drum angular speed",
+    "interpretation": "N greater than one is a speed reduction and torque multiplication"
+  },
+  "model": {
+    "power_flow_mode": "motoring_only",
+    "line_state": "taut, massless, inextensible, no slip on drum",
+    "drum": "fixed effective radius",
+    "motor_command": "constant prescribed electromagnetic rotor torque",
+    "gearbox_loss": "constant motoring efficiency applied after motor-rotor acceleration, at the gearbox input",
+    "included": [
+      "point_mass_translation",
+      "uniform_gravity",
+      "motor_rotor_inertia",
+      "drum_output_inertia",
+      "ideal_gear_kinematics",
+      "constant_motoring_efficiency",
+      "mechanical_energy_and_loss_accounting"
+    ],
+    "excluded": [
+      "motor_torque_speed_curve",
+      "motor_current_and_voltage",
+      "esc",
+      "battery",
+      "speed_or_torque_saturation",
+      "backdriving",
+      "regeneration",
+      "direction_dependent_efficiency",
+      "bearing_or_seal_friction",
+      "gearbox_backlash_and_compliance",
+      "changing_drum_radius",
+      "cable_mass_elasticity_and_slack",
+      "controller",
+      "thermal_state",
+      "second_line",
+      "contact"
+    ]
+  },
+  "equations": {
+    "kinematics": "omega_m = N * omega_d; line_speed = radius * omega_d",
+    "drive_force": "F_drive = efficiency * N * motor_torque / radius",
+    "gearbox_input_torque": "tau_g_in = motor_torque - motor_inertia * motor_angular_acceleration",
+    "effective_mass": "m_eff = mass + drum_inertia / radius^2 + efficiency * N^2 * motor_inertia / radius^2",
+    "translation": "m_eff * y_ddot = static_drive_force - mass * gravity",
+    "payload_line_tension": "T_payload = mass * (gravity + y_ddot)",
+    "energy": "motor_input_work = motor_rotor_energy_change + gearbox_input_work; gearbox_output_work = efficiency * gearbox_input_work; motor_input_work = total_mechanical_energy_change + gearbox_loss"
+  },
+  "reference_case": {
+    "name": "primary_constant_motor_torque",
+    "parameters": {
+      "mass": {"value": 10.0, "unit": "kg", "confidence": "D", "source_id": "SRC-STAGE-00"},
+      "gravity": {"value": 9.80665, "unit": "m_per_s2", "confidence": "B", "source_id": "SRC-STAGE-00"},
+      "initial_position": {"value": 0.0, "unit": "m", "confidence": "D"},
+      "initial_velocity": {"value": 0.0, "unit": "m_per_s", "confidence": "D"},
+      "duration": {"value": 2.0, "unit": "s", "confidence": "D"},
+      "motor_torque": {"value": 1.2, "unit": "N_m", "confidence": "D", "note": "Synthetic constant electromagnetic rotor torque, not a Flipsky 63100 claim."},
+      "reference_motor_speed": {"value": 6500.0, "unit": "rpm", "confidence": "D", "note": "Used only for the algebraic force-speed map; it is not enforced in the dynamic run."},
+      "gear_ratio": {"value": 3.0, "unit": "dimensionless", "confidence": "D"},
+      "drum_radius": {"value": 0.025, "unit": "m", "confidence": "D"},
+      "gearbox_efficiency": {"value": 0.85, "unit": "dimensionless", "confidence": "D"},
+      "motor_inertia": {"value": 0.0001, "unit": "kg_m2", "confidence": "D", "note": "Synthetic teaching value."},
+      "drum_inertia": {"value": 0.0002, "unit": "kg_m2", "confidence": "D", "note": "Synthetic teaching value."}
+    }
+  },
+  "sweeps": {
+    "gear_ratios": [1, 2, 3, 5, 10, 15, 20, 25],
+    "drum_radii_m": [0.015, 0.025, 0.05],
+    "efficiencies": [0.65, 0.85, 1.0],
+    "motor_inertias_kg_m2": [0.0, 0.0001, 0.0002, 0.0005]
+  },
+  "acceptance": {
+    "endpoint_position_abs_error_max": {"value": 1.0e-8, "unit": "m"},
+    "endpoint_velocity_abs_error_max": {"value": 1.0e-8, "unit": "m_per_s"},
+    "normalized_energy_residual_max": 1.0e-10,
+    "force_speed_relative_error_max": 1.0e-12,
+    "stage_1_reduction_abs_error_max": 1.0e-10,
+    "step_position_change_max": {"value": 1.0e-9, "unit": "m"},
+    "step_velocity_change_max": {"value": 1.0e-9, "unit": "m_per_s"},
+    "invalid_parameters_must_be_rejected": true,
+    "backdrive_limitation_must_be_explicit": true,
+    "plot_units_required": true,
+    "user_explanation_and_approval_required": true
+  }
+}

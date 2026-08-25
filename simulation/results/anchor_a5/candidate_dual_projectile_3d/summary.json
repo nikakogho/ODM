@@ -1,0 +1,1747 @@
+{
+  "scenario_id": "anchor_a5_dual_projectile_launcher_tether_target_3d",
+  "run_id": "candidate_dual_projectile_3d",
+  "generated_utc": "2026-08-13T17:59:09.531761+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a5_dual_projectile_3d.json",
+  "scenario_sha256": "4055858fbfed93ed648dff70c09398229aa257fc55938e214ab5cf16e7129961",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\anchor_a5_dual_projectile_3d.py",
+  "model_sha256": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+  "dependencies": {
+    "a2_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a2_trajectory.json",
+      "sha256": "0c263871606c1b7d001cf08df549a741a28d334467929ba076d07657df051dda"
+    },
+    "a2_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a2\\candidate_reduced_tether\\summary.json",
+      "sha256": "3141985160c8b8b49e7bdde2a400c2c893f7cb5a696118cfb3c175d794e3f26e"
+    },
+    "a3_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a3_contact_capture.json",
+      "sha256": "82e43d6246924f7d4aa94093d1f873c2cf08c726275f3a4fedd479cdb9ae01e8"
+    },
+    "a3_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a3\\candidate_engineered_receiver\\summary.json",
+      "sha256": "64413707164fb2805f4589ed54fdc1cc4614a3219f3c8c7a898db345cff919a2"
+    },
+    "a4_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a4\\candidate_dual_command_interlocks\\summary.json",
+      "sha256": "7d78319fd8dbbda2af6b8e568c7168acfdd4d43ddee6f20b4ed867c30530eb4e"
+    },
+    "stage08b_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_08b\\candidate_coupled_dual_winch\\summary.json",
+      "sha256": "a67fc6fe407e2e95106805954a709ee9711a1762e23ca8a250febae205252758"
+    }
+  },
+  "solver": {
+    "flight": "fixed-step classical RK4",
+    "contact_capture": "detached A3 response estimate with proof disabled; not on the A5 event clock",
+    "physics_time_step_s": 0.0002,
+    "output_interval_s": 0.002
+  },
+  "coupling_contract": {
+    "launcher_boundary": "approved A1 muzzle-exit state at each body-mounted guide",
+    "same_3d_guide_used_for_tether_force_and_body_moment": true,
+    "same_3d_impact_used_for_receiver_geometry_gates": true,
+    "a3_receives_complete_a5_contact_state": false,
+    "one_canonical_cable_shared_with_stage04c": false,
+    "proof_generated_by_common_drivetrain": false,
+    "complete_i2_handoff_snapshot_available": false,
+    "i2_handoff_ready": false
+  },
+  "cases": {
+    "single_right_planar_a2_a3_reduction": {
+      "case": "single_right_planar_a2_a3_reduction",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "active_capture_classified": true,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.0,
+      "final_body_y_m": 1.2008264443534666,
+      "final_body_z_m": 0.0013089283866936192,
+      "peak_body_rotation_rad": 0.0,
+      "peak_body_angular_speed_rad_per_s": 0.0,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 1.7921808557919139,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.6444585152681453,
+      "right_contact_x_m": 0.0,
+      "right_contact_y_m": 4.497501720819738,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.723669947372407,
+      "right_normal_impact_speed_m_per_s": 10.672640248334215,
+      "right_incidence_deg": 5.5917762397855775,
+      "right_axis_alignment_deg": 16.528674492041084,
+      "right_lateral_offset_m": 0.0,
+      "right_vertical_offset_m": -0.0024982791802621307,
+      "right_contact_geometry_eligible": true,
+      "right_contact_paid_length_m": 8.618977685388982,
+      "right_contact_payout_speed_m_per_s": 10.26194025319945,
+      "right_contact_tension_n": 1.7704104319923886,
+      "right_contact_effective_mass_kg": 0.5146423326404174,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.6993659553117606,
+        0.10434203635576603,
+        -0.6407815835584623,
+        0.2989965922419686
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.855388319929216,
+        4.930723521296221e-15,
+        1.8670407552598877e-16
+      ],
+      "right_contact_guide_position_m": [
+        0.0,
+        1.2008724373192,
+        0.0013753933078647395
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0,
+        -0.0007330985853929274,
+        -0.000959188757022891
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.518854516181677,
+      "right_peak_a3_contact_force_n": 1658.3021465976537,
+      "right_peak_a3_keeper_force_n": 1238.4914904720342,
+      "right_estimated_post_contact_paid_length_m": 8.835770405557385,
+      "right_estimated_post_contact_chord_m": 8.619074391288049,
+      "right_estimated_post_contact_free_slack_m": 0.2166960142693366,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "nominal_sequential_dual_capture_3d": {
+      "case": "nominal_sequential_dual_capture_3d",
+      "hardware_predictive": false,
+      "left_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "right_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "active_capture_classified": true,
+      "dual_capture_classified": true,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 7.96404070981675e-05,
+      "final_body_y_m": 1.2006556275148135,
+      "final_body_z_m": 0.0010502751244998814,
+      "peak_body_rotation_rad": 0.01183321506838828,
+      "peak_body_angular_speed_rad_per_s": 0.189382817260314,
+      "peak_left_tension_n": 2.7719815060816444,
+      "peak_right_tension_n": 1.7921808558030872,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": 0.6468172350153057,
+      "left_contact_x_m": -0.7487432397513513,
+      "left_contact_y_m": 4.4886754968945715,
+      "left_contact_z_m": 7.965,
+      "left_impact_speed_m_per_s": 10.69724250811312,
+      "left_normal_impact_speed_m_per_s": 10.629374972543843,
+      "left_incidence_deg": 6.457473431453478,
+      "left_axis_alignment_deg": 16.728676822081376,
+      "left_lateral_offset_m": 0.0012567602486487361,
+      "left_vertical_offset_m": -0.01132450310542854,
+      "left_contact_geometry_eligible": true,
+      "left_contact_paid_length_m": 8.631632683602126,
+      "left_contact_payout_speed_m_per_s": 10.226027932977361,
+      "left_contact_tension_n": 1.7610203549000403,
+      "left_contact_effective_mass_kg": 0.5147372451270159,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.6770021080489605,
+        0.10807102236687045,
+        -0.6573524797455356,
+        0.3128522290063445
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.8573103141495414,
+        -8.26576217363936e-06,
+        0.05369415636452589
+      ],
+      "left_contact_guide_position_m": [
+        -0.25016599002412265,
+        1.1994425950139218,
+        0.000217867272923715
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0008516172669143964,
+        0.003872891312246122,
+        0.0011201618968918366
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.506269139081758,
+      "left_peak_a3_contact_force_n": 1651.5796395097277,
+      "left_peak_a3_keeper_force_n": 1235.5709242899884,
+      "left_estimated_post_contact_paid_length_m": 8.848425403770529,
+      "left_estimated_post_contact_chord_m": 8.631568114646434,
+      "left_estimated_post_contact_free_slack_m": 0.21685728912409452,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.9466548012809566,
+      "right_contact_x_m": 0.7288418003702287,
+      "right_contact_y_m": 4.488596556888824,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.696346253398158,
+      "right_normal_impact_speed_m_per_s": 10.629929755389709,
+      "right_incidence_deg": 6.3882641729361795,
+      "right_axis_alignment_deg": 16.712676633986625,
+      "right_lateral_offset_m": -0.02115819962977128,
+      "right_vertical_offset_m": -0.011403443111175804,
+      "right_contact_geometry_eligible": true,
+      "right_contact_paid_length_m": 8.6284668593957,
+      "right_contact_payout_speed_m_per_s": 10.238023929913648,
+      "right_contact_tension_n": 1.769805724196658,
+      "right_contact_effective_mass_kg": 0.5147135014454678,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.7198930356872864,
+        0.10261690570647843,
+        -0.6246226312433112,
+        0.2847285661307165
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.8573353504701638,
+        -1.585215042422054e-05,
+        -0.05151323764762709
+      ],
+      "right_contact_guide_position_m": [
+        0.25007227650553476,
+        1.2007274588083672,
+        0.0018698188194062918
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.00028748867789761106,
+        -0.004398753096414,
+        -0.008698871683948919
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.505553832759676,
+      "right_peak_a3_contact_force_n": 1651.6658410084005,
+      "right_peak_a3_keeper_force_n": 1235.6084760700035,
+      "right_estimated_post_contact_paid_length_m": 8.845259579564104,
+      "right_estimated_post_contact_chord_m": 8.628843038560605,
+      "right_estimated_post_contact_free_slack_m": 0.2164165410034986,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "simultaneous_symmetric_dual_capture_3d": {
+      "case": "simultaneous_symmetric_dual_capture_3d",
+      "hardware_predictive": false,
+      "left_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "right_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "active_capture_classified": true,
+      "dual_capture_classified": true,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.0,
+      "final_body_y_m": 1.2014886190599765,
+      "final_body_z_m": 0.0023664870367810288,
+      "peak_body_rotation_rad": 0.0,
+      "peak_body_angular_speed_rad_per_s": 0.0,
+      "peak_left_tension_n": 1.7921808557975005,
+      "peak_right_tension_n": 1.7921808557975005,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": 0.6472870699929937,
+      "left_contact_x_m": -0.7506217912705305,
+      "left_contact_y_m": 4.49047908902983,
+      "left_contact_z_m": 7.965,
+      "left_impact_speed_m_per_s": 10.687153457525195,
+      "left_normal_impact_speed_m_per_s": 10.619424710882848,
+      "left_incidence_deg": 6.453907727511335,
+      "left_axis_alignment_deg": 16.73178230728218,
+      "left_lateral_offset_m": -0.0006217912705305251,
+      "left_vertical_offset_m": -0.009520910970169716,
+      "left_contact_geometry_eligible": true,
+      "left_contact_paid_length_m": 8.62962103577073,
+      "left_contact_payout_speed_m_per_s": 10.217222059273256,
+      "left_contact_tension_n": 1.7792981636535643,
+      "left_contact_effective_mass_kg": 0.5147221577682805,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.6769104346394864,
+        0.10807524656980379,
+        -0.657418859913695,
+        0.31290964699867496
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.8579852120675484,
+        -8.096622499024877e-06,
+        0.05395801182295619
+      ],
+      "left_contact_guide_position_m": [
+        -0.25,
+        1.2015227715981704,
+        0.0024118237437661394
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.00022271294391935364,
+        0.0006378065587442308
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.500914688058107,
+      "left_peak_a3_contact_force_n": 1650.0335796887575,
+      "left_peak_a3_keeper_force_n": 1235.7180366173723,
+      "left_estimated_post_contact_paid_length_m": 8.8465113248634,
+      "left_estimated_post_contact_chord_m": 8.629693676557263,
+      "left_estimated_post_contact_free_slack_m": 0.2168176483061366,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.6472870699929937,
+      "right_contact_x_m": 0.7506217912705305,
+      "right_contact_y_m": 4.49047908902983,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.687153457525195,
+      "right_normal_impact_speed_m_per_s": 10.619424710882848,
+      "right_incidence_deg": 6.453907727511335,
+      "right_axis_alignment_deg": 16.73178230728218,
+      "right_lateral_offset_m": 0.0006217912705305251,
+      "right_vertical_offset_m": -0.009520910970169716,
+      "right_contact_geometry_eligible": true,
+      "right_contact_paid_length_m": 8.62962103577073,
+      "right_contact_payout_speed_m_per_s": 10.217222059273256,
+      "right_contact_tension_n": 1.7792981636535643,
+      "right_contact_effective_mass_kg": 0.5147221577682805,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.7208269054530392,
+        0.10256986365424864,
+        -0.6238620510257781,
+        0.284049532185592
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.8579852120675578,
+        8.096622510941997e-06,
+        -0.05395801182295705
+      ],
+      "right_contact_guide_position_m": [
+        0.25,
+        1.2015227715981704,
+        0.0024118237437661394
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.00022271294391935364,
+        0.0006378065587442308
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.500914688058107,
+      "right_peak_a3_contact_force_n": 1650.0335796887575,
+      "right_peak_a3_keeper_force_n": 1235.7180366173723,
+      "right_estimated_post_contact_paid_length_m": 8.8465113248634,
+      "right_estimated_post_contact_chord_m": 8.629693676557263,
+      "right_estimated_post_contact_free_slack_m": 0.2168176483061366,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "nominal_rotated_30deg_about_vertical": {
+      "case": "nominal_rotated_30deg_about_vertical",
+      "hardware_predictive": false,
+      "left_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "right_terminal_state": "CANDIDATE_CAPTURE_CLASSIFIED",
+      "active_capture_classified": true,
+      "dual_capture_classified": true,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.0005941081779647282,
+      "final_body_y_m": 1.2006556275148137,
+      "final_body_z_m": 0.0008697447352307434,
+      "peak_body_rotation_rad": 0.011833215068389092,
+      "peak_body_angular_speed_rad_per_s": 0.18938281726029266,
+      "peak_left_tension_n": 2.7719815061590936,
+      "peak_right_tension_n": 1.7921808558085672,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "left_contact_time_s": 0.6468172350153062,
+      "left_contact_x_m": 3.334069333463487,
+      "left_contact_y_m": 4.488675496894576,
+      "left_contact_z_m": 7.2722639610187185,
+      "left_impact_speed_m_per_s": 10.697242508112732,
+      "left_normal_impact_speed_m_per_s": 10.62937497254347,
+      "left_incidence_deg": 6.457473431452799,
+      "left_axis_alignment_deg": 16.728676822081397,
+      "left_lateral_offset_m": 0.0012567602486719242,
+      "left_vertical_offset_m": -0.0113245031054241,
+      "left_contact_geometry_eligible": true,
+      "left_contact_paid_length_m": 8.631632683602131,
+      "left_contact_payout_speed_m_per_s": 10.226027932978466,
+      "left_contact_tension_n": 1.7610203543367575,
+      "left_contact_effective_mass_kg": 0.514737245127016,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.8408003398567928,
+        0.08064343371090033,
+        -0.4904695587407591,
+        0.21445520987997085
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.7692995891621989,
+        -8.265762157873649e-06,
+        -0.38215465362833034
+      ],
+      "left_contact_guide_position_m": [
+        -0.21654116888731278,
+        1.1994425950139218,
+        0.12527167360506652
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.001297603135895475,
+        0.003872891312247183,
+        0.0005442800256029601
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.506269139081558,
+      "left_peak_a3_contact_force_n": 1651.5796395096695,
+      "left_peak_a3_keeper_force_n": 1235.5709242899634,
+      "left_estimated_post_contact_paid_length_m": 8.848425403770534,
+      "left_estimated_post_contact_chord_m": 8.631568114646436,
+      "left_estimated_post_contact_free_slack_m": 0.21685728912409807,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.9466548012809561,
+      "right_contact_x_m": 4.61369551446062,
+      "right_contact_y_m": 4.488596556888809,
+      "right_contact_z_m": 6.533471440957931,
+      "right_impact_speed_m_per_s": 10.69634625339794,
+      "right_normal_impact_speed_m_per_s": 10.6299297553895,
+      "right_incidence_deg": 6.388264172935778,
+      "right_axis_alignment_deg": 16.712676633986625,
+      "right_lateral_offset_m": -0.021158199629753696,
+      "right_vertical_offset_m": -0.011403443111190903,
+      "right_contact_geometry_eligible": true,
+      "right_contact_paid_length_m": 8.628466859395695,
+      "right_contact_payout_speed_m_per_s": 10.238023929914394,
+      "right_contact_tension_n": 1.7698057241769405,
+      "right_contact_effective_mass_kg": 0.5147135014454677,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.8712442808491508,
+        0.0727602717375912,
+        -0.44290367571996275,
+        0.1986848760677673
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.7167175742457923,
+        -1.5852150417385917e-05,
+        -0.47327944766911856
+      ],
+      "right_contact_guide_position_m": [
+        0.21750385364570246,
+        1.2007274588083674,
+        -0.1234168276546877
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        -0.004100463343610514,
+        -0.004398753096414364,
+        -0.007677188201502469
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.505553832759563,
+      "right_peak_a3_contact_force_n": 1651.6658410083678,
+      "right_peak_a3_keeper_force_n": 1235.6084760699887,
+      "right_estimated_post_contact_paid_length_m": 8.845259579564098,
+      "right_estimated_post_contact_chord_m": 8.628843038560602,
+      "right_estimated_post_contact_free_slack_m": 0.21641654100349683,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "right_yaw_error_outboard_1deg": {
+      "case": "right_yaw_error_outboard_1deg",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.00010962333238531253,
+      "final_body_y_m": 1.2008704687688556,
+      "final_body_z_m": 0.0013691170260512898,
+      "peak_body_rotation_rad": 0.008879971796033252,
+      "peak_body_angular_speed_rad_per_s": 0.13710030062742426,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 1.7921808557975005,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.6477712968005003,
+      "right_contact_x_m": 0.8887293793073912,
+      "right_contact_y_m": 4.4894902908578445,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.690865921232904,
+      "right_normal_impact_speed_m_per_s": 10.61076320808047,
+      "right_incidence_deg": 7.018209732483734,
+      "right_axis_alignment_deg": 16.9221199082402,
+      "right_lateral_offset_m": 0.13872937930739115,
+      "right_vertical_offset_m": -0.010509709142155543,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 8.639176285764998,
+      "right_contact_payout_speed_m_per_s": 10.226394877878139,
+      "right_contact_tension_n": 1.772131416510554,
+      "right_contact_effective_mass_kg": 0.5147938221432375,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.7266083187680122,
+        0.10201419152005928,
+        -0.6190058308784682,
+        0.2801164707118965
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.8570725966938997,
+        7.925386347596244e-07,
+        -0.06874251241808627
+      ],
+      "right_contact_guide_position_m": [
+        0.25010926624768187,
+        1.2008483229873679,
+        0.0017926413576660528
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        -8.32964602612383e-05,
+        -0.0023465722694577915,
+        -0.005246947102851928
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.503591729612371,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 8.639176285764998,
+      "right_estimated_post_contact_chord_m": 8.639194006293573,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 10.226394877878139
+    },
+    "left_yaw_error_outboard_1deg_mirror": {
+      "case": "left_yaw_error_outboard_1deg_mirror",
+      "hardware_predictive": false,
+      "left_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "right_terminal_state": "DISABLED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": -0.00010962333238531253,
+      "final_body_y_m": 1.2008704687688556,
+      "final_body_z_m": 0.0013691170260512898,
+      "peak_body_rotation_rad": 0.008879971796033252,
+      "peak_body_angular_speed_rad_per_s": 0.13710030062742426,
+      "peak_left_tension_n": 1.7921808557975005,
+      "peak_right_tension_n": 0.0,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "left_contact_time_s": 0.6477712968005003,
+      "left_contact_x_m": -0.8887293793073912,
+      "left_contact_y_m": 4.4894902908578445,
+      "left_contact_z_m": 7.965,
+      "left_impact_speed_m_per_s": 10.690865921232904,
+      "left_normal_impact_speed_m_per_s": 10.61076320808047,
+      "left_incidence_deg": 7.018209732483734,
+      "left_axis_alignment_deg": 16.922119908240134,
+      "left_lateral_offset_m": -0.13872937930739115,
+      "left_vertical_offset_m": -0.010509709142155543,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 8.639176285764998,
+      "left_contact_payout_speed_m_per_s": 10.226394877878139,
+      "left_contact_tension_n": 1.772131416510554,
+      "left_contact_effective_mass_kg": 0.5147938221432375,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.6706271798919253,
+        0.10905338791543785,
+        -0.6617483995500885,
+        0.3169473140243735
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.8570725966938901,
+        -7.92538637340423e-07,
+        0.06874251241808628
+      ],
+      "left_contact_guide_position_m": [
+        -0.25010926624768187,
+        1.2008483229873679,
+        0.0017926413576660528
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        8.32964602612383e-05,
+        -0.0023465722694577915,
+        -0.005246947102851928
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.503591729612371,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 8.639176285764998,
+      "left_estimated_post_contact_chord_m": 8.639194006293573,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 10.226394877878139,
+      "right_contact_time_s": -1.0,
+      "right_contact_x_m": 0.0,
+      "right_contact_y_m": 0.0,
+      "right_contact_z_m": 0.0,
+      "right_impact_speed_m_per_s": 0.0,
+      "right_normal_impact_speed_m_per_s": 0.0,
+      "right_incidence_deg": 0.0,
+      "right_axis_alignment_deg": 0.0,
+      "right_lateral_offset_m": 0.0,
+      "right_vertical_offset_m": 0.0,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 0.0,
+      "right_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_tension_n": 0.0,
+      "right_contact_effective_mass_kg": 0.0,
+      "right_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 0.0,
+      "right_estimated_post_contact_chord_m": 0.0,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "crosswind_positive_x_12mps": {
+      "case": "crosswind_positive_x_12mps",
+      "hardware_predictive": false,
+      "left_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "right_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.00024047856775499273,
+      "final_body_y_m": 1.2007492624478517,
+      "final_body_z_m": 0.0011650912978454148,
+      "peak_body_rotation_rad": 0.011839456495556918,
+      "peak_body_angular_speed_rad_per_s": 0.18940961796366043,
+      "peak_left_tension_n": 2.746130908124975,
+      "peak_right_tension_n": 1.7921808558030161,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "left_contact_time_s": 0.648634844494421,
+      "left_contact_x_m": -0.3984444712233907,
+      "left_contact_y_m": 4.496857505943589,
+      "left_contact_z_m": 7.965,
+      "left_impact_speed_m_per_s": 10.625764997884913,
+      "left_normal_impact_speed_m_per_s": 10.556262543541965,
+      "left_incidence_deg": 6.556840303075992,
+      "left_axis_alignment_deg": 48.794165047746304,
+      "left_lateral_offset_m": 0.3515555287766093,
+      "left_vertical_offset_m": -0.0031424940564113157,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 8.62162389269975,
+      "left_contact_payout_speed_m_per_s": 10.136263768839626,
+      "left_contact_tension_n": 1.7389661145617552,
+      "left_contact_effective_mass_kg": 0.5146621791952481,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.3578415684416787,
+        0.08986084667489179,
+        -0.8028890944535453,
+        0.468234494818181
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.41647831511489014,
+        -0.05867696556666543,
+        0.4770856419200018
+      ],
+      "left_contact_guide_position_m": [
+        -0.24994179366248065,
+        1.1994676304741858,
+        0.0002109036813882197
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0014377354172939781,
+        0.004034787311662909,
+        0.0010684835358779291
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.468679369428041,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 8.62162389269975,
+      "left_estimated_post_contact_chord_m": 8.621641281387594,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 10.136263768839626,
+      "right_contact_time_s": 0.9504211664117133,
+      "right_contact_x_m": 1.074083357237286,
+      "right_contact_y_m": 4.4867597337504455,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.67461024910687,
+      "right_normal_impact_speed_m_per_s": 10.460020219304493,
+      "right_incidence_deg": 11.507914572514549,
+      "right_axis_alignment_deg": 45.7274673307611,
+      "right_lateral_offset_m": 0.3240833572372861,
+      "right_vertical_offset_m": -0.013240266249554544,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 8.653832409651127,
+      "right_contact_payout_speed_m_per_s": 10.184542768525874,
+      "right_contact_tension_n": 1.7697606580346914,
+      "right_contact_effective_mass_kg": 0.5149037430723835,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.3840928704181132,
+        0.09378418189201305,
+        -0.7974257586970084,
+        0.45583917502483356
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.47110545323799463,
+        -0.07771620124652072,
+        0.4862048806940294
+      ],
+      "right_contact_guide_position_m": [
+        0.2502396651610362,
+        1.2007251701288537,
+        0.001810935155270046
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        -9.925729999134397e-05,
+        -0.004387754240074444,
+        -0.008934411040190323
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.496396773103956,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 8.653832409651127,
+      "right_estimated_post_contact_chord_m": 8.653850106441194,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 10.184542768525874
+    },
+    "crosswind_negative_x_12mps_mirror": {
+      "case": "crosswind_negative_x_12mps_mirror",
+      "hardware_predictive": false,
+      "left_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "right_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": -9.675241346122228e-05,
+      "final_body_y_m": 1.2007608467366888,
+      "final_body_z_m": 0.0011852838034130274,
+      "peak_body_rotation_rad": 0.011821588311718114,
+      "peak_body_angular_speed_rad_per_s": 0.18935280428012527,
+      "peak_left_tension_n": 2.75588488881521,
+      "peak_right_tension_n": 1.7921808557864338,
+      "maximum_quaternion_norm_error": 1.1102230246251565e-16,
+      "left_contact_time_s": 0.6506241636551752,
+      "left_contact_x_m": -1.0938598316608386,
+      "left_contact_y_m": 4.486668067987536,
+      "left_contact_z_m": 7.965,
+      "left_impact_speed_m_per_s": 10.676608349812597,
+      "left_normal_impact_speed_m_per_s": 10.45756105697354,
+      "left_incidence_deg": 11.626131942292552,
+      "left_axis_alignment_deg": 45.67171548783581,
+      "left_lateral_offset_m": -0.34385983166083856,
+      "left_vertical_offset_m": -0.013331932012463632,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 8.657653451937634,
+      "left_contact_payout_speed_m_per_s": 10.173077464753588,
+      "left_contact_tension_n": 1.7615437324461425,
+      "left_contact_effective_mass_kg": 0.5149324008895323,
+      "left_contact_projectile_quaternion_wxyz": [
+        0.916301059769574,
+        0.0609525067820367,
+        -0.3723694136491864,
+        0.1342318127744039
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.4721853287315438,
+        0.07715798915503107,
+        -0.4861436855429253
+      ],
+      "left_contact_guide_position_m": [
+        -0.2503844648136372,
+        1.1994668997397047,
+        0.0001945360636092272
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0002970749182607874,
+        0.004146535917281332,
+        0.0010306766576706709
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 5.497731570926228,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 8.657653451937634,
+      "left_estimated_post_contact_chord_m": 8.657671066364147,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 10.173077464753588,
+      "right_contact_time_s": 0.9485098805141813,
+      "right_contact_x_m": 0.37859261404923866,
+      "right_contact_y_m": 4.496538750595115,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.625994613822591,
+      "right_normal_impact_speed_m_per_s": 10.55486164865741,
+      "right_incidence_deg": 6.633318665131006,
+      "right_axis_alignment_deg": 48.72405760763251,
+      "right_lateral_offset_m": -0.37140738595076134,
+      "right_vertical_offset_m": -0.003461249404884903,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 8.619186806644242,
+      "right_contact_payout_speed_m_per_s": 10.149165157705445,
+      "right_contact_tension_n": 1.7481922909194125,
+      "right_contact_effective_mass_kg": 0.5146439010498318,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.9276471425194737,
+        0.053642843795356825,
+        -0.34844505640678836,
+        0.12320416774879128
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.41764424393714455,
+        0.05985910524370714,
+        -0.4774912538523794
+      ],
+      "right_contact_guide_position_m": [
+        0.24990232216324795,
+        1.2007420206644934,
+        0.001844514996260874
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0006390200372818873,
+        -0.004359500154546869,
+        -0.008769531645413347
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.46860332059216,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 8.619186806644242,
+      "right_estimated_post_contact_chord_m": 8.61920428778621,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 10.149165157705445
+    },
+    "right_target_yawed_30deg": {
+      "case": "right_target_yawed_30deg",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "GEOMETRY_REJECTED_CONTACT_RESPONSE_UNMODELED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 8.578685899611295e-05,
+      "final_body_y_m": 1.2008714620691268,
+      "final_body_z_m": 0.0013721408151939197,
+      "peak_body_rotation_rad": 0.008887054998642582,
+      "peak_body_angular_speed_rad_per_s": 0.13718598819942146,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 1.7921808557975005,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.6464116941180332,
+      "right_contact_x_m": 0.7484593648278864,
+      "right_contact_y_m": 4.488138519385973,
+      "right_contact_z_m": 7.960474967288069,
+      "right_impact_speed_m_per_s": 10.696952509655917,
+      "right_normal_impact_speed_m_per_s": 9.537537666703457,
+      "right_incidence_deg": 26.923409508397516,
+      "right_axis_alignment_deg": 30.765999331769056,
+      "right_lateral_offset_m": 0.018428287158951444,
+      "right_vertical_offset_m": -0.011861480614027364,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 8.62524218215375,
+      "right_contact_payout_speed_m_per_s": 10.234866845189842,
+      "right_contact_tension_n": 1.7717495981614206,
+      "right_contact_effective_mass_kg": 0.5146893163661531,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.7207562778586226,
+        0.10244757545501967,
+        -0.623879410222155,
+        0.2842346982893328
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.8570755082774031,
+        8.494099303473064e-07,
+        -0.05367685919591585
+      ],
+      "right_contact_guide_position_m": [
+        0.2500854293724139,
+        1.2008515041865462,
+        0.0018019734306799567
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        -5.900481620886551e-05,
+        -0.0023245601046611667,
+        -0.005173879849820668
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.50560717439601,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 8.62524218215375,
+      "right_estimated_post_contact_chord_m": 8.625259898866531,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 10.234866845189842
+    },
+    "right_keeper_disabled": {
+      "case": "right_keeper_disabled",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "BOUNCED_OR_RELEASED",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 8.513032399154074e-05,
+      "final_body_y_m": 1.2008637777133475,
+      "final_body_z_m": 0.0013616343499211966,
+      "peak_body_rotation_rad": 0.008887054998642582,
+      "peak_body_angular_speed_rad_per_s": 0.13718598819942146,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 1.7921808557975005,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": 0.6468374612079384,
+      "right_contact_x_m": 0.7487427396999844,
+      "right_contact_y_m": 4.48856586688739,
+      "right_contact_z_m": 7.965,
+      "right_impact_speed_m_per_s": 10.695031691460885,
+      "right_normal_impact_speed_m_per_s": 10.627228674525604,
+      "right_incidence_deg": 6.455067814818626,
+      "right_axis_alignment_deg": 16.73015171766976,
+      "right_lateral_offset_m": -0.0012572603000156057,
+      "right_vertical_offset_m": -0.011434133112610212,
+      "right_contact_geometry_eligible": true,
+      "right_contact_paid_length_m": 8.629599272309994,
+      "right_contact_payout_speed_m_per_s": 10.232202837535528,
+      "right_contact_tension_n": 1.7716956987872123,
+      "right_contact_effective_mass_kg": 0.5147219945423249,
+      "right_contact_projectile_quaternion_wxyz": [
+        0.7207408184508243,
+        0.10257197686027553,
+        -0.6239324416172058,
+        0.28411260176099745
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.8574109520981337,
+        7.6886904649979e-07,
+        -0.05369784355395903
+      ],
+      "right_contact_guide_position_m": [
+        0.25008540393570533,
+        1.2008505129530647,
+        0.0017997651118866567
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        -6.0450788022612074e-05,
+        -0.0023315076698986878,
+        -0.005198927904639952
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 5.504968043922122,
+      "right_peak_a3_contact_force_n": 1651.2461502766919,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 8.708674907289867,
+      "right_estimated_post_contact_chord_m": 8.629663484161991,
+      "right_estimated_post_contact_free_slack_m": 0.07901142312787535,
+      "right_estimated_post_contact_payout_speed_m_per_s": 10.144901840318084
+    },
+    "right_tether_exhausted_at_5m": {
+      "case": "right_tether_exhausted_at_5m",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "TETHER_LIMIT_DETECTED_NO_STOP_LOAD_MODEL",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": -0.00010689855746986777,
+      "final_body_y_m": 1.1988567110864594,
+      "final_body_z_m": -0.001710530007848615,
+      "peak_body_rotation_rad": 0.008870061034608589,
+      "peak_body_angular_speed_rad_per_s": 0.13692876447154753,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 1.7921808557975005,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": -1.0,
+      "right_contact_x_m": 0.0,
+      "right_contact_y_m": 0.0,
+      "right_contact_z_m": 0.0,
+      "right_impact_speed_m_per_s": 0.0,
+      "right_normal_impact_speed_m_per_s": 0.0,
+      "right_incidence_deg": 0.0,
+      "right_axis_alignment_deg": 0.0,
+      "right_lateral_offset_m": 0.0,
+      "right_vertical_offset_m": 0.0,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 0.0,
+      "right_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_tension_n": 0.0,
+      "right_contact_effective_mass_kg": 0.0,
+      "right_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 0.0,
+      "right_estimated_post_contact_chord_m": 0.0,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    },
+    "right_launcher_misfire": {
+      "case": "right_launcher_misfire",
+      "hardware_predictive": false,
+      "left_terminal_state": "DISABLED",
+      "right_terminal_state": "MISFIRE",
+      "active_capture_classified": false,
+      "dual_capture_classified": false,
+      "i2_handoff_ready": false,
+      "i2_continuity_contract_complete": false,
+      "post_contact_state_is_decoupled_a3_estimate": true,
+      "final_body_x_m": 0.0,
+      "final_body_y_m": 1.2,
+      "final_body_z_m": 0.0,
+      "peak_body_rotation_rad": 0.0,
+      "peak_body_angular_speed_rad_per_s": 0.0,
+      "peak_left_tension_n": 0.0,
+      "peak_right_tension_n": 0.0,
+      "maximum_quaternion_norm_error": 0.0,
+      "left_contact_time_s": -1.0,
+      "left_contact_x_m": 0.0,
+      "left_contact_y_m": 0.0,
+      "left_contact_z_m": 0.0,
+      "left_impact_speed_m_per_s": 0.0,
+      "left_normal_impact_speed_m_per_s": 0.0,
+      "left_incidence_deg": 0.0,
+      "left_axis_alignment_deg": 0.0,
+      "left_lateral_offset_m": 0.0,
+      "left_vertical_offset_m": 0.0,
+      "left_contact_geometry_eligible": false,
+      "left_contact_paid_length_m": 0.0,
+      "left_contact_payout_speed_m_per_s": 0.0,
+      "left_contact_tension_n": 0.0,
+      "left_contact_effective_mass_kg": 0.0,
+      "left_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "left_peak_a3_contact_force_n": 0.0,
+      "left_peak_a3_keeper_force_n": 0.0,
+      "left_estimated_post_contact_paid_length_m": 0.0,
+      "left_estimated_post_contact_chord_m": 0.0,
+      "left_estimated_post_contact_free_slack_m": 0.0,
+      "left_estimated_post_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_time_s": -1.0,
+      "right_contact_x_m": 0.0,
+      "right_contact_y_m": 0.0,
+      "right_contact_z_m": 0.0,
+      "right_impact_speed_m_per_s": 0.0,
+      "right_normal_impact_speed_m_per_s": 0.0,
+      "right_incidence_deg": 0.0,
+      "right_axis_alignment_deg": 0.0,
+      "right_lateral_offset_m": 0.0,
+      "right_vertical_offset_m": 0.0,
+      "right_contact_geometry_eligible": false,
+      "right_contact_paid_length_m": 0.0,
+      "right_contact_payout_speed_m_per_s": 0.0,
+      "right_contact_tension_n": 0.0,
+      "right_contact_effective_mass_kg": 0.0,
+      "right_contact_projectile_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_angular_velocity_rad_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_guide_velocity_m_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_contact_projectile_momentum_magnitude_n_s": 0.0,
+      "right_peak_a3_contact_force_n": 0.0,
+      "right_peak_a3_keeper_force_n": 0.0,
+      "right_estimated_post_contact_paid_length_m": 0.0,
+      "right_estimated_post_contact_chord_m": 0.0,
+      "right_estimated_post_contact_free_slack_m": 0.0,
+      "right_estimated_post_contact_payout_speed_m_per_s": 0.0
+    }
+  },
+  "events": {
+    "single_right_planar_a2_a3_reduction": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.6444585152681453
+      },
+      {
+        "event": "right_a3_keeper_depth_crossed",
+        "time_s": 0.6465685152681453
+      },
+      {
+        "event": "right_a3_positive_keeper_closed",
+        "time_s": 0.6485785152681454
+      },
+      {
+        "event": "right_a3_keeper_bearing_contact",
+        "time_s": 0.6485885152681453
+      },
+      {
+        "event": "right_a3_output_payout_stopped",
+        "time_s": 0.6781185152681454
+      },
+      {
+        "event": "right_candidate_capture_classified",
+        "time_s": 0.6782
+      }
+    ],
+    "nominal_sequential_dual_capture_3d": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.3
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.6468172350153057
+      },
+      {
+        "event": "left_a3_keeper_depth_crossed",
+        "time_s": 0.6489372350153058
+      },
+      {
+        "event": "left_a3_positive_keeper_closed",
+        "time_s": 0.6509372350153058
+      },
+      {
+        "event": "left_a3_keeper_bearing_contact",
+        "time_s": 0.6509472350153057
+      },
+      {
+        "event": "left_a3_output_payout_stopped",
+        "time_s": 0.6804772350153058
+      },
+      {
+        "event": "left_candidate_capture_classified",
+        "time_s": 0.6806
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.9466548012809566
+      },
+      {
+        "event": "right_a3_keeper_depth_crossed",
+        "time_s": 0.9487748012809566
+      },
+      {
+        "event": "right_a3_positive_keeper_closed",
+        "time_s": 0.9507748012809566
+      },
+      {
+        "event": "right_a3_keeper_bearing_contact",
+        "time_s": 0.9507848012809565
+      },
+      {
+        "event": "right_a3_output_payout_stopped",
+        "time_s": 0.9803148012809566
+      },
+      {
+        "event": "right_candidate_capture_classified",
+        "time_s": 0.9804
+      }
+    ],
+    "simultaneous_symmetric_dual_capture_3d": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.6472870699929937
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.6472870699929937
+      },
+      {
+        "event": "left_a3_keeper_depth_crossed",
+        "time_s": 0.6494170699929936
+      },
+      {
+        "event": "right_a3_keeper_depth_crossed",
+        "time_s": 0.6494170699929936
+      },
+      {
+        "event": "left_a3_positive_keeper_closed",
+        "time_s": 0.6514170699929936
+      },
+      {
+        "event": "right_a3_positive_keeper_closed",
+        "time_s": 0.6514170699929936
+      },
+      {
+        "event": "left_a3_keeper_bearing_contact",
+        "time_s": 0.6514270699929937
+      },
+      {
+        "event": "right_a3_keeper_bearing_contact",
+        "time_s": 0.6514270699929937
+      },
+      {
+        "event": "left_a3_output_payout_stopped",
+        "time_s": 0.6809570699929937
+      },
+      {
+        "event": "right_a3_output_payout_stopped",
+        "time_s": 0.6809570699929937
+      },
+      {
+        "event": "left_candidate_capture_classified",
+        "time_s": 0.681
+      },
+      {
+        "event": "right_candidate_capture_classified",
+        "time_s": 0.681
+      }
+    ],
+    "nominal_rotated_30deg_about_vertical": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.3
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.6468172350153062
+      },
+      {
+        "event": "left_a3_keeper_depth_crossed",
+        "time_s": 0.6489372350153062
+      },
+      {
+        "event": "left_a3_positive_keeper_closed",
+        "time_s": 0.6509372350153062
+      },
+      {
+        "event": "left_a3_keeper_bearing_contact",
+        "time_s": 0.6509472350153062
+      },
+      {
+        "event": "left_a3_output_payout_stopped",
+        "time_s": 0.6804772350153062
+      },
+      {
+        "event": "left_candidate_capture_classified",
+        "time_s": 0.6806
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.9466548012809561
+      },
+      {
+        "event": "right_a3_keeper_depth_crossed",
+        "time_s": 0.9487748012809561
+      },
+      {
+        "event": "right_a3_positive_keeper_closed",
+        "time_s": 0.9507748012809561
+      },
+      {
+        "event": "right_a3_keeper_bearing_contact",
+        "time_s": 0.9507848012809561
+      },
+      {
+        "event": "right_a3_output_payout_stopped",
+        "time_s": 0.9803148012809562
+      },
+      {
+        "event": "right_candidate_capture_classified",
+        "time_s": 0.9804
+      }
+    ],
+    "right_yaw_error_outboard_1deg": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.6477712968005003
+      },
+      {
+        "event": "right_receiver_geometry_rejected",
+        "time_s": 0.6477712968005003
+      }
+    ],
+    "left_yaw_error_outboard_1deg_mirror": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.6477712968005003
+      },
+      {
+        "event": "left_receiver_geometry_rejected",
+        "time_s": 0.6477712968005003
+      }
+    ],
+    "crosswind_positive_x_12mps": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.3
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.648634844494421
+      },
+      {
+        "event": "left_receiver_geometry_rejected",
+        "time_s": 0.648634844494421
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.9504211664117133
+      },
+      {
+        "event": "right_receiver_geometry_rejected",
+        "time_s": 0.9504211664117133
+      }
+    ],
+    "crosswind_negative_x_12mps_mirror": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "left_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.3
+      },
+      {
+        "event": "left_receiver_first_contact",
+        "time_s": 0.6506241636551752
+      },
+      {
+        "event": "left_receiver_geometry_rejected",
+        "time_s": 0.6506241636551752
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.9485098805141813
+      },
+      {
+        "event": "right_receiver_geometry_rejected",
+        "time_s": 0.9485098805141813
+      }
+    ],
+    "right_target_yawed_30deg": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.6464116941180332
+      },
+      {
+        "event": "right_receiver_geometry_rejected",
+        "time_s": 0.6464116941180332
+      }
+    ],
+    "right_keeper_disabled": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_receiver_first_contact",
+        "time_s": 0.6468374612079384
+      },
+      {
+        "event": "right_a3_keeper_depth_crossed",
+        "time_s": 0.6489674612079384
+      },
+      {
+        "event": "right_a3_projectile_left_receiver",
+        "time_s": 0.6545874612079384
+      },
+      {
+        "event": "right_bounced_or_released",
+        "time_s": 0.6546000000000001
+      }
+    ],
+    "right_tether_exhausted_at_5m": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_a1_muzzle_exit_handoff",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_stored_tether_exhausted",
+        "time_s": 0.32639999999999997
+      }
+    ],
+    "right_launcher_misfire": [
+      {
+        "event": "a5_3d_timeline_started",
+        "time_s": 0.0
+      },
+      {
+        "event": "right_muzzle_exit_not_detected",
+        "time_s": 0.0
+      }
+    ]
+  },
+  "planar_reduction": {
+    "contact_time_difference_s": 9.510702225767886e-10,
+    "contact_position_difference_m": 3.148432003996504e-08,
+    "impact_speed_difference_m_per_s": 5.743622466525267e-09,
+    "a3_capture_classification_matches": true
+  },
+  "coordinate_rotation": {
+    "final_body_position_difference_m": 2.3499193576274507e-16,
+    "right_contact_position_difference_m": 2.3716193316436377e-14,
+    "right_impact_speed_difference_m_per_s": 2.184918912462308e-13
+  },
+  "mirror": {
+    "terminal_states_match": true,
+    "contact_lateral_sum_m": 0.0,
+    "contact_height_difference_m": 0.0,
+    "contact_forward_difference_m": 0.0,
+    "impact_speed_difference_m_per_s": 0.0
+  },
+  "geometry_gate_activity": {
+    "throat_half_width_changes_outcome": true,
+    "throat_half_height_changes_outcome": true,
+    "maximum_incidence_changes_outcome": true,
+    "maximum_alignment_changes_outcome": true
+  },
+  "convergence": {
+    "right_contact_position_difference_m": 3.853835562130765e-08,
+    "peak_tension_difference_n": 2.566453893848575e-06
+  },
+  "acceptance": {
+    "approved_a2_a3_a4_and_stage08b_dependencies_are_loaded": true,
+    "planar_3d_flight_reduces_to_a2": true,
+    "planar_3d_capture_classification_matches_a3": true,
+    "nominal_independent_dual_launch_reaches_two_candidate_capture_classifications": true,
+    "i2_handoff_is_explicitly_blocked_until_a5b_continuity_closure": true,
+    "contact_snapshot_contains_actual_3d_flight_state": true,
+    "all_four_receiver_geometry_inputs_change_outcomes": true,
+    "simultaneous_symmetric_recoil_has_negligible_rotation": true,
+    "coordinate_rotation_preserves_the_3d_solution": true,
+    "left_right_out_of_plane_launch_errors_are_mirrors": true,
+    "angled_target_does_not_silently_capture": true,
+    "missing_keeper_does_not_capture": true,
+    "short_tether_detection_and_misfire_are_explicit": true,
+    "quaternions_remain_bounded": true,
+    "time_step_refinement_is_converged": true
+  }
+}
