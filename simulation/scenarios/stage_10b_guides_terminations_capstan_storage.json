@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_10b_guides_terminations_capstan_storage",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "purpose": "Add parameterized guide, termination, traction-capstan and helical low-tension storage laws; validate detailed versus reduced cable response over slack pickup, payout, capture loading and supported retrieval; then rerun the supported Stage 9B-3 motion with the bounded low-frequency termination reduction.",
+  "dependencies": {
+    "stage_10a_checkpoint": "results/stage_10a/candidate_distributed_flexible_cable_benchmarks/stage_10a_checkpoint.json",
+    "stage_10a_scenario": "scenarios/stage_10a_flexible_cable_benchmarks.json",
+    "stage_10a_model": "src/odm_sim/stage10a_flexible_cable_benchmarks.py",
+    "stage_09b3_checkpoint": "results/stage_09b3/candidate_changed_yoke_supported_motion_3d/stage_09b3_checkpoint.json",
+    "stage_09b3_scenario": "scenarios/stage_09b3_changed_geometry_motion_3d.json"
+  },
+  "sources": [
+    {
+      "id": "mit_capstan_equation",
+      "url": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/ecfd249c704b44d30b7d2bb3714a7756_MIT2_007s09_lec18.pdf",
+      "use": "static capstan traction ratio"
+    },
+    {
+      "id": "mit_dynamic_capstan",
+      "url": "https://ocw.mit.edu/courses/2-141-modeling-and-simulation-of-dynamic-systems-fall-2006/09bbd00ad1a816a401f166e35fbaf231_capstan_amplifie.pdf",
+      "use": "capstan torque and power flow"
+    },
+    {
+      "id": "nist_wire_rope_fleet_angle",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-9d76bc4a2e226b20a3ed34bbe854235b/pdf/GOVPUB-C13-9d76bc4a2e226b20a3ed34bbe854235b.pdf",
+      "use": "fleet-angle definition and 1.5 degree good-practice screen"
+    }
+  ],
+  "route": {
+    "guide_wrap_angle_deg": 45.0,
+    "guide_friction_coefficient": 0.02,
+    "guide_pitch_radius_m": 0.040,
+    "guide_groove_keeper_present": true
+  },
+  "termination": {
+    "axial_stiffness_n_per_m": 1000000.0,
+    "axial_damping_n_s_per_m": 300.0,
+    "reference_paid_length_m": 2.90,
+    "maximum_development_extension_m": 0.005,
+    "note": "Provisional bounded compliance pending termination coupon tests."
+  },
+  "capstan": {
+    "effective_radius_m": 0.030,
+    "loaded_wraps_turn": 6.0,
+    "friction_coefficient": 0.12,
+    "tail_tension_n": 40.0,
+    "nominal_high_tension_n": 804.5,
+    "development_high_tension_n": 2422.81,
+    "line_speed_m_per_s": 0.20
+  },
+  "storage": {
+    "core_radius_m": 0.020,
+    "flange_radius_m": 0.070,
+    "usable_width_m": 0.080,
+    "cable_diameter_m": 0.005,
+    "helical_pitch_factor": 1.10,
+    "stored_length_m": 25.0,
+    "lead_distance_m": 3.0,
+    "spool_inertia_kg_m2": 0.010,
+    "launch_payout_speed_m_per_s": 20.0,
+    "launch_payout_length_m": 8.0,
+    "tail_tension_n": 40.0
+  },
+  "distributed_comparison": {
+    "length_m": 2.0,
+    "mesh_segments": 32,
+    "slack_m": 0.001,
+    "drive_speed_m_per_s": 0.50,
+    "post_taut_extension_m": 0.001,
+    "hold_wave_transits": 12.0,
+    "courant_fraction": 0.05,
+    "modal_frequencies_hz": [0.5, 2.0, 5.0, 10.0, 25.0],
+    "impedance_mesh_segments": [16, 32, 64, 128]
+  },
+  "sensitivity_cases": {
+    "dry_nominal": {"capstan_mu": 0.12, "guide_mu": 0.02, "termination_stiffness_scale": 1.0},
+    "low_capstan_friction": {"capstan_mu": 0.08, "guide_mu": 0.02, "termination_stiffness_scale": 1.0},
+    "high_capstan_friction": {"capstan_mu": 0.16, "guide_mu": 0.02, "termination_stiffness_scale": 1.0},
+    "guide_contamination": {"capstan_mu": 0.12, "guide_mu": 0.08, "termination_stiffness_scale": 1.0},
+    "soft_termination": {"capstan_mu": 0.12, "guide_mu": 0.02, "termination_stiffness_scale": 0.5},
+    "stiff_termination": {"capstan_mu": 0.12, "guide_mu": 0.02, "termination_stiffness_scale": 2.0}
+  },
+  "development_gates": {
+    "maximum_capstan_equation_relative_error": 1e-12,
+    "minimum_nominal_capstan_traction_margin": 2.0,
+    "maximum_guide_force_residual_n": 1e-9,
+    "minimum_guide_diameter_to_cable_diameter": 10.0,
+    "maximum_fleet_angle_deg": 1.5,
+    "maximum_helical_vs_reduced_capacity_relative_error": 0.01,
+    "maximum_storage_radius_difference_m": 0.005,
+    "maximum_termination_extension_m": 0.005,
+    "maximum_finest_impedance_relative_error": 0.003,
+    "maximum_10hz_reduced_impedance_relative_error": 0.003,
+    "maximum_slack_pickup_final_mean_tension_relative_error": 0.10,
+    "maximum_slack_pickup_energy_relative_residual": 0.005,
+    "maximum_moving_peak_tension_change_fraction": 0.25,
+    "maximum_moving_peak_current_change_fraction": 0.35,
+    "maximum_moving_height_overshoot_m": 0.075,
+    "required_sensitivity_case_count": 6
+  },
+  "forbidden": [
+    "allowing the low-tension storage spool to carry the high-side human load",
+    "using storage-layer radius as the loaded drive radius",
+    "silently assuming capstan stick when the exponential traction inequality fails",
+    "prescribing body position in the supported moving comparison",
+    "treating guide, termination or friction inputs as measured",
+    "hardware prediction, support release or human-safety conclusion"
+  ],
+  "not_modeled": [
+    "measured rope-capstan friction maps over water, dirt, temperature and wear",
+    "measured termination hysteresis, creep, cyclic degradation and rupture",
+    "guide bearing dynamics, groove escape, keeper deformation and rope wear",
+    "cross-layer crushing, random winding, fouling and level-wind actuator faults",
+    "full distributed cable states inside the 26-state Stage 9B-3 body integrator",
+    "launch-to-capture-to-retrieval continuity; this remains for Stage 12A"
+  ]
+}

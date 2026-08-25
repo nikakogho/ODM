@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "STAGE_10B_GUIDES_TERMINATIONS_CAPSTAN_STORAGE_PASSED",
+  "acceptance_evaluated": true,
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "distributed_mass_inside_26_state_integrator": false,
+  "provenance": {
+    "scenario_sha256": "876ae19a2cdb7b7f5622972263179a27aede46e7385dd49c131d00f8937d861a",
+    "model_sha256": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "input_stage10a_checkpoint_sha256": "1499f4ae702a7cca9438d41d97bb16fb8a25a31671e58ea3b7a3f2e5491e93de",
+    "input_stage10a_integrity_sha256": "79d313e1ef43e15e2852e339b3a95d253a41e263d46098cf8d3856031b84ba7d",
+    "input_stage09b3_checkpoint_sha256": "4d1c3f170e0035e488a22da9c42b610ff84cc552d7833f6fa7ff0670ecb50c39",
+    "input_stage09b3_integrity_sha256": "936cf792b1aec8fe97094ef93bc3604992a3e11d9d894e15e946e4d5fc33d943"
+  },
+  "boundary_summary": {
+    "nominal_capstan_traction_margin": 4.583907997468727,
+    "storage_capacity_m": 39.592493930743004,
+    "fleet_angle_deg": 0.7638984609299951,
+    "termination_effective_stiffness_n_per_m": 462962.96296296304,
+    "moving_peak_tension_n": 803.2420445147806,
+    "moving_peak_current_a": 24.242784524969245
+  },
+  "acceptance": {
+    "stage10a_and_stage09b3_dependencies_are_fresh_and_passed": true,
+    "capstan_ratio_torque_and_power_match_closed_form": true,
+    "nominal_capstan_sticks_with_declared_margin": true,
+    "low_friction_development_case_is_not_silently_accepted": true,
+    "guide_capstan_law_and_support_reaction_close": true,
+    "guide_keeper_and_bend_diameter_screens_pass": true,
+    "termination_series_compliance_closes_and_stays_bounded": true,
+    "helical_storage_and_reduced_capacity_agree": true,
+    "storage_capacity_fleet_angle_and_energy_ledger_close": true,
+    "storage_remains_low_tension_and_separate_from_loaded_radius": true,
+    "distributed_dynamic_stiffness_refines_to_continuum": true,
+    "low_frequency_reduced_impedance_is_bounded_at_10hz": true,
+    "unilateral_slack_pickup_converges_to_reduced_final_tension": true,
+    "slack_pickup_work_energy_dissipation_ledger_closes": true,
+    "supported_moving_reintegration_completes_without_release_or_ground": true,
+    "supported_moving_reintegration_changes_remain_inside_declared_gates": true,
+    "all_six_friction_guide_and_termination_sensitivities_are_finite": true,
+    "stage10b_remains_nonpredictive_and_preserves_explicit_reduction_boundary": true
+  },
+  "not_modeled": [
+    "measured rope-capstan friction maps over water, dirt, temperature and wear",
+    "measured termination hysteresis, creep, cyclic degradation and rupture",
+    "guide bearing dynamics, groove escape, keeper deformation and rope wear",
+    "cross-layer crushing, random winding, fouling and level-wind actuator faults",
+    "full distributed cable states inside the 26-state Stage 9B-3 body integrator",
+    "launch-to-capture-to-retrieval continuity; this remains for Stage 12A"
+  ],
+  "integrity_sha256": "f24d339571f821a959e76b1470e02315552d4d9c4b62f18750733600be0fc28c"
+}

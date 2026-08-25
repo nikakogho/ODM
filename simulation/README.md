@@ -159,6 +159,19 @@ python simulation/scripts/run_stage_10a.py
 python -m unittest simulation.tests.test_stage10a_flexible_cable_benchmarks -v
 ```
 
+## Run Stage 10B guide, termination, capstan and storage campaign
+
+```powershell
+python simulation/scripts/run_stage_10b.py
+python -m unittest simulation.tests.test_stage10b_guides_terminations_capstan_storage -v
+```
+
+This verifies the selected loaded-capstan/low-tension-storage topology,
+distributed dynamic impedance and slack pickup, then compares a validated
+low-frequency series reduction in the supported Stage 9B-3 motion. It does not
+put distributed cable nodes in the moving 26-state integrator and does not
+authorize hardware motion or human use.
+
 This reconstructs the old pre-ascent pose with the physical Stage 9B-2 cable
 eyes and yoke mass distribution, performs a supported zero-command settle, and
 repeats the bounded motion, convergence, fault and sensitivity campaigns. The
@@ -196,5 +209,7 @@ Results are written beneath `simulation/results/stage_01/<run-id>/`,
 `simulation/results/stage_08a/<run-id>/`, or
 `simulation/results/integration_i2/<run-id>/`, or
 `simulation/results/stage_09b3/<run-id>/`, or
-`simulation/results/stage_09b2/<run-id>/`. Each run records the scenario hash,
+`simulation/results/stage_09b2/<run-id>/`, or
+`simulation/results/stage_10a/<run-id>/`, or
+`simulation/results/stage_10b/<run-id>/`. Each run records the scenario hash,
 code hashes, solver settings, platform, and complete time histories.

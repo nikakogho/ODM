@@ -190,3 +190,12 @@ damping and bending rigidity remain provisional until coupon measurements. The
 kernel is tension-only, mass-distributed and numerically converged; it has not
 yet been routed through guides, terminations or capstan/storage contact and has
 not yet replaced the Stage 9B-3 moving-line law. See `docs/stage-10a.md`.
+
+Stage 10B now passes the guide, termination, traction-capstan and storage-drum
+gate. The loaded constant-radius capstan is explicitly separate from the
+40 N-tail helical storage spool. Eighteen model gates, 35 focused tests and all
+450 repository tests pass. The reduced moving comparison reaches 0.4970 m with
+803.2 N peak line tension and 24.24 A peak phase current while retaining wall
+support and both receivers. All cable, friction, termination, guide and spool
+values remain provisional unbought inputs. Full distributed cable states are
+not yet inside the moving 26-state integrator. See `docs/stage-10b.md`.

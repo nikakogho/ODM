@@ -180,7 +180,7 @@ reductions converge, while 3D action/reaction, rotation, translation, energy,
 mass and unilateral-slack checks close. The properties remain provisional and
 the kernel is not yet substituted into Stage 9B-3. See `docs/stage-10a.md`.
 
-### Stage 10B — guides, terminations and capstan/drum interaction
+### Stage 10B — guides, terminations and capstan/drum interaction (passed)
 
 Add the selected guide path, guide contact/friction, termination compliance and
 the traction-capstan/storage interface. Use high-resolution helical winding
@@ -189,6 +189,15 @@ quantities that matter to the full event.
 
 Stage 10 passes only when the reduced/high-fidelity difference is converged and
 explained over slack pickup, launch, capture and loaded retrieval cases.
+
+**Result:** 18/18 development gates, 35/35 focused tests and the 450/450 full
+regression pass. A constant-radius loaded capstan is separated from the
+low-tension helical storage spool; guide reactions, termination compliance,
+fleet angle, capacity, payout energy, distributed impedance, unilateral slack
+pickup and the supported-motion reduction are checked. The detailed slack
+model exposes a 637.7 N wave peak that a quasistatic final value would miss.
+The moving 26-state model still uses the accepted low-frequency reduction, not
+distributed nodes. See `docs/stage-10b.md`.
 
 ### Stage 11A — environment, structure and contacts
 
@@ -240,12 +249,9 @@ At every stage, preserve and extend:
   renderer-to-physics feedback;
 - a red-team review before sealing each major integration checkpoint.
 
-## Immediate next gate after Stage 10A
+## Immediate next gate after Stage 10B
 
-Proceed to Stage 10B under the user's instruction to complete all of Stage 10.
-Add guide reactions/friction, termination compliance, capstan traction and
-storage-drum winding. Validate detailed versus reduced behavior over slack
-pickup, launch payout, capture loading and supported retrieval before replacing
-the present massless `EA/L` cable in the moving Stage 9B-3 boundary. Exact body,
-harness, yoke and connector inputs remain replaceable. Track A6 attachment
-refinement continues in parallel and must join before Stage 11 fault campaigns.
+Complete Stage A6 target/contact/retention uncertainty and seal its output for
+Stage 11. Then add environment, wall/chassis compliance and contacts in 11A,
+followed by the sensing/controller/full fault campaign in 11B. Exact body,
+harness, yoke, connector, cable and target inputs remain replaceable.
