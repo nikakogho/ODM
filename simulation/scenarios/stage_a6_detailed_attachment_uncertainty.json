@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_a6_detailed_attachment_target_uncertainty",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "dependencies": {
+    "a5b_scenario": "scenarios/anchor_a5b_continuous_capture_proof_3d.json",
+    "a5b_model": "src/odm_sim/anchor_a5b_continuous_capture_3d.py",
+    "a5b_summary": "results/anchor_a5b/candidate_continuous_capture_proof_3d/summary.json",
+    "a5b_snapshot": "results/anchor_a5b/candidate_continuous_capture_proof_3d/i2_initial_snapshot.json",
+    "a5b_nominal_history": "results/anchor_a5b/candidate_continuous_capture_proof_3d/nominal_supported_dual_time_history.json"
+  },
+  "imported_nominal_contact": {
+    "lateral_offset_m": 0.0003692012999029215,
+    "vertical_offset_m": 0.023664172402855677,
+    "axis_misalignment_deg": 14.959530373696909,
+    "incidence_deg": 9.538667587885797,
+    "normal_approach_speed_m_per_s": 11.120926619730172,
+    "projectile_mass_kg": 0.45,
+    "a5b_peak_contact_n": 1839.2821755006335,
+    "a5b_peak_keeper_n": 1201.2998663323194,
+    "a5b_proof_tension_n": 300.0
+  },
+  "candidate_target": {
+    "projectile_head_radius_m": 0.035,
+    "throat_half_width_m": 0.075,
+    "throat_half_height_m": 0.075,
+    "maximum_axis_misalignment_deg": 20.0,
+    "maximum_incidence_deg": 20.0,
+    "minimum_normal_approach_speed_m_per_s": 6.0,
+    "maximum_normal_approach_speed_m_per_s": 16.0,
+    "marginal_clearance_m": 0.003,
+    "marginal_angle_margin_deg": 2.0,
+    "marginal_speed_margin_m_per_s": 0.5,
+    "pocket_depth_m": 0.050,
+    "contact_hertz_coefficient_n_per_m_3_over_2": 8000000.0,
+    "contact_damping_n_s_per_m_5_over_2": 30000.0,
+    "impact_force_screen_n": 6000.0,
+    "maximum_total_penetration_m": 0.030
+  },
+  "wall_layers": [
+    {"name": "replaceable_liner", "hertz_coefficient_n_per_m_3_over_2": 12000000.0, "energy_screen_j": 18.0, "maximum_deflection_m": 0.020},
+    {"name": "receiver_frame", "hertz_coefficient_n_per_m_3_over_2": 50000000.0, "energy_screen_j": 60.0, "maximum_deflection_m": 0.008},
+    {"name": "wall_finish", "hertz_coefficient_n_per_m_3_over_2": 15000000.0, "energy_screen_j": 14.0, "maximum_deflection_m": 0.015},
+    {"name": "wall_substrate_proxy", "hertz_coefficient_n_per_m_3_over_2": 70000000.0, "energy_screen_j": 100.0, "maximum_deflection_m": 0.008}
+  ],
+  "keeper_and_retention": {
+    "close_delay_s": 0.002,
+    "actuation_response_s": 0.0005,
+    "capture_grace_after_separation_s": 0.00025,
+    "stiffness_n_per_m": 200000.0,
+    "capacity_n": 4000.0,
+    "development_pull_load_n": 2422.81,
+    "required_development_capacity_factor": 1.4,
+    "demand_scale_from_a5b": 1.0,
+    "retention_dynamic_factor": 1.2,
+    "reference_cycles": 10000,
+    "capacity_loss_at_reference_cycles_fraction": 0.08,
+    "maximum_proof_deflection_m": 0.005
+  },
+  "uncertainty_campaign": {
+    "grid_lateral_offsets_m": [-0.045, -0.035, -0.025, -0.015, 0.0, 0.015, 0.025, 0.035, 0.045],
+    "grid_vertical_offsets_m": [-0.045, -0.035, -0.025, -0.015, 0.0, 0.015, 0.025, 0.035, 0.045],
+    "grid_axis_misalignments_deg": [0.0, 8.0, 14.0, 18.0, 20.0, 22.0, 28.0],
+    "grid_speeds_m_per_s": [5.5, 8.0, 11.120926619730172, 15.5, 17.0],
+    "halton_samples": 4096,
+    "halton_bounds": {
+      "lateral_offset_m": [-0.05, 0.05],
+      "vertical_offset_m": [-0.05, 0.05],
+      "axis_misalignment_deg": [5.0, 27.0],
+      "incidence_deg": [3.0, 23.0],
+      "normal_speed_m_per_s": [5.0, 18.0],
+      "keeper_delay_scale": [0.75, 2.5]
+    }
+  },
+  "solver": {
+    "contact_time_step_s": 0.000002,
+    "contact_refined_time_step_s": 0.000001,
+    "maximum_contact_duration_s": 0.030
+  },
+  "cases": {
+    "nominal_a5b_geometry": {},
+    "left_mirror_nominal": {"lateral_offset_m": -0.0003692012999029215},
+    "near_left_lip_marginal": {"lateral_offset_m": -0.039},
+    "outside_right_lip": {"lateral_offset_m": 0.041},
+    "alignment_outside_gate": {"axis_misalignment_deg": 22.0},
+    "incidence_outside_gate": {"incidence_deg": 22.0},
+    "below_speed_gate": {"normal_approach_speed_m_per_s": 5.5},
+    "above_speed_gate": {"normal_approach_speed_m_per_s": 17.0},
+    "slow_keeper_bounce": {"keeper_close_delay_s": 0.020},
+    "weak_keeper_pullout": {"keeper_capacity_n": 900.0},
+    "high_energy_damage_screen": {"normal_approach_speed_m_per_s": 20.0, "maximum_speed_override": true},
+    "soft_wall_damage_screen": {"wall_stiffness_scale": 0.05},
+    "stiff_wall_peak_force": {"wall_stiffness_scale": 5.0}
+  },
+  "acceptance_gates": {
+    "maximum_contact_energy_relative_residual": 0.0005,
+    "maximum_contact_momentum_relative_residual": 0.0005,
+    "maximum_refined_peak_force_change_fraction": 0.001,
+    "maximum_refined_penetration_change_fraction": 0.001,
+    "maximum_reduced_speed_sweep_peak_force_error_fraction": 0.06,
+    "maximum_reduced_speed_sweep_contact_time_error_fraction": 0.06,
+    "minimum_uncertainty_classification_count": 4,
+    "minimum_successful_uncertainty_samples": 1,
+    "required_material_sensitivity_cases": 27,
+    "maximum_mirror_scalar_error": 1e-12
+  },
+  "sources": [
+    {"title": "NASA Contact Dynamics Predictions Utilizing a Soft-Sphere Discrete Element Method", "url": "https://ntrs.nasa.gov/api/citations/20240005733/downloads/Contact_Dynamics%20Predictions.pdf?attachment=true", "use": "parameterized Hertz-style force from penetration, exponent, velocity and damping"},
+    {"title": "MIT Precision Machine Design contact mechanics notes", "url": "https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/962f560f763715a81e775af536b5e3f8_constraint_lecture_part_I.pdf", "use": "Hertz contact as the elastic reference law"},
+    {"title": "NIST Uncertainty in Finite Element Modeling and Failure Analysis", "url": "https://www.nist.gov/publications/uncertainty-finite-element-modeling-and-failure-analysis-metrology-based-approach", "use": "uncertain material inputs must not be presented as deterministic structural truth"},
+    {"title": "NIST Metrologies for Non-linear Materials in Impact Mitigation", "url": "https://www.nist.gov/programs-projects/metrologies-non-linear-materials-impact-mitigation", "use": "dynamic material parameters require measurement and model updating"}
+  ],
+  "not_modeled": [
+    "selected_wall_or_receiver_material_constitutive_curves",
+    "mesh_resolved_stress_fracture_delamination_or_fastener_failure",
+    "measured_contact_damping_restitution_or_rate_temperature_dependence",
+    "surface_roughness_wear_contamination_water_or_corrosion",
+    "continuous_flight_contact_retrieval_timeline",
+    "hardware_certification_or_human_safety_prediction"
+  ]
+}

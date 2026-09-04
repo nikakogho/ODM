@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "STAGE_A6_DETAILED_ATTACHMENT_UNCERTAINTY_PASSED",
+  "acceptance_evaluated": true,
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "continuous_timeline_advanced": false,
+  "provenance": {
+    "scenario_sha256": "0f895345849d9c8119cb96398cf4f17ffc1a8f50110308d4f6ff80548e0ab830",
+    "model_sha256": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+    "a5b_scenario_sha256": "3250870aae9df80fb48ccb44ac74ee229844bd1c2aa834d3adb37088003c5401",
+    "a5b_model_sha256": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+    "a5b_summary_sha256": "1ecbaacecdefbd3c70ccc634d7f1fc1a602f4dc96aaceede4135f250539347d2",
+    "a5b_snapshot_sha256": "a11c95308b561964abe3518f43e4fc629f42d74f70b3045d0387d10cd13b5b0f",
+    "a5b_nominal_history_sha256": "e4b05f74189e5a166b3fa8dd43d577b566f93bdb005f308f464e6e90f772cc6a",
+    "a5b_snapshot_integrity_sha256": "9e3d3e984ce7552752fe380a30c819519b5e82669c20a1d4f25be7e91bb51edc"
+  },
+  "boundary_summary": {
+    "nominal_classification": "CAPTURED_RETAINED",
+    "nominal_peak_force_n": 3612.3104464743756,
+    "nominal_peak_penetration_m": 0.01718481493454985,
+    "nominal_contact_duration_s": 0.004863999999999997,
+    "nominal_keeper_development_capacity_factor": 1.5188974785476368,
+    "halton_retained_fraction": 0.256103515625
+  },
+  "acceptance": {
+    "a5b_dependency_hashes_integrity_and_boundary_are_fresh": true,
+    "stage_a6_remains_simulation_only_without_advancing_or_releasing_support": true,
+    "series_hertz_layer_force_identity_closes": true,
+    "elastic_zero_damping_reference_returns_energy": true,
+    "nominal_contact_energy_and_momentum_ledgers_close": true,
+    "contact_timestep_refinement_is_bounded": true,
+    "hertz_speed_scaling_reduction_is_bounded_against_detailed_sweep": true,
+    "nominal_a5b_geometry_is_captured_retained_and_screened": true,
+    "geometry_speed_and_marginal_boundaries_are_explicit": true,
+    "late_keeper_produces_bounce_not_false_capture": true,
+    "weak_keeper_produces_pullout_not_false_retention": true,
+    "high_energy_and_soft_wall_damage_screens_trip": true,
+    "stiff_wall_response_increases_peak_force": true,
+    "keeper_cycle_degradation_and_development_factor_are_explicit": true,
+    "operational_proof_deflection_is_bounded_without_structural_proof_claim": true,
+    "grid_and_halton_campaigns_expose_multiple_failure_regions": true,
+    "all_27_material_rate_sensitivities_are_finite": true,
+    "left_right_mirror_preserves_all_scalar_contact_results": true,
+    "damage_outputs_remain_provisional_proxies_not_structural_validation": true
+  },
+  "not_modeled": [
+    "selected_wall_or_receiver_material_constitutive_curves",
+    "mesh_resolved_stress_fracture_delamination_or_fastener_failure",
+    "measured_contact_damping_restitution_or_rate_temperature_dependence",
+    "surface_roughness_wear_contamination_water_or_corrosion",
+    "continuous_flight_contact_retrieval_timeline",
+    "hardware_certification_or_human_safety_prediction"
+  ],
+  "integrity_sha256": "c5033d43198861d268524e51c09ae21401fd0ac035ca323657fc02a1a930b3da"
+}

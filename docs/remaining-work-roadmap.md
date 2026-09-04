@@ -156,7 +156,7 @@ angular speed rises from 0.00360 to 0.00843 rad/s relative to the stale virtual
 connector comparison, confirming that the old motion was not reusable. See
 `docs/stage-09b3.md`.
 
-### Stage A6 — detailed attachment and target uncertainty, in parallel
+### Stage A6 — detailed attachment and target uncertainty, in parallel (passed)
 
 Replace the reduced receiver constraint with candidate-specific geometry and
 rate-dependent contact/material behavior. Model aim and wall-layer uncertainty,
@@ -166,6 +166,15 @@ and Stage 9 harness interface are independently valid.
 
 It must join the main timeline before Stage 11 fault campaigns; Stage 12 may
 not start with a teleport or reset between launch, attachment and retraction.
+
+**Result:** the field-exact A5B nominal contact is evaluated against an editable
+target, nonlinear Hertz/damping contact, five-component series wall response,
+keeper timing, pull retention and a provisional 10,000-cycle degradation rule.
+All 19 gates, 36 focused tests and the 486/486 repository regression pass.
+Thirteen named cases, 2,835 grid cases, 4,096 Halton samples, 27 material/rate
+cases and seven detailed speed benchmarks expose six outcome classes. The
+25.61% retained fraction is coverage of an artificial uncertainty box, not a
+success probability. See `docs/stage-a6.md`.
 
 ### Stage 10A — flexible-cable benchmark (passed)
 

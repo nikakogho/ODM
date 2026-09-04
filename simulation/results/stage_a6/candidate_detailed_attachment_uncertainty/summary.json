@@ -1,0 +1,4180 @@
+{
+  "scenario_id": "stage_a6_detailed_attachment_target_uncertainty",
+  "run_id": "candidate_detailed_attachment_uncertainty",
+  "generated_utc": "2026-08-25T15:20:42.282312+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_a6_detailed_attachment_uncertainty.json",
+  "scenario_sha256": "0f895345849d9c8119cb96398cf4f17ffc1a8f50110308d4f6ff80548e0ab830",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage_a6_detailed_attachment_uncertainty.py",
+  "model_sha256": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+  "dependencies": {
+    "a5b_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\anchor_a5b_continuous_capture_proof_3d.json",
+      "sha256": "3250870aae9df80fb48ccb44ac74ee229844bd1c2aa834d3adb37088003c5401"
+    },
+    "a5b_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\anchor_a5b_continuous_capture_3d.py",
+      "sha256": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95"
+    },
+    "a5b_summary": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a5b\\candidate_continuous_capture_proof_3d\\summary.json",
+      "sha256": "1ecbaacecdefbd3c70ccc634d7f1fc1a602f4dc96aaceede4135f250539347d2"
+    },
+    "a5b_snapshot": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a5b\\candidate_continuous_capture_proof_3d\\i2_initial_snapshot.json",
+      "sha256": "a11c95308b561964abe3518f43e4fc629f42d74f70b3045d0387d10cd13b5b0f"
+    },
+    "a5b_nominal_history": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\anchor_a5b\\candidate_continuous_capture_proof_3d\\nominal_supported_dual_time_history.json",
+      "sha256": "e4b05f74189e5a166b3fa8dd43d577b566f93bdb005f308f464e6e90f772cc6a"
+    }
+  },
+  "sources": [
+    {
+      "title": "NASA Contact Dynamics Predictions Utilizing a Soft-Sphere Discrete Element Method",
+      "url": "https://ntrs.nasa.gov/api/citations/20240005733/downloads/Contact_Dynamics%20Predictions.pdf?attachment=true",
+      "use": "parameterized Hertz-style force from penetration, exponent, velocity and damping"
+    },
+    {
+      "title": "MIT Precision Machine Design contact mechanics notes",
+      "url": "https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/962f560f763715a81e775af536b5e3f8_constraint_lecture_part_I.pdf",
+      "use": "Hertz contact as the elastic reference law"
+    },
+    {
+      "title": "NIST Uncertainty in Finite Element Modeling and Failure Analysis",
+      "url": "https://www.nist.gov/publications/uncertainty-finite-element-modeling-and-failure-analysis-metrology-based-approach",
+      "use": "uncertain material inputs must not be presented as deterministic structural truth"
+    },
+    {
+      "title": "NIST Metrologies for Non-linear Materials in Impact Mitigation",
+      "url": "https://www.nist.gov/programs-projects/metrologies-non-linear-materials-impact-mitigation",
+      "use": "dynamic material parameters require measurement and model updating"
+    }
+  ],
+  "scenario": {
+    "schema_version": 1,
+    "scenario_id": "stage_a6_detailed_attachment_target_uncertainty",
+    "hardware_predictive": false,
+    "motion_authorized": false,
+    "support_release_authorized": false,
+    "dependencies": {
+      "a5b_scenario": "scenarios/anchor_a5b_continuous_capture_proof_3d.json",
+      "a5b_model": "src/odm_sim/anchor_a5b_continuous_capture_3d.py",
+      "a5b_summary": "results/anchor_a5b/candidate_continuous_capture_proof_3d/summary.json",
+      "a5b_snapshot": "results/anchor_a5b/candidate_continuous_capture_proof_3d/i2_initial_snapshot.json",
+      "a5b_nominal_history": "results/anchor_a5b/candidate_continuous_capture_proof_3d/nominal_supported_dual_time_history.json"
+    },
+    "imported_nominal_contact": {
+      "lateral_offset_m": 0.0003692012999029215,
+      "vertical_offset_m": 0.023664172402855677,
+      "axis_misalignment_deg": 14.959530373696909,
+      "incidence_deg": 9.538667587885797,
+      "normal_approach_speed_m_per_s": 11.120926619730172,
+      "projectile_mass_kg": 0.45,
+      "a5b_peak_contact_n": 1839.2821755006335,
+      "a5b_peak_keeper_n": 1201.2998663323194,
+      "a5b_proof_tension_n": 300.0
+    },
+    "candidate_target": {
+      "projectile_head_radius_m": 0.035,
+      "throat_half_width_m": 0.075,
+      "throat_half_height_m": 0.075,
+      "maximum_axis_misalignment_deg": 20.0,
+      "maximum_incidence_deg": 20.0,
+      "minimum_normal_approach_speed_m_per_s": 6.0,
+      "maximum_normal_approach_speed_m_per_s": 16.0,
+      "marginal_clearance_m": 0.003,
+      "marginal_angle_margin_deg": 2.0,
+      "marginal_speed_margin_m_per_s": 0.5,
+      "pocket_depth_m": 0.05,
+      "contact_hertz_coefficient_n_per_m_3_over_2": 8000000.0,
+      "contact_damping_n_s_per_m_5_over_2": 30000.0,
+      "impact_force_screen_n": 6000.0,
+      "maximum_total_penetration_m": 0.03
+    },
+    "wall_layers": [
+      {
+        "name": "replaceable_liner",
+        "hertz_coefficient_n_per_m_3_over_2": 12000000.0,
+        "energy_screen_j": 18.0,
+        "maximum_deflection_m": 0.02
+      },
+      {
+        "name": "receiver_frame",
+        "hertz_coefficient_n_per_m_3_over_2": 50000000.0,
+        "energy_screen_j": 60.0,
+        "maximum_deflection_m": 0.008
+      },
+      {
+        "name": "wall_finish",
+        "hertz_coefficient_n_per_m_3_over_2": 15000000.0,
+        "energy_screen_j": 14.0,
+        "maximum_deflection_m": 0.015
+      },
+      {
+        "name": "wall_substrate_proxy",
+        "hertz_coefficient_n_per_m_3_over_2": 70000000.0,
+        "energy_screen_j": 100.0,
+        "maximum_deflection_m": 0.008
+      }
+    ],
+    "keeper_and_retention": {
+      "close_delay_s": 0.002,
+      "actuation_response_s": 0.0005,
+      "capture_grace_after_separation_s": 0.00025,
+      "stiffness_n_per_m": 200000.0,
+      "capacity_n": 4000.0,
+      "development_pull_load_n": 2422.81,
+      "required_development_capacity_factor": 1.4,
+      "demand_scale_from_a5b": 1.0,
+      "retention_dynamic_factor": 1.2,
+      "reference_cycles": 10000,
+      "capacity_loss_at_reference_cycles_fraction": 0.08,
+      "maximum_proof_deflection_m": 0.005
+    },
+    "uncertainty_campaign": {
+      "grid_lateral_offsets_m": [
+        -0.045,
+        -0.035,
+        -0.025,
+        -0.015,
+        0.0,
+        0.015,
+        0.025,
+        0.035,
+        0.045
+      ],
+      "grid_vertical_offsets_m": [
+        -0.045,
+        -0.035,
+        -0.025,
+        -0.015,
+        0.0,
+        0.015,
+        0.025,
+        0.035,
+        0.045
+      ],
+      "grid_axis_misalignments_deg": [
+        0.0,
+        8.0,
+        14.0,
+        18.0,
+        20.0,
+        22.0,
+        28.0
+      ],
+      "grid_speeds_m_per_s": [
+        5.5,
+        8.0,
+        11.120926619730172,
+        15.5,
+        17.0
+      ],
+      "halton_samples": 4096,
+      "halton_bounds": {
+        "lateral_offset_m": [
+          -0.05,
+          0.05
+        ],
+        "vertical_offset_m": [
+          -0.05,
+          0.05
+        ],
+        "axis_misalignment_deg": [
+          5.0,
+          27.0
+        ],
+        "incidence_deg": [
+          3.0,
+          23.0
+        ],
+        "normal_speed_m_per_s": [
+          5.0,
+          18.0
+        ],
+        "keeper_delay_scale": [
+          0.75,
+          2.5
+        ]
+      }
+    },
+    "solver": {
+      "contact_time_step_s": 2e-06,
+      "contact_refined_time_step_s": 1e-06,
+      "maximum_contact_duration_s": 0.03
+    },
+    "cases": {
+      "nominal_a5b_geometry": {},
+      "left_mirror_nominal": {
+        "lateral_offset_m": -0.0003692012999029215
+      },
+      "near_left_lip_marginal": {
+        "lateral_offset_m": -0.039
+      },
+      "outside_right_lip": {
+        "lateral_offset_m": 0.041
+      },
+      "alignment_outside_gate": {
+        "axis_misalignment_deg": 22.0
+      },
+      "incidence_outside_gate": {
+        "incidence_deg": 22.0
+      },
+      "below_speed_gate": {
+        "normal_approach_speed_m_per_s": 5.5
+      },
+      "above_speed_gate": {
+        "normal_approach_speed_m_per_s": 17.0
+      },
+      "slow_keeper_bounce": {
+        "keeper_close_delay_s": 0.02
+      },
+      "weak_keeper_pullout": {
+        "keeper_capacity_n": 900.0
+      },
+      "high_energy_damage_screen": {
+        "normal_approach_speed_m_per_s": 20.0,
+        "maximum_speed_override": true
+      },
+      "soft_wall_damage_screen": {
+        "wall_stiffness_scale": 0.05
+      },
+      "stiff_wall_peak_force": {
+        "wall_stiffness_scale": 5.0
+      }
+    },
+    "acceptance_gates": {
+      "maximum_contact_energy_relative_residual": 0.0005,
+      "maximum_contact_momentum_relative_residual": 0.0005,
+      "maximum_refined_peak_force_change_fraction": 0.001,
+      "maximum_refined_penetration_change_fraction": 0.001,
+      "maximum_reduced_speed_sweep_peak_force_error_fraction": 0.06,
+      "maximum_reduced_speed_sweep_contact_time_error_fraction": 0.06,
+      "minimum_uncertainty_classification_count": 4,
+      "minimum_successful_uncertainty_samples": 1,
+      "required_material_sensitivity_cases": 27,
+      "maximum_mirror_scalar_error": 1e-12
+    },
+    "sources": [
+      {
+        "title": "NASA Contact Dynamics Predictions Utilizing a Soft-Sphere Discrete Element Method",
+        "url": "https://ntrs.nasa.gov/api/citations/20240005733/downloads/Contact_Dynamics%20Predictions.pdf?attachment=true",
+        "use": "parameterized Hertz-style force from penetration, exponent, velocity and damping"
+      },
+      {
+        "title": "MIT Precision Machine Design contact mechanics notes",
+        "url": "https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/962f560f763715a81e775af536b5e3f8_constraint_lecture_part_I.pdf",
+        "use": "Hertz contact as the elastic reference law"
+      },
+      {
+        "title": "NIST Uncertainty in Finite Element Modeling and Failure Analysis",
+        "url": "https://www.nist.gov/publications/uncertainty-finite-element-modeling-and-failure-analysis-metrology-based-approach",
+        "use": "uncertain material inputs must not be presented as deterministic structural truth"
+      },
+      {
+        "title": "NIST Metrologies for Non-linear Materials in Impact Mitigation",
+        "url": "https://www.nist.gov/programs-projects/metrologies-non-linear-materials-impact-mitigation",
+        "use": "dynamic material parameters require measurement and model updating"
+      }
+    ],
+    "not_modeled": [
+      "selected_wall_or_receiver_material_constitutive_curves",
+      "mesh_resolved_stress_fracture_delamination_or_fastener_failure",
+      "measured_contact_damping_restitution_or_rate_temperature_dependence",
+      "surface_roughness_wear_contamination_water_or_corrosion",
+      "continuous_flight_contact_retrieval_timeline",
+      "hardware_certification_or_human_safety_prediction"
+    ]
+  },
+  "audit": {
+    "boundary": {
+      "simulation_only": true,
+      "hardware_predictive": false,
+      "motion_authorized": false,
+      "support_release_authorized": false,
+      "continuous_timeline_advanced": false
+    },
+    "dependency": {
+      "a5b_imported_geometry_field_exact": true,
+      "a5b_snapshot_status": "READY_FOR_I2_SNAPSHOT"
+    },
+    "nominal": {
+      "case": "nominal_a5b_geometry",
+      "inputs": {
+        "lateral_offset_m": 0.0003692012999029215,
+        "vertical_offset_m": 0.023664172402855677,
+        "axis_misalignment_deg": 14.959530373696909,
+        "incidence_deg": 9.538667587885797,
+        "normal_approach_speed_m_per_s": 11.120926619730172,
+        "keeper_close_delay_s": 0.002,
+        "keeper_capacity_n": 4000.0,
+        "wall_stiffness_scale": 1.0,
+        "maximum_speed_override": false
+      },
+      "geometry": {
+        "eligible": true,
+        "geometric_fit": true,
+        "speed_ok": true,
+        "marginal": false,
+        "lateral_clearance_m": 0.03963079870009707,
+        "vertical_clearance_m": 0.016335827597144317,
+        "alignment_margin_deg": 5.040469626303091,
+        "incidence_margin_deg": 10.461332412114203,
+        "low_speed_margin_m_per_s": 5.120926619730172,
+        "high_speed_margin_m_per_s": 4.879073380269828
+      },
+      "contact": {
+        "time_step_s": 2e-06,
+        "steps": 2432,
+        "contact_duration_s": 0.004863999999999997,
+        "peak_force_n": 3612.3104464743756,
+        "peak_penetration_m": 0.01718481493454985,
+        "peak_elastic_energy_j": 24.43728944515954,
+        "initial_kinetic_energy_j": 27.82687699832021,
+        "final_rebound_energy_j": 21.36733878792692,
+        "dissipated_energy_j": 6.459538212700495,
+        "normal_impulse_n_s": 9.389688339824707,
+        "separation_velocity_m_per_s": -9.745047468769153,
+        "coefficient_of_restitution": 0.8762801699887125,
+        "energy_residual_j": -2.307204205465041e-09,
+        "energy_relative_residual": 8.291279706322478e-11,
+        "momentum_residual_n_s": 1.0658141036401503e-14,
+        "momentum_relative_residual": 1.1350899679169198e-15
+      },
+      "wall_layers": {
+        "components": [
+          {
+            "name": "target_contact",
+            "coefficient": 8000000.0,
+            "deflection_m": 0.005885681001539541,
+            "elastic_energy_j": 8.504362786590823,
+            "energy_screen_j": null,
+            "maximum_deflection_m": null,
+            "energy_utilization": 0.0,
+            "deflection_utilization": 0.0,
+            "screen_passed": true
+          },
+          {
+            "name": "replaceable_liner",
+            "coefficient": 12000000.0,
+            "deflection_m": 0.004491615246391915,
+            "elastic_energy_j": 6.490043470434038,
+            "energy_screen_j": 18.0,
+            "maximum_deflection_m": 0.02,
+            "energy_utilization": 0.3605579705796688,
+            "deflection_utilization": 0.22458076231959573,
+            "screen_passed": true
+          },
+          {
+            "name": "receiver_frame",
+            "coefficient": 50000000.0,
+            "deflection_m": 0.0017346427360496776,
+            "elastic_energy_j": 2.5064272305332587,
+            "energy_screen_j": 60.0,
+            "maximum_deflection_m": 0.008,
+            "energy_utilization": 0.041773787175554314,
+            "deflection_utilization": 0.21683034200620968,
+            "screen_passed": true
+          },
+          {
+            "name": "wall_finish",
+            "coefficient": 15000000.0,
+            "deflection_m": 0.003870756680441139,
+            "elastic_energy_j": 5.592949917007204,
+            "energy_screen_j": 14.0,
+            "maximum_deflection_m": 0.015,
+            "energy_utilization": 0.39949642264337176,
+            "deflection_utilization": 0.25805044536274263,
+            "screen_passed": true
+          },
+          {
+            "name": "wall_substrate_proxy",
+            "coefficient": 70000000.0,
+            "deflection_m": 0.0013860897480575667,
+            "elastic_energy_j": 2.0027945906637545,
+            "energy_screen_j": 100.0,
+            "maximum_deflection_m": 0.008,
+            "energy_utilization": 0.020027945906637545,
+            "deflection_utilization": 0.17326121850719584,
+            "screen_passed": true
+          }
+        ],
+        "total_deflection_m": 0.01736878541247984,
+        "effective_hertz_coefficient": 1578086.8200231115,
+        "force_identity_residual_n": -1.3642420526593924e-12,
+        "all_layer_screens_passed": true
+      },
+      "keeper": {
+        "close_time_s": 0.0025,
+        "timely": true,
+        "demand_n": 1201.2998663323194,
+        "retention_required_n": 1441.5598395987834,
+        "degraded_capacity_at_reference_cycles_n": 3680.0,
+        "retention_passed": true,
+        "development_capacity_factor": 1.5188974785476368,
+        "proof_deflection_m": 0.0015
+      },
+      "impact_force_screen_passed": true,
+      "penetration_screen_passed": true,
+      "material_screen_passed": true,
+      "classification": "CAPTURED_RETAINED",
+      "retained": true
+    },
+    "refined_nominal": {
+      "case": "nominal_a5b_geometry_refined",
+      "inputs": {
+        "lateral_offset_m": 0.0003692012999029215,
+        "vertical_offset_m": 0.023664172402855677,
+        "axis_misalignment_deg": 14.959530373696909,
+        "incidence_deg": 9.538667587885797,
+        "normal_approach_speed_m_per_s": 11.120926619730172,
+        "keeper_close_delay_s": 0.002,
+        "keeper_capacity_n": 4000.0,
+        "wall_stiffness_scale": 1.0,
+        "maximum_speed_override": false
+      },
+      "geometry": {
+        "eligible": true,
+        "geometric_fit": true,
+        "speed_ok": true,
+        "marginal": false,
+        "lateral_clearance_m": 0.03963079870009707,
+        "vertical_clearance_m": 0.016335827597144317,
+        "alignment_margin_deg": 5.040469626303091,
+        "incidence_margin_deg": 10.461332412114203,
+        "low_speed_margin_m_per_s": 5.120926619730172,
+        "high_speed_margin_m_per_s": 4.879073380269828
+      },
+      "contact": {
+        "time_step_s": 1e-06,
+        "steps": 4863,
+        "contact_duration_s": 0.004863000000000321,
+        "peak_force_n": 3612.310447160541,
+        "peak_penetration_m": 0.01718481493667087,
+        "peak_elastic_energy_j": 24.437289452699908,
+        "initial_kinetic_energy_j": 27.82687699832021,
+        "final_rebound_energy_j": 21.367338787558623,
+        "dissipated_energy_j": 6.459538212616313,
+        "normal_impulse_n_s": 9.389688339786945,
+        "separation_velocity_m_per_s": -9.745047468685168,
+        "coefficient_of_restitution": 0.8762801699811605,
+        "energy_residual_j": -1.8547270386193304e-09,
+        "energy_relative_residual": 6.665236054808782e-11,
+        "momentum_residual_n_s": 4.085620730620576e-14,
+        "momentum_relative_residual": 4.351178210365692e-15
+      },
+      "wall_layers": {
+        "components": [
+          {
+            "name": "target_contact",
+            "coefficient": 8000000.0,
+            "deflection_m": 0.005885681002284873,
+            "elastic_energy_j": 8.504362789283194,
+            "energy_screen_j": null,
+            "maximum_deflection_m": null,
+            "energy_utilization": 0.0,
+            "deflection_utilization": 0.0,
+            "screen_passed": true
+          },
+          {
+            "name": "replaceable_liner",
+            "coefficient": 12000000.0,
+            "deflection_m": 0.004491615246960709,
+            "elastic_energy_j": 6.490043472488701,
+            "energy_screen_j": 18.0,
+            "maximum_deflection_m": 0.02,
+            "energy_utilization": 0.3605579706938167,
+            "deflection_utilization": 0.22458076234803545,
+            "screen_passed": true
+          },
+          {
+            "name": "receiver_frame",
+            "coefficient": 50000000.0,
+            "deflection_m": 0.0017346427362693435,
+            "elastic_energy_j": 2.50642723132676,
+            "energy_screen_j": 60.0,
+            "maximum_deflection_m": 0.008,
+            "energy_utilization": 0.04177378718877933,
+            "deflection_utilization": 0.21683034203366794,
+            "screen_passed": true
+          },
+          {
+            "name": "wall_finish",
+            "coefficient": 15000000.0,
+            "deflection_m": 0.0038707566809313113,
+            "elastic_energy_j": 5.592949918777858,
+            "energy_screen_j": 14.0,
+            "maximum_deflection_m": 0.015,
+            "energy_utilization": 0.39949642276984704,
+            "deflection_utilization": 0.25805044539542077,
+            "screen_passed": true
+          },
+          {
+            "name": "wall_substrate_proxy",
+            "coefficient": 70000000.0,
+            "deflection_m": 0.0013860897482330938,
+            "elastic_energy_j": 2.002794591297813,
+            "energy_screen_j": 100.0,
+            "maximum_deflection_m": 0.008,
+            "energy_utilization": 0.020027945912978132,
+            "deflection_utilization": 0.17326121852913673,
+            "screen_passed": true
+          }
+        ],
+        "total_deflection_m": 0.01736878541467933,
+        "effective_hertz_coefficient": 1578086.8200231115,
+        "force_identity_residual_n": -1.8189894035458565e-12,
+        "all_layer_screens_passed": true
+      },
+      "keeper": {
+        "close_time_s": 0.0025,
+        "timely": true,
+        "demand_n": 1201.2998663323194,
+        "retention_required_n": 1441.5598395987834,
+        "degraded_capacity_at_reference_cycles_n": 3680.0,
+        "retention_passed": true,
+        "development_capacity_factor": 1.5188974785476368,
+        "proof_deflection_m": 0.0015
+      },
+      "impact_force_screen_passed": true,
+      "penetration_screen_passed": true,
+      "material_screen_passed": true,
+      "classification": "CAPTURED_RETAINED",
+      "retained": true
+    },
+    "zero_damping_elastic_reference": {
+      "time_step_s": 1e-06,
+      "steps": 4791,
+      "contact_duration_s": 0.0047910000000003115,
+      "peak_force_n": 3843.218039343741,
+      "peak_penetration_m": 0.01810128561473387,
+      "peak_elastic_energy_j": 27.826874963943432,
+      "initial_kinetic_energy_j": 27.82687699832021,
+      "final_rebound_energy_j": 27.8268769926112,
+      "dissipated_energy_j": 0.0,
+      "normal_impulse_n_s": 10.008833957243795,
+      "separation_velocity_m_per_s": -11.120926618589378,
+      "coefficient_of_restitution": 0.9999999998974192,
+      "energy_residual_j": 5.709008377152713e-09,
+      "energy_relative_residual": 2.051616635778906e-10,
+      "momentum_residual_n_s": -3.552713678800501e-15,
+      "momentum_relative_residual": 3.5495779967747984e-16
+    },
+    "time_refinement": {
+      "peak_force_change_fraction": 1.8995205408600668e-10,
+      "penetration_change_fraction": 1.234239377367885e-10
+    },
+    "speed_reduction_benchmark": [
+      {
+        "speed_m_per_s": 6.0,
+        "detailed_peak_force_n": 1763.3886885960494,
+        "estimated_peak_force_n": 1722.6513839306067,
+        "peak_force_relative_error": 0.02310171599086097,
+        "detailed_contact_duration_s": 0.0054640000000000764,
+        "estimated_contact_duration_s": 0.005502898611643892,
+        "contact_time_relative_error": 0.007119072409190075
+      },
+      {
+        "speed_m_per_s": 8.0,
+        "detailed_peak_force_n": 2465.5097732819413,
+        "estimated_peak_force_n": 2432.897887566706,
+        "peak_force_relative_error": 0.01322723846753382,
+        "detailed_contact_duration_s": 0.005172000000000038,
+        "estimated_contact_duration_s": 0.005195217855175054,
+        "contact_time_relative_error": 0.004489144465393835
+      },
+      {
+        "speed_m_per_s": 10.0,
+        "detailed_peak_force_n": 3194.160416996568,
+        "estimated_peak_force_n": 3179.9178233193797,
+        "peak_force_relative_error": 0.004458947522297696,
+        "detailed_contact_duration_s": 0.0049600000000000095,
+        "estimated_contact_duration_s": 0.004968459582750497,
+        "contact_time_relative_error": 0.0017055610384046904
+      },
+      {
+        "speed_m_per_s": 11.120926619730172,
+        "detailed_peak_force_n": 3612.3104464743756,
+        "estimated_peak_force_n": 3612.3104464743756,
+        "peak_force_relative_error": 0.0,
+        "detailed_contact_duration_s": 0.004863999999999997,
+        "estimated_contact_duration_s": 0.004863999999999997,
+        "contact_time_relative_error": 0.0
+      },
+      {
+        "speed_m_per_s": 12.0,
+        "detailed_peak_force_n": 3944.677309273995,
+        "estimated_peak_force_n": 3957.613621908907,
+        "peak_force_relative_error": 0.0032794349501032993,
+        "detailed_contact_duration_s": 0.004795999999999988,
+        "estimated_contact_duration_s": 0.00479055148612805,
+        "contact_time_relative_error": 0.0011360537681271987
+      },
+      {
+        "speed_m_per_s": 14.0,
+        "detailed_peak_force_n": 4714.337967810782,
+        "estimated_peak_force_n": 4761.78233688568,
+        "peak_force_relative_error": 0.01006384552801376,
+        "detailed_contact_duration_s": 0.00466399999999997,
+        "estimated_contact_duration_s": 0.004645111617753774,
+        "contact_time_relative_error": 0.004049824666851776
+      },
+      {
+        "speed_m_per_s": 16.0,
+        "detailed_peak_force_n": 5501.477581973185,
+        "estimated_peak_force_n": 5589.331602647272,
+        "peak_force_relative_error": 0.015969168167104808,
+        "detailed_contact_duration_s": 0.004553999999999956,
+        "estimated_contact_duration_s": 0.004522699830268724,
+        "contact_time_relative_error": 0.006873115883010872
+      }
+    ],
+    "cases": {
+      "nominal_a5b_geometry": {
+        "case": "nominal_a5b_geometry",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "CAPTURED_RETAINED",
+        "retained": true
+      },
+      "left_mirror_nominal": {
+        "case": "left_mirror_nominal",
+        "inputs": {
+          "lateral_offset_m": -0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "CAPTURED_RETAINED",
+        "retained": true
+      },
+      "near_left_lip_marginal": {
+        "case": "near_left_lip_marginal",
+        "inputs": {
+          "lateral_offset_m": -0.039,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": true,
+          "lateral_clearance_m": 0.000999999999999994,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "MARGINAL_RETAINED",
+        "retained": true
+      },
+      "outside_right_lip": {
+        "case": "outside_right_lip",
+        "inputs": {
+          "lateral_offset_m": 0.041,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": false,
+          "geometric_fit": false,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": -0.0010000000000000078,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "GEOMETRY_MISS",
+        "retained": false
+      },
+      "alignment_outside_gate": {
+        "case": "alignment_outside_gate",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 22.0,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": false,
+          "geometric_fit": false,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": -2.0,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "GEOMETRY_MISS",
+        "retained": false
+      },
+      "incidence_outside_gate": {
+        "case": "incidence_outside_gate",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 22.0,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": false,
+          "geometric_fit": false,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": -2.0,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "GEOMETRY_MISS",
+        "retained": false
+      },
+      "below_speed_gate": {
+        "case": "below_speed_gate",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 5.5,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": false,
+          "geometric_fit": true,
+          "speed_ok": false,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": -0.5,
+          "high_speed_margin_m_per_s": 10.5
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2778,
+          "contact_duration_s": 0.005556000000000089,
+          "peak_force_n": 1592.8749374259853,
+          "peak_penetration_m": 0.010034015055288987,
+          "peak_elastic_energy_j": 6.366163009450567,
+          "initial_kinetic_energy_j": 6.80625,
+          "final_rebound_energy_j": 5.947773327097829,
+          "dissipated_energy_j": 0.858476673831841,
+          "normal_impulse_n_s": 4.788654251263138,
+          "separation_velocity_m_per_s": -5.141453891695888,
+          "coefficient_of_restitution": 0.9348097984901614,
+          "energy_residual_j": -9.296692304872067e-10,
+          "energy_relative_residual": 1.3659052054908454e-10,
+          "momentum_residual_n_s": -1.2434497875801753e-14,
+          "momentum_relative_residual": 2.59665810546289e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.003409791271501368,
+              "elastic_energy_j": 2.1725484232913663,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.002602157755081101,
+              "elastic_energy_j": 1.6579647485189415,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.09210915269549674,
+              "deflection_utilization": 0.13010788775405505,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0010049422758400077,
+              "elastic_energy_j": 0.6402989458981523,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.010671649098302538,
+              "deflection_utilization": 0.12561778448000097,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.002242471574592885,
+              "elastic_energy_j": 1.4287907076236777,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.10205647911597697,
+              "deflection_utilization": 0.149498104972859,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0008030127224373781,
+              "elastic_energy_j": 0.5116395360018838,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.005116395360018839,
+              "deflection_utilization": 0.10037659030467226,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01006237559945274,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -6.821210263296962e-13,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 516.080543207739,
+          "retention_required_n": 619.2966518492867,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "SPEED_WINDOW_MISS",
+        "retained": false
+      },
+      "above_speed_gate": {
+        "case": "above_speed_gate",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 17.0,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": false,
+          "geometric_fit": true,
+          "speed_ok": false,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 11.0,
+          "high_speed_margin_m_per_s": -1.0
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2252,
+          "contact_duration_s": 0.004503999999999949,
+          "peak_force_n": 5901.25783560931,
+          "peak_penetration_m": 0.023549025893081825,
+          "peak_elastic_energy_j": 53.71842267264445,
+          "initial_kinetic_energy_j": 65.025,
+          "final_rebound_energy_j": 43.955844084778114,
+          "dissipated_energy_j": 21.069155899884763,
+          "normal_impulse_n_s": 13.93969472043758,
+          "separation_velocity_m_per_s": -13.977099378750166,
+          "coefficient_of_restitution": 0.8221823163970686,
+          "energy_residual_j": 1.533712890022798e-08,
+          "energy_relative_residual": 2.3586511188355215e-10,
+          "momentum_residual_n_s": 3.552713678800501e-15,
+          "momentum_relative_residual": 2.548630906236215e-16
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.008164001366410847,
+              "elastic_energy_j": 19.271150813382857,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.006230299093570238,
+              "elastic_energy_j": 14.706640537648386,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.8170355854249104,
+              "deflection_utilization": 0.3115149546785119,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.002406115055104057,
+              "elastic_energy_j": 5.67964212892414,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.09466070214873566,
+              "deflection_utilization": 0.30076438188800714,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.00536910899858477,
+              "elastic_energy_j": 12.673798619255537,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.9052713299468241,
+              "deflection_utilization": 0.3579405999056513,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0019226387896574854,
+              "elastic_energy_j": 4.5383948890050565,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.04538394889005057,
+              "deflection_utilization": 0.24032984870718568,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.024092163303327398,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -2.7284841053187847e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1999.0376064800034,
+          "retention_required_n": 2398.845127776004,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "SPEED_WINDOW_MISS",
+        "retained": false
+      },
+      "slow_keeper_bounce": {
+        "case": "slow_keeper_bounce",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.02,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0205,
+          "timely": false,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "BOUNCE_NO_CAPTURE",
+        "retained": false
+      },
+      "weak_keeper_pullout": {
+        "case": "weak_keeper_pullout",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 900.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2432,
+          "contact_duration_s": 0.004863999999999997,
+          "peak_force_n": 3612.3104464743756,
+          "peak_penetration_m": 0.01718481493454985,
+          "peak_elastic_energy_j": 24.43728944515954,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 21.36733878792692,
+          "dissipated_energy_j": 6.459538212700495,
+          "normal_impulse_n_s": 9.389688339824707,
+          "separation_velocity_m_per_s": -9.745047468769153,
+          "coefficient_of_restitution": 0.8762801699887125,
+          "energy_residual_j": -2.307204205465041e-09,
+          "energy_relative_residual": 8.291279706322478e-11,
+          "momentum_residual_n_s": 1.0658141036401503e-14,
+          "momentum_relative_residual": 1.1350899679169198e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.005885681001539541,
+              "elastic_energy_j": 8.504362786590823,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.004491615246391915,
+              "elastic_energy_j": 6.490043470434038,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.3605579705796688,
+              "deflection_utilization": 0.22458076231959573,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0017346427360496776,
+              "elastic_energy_j": 2.5064272305332587,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.041773787175554314,
+              "deflection_utilization": 0.21683034200620968,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.003870756680441139,
+              "elastic_energy_j": 5.592949917007204,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.39949642264337176,
+              "deflection_utilization": 0.25805044536274263,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0013860897480575667,
+              "elastic_energy_j": 2.0027945906637545,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.020027945906637545,
+              "deflection_utilization": 0.17326121850719584,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.01736878541247984,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -1.3642420526593924e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 828.0,
+          "retention_passed": false,
+          "development_capacity_factor": 0.3417519326732183,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "PULLOUT",
+        "retained": false
+      },
+      "high_energy_damage_screen": {
+        "case": "high_energy_damage_screen",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 20.0,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 1.0,
+          "maximum_speed_override": true
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": true,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 14.0,
+          "high_speed_margin_m_per_s": -4.0
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 2190,
+          "contact_duration_s": 0.0043799999999999326,
+          "peak_force_n": 7124.382271179652,
+          "peak_penetration_m": 0.026503811057509173,
+          "peak_elastic_energy_j": 72.18745006158603,
+          "initial_kinetic_energy_j": 90.0,
+          "final_rebound_energy_j": 57.162534325171315,
+          "dissipated_energy_j": 32.83746571539912,
+          "normal_impulse_n_s": 16.17260628312011,
+          "separation_velocity_m_per_s": -15.93912507360026,
+          "coefficient_of_restitution": 0.796956253680013,
+          "energy_residual_j": -4.0570434123310406e-08,
+          "energy_relative_residual": 4.507826013701156e-10,
+          "momentum_residual_n_s": -7.105427357601002e-15,
+          "momentum_relative_residual": 4.3934955400584836e-16
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.009256315552220977,
+              "elastic_energy_j": 26.378212166675052,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 12000000.0,
+              "deflection_m": 0.007063890830796841,
+              "elastic_energy_j": 20.130343440191012,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 1.118352413343945,
+              "deflection_utilization": 0.35319454153984203,
+              "screen_passed": false
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 50000000.0,
+              "deflection_m": 0.0027280446444589573,
+              "elastic_energy_j": 7.774253159988001,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.12957088599980002,
+              "deflection_utilization": 0.3410055805573697,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 15000000.0,
+              "deflection_m": 0.006087476580986744,
+              "elastic_energy_j": 17.34780409192132,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 1.2391288637086657,
+              "deflection_utilization": 0.4058317720657829,
+              "screen_passed": false
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 70000000.0,
+              "deflection_m": 0.0021798809837575797,
+              "elastic_energy_j": 6.2121221735856675,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.06212122173585668,
+              "deflection_utilization": 0.27248512296969746,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.027315608592221097,
+          "effective_hertz_coefficient": 1578086.8200231115,
+          "force_identity_residual_n": -4.547473508864641e-12,
+          "all_layer_screens_passed": false
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 2429.507552163851,
+          "retention_required_n": 2915.409062596621,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": false,
+        "penetration_screen_passed": true,
+        "material_screen_passed": false,
+        "classification": "DAMAGE_SCREEN",
+        "retained": false
+      },
+      "soft_wall_damage_screen": {
+        "case": "soft_wall_damage_screen",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 0.05,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 7910,
+          "contact_duration_s": 0.01582000000000128,
+          "peak_force_n": 1429.345934487096,
+          "peak_penetration_m": 0.03370526976059312,
+          "peak_elastic_energy_j": 11.070328068383617,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 3.4268686495641565,
+          "dissipated_energy_j": 24.400008348043755,
+          "normal_impulse_n_s": 6.760600848696237,
+          "separation_velocity_m_per_s": -3.902630821817028,
+          "coefficient_of_restitution": 0.35092676674020873,
+          "energy_residual_j": 7.122977763174276e-10,
+          "energy_relative_residual": 2.5597474569655303e-11,
+          "momentum_residual_n_s": -3.552713678800501e-15,
+          "momentum_relative_residual": 5.255026525468711e-16
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.0031722317618061986,
+              "elastic_energy_j": 1.813686628795412,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 600000.0,
+              "deflection_m": 0.017837092598767104,
+              "elastic_energy_j": 10.198150315647057,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.5665639064248364,
+              "deflection_utilization": 0.8918546299383552,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 2500000.0,
+              "deflection_m": 0.006888609422534914,
+              "elastic_energy_j": 3.9384823489479137,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.06564137248246522,
+              "deflection_utilization": 0.8610761778168642,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 750000.0,
+              "deflection_m": 0.015371540425637925,
+              "elastic_energy_j": 8.78849952567585,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.6277499661197036,
+              "deflection_utilization": 1.024769361709195,
+              "screen_passed": false
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 3500000.0,
+              "deflection_m": 0.005504436562362517,
+              "elastic_energy_j": 3.1470976088219973,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.03147097608821997,
+              "deflection_utilization": 0.6880545702953147,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.04877391077110866,
+          "effective_hertz_coefficient": 132695.4347300258,
+          "force_identity_residual_n": -4.547473508864641e-13,
+          "all_layer_screens_passed": false
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": false,
+        "material_screen_passed": false,
+        "classification": "DAMAGE_SCREEN",
+        "retained": false
+      },
+      "stiff_wall_peak_force": {
+        "case": "stiff_wall_peak_force",
+        "inputs": {
+          "lateral_offset_m": 0.0003692012999029215,
+          "vertical_offset_m": 0.023664172402855677,
+          "axis_misalignment_deg": 14.959530373696909,
+          "incidence_deg": 9.538667587885797,
+          "normal_approach_speed_m_per_s": 11.120926619730172,
+          "keeper_close_delay_s": 0.002,
+          "keeper_capacity_n": 4000.0,
+          "wall_stiffness_scale": 5.0,
+          "maximum_speed_override": false
+        },
+        "geometry": {
+          "eligible": true,
+          "geometric_fit": true,
+          "speed_ok": true,
+          "marginal": false,
+          "lateral_clearance_m": 0.03963079870009707,
+          "vertical_clearance_m": 0.016335827597144317,
+          "alignment_margin_deg": 5.040469626303091,
+          "incidence_margin_deg": 10.461332412114203,
+          "low_speed_margin_m_per_s": 5.120926619730172,
+          "high_speed_margin_m_per_s": 4.879073380269828
+        },
+        "contact": {
+          "time_step_s": 2e-06,
+          "steps": 1711,
+          "contact_duration_s": 0.003421999999999911,
+          "peak_force_n": 5245.753895659161,
+          "peak_penetration_m": 0.012557311239958941,
+          "peak_elastic_energy_j": 26.26601165369714,
+          "initial_kinetic_energy_j": 27.82687699832021,
+          "final_rebound_energy_j": 24.771794013756377,
+          "dissipated_energy_j": 3.055082987371473,
+          "normal_impulse_n_s": 9.72613431607497,
+          "separation_velocity_m_per_s": -10.492705193769702,
+          "coefficient_of_restitution": 0.943509974713266,
+          "energy_residual_j": -2.807641230617719e-09,
+          "energy_relative_residual": 1.0089674205219668e-10,
+          "momentum_residual_n_s": 2.842170943040401e-14,
+          "momentum_relative_residual": 2.922199972442261e-15
+        },
+        "wall_layers": {
+          "components": [
+            {
+              "name": "target_contact",
+              "coefficient": 8000000.0,
+              "deflection_m": 0.00754765342460761,
+              "elastic_energy_j": 15.837252942088236,
+              "energy_screen_j": null,
+              "maximum_deflection_m": null,
+              "energy_utilization": 0.0,
+              "deflection_utilization": 0.0,
+              "screen_passed": true
+            },
+            {
+              "name": "replaceable_liner",
+              "coefficient": 60000000.0,
+              "deflection_m": 0.001969870943916913,
+              "elastic_energy_j": 4.1333832711991745,
+              "energy_screen_j": 18.0,
+              "maximum_deflection_m": 0.02,
+              "energy_utilization": 0.22963240395550968,
+              "deflection_utilization": 0.09849354719584563,
+              "screen_passed": true
+            },
+            {
+              "name": "receiver_frame",
+              "coefficient": 250000000.0,
+              "deflection_m": 0.0007607557941579406,
+              "elastic_energy_j": 1.5962950683397192,
+              "energy_screen_j": 60.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.026604917805661987,
+              "deflection_utilization": 0.09509447426974257,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_finish",
+              "coefficient": 75000000.0,
+              "deflection_m": 0.0016975833185841796,
+              "elastic_energy_j": 3.562041722667589,
+              "energy_screen_j": 14.0,
+              "maximum_deflection_m": 0.015,
+              "energy_utilization": 0.2544315516191135,
+              "deflection_utilization": 0.11317222123894531,
+              "screen_passed": true
+            },
+            {
+              "name": "wall_substrate_proxy",
+              "coefficient": 350000000.0,
+              "deflection_m": 0.0006078922103920281,
+              "elastic_energy_j": 1.2755411723219363,
+              "energy_screen_j": 100.0,
+              "maximum_deflection_m": 0.008,
+              "energy_utilization": 0.012755411723219362,
+              "deflection_utilization": 0.07598652629900352,
+              "screen_passed": true
+            }
+          ],
+          "total_deflection_m": 0.012583755691658672,
+          "effective_hertz_coefficient": 3716143.6599102207,
+          "force_identity_residual_n": -2.7284841053187847e-12,
+          "all_layer_screens_passed": true
+        },
+        "keeper": {
+          "close_time_s": 0.0025,
+          "timely": true,
+          "demand_n": 1201.2998663323194,
+          "retention_required_n": 1441.5598395987834,
+          "degraded_capacity_at_reference_cycles_n": 3680.0,
+          "retention_passed": true,
+          "development_capacity_factor": 1.5188974785476368,
+          "proof_deflection_m": 0.0015
+        },
+        "impact_force_screen_passed": true,
+        "penetration_screen_passed": true,
+        "material_screen_passed": true,
+        "classification": "CAPTURED_RETAINED",
+        "retained": true
+      }
+    },
+    "material_sensitivity": {
+      "target_0.8_wall_0.8_damping_0.5": {
+        "target_scale": 0.8,
+        "wall_scale": 0.8,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1262469.4560184893,
+        "peak_force_n": 3365.3261399090866,
+        "peak_penetration_m": 0.019140466039620944,
+        "restitution": 0.9189896586310771,
+        "energy_relative_residual": 7.517175504961848e-11
+      },
+      "target_0.8_wall_0.8_damping_1.0": {
+        "target_scale": 0.8,
+        "wall_scale": 0.8,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1262469.4560184893,
+        "peak_force_n": 3271.954987100397,
+        "peak_penetration_m": 0.01856901430648814,
+        "restitution": 0.8498754770985364,
+        "energy_relative_residual": 1.166780893012078e-10
+      },
+      "target_0.8_wall_0.8_damping_1.5": {
+        "target_scale": 0.8,
+        "wall_scale": 0.8,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1262469.4560184893,
+        "peak_force_n": 3216.7615056448053,
+        "peak_penetration_m": 0.01806082399795285,
+        "restitution": 0.7900580342825819,
+        "energy_relative_residual": 6.718165683723936e-11
+      },
+      "target_0.8_wall_1.0_damping_0.5": {
+        "target_scale": 0.8,
+        "wall_scale": 1.0,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1457645.0848807287,
+        "peak_force_n": 3581.7711169174872,
+        "peak_penetration_m": 0.018148449686169552,
+        "restitution": 0.9290787170302264,
+        "energy_relative_residual": 3.510201991418642e-10
+      },
+      "target_0.8_wall_1.0_damping_1.0": {
+        "target_scale": 0.8,
+        "wall_scale": 1.0,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1457645.0848807287,
+        "peak_force_n": 3487.458838090886,
+        "peak_penetration_m": 0.017669481917621643,
+        "restitution": 0.8673807947983246,
+        "energy_relative_residual": 6.902753256147225e-10
+      },
+      "target_0.8_wall_1.0_damping_1.5": {
+        "target_scale": 0.8,
+        "wall_scale": 1.0,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1457645.0848807287,
+        "peak_force_n": 3426.725043968094,
+        "peak_penetration_m": 0.017237937679004254,
+        "restitution": 0.8131011791926858,
+        "energy_relative_residual": 3.4533782062134357e-10
+      },
+      "target_0.8_wall_1.2_damping_0.5": {
+        "target_scale": 0.8,
+        "wall_scale": 1.2,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1629919.6975622443,
+        "peak_force_n": 3758.456842220139,
+        "peak_penetration_m": 0.01740681117992911,
+        "restitution": 0.9361020069485995,
+        "energy_relative_residual": 6.472958317673034e-10
+      },
+      "target_0.8_wall_1.2_damping_1.0": {
+        "target_scale": 0.8,
+        "wall_scale": 1.2,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1629919.6975622443,
+        "peak_force_n": 3664.3389093178916,
+        "peak_penetration_m": 0.016990079316762267,
+        "restitution": 0.8797522732687598,
+        "energy_relative_residual": 1.123132732903453e-09
+      },
+      "target_0.8_wall_1.2_damping_1.5": {
+        "target_scale": 0.8,
+        "wall_scale": 1.2,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1629919.6975622443,
+        "peak_force_n": 3600.3324007346837,
+        "peak_penetration_m": 0.016611090164375543,
+        "restitution": 0.8295981108352882,
+        "energy_relative_residual": 3.303545511878028e-11
+      },
+      "target_1.0_wall_0.8_damping_0.5": {
+        "target_scale": 1.0,
+        "wall_scale": 0.8,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1356663.6995395848,
+        "peak_force_n": 3472.1667522058406,
+        "peak_penetration_m": 0.018638591506440587,
+        "restitution": 0.924194311224142,
+        "energy_relative_residual": 5.244750743848288e-10
+      },
+      "target_1.0_wall_0.8_damping_1.0": {
+        "target_scale": 1.0,
+        "wall_scale": 0.8,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1356663.6995395848,
+        "peak_force_n": 3378.1441256374437,
+        "peak_penetration_m": 0.01811527793260277,
+        "restitution": 0.8588672375000285,
+        "energy_relative_residual": 3.2922446227664686e-10
+      },
+      "target_1.0_wall_0.8_damping_1.5": {
+        "target_scale": 1.0,
+        "wall_scale": 0.8,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1356663.6995395848,
+        "peak_force_n": 3319.987064555089,
+        "peak_penetration_m": 0.017646770077901504,
+        "restitution": 0.8018510324746789,
+        "energy_relative_residual": 1.7378230610482683e-10
+      },
+      "target_1.0_wall_1.0_damping_0.5": {
+        "target_scale": 1.0,
+        "wall_scale": 1.0,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1578086.8200231115,
+        "peak_force_n": 3706.5596572557847,
+        "peak_penetration_m": 0.0176187398590801,
+        "restitution": 0.9341397421764306,
+        "energy_relative_residual": 6.499617034015468e-10
+      },
+      "target_1.0_wall_1.0_damping_1.0": {
+        "target_scale": 1.0,
+        "wall_scale": 1.0,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1578086.8200231115,
+        "peak_force_n": 3612.3104464743756,
+        "peak_penetration_m": 0.01718481493454985,
+        "restitution": 0.8762801699887125,
+        "energy_relative_residual": 8.291279706322478e-11
+      },
+      "target_1.0_wall_1.0_damping_1.5": {
+        "target_scale": 1.0,
+        "wall_scale": 1.0,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1578086.8200231115,
+        "peak_force_n": 3549.1592672626693,
+        "peak_penetration_m": 0.01679122068766733,
+        "restitution": 0.8249502057259565,
+        "energy_relative_residual": 3.49492651264257e-10
+      },
+      "target_1.0_wall_1.2_damping_0.5": {
+        "target_scale": 1.0,
+        "wall_scale": 1.2,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1775777.9374946193,
+        "peak_force_n": 3899.242061499807,
+        "peak_penetration_m": 0.016855070836012623,
+        "restitution": 0.9410446966583874,
+        "energy_relative_residual": 2.007040778833509e-09
+      },
+      "target_1.0_wall_1.2_damping_1.0": {
+        "target_scale": 1.0,
+        "wall_scale": 1.2,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1775777.9374946193,
+        "peak_force_n": 3805.7508641751483,
+        "peak_penetration_m": 0.01648095546050016,
+        "restitution": 0.8885523537263927,
+        "energy_relative_residual": 1.0737411830063392e-10
+      },
+      "target_1.0_wall_1.2_damping_1.5": {
+        "target_scale": 1.0,
+        "wall_scale": 1.2,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1775777.9374946193,
+        "peak_force_n": 3739.816023777155,
+        "peak_penetration_m": 0.016138442634116672,
+        "restitution": 0.8414419079948594,
+        "energy_relative_residual": 8.84172805787652e-11
+      },
+      "target_1.2_wall_0.8_damping_0.5": {
+        "target_scale": 1.2,
+        "wall_scale": 0.8,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1431281.9221614937,
+        "peak_force_n": 3553.618137738642,
+        "peak_penetration_m": 0.018272050306443032,
+        "restitution": 0.9278653308003657,
+        "energy_relative_residual": 5.019048311513785e-10
+      },
+      "target_1.2_wall_0.8_damping_1.0": {
+        "target_scale": 1.2,
+        "wall_scale": 0.8,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1431281.9221614937,
+        "peak_force_n": 3459.34769929213,
+        "peak_penetration_m": 0.017782148006489452,
+        "restitution": 0.8652590022786539,
+        "energy_relative_residual": 3.1385198468113814e-11
+      },
+      "target_1.2_wall_0.8_damping_1.5": {
+        "target_scale": 1.2,
+        "wall_scale": 0.8,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1431281.9221614937,
+        "peak_force_n": 3399.232698935011,
+        "peak_penetration_m": 0.01734144943644224,
+        "restitution": 0.8102896168035922,
+        "energy_relative_residual": 8.436286398190315e-11
+      },
+      "target_1.2_wall_1.0_damping_0.5": {
+        "target_scale": 1.2,
+        "wall_scale": 1.0,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1674553.79103239,
+        "peak_force_n": 3802.3363058965856,
+        "peak_penetration_m": 0.017231282038017753,
+        "restitution": 0.9377003542688847,
+        "energy_relative_residual": 5.355165658637565e-10
+      },
+      "target_1.2_wall_1.0_damping_1.0": {
+        "target_scale": 1.2,
+        "wall_scale": 1.0,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1674553.79103239,
+        "peak_force_n": 3708.3740048040036,
+        "peak_penetration_m": 0.01682844188757896,
+        "restitution": 0.8825894695594374,
+        "energy_relative_residual": 3.3035295528751594e-11
+      },
+      "target_1.2_wall_1.0_damping_1.5": {
+        "target_scale": 1.2,
+        "wall_scale": 1.0,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1674553.79103239,
+        "peak_force_n": 3643.7066809995877,
+        "peak_penetration_m": 0.0164613005778476,
+        "restitution": 0.8334066108369592,
+        "energy_relative_residual": 6.784974538254156e-10
+      },
+      "target_1.2_wall_1.2_damping_0.5": {
+        "target_scale": 1.2,
+        "wall_scale": 1.2,
+        "damping_scale": 0.5,
+        "effective_hertz_coefficient": 1893704.1840277342,
+        "peak_force_n": 4007.9246244873357,
+        "peak_penetration_m": 0.016450952786494253,
+        "restitution": 0.9445145682590169,
+        "energy_relative_residual": 7.38442309303696e-10
+      },
+      "target_1.2_wall_1.2_damping_1.0": {
+        "target_scale": 1.2,
+        "wall_scale": 1.2,
+        "damping_scale": 1.0,
+        "effective_hertz_coefficient": 1893704.1840277342,
+        "peak_force_n": 3915.1425656211954,
+        "peak_penetration_m": 0.016106121727603923,
+        "restitution": 0.89477718035804,
+        "energy_relative_residual": 4.5267232867685677e-10
+      },
+      "target_1.2_wall_1.2_damping_1.5": {
+        "target_scale": 1.2,
+        "wall_scale": 1.2,
+        "damping_scale": 1.5,
+        "effective_hertz_coefficient": 1893704.1840277342,
+        "peak_force_n": 3848.0771682013215,
+        "peak_penetration_m": 0.015788919311651297,
+        "restitution": 0.8498754771469322,
+        "energy_relative_residual": 1.0574722563016759e-11
+      }
+    },
+    "uncertainty": {
+      "grid_total": 2835,
+      "grid_counts": {
+        "GEOMETRY_MISS": 1610,
+        "SPEED_WINDOW_MISS": 490,
+        "CAPTURED_RETAINED": 294,
+        "MARGINAL_RETAINED": 441
+      },
+      "halton_total": 4096,
+      "halton_counts": {
+        "MARGINAL_RETAINED": 426,
+        "CAPTURED_RETAINED": 623,
+        "GEOMETRY_MISS": 2579,
+        "SPEED_WINDOW_MISS": 357,
+        "BOUNCE_NO_CAPTURE": 111
+      },
+      "halton_retained_fraction": 0.256103515625,
+      "stored_halton_samples": [
+        {
+          "index": 1,
+          "lateral_offset_m": 0.0,
+          "vertical_offset_m": -0.01666666666666667,
+          "axis_misalignment_deg": 9.4,
+          "incidence_deg": 5.857142857142857,
+          "normal_speed_m_per_s": 6.181818181818182,
+          "keeper_delay_scale": 0.8846153846153846,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 2,
+          "lateral_offset_m": -0.025,
+          "vertical_offset_m": 0.016666666666666663,
+          "axis_misalignment_deg": 13.8,
+          "incidence_deg": 8.714285714285714,
+          "normal_speed_m_per_s": 7.363636363636363,
+          "keeper_delay_scale": 1.0192307692307692,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 3,
+          "lateral_offset_m": 0.02500000000000001,
+          "vertical_offset_m": -0.03888888888888889,
+          "axis_misalignment_deg": 18.200000000000003,
+          "incidence_deg": 11.571428571428571,
+          "normal_speed_m_per_s": 8.545454545454545,
+          "keeper_delay_scale": 1.1538461538461537,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 4,
+          "lateral_offset_m": -0.037500000000000006,
+          "vertical_offset_m": -0.005555555555555557,
+          "axis_misalignment_deg": 22.6,
+          "incidence_deg": 14.428571428571427,
+          "normal_speed_m_per_s": 9.727272727272727,
+          "keeper_delay_scale": 1.2884615384615385,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 5,
+          "lateral_offset_m": 0.012499999999999997,
+          "vertical_offset_m": 0.027777777777777776,
+          "axis_misalignment_deg": 5.88,
+          "incidence_deg": 17.285714285714285,
+          "normal_speed_m_per_s": 10.90909090909091,
+          "keeper_delay_scale": 1.4230769230769231,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 6,
+          "lateral_offset_m": -0.012499999999999997,
+          "vertical_offset_m": -0.02777777777777778,
+          "axis_misalignment_deg": 10.280000000000001,
+          "incidence_deg": 20.142857142857142,
+          "normal_speed_m_per_s": 12.09090909090909,
+          "keeper_delay_scale": 1.5576923076923077,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 7,
+          "lateral_offset_m": 0.037500000000000006,
+          "vertical_offset_m": 0.005555555555555557,
+          "axis_misalignment_deg": 14.68,
+          "incidence_deg": 3.4081632653061225,
+          "normal_speed_m_per_s": 13.272727272727273,
+          "keeper_delay_scale": 1.6923076923076925,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 8,
+          "lateral_offset_m": -0.043750000000000004,
+          "vertical_offset_m": 0.03888888888888889,
+          "axis_misalignment_deg": 19.080000000000002,
+          "incidence_deg": 6.26530612244898,
+          "normal_speed_m_per_s": 14.454545454545455,
+          "keeper_delay_scale": 1.826923076923077,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 9,
+          "lateral_offset_m": 0.006249999999999999,
+          "vertical_offset_m": -0.0462962962962963,
+          "axis_misalignment_deg": 23.48,
+          "incidence_deg": 9.122448979591837,
+          "normal_speed_m_per_s": 15.636363636363637,
+          "keeper_delay_scale": 1.9615384615384615,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 10,
+          "lateral_offset_m": -0.018750000000000003,
+          "vertical_offset_m": -0.012962962962962968,
+          "axis_misalignment_deg": 6.76,
+          "incidence_deg": 11.979591836734693,
+          "normal_speed_m_per_s": 16.81818181818182,
+          "keeper_delay_scale": 2.0961538461538463,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 11,
+          "lateral_offset_m": 0.03125,
+          "vertical_offset_m": 0.020370370370370372,
+          "axis_misalignment_deg": 11.16,
+          "incidence_deg": 14.83673469387755,
+          "normal_speed_m_per_s": 5.107438016528926,
+          "keeper_delay_scale": 2.230769230769231,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 12,
+          "lateral_offset_m": -0.03125,
+          "vertical_offset_m": -0.03518518518518519,
+          "axis_misalignment_deg": 15.56,
+          "incidence_deg": 17.693877551020407,
+          "normal_speed_m_per_s": 6.289256198347108,
+          "keeper_delay_scale": 2.3653846153846154,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 13,
+          "lateral_offset_m": 0.018750000000000003,
+          "vertical_offset_m": -0.0018518518518518545,
+          "axis_misalignment_deg": 19.96,
+          "incidence_deg": 20.551020408163264,
+          "normal_speed_m_per_s": 7.471074380165289,
+          "keeper_delay_scale": 0.7603550295857988,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 14,
+          "lateral_offset_m": -0.006249999999999999,
+          "vertical_offset_m": 0.03148148148148147,
+          "axis_misalignment_deg": 24.36,
+          "incidence_deg": 3.816326530612245,
+          "normal_speed_m_per_s": 8.652892561983471,
+          "keeper_delay_scale": 0.8949704142011834,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 15,
+          "lateral_offset_m": 0.04375,
+          "vertical_offset_m": -0.024074074074074078,
+          "axis_misalignment_deg": 7.64,
+          "incidence_deg": 6.673469387755102,
+          "normal_speed_m_per_s": 9.834710743801653,
+          "keeper_delay_scale": 1.029585798816568,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 16,
+          "lateral_offset_m": -0.046875,
+          "vertical_offset_m": 0.009259259259259259,
+          "axis_misalignment_deg": 12.04,
+          "incidence_deg": 9.53061224489796,
+          "normal_speed_m_per_s": 11.016528925619834,
+          "keeper_delay_scale": 1.1642011834319526,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 17,
+          "lateral_offset_m": 0.0031250000000000028,
+          "vertical_offset_m": 0.042592592592592585,
+          "axis_misalignment_deg": 16.44,
+          "incidence_deg": 12.387755102040815,
+          "normal_speed_m_per_s": 12.198347107438016,
+          "keeper_delay_scale": 1.2988165680473371,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 18,
+          "lateral_offset_m": -0.021875000000000002,
+          "vertical_offset_m": -0.0425925925925926,
+          "axis_misalignment_deg": 20.840000000000003,
+          "incidence_deg": 15.244897959183675,
+          "normal_speed_m_per_s": 13.380165289256198,
+          "keeper_delay_scale": 1.433431952662722,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 19,
+          "lateral_offset_m": 0.028124999999999997,
+          "vertical_offset_m": -0.009259259259259259,
+          "axis_misalignment_deg": 25.240000000000002,
+          "incidence_deg": 18.10204081632653,
+          "normal_speed_m_per_s": 14.561983471074381,
+          "keeper_delay_scale": 1.5680473372781065,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 20,
+          "lateral_offset_m": -0.034375,
+          "vertical_offset_m": 0.024074074074074067,
+          "axis_misalignment_deg": 8.52,
+          "incidence_deg": 20.959183673469386,
+          "normal_speed_m_per_s": 15.743801652892563,
+          "keeper_delay_scale": 1.7026627218934913,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 21,
+          "lateral_offset_m": 0.015625,
+          "vertical_offset_m": -0.031481481481481485,
+          "axis_misalignment_deg": 12.92,
+          "incidence_deg": 4.224489795918368,
+          "normal_speed_m_per_s": 16.925619834710744,
+          "keeper_delay_scale": 1.837278106508876,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 22,
+          "lateral_offset_m": -0.009375000000000001,
+          "vertical_offset_m": 0.0018518518518518476,
+          "axis_misalignment_deg": 17.32,
+          "incidence_deg": 7.081632653061225,
+          "normal_speed_m_per_s": 5.214876033057851,
+          "keeper_delay_scale": 1.9718934911242605,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 23,
+          "lateral_offset_m": 0.04062500000000001,
+          "vertical_offset_m": 0.03518518518518518,
+          "axis_misalignment_deg": 21.720000000000002,
+          "incidence_deg": 9.938775510204081,
+          "normal_speed_m_per_s": 6.3966942148760335,
+          "keeper_delay_scale": 2.106508875739645,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 24,
+          "lateral_offset_m": -0.040625,
+          "vertical_offset_m": -0.020370370370370372,
+          "axis_misalignment_deg": 26.12,
+          "incidence_deg": 12.795918367346939,
+          "normal_speed_m_per_s": 7.578512396694215,
+          "keeper_delay_scale": 2.24112426035503,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 25,
+          "lateral_offset_m": 0.009375000000000001,
+          "vertical_offset_m": 0.012962962962962968,
+          "axis_misalignment_deg": 5.176,
+          "incidence_deg": 15.653061224489795,
+          "normal_speed_m_per_s": 8.760330578512397,
+          "keeper_delay_scale": 2.3757396449704142,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 26,
+          "lateral_offset_m": -0.015625,
+          "vertical_offset_m": 0.046296296296296294,
+          "axis_misalignment_deg": 9.576,
+          "incidence_deg": 18.51020408163265,
+          "normal_speed_m_per_s": 9.942148760330578,
+          "keeper_delay_scale": 0.7707100591715976,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 27,
+          "lateral_offset_m": 0.034375,
+          "vertical_offset_m": -0.04876543209876544,
+          "axis_misalignment_deg": 13.976,
+          "incidence_deg": 21.36734693877551,
+          "normal_speed_m_per_s": 11.123966942148762,
+          "keeper_delay_scale": 0.9053254437869822,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 28,
+          "lateral_offset_m": -0.028125,
+          "vertical_offset_m": -0.015432098765432105,
+          "axis_misalignment_deg": 18.376,
+          "incidence_deg": 4.63265306122449,
+          "normal_speed_m_per_s": 12.305785123966942,
+          "keeper_delay_scale": 1.0399408284023668,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 29,
+          "lateral_offset_m": 0.021875000000000006,
+          "vertical_offset_m": 0.017901234567901228,
+          "axis_misalignment_deg": 22.776,
+          "incidence_deg": 7.489795918367347,
+          "normal_speed_m_per_s": 13.487603305785125,
+          "keeper_delay_scale": 1.1745562130177514,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 30,
+          "lateral_offset_m": -0.0031250000000000028,
+          "vertical_offset_m": -0.037654320987654324,
+          "axis_misalignment_deg": 6.056,
+          "incidence_deg": 10.346938775510203,
+          "normal_speed_m_per_s": 14.669421487603305,
+          "keeper_delay_scale": 1.3091715976331362,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 31,
+          "lateral_offset_m": 0.046875,
+          "vertical_offset_m": -0.004320987654320992,
+          "axis_misalignment_deg": 10.456,
+          "incidence_deg": 13.204081632653061,
+          "normal_speed_m_per_s": 15.851239669421489,
+          "keeper_delay_scale": 1.4437869822485208,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 32,
+          "lateral_offset_m": -0.0484375,
+          "vertical_offset_m": 0.02901234567901234,
+          "axis_misalignment_deg": 14.856,
+          "incidence_deg": 16.06122448979592,
+          "normal_speed_m_per_s": 17.03305785123967,
+          "keeper_delay_scale": 1.5784023668639053,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 33,
+          "lateral_offset_m": 0.0015625000000000014,
+          "vertical_offset_m": -0.02654320987654321,
+          "axis_misalignment_deg": 19.256000000000004,
+          "incidence_deg": 18.918367346938773,
+          "normal_speed_m_per_s": 5.322314049586777,
+          "keeper_delay_scale": 1.7130177514792901,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 34,
+          "lateral_offset_m": -0.0234375,
+          "vertical_offset_m": 0.006790123456790129,
+          "axis_misalignment_deg": 23.656000000000002,
+          "incidence_deg": 21.77551020408163,
+          "normal_speed_m_per_s": 6.5041322314049586,
+          "keeper_delay_scale": 1.8476331360946745,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 35,
+          "lateral_offset_m": 0.026562500000000003,
+          "vertical_offset_m": 0.040123456790123455,
+          "axis_misalignment_deg": 6.936,
+          "incidence_deg": 5.040816326530612,
+          "normal_speed_m_per_s": 7.685950413223141,
+          "keeper_delay_scale": 1.982248520710059,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 36,
+          "lateral_offset_m": -0.035937500000000004,
+          "vertical_offset_m": -0.04506172839506173,
+          "axis_misalignment_deg": 11.336,
+          "incidence_deg": 7.8979591836734695,
+          "normal_speed_m_per_s": 8.867768595041323,
+          "keeper_delay_scale": 2.116863905325444,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 37,
+          "lateral_offset_m": 0.014062500000000006,
+          "vertical_offset_m": -0.011728395061728396,
+          "axis_misalignment_deg": 15.736,
+          "incidence_deg": 10.755102040816325,
+          "normal_speed_m_per_s": 10.049586776859504,
+          "keeper_delay_scale": 2.2514792899408285,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 38,
+          "lateral_offset_m": -0.010937500000000003,
+          "vertical_offset_m": 0.02160493827160495,
+          "axis_misalignment_deg": 20.136000000000003,
+          "incidence_deg": 13.612244897959183,
+          "normal_speed_m_per_s": 11.231404958677686,
+          "keeper_delay_scale": 2.386094674556213,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 39,
+          "lateral_offset_m": 0.0390625,
+          "vertical_offset_m": -0.033950617283950615,
+          "axis_misalignment_deg": 24.536,
+          "incidence_deg": 16.46938775510204,
+          "normal_speed_m_per_s": 12.413223140495868,
+          "keeper_delay_scale": 0.7810650887573964,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 40,
+          "lateral_offset_m": -0.0421875,
+          "vertical_offset_m": -0.0006172839506172895,
+          "axis_misalignment_deg": 7.816,
+          "incidence_deg": 19.326530612244895,
+          "normal_speed_m_per_s": 13.59504132231405,
+          "keeper_delay_scale": 0.915680473372781,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 41,
+          "lateral_offset_m": 0.0078125,
+          "vertical_offset_m": 0.032716049382716036,
+          "axis_misalignment_deg": 12.216000000000001,
+          "incidence_deg": 22.183673469387756,
+          "normal_speed_m_per_s": 14.776859504132233,
+          "keeper_delay_scale": 1.0502958579881656,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 42,
+          "lateral_offset_m": -0.0171875,
+          "vertical_offset_m": -0.02283950617283951,
+          "axis_misalignment_deg": 16.616,
+          "incidence_deg": 5.448979591836735,
+          "normal_speed_m_per_s": 15.958677685950414,
+          "keeper_delay_scale": 1.1849112426035504,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 43,
+          "lateral_offset_m": 0.03281250000000001,
+          "vertical_offset_m": 0.01049382716049383,
+          "axis_misalignment_deg": 21.016000000000002,
+          "incidence_deg": 8.306122448979592,
+          "normal_speed_m_per_s": 17.140495867768596,
+          "keeper_delay_scale": 1.3195266272189348,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 44,
+          "lateral_offset_m": -0.029687500000000002,
+          "vertical_offset_m": 0.043827160493827164,
+          "axis_misalignment_deg": 25.416,
+          "incidence_deg": 11.16326530612245,
+          "normal_speed_m_per_s": 5.429752066115703,
+          "keeper_delay_scale": 1.4541420118343196,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 45,
+          "lateral_offset_m": 0.020312499999999997,
+          "vertical_offset_m": -0.04135802469135803,
+          "axis_misalignment_deg": 8.696,
+          "incidence_deg": 14.020408163265305,
+          "normal_speed_m_per_s": 6.6115702479338845,
+          "keeper_delay_scale": 1.5887573964497042,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 46,
+          "lateral_offset_m": -0.004687499999999997,
+          "vertical_offset_m": -0.008024691358024694,
+          "axis_misalignment_deg": 13.096,
+          "incidence_deg": 16.877551020408163,
+          "normal_speed_m_per_s": 7.793388429752066,
+          "keeper_delay_scale": 1.723372781065089,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 47,
+          "lateral_offset_m": 0.045312500000000006,
+          "vertical_offset_m": 0.025308641975308646,
+          "axis_misalignment_deg": 17.496000000000002,
+          "incidence_deg": 19.73469387755102,
+          "normal_speed_m_per_s": 8.975206611570247,
+          "keeper_delay_scale": 1.8579881656804733,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 48,
+          "lateral_offset_m": -0.045312500000000006,
+          "vertical_offset_m": -0.030246913580246917,
+          "axis_misalignment_deg": 21.896000000000004,
+          "incidence_deg": 22.591836734693878,
+          "normal_speed_m_per_s": 10.15702479338843,
+          "keeper_delay_scale": 1.992603550295858,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 49,
+          "lateral_offset_m": 0.004687499999999997,
+          "vertical_offset_m": 0.0030864197530864126,
+          "axis_misalignment_deg": 26.296000000000003,
+          "incidence_deg": 3.058309037900875,
+          "normal_speed_m_per_s": 11.338842975206612,
+          "keeper_delay_scale": 2.1272189349112427,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 50,
+          "lateral_offset_m": -0.0203125,
+          "vertical_offset_m": 0.036419753086419746,
+          "axis_misalignment_deg": 5.352,
+          "incidence_deg": 5.915451895043732,
+          "normal_speed_m_per_s": 12.520661157024794,
+          "keeper_delay_scale": 2.2618343195266273,
+          "classification": "BOUNCE_NO_CAPTURE"
+        },
+        {
+          "index": 51,
+          "lateral_offset_m": 0.029687500000000006,
+          "vertical_offset_m": -0.019135802469135807,
+          "axis_misalignment_deg": 9.752,
+          "incidence_deg": 8.772594752186588,
+          "normal_speed_m_per_s": 13.702479338842975,
+          "keeper_delay_scale": 2.396449704142012,
+          "classification": "BOUNCE_NO_CAPTURE"
+        },
+        {
+          "index": 52,
+          "lateral_offset_m": -0.0328125,
+          "vertical_offset_m": 0.014197530864197533,
+          "axis_misalignment_deg": 14.152000000000001,
+          "incidence_deg": 11.629737609329446,
+          "normal_speed_m_per_s": 14.884297520661157,
+          "keeper_delay_scale": 0.7914201183431953,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 53,
+          "lateral_offset_m": 0.017187499999999994,
+          "vertical_offset_m": 0.04753086419753086,
+          "axis_misalignment_deg": 18.552000000000003,
+          "incidence_deg": 14.486880466472302,
+          "normal_speed_m_per_s": 16.06611570247934,
+          "keeper_delay_scale": 0.9260355029585798,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 54,
+          "lateral_offset_m": -0.0078125,
+          "vertical_offset_m": -0.047530864197530866,
+          "axis_misalignment_deg": 22.952,
+          "incidence_deg": 17.344023323615158,
+          "normal_speed_m_per_s": 17.247933884297524,
+          "keeper_delay_scale": 1.0606508875739644,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 55,
+          "lateral_offset_m": 0.0421875,
+          "vertical_offset_m": -0.014197530864197533,
+          "axis_misalignment_deg": 6.232,
+          "incidence_deg": 20.201166180758015,
+          "normal_speed_m_per_s": 5.537190082644628,
+          "keeper_delay_scale": 1.1952662721893492,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 56,
+          "lateral_offset_m": -0.0390625,
+          "vertical_offset_m": 0.019135802469135793,
+          "axis_misalignment_deg": 10.632,
+          "incidence_deg": 3.466472303206997,
+          "normal_speed_m_per_s": 6.7190082644628095,
+          "keeper_delay_scale": 1.3298816568047338,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 57,
+          "lateral_offset_m": 0.010937500000000003,
+          "vertical_offset_m": -0.03641975308641976,
+          "axis_misalignment_deg": 15.032,
+          "incidence_deg": 6.323615160349854,
+          "normal_speed_m_per_s": 7.900826446280991,
+          "keeper_delay_scale": 1.4644970414201184,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 58,
+          "lateral_offset_m": -0.014062499999999999,
+          "vertical_offset_m": -0.0030864197530864196,
+          "axis_misalignment_deg": 19.432000000000002,
+          "incidence_deg": 9.18075801749271,
+          "normal_speed_m_per_s": 9.082644628099173,
+          "keeper_delay_scale": 1.599112426035503,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 59,
+          "lateral_offset_m": 0.0359375,
+          "vertical_offset_m": 0.030246913580246906,
+          "axis_misalignment_deg": 23.832,
+          "incidence_deg": 12.037900874635568,
+          "normal_speed_m_per_s": 10.264462809917354,
+          "keeper_delay_scale": 1.7337278106508878,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 60,
+          "lateral_offset_m": -0.026562500000000003,
+          "vertical_offset_m": -0.025308641975308646,
+          "axis_misalignment_deg": 7.112,
+          "incidence_deg": 14.895043731778426,
+          "normal_speed_m_per_s": 11.446280991735538,
+          "keeper_delay_scale": 1.8683431952662723,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 61,
+          "lateral_offset_m": 0.0234375,
+          "vertical_offset_m": 0.008024691358024694,
+          "axis_misalignment_deg": 11.512,
+          "incidence_deg": 17.752186588921283,
+          "normal_speed_m_per_s": 12.628099173553718,
+          "keeper_delay_scale": 2.002958579881657,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 62,
+          "lateral_offset_m": -0.0015625000000000014,
+          "vertical_offset_m": 0.04135802469135802,
+          "axis_misalignment_deg": 15.912,
+          "incidence_deg": 20.609329446064137,
+          "normal_speed_m_per_s": 13.809917355371901,
+          "keeper_delay_scale": 2.1375739644970415,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 63,
+          "lateral_offset_m": 0.04843750000000001,
+          "vertical_offset_m": -0.043827160493827164,
+          "axis_misalignment_deg": 20.312,
+          "incidence_deg": 3.8746355685131197,
+          "normal_speed_m_per_s": 14.991735537190083,
+          "keeper_delay_scale": 2.272189349112426,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 64,
+          "lateral_offset_m": -0.049218750000000006,
+          "vertical_offset_m": -0.01049382716049383,
+          "axis_misalignment_deg": 24.712,
+          "incidence_deg": 6.7317784256559765,
+          "normal_speed_m_per_s": 16.173553719008265,
+          "keeper_delay_scale": 2.4068047337278107,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 65,
+          "lateral_offset_m": 0.0007812499999999972,
+          "vertical_offset_m": 0.022839506172839502,
+          "axis_misalignment_deg": 7.992,
+          "incidence_deg": 9.588921282798832,
+          "normal_speed_m_per_s": 17.355371900826448,
+          "keeper_delay_scale": 0.8017751479289941,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 66,
+          "lateral_offset_m": -0.02421875,
+          "vertical_offset_m": -0.03271604938271605,
+          "axis_misalignment_deg": 12.392,
+          "incidence_deg": 12.44606413994169,
+          "normal_speed_m_per_s": 5.644628099173554,
+          "keeper_delay_scale": 0.9363905325443788,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 67,
+          "lateral_offset_m": 0.025781250000000006,
+          "vertical_offset_m": 0.0006172839506172895,
+          "axis_misalignment_deg": 16.792,
+          "incidence_deg": 15.303206997084548,
+          "normal_speed_m_per_s": 6.8264462809917354,
+          "keeper_delay_scale": 1.0710059171597632,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 68,
+          "lateral_offset_m": -0.03671875,
+          "vertical_offset_m": 0.0339506172839506,
+          "axis_misalignment_deg": 21.192000000000004,
+          "incidence_deg": 18.160349854227405,
+          "normal_speed_m_per_s": 8.008264462809917,
+          "keeper_delay_scale": 1.2056213017751478,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 69,
+          "lateral_offset_m": 0.013281249999999994,
+          "vertical_offset_m": -0.02160493827160494,
+          "axis_misalignment_deg": 25.592000000000002,
+          "incidence_deg": 21.017492711370263,
+          "normal_speed_m_per_s": 9.190082644628099,
+          "keeper_delay_scale": 1.3402366863905324,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 70,
+          "lateral_offset_m": -0.01171875,
+          "vertical_offset_m": 0.011728395061728389,
+          "axis_misalignment_deg": 8.872,
+          "incidence_deg": 4.282798833819242,
+          "normal_speed_m_per_s": 10.371900826446282,
+          "keeper_delay_scale": 1.4748520710059172,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 71,
+          "lateral_offset_m": 0.03828125,
+          "vertical_offset_m": 0.045061728395061715,
+          "axis_misalignment_deg": 13.272,
+          "incidence_deg": 7.1399416909620985,
+          "normal_speed_m_per_s": 11.553719008264464,
+          "keeper_delay_scale": 1.6094674556213018,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 72,
+          "lateral_offset_m": -0.04296875,
+          "vertical_offset_m": -0.04012345679012346,
+          "axis_misalignment_deg": 17.672,
+          "incidence_deg": 9.997084548104956,
+          "normal_speed_m_per_s": 12.735537190082646,
+          "keeper_delay_scale": 1.7440828402366866,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 73,
+          "lateral_offset_m": 0.007031250000000003,
+          "vertical_offset_m": -0.006790123456790129,
+          "axis_misalignment_deg": 22.072000000000003,
+          "incidence_deg": 12.854227405247812,
+          "normal_speed_m_per_s": 13.917355371900825,
+          "keeper_delay_scale": 1.8786982248520712,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 74,
+          "lateral_offset_m": -0.01796875,
+          "vertical_offset_m": 0.02654320987654321,
+          "axis_misalignment_deg": 26.472,
+          "incidence_deg": 15.71137026239067,
+          "normal_speed_m_per_s": 15.099173553719009,
+          "keeper_delay_scale": 2.0133136094674557,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 75,
+          "lateral_offset_m": 0.03203125,
+          "vertical_offset_m": -0.029012345679012348,
+          "axis_misalignment_deg": 5.5280000000000005,
+          "incidence_deg": 18.568513119533524,
+          "normal_speed_m_per_s": 16.280991735537192,
+          "keeper_delay_scale": 2.1479289940828403,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 76,
+          "lateral_offset_m": -0.030468750000000003,
+          "vertical_offset_m": 0.004320987654320985,
+          "axis_misalignment_deg": 9.928,
+          "incidence_deg": 21.42565597667638,
+          "normal_speed_m_per_s": 17.462809917355372,
+          "keeper_delay_scale": 2.2825443786982254,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 77,
+          "lateral_offset_m": 0.01953125,
+          "vertical_offset_m": 0.03765432098765431,
+          "axis_misalignment_deg": 14.328000000000001,
+          "incidence_deg": 4.690962099125365,
+          "normal_speed_m_per_s": 5.75206611570248,
+          "keeper_delay_scale": 2.4171597633136095,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 78,
+          "lateral_offset_m": -0.005468750000000001,
+          "vertical_offset_m": -0.017901234567901235,
+          "axis_misalignment_deg": 18.728,
+          "incidence_deg": 7.5481049562682205,
+          "normal_speed_m_per_s": 6.933884297520661,
+          "keeper_delay_scale": 0.8121301775147929,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 79,
+          "lateral_offset_m": 0.04453125000000001,
+          "vertical_offset_m": 0.015432098765432098,
+          "axis_misalignment_deg": 23.128,
+          "incidence_deg": 10.405247813411078,
+          "normal_speed_m_per_s": 8.115702479338843,
+          "keeper_delay_scale": 0.9467455621301775,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 80,
+          "lateral_offset_m": -0.04609375,
+          "vertical_offset_m": 0.048765432098765424,
+          "axis_misalignment_deg": 6.4079999999999995,
+          "incidence_deg": 13.262390670553936,
+          "normal_speed_m_per_s": 9.297520661157025,
+          "keeper_delay_scale": 1.081360946745562,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 81,
+          "lateral_offset_m": 0.00390625,
+          "vertical_offset_m": -0.04958847736625515,
+          "axis_misalignment_deg": 10.808,
+          "incidence_deg": 16.11953352769679,
+          "normal_speed_m_per_s": 10.479338842975206,
+          "keeper_delay_scale": 1.2159763313609468,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 82,
+          "lateral_offset_m": -0.02109375,
+          "vertical_offset_m": -0.016255144032921817,
+          "axis_misalignment_deg": 15.208,
+          "incidence_deg": 18.97667638483965,
+          "normal_speed_m_per_s": 11.66115702479339,
+          "keeper_delay_scale": 1.3505917159763314,
+          "classification": "MARGINAL_RETAINED"
+        },
+        {
+          "index": 83,
+          "lateral_offset_m": 0.02890625000000001,
+          "vertical_offset_m": 0.017078189300411523,
+          "axis_misalignment_deg": 19.608000000000004,
+          "incidence_deg": 21.833819241982507,
+          "normal_speed_m_per_s": 12.84297520661157,
+          "keeper_delay_scale": 1.485207100591716,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 84,
+          "lateral_offset_m": -0.033593750000000006,
+          "vertical_offset_m": -0.03847736625514404,
+          "axis_misalignment_deg": 24.008000000000003,
+          "incidence_deg": 5.099125364431487,
+          "normal_speed_m_per_s": 14.024793388429753,
+          "keeper_delay_scale": 1.6198224852071008,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 85,
+          "lateral_offset_m": 0.016406249999999997,
+          "vertical_offset_m": -0.005144032921810704,
+          "axis_misalignment_deg": 7.288,
+          "incidence_deg": 7.956268221574343,
+          "normal_speed_m_per_s": 15.206611570247935,
+          "keeper_delay_scale": 1.7544378698224854,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 86,
+          "lateral_offset_m": -0.008593749999999997,
+          "vertical_offset_m": 0.028189300411522622,
+          "axis_misalignment_deg": 11.688,
+          "incidence_deg": 10.8134110787172,
+          "normal_speed_m_per_s": 16.388429752066116,
+          "keeper_delay_scale": 1.8890532544378698,
+          "classification": "SPEED_WINDOW_MISS"
+        },
+        {
+          "index": 87,
+          "lateral_offset_m": 0.041406250000000006,
+          "vertical_offset_m": -0.027366255144032924,
+          "axis_misalignment_deg": 16.088,
+          "incidence_deg": 13.670553935860056,
+          "normal_speed_m_per_s": 17.5702479338843,
+          "keeper_delay_scale": 2.0236686390532546,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 88,
+          "lateral_offset_m": -0.039843750000000004,
+          "vertical_offset_m": 0.005967078189300409,
+          "axis_misalignment_deg": 20.488,
+          "incidence_deg": 16.527696793002914,
+          "normal_speed_m_per_s": 5.859504132231405,
+          "keeper_delay_scale": 2.158284023668639,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 89,
+          "lateral_offset_m": 0.010156249999999999,
+          "vertical_offset_m": 0.039300411522633735,
+          "axis_misalignment_deg": 24.888,
+          "incidence_deg": 19.38483965014577,
+          "normal_speed_m_per_s": 7.041322314049587,
+          "keeper_delay_scale": 2.2928994082840237,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 90,
+          "lateral_offset_m": -0.014843750000000003,
+          "vertical_offset_m": -0.04588477366255144,
+          "axis_misalignment_deg": 8.168,
+          "incidence_deg": 22.24198250728863,
+          "normal_speed_m_per_s": 8.223140495867769,
+          "keeper_delay_scale": 2.4275147928994083,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 91,
+          "lateral_offset_m": 0.03515625,
+          "vertical_offset_m": -0.012551440329218115,
+          "axis_misalignment_deg": 12.568000000000001,
+          "incidence_deg": 5.507288629737609,
+          "normal_speed_m_per_s": 9.40495867768595,
+          "keeper_delay_scale": 0.8224852071005917,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 92,
+          "lateral_offset_m": -0.02734375,
+          "vertical_offset_m": 0.02078189300411523,
+          "axis_misalignment_deg": 16.968,
+          "incidence_deg": 8.364431486880466,
+          "normal_speed_m_per_s": 10.586776859504132,
+          "keeper_delay_scale": 0.9571005917159763,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 93,
+          "lateral_offset_m": 0.022656250000000003,
+          "vertical_offset_m": -0.034773662551440335,
+          "axis_misalignment_deg": 21.368000000000002,
+          "incidence_deg": 11.221574344023324,
+          "normal_speed_m_per_s": 11.768595041322314,
+          "keeper_delay_scale": 1.0917159763313609,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 94,
+          "lateral_offset_m": -0.0023437499999999986,
+          "vertical_offset_m": -0.0014403292181070018,
+          "axis_misalignment_deg": 25.768,
+          "incidence_deg": 14.07871720116618,
+          "normal_speed_m_per_s": 12.950413223140496,
+          "keeper_delay_scale": 1.2263313609467454,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 95,
+          "lateral_offset_m": 0.04765625,
+          "vertical_offset_m": 0.03189300411522632,
+          "axis_misalignment_deg": 9.048,
+          "incidence_deg": 16.93586005830904,
+          "normal_speed_m_per_s": 14.132231404958677,
+          "keeper_delay_scale": 1.3609467455621302,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 96,
+          "lateral_offset_m": -0.047656250000000004,
+          "vertical_offset_m": -0.02366255144032922,
+          "axis_misalignment_deg": 13.448,
+          "incidence_deg": 19.793002915451893,
+          "normal_speed_m_per_s": 15.31404958677686,
+          "keeper_delay_scale": 1.4955621301775148,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 97,
+          "lateral_offset_m": 0.0023437499999999986,
+          "vertical_offset_m": 0.009670781893004111,
+          "axis_misalignment_deg": 17.848000000000003,
+          "incidence_deg": 22.65014577259475,
+          "normal_speed_m_per_s": 16.49586776859504,
+          "keeper_delay_scale": 1.6301775147928994,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 98,
+          "lateral_offset_m": -0.022656250000000003,
+          "vertical_offset_m": 0.043004115226337444,
+          "axis_misalignment_deg": 22.248000000000005,
+          "incidence_deg": 3.116618075801749,
+          "normal_speed_m_per_s": 17.677685950413224,
+          "keeper_delay_scale": 1.7647928994082842,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 99,
+          "lateral_offset_m": 0.02734375,
+          "vertical_offset_m": -0.04218106995884774,
+          "axis_misalignment_deg": 26.648000000000003,
+          "incidence_deg": 5.973760932944606,
+          "normal_speed_m_per_s": 5.966942148760331,
+          "keeper_delay_scale": 1.8994082840236688,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 100,
+          "lateral_offset_m": -0.03515625,
+          "vertical_offset_m": -0.008847736625514406,
+          "axis_misalignment_deg": 5.704,
+          "incidence_deg": 8.830903790087463,
+          "normal_speed_m_per_s": 7.148760330578512,
+          "keeper_delay_scale": 2.034023668639053,
+          "classification": "CAPTURED_RETAINED"
+        },
+        {
+          "index": 128,
+          "lateral_offset_m": -0.049609375000000004,
+          "vertical_offset_m": 0.025720164609053506,
+          "axis_misalignment_deg": 18.235200000000003,
+          "incidence_deg": 10.463556851311953,
+          "normal_speed_m_per_s": 13.282494365138994,
+          "keeper_delay_scale": 2.3239644970414206,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 192,
+          "lateral_offset_m": -0.048828125,
+          "vertical_offset_m": -0.03683127572016461,
+          "axis_misalignment_deg": 16.8272,
+          "incidence_deg": 14.195335276967928,
+          "normal_speed_m_per_s": 11.563486100676185,
+          "keeper_delay_scale": 2.1073054164770144,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 256,
+          "lateral_offset_m": -0.0498046875,
+          "vertical_offset_m": -0.001714677640603568,
+          "axis_misalignment_deg": 10.3504,
+          "incidence_deg": 15.128279883381925,
+          "normal_speed_m_per_s": 8.672426746806911,
+          "keeper_delay_scale": 2.0244651797906235,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 320,
+          "lateral_offset_m": -0.0490234375,
+          "vertical_offset_m": 0.0377914951989026,
+          "axis_misalignment_deg": 8.9424,
+          "incidence_deg": 18.8600583090379,
+          "normal_speed_m_per_s": 6.9534184823441025,
+          "keeper_delay_scale": 1.9416249431042332,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 384,
+          "lateral_offset_m": -0.0494140625,
+          "vertical_offset_m": -0.024759945130315503,
+          "axis_misalignment_deg": 23.585600000000003,
+          "incidence_deg": 22.192003331945024,
+          "normal_speed_m_per_s": 16.954921111945907,
+          "keeper_delay_scale": 1.7249658625398272,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 448,
+          "lateral_offset_m": -0.048632812500000004,
+          "vertical_offset_m": 0.011454046639231816,
+          "axis_misalignment_deg": 22.177600000000005,
+          "incidence_deg": 3.5331112036651398,
+          "normal_speed_m_per_s": 15.235912847483096,
+          "keeper_delay_scale": 1.6421256258534367,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 512,
+          "lateral_offset_m": -0.04990234375,
+          "vertical_offset_m": 0.04657064471879287,
+          "axis_misalignment_deg": 15.700800000000001,
+          "incidence_deg": 7.264889629321116,
+          "normal_speed_m_per_s": 12.344853493613822,
+          "keeper_delay_scale": 1.4254665452890305,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 576,
+          "lateral_offset_m": -0.049121093750000004,
+          "vertical_offset_m": -0.045610425240054875,
+          "axis_misalignment_deg": 10.0688,
+          "incidence_deg": 10.996668054977093,
+          "normal_speed_m_per_s": 10.625845229151015,
+          "keeper_delay_scale": 1.34262630860264,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 640,
+          "lateral_offset_m": -0.04951171875,
+          "vertical_offset_m": -0.006104252400548696,
+          "axis_misalignment_deg": 7.6470400000000005,
+          "incidence_deg": 11.929612661391086,
+          "normal_speed_m_per_s": 7.734785875281743,
+          "keeper_delay_scale": 1.2597860719162495,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 704,
+          "lateral_offset_m": -0.048730468750000006,
+          "vertical_offset_m": 0.020233196159122085,
+          "axis_misalignment_deg": 23.13504,
+          "incidence_deg": 15.26155768429821,
+          "normal_speed_m_per_s": 6.015777610818933,
+          "keeper_delay_scale": 1.0431269913518435,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 768,
+          "lateral_offset_m": -0.049707031250000006,
+          "vertical_offset_m": -0.03390489254686786,
+          "axis_misalignment_deg": 20.882240000000003,
+          "incidence_deg": 18.993336109954186,
+          "normal_speed_m_per_s": 16.01728024042074,
+          "keeper_delay_scale": 0.9602867546654529,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 832,
+          "lateral_offset_m": -0.04892578125,
+          "vertical_offset_m": 0.002309099222679467,
+          "axis_misalignment_deg": 15.25024,
+          "incidence_deg": 22.72511453561016,
+          "normal_speed_m_per_s": 14.298271975957926,
+          "keeper_delay_scale": 0.8774465179790624,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 896,
+          "lateral_offset_m": -0.04931640625,
+          "vertical_offset_m": 0.02864654778235025,
+          "axis_misalignment_deg": 12.99744,
+          "incidence_deg": 4.0662224073302795,
+          "normal_speed_m_per_s": 11.407212622088656,
+          "keeper_delay_scale": 2.4004324078288577,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 960,
+          "lateral_offset_m": -0.04853515625,
+          "vertical_offset_m": -0.020736168267032465,
+          "axis_misalignment_deg": 7.3654399999999995,
+          "incidence_deg": 7.798000832986255,
+          "normal_speed_m_per_s": 9.688204357625846,
+          "keeper_delay_scale": 2.317592171142467,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1024,
+          "lateral_offset_m": -0.049951171875000006,
+          "vertical_offset_m": 0.014380429812528572,
+          "axis_misalignment_deg": 26.232640000000004,
+          "incidence_deg": 11.529779258642233,
+          "normal_speed_m_per_s": 6.797145003756574,
+          "keeper_delay_scale": 2.100933090578061,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1088,
+          "lateral_offset_m": -0.049169921875,
+          "vertical_offset_m": 0.040717878372199354,
+          "axis_misalignment_deg": 20.600640000000002,
+          "incidence_deg": 12.062890462307372,
+          "normal_speed_m_per_s": 17.970698722764837,
+          "keeper_delay_scale": 2.0180928538916705,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1152,
+          "lateral_offset_m": -0.049560546875,
+          "vertical_offset_m": -0.04158664837677184,
+          "axis_misalignment_deg": 14.123840000000001,
+          "incidence_deg": 15.794668887963347,
+          "normal_speed_m_per_s": 15.079639368895567,
+          "keeper_delay_scale": 1.93525261720528,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1216,
+          "lateral_offset_m": -0.048779296875,
+          "vertical_offset_m": -0.01634659350708733,
+          "axis_misalignment_deg": 12.71584,
+          "incidence_deg": 19.52644731361932,
+          "normal_speed_m_per_s": 12.188580015026297,
+          "keeper_delay_scale": 1.718593536640874,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1280,
+          "lateral_offset_m": -0.049755859375,
+          "vertical_offset_m": 0.023159579332418842,
+          "axis_misalignment_deg": 6.07008,
+          "incidence_deg": 20.45939192003332,
+          "normal_speed_m_per_s": 10.469571750563485,
+          "keeper_delay_scale": 1.6357532999544835,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1344,
+          "lateral_offset_m": -0.048974609375000006,
+          "vertical_offset_m": -0.029515317786922728,
+          "axis_misalignment_deg": 25.78208,
+          "incidence_deg": 4.599333610995418,
+          "normal_speed_m_per_s": 7.471962297657264,
+          "keeper_delay_scale": 1.5529130632680928,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1408,
+          "lateral_offset_m": -0.049365234375000004,
+          "vertical_offset_m": -0.0031778692272519393,
+          "axis_misalignment_deg": 19.305280000000003,
+          "incidence_deg": 7.93127863390254,
+          "normal_speed_m_per_s": 5.752954033194454,
+          "keeper_delay_scale": 1.336253982703687,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1472,
+          "lateral_offset_m": -0.048583984375,
+          "vertical_offset_m": 0.03157293095564699,
+          "axis_misalignment_deg": 17.897280000000002,
+          "incidence_deg": 8.864223240316534,
+          "normal_speed_m_per_s": 15.754456662796258,
+          "keeper_delay_scale": 1.2534137460172963,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1536,
+          "lateral_offset_m": -0.049853515625000004,
+          "vertical_offset_m": -0.017809785093735715,
+          "axis_misalignment_deg": 11.42048,
+          "incidence_deg": 12.596001665972512,
+          "normal_speed_m_per_s": 14.035448398333447,
+          "keeper_delay_scale": 1.0367546654528903,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1600,
+          "lateral_offset_m": -0.049072265625,
+          "vertical_offset_m": 0.008527663465935073,
+          "axis_misalignment_deg": 5.78848,
+          "incidence_deg": 16.327780091628483,
+          "normal_speed_m_per_s": 11.144389044464177,
+          "keeper_delay_scale": 0.9539144287664998,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1664,
+          "lateral_offset_m": -0.049462890625000006,
+          "vertical_offset_m": 0.04474165523548239,
+          "axis_misalignment_deg": 24.65568,
+          "incidence_deg": 20.059558517284465,
+          "normal_speed_m_per_s": 9.425380780001365,
+          "keeper_delay_scale": 0.8710741920801093,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1728,
+          "lateral_offset_m": -0.048681640625,
+          "vertical_offset_m": -0.048536808413351624,
+          "axis_misalignment_deg": 19.023680000000002,
+          "incidence_deg": 20.5926697209496,
+          "normal_speed_m_per_s": 6.534321426132095,
+          "keeper_delay_scale": 2.3940600819299043,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1792,
+          "lateral_offset_m": -0.049658203125,
+          "vertical_offset_m": -0.012322816643804302,
+          "axis_misalignment_deg": 16.77088,
+          "incidence_deg": 4.732611411911703,
+          "normal_speed_m_per_s": 17.70787514514036,
+          "keeper_delay_scale": 2.3112198452435138,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1856,
+          "lateral_offset_m": -0.048876953125000004,
+          "vertical_offset_m": 0.027183356195701877,
+          "axis_misalignment_deg": 11.13888,
+          "incidence_deg": 8.46438983756768,
+          "normal_speed_m_per_s": 14.816815791271088,
+          "keeper_delay_scale": 2.2283796085571232,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1920,
+          "lateral_offset_m": -0.049267578125,
+          "vertical_offset_m": -0.035368084133516234,
+          "axis_misalignment_deg": 8.71712,
+          "incidence_deg": 9.397334443981675,
+          "normal_speed_m_per_s": 13.097807526808277,
+          "keeper_delay_scale": 2.0117205279927175,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 1984,
+          "lateral_offset_m": -0.048486328125000006,
+          "vertical_offset_m": -0.0002514860539551897,
+          "axis_misalignment_deg": 24.20512,
+          "incidence_deg": 13.129112869637652,
+          "normal_speed_m_per_s": 10.206748172939008,
+          "keeper_delay_scale": 1.928880291306327,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2048,
+          "lateral_offset_m": -0.049975585937500004,
+          "vertical_offset_m": 0.03596250571559213,
+          "axis_misalignment_deg": 21.952320000000004,
+          "incidence_deg": 16.860891295293627,
+          "normal_speed_m_per_s": 8.487739908476197,
+          "keeper_delay_scale": 1.712221210741921,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2112,
+          "lateral_offset_m": -0.0491943359375,
+          "vertical_offset_m": -0.026588934613625978,
+          "axis_misalignment_deg": 16.320320000000002,
+          "incidence_deg": 17.394002498958763,
+          "normal_speed_m_per_s": 5.596680554606926,
+          "keeper_delay_scale": 1.6293809740555303,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2176,
+          "lateral_offset_m": -0.049584960937500006,
+          "vertical_offset_m": 0.012917238225880201,
+          "axis_misalignment_deg": 9.843520000000002,
+          "incidence_deg": 21.125780924614745,
+          "normal_speed_m_per_s": 16.77023427361519,
+          "keeper_delay_scale": 1.5465407373691398,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2240,
+          "lateral_offset_m": -0.0488037109375,
+          "vertical_offset_m": 0.04754610577655845,
+          "axis_misalignment_deg": 8.43552,
+          "incidence_deg": 5.265722615576843,
+          "normal_speed_m_per_s": 13.879174919745918,
+          "keeper_delay_scale": 1.3195878995833479,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2304,
+          "lateral_offset_m": -0.0497802734375,
+          "vertical_offset_m": -0.04463496418228929,
+          "axis_misalignment_deg": 23.07872,
+          "incidence_deg": 6.198667221990837,
+          "normal_speed_m_per_s": 10.988115565876647,
+          "keeper_delay_scale": 1.2367476628969574,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2368,
+          "lateral_offset_m": -0.048999023437500004,
+          "vertical_offset_m": -0.008420972412741964,
+          "axis_misalignment_deg": 21.670720000000003,
+          "incidence_deg": 9.930445647646813,
+          "normal_speed_m_per_s": 9.269107301413836,
+          "keeper_delay_scale": 1.0200885823325514,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2432,
+          "lateral_offset_m": -0.0493896484375,
+          "vertical_offset_m": 0.01681908245694254,
+          "axis_misalignment_deg": 15.19392,
+          "incidence_deg": 13.205271613018386,
+          "normal_speed_m_per_s": 6.378047947544567,
+          "keeper_delay_scale": 0.9372483456461609,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2496,
+          "lateral_offset_m": -0.048608398437500006,
+          "vertical_offset_m": -0.032563633592440175,
+          "axis_misalignment_deg": 13.78592,
+          "incidence_deg": 16.93705003867436,
+          "normal_speed_m_per_s": 17.551601666552834,
+          "keeper_delay_scale": 0.8544081089597704,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2560,
+          "lateral_offset_m": -0.0498779296875,
+          "vertical_offset_m": 0.003650358177107141,
+          "axis_misalignment_deg": 7.14016,
+          "incidence_deg": 17.869994645088354,
+          "normal_speed_m_per_s": 14.66054231268356,
+          "keeper_delay_scale": 2.3773939988095654,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2624,
+          "lateral_offset_m": -0.049096679687500006,
+          "vertical_offset_m": 0.029987806736777922,
+          "axis_misalignment_deg": 26.85216,
+          "incidence_deg": 21.60177307074433,
+          "normal_speed_m_per_s": 12.941534048220749,
+          "keeper_delay_scale": 2.294553762123175,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2688,
+          "lateral_offset_m": -0.049487304687500004,
+          "vertical_offset_m": -0.02378448407254992,
+          "axis_misalignment_deg": 20.37536,
+          "incidence_deg": 5.741714761706431,
+          "normal_speed_m_per_s": 9.943924595314527,
+          "keeper_delay_scale": 2.2117135254367843,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2752,
+          "lateral_offset_m": -0.0487060546875,
+          "vertical_offset_m": 0.01572168876695626,
+          "axis_misalignment_deg": 13.89856,
+          "incidence_deg": 6.274825965371571,
+          "normal_speed_m_per_s": 8.224916330851718,
+          "keeper_delay_scale": 1.9950544448723784,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2816,
+          "lateral_offset_m": -0.0496826171875,
+          "vertical_offset_m": 0.04205913732662704,
+          "axis_misalignment_deg": 12.49056,
+          "incidence_deg": 10.006604391027548,
+          "normal_speed_m_per_s": 5.333856976982447,
+          "keeper_delay_scale": 1.912214208185988,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2880,
+          "lateral_offset_m": -0.0489013671875,
+          "vertical_offset_m": -0.04024538942234416,
+          "axis_misalignment_deg": 6.0137599999999996,
+          "incidence_deg": 13.738382816683522,
+          "normal_speed_m_per_s": 16.507410695990714,
+          "keeper_delay_scale": 1.695555127621582,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 2944,
+          "lateral_offset_m": -0.0492919921875,
+          "vertical_offset_m": -0.015371132449321749,
+          "axis_misalignment_deg": 25.72576,
+          "incidence_deg": 14.671327423097518,
+          "normal_speed_m_per_s": 13.616351342121439,
+          "keeper_delay_scale": 1.6127148909351914,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3008,
+          "lateral_offset_m": -0.048510742187500004,
+          "vertical_offset_m": 0.020842859320225587,
+          "axis_misalignment_deg": 19.24896,
+          "incidence_deg": 18.403105848753498,
+          "normal_speed_m_per_s": 11.897343077658629,
+          "keeper_delay_scale": 1.5298746542488009,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3072,
+          "lateral_offset_m": -0.0499267578125,
+          "vertical_offset_m": -0.028539856729157143,
+          "axis_misalignment_deg": 17.84096,
+          "incidence_deg": 22.134884274409472,
+          "normal_speed_m_per_s": 9.006283723789359,
+          "keeper_delay_scale": 1.3132155736843947,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3136,
+          "lateral_offset_m": -0.0491455078125,
+          "vertical_offset_m": -0.0022024081694863584,
+          "axis_misalignment_deg": 11.161408000000002,
+          "incidence_deg": 3.0761587433807343,
+          "normal_speed_m_per_s": 7.287275459326549,
+          "keeper_delay_scale": 1.2303753369980042,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3200,
+          "lateral_offset_m": -0.0495361328125,
+          "vertical_offset_m": 0.03291418991007468,
+          "axis_misalignment_deg": 5.529408,
+          "incidence_deg": 6.807937169036711,
+          "normal_speed_m_per_s": 17.288778088928353,
+          "keeper_delay_scale": 1.1475351003116137,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3264,
+          "lateral_offset_m": -0.048754882812500004,
+          "vertical_offset_m": -0.019760707209266884,
+          "axis_misalignment_deg": 24.396608,
+          "incidence_deg": 10.539715594692687,
+          "normal_speed_m_per_s": 15.56976982446554,
+          "keeper_delay_scale": 0.9308760197472078,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3328,
+          "lateral_offset_m": -0.049731445312500004,
+          "vertical_offset_m": 0.006576741350403904,
+          "axis_misalignment_deg": 18.764608000000003,
+          "incidence_deg": 14.271494020348662,
+          "normal_speed_m_per_s": 12.678710470596268,
+          "keeper_delay_scale": 0.8480357830608172,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3392,
+          "lateral_offset_m": -0.0489501953125,
+          "vertical_offset_m": 0.04608291418991006,
+          "axis_misalignment_deg": 16.511808,
+          "incidence_deg": 15.20443862676266,
+          "normal_speed_m_per_s": 9.787651116727,
+          "keeper_delay_scale": 2.3710216729106124,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3456,
+          "lateral_offset_m": -0.049340820312500006,
+          "vertical_offset_m": -0.047195549458923944,
+          "axis_misalignment_deg": 10.879808,
+          "incidence_deg": 18.53638364966978,
+          "normal_speed_m_per_s": 8.06864285226419,
+          "keeper_delay_scale": 2.288181436224222,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3520,
+          "lateral_offset_m": -0.0485595703125,
+          "vertical_offset_m": -0.010981557689376621,
+          "axis_misalignment_deg": 8.627008,
+          "incidence_deg": 22.268162075325755,
+          "normal_speed_m_per_s": 5.1775834983949185,
+          "keeper_delay_scale": 2.2053411995378314,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3584,
+          "lateral_offset_m": -0.049829101562500006,
+          "vertical_offset_m": 0.025232434080170715,
+          "axis_misalignment_deg": 24.115008000000003,
+          "incidence_deg": 3.609269947045874,
+          "normal_speed_m_per_s": 16.35113721740318,
+          "keeper_delay_scale": 1.9886821189734252,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3648,
+          "lateral_offset_m": -0.0490478515625,
+          "vertical_offset_m": -0.03878219783569578,
+          "axis_misalignment_deg": 21.862208000000003,
+          "incidence_deg": 7.3410483727018505,
+          "normal_speed_m_per_s": 13.460077863533911,
+          "keeper_delay_scale": 1.9058418822870347,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3712,
+          "lateral_offset_m": -0.0494384765625,
+          "vertical_offset_m": 0.0007239750038104051,
+          "axis_misalignment_deg": 16.230207999999998,
+          "incidence_deg": 11.072826798357827,
+          "normal_speed_m_per_s": 11.741069599071103,
+          "keeper_delay_scale": 1.8230016456006444,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3776,
+          "lateral_offset_m": -0.0486572265625,
+          "vertical_offset_m": 0.036937966773357714,
+          "axis_misalignment_deg": 9.584448,
+          "incidence_deg": 11.605938002022967,
+          "normal_speed_m_per_s": 8.85001024520183,
+          "keeper_delay_scale": 1.6063425650362382,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3840,
+          "lateral_offset_m": -0.0496337890625,
+          "vertical_offset_m": -0.025613473555860394,
+          "axis_misalignment_deg": 8.176448,
+          "incidence_deg": 15.337716427678941,
+          "normal_speed_m_per_s": 7.13100198073902,
+          "keeper_delay_scale": 1.5235023283498477,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3904,
+          "lateral_offset_m": -0.048852539062500006,
+          "vertical_offset_m": 0.009503124523700654,
+          "axis_misalignment_deg": 22.819648,
+          "incidence_deg": 19.069494853334916,
+          "normal_speed_m_per_s": 17.132504610340824,
+          "keeper_delay_scale": 1.3068432477854417,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 3968,
+          "lateral_offset_m": -0.049243164062500004,
+          "vertical_offset_m": 0.04900929736320683,
+          "axis_misalignment_deg": 21.411648000000003,
+          "incidence_deg": 22.801273278990895,
+          "normal_speed_m_per_s": 15.413496345878015,
+          "keeper_delay_scale": 1.2240030110990512,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 4032,
+          "lateral_offset_m": -0.0484619140625,
+          "vertical_offset_m": -0.04317177259564091,
+          "axis_misalignment_deg": 14.934847999999999,
+          "incidence_deg": 4.142381150711014,
+          "normal_speed_m_per_s": 12.415886892971791,
+          "keeper_delay_scale": 1.1411627744126607,
+          "classification": "GEOMETRY_MISS"
+        },
+        {
+          "index": 4096,
+          "lateral_offset_m": -0.04998779296875,
+          "vertical_offset_m": -0.006957780826093586,
+          "axis_misalignment_deg": 13.526848,
+          "incidence_deg": 7.874159576366989,
+          "normal_speed_m_per_s": 10.69687862850898,
+          "keeper_delay_scale": 0.9245036938482547,
+          "classification": "GEOMETRY_MISS"
+        }
+      ]
+    },
+    "mirror_scalar_error": 0.0
+  },
+  "acceptance": {
+    "a5b_dependency_hashes_integrity_and_boundary_are_fresh": true,
+    "stage_a6_remains_simulation_only_without_advancing_or_releasing_support": true,
+    "series_hertz_layer_force_identity_closes": true,
+    "elastic_zero_damping_reference_returns_energy": true,
+    "nominal_contact_energy_and_momentum_ledgers_close": true,
+    "contact_timestep_refinement_is_bounded": true,
+    "hertz_speed_scaling_reduction_is_bounded_against_detailed_sweep": true,
+    "nominal_a5b_geometry_is_captured_retained_and_screened": true,
+    "geometry_speed_and_marginal_boundaries_are_explicit": true,
+    "late_keeper_produces_bounce_not_false_capture": true,
+    "weak_keeper_produces_pullout_not_false_retention": true,
+    "high_energy_and_soft_wall_damage_screens_trip": true,
+    "stiff_wall_response_increases_peak_force": true,
+    "keeper_cycle_degradation_and_development_factor_are_explicit": true,
+    "operational_proof_deflection_is_bounded_without_structural_proof_claim": true,
+    "grid_and_halton_campaigns_expose_multiple_failure_regions": true,
+    "all_27_material_rate_sensitivities_are_finite": true,
+    "left_right_mirror_preserves_all_scalar_contact_results": true,
+    "damage_outputs_remain_provisional_proxies_not_structural_validation": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_a6\\candidate_detailed_attachment_uncertainty\\stage_a6_checkpoint.json",
+  "not_modeled": [
+    "selected_wall_or_receiver_material_constitutive_curves",
+    "mesh_resolved_stress_fracture_delamination_or_fastener_failure",
+    "measured_contact_damping_restitution_or_rate_temperature_dependence",
+    "surface_roughness_wear_contamination_water_or_corrosion",
+    "continuous_flight_contact_retrieval_timeline",
+    "hardware_certification_or_human_safety_prediction"
+  ]
+}

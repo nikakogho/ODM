@@ -172,6 +172,19 @@ low-frequency series reduction in the supported Stage 9B-3 motion. It does not
 put distributed cable nodes in the moving 26-state integrator and does not
 authorize hardware motion or human use.
 
+## Run Stage A6 detailed attachment and uncertainty campaign
+
+```powershell
+python simulation/scripts/run_stage_a6.py
+python -m unittest simulation.tests.test_stage_a6_detailed_attachment_uncertainty -v
+```
+
+This imports the exact A5B nominal contact fields without advancing its runtime,
+then evaluates candidate target geometry, nonlinear contact, layered wall
+compliance, keeper timing/retention, named failures, material sensitivities and
+deterministic grid/Halton uncertainty campaigns. Damage outputs are provisional
+screens, not structural FEA or validation.
+
 This reconstructs the old pre-ascent pose with the physical Stage 9B-2 cable
 eyes and yoke mass distribution, performs a supported zero-command settle, and
 repeats the bounded motion, convergence, fault and sensitivity campaigns. The
@@ -211,5 +224,6 @@ Results are written beneath `simulation/results/stage_01/<run-id>/`,
 `simulation/results/stage_09b3/<run-id>/`, or
 `simulation/results/stage_09b2/<run-id>/`, or
 `simulation/results/stage_10a/<run-id>/`, or
-`simulation/results/stage_10b/<run-id>/`. Each run records the scenario hash,
+`simulation/results/stage_10b/<run-id>/`, or
+`simulation/results/stage_a6/<run-id>/`. Each run records the scenario hash,
 code hashes, solver settings, platform, and complete time histories.

@@ -199,3 +199,12 @@ gate. The loaded constant-radius capstan is explicitly separate from the
 support and both receivers. All cable, friction, termination, guide and spool
 values remain provisional unbought inputs. Full distributed cable states are
 not yet inside the moving 26-state integrator. See `docs/stage-10b.md`.
+
+Parallel attachment Stage A6 now imports the field-exact A5B contact geometry
+and evaluates an editable wider target, nonlinear damped Hertz contact,
+layered wall compliance, keeper timing, pull retention and provisional cycling.
+All 19 gates, 36 focused tests and 486 repository tests pass. The nominal proxy
+peaks at 3.61 kN and 17.2 mm total series penetration, but none of the candidate
+target, wall-layer, keeper or material values is bought or measured. The broad
+4,096-case uncertainty box retains only 25.61%, demonstrating explicit miss
+regions but not estimating a real success probability. See `docs/stage-a6.md`.
