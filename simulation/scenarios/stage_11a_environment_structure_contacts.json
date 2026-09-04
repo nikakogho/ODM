@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scenario_id": "stage_11a_environment_structure_external_contacts",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "dependencies": {
+    "stage10b_scenario": "scenarios/stage_10b_guides_terminations_capstan_storage.json",
+    "stage10b_model": "src/odm_sim/stage10b_guides_terminations_capstan_storage.py",
+    "stage10b_checkpoint": "results/stage_10b/candidate_guided_capstan_storage_reintegration/stage_10b_checkpoint.json",
+    "stage10b_motion_history": "results/stage_10b/candidate_guided_capstan_storage_reintegration/supported_motion_time_history.json",
+    "stage_a6_scenario": "scenarios/stage_a6_detailed_attachment_uncertainty.json",
+    "stage_a6_model": "src/odm_sim/stage_a6_detailed_attachment_uncertainty.py",
+    "stage_a6_checkpoint": "results/stage_a6/candidate_detailed_attachment_uncertainty/stage_a6_checkpoint.json",
+    "stage_a6_contact_history": "results/stage_a6/candidate_detailed_attachment_uncertainty/contact_time_history.json"
+  },
+  "environment": {
+    "air_density_kg_per_m3": 1.225,
+    "reference_temperature_deg_c": 20.0,
+    "body_drag_coefficient": 1.10,
+    "body_reference_area_m2": 0.75,
+    "cable_drag_coefficient": 1.20,
+    "cable_diameter_m": 0.005,
+    "exposed_cable_length_each_m": 3.0,
+    "number_of_cables": 2,
+    "air_density_temperature_slope_per_deg_c": -0.0034,
+    "cable_ea_temperature_slope_per_deg_c": -0.0020,
+    "structure_stiffness_temperature_slope_per_deg_c": -0.0010,
+    "contact_damping_temperature_slope_per_deg_c": -0.0030,
+    "minimum_property_scale": 0.70,
+    "maximum_property_scale": 1.30
+  },
+  "structure": {
+    "wall_effective_mass_kg": 25.0,
+    "wall_normal_stiffness_n_per_m": 120000.0,
+    "wall_normal_damping_n_s_per_m": 3500.0,
+    "left_mount_effective_mass_kg": 10.0,
+    "right_mount_effective_mass_kg": 10.0,
+    "mount_vertical_stiffness_n_per_m": 250000.0,
+    "mount_vertical_damping_n_s_per_m": 4000.0,
+    "crossbar_equalizing_stiffness_n_per_m": 100000.0,
+    "crossbar_equalizing_damping_n_s_per_m": 1500.0,
+    "lateral_body_stiffness_n_per_m": 40000.0,
+    "lateral_body_damping_n_s_per_m": 4000.0,
+    "body_mass_kg": 160.0,
+    "wall_force_capacity_n": 5000.0,
+    "mount_force_capacity_each_n": 5000.0,
+    "maximum_wall_deflection_m": 0.010,
+    "maximum_mount_deflection_m": 0.010,
+    "maximum_lateral_displacement_m": 0.020
+  },
+  "contacts": {
+    "ground_plane_y_m": 0.0,
+    "body_lower_extent_from_com_m": 1.0,
+    "wall_plane_z_m": 8.0,
+    "body_forward_extent_from_com_m": 0.45,
+    "body_collision_radius_m": 0.25,
+    "nominal_obstacle_center_m": [0.70, 1.45, 7.55],
+    "collision_obstacle_center_m": [0.30, 1.45, 7.55],
+    "obstacle_radius_m": 0.20,
+    "normal_stiffness_n_per_m": 120000.0,
+    "normal_damping_n_s_per_m": 10000.0,
+    "tangential_damping_n_s_per_m": 5000.0,
+    "friction_coefficient": 0.60
+  },
+  "benchmarks": {
+    "sdof_mass_kg": 10.0,
+    "sdof_stiffness_n_per_m": 4000.0,
+    "sdof_damping_ratio": 0.10,
+    "sdof_initial_velocity_m_per_s": 1.0,
+    "sdof_duration_s": 4.0,
+    "linear_contact_mass_kg": 1.0,
+    "linear_contact_stiffness_n_per_m": 10000.0,
+    "linear_contact_damping_ratio": 0.20,
+    "linear_contact_impact_speed_m_per_s": 2.0,
+    "time_step_s": 0.0001,
+    "refined_time_step_s": 0.00005
+  },
+  "cases": {
+    "still_air_20c": {"wind_m_per_s": [0.0, 0.0, 0.0], "temperature_deg_c": 20.0, "gust_multiplier": 1.0},
+    "crosswind_plus_12mps_20c": {"wind_m_per_s": [12.0, 0.0, 0.0], "temperature_deg_c": 20.0, "gust_multiplier": 1.0},
+    "crosswind_minus_12mps_20c": {"wind_m_per_s": [-12.0, 0.0, 0.0], "temperature_deg_c": 20.0, "gust_multiplier": 1.0},
+    "crosswind_gust_18mps_20c": {"wind_m_per_s": [12.0, 0.0, 0.0], "temperature_deg_c": 20.0, "gust_multiplier": 1.5},
+    "crosswind_plus_12mps_cold": {"wind_m_per_s": [12.0, 0.0, 0.0], "temperature_deg_c": -20.0, "gust_multiplier": 1.0},
+    "crosswind_plus_12mps_hot": {"wind_m_per_s": [12.0, 0.0, 0.0], "temperature_deg_c": 50.0, "gust_multiplier": 1.0},
+    "headwind_12mps_20c": {"wind_m_per_s": [0.0, 0.0, 12.0], "temperature_deg_c": 20.0, "gust_multiplier": 1.0}
+  },
+  "sensitivity": {
+    "wind_speeds_m_per_s": [0.0, 6.0, 12.0],
+    "temperatures_deg_c": [-20.0, 20.0, 50.0],
+    "structure_stiffness_scales": [0.8, 1.2]
+  },
+  "acceptance_gates": {
+    "maximum_sdof_analytic_displacement_error_m": 0.000002,
+    "maximum_sdof_refinement_difference_m": 0.000002,
+    "maximum_contact_restitution_error": 0.0005,
+    "maximum_contact_refinement_difference": 0.0005,
+    "maximum_structure_force_residual_n": 0.000001,
+    "maximum_wind_force_identity_residual_n": 1e-12,
+    "required_environment_case_count": 7,
+    "required_sensitivity_case_count": 18,
+    "maximum_nominal_obstacle_penetration_m": 0.0
+  },
+  "sources": [
+    {"title": "NASA Glenn Modern Drag Equation", "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/modern-drag-equation/", "use": "vector drag magnitude uses one half density Cd area and relative speed squared"},
+    {"title": "MIT Structural Dynamics Handout 6", "url": "https://ocw.mit.edu/courses/16-20-structural-mechanics-fall-2002/35b10a9694157002e14893014de39058_ho6.pdf", "use": "mass spring damping structural mode equations"},
+    {"title": "NIST Temperature-Dependent Material Modeling for Structural Steels", "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1907.pdf", "use": "temperature-dependent property functions and uncertainty must be explicit"},
+    {"title": "NASA Contact Dynamics Predictions", "url": "https://ntrs.nasa.gov/api/citations/20240005733/downloads/Contact_Dynamics%20Predictions.pdf?attachment=true", "use": "penalty contact parameterization and penetration limits"}
+  ],
+  "not_modeled": [
+    "measured_site_wind_profile_turbulence_or_rain_ice_loading",
+    "measured_temperature_functions_for_selected_cable_wall_target_or_chassis",
+    "mesh_resolved_wall_receiver_yoke_or_fastener_stress_and_failure",
+    "geometrically_exact_body_surface_self_contact_or anatomical_ground_contact",
+    "environment_and_structure_states_inside_the_inherited_26_state_integrator",
+    "one_continuous_launch_contact_retrieval_timeline",
+    "hardware_certification_or_human_safety_prediction"
+  ]
+}

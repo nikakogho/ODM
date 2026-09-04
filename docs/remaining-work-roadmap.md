@@ -208,12 +208,21 @@ model exposes a 637.7 N wave peak that a quasistatic final value would miss.
 The moving 26-state model still uses the accepted low-frequency reduction, not
 distributed nodes. See `docs/stage-10b.md`.
 
-### Stage 11A — environment, structure and contacts
+### Stage 11A — environment, structure and contacts (passed)
 
 Add selected wall/ground/obstacle geometry, substrate/receiver/chassis
 compliance, wind/drag and environmental ranges. Structural FEA may be a coupled
 submodel or validated reduced compliance; it must not be implied by a rigid
 constraint.
+
+**Result:** the hash-bound Stage 10B motion and A6 contact histories feed a
+reduced environment/structure/contact overlay. Nineteen development gates,
+35 focused tests and the 521/521 repository regression pass. Seven named
+environment cases, 18 wind/temperature/stiffness cases, analytic SDOF and
+restitution reductions, unilateral/friction contact and clear/collision scene
+variants are exercised. Maximum gust lateral displacement is 4.35 mm and the
+injected obstacle collision is detected. These overlay states do not yet feed
+back into the inherited 26-state integrator. See `docs/stage-11a.md`.
 
 ### Stage 11B — sensing, controller and full fault campaign
 

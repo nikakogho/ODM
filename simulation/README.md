@@ -185,6 +185,18 @@ compliance, keeper timing/retention, named failures, material sensitivities and
 deterministic grid/Halton uncertainty campaigns. Damage outputs are provisional
 screens, not structural FEA or validation.
 
+## Run Stage 11A environment, structure and external-contact campaign
+
+```powershell
+python simulation/scripts/run_stage_11a.py
+python -m unittest simulation.tests.test_stage11a_environment_structure_contacts -v
+```
+
+This hash-binds Stage 10B and A6 outputs and evaluates drag, provisional
+temperature functions, reduced structural modes, unilateral/friction contact
+and obstacle/ground/wall geometry. It remains an overlay outside the inherited
+26-state moving integrator.
+
 This reconstructs the old pre-ascent pose with the physical Stage 9B-2 cable
 eyes and yoke mass distribution, performs a supported zero-command settle, and
 repeats the bounded motion, convergence, fault and sensitivity campaigns. The
@@ -225,5 +237,6 @@ Results are written beneath `simulation/results/stage_01/<run-id>/`,
 `simulation/results/stage_09b2/<run-id>/`, or
 `simulation/results/stage_10a/<run-id>/`, or
 `simulation/results/stage_10b/<run-id>/`, or
-`simulation/results/stage_a6/<run-id>/`. Each run records the scenario hash,
+`simulation/results/stage_a6/<run-id>/`, or
+`simulation/results/stage_11a/<run-id>/`. Each run records the scenario hash,
 code hashes, solver settings, platform, and complete time histories.

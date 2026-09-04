@@ -208,3 +208,12 @@ peaks at 3.61 kN and 17.2 mm total series penetration, but none of the candidate
 target, wall-layer, keeper or material values is bought or measured. The broad
 4,096-case uncertainty box retains only 25.61%, demonstrating explicit miss
 regions but not estimating a real success probability. See `docs/stage-a6.md`.
+
+Stage 11A now hash-binds the Stage 10B supported-motion and A6 contact outputs
+and evaluates vector wind, provisional temperature scaling, finite wall/mount/
+lateral modes and external ground/wall/obstacle contacts. All 19 model gates,
+35 focused tests and 521 repository tests pass. The 18 m/s gust overlay reaches
+4.35 mm lateral displacement; the hot mount reaches 3.31 mm deflection; a moved
+obstacle produces a detected 149.9 mm bounding-envelope collision. These are
+unmeasured reduced overlays, not selected structure or site validation, and do
+not yet feed back into the moving 26-state model. See `docs/stage-11a.md`.

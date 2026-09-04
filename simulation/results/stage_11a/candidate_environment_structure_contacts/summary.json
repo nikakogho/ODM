@@ -1,0 +1,1143 @@
+{
+  "scenario_id": "stage_11a_environment_structure_external_contacts",
+  "run_id": "candidate_environment_structure_contacts",
+  "generated_utc": "2026-09-04T11:22:44.436343+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "scenario_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_11a_environment_structure_contacts.json",
+  "scenario_sha256": "51078a17fa037c6d3ecf6b60c5dade0de50e0a1d5b8ab375a1fae0499aaeef62",
+  "model_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage11a_environment_structure_contacts.py",
+  "model_sha256": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+  "dependencies": {
+    "stage10b_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_10b_guides_terminations_capstan_storage.json",
+      "sha256": "876ae19a2cdb7b7f5622972263179a27aede46e7385dd49c131d00f8937d861a"
+    },
+    "stage10b_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage10b_guides_terminations_capstan_storage.py",
+      "sha256": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb"
+    },
+    "stage10b_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_10b\\candidate_guided_capstan_storage_reintegration\\stage_10b_checkpoint.json",
+      "sha256": "8c5f8850140b391647675457dce6922f5ae0515ebad1562ee8ea28394004ad99"
+    },
+    "stage10b_motion_history": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_10b\\candidate_guided_capstan_storage_reintegration\\supported_motion_time_history.json",
+      "sha256": "bd94f9a3c0d5a6750019ad63ed64356c30f5d0382bc719e90a71d6f06527a091"
+    },
+    "stage_a6_scenario": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_a6_detailed_attachment_uncertainty.json",
+      "sha256": "0f895345849d9c8119cb96398cf4f17ffc1a8f50110308d4f6ff80548e0ab830"
+    },
+    "stage_a6_model": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage_a6_detailed_attachment_uncertainty.py",
+      "sha256": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf"
+    },
+    "stage_a6_checkpoint": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_a6\\candidate_detailed_attachment_uncertainty\\stage_a6_checkpoint.json",
+      "sha256": "6c0e14dae047e012d285dcb521786e76c615a4185b59dc46273bfc10578e142c"
+    },
+    "stage_a6_contact_history": {
+      "path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_a6\\candidate_detailed_attachment_uncertainty\\contact_time_history.json",
+      "sha256": "8997151d4b3fc0589f46b81ef2905cebbe93d2a8862f157b3005fcce53a1a12c"
+    }
+  },
+  "sources": [
+    {
+      "title": "NASA Glenn Modern Drag Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/modern-drag-equation/",
+      "use": "vector drag magnitude uses one half density Cd area and relative speed squared"
+    },
+    {
+      "title": "MIT Structural Dynamics Handout 6",
+      "url": "https://ocw.mit.edu/courses/16-20-structural-mechanics-fall-2002/35b10a9694157002e14893014de39058_ho6.pdf",
+      "use": "mass spring damping structural mode equations"
+    },
+    {
+      "title": "NIST Temperature-Dependent Material Modeling for Structural Steels",
+      "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1907.pdf",
+      "use": "temperature-dependent property functions and uncertainty must be explicit"
+    },
+    {
+      "title": "NASA Contact Dynamics Predictions",
+      "url": "https://ntrs.nasa.gov/api/citations/20240005733/downloads/Contact_Dynamics%20Predictions.pdf?attachment=true",
+      "use": "penalty contact parameterization and penetration limits"
+    }
+  ],
+  "audit": {
+    "boundary": {
+      "simulation_only": true,
+      "combined_continuous_integrator": false,
+      "support_release_authorized": false
+    },
+    "dependencies": {
+      "stage10b_status": "STAGE_10B_GUIDES_TERMINATIONS_CAPSTAN_STORAGE_PASSED",
+      "stage_a6_status": "STAGE_A6_DETAILED_ATTACHMENT_UNCERTAINTY_PASSED"
+    },
+    "sdof_benchmark": {
+      "natural_frequency_rad_per_s": 20.0,
+      "damped_frequency_rad_per_s": 19.8997487421324,
+      "maximum_analytic_displacement_error_m": 2.4542867738119867e-14,
+      "maximum_step_energy_increase_j": 0.0,
+      "final_displacement_m": -1.469907304702526e-05
+    },
+    "sdof_refined": {
+      "natural_frequency_rad_per_s": 20.0,
+      "damped_frequency_rad_per_s": 19.8997487421324,
+      "maximum_analytic_displacement_error_m": 1.6063539387545234e-15,
+      "maximum_step_energy_increase_j": 0.0,
+      "final_displacement_m": -1.4699073047027024e-05
+    },
+    "linear_impact_benchmark": {
+      "analytic_restitution": 0.526620599330303,
+      "simulated_restitution": 0.5266145153145049,
+      "restitution_error": 6.084015798157871e-06,
+      "contact_duration_s": 0.032063791862291594,
+      "analytic_contact_duration_s": 0.0320637457540466,
+      "peak_force_n": 164.18278738800294,
+      "energy_residual_j": 3.0694110708662237e-06,
+      "momentum_residual_n_s": -1.1142620562232253e-05
+    },
+    "linear_impact_refined": {
+      "analytic_restitution": 0.526620599330303,
+      "simulated_restitution": 0.5266192869542489,
+      "restitution_error": 1.3123760541633445e-06,
+      "contact_duration_s": 0.03206375574117602,
+      "analytic_contact_duration_s": 0.0320637457540466,
+      "peak_force_n": 164.18347888327483,
+      "energy_residual_j": 3.9387573269600296e-07,
+      "momentum_residual_n_s": -3.1398714823716034e-06
+    },
+    "environment_cases": {
+      "still_air_20c": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0016554691985096262,
+        "maximum_left_mount_deflection_m": 0.003208547347027758,
+        "maximum_right_mount_deflection_m": 0.0032085473470277724,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "crosswind_plus_12mps_20c": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            75.9402,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 75.9402,
+          "closed_form_magnitude_n": 75.9402,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0016554691985096262,
+        "maximum_left_mount_deflection_m": 0.003208547347027758,
+        "maximum_right_mount_deflection_m": 0.0032085473470277724,
+        "maximum_lateral_displacement_m": 0.001931305930008674,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "crosswind_minus_12mps_20c": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            -12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            -75.9402,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 75.9402,
+          "closed_form_magnitude_n": 75.9402,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0016554691985096262,
+        "maximum_left_mount_deflection_m": 0.003208547347027758,
+        "maximum_right_mount_deflection_m": 0.0032085473470277724,
+        "maximum_lateral_displacement_m": 0.001931305930008674,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "crosswind_gust_18mps_20c": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            18.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 18.0,
+          "force_n": [
+            170.86545,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 170.86545,
+          "closed_form_magnitude_n": 170.86545,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0016554691985096262,
+        "maximum_left_mount_deflection_m": 0.003208547347027758,
+        "maximum_right_mount_deflection_m": 0.0032085473470277724,
+        "maximum_lateral_displacement_m": 0.004345438342519516,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "crosswind_plus_12mps_cold": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            86.2680672,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 86.2680672,
+          "closed_form_magnitude_n": 86.2680672,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.001591798390709586,
+        "maximum_left_mount_deflection_m": 0.003085143151050893,
+        "maximum_right_mount_deflection_m": 0.0030851431510508973,
+        "maximum_lateral_displacement_m": 0.002117209443509657,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "crosswind_plus_12mps_hot": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            68.19429960000002,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 68.19429960000002,
+          "closed_form_magnitude_n": 68.19429960000002,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.001706668198352989,
+        "maximum_left_mount_deflection_m": 0.003307779494194254,
+        "maximum_right_mount_deflection_m": 0.003307779494194276,
+        "maximum_lateral_displacement_m": 0.0017831928891850087,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "headwind_12mps_20c": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            12.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            0.0,
+            0.0,
+            75.9402
+          ],
+          "magnitude_n": 75.9402,
+          "closed_form_magnitude_n": 75.9402,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0022883041985096264,
+        "maximum_left_mount_deflection_m": 0.003208547347027758,
+        "maximum_right_mount_deflection_m": 0.0032085473470277724,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.05491953929705505,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      }
+    },
+    "sensitivity_cases": {
+      "wind_0.0_temp_-20.0_stiff_0.8": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.001989735453140304,
+        "maximum_left_mount_deflection_m": 0.003856417283160445,
+        "maximum_right_mount_deflection_m": 0.00385641728316052,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_0.0_temp_-20.0_stiff_1.2": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013265009329402222,
+        "maximum_left_mount_deflection_m": 0.0025709576138695464,
+        "maximum_right_mount_deflection_m": 0.002570957613869517,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_0.0_temp_20.0_stiff_0.8": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.002069320937422878,
+        "maximum_left_mount_deflection_m": 0.004010671514920638,
+        "maximum_right_mount_deflection_m": 0.004010671514920728,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_0.0_temp_20.0_stiff_1.2": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013795606816668236,
+        "maximum_left_mount_deflection_m": 0.002673794901216375,
+        "maximum_right_mount_deflection_m": 0.002673794901216352,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_0.0_temp_50.0_stiff_0.8": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0021333185374514973,
+        "maximum_left_mount_deflection_m": 0.004134710857422904,
+        "maximum_right_mount_deflection_m": 0.004134710857423005,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_0.0_temp_50.0_stiff_1.2": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 0.0,
+          "force_n": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 0.0,
+          "closed_form_magnitude_n": 0.0,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0014222272022550457,
+        "maximum_left_mount_deflection_m": 0.00275648873691276,
+        "maximum_right_mount_deflection_m": 0.002756488736912742,
+        "maximum_lateral_displacement_m": 0.0,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_-20.0_stiff_0.8": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            21.5670168,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 21.5670168,
+          "closed_form_magnitude_n": 21.5670168,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.001989735453140304,
+        "maximum_left_mount_deflection_m": 0.003856417283160445,
+        "maximum_right_mount_deflection_m": 0.00385641728316052,
+        "maximum_lateral_displacement_m": 0.0006508039145953523,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_-20.0_stiff_1.2": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            21.5670168,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 21.5670168,
+          "closed_form_magnitude_n": 21.5670168,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013265009329402222,
+        "maximum_left_mount_deflection_m": 0.0025709576138695464,
+        "maximum_right_mount_deflection_m": 0.002570957613869517,
+        "maximum_lateral_displacement_m": 0.00045042266546327435,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_20.0_stiff_0.8": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            18.98505,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 18.98505,
+          "closed_form_magnitude_n": 18.98505,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.002069320937422878,
+        "maximum_left_mount_deflection_m": 0.004010671514920638,
+        "maximum_right_mount_deflection_m": 0.004010671514920728,
+        "maximum_lateral_displacement_m": 0.0005948451520205755,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_20.0_stiff_1.2": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            18.98505,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 18.98505,
+          "closed_form_magnitude_n": 18.98505,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013795606816668236,
+        "maximum_left_mount_deflection_m": 0.002673794901216375,
+        "maximum_right_mount_deflection_m": 0.002673794901216352,
+        "maximum_lateral_displacement_m": 0.00041046486644791226,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_50.0_stiff_0.8": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            17.048574900000006,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 17.048574900000006,
+          "closed_form_magnitude_n": 17.048574900000006,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0021333185374514973,
+        "maximum_left_mount_deflection_m": 0.004134710857422904,
+        "maximum_right_mount_deflection_m": 0.004134710857423005,
+        "maximum_lateral_displacement_m": 0.0005501594768482069,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_6.0_temp_50.0_stiff_1.2": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 6.0,
+          "force_n": [
+            17.048574900000006,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 17.048574900000006,
+          "closed_form_magnitude_n": 17.048574900000006,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0014222272022550457,
+        "maximum_left_mount_deflection_m": 0.00275648873691276,
+        "maximum_right_mount_deflection_m": 0.002756488736912742,
+        "maximum_lateral_displacement_m": 0.0003784471747182032,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_-20.0_stiff_0.8": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            86.2680672,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 86.2680672,
+          "closed_form_magnitude_n": 86.2680672,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.001989735453140304,
+        "maximum_left_mount_deflection_m": 0.003856417283160445,
+        "maximum_right_mount_deflection_m": 0.00385641728316052,
+        "maximum_lateral_displacement_m": 0.002603215658381409,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_-20.0_stiff_1.2": {
+        "temperature_deg_c": -20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.136,
+          "cable_ea": 1.08,
+          "structure_stiffness": 1.04,
+          "contact_damping": 1.12
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            86.2680672,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 86.2680672,
+          "closed_form_magnitude_n": 86.2680672,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013265009329402222,
+        "maximum_left_mount_deflection_m": 0.0025709576138695464,
+        "maximum_right_mount_deflection_m": 0.002570957613869517,
+        "maximum_lateral_displacement_m": 0.0018016906618530974,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_20.0_stiff_0.8": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            75.9402,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 75.9402,
+          "closed_form_magnitude_n": 75.9402,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.002069320937422878,
+        "maximum_left_mount_deflection_m": 0.004010671514920638,
+        "maximum_right_mount_deflection_m": 0.004010671514920728,
+        "maximum_lateral_displacement_m": 0.002379380608082302,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_20.0_stiff_1.2": {
+        "temperature_deg_c": 20.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 1.0,
+          "cable_ea": 1.0,
+          "structure_stiffness": 1.0,
+          "contact_damping": 1.0
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            75.9402,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 75.9402,
+          "closed_form_magnitude_n": 75.9402,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0013795606816668236,
+        "maximum_left_mount_deflection_m": 0.002673794901216375,
+        "maximum_right_mount_deflection_m": 0.002673794901216352,
+        "maximum_lateral_displacement_m": 0.001641859465791649,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_50.0_stiff_0.8": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            68.19429960000002,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 68.19429960000002,
+          "closed_form_magnitude_n": 68.19429960000002,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0021333185374514973,
+        "maximum_left_mount_deflection_m": 0.004134710857422904,
+        "maximum_right_mount_deflection_m": 0.004134710857423005,
+        "maximum_lateral_displacement_m": 0.0022006379073928276,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      },
+      "wind_12.0_temp_50.0_stiff_1.2": {
+        "temperature_deg_c": 50.0,
+        "wind_m_per_s": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "property_scales": {
+          "air_density": 0.898,
+          "cable_ea": 0.94,
+          "structure_stiffness": 0.97,
+          "contact_damping": 0.91
+        },
+        "drag": {
+          "relative_velocity_m_per_s": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "speed_m_per_s": 12.0,
+          "force_n": [
+            68.19429960000002,
+            0.0,
+            0.0
+          ],
+          "magnitude_n": 68.19429960000002,
+          "closed_form_magnitude_n": 68.19429960000002,
+          "identity_residual_n": 0.0
+        },
+        "maximum_wall_deflection_m": 0.0014222272022550457,
+        "maximum_left_mount_deflection_m": 0.00275648873691276,
+        "maximum_right_mount_deflection_m": 0.002756488736912742,
+        "maximum_lateral_displacement_m": 0.0015137886988728128,
+        "maximum_force_residual_n": 1.1368683772161603e-13,
+        "wall_force_utilization": 0.03973149929705506,
+        "left_mount_force_utilization": 0.16045884910435831,
+        "right_mount_force_utilization": 0.16046271840315482
+      }
+    },
+    "external_contacts": {
+      "nominal_obstacle": {
+        "minimum_clearance_m": 0.2500423848521123,
+        "maximum_penetration_m": 0.0,
+        "time_of_minimum_clearance_s": 3.7800000000000002,
+        "collision": false
+      },
+      "collision_obstacle": {
+        "minimum_clearance_m": -0.14990111530319938,
+        "maximum_penetration_m": 0.14990111530319938,
+        "time_of_minimum_clearance_s": 3.7800000000000002,
+        "collision": true
+      },
+      "minimum_ground_clearance_m": 0.21093358489820724,
+      "maximum_wall_penetration_m": 0.008326556418483122,
+      "examples": {
+        "separated": {
+          "normal_force_n": 0.0,
+          "friction_force_n": [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          "friction_magnitude_n": 0.0,
+          "friction_capacity_n": 0.0,
+          "unilateral": true,
+          "friction_capacity_residual_n": 0.0
+        },
+        "sliding": {
+          "normal_force_n": 600.0,
+          "friction_force_n": [
+            -360.0,
+            -0.0,
+            -0.0
+          ],
+          "friction_magnitude_n": 360.0,
+          "friction_capacity_n": 360.0,
+          "unilateral": true,
+          "friction_capacity_residual_n": 0.0
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "stage10b_and_a6_dependencies_are_fresh_integrity_checked_and_passed": true,
+    "stage11a_remains_reduced_simulation_only_without_support_release": true,
+    "drag_vector_matches_closed_form_and_zero_relative_air_is_zero": true,
+    "drag_scales_with_speed_squared_and_opposes_relative_body_motion": true,
+    "positive_and_negative_crosswind_are_scalar_mirrors": true,
+    "temperature_property_scales_are_bounded_finite_and_directional": true,
+    "sdof_rk4_matches_closed_form_and_never_creates_energy": true,
+    "sdof_half_step_refinement_is_bounded": true,
+    "linear_impact_restitution_matches_closed_form": true,
+    "linear_impact_half_step_refinement_is_bounded": true,
+    "reduced_structure_force_equations_close": true,
+    "all_environment_cases_remain_inside_declared_deflection_and_load_screens": true,
+    "wind_and_temperature_perturb_structure_in_expected_directions": true,
+    "symmetric_loads_keep_left_and_right_mount_responses_nearly_equal": true,
+    "penalty_contact_is_unilateral_and_friction_limited": true,
+    "nominal_obstacle_clears_and_collision_variant_is_detected": true,
+    "supported_motion_remains_above_ground_and_in_wall_contact": true,
+    "all_18_wind_temperature_stiffness_sensitivities_are_finite": true,
+    "environment_structure_and_contact_values_remain_provisional_not_validation": true
+  },
+  "checkpoint_written": true,
+  "checkpoint_path": "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\results\\stage_11a\\candidate_environment_structure_contacts\\stage_11a_checkpoint.json",
+  "not_modeled": [
+    "measured_site_wind_profile_turbulence_or_rain_ice_loading",
+    "measured_temperature_functions_for_selected_cable_wall_target_or_chassis",
+    "mesh_resolved_wall_receiver_yoke_or_fastener_stress_and_failure",
+    "geometrically_exact_body_surface_self_contact_or anatomical_ground_contact",
+    "environment_and_structure_states_inside_the_inherited_26_state_integrator",
+    "one_continuous_launch_contact_retrieval_timeline",
+    "hardware_certification_or_human_safety_prediction"
+  ]
+}
