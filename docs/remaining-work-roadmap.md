@@ -224,12 +224,28 @@ variants are exercised. Maximum gust lateral displacement is 4.35 mm and the
 injected obstacle collision is detected. These overlay states do not yet feed
 back into the inherited 26-state integrator. See `docs/stage-11a.md`.
 
-### Stage 11B — sensing, controller and full fault campaign
+### Stage 11B — sensing, controller and fault campaign (bounded replay passed)
 
 Add sensor noise/bias/dropout, latency/jitter, saturation, one-channel and
 common-power faults, brake/keeper/limiter failures, cable snag/cut/slack pickup,
 regeneration limits and deliberately chosen recovery states. Each fault needs a
 trigger, detector, response, terminal criterion and pass/fail reason.
+
+**Result:** 23/23 model gates, 55/55 focused tests and the 576/576 full
+repository regression pass. The 29 named cases include ten explicit hazardous
+outcomes, 18 stop-command/assumed-feedback outcomes, and one nominal replay.
+All 128 nominal noise seeds avoid false alarms at the declared noise levels;
+4,096 sensor traces expose five observed detector/no-trip classes. The full
+10.48-second ascent history is replayed. Baseline capstan, attachment and
+environment values are imported from sealed upstream checkpoints.
+
+This closes the bounded supervisory development gate. A6 and the main track
+are joined by data and provenance here, not by continuous mechanics. The
+original ambition of a physically integrated full fault campaign remains a
+hard Stage 12A requirement: detector commands must affect evolving cable,
+attachment, body, harness, electrical and thermal states. No physical stopping
+result is claimed by the replay. See `docs/stage-11b.md` and the consolidated
+`docs/stage-10-a6-11-review.md`.
 
 ### Stage 12A — one continuous integrated 3D timeline
 
@@ -267,9 +283,12 @@ At every stage, preserve and extend:
   renderer-to-physics feedback;
 - a red-team review before sealing each major integration checkpoint.
 
-## Immediate next gate after Stage 10B
+## Immediate next gate after Stage 11B
 
-Complete Stage A6 target/contact/retention uncertainty and seal its output for
-Stage 11. Then add environment, wall/chassis compliance and contacts in 11A,
-followed by the sensing/controller/full fault campaign in 11B. Exact body,
-harness, yoke, connector, cable and target inputs remain replaceable.
+Begin Stage 12A by declaring one state/input/time contract and reproducing the
+existing supported reference with new effects disabled. Enable the flexible
+cable, A6 attachment, environment/structure and supervisory feedback one at a
+time, repeating invariant and refinement checks. Then run continuous
+launch-to-stop nominal and failed scenarios. Keep the observed 60.64 mm ascent
+overshoot and common-mode sensor-bias blind spot visible as integration tasks.
+Exact body, harness, yoke, connector, cable and target inputs remain replaceable.

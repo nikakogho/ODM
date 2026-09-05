@@ -217,3 +217,19 @@ lateral modes and external ground/wall/obstacle contacts. All 19 model gates,
 obstacle produces a detected 149.9 mm bounding-envelope collision. These are
 unmeasured reduced overlays, not selected structure or site validation, and do
 not yet feed back into the moving 26-state model. See `docs/stage-11a.md`.
+
+Stage 11B now passes 23 model gates, 55 focused tests and the complete 576-test
+repository regression. It replays the full supported ascent through sensor and
+supervisory fault logic, importing sealed capstan, retention and environment
+values. The 29 named cases include ten explicit hazardous outcomes; detecting
+them does not prove successful physical recovery. A slow common bias in both
+tension sensors is a tested blind spot. All 128 small-noise nominal replays
+avoid false alarms, and 4,096 wider sensor traces expose both triggered and
+untriggered regions. Physical stopping after these new fault commands remains
+unintegrated. See `docs/stage-11b.md`.
+
+Stage 10, A6 and 11 now have bounded development checkpoints and a consolidated
+review with plots in `docs/stage-10-a6-11-review.md`. The next segment is Stage
+12A: one continuously coupled launch/contact/retrieval/fault timeline. Exact
+inputs and held-out empirical validation remain Stage 12B, followed by the
+final auditable 3D interface in Stage 12C.

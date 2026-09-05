@@ -1,0 +1,1376 @@
+{
+  "nominal_sensor_noise": {
+    "case": "nominal_sensor_noise",
+    "category": "nominal",
+    "injection": "none",
+    "trigger_time_s": null,
+    "detector": "NONE",
+    "detection_time_s": null,
+    "detection_latency_s": null,
+    "response_command": "NONE",
+    "brake_feedback_confirmed": false,
+    "secondary_detectors": [],
+    "terminal": "RUN_COMPLETE_NO_FAULT",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": true,
+    "right_motor_enable": true,
+    "left_brake_command": false,
+    "right_brake_command": false,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.4476863047582,
+      "speed_m_per_s": 0.15349827460357227,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "RUN_COMPLETE_NO_FAULT"
+      }
+    ]
+  },
+  "remote_timeout": {
+    "case": "remote_timeout",
+    "category": "communications",
+    "injection": "remote_timeout",
+    "trigger_time_s": 2.5,
+    "detector": "REMOTE_TIMEOUT",
+    "detection_time_s": 2.6,
+    "detection_latency_s": 0.10000000000000009,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 817.0348252482013,
+      "speed_m_per_s": 0.15258403766427955,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.6,
+        "event": "FAULT_DETECTED",
+        "detector": "REMOTE_TIMEOUT"
+      },
+      {
+        "time_s": 2.6,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "left_encoder_dropout": {
+    "case": "left_encoder_dropout",
+    "category": "sensor",
+    "injection": "left_encoder_dropout",
+    "trigger_time_s": 2.5,
+    "detector": "ENCODER_DROPOUT",
+    "detection_time_s": 2.5300000000000002,
+    "detection_latency_s": 0.03000000000000025,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [
+      "ENCODER_DROPOUT"
+    ],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 817.735634417622,
+      "speed_m_per_s": 0.15365658786550476,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5300000000000002,
+        "event": "FAULT_DETECTED",
+        "detector": "ENCODER_DROPOUT"
+      },
+      {
+        "time_s": 2.5300000000000002,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "both_tension_dropout": {
+    "case": "both_tension_dropout",
+    "category": "sensor",
+    "injection": "both_tension_dropout",
+    "trigger_time_s": 2.5,
+    "detector": "TENSION_SENSOR_DROPOUT",
+    "detection_time_s": 2.5300000000000002,
+    "detection_latency_s": 0.03000000000000025,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [
+      "TENSION_SENSOR_DROPOUT"
+    ],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 812.2248766839416,
+      "speed_m_per_s": 0.1522143163398025,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5300000000000002,
+        "event": "FAULT_DETECTED",
+        "detector": "TENSION_SENSOR_DROPOUT"
+      },
+      {
+        "time_s": 2.5300000000000002,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "left_tension_bias": {
+    "case": "left_tension_bias",
+    "category": "sensor",
+    "injection": "left_tension_bias",
+    "trigger_time_s": 2.5,
+    "detector": "TENSION_REDUNDANCY_DISAGREEMENT",
+    "detection_time_s": 2.54,
+    "detection_latency_s": 0.040000000000000036,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [
+      "TENSION_REDUNDANCY_DISAGREEMENT"
+    ],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 1070.8952967998505,
+      "speed_m_per_s": 0.15334752105531096,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.54,
+        "event": "FAULT_DETECTED",
+        "detector": "TENSION_REDUNDANCY_DISAGREEMENT"
+      },
+      {
+        "time_s": 2.54,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "tension_sensor_saturation": {
+    "case": "tension_sensor_saturation",
+    "category": "sensor",
+    "injection": "tension_sensor_saturation",
+    "trigger_time_s": 2.5,
+    "detector": "TENSION_SENSOR_SATURATION",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 5000.0,
+      "speed_m_per_s": 0.1531618155681037,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "TENSION_SENSOR_SATURATION"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "common_power_loss": {
+    "case": "common_power_loss",
+    "category": "power",
+    "injection": "common_power_loss",
+    "trigger_time_s": 2.5,
+    "detector": "COMMON_POWER_LOSS",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": false,
+    "secondary_detectors": [
+      "BRAKE_FEEDBACK_MISMATCH"
+    ],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_BRAKE_UNCONFIRMED",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.8474161907836,
+      "speed_m_per_s": 0.1539345513947119,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "COMMON_POWER_LOSS"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 2.61,
+        "event": "SECONDARY_FAULT",
+        "detector": "BRAKE_FEEDBACK_MISMATCH"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_BRAKE_UNCONFIRMED"
+      }
+    ]
+  },
+  "supply_brownout": {
+    "case": "supply_brownout",
+    "category": "power",
+    "injection": "supply_brownout",
+    "trigger_time_s": 2.5,
+    "detector": "SUPPLY_BROWNOUT",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.9699256645225,
+      "speed_m_per_s": 0.15224528447849617,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "SUPPLY_BROWNOUT"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "controller_watchdog_freeze": {
+    "case": "controller_watchdog_freeze",
+    "category": "controller",
+    "injection": "controller_watchdog_freeze",
+    "trigger_time_s": 2.5,
+    "detector": "CONTROLLER_WATCHDOG_TIMEOUT",
+    "detection_time_s": 2.6,
+    "detection_latency_s": 0.10000000000000009,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.5143598253145,
+      "speed_m_per_s": 0.15278204560828557,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.6,
+        "event": "FAULT_DETECTED",
+        "detector": "CONTROLLER_WATCHDOG_TIMEOUT"
+      },
+      {
+        "time_s": 2.6,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "left_axis_heartbeat_loss": {
+    "case": "left_axis_heartbeat_loss",
+    "category": "controller",
+    "injection": "left_axis_heartbeat_loss",
+    "trigger_time_s": 2.5,
+    "detector": "AXIS_HEARTBEAT_TIMEOUT",
+    "detection_time_s": 2.6,
+    "detection_latency_s": 0.10000000000000009,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 817.5100111251874,
+      "speed_m_per_s": 0.1533971580017238,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.6,
+        "event": "FAULT_DETECTED",
+        "detector": "AXIS_HEARTBEAT_TIMEOUT"
+      },
+      {
+        "time_s": 2.6,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "sensor_latency": {
+    "case": "sensor_latency",
+    "category": "timing",
+    "injection": "sensor_latency",
+    "trigger_time_s": 2.5,
+    "detector": "SENSOR_TIMESTAMP_STALE",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 818.0521168684701,
+      "speed_m_per_s": 0.15127624337846263,
+      "timestamp_age_s": 0.12
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "SENSOR_TIMESTAMP_STALE"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "timestamp_jitter_excursion": {
+    "case": "timestamp_jitter_excursion",
+    "category": "timing",
+    "injection": "timestamp_jitter_excursion",
+    "trigger_time_s": 2.5,
+    "detector": "SENSOR_TIMESTAMP_STALE",
+    "detection_time_s": 2.52,
+    "detection_latency_s": 0.020000000000000018,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.9101803159882,
+      "speed_m_per_s": 0.15211687111985162,
+      "timestamp_age_s": 0.12
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.52,
+        "event": "FAULT_DETECTED",
+        "detector": "SENSOR_TIMESTAMP_STALE"
+      },
+      {
+        "time_s": 2.52,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "command_counter_replay": {
+    "case": "command_counter_replay",
+    "category": "command",
+    "injection": "command_counter_replay",
+    "trigger_time_s": 2.5,
+    "detector": "COMMAND_COUNTER_INVALID",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 816.2515777972609,
+      "speed_m_per_s": 0.15273032488591018,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "COMMAND_COUNTER_INVALID"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "cable_snag_overload": {
+    "case": "cable_snag_overload",
+    "category": "cable",
+    "injection": "cable_snag_overload",
+    "trigger_time_s": 2.5,
+    "detector": "LOAD_OVERLIMIT",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 3000.0,
+      "speed_m_per_s": 0.15268558799592058,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "LOAD_OVERLIMIT"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "left_cable_cut": {
+    "case": "left_cable_cut",
+    "category": "cable",
+    "injection": "left_cable_cut",
+    "trigger_time_s": 2.5,
+    "detector": "CABLE_CUT_OR_COMPLETE_UNLOAD",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 816.0916568291137,
+      "speed_m_per_s": 0.15272950523701306,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "CABLE_CUT_OR_COMPLETE_UNLOAD"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "slack_pickup_rate_spike": {
+    "case": "slack_pickup_rate_spike",
+    "category": "cable",
+    "injection": "slack_pickup_rate_spike",
+    "trigger_time_s": 2.5,
+    "detector": "TENSION_RATE_SPIKE",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 1800.0,
+      "speed_m_per_s": 0.15330074361696608,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "TENSION_RATE_SPIKE"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "motor_stuck_on": {
+    "case": "motor_stuck_on",
+    "category": "actuator",
+    "injection": "motor_stuck_on",
+    "trigger_time_s": 2.5,
+    "detector": "UNCOMMANDED_OVERSPEED",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 819.0141027074923,
+      "speed_m_per_s": 0.5,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "UNCOMMANDED_OVERSPEED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "remote_timeout_with_brake_failure": {
+    "case": "remote_timeout_with_brake_failure",
+    "category": "compound",
+    "injection": "remote_timeout_with_brake_failure",
+    "trigger_time_s": 2.5,
+    "detector": "REMOTE_TIMEOUT",
+    "detection_time_s": 2.6,
+    "detection_latency_s": 0.10000000000000009,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": false,
+    "secondary_detectors": [
+      "BRAKE_FEEDBACK_MISMATCH"
+    ],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_BRAKE_UNCONFIRMED",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 818.0698557250867,
+      "speed_m_per_s": 0.15270448583042817,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.6,
+        "event": "FAULT_DETECTED",
+        "detector": "REMOTE_TIMEOUT"
+      },
+      {
+        "time_s": 2.6,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 2.71,
+        "event": "SECONDARY_FAULT",
+        "detector": "BRAKE_FEEDBACK_MISMATCH"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_BRAKE_UNCONFIRMED"
+      }
+    ]
+  },
+  "keeper_retention_loss": {
+    "case": "keeper_retention_loss",
+    "category": "attachment",
+    "injection": "keeper_retention_loss",
+    "trigger_time_s": 2.5,
+    "detector": "RECEIVER_RETENTION_LOSS",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 817.6896409704079,
+      "speed_m_per_s": 0.15334460600592098,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "RECEIVER_RETENTION_LOSS"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "limiter_failure_overload": {
+    "case": "limiter_failure_overload",
+    "category": "compound",
+    "injection": "limiter_failure_overload",
+    "trigger_time_s": 2.5,
+    "detector": "LOAD_OVERLIMIT_WITH_LIMITER_FAILURE",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 3500.0,
+      "speed_m_per_s": 0.15314240725432668,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "LOAD_OVERLIMIT_WITH_LIMITER_FAILURE"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "capstan_slip": {
+    "case": "capstan_slip",
+    "category": "traction",
+    "injection": "capstan_slip",
+    "trigger_time_s": 2.5,
+    "detector": "CAPSTAN_TRACTION_LOSS",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 816.3609407657924,
+      "speed_m_per_s": 0.15229582248253026,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "CAPSTAN_TRACTION_LOSS"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "storage_jam": {
+    "case": "storage_jam",
+    "category": "storage",
+    "injection": "storage_jam",
+    "trigger_time_s": 2.5,
+    "detector": "STORAGE_JAM",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.7438868517346,
+      "speed_m_per_s": 0.15292082480309682,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "STORAGE_JAM"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "regen_reject_full_pack": {
+    "case": "regen_reject_full_pack",
+    "category": "power",
+    "injection": "regen_reject_full_pack",
+    "trigger_time_s": 2.5,
+    "detector": "REGEN_REJECT",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 814.5787917713544,
+      "speed_m_per_s": 0.15284090162725344,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "REGEN_REJECT"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "motor_overtemperature": {
+    "case": "motor_overtemperature",
+    "category": "thermal",
+    "injection": "motor_overtemperature",
+    "trigger_time_s": 2.5,
+    "detector": "MOTOR_OVERTEMPERATURE",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 815.3525207203978,
+      "speed_m_per_s": 0.15306982285890477,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "MOTOR_OVERTEMPERATURE"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "battery_overtemperature": {
+    "case": "battery_overtemperature",
+    "category": "thermal",
+    "injection": "battery_overtemperature",
+    "trigger_time_s": 2.5,
+    "detector": "BATTERY_OVERTEMPERATURE",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 812.8031271532656,
+      "speed_m_per_s": 0.15302128963956124,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "BATTERY_OVERTEMPERATURE"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "unexpected_ground_contact": {
+    "case": "unexpected_ground_contact",
+    "category": "environment",
+    "injection": "unexpected_ground_contact",
+    "trigger_time_s": 2.5,
+    "detector": "UNEXPECTED_GROUND_CONTACT",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 817.398271970661,
+      "speed_m_per_s": 0.1520225051495601,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "UNEXPECTED_GROUND_CONTACT"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "obstacle_intrusion": {
+    "case": "obstacle_intrusion",
+    "category": "environment",
+    "injection": "obstacle_intrusion",
+    "trigger_time_s": 2.5,
+    "detector": "OBSTACLE_INTRUSION",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD",
+    "hazardous_outcome": true,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 816.481096433286,
+      "speed_m_per_s": 0.15416793563587333,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "OBSTACLE_INTRUSION"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "EXTERNAL_SUPPORT_REQUIRED_PHYSICAL_HAZARD"
+      }
+    ]
+  },
+  "excessive_crosswind_displacement": {
+    "case": "excessive_crosswind_displacement",
+    "category": "environment",
+    "injection": "excessive_crosswind_displacement",
+    "trigger_time_s": 2.5,
+    "detector": "LATERAL_ENVELOPE_EXCEEDED",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 814.7506977330117,
+      "speed_m_per_s": 0.15338023950149832,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "LATERAL_ENVELOPE_EXCEEDED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  },
+  "marginal_attachment_quality": {
+    "case": "marginal_attachment_quality",
+    "category": "attachment",
+    "injection": "marginal_attachment_quality",
+    "trigger_time_s": 2.5,
+    "detector": "ATTACHMENT_QUALITY_LOW",
+    "detection_time_s": 2.5,
+    "detection_latency_s": 0.0,
+    "response_command": "STOP_AND_BRAKE_LATCHED",
+    "brake_feedback_confirmed": true,
+    "secondary_detectors": [],
+    "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED",
+    "hazardous_outcome": false,
+    "support_release_commanded": false,
+    "left_motor_enable": false,
+    "right_motor_enable": false,
+    "left_brake_command": true,
+    "right_brake_command": true,
+    "physical_stop_proven": false,
+    "mechanical_response_status": "NOT_INTEGRATED",
+    "campaign_pass": true,
+    "maxima": {
+      "tension_n": 818.1653000575595,
+      "speed_m_per_s": 0.1536242510822634,
+      "timestamp_age_s": 0.0
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "event": "RUN_STARTED"
+      },
+      {
+        "time_s": 2.5,
+        "event": "FAULT_DETECTED",
+        "detector": "ATTACHMENT_QUALITY_LOW"
+      },
+      {
+        "time_s": 2.5,
+        "event": "BOTH_AXES_STOP_AND_BRAKE_COMMAND_LATCHED"
+      },
+      {
+        "time_s": 10.48,
+        "event": "TERMINAL_CLASSIFICATION",
+        "terminal": "SUPERVISORY_STOP_LATCHED_BRAKE_FEEDBACK_CONFIRMED"
+      }
+    ]
+  }
+}

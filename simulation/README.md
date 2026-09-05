@@ -212,6 +212,34 @@ status disabled.
 
 ## Run tests
 
+The consolidated Stage 10/A6/11 report is in
+`docs/stage-10-a6-11-review.md`. The final regression passes 576/576 tests.
+
+Stage 11B sensing and supervisory replay:
+
+```powershell
+python simulation/scripts/run_stage_11b.py
+python -m unittest simulation.tests.test_stage11b_sensing_fault_supervision -v
+```
+
+This replays the complete Stage 10B ascent with noise and fault observations,
+using sealed Stage A6 and 11A boundary values. Stop commands do not change the
+recorded mechanical trajectory; that integration remains Stage 12A.
+
+To preserve a full regression log and before/after source manifest:
+
+```powershell
+python simulation/scripts/run_regression.py --output simulation/results/stage_11b/verification
+python simulation/scripts/audit_stage_10_11_artifacts.py
+```
+
+The second command audits saved results and figure source hashes without
+rerunning physics. The figures can be regenerated with Matplotlib 3.11.1:
+
+```powershell
+.venv-reports/Scripts/python.exe simulation/scripts/render_stage_10_11_report.py
+```
+
 ```powershell
 python -m unittest discover -s simulation/tests -v
 ```
@@ -238,5 +266,6 @@ Results are written beneath `simulation/results/stage_01/<run-id>/`,
 `simulation/results/stage_10a/<run-id>/`, or
 `simulation/results/stage_10b/<run-id>/`, or
 `simulation/results/stage_a6/<run-id>/`, or
-`simulation/results/stage_11a/<run-id>/`. Each run records the scenario hash,
-code hashes, solver settings, platform, and complete time histories.
+`simulation/results/stage_11a/<run-id>/`, or
+`simulation/results/stage_11b/<run-id>/`. Each run records the scenario hash,
+code hashes, solver settings, platform, and applicable histories or event traces.

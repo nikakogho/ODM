@@ -1,0 +1,4 @@
+# Checkpoints hash exact source and result bytes, including existing line endings.
+# Preserve those bytes on every platform rather than silently converting them.
+simulation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+simulation/results/r1303-fine-spatial-rejected-audit/input-0.json filter=lfs diff=lfs merge=lfs -text
