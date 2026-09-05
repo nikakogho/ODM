@@ -88,6 +88,8 @@ def main():
     fig.text(.04, .015, "Provisional inputs. These are component benchmarks, overlays and a supervisory replay; fault-response mechanics are still unintegrated.", fontsize=10)
     fig.savefig(OUT / "checkpoint-evidence.png", dpi=160)
     fig.savefig(OUT / "checkpoint-evidence.svg")
+    svg_path = OUT / "checkpoint-evidence.svg"
+    svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
     plt.close(fig)
 
     cases = summary["fault_cases"]

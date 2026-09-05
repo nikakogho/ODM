@@ -27,7 +27,7 @@ editable candidates. No new parts were selected or purchased in this segment.
 | 10B | Guides, terminations, capstan, storage and reduced moving comparison | 18/18 | 35/35 | `eb0e4fb` |
 | A6 | Target contact, wall-layer proxies, keeper and uncertainty | 19/19 | 36/36 | `f52a898` |
 | 11A | Wind, temperature, reduced structure and external contact | 19/19 | 35/35 | `faa2486` |
-| 11B | Sensor and supervisory fault campaign | 23/23 | 55/55 | This checkpoint |
+| 11B | Sensor and supervisory fault campaign | 23/23 | 55/55 | `e0a9672` |
 
 That is **97 declared model gates and 190 focused tests** across this segment.
 Earlier checkpoints each passed the full suite that existed at that point:
