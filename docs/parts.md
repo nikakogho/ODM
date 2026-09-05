@@ -233,3 +233,12 @@ review with plots in `docs/stage-10-a6-11-review.md`. The next segment is Stage
 12A: one continuously coupled launch/contact/retrieval/fault timeline. Exact
 inputs and held-out empirical validation remain Stage 12B, followed by the
 final auditable 3D interface in Stage 12C.
+
+Stage 12A-1 now passes the explicit timeline/reference gate: 20 model gates,
+51 focused tests, and the full 627-test regression. The supported solver can
+save/reload body, line, drive, controller, battery, thermal and accounting state
+without changing any of the 21,040 numeric values in its saved reference trace.
+New physics remains disabled. An inherited brake-energy boundary error was
+exposed in the legacy power-loss case; the next gate is its correction and
+explicit coupling interfaces, before adding the remaining detailed physics.
+See `docs/stage-12a1.md` for the diagnosis and full Stage 12A integration path.

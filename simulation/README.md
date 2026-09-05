@@ -226,6 +226,21 @@ This replays the complete Stage 10B ascent with noise and fault observations,
 using sealed Stage A6 and 11A boundary values. Stop commands do not change the
 recorded mechanical trajectory; that integration remains Stage 12A.
 
+Stage 12A-1 explicit supported-motion timeline and restart contract:
+
+```powershell
+python simulation/scripts/run_stage_12a1.py
+python -m unittest simulation.tests.test_stage12a_shared_timeline -v
+python simulation/scripts/diagnose_stage12a_energy_boundary.py
+python simulation/scripts/run_parallel_regression.py --output simulation/results/stage_12a1/verification --workers 4
+python simulation/scripts/run_stage_12a1.py --seal
+```
+
+This preserves the Stage 10B trajectory exactly across JSON restarts. It is
+still the supported-motion reference, not continuous launch-to-stop or the
+new coupled fault model. The inherited fault energy-boundary issue is recorded
+in `docs/stage-12a1.md` and must be resolved before fault-physics validation.
+
 To preserve a full regression log and before/after source manifest:
 
 ```powershell

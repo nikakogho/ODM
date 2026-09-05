@@ -283,10 +283,28 @@ At every stage, preserve and extend:
   renderer-to-physics feedback;
 - a red-team review before sealing each major integration checkpoint.
 
-## Immediate next gate after Stage 11B
+## Stage 12A-1 — explicit timeline reference
 
-Begin Stage 12A by declaring one state/input/time contract and reproducing the
-existing supported reference with new effects disabled. Enable the flexible
+The supported solver has been extracted into single-tick execution with full
+JSON save/resume. Its 20 numerical gates and 51 focused tests pass: saved and
+fresh legacy trajectories match exactly, eleven chained restart boundaries
+preserve state, and three legacy fault responses remain identical. Full
+regression/sealing evidence is recorded in `docs/stage-12a1.md`.
+
+This is only the initial equivalence gate. The new cable, attachment,
+environment and supervisory feedback remain disabled. It also exposes an
+inherited energy-boundary error during braking, including a 25.7 J residual in
+the power-loss case. Passing equivalence is not fault-physics validation.
+
+## Immediate next gate: Stage 12A-2
+
+Correct and separately verify body/cable and drive/brake energy accounting,
+then expose explicit force/state interfaces before enabling additional physics.
+The detailed six-checkpoint Stage 12A path is in `docs/stage-12a1.md`.
+
+The overall integration requirement remains:
+
+Preserve the state/input/time contract and supported reference. Enable the flexible
 cable, A6 attachment, environment/structure and supervisory feedback one at a
 time, repeating invariant and refinement checks. Then run continuous
 launch-to-stop nominal and failed scenarios. Keep the observed 60.64 mm ascent

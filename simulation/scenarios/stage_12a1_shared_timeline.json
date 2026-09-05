@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "checkpoint": "12A-1",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "maximum_person_mass_kg": 120,
+  "carried_system_mass_kg": 40,
+  "features": {
+    "distributed_cable": false,
+    "a6_contact": false,
+    "environment_structure": false,
+    "stage11b_feedback": false
+  },
+  "dependencies": {
+    "stage11b_scenario": "scenarios/stage_11b_sensing_fault_supervision.json",
+    "stage11b_checkpoint": "results/stage_11b/candidate_sensing_fault_supervision/stage_11b_checkpoint.json",
+    "stage10b_scenario": "scenarios/stage_10b_guides_terminations_capstan_storage.json"
+  },
+  "restart_times_s": [0.0, 0.001, 0.019, 0.02, 0.2, 0.4, 2.5, 5.0, 6.54, 8.0, 10.0],
+  "acceptance_gates": {
+    "reference_maximum_absolute_error": 0.0,
+    "restart_maximum_absolute_error": 0.0,
+    "maximum_refinement_final_position_difference_m": 0.002,
+    "maximum_refinement_peak_tension_difference_n": 2.0,
+    "maximum_refinement_height_event_difference_s": 0.04,
+    "maximum_mechanical_energy_residual_j": 1.0,
+    "maximum_linear_momentum_residual_n_s": 1e-8,
+    "maximum_angular_momentum_residual_n_m_s": 1e-6,
+    "maximum_thermal_energy_residual_j": 1e-6
+  },
+  "not_modeled": [
+    "continuous launch to ascent: initial supported state still reconstructed and settled before this timeline",
+    "distributed cable and guide states inside moving integrator",
+    "A6 nonlinear attachment feedback",
+    "Stage 11 environment and structural feedback",
+    "Stage 11B supervisory feedback and common-mode tension bias observer",
+    "dynamic harness straps and contact pressures",
+    "physical rotor angular momentum and fully coupled electrical-mechanical integration",
+    "hardware calibration, validation, and human-use suitability"
+  ]
+}
