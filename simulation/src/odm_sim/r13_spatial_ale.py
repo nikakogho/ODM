@@ -10,6 +10,7 @@ from functools import lru_cache
 import math
 import numpy as np
 from .stage12a2_energy_ports import finite, EnergyError
+from . import r13_taut_quadrature as taut
 
 SIZE=15
 
@@ -51,6 +52,7 @@ class Model:
     wrap_angle: float = math.pi/2
     gravity: tuple = (0.,0.,0.)
     quadrature_order: int = 8
+    elastic_quadrature: str = 'resolved'
     def __post_init__(self):
         for name in ('length','density','ea','carrier_mass','left_mass','right_mass','rotor_inertia','radius','wrap_angle'):
             finite(getattr(self,name),name,positive=True)
@@ -58,6 +60,7 @@ class Model:
         for value in self.carrier_inertia: finite(value,'carrier inertia',positive=True)
         for value in self.gravity: finite(value,'gravity')
         if self.wrap_angle>=2*math.pi or self.quadrature_order not in (4,8,16,32): raise EnergyError('guide geometry/quadrature domain')
+        if self.elastic_quadrature not in ('fixed','resolved'): raise EnergyError('unknown elastic quadrature')
 
 
 @dataclass(frozen=True)
@@ -151,8 +154,10 @@ def potential(model,q):
         for u,w in zip(nodes,weights):
             point,_,_,derivative=outer_point(model,q,u,side,frame)
             strain=np.sqrt(derivative@derivative)-1
-            if np.real(strain)>0: total+=.5*model.ea*h*w*strain*strain
+            if model.elastic_quadrature=='fixed' and np.real(strain)>0: total+=.5*model.ea*h*w*strain*strain
             total-=model.density*h*w*(g@point)
+        if model.elastic_quadrature=='resolved':
+            total+=taut.elastic_integral(lambda u: outer_point(model,q,u,side,frame)[3],model.ea,h,nodes,weights)
     h=q[13]-q[12]; strain=model.radius*model.wrap_angle/h-1
     if np.real(strain)>0: total+=.5*model.ea*h*strain*strain
     total-=model.left_mass*(g@q[:3])+model.carrier_mass*(g@q[3:6])+model.right_mass*(g@q[6:9])

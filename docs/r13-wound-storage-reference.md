@@ -69,8 +69,8 @@ this is a local performance improvement, not a real-time runtime claim.
 ## Still missing before R13 can be sealed
 
 - Spatial mesh refinement and comparison with the distributed-cable model.
-- Tangential traction with a resolved/bounded tension gradient around the arc;
-  a uniform-strain arc alone cannot establish loaded capstan holding.
+- Tangential traction with the new [nonuniform arc material map](r13-arc-material-reference.md);
+  representation of a tension gradient does not itself establish loaded holding.
 - Physical storage/end-of-rope events instead of the current domain guard.
 - Peel contact, level-wind actuation, winding friction, local clearances and
   load limits. The helix is a prescribed retained path, not a demonstration

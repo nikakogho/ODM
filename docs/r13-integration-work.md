@@ -54,6 +54,9 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   A [closed finite storage-chain reference](r13-wound-storage-reference.md)
   now passes its initial short smooth campaign; distributed traction and the
   actual runtime connection are still required.
+  [Nonuniform arc material coordinates](r13-arc-material-reference.md) now
+  represent a continuous tension gradient and preserve the interfaces; actual
+  pressure/friction evolution and static holding remain unqualified.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only
