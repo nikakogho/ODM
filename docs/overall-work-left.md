@@ -109,3 +109,8 @@ geometry and elastic forces together in 1D. It passes analytic refinement
 and the earlier solver's zero-payout standing-mode comparison, but not yet
 slack/3D, reel, or person coupling. This is further package-1 progress, not
 completion of the full integrated simulator.
+
+The [two-span finite feed coupling](stage-12a3-joined-cable.md) adds exact
+restarts and shared moving-interface forces/transport between two evolving
+taut spans. This removes the infinite prescribed feed-state assumption for
+that benchmark, but does not yet model wound storage or a physical guide.

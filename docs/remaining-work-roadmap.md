@@ -341,6 +341,14 @@ refinement and explicitly reported numerical energy loss. See
 [the ALE cable checkpoint](stage-12a3-ale-cable.md). Restart support, finite
 storage coupling, slack-capable 3D evolution and physical drive boundaries
 still remain; this does not complete Stage 12A-3.
+
+The [restartable two-span checkpoint](stage-12a3-joined-cable.md) now evolves
+both a finite straight feed span and active span with a shared moving flux.
+Eight campaign gates pass, including 160 exact JSON restarts, interface
+continuity, global balances and refinement to a 15.02 micrometre position
+error in the toy standing-wave case. A stationary split matches the single
+grid exactly. This is not wound storage or a stationary guide; actual reel,
+guide constraints, slack/3D and drive coupling remain open.
 Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
 See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current
