@@ -319,10 +319,15 @@ Stage 12A integration path remains in `docs/stage-12a1.md`.
 The first 12A-3 endpoint preflight now passes 51 targeted tests, including
 7,000 seeded endpoint/distributed states. It exposes different slack-damping
 laws in the reduced and distributed cable models; an explicit candidate cutoff
-is tested but neither distributed option is enabled in the timeline. The next
-implementation is the fixed-material dynamic moving-endpoint/slack-pickup
-benchmark, followed by payout transport. Stage 12A-3 is not complete. See
+is tested but neither distributed option is enabled in the timeline. The
+fixed-material moving-endpoint/slack-pickup benchmark now passes all seven
+numerical gates and a 706-test full regression. The next implementation is
+payout/material transport, followed by guide/termination/drive coupling.
+Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
+See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current
+evidence and [the overall work estimate](overall-work-left.md) for the remaining
+13 work packages (approximately 25–46 checkpoint-sized pieces at this assessment).
 
 The overall integration requirement remains:
 
