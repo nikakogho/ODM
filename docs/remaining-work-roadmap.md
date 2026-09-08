@@ -323,6 +323,10 @@ is tested but neither distributed option is enabled in the timeline. The
 fixed-material moving-endpoint/slack-pickup benchmark now passes all seven
 numerical gates and a 706-test full regression. The next implementation is
 payout/material transport, followed by guide/termination/drive coupling.
+An isolated conservative transport substep and moving-cut/steady-guide
+balance now pass six campaign gates, including 10,000 random boundary steps.
+This is not yet geometry-compatible elastic payout or a finite reel. See
+[the transport checkpoint](stage-12a3-transport.md) for scope and next gates.
 Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
 See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current
