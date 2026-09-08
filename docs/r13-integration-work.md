@@ -51,6 +51,9 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   A [closed 1D ALE inertia/transfer preflight](r13-material-transfer.md) now
   passes, followed by a [closed spatial finite-arc reference](r13-spatial-material-reference.md).
   Distributed/storage integration and stronger spatial campaigns remain open.
+  A [closed finite storage-chain reference](r13-wound-storage-reference.md)
+  now passes its initial short smooth campaign; distributed traction and the
+  actual runtime connection are still required.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

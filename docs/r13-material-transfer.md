@@ -54,6 +54,11 @@ reaction checks. This is a low-order reference, not the distributed/storage
 runtime join. Its first near-straight campaign is too mild to establish a
 convergence order; stronger cases and performance work remain.
 
+A [finite helical storage-chain reference](r13-wound-storage-reference.md)
+now joins storage/feed/arc/active material in a closed 3D inertia model.
+Its short smooth campaign and 28 focused dependency tests pass. This does not
+yet replace the distributed cable or join the supported drive/body runtime.
+
 - Extend the closed material/inertia treatment to spatial motion and finite
   guide arcs, retaining the already verified body/rotor reactions.
 - Join finite storage and feed to the active rope. Stored material contributes

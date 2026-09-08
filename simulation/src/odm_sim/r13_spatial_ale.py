@@ -76,8 +76,8 @@ def validate(model,state):
     if np.linalg.norm(state.q[9:12])>=math.pi-.1: raise EnergyError('rotation chart requires a resolved rebase')
 
 
-def arc_point(model,q,u):
-    r,j=rotation(q[9:12]); angle=model.wrap_angle*u
+def arc_point(model,q,u,frame=None):
+    r,j=rotation(q[9:12]) if frame is None else frame; angle=model.wrap_angle*u
     local=model.radius*np.array((np.cos(angle),np.sin(angle),0.))
     offset=r@local; tangent=r@np.array((-np.sin(angle),np.cos(angle),0.))
     radial=r@np.array((np.cos(angle),np.sin(angle),0.))
@@ -88,7 +88,7 @@ def arc_point(model,q,u):
     return point,geometric,material,tangent,radial
 
 
-def outer_point(model,q,u,side):
+def outer_point(model,q,u,side,frame=None):
     """C1 material interpolation: no velocity jump at a moving arc boundary.
 
     The outer end slope equals the chord; the inner slope equals the arc's
@@ -99,9 +99,10 @@ def outer_point(model,q,u,side):
     d00=6*u*u-6*u; d10=3*u*u-4*u+1
     d01=-6*u*u+6*u; d11=3*u*u-2*u
     arc_length=q[13]-q[12]; stretch=model.radius*model.wrap_angle/arc_length
-    _,j=rotation(q[9:12]); dtype=q.dtype
+    frame=rotation(q[9:12]) if frame is None else frame
+    _,j=frame; dtype=q.dtype
     if side=='feed':
-        p,g,_,t,_=arc_point(model,q,0.); h=q[12]
+        p,g,_,t,_=arc_point(model,q,0.,frame); h=q[12]
         end=np.zeros((3,SIZE),dtype=dtype); end[:,:3]=np.eye(3)
         coefficient=h11*h*stretch
         point=(h00-h10)*q[:3]+(h01+h10)*p+coefficient*t
@@ -112,7 +113,7 @@ def outer_point(model,q,u,side):
         geometric[:,13]-=h11*h*stretch/arc_length*t
         material=geometric.copy(); material[:,12]-=xu*u/h
     elif side=='active':
-        p,g,_,t,_=arc_point(model,q,1.); h=model.length-q[13]
+        p,g,_,t,_=arc_point(model,q,1.,frame); h=model.length-q[13]
         end=np.zeros((3,SIZE),dtype=dtype); end[:,6:9]=np.eye(3)
         coefficient=h10*h*stretch
         point=(h00-h11)*p+(h01+h11)*q[6:9]+coefficient*t
@@ -128,32 +129,34 @@ def outer_point(model,q,u,side):
 
 def mass(model,q):
     q=np.asarray(q,dtype=np.result_type(np.asarray(q).dtype,float)); dtype=q.dtype; result=np.zeros((SIZE,SIZE),dtype=dtype)
+    frame=rotation(q[9:12])
     nodes,weights=quadrature(model.quadrature_order)
     for side,h in (('feed',q[12]),('active',model.length-q[13])):
         for u,w in zip(nodes,weights):
-            material=outer_point(model,q,u,side)[2]
+            material=outer_point(model,q,u,side,frame)[2]
             result+=model.density*h*w*material.T@material
     for u,w in zip(nodes,weights):
-        material=arc_point(model,q,u)[2]
+        material=arc_point(model,q,u,frame)[2]
         result+=model.density*(q[13]-q[12])*w*material.T@material
     result[:3,:3]+=model.left_mass*np.eye(3); result[3:6,3:6]+=model.carrier_mass*np.eye(3); result[6:9,6:9]+=model.right_mass*np.eye(3)
-    r,j=rotation(q[9:12]); result[9:12,9:12]+=j.T@(r@np.diag(model.carrier_inertia)@r.T)@j
+    r,j=frame; result[9:12,9:12]+=j.T@(r@np.diag(model.carrier_inertia)@r.T)@j
     spin=np.zeros(SIZE,dtype=dtype); spin[9:12]=(r@np.array((0.,0.,1.)))@j; spin[14]=1.
     return result+model.rotor_inertia*np.outer(spin,spin)
 
 
 def potential(model,q):
     total=0.; nodes,weights=quadrature(model.quadrature_order); g=np.asarray(model.gravity)
+    frame=rotation(q[9:12])
     for side,h in (('feed',q[12]),('active',model.length-q[13])):
         for u,w in zip(nodes,weights):
-            point,_,_,derivative=outer_point(model,q,u,side)
+            point,_,_,derivative=outer_point(model,q,u,side,frame)
             strain=np.sqrt(derivative@derivative)-1
             if np.real(strain)>0: total+=.5*model.ea*h*w*strain*strain
             total-=model.density*h*w*(g@point)
     h=q[13]-q[12]; strain=model.radius*model.wrap_angle/h-1
     if np.real(strain)>0: total+=.5*model.ea*h*strain*strain
     total-=model.left_mass*(g@q[:3])+model.carrier_mass*(g@q[3:6])+model.right_mass*(g@q[6:9])
-    for u,w in zip(nodes,weights): total-=model.density*h*w*(g@arc_point(model,q,u)[0])
+    for u,w in zip(nodes,weights): total-=model.density*h*w*(g@arc_point(model,q,u,frame)[0])
     return total
 
 
