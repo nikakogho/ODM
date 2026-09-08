@@ -24,7 +24,7 @@ class State:
 
 
 def validate(model, state):
-    n = 16 + model.arc_degree
+    n = chain.coordinate_count(model)
     if len(state.q) != n + 1 or len(state.v) != n:
         raise EnergyError('world material coordinate count disagrees with arc degree')
     for x in (*state.q, *state.v, state.time, state.work, state.constraint_work):
@@ -57,6 +57,11 @@ def local_view(model, state):
         q[k:k+3] = r.T @ (q[k:k+3] - origin)
         v[k:k+3] = r.T @ v[k:k+3]
     v[9:12] = r.T @ v[9:12]
+    for index in chain.internal_node_indices(model):
+        q[index:index+3]=r.T@(q[index:index+3]-origin)
+        q[index+3:index+6]=r.T@q[index+3:index+6]
+        v[index:index+3]=r.T@v[index:index+3]
+        v[index+3:index+6]=r.T@v[index+3:index+6]
     local_model = replace(model, cable=replace(model.cable,
                            gravity=tuple(map(float, r.T @ model.cable.gravity))))
     local_state = chain.State(tuple(map(float, q)), tuple(map(float, v)),
@@ -65,14 +70,20 @@ def local_view(model, state):
     return local_model, local_state, r, origin
 
 
+def velocity_transform(model,rotation):
+    transform=np.eye(chain.coordinate_count(model))
+    for k in (0,3,6,9,*range(16+model.arc_degree,chain.coordinate_count(model),3)):
+        transform[k:k+3,k:k+3]=rotation.T
+    return transform
+
+
 def evaluate(model, state, force=None, check_contact=True):
     """Force contains world forces/torque and conjugate material/rotor forces."""
     lm, ls, r, origin = local_view(model, state)
     force = np.zeros(len(state.v)) if force is None else np.asarray(force, dtype=float)
     if force.shape != (len(state.v),) or not np.all(np.isfinite(force)):
         raise EnergyError('invalid world generalized force')
-    transform = np.eye(len(state.v))
-    for k in (0, 3, 6, 9): transform[k:k+3, k:k+3] = r.T
+    transform = velocity_transform(model,r)
     row = chain.evaluate(lm, ls, transform @ force, check_contact=check_contact)
     result = dict(row)
     result['acceleration'] = transform.T @ row['acceleration']
@@ -92,9 +103,7 @@ def step(model, state, dt, force=None):
     """Common-stage quaternion RK4; normalize roundoff after a resolved step."""
     finite(dt, 'world material timestep', positive=True)
     lm, ls, _, _ = local_view(model, state)
-    controls = (ls.q[12], *ls.q[17:], ls.q[13])
-    h = min(ls.q[12]-ls.q[15], min(b-a for a,b in zip(controls, controls[1:])) / model.arc_degree,
-            model.cable.length-ls.q[13])
+    h = chain.minimum_interval(model,ls.q)
     if dt*np.sqrt(model.cable.ea/model.cable.density) > .05*h:
         raise EnergyError('unresolved world material wave timestep')
     nq = len(state.q); nv = len(state.v)

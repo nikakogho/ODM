@@ -115,8 +115,7 @@ def traction_from_assembly(model,state,configuration,base):
     from . import r13_coulomb_traction as contact
     lm,ls,r,_=world.local_view(model,state); n=len(state.v); size=len(base['velocity'])
     data=contact.system(lm,ls,configuration)
-    transform=np.eye(n)
-    for k in (0,3,6,9): transform[k:k+3,k:k+3]=r.T
+    transform=world.velocity_transform(model,r)
     j=np.zeros((size,data['incidence'].shape[1])); j[:n]=transform.T@data['incidence']
     normal_a=np.zeros((j.shape[1],size)); normal_a[:,:n]=data['normal_acceleration']@transform
     chosen=contact.modes.choose(base['mobility'],base['velocity'],base['acceleration'],j,data['normal_constant'],normal_a,data['static'],data['kinetic'],data['target'])

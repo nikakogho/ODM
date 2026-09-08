@@ -9,7 +9,7 @@ from . import r13_hybrid_traction as hybrid
 from .stage12a2_energy_ports import finite, EnergyError
 
 FILES=('r13_hybrid_restart.py','r13_hybrid_traction.py','r13_coulomb_traction.py','r13_coulomb_modes.py','r13_static_traction.py',
-       'r13_sliding_traction.py','r13_storage_chain.py','r13_spatial_ale.py','r13_wound_geometry.py','r13_arc_material.py','r13_taut_quadrature.py','stage12a2_energy_ports.py')
+       'r13_sliding_traction.py','r13_storage_chain.py','r13_spatial_ale.py','r13_wound_geometry.py','r13_arc_material.py','r13_taut_quadrature.py','r13_hermite_span.py','stage12a2_energy_ports.py')
 
 
 def digest(value): return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()

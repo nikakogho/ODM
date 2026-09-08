@@ -72,8 +72,7 @@ def evaluate(model,state,traction=Traction(),force=None):
 
 def step(model,state,dt,traction=Traction(),force=None):
     finite(dt,'sliding traction timestep',positive=True); chain.validate(model,state.mechanical)
-    s=state.mechanical; controls=(s.q[12],*s.q[17:],s.q[13])
-    h=min(s.q[12]-s.q[15],min(b-a for a,b in zip(controls,controls[1:]))/model.arc_degree,model.cable.length-s.q[13])
+    s=state.mechanical; h=chain.minimum_interval(model,s.q)
     if dt*math.sqrt(model.cable.ea/model.cable.density)>.05*h: raise EnergyError('unresolved sliding wave timestep')
     initial=evaluate(model,state,traction,force)
     if traction.mu:

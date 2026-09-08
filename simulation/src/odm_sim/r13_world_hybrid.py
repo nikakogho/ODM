@@ -15,7 +15,7 @@ hybrid=restart.hybrid
 State=hybrid.State  # mechanical member is world.State here
 
 
-def to_world(local, rotation, origin, frame_quaternion):
+def to_world(model,local, rotation, origin, frame_quaternion):
     q=np.array(local.q); v=np.array(local.v)
     relative=world.quaternion_from_vector(q[9:12])
     quat=world.body.quat_normalize(world.body.quat_mul(frame_quaternion,relative))
@@ -24,6 +24,11 @@ def to_world(local, rotation, origin, frame_quaternion):
         q[k:k+3]=origin+rotation@q[k:k+3]
         v[k:k+3]=rotation@v[k:k+3]
     v[9:12]=rotation@j@v[9:12]
+    for index in world.chain.internal_node_indices(model):
+        q[index:index+3]=origin+rotation@q[index:index+3]
+        q[index+3:index+6]=rotation@q[index+3:index+6]
+        v[index:index+3]=rotation@v[index:index+3]
+        v[index+3:index+6]=rotation@v[index+3:index+6]
     return world.State(tuple(map(float,(*q[:9],*quat,*q[12:]))),tuple(map(float,v)),
                        local.time,local.work,local.constraint_work)
 
@@ -32,16 +37,17 @@ def step(model,state,dt,configuration=hybrid.contact.Contact(),force=None,event_
     lm,ls,r,origin=world.local_view(model,state.mechanical)
     quat=state.mechanical.q[9:13]
     def local_force(local):
-        physical=to_world(local,r,origin,quat)
+        physical=to_world(model,local,r,origin,quat)
         value=force(physical) if callable(force) else force
         f=np.zeros(len(local.v)) if value is None else np.asarray(value,dtype=float).copy()
         if f.shape!=(len(local.v),) or not np.all(np.isfinite(f)):
             raise world.EnergyError('invalid world hybrid force')
         for k in (0,3,6): f[k:k+3]=r.T@f[k:k+3]
+        for k in range(16+model.arc_degree,world.chain.coordinate_count(model),3): f[k:k+3]=r.T@f[k:k+3]
         _,j=world.chain.spatial.rotation(np.array(local.q[9:12])); f[9:12]=j.T@r.T@f[9:12]
         return f
     result=hybrid.step(lm,replace(state,mechanical=ls),dt,configuration,local_force,event_tolerance)
-    return replace(result,mechanical=to_world(result.mechanical,r,origin,quat))
+    return replace(result,mechanical=to_world(model,result.mechanical,r,origin,quat))
 
 
 def sources():

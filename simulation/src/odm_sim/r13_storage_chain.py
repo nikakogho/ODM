@@ -13,6 +13,7 @@ import numpy as np
 from . import r13_spatial_ale as spatial
 from . import r13_wound_geometry as winding
 from . import r13_arc_material as arc_material
+from . import r13_hermite_span as hermite
 from .stage12a2_energy_ports import finite, EnergyError
 
 SIZE=17
@@ -25,12 +26,14 @@ class Model:
     storage_offset: tuple = (.15,-.15,0.)
     storage_core_inertia: float = .001
     arc_degree: int = 1
+    span_cells: int = 1
     def __post_init__(self):
         if self.storage.density!=self.cable.density: raise EnergyError('one material density required')
         if len(self.storage_offset)!=3: raise EnergyError('storage mount needs three coordinates')
         for x in self.storage_offset: finite(x,'storage offset')
         finite(self.storage_core_inertia,'storage core inertia',positive=True)
         if type(self.arc_degree) is not int or self.arc_degree not in (1,2,4,8): raise EnergyError('arc degree must be 1, 2, 4 or 8')
+        if type(self.span_cells) is not int or self.span_cells not in (1,2,4,8): raise EnergyError('span cells must be 1, 2, 4 or 8')
 
 
 @dataclass(frozen=True)
@@ -42,15 +45,29 @@ class State:
     constraint_work: float = 0.
 
 
+def coordinate_count(model): return 16+model.arc_degree+12*(model.span_cells-1)
+
+
+def internal_node_indices(model): return range(16+model.arc_degree,coordinate_count(model),6)
+
+
+def arc_controls(model,q): return (q[12],*q[17:16+model.arc_degree],q[13])
+
+
+def minimum_interval(model,q):
+    controls=arc_controls(model,q)
+    return min((q[12]-q[15])/model.span_cells,min(b-a for a,b in zip(controls,controls[1:]))/model.arc_degree,(model.cable.length-q[13])/model.span_cells)
+
+
 def validate(model,state):
-    size=16+model.arc_degree
+    size=coordinate_count(model)
     if len(state.q)!=size or len(state.v)!=size: raise EnergyError('storage-chain coordinate count disagrees with arc degree')
     for x in (*state.q,*state.v,state.time,state.work,state.constraint_work): finite(x,'storage-chain state')
     if state.time<0: raise EnergyError('negative storage-chain time')
     w=state.q[15]; winding.validate_length(model.storage,w)
     if not 0<w<state.q[12]<state.q[13]<model.cable.length: raise EnergyError('finite storage-chain span exhausted')
     if np.linalg.norm(state.q[9:12])>=math.pi-.1: raise EnergyError('rotation chart requires a resolved rebase')
-    arc_material.validate((state.q[12],*state.q[17:],state.q[13]))
+    arc_material.validate(arc_controls(model,state.q))
 
 
 def storage_point(model,q,frame=None):
@@ -76,11 +93,11 @@ def arc_point(model,q,u,frame=None):
 
 
 def arc_parameters(model,q,u):
-    indices=(12,*range(17,len(q)),13)
+    indices=(12,*range(17,16+model.arc_degree),13)
     return arc_material.raw_evaluate(q[list(indices)],u,model.cable.radius*model.cable.wrap_angle,model.cable.ea),indices
 
 
-def feed_point(model,q,u,frame=None):
+def _feed_single(model,q,u,frame=None):
     frame=spatial.rotation(q[9:12]) if frame is None else frame
     _,_,t0,d0=storage_point(model,q,frame); p1,g1,_,t1,_=arc_point(model,q,0.,frame)
     row,indices=arc_parameters(model,q,0.); stretch=row['stretch']
@@ -97,7 +114,7 @@ def feed_point(model,q,u,frame=None):
     return point,geom,material,xu/h
 
 
-def active_point(model,q,u,frame=None):
+def _active_single(model,q,u,frame=None):
     frame=spatial.rotation(q[9:12]) if frame is None else frame
     p,g,_,t,_=arc_point(model,q,1.,frame); row,indices=arc_parameters(model,q,1.); stretch=row['stretch']
     derivative=np.zeros((3,len(q)),dtype=q.dtype); derivative[:,9:12]=-stretch*spatial.skew(t)@frame[1]
@@ -110,6 +127,45 @@ def active_point(model,q,u,frame=None):
     xu=(3*u*u-4*u)*p+(-3*u*u+4*u)*q[6:9]+(3*u*u-4*u+1)*h*t
     material=geom.copy(); material[:,13]-=xu*(1-u)/h
     return point,geom,material,xu/h
+
+
+def span_data(model,q,side,frame=None):
+    frame=spatial.rotation(q[9:12]) if frame is None else frame
+    cells=model.span_cells; n=len(q); p=np.zeros((cells+1,3),dtype=q.dtype); t=p.copy()
+    g=np.zeros((cells+1,3,n),dtype=q.dtype); d=g.copy(); da=np.zeros(n); db=np.zeros(n)
+    u=0. if side=='feed' else 1.
+    point,geom,_,tangent,_=arc_point(model,q,u,frame); row,indices=arc_parameters(model,q,u)
+    arc_tangent=row['stretch']*tangent; arc_derivative=np.zeros((3,n),dtype=q.dtype)
+    arc_derivative[:,9:12]=-row['stretch']*spatial.skew(tangent)@frame[1]
+    for index,value in zip(indices,row['stretch_gradient']): arc_derivative[:,index]=value*tangent
+    if side=='feed':
+        p[0]=q[:3]; g[0,:,:3]=np.eye(3); _,_,t[0],d[0]=storage_point(model,q,frame)
+        p[-1]=point; g[-1]=geom; t[-1]=arc_tangent; d[-1]=arc_derivative
+        a=q[15]; b=q[12]; da[15]=1.; db[12]=1.; offset=16+model.arc_degree
+    elif side=='active':
+        p[0]=point; g[0]=geom; t[0]=arc_tangent; d[0]=arc_derivative
+        p[-1]=q[6:9]; g[-1,:,6:9]=np.eye(3); h=model.cable.length-q[13]
+        t[-1]=(p[-1]-point)/h; d[-1]=(g[-1]-geom)/h; d[-1,:,13]+=t[-1]/h
+        a=q[13]; b=model.cable.length; da[13]=1.; offset=16+model.arc_degree+6*(cells-1)
+    else: raise EnergyError('unknown distributed span')
+    for k in range(1,cells):
+        index=offset+6*(k-1); p[k]=q[index:index+3]; t[k]=q[index+3:index+6]
+        g[k,:,index:index+3]=np.eye(3); d[k,:,index+3:index+6]=np.eye(3)
+    return p,t,g,d,a,b,da,db
+
+
+def _distributed_point(model,q,u,side,frame):
+    cell=min(model.span_cells-1,int(np.floor(np.real(u)*model.span_cells)))
+    row=hermite.point(*span_data(model,q,side,frame),cell,u*model.span_cells-cell)
+    return row['point'],row['geometric'],row['material'],row['tangent']
+
+
+def feed_point(model,q,u,frame=None):
+    return _feed_single(model,q,u,frame) if model.span_cells==1 else _distributed_point(model,q,u,'feed',frame)
+
+
+def active_point(model,q,u,frame=None):
+    return _active_single(model,q,u,frame) if model.span_cells==1 else _distributed_point(model,q,u,'active',frame)
 
 
 def tangent_function(model,q,side,frame):
@@ -130,6 +186,11 @@ def integrals(model,q,*,fast=True):
     matrix=np.zeros((len(q),len(q)),dtype=q.dtype); potential=0.; g=np.asarray(model.cable.gravity)
     nodes,weights=spatial.quadrature(model.cable.quadrature_order)
     for func,h in ((feed_point,q[12]-q[15]),(active_point,model.cable.length-q[13])):
+        if model.span_cells>1:
+            if model.cable.elastic_quadrature!='resolved': raise EnergyError('distributed spans require resolved taut quadrature')
+            mm,vv=hermite.integrals(*span_data(model,q,'feed' if func is feed_point else 'active',frame),model.cable.density,model.cable.ea,model.cable.gravity,model.cable.quadrature_order)
+            matrix+=mm; potential+=vv
+            continue
         for u,w in zip(nodes,weights):
             p,_,b,t=func(model,q,u,frame); strain=np.sqrt(t@t)-1
             matrix+=model.cable.density*h*w*b.T@b
@@ -182,6 +243,9 @@ def evaluate(model,state,force=None,check_contact=True):
     acceleration=free+inverse_jac@reaction; constraint_power=float((jac@v)@reaction)
     p=matrix@v; _,j=spatial.rotation(q[9:12]); linear=p[:3]+p[3:6]+p[6:9]
     angular=np.cross(q[:3],p[:3])+np.cross(q[3:6],p[3:6])+np.cross(q[6:9],p[6:9])+np.linalg.solve(j.T,p[9:12])
+    for index in internal_node_indices(model):
+        linear+=p[index:index+3]
+        angular+=np.cross(q[index:index+3],p[index:index+3])+np.cross(q[index+3:index+6],p[index+3:index+6])
     normal=[]
     for u in spatial.quadrature(model.cable.quadrature_order)[0]:
         row,indices=arc_parameters(model,q,u); stretch=row['stretch']; tension=row['tension']
@@ -208,17 +272,31 @@ def consistent_state(model,q,v=None):
 def refine_arc(model,state,degree):
     """Explicit linear-map refinement for verification, never a restart repair."""
     validate(model,state)
-    if model.arc_degree!=1: raise EnergyError('linear arc required for this exact refinement')
+    if model.arc_degree!=1 or model.span_cells!=1: raise EnergyError('single-span linear arc required for this exact refinement')
     refined=replace(model,arc_degree=degree)
     q=(*state.q,*(state.q[12]+(state.q[13]-state.q[12])*k/degree for k in range(1,degree)))
     v=(*state.v,*(state.v[12]+(state.v[13]-state.v[12])*k/degree for k in range(1,degree)))
     result=replace(state,q=q,v=v); validate(refined,result); return refined,result
 
 
+def refine_spans(model,state,cells):
+    """Explicit initial geometry refinement; never called by restart or stepping."""
+    validate(model,state)
+    if model.span_cells!=1: raise EnergyError('single-cell source required for exact span refinement')
+    refined=replace(model,span_cells=cells); q=np.array(state.q); v=np.array(state.v); extra_q=[]; extra_v=[]
+    for func in (feed_point,active_point):
+        for k in range(1,cells):
+            u=k/cells; point,geom,_,t=func(model,q,u); derivative=np.zeros((3,len(q)))
+            for index in range(len(q)):
+                z=q.astype(complex); z[index]+=1j*1e-25; derivative[:,index]=func(model,z,u)[3].imag/1e-25
+            extra_q.extend((*point,*t)); extra_v.extend((*(geom@v),*(derivative@v)))
+    result=replace(state,q=tuple(map(float,(*q,*extra_q))),v=tuple(map(float,(*v,*extra_v))))
+    validate(refined,result); return refined,result
+
+
 def step(model,state,dt,force=None):
     finite(dt,'storage-chain timestep',positive=True); validate(model,state)
-    controls=(state.q[12],*state.q[17:],state.q[13])
-    h=min(state.q[12]-state.q[15],min(b-a for a,b in zip(controls,controls[1:]))/model.arc_degree,model.cable.length-state.q[13])
+    h=minimum_interval(model,state.q)
     if dt*math.sqrt(model.cable.ea/model.cable.density)>.05*h: raise EnergyError('unresolved storage-chain wave timestep')
     y=np.array((*state.q,*state.v,state.work,state.constraint_work))
     size=len(state.q)

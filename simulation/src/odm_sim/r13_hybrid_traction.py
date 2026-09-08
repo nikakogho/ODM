@@ -92,7 +92,7 @@ def step(model,state,dt,configuration=contact.Contact(),force=None,event_toleran
     contact.sliding.chain.validate(model,state.mechanical)
     for value in (state.friction_heat,state.projection_work,state.static_work): finite(value,'hybrid ledger')
     if state.friction_heat<-1e-12: raise EnergyError('negative accumulated physical friction heat')
-    q=state.mechanical.q; controls=(q[12],*q[17:],q[13]); h=min(q[12]-q[15],min(b-a for a,b in zip(controls,controls[1:]))/model.arc_degree,model.cable.length-q[13])
+    q=state.mechanical.q; h=contact.sliding.chain.minimum_interval(model,q)
     if dt*math.sqrt(model.cable.ea/model.cable.density)>.05*h: raise EnergyError('unresolved hybrid elastic timestep')
     if state.modes is None: state=replace(state,modes=select(model,state,configuration,force))
     else:
