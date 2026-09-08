@@ -53,6 +53,7 @@ class Model:
     gravity: tuple = (0.,0.,0.)
     quadrature_order: int = 8
     elastic_quadrature: str = 'resolved'
+    capstan_offset: tuple = (0.,0.,0.)
     def __post_init__(self):
         for name in ('length','density','ea','carrier_mass','left_mass','right_mass','rotor_inertia','radius','wrap_angle'):
             finite(getattr(self,name),name,positive=True)
@@ -61,6 +62,8 @@ class Model:
         for value in self.gravity: finite(value,'gravity')
         if self.wrap_angle>=2*math.pi or self.quadrature_order not in (4,8,16,32): raise EnergyError('guide geometry/quadrature domain')
         if self.elastic_quadrature not in ('fixed','resolved'): raise EnergyError('unknown elastic quadrature')
+        if len(self.capstan_offset)!=3: raise EnergyError('capstan mount needs three coordinates')
+        for value in self.capstan_offset: finite(value,'capstan offset')
 
 
 @dataclass(frozen=True)
@@ -81,7 +84,7 @@ def validate(model,state):
 
 def arc_point(model,q,u,frame=None):
     r,j=rotation(q[9:12]) if frame is None else frame; angle=model.wrap_angle*u
-    local=model.radius*np.array((np.cos(angle),np.sin(angle),0.))
+    local=model.radius*np.array((np.cos(angle),np.sin(angle),0.))+np.asarray(model.capstan_offset)
     offset=r@local; tangent=r@np.array((-np.sin(angle),np.cos(angle),0.))
     radial=r@np.array((np.cos(angle),np.sin(angle),0.))
     point=q[3:6]+offset; geometric=np.zeros((3,SIZE),dtype=q.dtype)

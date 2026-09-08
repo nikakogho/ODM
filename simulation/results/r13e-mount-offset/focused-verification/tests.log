@@ -1,0 +1,125 @@
+test_geometry_and_fixed_label_jacobian (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_geometry_and_fixed_label_jacobian) ... ERROR
+test_invalid_offset (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_invalid_offset) ... ok
+test_material_continuity_and_power_conservation (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_material_continuity_and_power_conservation) ... ERROR
+test_offset_freefall_and_invariant_relative_slip (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_offset_freefall_and_invariant_relative_slip) ... ERROR
+test_time_refinement_energy_and_momenta (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_time_refinement_energy_and_momenta) ... ERROR
+test_cooling_limit_matches_exponential_and_zero_conductance (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_cooling_limit_matches_exponential_and_zero_conductance) ... ok
+test_disabled_feedback_matches_frozen_prechange_trace_exactly (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_disabled_feedback_matches_frozen_prechange_trace_exactly) ... ok
+test_evolving_partition_refinement_and_exact_restart (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_evolving_partition_refinement_and_exact_restart) ... ok
+test_invalid_temperature_resistance_and_unresolved_thermal_time (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_invalid_temperature_resistance_and_unresolved_thermal_time) ... ok
+test_resistance_reference_is_independent_of_ambient (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_resistance_reference_is_independent_of_ambient) ... ok
+test_temperature_feedback_power_and_signed_heat_partition (simulation.tests.test_r13_material_thermal.MaterialThermalTests.test_temperature_feedback_power_and_signed_heat_partition) ... ok
+test_closed_evolution_refines_energy_and_momenta (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_closed_evolution_refines_energy_and_momenta) ... ok
+test_contact_loss_and_domain_guards (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_contact_loss_and_domain_guards) ... ok
+test_mass_and_potential_derivatives_independent_finite_difference (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_mass_and_potential_derivatives_independent_finite_difference) ... ok
+test_moving_material_velocity_and_tangent_are_continuous (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_moving_material_velocity_and_tangent_are_continuous) ... ok
+test_noether_and_power_identity (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_noether_and_power_identity) ... ok
+test_prescribed_steady_arc_recovers_centrifugal_pressure (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_prescribed_steady_arc_recovers_centrifugal_pressure) ... ok
+test_rotation_jacobian_matches_geometric_derivative (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_rotation_jacobian_matches_geometric_derivative) ... ok
+test_uniform_freefall (simulation.tests.test_r13_spatial_ale.SpatialALETests.test_uniform_freefall) ... ok
+test_closed_power_constraint_and_noether_identities (simulation.tests.test_r13_storage_chain.StorageChainTests.test_closed_power_constraint_and_noether_identities) ... ok
+test_continuous_material_velocity_at_both_feed_boundaries (simulation.tests.test_r13_storage_chain.StorageChainTests.test_continuous_material_velocity_at_both_feed_boundaries) ... ok
+test_coupled_evolution_preserves_energy_inventory_and_constraint (simulation.tests.test_r13_storage_chain.StorageChainTests.test_coupled_evolution_preserves_energy_inventory_and_constraint) ... ok
+test_fixed_material_label_jacobian (simulation.tests.test_r13_storage_chain.StorageChainTests.test_fixed_material_label_jacobian) ... ok
+test_freefall_has_no_spurious_material_or_rotor_acceleration (simulation.tests.test_r13_storage_chain.StorageChainTests.test_freefall_has_no_spurious_material_or_rotor_acceleration) ... ok
+
+======================================================================
+ERROR: test_geometry_and_fixed_label_jacobian (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_geometry_and_fixed_label_jacobian)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 19, in test_geometry_and_fixed_label_jacobian
+    model,state=offset_fixture(); q=np.array(state.q); q[9:12]=(.3,-.2,.4)
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 12, in offset_fixture
+    model=replace(model,cable=replace(model.cable,capstan_offset=tuple(offset)),storage_offset=tuple(np.array(model.storage_offset)+offset),numerical_backend='compiled')
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\dataclasses.py", line 1778, in replace
+    return _replace(obj, **changes)
+  File "C:\Python314\Lib\dataclasses.py", line 1812, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 17, in __init__
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_spatial_ale.py", line 66, in __post_init__
+    for value in self.capstan_offset: finite(value,'capstan offset')
+                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid capstan offset
+
+======================================================================
+ERROR: test_material_continuity_and_power_conservation (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_material_continuity_and_power_conservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 34, in test_material_continuity_and_power_conservation
+    model,start=offset_fixture(); rng=np.random.default_rng(13301)
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 12, in offset_fixture
+    model=replace(model,cable=replace(model.cable,capstan_offset=tuple(offset)),storage_offset=tuple(np.array(model.storage_offset)+offset),numerical_backend='compiled')
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\dataclasses.py", line 1778, in replace
+    return _replace(obj, **changes)
+  File "C:\Python314\Lib\dataclasses.py", line 1812, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 17, in __init__
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_spatial_ale.py", line 66, in __post_init__
+    for value in self.capstan_offset: finite(value,'capstan offset')
+                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid capstan offset
+
+======================================================================
+ERROR: test_offset_freefall_and_invariant_relative_slip (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_offset_freefall_and_invariant_relative_slip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 49, in test_offset_freefall_and_invariant_relative_slip
+    model,state=offset_fixture((0.,0.,-9.81),.98)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 12, in offset_fixture
+    model=replace(model,cable=replace(model.cable,capstan_offset=tuple(offset)),storage_offset=tuple(np.array(model.storage_offset)+offset),numerical_backend='compiled')
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\dataclasses.py", line 1778, in replace
+    return _replace(obj, **changes)
+  File "C:\Python314\Lib\dataclasses.py", line 1812, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 17, in __init__
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_spatial_ale.py", line 66, in __post_init__
+    for value in self.capstan_offset: finite(value,'capstan offset')
+                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid capstan offset
+
+======================================================================
+ERROR: test_time_refinement_energy_and_momenta (simulation.tests.test_r13_mount_offset.MountOffsetTests.test_time_refinement_energy_and_momenta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 57, in test_time_refinement_energy_and_momenta
+    model,start=offset_fixture(); v=np.zeros(17); v[15]=-.03; v[16]=1.
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 12, in offset_fixture
+    model=replace(model,cable=replace(model.cable,capstan_offset=tuple(offset)),storage_offset=tuple(np.array(model.storage_offset)+offset),numerical_backend='compiled')
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\dataclasses.py", line 1778, in replace
+    return _replace(obj, **changes)
+  File "C:\Python314\Lib\dataclasses.py", line 1812, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 17, in __init__
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_spatial_ale.py", line 66, in __post_init__
+    for value in self.capstan_offset: finite(value,'capstan offset')
+                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid capstan offset
+
+----------------------------------------------------------------------
+Ran 24 tests in 25.066s
+
+FAILED (errors=4)
