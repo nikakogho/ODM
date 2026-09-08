@@ -35,12 +35,13 @@ def run(name,model,start,controls,dt):
     return {'name':name,'dt':dt,'trace':trace,'final':m.base.packed(state),'failure':failure,'restart_exact':exact,'elapsed_s':time.perf_counter()-begin}
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--compensate-battery',action='store_true'); args=parser.parse_args()
     out=args.output
     if out.exists(): raise SystemExit('Refusing to overwrite support evidence')
     out.mkdir(parents=True); before=manifest(); cases=[]; controls=m.topology.Controls(duty=.1)
     for name,sign in (('onset',1.),('release',-1.)):
-        model,state=fixture(); pad=model.pads[0]
+        model,state=fixture(); model=replace(model,compensate_battery_updates=args.compensate_battery); pad=model.pads[0]
         point=np.array(state.lower.position)+np.array(pad.local_point)
         model=replace(model,pads=(replace(pad,plane_offset=float(np.dot(pad.normal,point)-sign*1e-6)),))
         v=np.array(state.material.v)

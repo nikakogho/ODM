@@ -5,6 +5,7 @@ joined. No implicit power-loss behavior or limiter latch is claimed here.
 """
 from dataclasses import dataclass, field, replace, asdict
 import hashlib
+import math
 from pathlib import Path
 import sys
 import numpy as np
@@ -34,8 +35,10 @@ class Model(mechanical.Model):
     limiter_link: int | None = None
     motor_resistance_temperature_coefficient: float = 0.
     motor_resistance_reference_temperature: float = 25.
+    compensate_battery_updates: bool = False
     def __post_init__(self):
         super().__post_init__()
+        if type(self.compensate_battery_updates) is not bool: raise EnergyError('battery compensation flag must be boolean')
         finite(self.motor_resistance_temperature_coefficient,'motor resistance temperature coefficient',nonnegative=True)
         finite(self.motor_resistance_reference_temperature,'motor resistance reference temperature')
         if self.motor_resistance_reference_temperature<=-273.15: raise EnergyError('resistance reference below absolute zero')
@@ -62,6 +65,7 @@ class State(mechanical.State):
     gear_temperature: float = 25.
     motor_cooling: float = 0.
     gear_cooling: float = 0.
+    ocv_roundoff: float = 0.  # Numerical Kahan accumulator, never heat/energy.
 
 
 @dataclass(frozen=True)
@@ -93,6 +97,11 @@ def motor_resistance(model,state):
     return value
 
 
+def compensated_increment(value,increment,correction):
+    adjusted=increment-correction; result=value+adjusted
+    return result,(result-value)-adjusted
+
+
 def thermal_partition(model,state):
     """Each expression is constant: C*T + exchanged heat - generated heat."""
     return np.array((model.gear.motor_capacity*state.motor_temperature+state.motor_cooling-state.electrical.motor_heat,
@@ -104,6 +113,9 @@ def validate(model,state,*,_stage=False):
     if state.electrical.time!=state.material.time: raise EnergyError('powered states do not share one clock')
     if type(state.electrical.bms_open) is not bool: raise EnergyError('invalid BMS latch')
     for key in ELECTRICAL_FIELDS: finite(getattr(state.electrical,key),key,nonnegative=key.endswith('heat'))
+    finite(state.ocv_roundoff,'battery update roundoff')
+    if abs(state.ocv_roundoff)>math.ulp(state.electrical.ocv): raise EnergyError('invalid battery update roundoff magnitude')
+    if not model.compensate_battery_updates and state.ocv_roundoff!=0.: raise EnergyError('cannot discard active battery accumulator')
     finite(state.gear_heat,'gear heat',nonnegative=True)
     for key in POWER_FIELDS[1:]: finite(getattr(state,key),key)
     if min(state.motor_temperature,state.gear_temperature)<=-273.15: raise EnergyError('temperature below absolute zero')
@@ -214,7 +226,12 @@ def trial(model,state,dt,inputs):
                      row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],row['boundary_heat_power'],
                      row['electrical_rates'],row['gear_heat_power'],row['thermal_rates']]
     k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
-    result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)
+    increment=dt*(k1+2*k2+2*k3+k4)/6
+    result=unpacked(model,state,y+increment,state.material.time+dt)
+    if model.compensate_battery_updates:
+        index=len(mechanical.packed(state))+ELECTRICAL_FIELDS.index('ocv')
+        value,correction=compensated_increment(state.electrical.ocv,float(increment[index]),state.ocv_roundoff)
+        result=replace(result,electrical=replace(result.electrical,ocv=float(value)),ocv_roundoff=float(correction))
     evaluate(model,result,inputs,selected=state.modes,_stage=True)
     return result
 

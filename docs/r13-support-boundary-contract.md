@@ -49,3 +49,8 @@ The similar error in both contact directions and worsening at finer steps
 suggest accumulated floating-point error in the large battery charge state,
 but this is a hypothesis until a component-level diagnostic confirms it.
 The gate has not been loosened, and this campaign is not marked passed.
+
+Follow-up: [battery update diagnosis and correction](r13-battery-roundoff.md)
+identified the dominant discrepancy and added optional compensated summation.
+The separate corrected campaign passes all eight unchanged gates, with maximum
+energy error 6.98e-10 J. This closes this short boundary-port campaign, not R13.

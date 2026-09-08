@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "R13_complete": false,
+  "gates": {
+    "exact_restarts": true,
+    "event_sequence_unchanged": true,
+    "expected_boundaries": true,
+    "states_within_1e_10": true,
+    "inputs_unchanged": true
+  },
+  "rows": [
+    {
+      "event": "bms_discharge",
+      "restart_exact": true,
+      "same_events": true,
+      "expected_event": true,
+      "max_difference": 0.0,
+      "events": [
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          },
+          {
+            "time": 9.777088165283203e-07,
+            "bracket_start": 9.77707862854004e-07,
+            "reason": "bms_discharge",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            },
+            "after": {
+              "bms_open": true,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          }
+        ],
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          },
+          {
+            "time": 9.777088165283203e-07,
+            "bracket_start": 9.77707862854004e-07,
+            "reason": "bms_discharge",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            },
+            "after": {
+              "bms_open": true,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "event": "dump_engage",
+      "restart_exact": true,
+      "same_events": true,
+      "expected_event": true,
+      "max_difference": 0.0,
+      "events": [
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          },
+          {
+            "time": 5.031728744506834e-07,
+            "bracket_start": 5.03171920776367e-07,
+            "reason": "dump_engage",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": true,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          }
+        ],
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          },
+          {
+            "time": 5.031728744506834e-07,
+            "bracket_start": 5.03171920776367e-07,
+            "reason": "dump_engage",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": true,
+              "motor_mode": "pwm",
+              "duty": 1.0
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "event": "diode_zero",
+      "restart_exact": true,
+      "same_events": true,
+      "expected_event": true,
+      "max_difference": 0.0,
+      "events": [
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "diode",
+              "duty": -1.0
+            }
+          },
+          {
+            "time": 1.9164085388183595e-08,
+            "bracket_start": 1.9163131713867188e-08,
+            "reason": "diode_zero",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "diode",
+              "duty": -1.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "open",
+              "duty": 0.0
+            }
+          }
+        ],
+        [
+          {
+            "time": 0.0,
+            "bracket_start": 0.0,
+            "reason": "command_or_initial",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "pwm",
+              "duty": 0.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "diode",
+              "duty": -1.0
+            }
+          },
+          {
+            "time": 1.9164085388183595e-08,
+            "bracket_start": 1.9163131713867188e-08,
+            "reason": "diode_zero",
+            "before": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "diode",
+              "duty": -1.0
+            },
+            "after": {
+              "bms_open": false,
+              "dump": false,
+              "motor_mode": "open",
+              "duty": 0.0
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "inputs_sha256": "5d4b1501de52944988f9a09c3a74eb9c9258c41f57aa451803623d7b21799de1"
+}

@@ -26,3 +26,12 @@ passes hot/cold refinement and exact restart, with separate resistance reference
 temperature. The original thermal implementation passed 1,024 full tests;
 the reference correction passed 15 focused tests and seven campaign gates.
 This is a short join/accounting test, not endurance or a completed R13 seal.
+
+Subsequent R13 work: [editable capstan mount offset](r13-mount-offset.md) passed
+1,031 full tests and six mechanical campaign gates. [Passive receiver/pad
+boundaries](r13-support-boundary-contract.md) passed 1,036 full tests; a finest-
+step energy failure was retained and traced to tiny battery updates. Optional
+[compensated summation](r13-battery-roundoff.md) passed 19 focused tests, five
+electrical-event gates and all eight corrected contact-crossing gates. Actual
+supported geometry, multi-turn contact, finite inventory and stiff runtime
+qualification remain open; these are not new completed R numbers.
