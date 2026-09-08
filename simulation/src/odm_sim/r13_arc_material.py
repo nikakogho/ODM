@@ -16,7 +16,9 @@ def basis(degree,u):
 
 def derivative_basis(degree,u):
     lower=np.array([math.comb(degree-1,k)*u**k*(1-u)**(degree-1-k) for k in range(degree)])
-    return degree*(np.pad(lower,(1,0))-np.pad(lower,(0,1)))
+    result=np.zeros(degree+1,dtype=lower.dtype)
+    result[1:]+=lower; result[:-1]-=lower
+    return degree*result
 
 
 def validate(controls):

@@ -69,7 +69,8 @@ def storage_point(model,q,frame=None):
 
 def arc_point(model,q,u,frame=None):
     p,g,_,t,n=spatial.arc_point(model.cable,q[:15],u,frame)
-    geom=np.pad(g,((0,0),(0,len(q)-15))); material=geom.copy(); row,indices=arc_parameters(model,q,u)
+    geom=np.zeros((3,len(q)),dtype=g.dtype); geom[:,:15]=g
+    material=geom.copy(); row,indices=arc_parameters(model,q,u)
     for index,value in zip(indices,row['label_gradient']): material[:,index]-=row['stretch']*value*t
     return p,geom,material,t,n
 
@@ -111,7 +112,19 @@ def active_point(model,q,u,frame=None):
     return point,geom,material,xu/h
 
 
-def integrals(model,q):
+def tangent_function(model,q,side,frame):
+    """Exact Hermite tangent with stage geometry computed once, no state cache."""
+    if side=='feed':
+        _,_,t0,_=storage_point(model,q,frame); p1,_,_,t1,_=arc_point(model,q,0.,frame)
+        t1=arc_parameters(model,q,0.)[0]['stretch']*t1; p0=q[:3]; h=q[12]-q[15]
+        return lambda u: ((6*u*u-6*u)*p0+(3*u*u-4*u+1)*h*t0+(-6*u*u+6*u)*p1+(3*u*u-2*u)*h*t1)/h
+    if side=='active':
+        p,_,_,t,_=arc_point(model,q,1.,frame); t=arc_parameters(model,q,1.)[0]['stretch']*t; h=model.cable.length-q[13]
+        return lambda u: ((3*u*u-4*u)*p+(-3*u*u+4*u)*q[6:9]+(3*u*u-4*u+1)*h*t)/h
+    raise EnergyError('unknown Hermite span')
+
+
+def integrals(model,q,*,fast=True):
     """Same material partition supplies both M(q) and potential energy."""
     q=np.asarray(q,dtype=np.result_type(np.asarray(q).dtype,float)); frame=spatial.rotation(q[9:12]); r,j=frame
     matrix=np.zeros((len(q),len(q)),dtype=q.dtype); potential=0.; g=np.asarray(model.cable.gravity)
@@ -123,7 +136,8 @@ def integrals(model,q):
             if model.cable.elastic_quadrature=='fixed' and np.real(strain)>0: potential+=.5*model.cable.ea*h*w*strain*strain
             potential-=model.cable.density*h*w*(g@p)
         if model.cable.elastic_quadrature=='resolved':
-            potential+=spatial.taut.elastic_integral(lambda u: func(model,q,u,frame)[3],model.cable.ea,h,nodes,weights)
+            tangent=tangent_function(model,q,'feed' if func is feed_point else 'active',frame) if fast else lambda u: func(model,q,u,frame)[3]
+            potential+=spatial.taut.elastic_integral(tangent,model.cable.ea,h,nodes,weights)
     for u,w in zip(nodes,weights):
         p,_,b,_,_=arc_point(model,q,u,frame)
         row,_=arc_parameters(model,q,u); measure=row['measure']
