@@ -349,6 +349,14 @@ continuity, global balances and refinement to a 15.02 micrometre position
 error in the toy standing-wave case. A stationary split matches the single
 grid exactly. This is not wound storage or a stationary guide; actual reel,
 guide constraints, slack/3D and drive coupling remain open.
+
+The [stationary guide boundary](stage-12a3-guide-boundary.md) now constrains
+both span endpoints through incoming characteristics and accounts for vector
+reaction and contact work. Eight driven-guide gates and seven ideal passive
+guide gates pass. In the passive experiment, feed is solved from cable waves
+and guide power is zero to rounding. This is still a massless point guide,
+not finite-radius contact or a reel; its new dynamics are not yet promoted
+into the restartable world or person timeline.
 Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
 See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current

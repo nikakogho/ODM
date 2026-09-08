@@ -114,3 +114,9 @@ The [two-span finite feed coupling](stage-12a3-joined-cable.md) adds exact
 restarts and shared moving-interface forces/transport between two evolving
 taut spans. This removes the infinite prescribed feed-state assumption for
 that benchmark, but does not yet model wound storage or a physical guide.
+
+The [stationary point-guide checkpoint](stage-12a3-guide-boundary.md) further
+adds constrained endpoint motion, reactions and required contact power. Its
+ideal frictionless limit solves feed dynamically. Finite-radius/friction,
+reel/drive mechanics and restartable integration of this boundary remain
+separate work; the final hardware-fidelity requirement is unchanged.
