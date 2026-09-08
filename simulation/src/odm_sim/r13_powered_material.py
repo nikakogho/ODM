@@ -76,8 +76,8 @@ class Command:
 ELECTRICAL_FIELDS=('current','bus','ocv','motor_heat','esc_heat','battery_heat','dump_heat','snubber_heat')
 
 
-def validate(model,state):
-    mechanical.validate(model,state)
+def validate(model,state,*,_stage=False):
+    mechanical.validate(model,state,_stage=_stage)
     if state.electrical.time!=state.material.time: raise EnergyError('powered states do not share one clock')
     if type(state.electrical.bms_open) is not bool: raise EnergyError('invalid BMS latch')
     for key in ELECTRICAL_FIELDS: finite(getattr(state.electrical,key),key,nonnegative=key.endswith('heat'))
@@ -98,8 +98,8 @@ def mesh(model,state):
                      state.rotor_speeds[0]/model.gear.ratio-state.rotor_speeds[1])
 
 
-def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
-    validate(model,state)
+def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_stage=False):
+    validate(model,state,_stage=_stage)
     command=Command() if inputs is None else (inputs(state) if callable(inputs) else inputs)
     if not isinstance(command,Command): raise EnergyError('powered input must be an explicit Command')
     c=model.circuit; e=state.electrical; w=state.rotor_speeds[0]; contact=mesh(model,state)
@@ -172,7 +172,7 @@ def trial(model,state,dt,inputs):
     y=packed(state); nv=len(state.material.v); world=mechanical.world
     def rhs(z,f):
         current=unpacked(model,state,z,state.material.time+f*dt)
-        row=evaluate(model,current,inputs,selected=state.modes); a=row['acceleration']
+        row=evaluate(model,current,inputs,selected=state.modes,_stage=True); a=row['acceleration']
         qdot=np.r_[current.material.v[:9],world.body.quat_derivative_world(current.material.q[9:13],current.material.v[9:12]),current.material.v[12:]]
         lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
         return np.r_[qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
@@ -180,7 +180,7 @@ def trial(model,state,dt,inputs):
                      row['electrical_rates'],row['gear_heat_power']]
     k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
     result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)
-    evaluate(model,result,inputs,selected=state.modes)
+    evaluate(model,result,inputs,selected=state.modes,_stage=True)
     return result
 
 
@@ -194,7 +194,9 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,_localization_probe=
     frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
     if dt>min(c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)/10 or dt*frequency>.05:
         raise EnergyError('unresolved powered electrical/gear timescale')
-    return mechanical.step(model,state,dt,inputs,event_tolerance,kernel=sys.modules[__name__])
+    result=mechanical.step(model,state,dt,inputs,event_tolerance,kernel=sys.modules[__name__])
+    validate(model,result)
+    return result
 
 
 def sources():

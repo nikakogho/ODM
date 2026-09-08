@@ -1,6 +1,7 @@
 """Threshold-adjacent mechanical limiter campaign with frozen selected inputs."""
 from dataclasses import replace, asdict
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -46,7 +47,10 @@ def run(model,start,controls,dt,tolerance):
 
 
 if __name__=='__main__':
-    out=ROOT/'results/r13d-material-limiter/campaign'; out.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); args=parser.parse_args()
+    out=args.output
+    if out.exists() and any(out.iterdir()): raise RuntimeError('refusing to overwrite retained campaign evidence')
+    out.mkdir(parents=True,exist_ok=True)
     before=manifest(); model,state,controls,selection=prepare()
     inputs={'model':asdict(model),'initial_state':asdict(state),'controls':asdict(controls),'selection':selection,
             'source_manifest':before,'physics_sources':m.sources(),'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}

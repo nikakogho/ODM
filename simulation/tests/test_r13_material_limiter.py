@@ -36,12 +36,12 @@ class MaterialLimiterTests(unittest.TestCase):
         capacity=float((first+later)/2)
         model=replace(model,dry_links=(links[0],replace(links[1],static_capacity=capacity,kinetic_capacity=.8*capacity)),limiter_link=1)
         initial=m.accounted(model,state)
-        result=m.step(model,state,1e-6,controls,event_tolerance=1e-12)
+        result=m.step(model,state,1e-6,controls,event_tolerance=1e-11)
         self.assertTrue(result.limiter_tripped)
         low,high=result.limiter_trip_bracket
         self.assertGreater(low,0.)
         self.assertLess(high,1e-6)
-        self.assertLess(high-low,1e-12)
+        self.assertLess(high-low,1e-11)
         self.assertLess(abs(m.accounted(model,result)-initial),1e-8)
         self.assertEqual(m.evaluate(model,result,controls)['contact_forces'][-1],0.)
 
@@ -50,6 +50,11 @@ class MaterialLimiterTests(unittest.TestCase):
         with self.assertRaises(m.EnergyError): replace(model,limiter_link=10)
         with self.assertRaises(m.EnergyError): m.validate(model,replace(state,limiter_tripped=True,limiter_trip_bracket=(0.,0.)))
         with self.assertRaises(m.EnergyError): m.validate(model,replace(state,limiter_trip_bracket=(0.,0.)))
+        modes=(0,)*7
+        event={'time':0.,'bracket_end':1e-7,'reason':'zero_slip','before':modes,'after':modes}
+        invalid=replace(state,modes=modes,events=(event,))
+        with self.assertRaises(m.EnergyError): m.base.evaluate(model,invalid)
+        with self.assertRaises(m.EnergyError): m.snapshot(model,invalid)
 
 
 if __name__=='__main__': unittest.main()

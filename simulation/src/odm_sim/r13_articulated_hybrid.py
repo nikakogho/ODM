@@ -50,20 +50,23 @@ class State:
     events: tuple = ()
 
 
-def validate(model,state):
+def validate(model,state,*,_stage=False):
     world.local_view(model.material,state.material)
     if len(state.rotor_angles)!=len(model.rotors) or len(state.rotor_speeds)!=len(model.rotors): raise EnergyError('assembled rotor state ownership mismatch')
     for x in (*state.rotor_angles,*state.rotor_speeds,state.friction_heat,state.joint_heat,state.static_work,state.projection_work): finite(x,'assembled hybrid state')
     if state.friction_heat<-1e-12 or state.joint_heat<0: raise EnergyError('negative assembled physical heat')
     if state.modes is not None and (len(state.modes)!=model.contact.order+1+len(model.dry_links) or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
         raise EnergyError('invalid assembled mode state')
+    # A localized contact bracket can straddle an unfinished internal RK state.
+    # Completed entry/return/snapshot states retain the strict history check.
+    if _stage: return
     # Reuse event-history validation without reconstructing any saved state.
     lm,ls,_,_=world.local_view(model.material,state.material)
     probe=world_hybrid.hybrid.State(ls,state.friction_heat,state.projection_work,state.static_work,state.modes,state.events)
     world_hybrid.restart.validate(lm,probe,model.contact,model.contact.order+1+len(model.dry_links))
 
 
-def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
+def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_stage=False):
     supplied={} if inputs is None else (inputs(state) if callable(inputs) else inputs)
     if not isinstance(supplied,dict) or set(supplied)-{'force','lower_force','lower_torque','torques'}:
         raise EnergyError('assembled input must contain physical forces and relative torques only')
@@ -147,7 +150,7 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,kernel=None):
             old=state.modes; zeros=set(k for k,mode in enumerate(old) if mode==0)
             if last.reason=='zero_slip': zeros.update(last.indices)
             accepted=engine.project(model,accepted,tuple(sorted(zeros)))
-            chosen=engine.evaluate(model,accepted,inputs,known_zero=tuple(sorted(zeros)),exclude=(old,) if last.reason!='zero_slip' else ())['modes']
+            chosen=engine.evaluate(model,accepted,inputs,known_zero=tuple(sorted(zeros)),exclude=(old,) if last.reason!='zero_slip' else (),_stage=True)['modes']
             if chosen==old and low<=event_tolerance: raise EnergyError('unresolved zero-time assembled contact transition')
             event={'time':accepted.material.time,'bracket_end':state.material.time+high,'reason':last.reason,'before':old,'after':chosen}
             state=replace(accepted,modes=chosen,events=(*state.events,event))

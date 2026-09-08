@@ -1,10 +1,27 @@
-# R13 disconnecting material-chain limiter: work in progress
+# R13 disconnecting material-chain limiter
 
 The powered material state now owns a mechanical limiter latch and trip bracket.
 The selected dry link opens when its mechanical capacity is exceeded and does
 not reset when electrical commands return. Initial slipping disconnection
 matches an already-open reference with no artificial impulse. Twenty-four
 focused dependency tests pass, including exact restart and a rising-load case.
+
+## Clock distinction fixed; campaign rerun passes
+
+Internal RK stages now retain geometry, mode, parameter and ledger validation
+without applying a completed-history clock check to unfinished contact brackets.
+Entry, returned-state, direct evaluation and snapshot checks remain strict.
+The regression test explicitly rejects a future bracket in a completed state.
+
+The rerun in `campaign-resolved` passed all seven gates. Both trajectories trip
+at a nonzero time near `0.50703` microseconds, retain exact restart, and have zero
+limiter torque after opening. The finer bracket is approximately
+`[0.507029533386, 0.507030487061]` microseconds. Final packed-state difference is
+`2.69e-11`; combined energy error stays below `1e-8 J`. Inputs were frozen before
+the run and verified unchanged. The inspected `limiter.png` separates output
+samples from the actual event brackets. Full regression passed **1013 tests**,
+zero failures/errors/skips, exact discovery/execution IDs and unchanged inputs
+in 322.5 seconds. Evidence is in `full-verification-resolved`.
 
 ## Retained campaign failure
 
