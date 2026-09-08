@@ -16,7 +16,15 @@ def validate(p,v,free,j,n0,na,static,kinetic,target):
     if not 1<=count<=16: raise EnergyError('Coulomb reference supports one to sixteen scalar contacts')
     if any(not np.all(np.isfinite(a)) for a in (p,v,free,j,n0,na,static,kinetic,target)): raise EnergyError('nonfinite Coulomb mode input')
     if np.any(kinetic<0) or np.any(static<kinetic): raise EnergyError('invalid Coulomb coefficients')
-    if np.max(abs(p-p.T))>1e-10 or np.min(np.linalg.eigvalsh(p))<-1e-10: raise EnergyError('Coulomb mobility is not passive')
+    # Congruence scaling preserves inertia/signature. The original absolute
+    # test on a mixed-unit, million-scale mobility confused eigensolver
+    # roundoff at its constrained nullspace with physical negative mobility.
+    # Do not alter p or clip its eigenvalues; force and energy checks still
+    # use the original operator. Small entries retain the old absolute floor.
+    scale=np.sqrt(np.maximum(1.,np.abs(np.diag(p))))
+    normalized=p/np.outer(scale,scale)
+    if np.max(abs(normalized-normalized.T))>1e-10 or np.min(np.linalg.eigvalsh((normalized+normalized.T)/2))<-1e-10:
+        raise EnergyError('Coulomb mobility is not passive')
 
 
 def fixed_mode(p,free,j,n0,na,static,kinetic,target,modes):

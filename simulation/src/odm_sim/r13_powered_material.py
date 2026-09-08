@@ -13,6 +13,7 @@ from . import r13_articulated_hybrid as mechanical
 from . import r13_electrical_port as electrical
 from . import r08_circuit as circuit
 from . import r07_motor_gear as gear
+from . import r13_adaptive_trial as adaptive_trial
 from .stage12a2_energy_ports import EnergyError, finite
 
 
@@ -36,8 +37,10 @@ class Model(mechanical.Model):
     motor_resistance_temperature_coefficient: float = 0.
     motor_resistance_reference_temperature: float = 25.
     compensate_battery_updates: bool = False
+    adaptive: adaptive_trial.Settings | None = None
     def __post_init__(self):
         super().__post_init__()
+        if self.adaptive is not None and not isinstance(self.adaptive,adaptive_trial.Settings): raise EnergyError('invalid adaptive settings')
         if type(self.compensate_battery_updates) is not bool: raise EnergyError('battery compensation flag must be boolean')
         finite(self.motor_resistance_temperature_coefficient,'motor resistance temperature coefficient',nonnegative=True)
         finite(self.motor_resistance_reference_temperature,'motor resistance reference temperature')
@@ -218,17 +221,34 @@ def unpacked(model,template,z,time):
 
 def trial(model,state,dt,inputs):
     y=packed(state); nv=len(state.material.v); world=mechanical.world
+    internal_dt=dt
+    if model.adaptive is not None:
+        _,local,_,_=world.local_view(model.material,state.material)
+        crossing=mechanical.chain.minimum_interval(model.material,local.q)/np.sqrt(model.material.cable.ea/model.material.cable.density)
+        frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
+        electrical_time=min(model.circuit.inductance/(motor_resistance(model,state)+model.circuit.esc_resistance+model.circuit.snubber_resistance),model.circuit.bus_capacity*model.circuit.battery_resistance)
+        thermal_times=[capacity/conductance for capacity,conductance in ((model.gear.motor_capacity,model.gear.motor_conductance),(model.gear.gear_capacity,model.gear.gear_conductance)) if conductance>0]
+        internal_dt=float(min(dt,model.adaptive.max_step,.9*model.adaptive.wave_fraction*crossing,electrical_time/10,.05/frequency,*[t/10 for t in thermal_times]))
     def rhs(z,f):
         current=unpacked(model,state,z,state.material.time+f*dt)
         row=evaluate(model,current,inputs,selected=state.modes,_stage=True); a=row['acceleration']
-        mechanical.boundary_timestep(model,current,row,dt)
+        mechanical.boundary_timestep(model,current,row,internal_dt)
+        if model.adaptive is not None:
+            _,local,_,_=world.local_view(model.material,current.material)
+            if internal_dt*np.sqrt(model.material.cable.ea/model.material.cable.density)>model.adaptive.wave_fraction*mechanical.chain.minimum_interval(model.material,local.q)*(1+1e-12):
+                raise EnergyError('adaptive material interval shrank beyond internal cap; reduce macrostep')
+            if internal_dt>model.circuit.inductance/(motor_resistance(model,current)+model.circuit.esc_resistance+model.circuit.snubber_resistance)/10:
+                raise EnergyError('adaptive temperature-adjusted electrical cap exceeded')
         qdot=np.r_[current.material.v[:9],world.body.quat_derivative_world(current.material.q[9:13],current.material.v[9:12]),current.material.v[12:]]
         lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
         return np.r_[qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
                      row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],row['boundary_heat_power'],
                      row['electrical_rates'],row['gear_heat_power'],row['thermal_rates']]
-    k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
-    increment=dt*(k1+2*k2+2*k3+k4)/6
+    if model.adaptive is None:
+        k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
+        increment=dt*(k1+2*k2+2*k3+k4)/6
+    else:
+        increment=adaptive_trial.increment(model.adaptive,y,dt,rhs,internal_dt)
     result=unpacked(model,state,y+increment,state.material.time+dt)
     if model.compensate_battery_updates:
         index=len(mechanical.packed(state))+ELECTRICAL_FIELDS.index('ocv')
@@ -248,18 +268,18 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,_localization_probe=
     frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
     thermal_times=[capacity/conductance for capacity,conductance in ((model.gear.motor_capacity,model.gear.motor_conductance),(model.gear.gear_capacity,model.gear.gear_conductance)) if conductance>0]
     electrical_time=min(c.inductance/(motor_resistance(model,state)+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)
-    if dt>min([electrical_time,*thermal_times])/10 or dt*frequency>.05:
+    if model.adaptive is None and (dt>min([electrical_time,*thermal_times])/10 or dt*frequency>.05):
         raise EnergyError('unresolved powered electrical/gear timescale')
     result=mechanical.step(model,state,dt,inputs,event_tolerance,kernel=sys.modules[__name__])
     validate(model,result)
-    if dt>c.inductance/(motor_resistance(model,result)+c.esc_resistance+c.snubber_resistance)/10:
+    if model.adaptive is None and dt>c.inductance/(motor_resistance(model,result)+c.esc_resistance+c.snubber_resistance)/10:
         raise EnergyError('unresolved temperature-adjusted electrical timescale')
     return result
 
 
 def sources():
     result=mechanical.sources()
-    for name in ('r13_powered_material.py','r13_electrical_port.py','r08_circuit.py','r07_motor_gear.py'):
+    for name in ('r13_powered_material.py','r13_adaptive_trial.py','r13_electrical_port.py','r08_circuit.py','r07_motor_gear.py'):
         result['files'][name]=hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
     return result
 

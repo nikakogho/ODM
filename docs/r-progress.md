@@ -46,3 +46,11 @@ hold, rebound and release on the shared clock, with exact restarts and 1,051
 full passing tests. The abrupt upper-limit impact remains explicitly rejected
 by the retained-contact idealization; a finite-duration retrieval-stop solution
 and the other R13 closure gates remain open.
+
+[Numerical performance work](r13-numerical-performance.md) adds pure basis
+caching and opt-in stateless DOP853 trials. Full regression: 1,060 passing
+tests, exact IDs and unchanged hashed inputs (345.5 s). Nine soft-material
+cross-integrator runs passed; short stiff 1/2-cell probes restart exactly but
+do not demonstrate spatial convergence or practical useful-duration runtime.
+Failed solver/setup probes are retained. R13 remains open; the redundant
+contact-assembly optimization is currently only an isolated exact candidate.
