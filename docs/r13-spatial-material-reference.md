@@ -1,0 +1,65 @@
+# R13.d — closed spatial material reference, not an integration seal
+
+This reference adds a freely translating and rotating finite-radius guide,
+two moving material cuts and one relative rotor to the closed rope inventory.
+It does **not** yet connect wound storage, the electrical drive, the articulated
+supported body or the distributed cable mesh. Those remain required by R13.
+
+## What is checked
+
+The mass matrix is integrated from actual material velocity, including motion
+relative to the mesh and the guide's rotation. Its coordinate derivatives
+supply the convective inertia terms. Elastic and gravitational energies use
+the same geometry and material partition. There is no residual-to-heat term.
+The base carrier inertia excludes the explicitly modeled rotor's axial inertia;
+an adapter to the earlier locked-inertia body convention must convert that
+definition, not add the rotor twice.
+
+The initial straight-span trial conserved energy and momentum, but that alone
+was insufficient: it allowed different material velocities on the two sides
+of a moving guide boundary. The current reference uses C1 Hermite outer spans,
+matching the arc's position and material tangent. Independent finite differences
+at fixed material labels check the velocity Jacobians, including both cuts.
+This removes that interface discontinuity without an invented impact heat.
+
+The guide's required normal reaction is computed from material acceleration,
+tension curvature and gravity. A negative normal reaction raises an explicit
+contact-loss error. A prescribed steady-flow test independently recovers the
+centrifugal reduction in the circular-guide reaction. Free fall with slack
+rope recovers gravity for the carrier and endpoints and zero normal reaction.
+
+Other tests check rotation Jacobians, mass/potential derivatives, positive
+inertia, instantaneous power, linear/angular momentum and evolving timestep
+refinement. An initial finite-difference test itself had a denominator-sign
+typo; correcting the test expression restored agreement with the independently
+derived material Jacobian without relaxing the tolerance.
+
+## Important limits
+
+- The outer spans are low-order curved shapes, not a resolved flexible mesh.
+  Quadrature refinement does not substitute for spatial-degree-of-freedom
+  refinement. The guide's wrap and tangency locations are prescribed geometry.
+- The contact-loss guard does not model detachment/recontact or prove that
+  every other section clears the guide, obstacles or the body.
+- The rotor has inertia and carrier reaction but no tangential traction port
+  in this reference. There is no claim of capstan grip or useful lifting.
+- The finite rotation chart rejects approaching its singularity; rebasing is
+  still needed before unrestricted long rotations can be accepted.
+- Wound storage, material exhaustion events, the existing body joint and the
+  supported-runtime equivalence/restart seal remain open.
+
+Evidence is in `simulation/results/r13d-spatial/`. The saved-state figure
+shows the modeled geometry and the numerical energy residual, not animation
+inferred from commanded motion.
+
+The initial 1 ms campaign passes all six declared gates; 18 focused dependency
+tests pass with unchanged sources. Energy residuals are below 3.9e-16 J and
+velocity differences are below 5.2e-14 m/s. These are roundoff-level results,
+so they **do not establish an observed convergence order** or a demanding
+long-duration trajectory. Four-versus-sixteen-point quadrature changes the
+final velocity by 5.7e-13 m/s in this near-straight case. Longer, more distorted
+and faster-transfer cases are still needed. The recorded run times span
+3.5–33 seconds per 1 ms trajectory under concurrent local workload: this
+reference is not a practical full-system integrator yet.
+
+![Closed spatial reference](../simulation/results/r13d-spatial/spatial-reference.png)

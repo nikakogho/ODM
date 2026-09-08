@@ -48,6 +48,12 @@ The focused dependency suite passes 26 tests with unchanged sources.
 
 ## Remaining R13.d work
 
+A [closed spatial finite-arc reference](r13-spatial-material-reference.md)
+now passes initial conservation, material-continuity, free-fall and normal
+reaction checks. This is a low-order reference, not the distributed/storage
+runtime join. Its first near-straight campaign is too mild to establish a
+convergence order; stronger cases and performance work remain.
+
 - Extend the closed material/inertia treatment to spatial motion and finite
   guide arcs, retaining the already verified body/rotor reactions.
 - Join finite storage and feed to the active rope. Stored material contributes
