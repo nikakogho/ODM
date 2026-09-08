@@ -1,5 +1,24 @@
 # ODM Simulation
 
+## Current R-checkpoint work
+
+The stable forward roadmap is in [remaining-checkpoints.md](../docs/remaining-checkpoints.md)
+and actual completion evidence is in [r-progress.md](../docs/r-progress.md).
+Historical stage descriptions below are not claims that every newer model is
+already integrated into the supported-person runtime.
+
+R04/R08 network solves and the R08 scientific figure introduce NumPy and
+Matplotlib. The environment exercised for these checkpoints is Python 3.14.6:
+
+```powershell
+python -m pip install -r simulation/requirements-r-checkpoints.txt
+python simulation/scripts/run_r08.py
+python simulation/scripts/plot_r08.py
+```
+
+Dependency versions are pinned to those actually tested here, not a claim that
+older Python versions have already passed the new checkpoint suite.
+
 Stages 1 through 3 and the Stage 4A/4B/4C models are dependency-light,
 hand-verifiable one-dimensional models.
 They use Python's standard library, a transparent fixed-step RK4 integrator,
