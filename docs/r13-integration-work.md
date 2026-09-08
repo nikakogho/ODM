@@ -60,6 +60,10 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   [Separate pressure-dependent sliding and finite static-feasibility references](r13-traction-reference.md)
   now pass their campaigns and a 931-test full regression. Their hybrid
   transition/event integration is still open; this is not the R13 seal.
+  A subsequent [evolving hybrid reference](r13-hybrid-traction-reference.md)
+  now passes a localized rotor-stop/slip-reversal campaign and exact full-state
+  restart checks. Broader transitions, event-tolerance refinement, finite end
+  events and the actual distributed/runtime join remain open.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

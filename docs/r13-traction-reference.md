@@ -82,3 +82,8 @@ Still open: partial stick/slip and transition events, finite storage exhaustion
 events, source-bound restart of the entire joined chain, distributed spatial
 refinement, connection to the articulated supported body and electrical drive,
 then R13's full integration seal. No later checkpoint is complete by implication.
+
+Follow-up: the [hybrid traction reference](r13-hybrid-traction-reference.md)
+now demonstrates a localized rotor-stop/slip-reversal case and exact restart;
+it does not retroactively turn this separate-reference report into a full
+supported-runtime qualification.
