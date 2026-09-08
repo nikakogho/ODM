@@ -62,7 +62,9 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   transition/event integration is still open; this is not the R13 seal.
   A subsequent [evolving hybrid reference](r13-hybrid-traction-reference.md)
   now passes a localized rotor-stop/slip-reversal campaign and exact full-state
-  restart checks. Broader transitions, event-tolerance refinement, finite end
+  restart checks. Independent event-tolerance refinement now passes all eight
+  gates, with velocity differences reducing from 2.295e-8 to 4.086e-9.
+  Broader transitions, finite end
   events and the actual distributed/runtime join remain open.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal

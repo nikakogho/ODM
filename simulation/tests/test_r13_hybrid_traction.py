@@ -6,6 +6,12 @@ from simulation.src.odm_sim import r13_hybrid_traction as m
 
 
 class HybridTractionTests(unittest.TestCase):
+    def test_zero_crossing_is_not_shifted_by_a_physical_speed_deadband(self):
+        model,s,force=prepared(); v=np.zeros(len(s.q)); v[14]=-1e-11
+        s=m.contact.sliding.chain.consistent_state(model,s.q,v)
+        config=m.contact.Contact(mu_static=0.,mu_kinetic=0.,brake_torque=.1)
+        with self.assertRaises(m.Transition): m.fixed_evaluation(model,s,config,force,(2,2,2,2,1))
+
     def test_loaded_sticking_has_no_fictitious_heat_or_motion(self):
         model,s,force=prepared(); force[12]-=.1; force[13]-=.1
         state=m.State(s); config=m.contact.Contact(mu_static=.5,brake_torque=.1)

@@ -24,5 +24,10 @@ class HybridRestartTests(unittest.TestCase):
         snap=json.loads(json.dumps(snap)); snap['sources']['scipy']='wrong'; snap['integrity']=m.digest({k:v for k,v in snap.items() if k!='integrity'})
         with self.assertRaisesRegex(m.EnergyError,'source/configuration'): m.restore(model,config,snap)
 
+    def test_future_event_bracket_is_not_accepted_as_completed_history(self):
+        model,s,force=prepared(); config=m.hybrid.contact.Contact()
+        event={'time':0.,'bracket_end':1.,'reason':'zero_slip','before':(1,1,1,1,1),'after':(0,0,0,0,0)}
+        with self.assertRaisesRegex(m.EnergyError,'event clock'): m.snapshot(model,m.hybrid.State(s,events=(event,)),config)
+
 
 if __name__=='__main__': unittest.main()

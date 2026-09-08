@@ -30,7 +30,8 @@ def validate(model,state,configuration):
     for event in state.events:
         if set(event)!=set(('time','bracket_end','reason','before','after')): raise EnergyError('unknown hybrid event fields')
         finite(event['time'],'hybrid event time',nonnegative=True); finite(event['bracket_end'],'hybrid event bound',nonnegative=True)
-        if not previous<=event['time']<=event['bracket_end'] or event['time']>state.mechanical.time: raise EnergyError('inconsistent hybrid event clock')
+        if not previous<=event['time']<=event['bracket_end'] or event['time']>state.mechanical.time or event['bracket_end']>state.mechanical.time+1e-12:
+            raise EnergyError('inconsistent hybrid event clock')
         if event['reason'] not in ('zero_slip','capacity_or_normal_limit','interval_reselection'): raise EnergyError('unknown hybrid event kind')
         for field in ('before','after'):
             if len(event[field])!=configuration.order+1 or any(type(x) is not int or x not in (-1,0,1,2) for x in event[field]): raise EnergyError('invalid hybrid event modes')

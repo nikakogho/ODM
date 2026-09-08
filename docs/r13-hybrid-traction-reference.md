@@ -62,3 +62,17 @@ end events, distributed free-span refinement, unrestricted orientation in the
 production body representation, and the actual drive/body/supported-runtime
 join. The current rotation-vector reference rejects its chart limit rather
 than pretending that it covers unrestricted rotation.
+# Independent event-time refinement
+
+The subsequent campaign holds the mechanical step at 5 us and tightens event
+localization from 1e-10 to 1e-11 to 1e-12 s. All eight gates pass, including
+unchanged sources, exact mid-run restart and stable event sequence. Successive
+final velocity differences fall from 2.295e-8 to 4.086e-9. This resolves the
+previous nonmonotone timestep-only result by testing the independent event
+error budget rather than loosening the state tolerance.
+
+Zero-crossing checks now use a machine-scale dot-product bound, not a physical
+1e-10 speed deadband. Restart validation also rejects event brackets that extend
+beyond the returned state time. Evidence:
+`simulation/results/r13d-hybrid-event-refinement/summary.json`.
+This still demonstrates rotor arrest with continuing rope slip, not person support.

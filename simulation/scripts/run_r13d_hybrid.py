@@ -23,7 +23,7 @@ def fixture():
     return model,m.State(s),m.contact.Contact(mu_static=.5,mu_kinetic=.3,brake_torque=1.),force
 
 
-def trial(dt):
+def trial(dt,event_tolerance=1e-10):
     model,state,config,force=fixture(); start=time.perf_counter(); initial=chain.evaluate(model,state.mechanical); trace=[]; failure=None; midpoint=None
     steps=round(.0004/dt)
     for i in range(steps+1):
@@ -35,15 +35,15 @@ def trial(dt):
                       'modes':state.modes,'event_count':len(state.events)})
         if i==steps//2: midpoint=restart.restore(model,config,json.loads(json.dumps(restart.snapshot(model,state,config))))
         if i==steps: break
-        try: state=m.step(model,state,dt,config,force)
+        try: state=m.step(model,state,dt,config,force,event_tolerance=event_tolerance)
         except Exception as exc:
             failure={'type':type(exc).__name__,'reason':str(exc),'last_returned_time':state.mechanical.time}; break
     same=False
     if failure is None:
         resumed=midpoint
-        for _ in range(steps-steps//2): resumed=m.step(model,resumed,dt,config,force)
+        for _ in range(steps-steps//2): resumed=m.step(model,resumed,dt,config,force,event_tolerance=event_tolerance)
         same=resumed==state
-    return {'dt':dt,'elapsed_s':time.perf_counter()-start,'trace':trace,'failure':failure,'events':state.events,'restart_exact':same}
+    return {'dt':dt,'event_tolerance':event_tolerance,'elapsed_s':time.perf_counter()-start,'trace':trace,'failure':failure,'events':state.events,'restart_exact':same}
 
 
 if __name__=='__main__':

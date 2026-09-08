@@ -51,13 +51,15 @@ def fixed_evaluation(model,mechanical,configuration,force,selected):
     if min(p['normal_constant']+p['normal_acceleration']@row['acceleration'] for p in contact.sliding.ports(model,mechanical))<-1e-7:
         raise EnergyError('finite guide loses unilateral contact between hybrid contact points')
     relative=data['incidence'].T@data['velocity']
-    reversed_contacts=[k for k,mode in enumerate(selected) if mode in (-1,1) and mode*relative[k]<-1e-10]
+    zero_tolerance=64*np.finfo(float).eps*np.sum(abs(data['incidence']),axis=0)*max(float(np.max(abs(data['velocity']))),1e-30)
+    resolved_relative=np.where(abs(relative)<=zero_tolerance,0.,relative)
+    reversed_contacts=[k for k,mode in enumerate(selected) if mode in (-1,1) and mode*resolved_relative[k]<0]
     if reversed_contacts: raise Transition('zero_slip',reversed_contacts)
     if any(abs(relative[k])>1e-8 for k,mode in enumerate(selected) if mode==0): raise EnergyError('unresolved static velocity constraint drift')
     generalized=data['incidence']@row['forces']; reaction=-np.linalg.solve(data['gram'],data['constraint']@data['inverse']@generalized)
     constraint_power=base['constraint_power']+float((data['constraint']@data['velocity'])@reaction)
     static_work=sum(row['forces'][k]*relative[k] for k,mode in enumerate(selected) if mode==0)
-    heat=-sum(row['forces'][k]*relative[k] for k,mode in enumerate(selected) if mode in (-1,1))
+    heat=-sum(row['forces'][k]*resolved_relative[k] for k,mode in enumerate(selected) if mode in (-1,1))
     return {'acceleration':row['acceleration'],'power':base['power'],'constraint_power':constraint_power,'static_power':float(static_work),'heat_power':float(heat)}
 
 
