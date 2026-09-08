@@ -26,7 +26,7 @@ if __name__=='__main__':
     for _ in range(5): fast=hybrid.step(model,fast,2e-6,config,force)
     original=m.integrals
     try:
-        m.integrals=lambda model,q: original(model,q,fast=False)
+        m.integrals=lambda model,q,**kwargs: original(model,q,fast=False,**kwargs)
         reference=state
         for _ in range(5): reference=hybrid.step(model,reference,2e-6,config,force)
     finally: m.integrals=original

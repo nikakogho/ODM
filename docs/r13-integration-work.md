@@ -74,6 +74,13 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   now passes 100 seeded force-balance cases and 36 focused dependency tests.
   This closes the instantaneous assembly prerequisite, not evolving supported
   trajectories or the remaining geometry/drive connections.
+  [Separated multi-turn geometry and vector surface slip](r13-capstan-helix.md)
+  are verified as primitives, not yet a solved multi-turn contact field.
+  [Owned distributed free-span nodes](r13-distributed-chain.md) now preserve
+  initial mass, energy and momentum under explicit refinement and actually
+  evolve. [Contracted inertia derivatives](r13-contracted-inertia.md) reduce
+  their cost while retaining the full-tensor reference. Evolving mesh and
+  realistic-stiffness campaigns still gate completion.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

@@ -180,20 +180,26 @@ def tangent_function(model,q,side,frame):
     raise EnergyError('unknown Hermite span')
 
 
-def integrals(model,q,*,fast=True):
+def integrals(model,q,*,fast=True,velocity=None):
     """Same material partition supplies both M(q) and potential energy."""
     q=np.asarray(q,dtype=np.result_type(np.asarray(q).dtype,float)); frame=spatial.rotation(q[9:12]); r,j=frame
-    matrix=np.zeros((len(q),len(q)),dtype=q.dtype); potential=0.; g=np.asarray(model.cable.gravity)
+    matrix=np.zeros((len(q),len(q)),dtype=q.dtype) if velocity is None else 0.
+    if velocity is not None:
+        velocity=np.asarray(velocity)
+        if velocity.shape!=q.shape or not np.all(np.isfinite(velocity)): raise EnergyError('invalid scalar kinetic velocity')
+    potential=0.; g=np.asarray(model.cable.gravity)
     nodes,weights=spatial.quadrature(model.cable.quadrature_order)
     for func,h in ((feed_point,q[12]-q[15]),(active_point,model.cable.length-q[13])):
         if model.span_cells>1:
             if model.cable.elastic_quadrature!='resolved': raise EnergyError('distributed spans require resolved taut quadrature')
-            mm,vv=hermite.integrals(*span_data(model,q,'feed' if func is feed_point else 'active',frame),model.cable.density,model.cable.ea,model.cable.gravity,model.cable.quadrature_order)
+            mm,vv=hermite.integrals(*span_data(model,q,'feed' if func is feed_point else 'active',frame),model.cable.density,model.cable.ea,model.cable.gravity,model.cable.quadrature_order,velocity)
             matrix+=mm; potential+=vv
             continue
         for u,w in zip(nodes,weights):
             p,_,b,t=func(model,q,u,frame); strain=np.sqrt(t@t)-1
-            matrix+=model.cable.density*h*w*b.T@b
+            if velocity is None: matrix+=model.cable.density*h*w*b.T@b
+            else:
+                speed=b@velocity; matrix+=.5*model.cable.density*h*w*(speed@speed)
             if model.cable.elastic_quadrature=='fixed' and np.real(strain)>0: potential+=.5*model.cable.ea*h*w*strain*strain
             potential-=model.cable.density*h*w*(g@p)
         if model.cable.elastic_quadrature=='resolved':
@@ -202,23 +208,32 @@ def integrals(model,q,*,fast=True):
     for u,w in zip(nodes,weights):
         p,_,b,_,_=arc_point(model,q,u,frame)
         row,_=arc_parameters(model,q,u); measure=row['measure']
-        matrix+=model.cable.density*measure*w*b.T@b
+        if velocity is None: matrix+=model.cable.density*measure*w*b.T@b
+        else:
+            speed=b@velocity; matrix+=.5*model.cable.density*measure*w*(speed@speed)
         if model.cable.elastic_quadrature=='fixed': potential+=w*row['elastic_density_du']
         potential-=model.cable.density*measure*w*(g@p)
     if model.cable.elastic_quadrature=='resolved':
         _,indices=arc_parameters(model,q,0.)
         potential+=arc_material.elastic_integral(q[list(indices)],model.cable.radius*model.cable.wrap_angle,model.cable.ea,nodes,weights)
-    matrix[3:6,3:6]+=model.cable.carrier_mass*np.eye(3)
-    matrix[6:9,6:9]+=model.cable.right_mass*np.eye(3)
-    matrix[9:12,9:12]+=j.T@(r@np.diag(model.cable.carrier_inertia)@r.T)@j
+    inertia=j.T@(r@np.diag(model.cable.carrier_inertia)@r.T)@j
+    if velocity is None:
+        matrix[3:6,3:6]+=model.cable.carrier_mass*np.eye(3)
+        matrix[6:9,6:9]+=model.cable.right_mass*np.eye(3)
+        matrix[9:12,9:12]+=inertia
+    else:
+        matrix+=.5*model.cable.carrier_mass*(velocity[3:6]@velocity[3:6])+.5*model.cable.right_mass*(velocity[6:9]@velocity[6:9])+.5*velocity[9:12]@inertia@velocity[9:12]
     potential-=model.cable.carrier_mass*(g@q[3:6])+model.cable.right_mass*(g@q[6:9])
     axis=r@np.array((0.,0.,1.))
     for index,inertia in ((14,model.cable.rotor_inertia),(16,model.storage_core_inertia)):
         spin=np.zeros(len(q),dtype=q.dtype); spin[9:12]=axis@j; spin[index]=1.
-        matrix+=inertia*np.outer(spin,spin)
+        if velocity is None: matrix+=inertia*np.outer(spin,spin)
+        else: matrix+=.5*inertia*(spin@velocity)**2
     stored=winding.raw_kinetic_matrix(model.storage,q[15],q[16],model.storage_offset)
     transform=np.zeros((7,len(q)),dtype=q.dtype); transform[:3,3:6]=r.T; transform[3:6,9:12]=r.T@j; transform[6,16]=1.
-    matrix+=transform.T@stored@transform
+    if velocity is None: matrix+=transform.T@stored@transform
+    else:
+        speed=transform@velocity; matrix+=.5*speed@stored@speed
     mass,first,_=winding.raw_moments(model.storage,q[15]); c=np.cos(q[16]); s=np.sin(q[16]); rz=np.array(((c,-s,0.),(s,c,0.),(0.,0.,1.)))
     potential-=g@(mass*q[3:6]+r@(mass*np.asarray(model.storage_offset)+rz@first))
     return matrix,potential
@@ -229,14 +244,24 @@ def constraint(model,q):
     return q[:3]-p,jac
 
 
-def evaluate(model,state,force=None,check_contact=True):
+def evaluate(model,state,force=None,check_contact=True,*,derivatives='contracted'):
     validate(model,state); q=np.asarray(state.q,dtype=float); v=np.asarray(state.v,dtype=float)
     size=len(q); force=np.zeros(size) if force is None else np.asarray(force)
     if force.shape!=(size,) or not np.all(np.isfinite(force)): raise EnergyError('invalid storage-chain forces')
-    matrix,potential=integrals(model,q); epsilon=1e-25; dm=np.zeros((size,size,size)); dv=np.zeros(size)
-    for k in range(size):
-        z=q.astype(complex); z[k]+=1j*epsilon; mm,vv=integrals(model,z); dm[:,:,k]=mm.imag/epsilon; dv[k]=np.imag(vv)/epsilon
-    mrate=np.einsum('ijk,k->ij',dm,v); rhs=force-dv+.5*np.einsum('i,ijk,j->k',v,dm,v)-mrate@v
+    matrix,potential=integrals(model,q); epsilon=1e-25; dv=np.zeros(size)
+    if derivatives=='full':
+        dm=np.zeros((size,size,size))
+        for k in range(size):
+            z=q.astype(complex); z[k]+=1j*epsilon; mm,vv=integrals(model,z); dm[:,:,k]=mm.imag/epsilon; dv[k]=np.imag(vv)/epsilon
+        mrate=np.einsum('ijk,k->ij',dm,v); kinetic_gradient=.5*np.einsum('i,ijk,j->k',v,dm,v)
+    elif derivatives=='contracted':
+        kinetic_gradient=np.zeros(size)
+        for k in range(size):
+            z=q.astype(complex); z[k]+=1j*epsilon; kinetic,vv=integrals(model,z,velocity=v)
+            kinetic_gradient[k]=np.imag(kinetic)/epsilon; dv[k]=np.imag(vv)/epsilon
+        mrate=integrals(model,q.astype(complex)+1j*epsilon*v)[0].imag/epsilon
+    else: raise EnergyError('unknown inertia derivative method')
+    rhs=force-dv+kinetic_gradient-mrate@v
     free=np.linalg.solve(matrix,rhs)
     gap,jac=constraint(model,q); jacdot=constraint(model,q.astype(complex)+1j*epsilon*v)[1].imag/epsilon
     inverse_jac=np.linalg.solve(matrix,jac.T); reaction=np.linalg.solve(jac@inverse_jac,-jacdot@v-jac@free)
