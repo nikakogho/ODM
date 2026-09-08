@@ -54,3 +54,9 @@ cross-integrator runs passed; short stiff 1/2-cell probes restart exactly but
 do not demonstrate spatial convergence or practical useful-duration runtime.
 Failed solver/setup probes are retained. R13 remains open; the redundant
 contact-assembly optimization is currently only an isolated exact candidate.
+
+The single-owner material/contact assembly is now adopted with 32 focused
+tests and exact pre-change stiff trajectories. A separate
+[fixed-material compiled-engine experiment](r13-fixed-material-engine.md)
+passes axial modal and 3D free-cable prerequisites, but its soft-contact sweep
+has an explicit failed region. It is not a replacement runtime or an R13 seal.
