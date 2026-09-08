@@ -35,3 +35,8 @@ step energy failure was retained and traced to tiny battery updates. Optional
 electrical-event gates and all eight corrected contact-crossing gates. Actual
 supported geometry, multi-turn contact, finite inventory and stiff runtime
 qualification remain open; these are not new completed R numbers.
+
+The [coupled guide/inventory impulse](r13-inventory-contact-impulse.md) now
+passes 20 seeded cases, contact refinement and seven campaign gates; full
+regression is 1,044 passing tests. Boundary time localization and unilateral
+holding/release are still the next integration work.
