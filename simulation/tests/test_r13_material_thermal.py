@@ -30,7 +30,11 @@ class MaterialThermalTests(unittest.TestCase):
         baseline=json.loads((Path(__file__).resolve().parents[1]/'scenarios/r13_thermal_off_baseline.json').read_text(encoding='utf-8'))
         model,state=compiled_fixture(); controls=m.topology.Controls(**baseline['controls'])
         for i,row in enumerate(baseline['rows']):
-            np.testing.assert_array_equal(m.base.packed(state)[:-4],row['packed'])
+            # Remove only the subsequently added, separately asserted zero
+            # boundary ledger before comparing every pre-thermal coordinate.
+            index=len(m.base.mechanical.packed(state))-1
+            self.assertEqual(state.boundary_heat,0.)
+            np.testing.assert_array_equal(np.delete(m.base.packed(state),index)[:-4],row['packed'])
             if i<len(baseline['rows'])-1: state=m.step(model,state,1e-6,controls)
 
     def test_temperature_feedback_power_and_signed_heat_partition(self):

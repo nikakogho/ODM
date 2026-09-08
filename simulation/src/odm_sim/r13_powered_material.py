@@ -207,10 +207,11 @@ def trial(model,state,dt,inputs):
     def rhs(z,f):
         current=unpacked(model,state,z,state.material.time+f*dt)
         row=evaluate(model,current,inputs,selected=state.modes,_stage=True); a=row['acceleration']
+        mechanical.boundary_timestep(model,current,row,dt)
         qdot=np.r_[current.material.v[:9],world.body.quat_derivative_world(current.material.q[9:13],current.material.v[9:12]),current.material.v[12:]]
         lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
         return np.r_[qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
-                     row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],
+                     row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],row['boundary_heat_power'],
                      row['electrical_rates'],row['gear_heat_power'],row['thermal_rates']]
     k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
     result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)

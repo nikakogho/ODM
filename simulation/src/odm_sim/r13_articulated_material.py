@@ -6,6 +6,7 @@ additional explicit rotors. This is not yet a supported trajectory integrator.
 from dataclasses import dataclass, fields
 import numpy as np
 from . import r13_common_assembly as assembly
+from . import r13_support_boundary as boundary
 from .stage12a2_energy_ports import finite, EnergyError
 world=assembly.world
 b=world.body
@@ -56,7 +57,7 @@ class LowerState:
         if abs(np.linalg.norm(self.quaternion)-1)>1e-10: raise EnergyError('lower-body quaternion must be unit')
 
 
-def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_torque=(0.,0.,0.),rotors=(),speeds=(),torques=()):
+def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_torque=(0.,0.,0.),rotors=(),speeds=(),torques=(),receiver=None,pads=()):
     if model.cable.carrier_mass!=scenario.upper_mass_kg or model.cable.carrier_inertia!=scenario.upper_inertia_local_kg_m2:
         raise EnergyError('upper-body mass/base-inertia ownership mismatch')
     if tuple(model.cable.gravity)!=(0.,-scenario.gravity_m_per_s2,0.): raise EnergyError('one common gravity field required')
@@ -70,6 +71,9 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
     rhs[9:12]+=joint_torque; rhs[n+3:]-=joint_torque
     velocity=np.r_[state.v,lower.velocity,lower.omega]
     added=assembly.add_rotors(matrix,rhs,velocity,state.q[9:13],rotors,speeds,torques)
+    support=boundary.evaluate(state,lower,receiver,pads)
+    added['rhs'][6:9]+=support['endpoint_force']
+    added['rhs'][n:n+3]+=support['lower_force']; added['rhs'][n+3:n+6]+=support['lower_torque']
     c=np.pad(raw['constraint'],((0,0),(0,6+len(rotors))))
     first_arm=np.array(b.rotate(lower.quaternion,scenario.lower_com_to_joint_local_m))
     second_arm=np.array(b.rotate(state.q[9:13],tuple(-x for x in scenario.joint_to_upper_com_local_m)))
@@ -86,6 +90,8 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
                   extra_potential_rate=-mass*np.dot(model.cable.gravity,lower.velocity)-joint_torque@(np.array(state.v[9:12])-lower.omega)-loss,
                   extra_external_power=float(np.dot(lower_force,lower.velocity)+np.dot(lower_torque,lower.omega)+np.dot(speeds,torques)),
                   joint_heat_power=loss,joint_gap=float(np.linalg.norm(gap)),joint_speed=float(np.linalg.norm(speed)))
+    result['energy']+=support['energy']; result['extra_potential_rate']+=support['potential_rate']
+    result['boundary']=support; result['boundary_heat_power']=support['heat_power']
     return result
 
 
@@ -93,4 +99,5 @@ def evaluate(model,state,lower,scenario,configuration,selected=None,known_zero=(
     raw=assemble(model,state,lower,scenario,**kwargs)
     result=assembly.traction_from_assembly(model,state,configuration,raw,selected,known_zero,exclude,dry_links)
     result['joint_heat_power']=raw['joint_heat_power']; result['joint_gap']=raw['joint_gap']
+    result['boundary_heat_power']=raw['boundary_heat_power']; result['boundary']=raw['boundary']
     return result

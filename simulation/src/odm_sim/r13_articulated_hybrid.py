@@ -23,7 +23,11 @@ class Model:
     contact: object
     rotors: tuple = ()
     dry_links: tuple = ()
+    receiver: physical.boundary.ReceiverSpring | None = None
+    pads: tuple = ()
     def __post_init__(self):
+        if self.receiver is not None and not isinstance(self.receiver,physical.boundary.ReceiverSpring): raise EnergyError('invalid receiver boundary')
+        if not isinstance(self.pads,tuple) or any(not isinstance(p,physical.boundary.Pad) for p in self.pads): raise EnergyError('invalid pad boundaries')
         if not isinstance(self.body,physical.Body): object.__setattr__(self,'body',physical.Body.from_scenario(self.body))
         size=chain.coordinate_count(self.material)+6+len(self.rotors)
         if self.contact.order+1+len(self.dry_links)>16: raise EnergyError('too many assembled scalar contacts')
@@ -48,6 +52,7 @@ class State:
     projection_work: float = 0.
     modes: tuple | None = None
     events: tuple = ()
+    boundary_heat: float = 0.
 
 
 def validate(model,state,*,_stage=False):
@@ -55,6 +60,7 @@ def validate(model,state,*,_stage=False):
     if len(state.rotor_angles)!=len(model.rotors) or len(state.rotor_speeds)!=len(model.rotors): raise EnergyError('assembled rotor state ownership mismatch')
     for x in (*state.rotor_angles,*state.rotor_speeds,state.friction_heat,state.joint_heat,state.static_work,state.projection_work): finite(x,'assembled hybrid state')
     if state.friction_heat<-1e-12 or state.joint_heat<0: raise EnergyError('negative assembled physical heat')
+    finite(state.boundary_heat,'boundary heat',nonnegative=True)
     if state.modes is not None and (len(state.modes)!=model.contact.order+1+len(model.dry_links) or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
         raise EnergyError('invalid assembled mode state')
     # A localized contact bracket can straddle an unfinished internal RK state.
@@ -72,37 +78,56 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_s
         raise EnergyError('assembled input must contain physical forces and relative torques only')
     supplied={**supplied}; supplied.setdefault('torques',(0.,)*len(model.rotors))
     return physical.evaluate(model.material,state.material,state.lower,model.body,model.contact,selected,known_zero,exclude,
-                             rotors=model.rotors,speeds=state.rotor_speeds,dry_links=model.dry_links,**supplied)
+                             rotors=model.rotors,speeds=state.rotor_speeds,dry_links=model.dry_links,receiver=model.receiver,pads=model.pads,**supplied)
 
 
 def accounted(model,state):
-    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors))
-    return raw['energy']+state.friction_heat+state.joint_heat-state.material.work-state.material.constraint_work-state.static_work-state.projection_work
+    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads)
+    return raw['energy']+state.friction_heat+state.joint_heat+state.boundary_heat-state.material.work-state.material.constraint_work-state.static_work-state.projection_work
 
 
 def packed(state):
     lower=state.lower
     return np.array((*state.material.q,*state.material.v,*lower.position,*lower.quaternion,*lower.velocity,*lower.omega,
-                     *state.rotor_angles,*state.rotor_speeds,state.material.work,state.material.constraint_work,state.friction_heat,state.joint_heat,state.static_work))
+                     *state.rotor_angles,*state.rotor_speeds,state.material.work,state.material.constraint_work,state.friction_heat,state.joint_heat,state.static_work,state.boundary_heat))
+
+
+def boundary_timestep(model,state,row,dt):
+    """Conservative explicit spring/damper guard using unconstrained mobility."""
+    if model.receiver is None and not model.pads: return
+    inverse=row['inverse']; frequency2=0.; decay=0.
+    if model.receiver is not None:
+        mobility=float(np.linalg.eigvalsh(inverse[6:9,6:9])[-1])
+        frequency2+=model.receiver.stiffness*mobility; decay+=model.receiver.damping*mobility
+    n=len(state.material.v)
+    for pad,port in zip(model.pads,row['boundary']['pads']):
+        arm=np.array(world.body.rotate(state.lower.quaternion,pad.local_point)); normal=np.array(pad.normal)
+        j=np.zeros(len(inverse)); j[n:n+3]=normal; j[n+3:n+6]=np.cross(arm,normal)
+        mobility=float(j@inverse@j)
+        speed=float(-normal@(np.array(state.lower.velocity)+np.cross(state.lower.omega,arm)))
+        frequency2+=(pad.stiffness+pad.closing_damping*max(0.,speed))*mobility
+        decay+=pad.closing_damping*port['penetration']*mobility
+    if dt*np.sqrt(max(0.,frequency2))>.05 or dt*decay>.1: raise EnergyError('unresolved boundary spring/damper timestep')
 
 
 def unpacked(model,template,z,time):
     nq=len(template.material.q); nv=len(template.material.v); nr=len(model.rotors); k=nq+nv
     q=z[:nq].copy(); q[9:13]=world.body.quat_normalize(tuple(q[9:13])); low=z[k:k+13].copy(); low[3:7]=world.body.quat_normalize(tuple(low[3:7]))
-    material=world.State(tuple(map(float,q)),tuple(map(float,z[nq:k])),time,float(z[-5]),float(z[-4]))
+    material=world.State(tuple(map(float,q)),tuple(map(float,z[nq:k])),time,float(z[-6]),float(z[-5]))
     lower=physical.LowerState(tuple(map(float,low[:3])),tuple(map(float,low[3:7])),tuple(map(float,low[7:10])),tuple(map(float,low[10:13])))
     return replace(template,material=material,lower=lower,rotor_angles=tuple(map(float,z[k+13:k+13+nr])),rotor_speeds=tuple(map(float,z[k+13+nr:k+13+2*nr])),
-                   friction_heat=float(z[-3]),joint_heat=float(z[-2]),static_work=float(z[-1]))
+                   friction_heat=float(z[-4]),joint_heat=float(z[-3]),static_work=float(z[-2]),boundary_heat=float(z[-1]))
 
 
 def trial(model,state,dt,inputs):
     y=packed(state); nv=len(state.material.v)
     def rhs(z,f):
         current=unpacked(model,state,z,state.material.time+f*dt); row=evaluate(model,current,inputs,selected=state.modes); a=row['acceleration']
+        boundary_timestep(model,current,row,dt)
         material_qdot=np.r_[current.material.v[:9],world.body.quat_derivative_world(current.material.q[9:13],current.material.v[9:12]),current.material.v[12:]]
         lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
         return np.r_[material_qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
-                     row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power']]
+                     row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],row['boundary_heat_power']]
     k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
     result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)
     evaluate(model,result,inputs,selected=state.modes)
@@ -111,7 +136,7 @@ def trial(model,state,dt,inputs):
 
 def project(model,state,indices):
     if not indices: return state
-    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors))
+    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads)
     lm,ls,r,_=world.local_view(model.material,state.material)
     local=world_hybrid.hybrid.incidence(lm,np.array(ls.q),model.contact)
     n=len(state.material.v); j=np.zeros((len(raw['velocity']),local.shape[1])); j[:n]=world.velocity_transform(model.material,r).T@local
@@ -163,12 +188,13 @@ BODY_FIELDS=('lower_mass_kg','upper_mass_kg','lower_inertia_local_kg_m2','upper_
 
 
 def configuration(model):
-    return {'material':asdict(model.material),'body':{k:getattr(model.body,k) for k in BODY_FIELDS},'contact':asdict(model.contact),'rotors':[asdict(r) for r in model.rotors],'dry_links':[asdict(x) for x in model.dry_links]}
+    return {'material':asdict(model.material),'body':{k:getattr(model.body,k) for k in BODY_FIELDS},'contact':asdict(model.contact),'rotors':[asdict(r) for r in model.rotors],'dry_links':[asdict(x) for x in model.dry_links],
+            'receiver':None if model.receiver is None else asdict(model.receiver),'pads':[asdict(p) for p in model.pads]}
 
 
 def sources():
     result=world_hybrid.sources()
-    for name in ('r13_articulated_hybrid.py','r13_articulated_material.py','r13_common_assembly.py'):
+    for name in ('r13_articulated_hybrid.py','r13_articulated_material.py','r13_common_assembly.py','r13_support_boundary.py'):
         result['files'][name]=hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
     return result
 
