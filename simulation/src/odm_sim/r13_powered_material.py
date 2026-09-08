@@ -32,8 +32,14 @@ class Model(mechanical.Model):
     circuit: circuit.Circuit = field(default_factory=circuit.Circuit)
     gear: gear.Model = field(default_factory=gear.Model)
     limiter_link: int | None = None
+    motor_resistance_temperature_coefficient: float = 0.
+    motor_resistance_reference_temperature: float = 25.
     def __post_init__(self):
         super().__post_init__()
+        finite(self.motor_resistance_temperature_coefficient,'motor resistance temperature coefficient',nonnegative=True)
+        finite(self.motor_resistance_reference_temperature,'motor resistance reference temperature')
+        if self.motor_resistance_reference_temperature<=-273.15: raise EnergyError('resistance reference below absolute zero')
+        if self.gear.ambient<=-273.15: raise EnergyError('ambient below absolute zero')
         if len(self.rotors)!=3: raise EnergyError('powered material requires motor, gear output and intermediate rotors')
         if self.rotors[0].inertia!=self.circuit.inertia or self.rotors[0].inertia!=self.gear.motor_inertia or self.rotors[1].inertia!=self.gear.output_inertia:
             raise EnergyError('powered rotor inertia metadata disagree')
@@ -52,6 +58,10 @@ class State(mechanical.State):
     gear_heat: float = 0.
     limiter_tripped: bool = False
     limiter_trip_bracket: tuple | None = None
+    motor_temperature: float = 25.
+    gear_temperature: float = 25.
+    motor_cooling: float = 0.
+    gear_cooling: float = 0.
 
 
 @dataclass(frozen=True)
@@ -74,6 +84,19 @@ class Command:
 
 
 ELECTRICAL_FIELDS=('current','bus','ocv','motor_heat','esc_heat','battery_heat','dump_heat','snubber_heat')
+POWER_FIELDS=('gear_heat','motor_temperature','gear_temperature','motor_cooling','gear_cooling')
+
+
+def motor_resistance(model,state):
+    value=model.circuit.motor_resistance*(1+model.motor_resistance_temperature_coefficient*(state.motor_temperature-model.motor_resistance_reference_temperature))
+    finite(value,'temperature-adjusted winding resistance',positive=True)
+    return value
+
+
+def thermal_partition(model,state):
+    """Each expression is constant: C*T + exchanged heat - generated heat."""
+    return np.array((model.gear.motor_capacity*state.motor_temperature+state.motor_cooling-state.electrical.motor_heat,
+                     model.gear.gear_capacity*state.gear_temperature+state.gear_cooling-state.gear_heat))
 
 
 def validate(model,state,*,_stage=False):
@@ -82,6 +105,9 @@ def validate(model,state,*,_stage=False):
     if type(state.electrical.bms_open) is not bool: raise EnergyError('invalid BMS latch')
     for key in ELECTRICAL_FIELDS: finite(getattr(state.electrical,key),key,nonnegative=key.endswith('heat'))
     finite(state.gear_heat,'gear heat',nonnegative=True)
+    for key in POWER_FIELDS[1:]: finite(getattr(state,key),key)
+    if min(state.motor_temperature,state.gear_temperature)<=-273.15: raise EnergyError('temperature below absolute zero')
+    motor_resistance(model,state)
     if type(state.limiter_tripped) is not bool: raise EnergyError('invalid mechanical limiter latch')
     if state.limiter_tripped:
         if model.limiter_link is None or state.limiter_trip_bracket is None or len(state.limiter_trip_bracket)!=2: raise EnergyError('missing mechanical limiter trip evidence')
@@ -115,7 +141,8 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_s
         if command.mode=='diode' and command.duty*e.current>0: raise TopologyBoundary('diode_zero')
         if command.mode=='open' and abs(c.kt*w)>e.bus: raise TopologyBoundary('diode_conduction')
     duty=command.duty; conducting=command.mode in ('pwm','diode')
-    resistance=c.motor_resistance+(c.esc_resistance if conducting else c.snubber_resistance)
+    winding_resistance=motor_resistance(model,state)
+    resistance=winding_resistance+(c.esc_resistance if conducting else c.snubber_resistance)
     motor_torque=c.kt*e.current-c.viscous*w
     torques=(motor_torque-contact['torque']/model.gear.ratio,contact['torque'],0.)
     effective=model
@@ -140,17 +167,21 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_s
     rates=np.array(((duty*e.bus-resistance*e.current-c.kt*w)/c.inductance if command.mode!='open' else 0.,
                     (ib-duty*e.current-(e.bus/c.dump_resistance if command.dump else 0.))/c.bus_capacity,
                     -ib/c.chemical_capacity,
-                    c.motor_resistance*e.current**2+c.viscous*w*w,
+                    winding_resistance*e.current**2+c.viscous*w*w,
                     c.esc_resistance*e.current**2 if conducting else 0.,
                     c.battery_resistance*ib*ib,e.bus**2/c.dump_resistance if command.dump else 0.,
                     c.snubber_resistance*e.current**2 if command.mode=='snubber' else 0.))
     electric_rate=c.inductance*e.current*rates[0]+c.bus_capacity*e.bus*rates[1]+c.chemical_capacity*e.ocv*rates[2]
     gear_rate=contact['torque']*(state.rotor_speeds[0]/model.gear.ratio-state.rotor_speeds[1])-contact['loss']
+    motor_cooling=model.gear.motor_conductance*(state.motor_temperature-model.gear.ambient)
+    gear_cooling=model.gear.gear_conductance*(state.gear_temperature-model.gear.ambient)
+    thermal_rates=np.array(((rates[3]-motor_cooling)/model.gear.motor_capacity,
+                            (contact['loss']-gear_cooling)/model.gear.gear_capacity,motor_cooling,gear_cooling))
     row.update(mechanical_energy_rate=row['energy_rate'],energy_rate=row['energy_rate']+electric_rate+gear_rate,
                energy=row['energy']+electrical.energy(c,e)+contact['energy'],
                external_power=row['external_power']-internal_power,electrical_rates=rates,gear_heat_power=contact['loss'],
                electrical_heat_power=float(sum(rates[3:])),internal_mechanical_port_power=internal_power,
-               battery_current=ib,mesh=contact)
+               battery_current=ib,mesh=contact,thermal_rates=thermal_rates,winding_resistance=winding_resistance)
     return row
 
 
@@ -159,13 +190,16 @@ def accounted(model,state):
 
 
 def packed(state):
-    return np.r_[mechanical.packed(state),[getattr(state.electrical,k) for k in ELECTRICAL_FIELDS],state.gear_heat]
+    return np.r_[mechanical.packed(state),[getattr(state.electrical,k) for k in ELECTRICAL_FIELDS],[getattr(state,k) for k in POWER_FIELDS]]
 
 
 def unpacked(model,template,z,time):
-    state=mechanical.unpacked(model,template,z[:-9],time)
-    electric=replace(template.electrical,time=time,**dict(zip(ELECTRICAL_FIELDS,map(float,z[-9:-1]))))
-    return replace(state,electrical=electric,gear_heat=float(z[-1]))
+    count=len(ELECTRICAL_FIELDS)+len(POWER_FIELDS)
+    state=mechanical.unpacked(model,template,z[:-count],time)
+    electric_values=dict(zip(ELECTRICAL_FIELDS,map(float,z[-count:-len(POWER_FIELDS)])))
+    power_values=dict(zip(POWER_FIELDS,map(float,z[-len(POWER_FIELDS):])))
+    electric=replace(template.electrical,time=time,**electric_values)
+    return replace(state,electrical=electric,**power_values)
 
 
 def trial(model,state,dt,inputs):
@@ -177,7 +211,7 @@ def trial(model,state,dt,inputs):
         lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
         return np.r_[qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
                      row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],
-                     row['electrical_rates'],row['gear_heat_power']]
+                     row['electrical_rates'],row['gear_heat_power'],row['thermal_rates']]
     k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
     result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)
     evaluate(model,result,inputs,selected=state.modes,_stage=True)
@@ -192,10 +226,14 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,_localization_probe=
     finite(dt,'powered timestep',positive=True)
     if isinstance(inputs,Command) and inputs.localization_probe and not _localization_probe: raise EnergyError('localization probe is not a public accepted trajectory')
     frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
-    if dt>min(c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)/10 or dt*frequency>.05:
+    thermal_times=[capacity/conductance for capacity,conductance in ((model.gear.motor_capacity,model.gear.motor_conductance),(model.gear.gear_capacity,model.gear.gear_conductance)) if conductance>0]
+    electrical_time=min(c.inductance/(motor_resistance(model,state)+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)
+    if dt>min([electrical_time,*thermal_times])/10 or dt*frequency>.05:
         raise EnergyError('unresolved powered electrical/gear timescale')
     result=mechanical.step(model,state,dt,inputs,event_tolerance,kernel=sys.modules[__name__])
     validate(model,result)
+    if dt>c.inductance/(motor_resistance(model,result)+c.esc_resistance+c.snubber_resistance)/10:
+        raise EnergyError('unresolved temperature-adjusted electrical timescale')
     return result
 
 

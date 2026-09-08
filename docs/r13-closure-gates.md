@@ -8,9 +8,10 @@ evolves through contact events; dry drivetrain links, the electrical/gear join
 and localized electrical switching are implemented in short soft-material
 references. This does not close the realistic-stiffness, finite-end, multi-turn,
 supported-runtime acceptance requirements below. The mechanical limiter latch
-now passes its short event campaign; joint thermal cooling/temperature feedback
-and broader/compound fault behavior remain unqualified. Accumulated electrical
-and gear heat is implemented, but that alone is not a complete thermal model.
+now passes its short event campaign. Motor/gear thermal cooling and resistance
+feedback pass short hot/cold partition, refinement and restart tests; useful-
+duration thermal qualification, other component temperatures and broader/
+compound fault behavior remain open.
 
 | Substep | Required implementation | Evidence needed before acceptance |
 |---|---|---|

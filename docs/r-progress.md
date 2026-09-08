@@ -20,3 +20,9 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R12 | Complete (bounded component scope) | [R12](r12.md): guarded exact linear propagation, simultaneous dry contacts, resolved guide quadrature and stateless subcycling; 43 focused tests |
 | R13 | In progress, not sealed | [Integration substeps](r13-integration-work.md): closed storage/distributed material, evolving articulated assembly, electrical/gear join, switching and limiter latch. [Optional compiled integration](r13-compiled-hermite.md) passes reference event equivalence and 1019 full tests; measured whole-material steps are about 2–3x faster. [Remaining closure gates](r13-closure-gates.md): practical realistic-stiffness runtime, finite ends, multi-turn routing, thermal feedback, supported seal and broader event/fault qualification |
 | R14–R33 | Pending | Proceed in order after passing predecessor gates |
+
+Latest R13 substep: [common thermal join](r13-thermal-join-contract.md) now
+passes hot/cold refinement and exact restart, with separate resistance reference
+temperature. The original thermal implementation passed 1,024 full tests;
+the reference correction passed 15 focused tests and seven campaign gates.
+This is a short join/accounting test, not endurance or a completed R13 seal.
