@@ -31,7 +31,7 @@ def incidence(model,q,configuration):
 
 
 def select(model,state,configuration,force,known_zero=(),exclude=()):
-    data=contact.system(model,state.mechanical,configuration,force)
+    data=contact.system(model,state.mechanical,configuration,force(state.mechanical) if callable(force) else force)
     if known_zero:
         # A dependent contact row inherits a resolved zero velocity. This is
         # constraint algebra, not a physical low-speed sticking deadband.
@@ -45,7 +45,7 @@ def select(model,state,configuration,force,known_zero=(),exclude=()):
 
 
 def fixed_evaluation(model,mechanical,configuration,force,selected):
-    data=contact.system(model,mechanical,configuration,force); base=data['base']
+    data=contact.system(model,mechanical,configuration,force(mechanical) if callable(force) else force); base=data['base']
     row=contact.modes.fixed_mode(data['mobility'],base['acceleration'],data['incidence'],data['normal_constant'],data['normal_acceleration'],data['static'],data['kinetic'],data['target'],selected)
     if row is None: raise Transition('capacity_or_normal_limit')
     if min(p['normal_constant']+p['normal_acceleration']@row['acceleration'] for p in contact.sliding.ports(model,mechanical))<-1e-7:

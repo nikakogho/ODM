@@ -66,6 +66,10 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   gates, with velocity differences reducing from 2.295e-8 to 4.086e-9.
   Broader transitions, finite end
   events and the actual distributed/runtime join remain open.
+  [World quaternion orientation](r13-world-orientation.md) now crosses pi during
+  an evolving friction/brake event campaign and passes 956 full tests.
+  [Explicit remaining closure gates](r13-closure-gates.md) include the actual
+  candidate's multi-turn route, not just a short single-arc reference.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only
