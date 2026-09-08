@@ -1,0 +1,52 @@
+# R13 integration work — not a completion seal
+
+R13.a now couples fixed-material distributed cable, elastic end connectors
+and body-mounted finite-radius guides directly to the existing 26-state
+articulated-body force kernel. All forces are evaluated at common RK stages.
+The body receives connector moments and guide force/moment reactions;
+guide velocity and orientation come from that same evolving body state.
+
+The first campaign passes energy, linear/angular momentum, joint-gap and
+50 randomized full-state JSON restart gates. Source and configuration hashes
+bind the restart. This is a meaningful physical feedback bridge, not yet
+the storage/drive/payout integration promised by R13.
+
+Two 2 ms experiments (elastic end connector and mounted guide) have maximum
+energy residual 6.9e-9 J. Fine-step cable velocity changes are about 1.1e-6
+m/s and halve on refinement; do not assume fourth-order convergence through
+slack/contact transitions. Five focused tests additionally check disabled
+coupling against the old body kernel and reject duplicate endpoint ownership.
+The cable coefficients in these bridge experiments are deliberately soft;
+these are coupling tests, not a supported 120 kg ascent qualification.
+
+Full regression at this substep: **862 tests, zero failures/errors/skips**,
+exact discovered/executed IDs, unchanged source manifests, 331.5 s.
+Evidence: `simulation/results/r13a/full-verification/regression.json`.
+
+![Saved-state bridge checks](../simulation/results/r13a/body-cable-checks.png)
+
+## Required remaining R13 substeps
+
+- **R13.b — rotor/carrier ownership:** use one physical motor rotor shared
+  by electrical and mechanical evolution. Carrier inertia must account for
+  locked rotor inertia only once, then include relative rotor spin and
+  gyroscopic coupling. Adding only an opposite motor torque to the old body
+  would not be sufficient during arbitrary 3D rotation.
+- **R13.c — drive chain on the shared clock:** connect the electrical store,
+  motor, compliant gear, independent clutch/limiter/brake and traction rotor.
+  Keep the R08 physical fault topology distinct from command loss. Validate
+  power and heat across every connection rather than copying output traces.
+- **R13.d — material-transfer closure:** connect finite storage, feed, guide
+  and spatial active cable with continuous material inventory. Moving cut
+  momentum includes advected momentum, not tension alone. Guide reactions
+  and rotor work must include that term. No artificial endpoint pin or
+  prescribed spool speed may substitute for this feedback.
+- **R13.e — supported-runtime seal:** import the actual supported geometry
+  and complete state, run legacy-off equivalence, boundary restarts, nominal
+  and fault refinements, uncertainty budgets and performance checks. Only
+  then mark R13 complete and advance to R14.
+
+These are substeps under the fixed R13 ID, not renumbered checkpoints.
+The exact R12 linear solver is ineligible during changing material geometry;
+it cannot silently stand in for R13.d. Numerical transport discrepancy must
+remain separate from physical heat.
