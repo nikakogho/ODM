@@ -333,6 +333,14 @@ Finite material ownership now also has an isolated partition/restart layer:
 See [finite storage](stage-12a3-storage.md). Physical reel dynamics and
 geometry-compatible elastic payout remain open; these primitives are not
 yet enabled in the person/drive timeline.
+
+The next isolated core now couples taut 1D elastic force, material velocity
+and geometry on a changing material domain. Nine moving-domain campaign
+gates and five zero-payout cross-solver gates pass, including mesh/time
+refinement and explicitly reported numerical energy loss. See
+[the ALE cable checkpoint](stage-12a3-ale-cable.md). Restart support, finite
+storage coupling, slack-capable 3D evolution and physical drive boundaries
+still remain; this does not complete Stage 12A-3.
 Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
 See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current

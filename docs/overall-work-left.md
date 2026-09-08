@@ -103,3 +103,9 @@ and [finite inventory/restart accounting](stage-12a3-storage.md) advance
 package 1 further. They do not complete geometry-compatible elastic payout,
 drive coupling or empirical validation. The original range should not be
 reinterpreted as a precise counter decremented by each new file or test suite.
+
+The [taut moving-domain cable core](stage-12a3-ale-cable.md) now advances
+geometry and elastic forces together in 1D. It passes analytic refinement
+and the earlier solver's zero-payout standing-mode comparison, but not yet
+slack/3D, reel, or person coupling. This is further package-1 progress, not
+completion of the full integrated simulator.

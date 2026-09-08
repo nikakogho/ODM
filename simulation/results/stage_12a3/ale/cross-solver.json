@@ -1,0 +1,47 @@
+{
+  "gates": {
+    "finest_solver_difference_below_30_micrometres": true,
+    "differences_refine": true,
+    "continuum_errors_refine": true,
+    "fixed_end_geometry": true,
+    "sources_unchanged": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "ale_cells": 128,
+      "nodal_segments": 16,
+      "ale_dt": 0.00013966480446927376,
+      "nodal_dt": 0.0001,
+      "maximum_solver_difference_m": 4.470407224621553e-05,
+      "ale_continuum_position_error_m": 3.713221965284674e-05,
+      "end_position_residual_m": 4.440892098500626e-16
+    },
+    {
+      "ale_cells": 256,
+      "nodal_segments": 32,
+      "ale_dt": 6.983240223463688e-05,
+      "nodal_dt": 0.0001,
+      "maximum_solver_difference_m": 2.072206644809782e-05,
+      "ale_continuum_position_error_m": 1.881958467830902e-05,
+      "end_position_residual_m": 4.440892098500626e-16
+    },
+    {
+      "ale_cells": 512,
+      "nodal_segments": 64,
+      "ale_dt": 3.4928396786587495e-05,
+      "nodal_dt": 5e-05,
+      "maximum_solver_difference_m": 9.948139796378541e-06,
+      "ale_continuum_position_error_m": 9.4719257225373e-06,
+      "end_position_residual_m": 2.220446049250313e-16
+    }
+  ],
+  "sources": {
+    "scripts/check_stage12a3_cross_solver.py": "8c899266cceb972b4b2681f410059bdbf437eb80c788de951de305995e7ad693",
+    "src/odm_sim/stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+    "src/odm_sim/stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+    "src/odm_sim/stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "src/odm_sim/stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769"
+  },
+  "scope": "taut undamped fixed-end standing mode, no payout; not bitwise solver equivalence"
+}
