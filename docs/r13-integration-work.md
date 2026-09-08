@@ -57,6 +57,9 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   [Nonuniform arc material coordinates](r13-arc-material-reference.md) now
   represent a continuous tension gradient and preserve the interfaces; actual
   pressure/friction evolution and static holding remain unqualified.
+  [Separate pressure-dependent sliding and finite static-feasibility references](r13-traction-reference.md)
+  now pass their campaigns and a 931-test full regression. Their hybrid
+  transition/event integration is still open; this is not the R13 seal.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

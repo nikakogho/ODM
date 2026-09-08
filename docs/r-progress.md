@@ -18,5 +18,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R10 | Complete (bounded component scope) | [R10](r10.md): planar sag/contact and conservative remap; 51 focused tests; abrupt-boundary energy uncertainty explicitly remains for R12/R13 |
 | R11 | Complete (bounded component scope) | [R11](r11.md): 3D guide/bending and moving-guide work, torsion port, self-contact domain guard; 60 focused tests and exact R10 replay |
 | R12 | Complete (bounded component scope) | [R12](r12.md): guarded exact linear propagation, simultaneous dry contacts, resolved guide quadrature and stateless subcycling; 43 focused tests |
-| R13 | In progress, not sealed | [Integration substeps](r13-integration-work.md): body/rotor/drive bridge and closed 1D/3D material references tested; storage/distributed material join and supported-runtime seal remain |
+| R13 | In progress, not sealed | [Integration substeps](r13-integration-work.md): body/rotor/drive bridge, closed spatial storage chain, resolved slack quadrature, nonuniform arc and separate sliding/static references; 931 full tests pass. Hybrid traction, distributed/runtime join and supported seal remain |
 | R14–R33 | Pending | Proceed in order after passing predecessor gates |
