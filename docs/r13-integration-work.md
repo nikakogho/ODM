@@ -32,6 +32,9 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   locked rotor inertia only once, then include relative rotor spin and
   gyroscopic coupling. Adding only an opposite motor torque to the old body
   would not be sufficient during arbitrary 3D rotation.
+  The carrier/rotor and joint equations are now integrated and tested:
+  [ownership report](r13-rotor-ownership.md), 36 focused dependency tests.
+  The actual electrical state connection is part of R13.c, not yet done.
 - **R13.c — drive chain on the shared clock:** connect the electrical store,
   motor, compliant gear, independent clutch/limiter/brake and traction rotor.
   Keep the R08 physical fault topology distinct from command loss. Validate

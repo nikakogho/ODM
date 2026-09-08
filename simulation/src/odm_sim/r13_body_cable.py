@@ -13,6 +13,7 @@ import numpy as np
 from . import stage08a_multibody_3d as body
 from . import r11_spatial_cable as cable
 from . import r12_subcycling as subcycling
+from . import r13_rotor_carrier as rotor
 from .stage12a2_energy_ports import finite, EnergyError
 from . import stage12a_shared_timeline as serialization
 
@@ -51,6 +52,7 @@ class Model:
     connectors: tuple = ()
     mounted_guides: tuple = ()
     gravity_enabled: bool = True
+    rotors: tuple = ()
 
     def __post_init__(self):
         if type(self.gravity_enabled) is not bool: raise EnergyError('invalid gravity switch')
@@ -67,6 +69,9 @@ class State:
     connector_heat: float = 0.
     body_heat: float = 0.
     constraint_work: float = 0.
+    rotor_angles: tuple = ()
+    rotor_speeds: tuple = ()
+    rotor_work: float = 0.
 
 
 def frame(kin,segment,local):
@@ -75,9 +80,11 @@ def frame(kin,segment,local):
     return np.asarray(kin['p'+suffix])+arm,np.asarray(kin['v'+suffix])+np.cross(kin['w'+suffix],arm),arm,suffix
 
 
-def evaluate(model,state):
+def evaluate(model,state,rotor_torques=None):
     if len(state.body)!=26: raise EnergyError('body requires 26 states')
-    for value in (*state.body,state.connector_heat,state.body_heat,state.constraint_work): finite(value,'coupled state')
+    if rotor_torques is None: rotor_torques=(0.,)*len(model.rotors)
+    if len(state.rotor_angles)!=len(model.rotors) or len(state.rotor_speeds)!=len(model.rotors): raise EnergyError('rotor state count mismatch')
+    for value in (*state.body,*state.rotor_angles,*state.rotor_speeds,*rotor_torques,state.rotor_work,state.connector_heat,state.body_heat,state.constraint_work): finite(value,'coupled state')
     if min(state.connector_heat,state.body_heat)<0: raise EnergyError('negative physical heat')
     kin=body._kinematics(model.body,state.body)
     forces={'l':np.zeros(3),'u':np.zeros(3)}; torques={'l':np.zeros(3),'u':np.zeros(3)}
@@ -113,9 +120,9 @@ def evaluate(model,state):
         f=np.asarray(wrench['force_on_guide']); moment=np.asarray(wrench['moment_on_guide'])
         forces[suffix]+=f; torques[suffix]+=moment+np.cross(arm,f)
         mounted_power+=float(f@velocity+moment@kin['w'+suffix])
-    result=body.body_derivative(model.body,state.body,lower_force_n=tuple(forces['l']),upper_force_n=tuple(forces['u']),
-                               lower_torque_n_m=tuple(torques['l']),upper_torque_n_m=tuple(torques['u']),
-                               gravity_enabled=model.gravity_enabled,air_drag_enabled=False)
+    result,spin_rates,rotor_energy=rotor.body_derivative(model.body,state.body,model.rotors,state.rotor_speeds,rotor_torques,
+                               lower_force_n=tuple(forces['l']),upper_force_n=tuple(forces['u']),
+                               lower_torque_n_m=tuple(torques['l']),upper_torque_n_m=tuple(torques['u']),gravity_enabled=model.gravity_enabled)
     body_energy=0.
     for suffix,mass,inertia in (('l',model.body.lower_mass_kg,model.body.lower_inertia_local_kg_m2),('u',model.body.upper_mass_kg,model.body.upper_inertia_local_kg_m2)):
         velocity=kin['v'+suffix]; omega=kin['w'+suffix]
@@ -125,12 +132,13 @@ def evaluate(model,state):
     for i in range(3):
         body_energy+=.5*model.body.joint_stiffness_local_n_m_per_rad[i]*relative[i]**2
         body_energy+=.5*model.body.joint_limit_stiffness_local_n_m_per_rad[i]*max(0.,abs(relative[i])-model.body.joint_limit_local_rad[i])**2
-    return {'body':result,'cable':row,'energy':body_energy+row['energy']+connector_energy,
+    return {'body':result,'cable':row,'energy':body_energy+row['energy']+connector_energy+rotor_energy,
+            'spin_rates':spin_rates,'rotor_power':float(np.dot(rotor_torques,state.rotor_speeds)),
             'connector_loss':connector_loss,'connector_power':connector_power,'mounted_guide_power':mounted_power,
             'body_forces':forces,'body_torques':torques,'connector_energy':connector_energy}
 
 
-def step(model,state,dt):
+def step(model,state,dt,*,rotor_torques=None):
     finite(dt,'coupled timestep',positive=True)
     if dt>evaluate(model,state)['cable']['extra_dt_limit']: raise EnergyError('unresolved mounted-guide timestep')
     if dt>subcycling.limit(model.cable,state.cable): raise EnergyError('unresolved cable timestep')
@@ -138,19 +146,20 @@ def step(model,state,dt):
     for connector in model.connectors:
         limit=min(.1*math.sqrt(endpoint_mass/connector.stiffness),.1*endpoint_mass/max(connector.damping,1e-30))
         if dt>limit: raise EnergyError('unresolved connector timestep')
-    dim=3*(model.cable.cells+1)
-    y=np.concatenate((state.body,np.asarray(state.cable.positions).ravel(),np.asarray(state.cable.velocities).ravel(),
-                      (state.cable.heat,state.cable.work,*state.cable.impulse,*state.cable.angular_impulse,state.connector_heat,state.body_heat,state.constraint_work)))
+    dim=3*(model.cable.cells+1); count=len(model.rotors); offset=26+2*count
+    y=np.concatenate((state.body,state.rotor_angles,state.rotor_speeds,np.asarray(state.cable.positions).ravel(),np.asarray(state.cable.velocities).ravel(),
+                      (state.cable.heat,state.cable.work,*state.cable.impulse,*state.cable.angular_impulse,state.connector_heat,state.body_heat,state.constraint_work,state.rotor_work)))
     def unpack(z,fraction):
         c=replace(state.cable,time=state.cable.time+dt*fraction,
-                  positions=tuple(tuple(map(float,p)) for p in z[26:26+dim].reshape(-1,3)),
-                  velocities=tuple(tuple(map(float,v)) for v in z[26+dim:26+2*dim].reshape(-1,3)),
-                  heat=float(z[-11]),work=float(z[-10]),impulse=tuple(map(float,z[-9:-6])),angular_impulse=tuple(map(float,z[-6:-3])))
-        return State(tuple(map(float,z[:26])),c,float(z[-3]),float(z[-2]),float(z[-1]))
+                  positions=tuple(tuple(map(float,p)) for p in z[offset:offset+dim].reshape(-1,3)),
+                  velocities=tuple(tuple(map(float,v)) for v in z[offset+dim:offset+2*dim].reshape(-1,3)),
+                  heat=float(z[-12]),work=float(z[-11]),impulse=tuple(map(float,z[-10:-7])),angular_impulse=tuple(map(float,z[-7:-4])))
+        return State(tuple(map(float,z[:26])),c,float(z[-4]),float(z[-3]),float(z[-2]),
+                     tuple(map(float,z[26:26+count])),tuple(map(float,z[26+count:offset])),float(z[-1]))
     def derivative(z,fraction):
-        r=evaluate(model,unpack(z,fraction)); c=r['cable']; b=r['body']
-        return np.concatenate((b.derivative,c['position_rate'].ravel(),c['acceleration'].ravel(),
-                               (c['loss'],c['work'],*c['impulse_rate'],*c['angular_impulse_rate'],r['connector_loss'],b.joint_damping_power_w,b.constraint_power_w)))
+        temporary=unpack(z,fraction); r=evaluate(model,temporary,rotor_torques); c=r['cable']; b=r['body']
+        return np.concatenate((b.derivative,temporary.rotor_speeds,r['spin_rates'],c['position_rate'].ravel(),c['acceleration'].ravel(),
+                               (c['loss'],c['work'],*c['impulse_rate'],*c['angular_impulse_rate'],r['connector_loss'],b.joint_damping_power_w,b.constraint_power_w,r['rotor_power'])))
     k1=derivative(y,0.); k2=derivative(y+dt*k1/2,.5); k3=derivative(y+dt*k2/2,.5); k4=derivative(y+dt*k3,1.)
     result=unpack(y+dt*(k1+2*k2+2*k3+k4)/6,1.)
     result=replace(result,body=body._normalize_state(result.body)); evaluate(model,result)
@@ -160,12 +169,12 @@ def step(model,state,dt):
 def source_manifest():
     root=Path(__file__).parent
     return {name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in
-            ('r13_body_cable.py','r11_spatial_cable.py','r10_planar_cable.py','r12_subcycling.py','stage08a_multibody_3d.py','stage12a_shared_timeline.py')}
+            ('r13_body_cable.py','r13_rotor_carrier.py','r11_spatial_cable.py','r10_planar_cable.py','r12_subcycling.py','stage08a_multibody_3d.py','stage12a_shared_timeline.py')}
 
 
 def snapshot(model,state):
     evaluate(model,state)
-    doc={'kind':'R13A_BODY_CABLE','version':1,'hardware_predictive':False,'motion_authorized':False,
+    doc={'kind':'R13A_BODY_CABLE','version':2,'hardware_predictive':False,'motion_authorized':False,
          'configuration':serialization.digest(serialization.plain(model)),
          'sources':source_manifest(),'state':serialization.plain(state)}
     doc['integrity']=serialization.digest(doc)
@@ -177,14 +186,15 @@ def restore(model,document):
     integrity=doc.pop('integrity',None)
     if serialization.digest(doc)!=integrity: raise EnergyError('snapshot integrity mismatch')
     if set(doc)!={'kind','version','hardware_predictive','motion_authorized','configuration','sources','state'}: raise EnergyError('snapshot schema mismatch')
-    if doc['kind']!='R13A_BODY_CABLE' or doc['version']!=1 or doc['hardware_predictive'] is not False or doc['motion_authorized'] is not False:
+    if doc['kind']!='R13A_BODY_CABLE' or doc['version']!=2 or doc['hardware_predictive'] is not False or doc['motion_authorized'] is not False:
         raise EnergyError('invalid simulation-only snapshot')
     if doc['configuration']!=serialization.digest(serialization.plain(model)) or doc['sources']!=source_manifest(): raise EnergyError('stale configuration or source')
     try:
         values=doc['state']; c=dict(values['cable'])
         for key in ('positions','velocities'): c[key]=tuple(tuple(row) for row in c[key])
         for key in ('impulse','angular_impulse'): c[key]=tuple(c[key])
-        state=State(tuple(values['body']),cable.State(**c),values['connector_heat'],values['body_heat'],values['constraint_work'])
+        state=State(tuple(values['body']),cable.State(**c),values['connector_heat'],values['body_heat'],values['constraint_work'],
+                    tuple(values['rotor_angles']),tuple(values['rotor_speeds']),values['rotor_work'])
     except (KeyError,TypeError,ValueError) as exc: raise EnergyError('incomplete coupled state') from exc
     if snapshot(model,state)!=document: raise EnergyError('noncanonical or extra coupled state')
     return state

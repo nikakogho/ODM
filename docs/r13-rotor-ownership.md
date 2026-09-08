@@ -1,6 +1,8 @@
 # R13.b rotor/carrier ownership equations
 
-This is the implementation contract, not a passed integration claim.
+The carrier and articulated-joint equations below are now implemented in
+`r13_rotor_carrier.py` and integrated with the R13.a cable/body state.
+This does not seal the electrical/drive/material-transfer chain.
 
 Use the carrier frame, angular velocity `Omega`, locked inertia `I`, rotor
 axes as columns of `A`, axial rotor inertias `J`, and relative speeds `w`.
@@ -43,4 +45,22 @@ mechanical work uses the physical carrier and rotor point velocities.
 
 A preliminary 10,000-state randomized algebra check on this host found
 maximum momentum-rate residual 3.83e-15 and power residual 9.77e-15.
-Saved production tests and evolving-state checks are still required.
+The production suite retains 1,000 seeded algebra cases, exact no-rotor
+reduction, articulated joint acceleration checks, inconsistent-inertia
+rejection and a complete evolving rotor/body/cable energy-and-restart test.
+An initial test incorrectly passed a derivative through a pose-unpacker
+that normalizes quaternions; it was corrected to read acceleration slices
+directly. No physical equation or threshold changed for that test fix.
+
+The saved 1 ms campaign uses nonzero carrier rotation and three nonparallel
+rotor axes on both body segments, with internal driving torques. Maximum
+energy residual falls from 1.11e-12 J to 2.84e-14 J over three timesteps;
+linear/angular momentum errors stay below 1.5e-14. Relative rotor-speed
+changes are at roundoff. Motor work is integrated as torque times relative
+speed. Source-bound snapshot version 2 includes every rotor angle, speed
+and the driving-work ledger.
+
+Evidence: `simulation/results/r13b/summary.json`. These short, soft-cable
+integration cases establish the ownership equations, not supported ascent,
+drive control or human-use validity. Contact impulse mobility must still
+include the moving carrier when R13.c connects clutch and brake switching.
