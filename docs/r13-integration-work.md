@@ -81,6 +81,10 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   evolve. [Contracted inertia derivatives](r13-contracted-inertia.md) reduce
   their cost while retaining the full-tensor reference. Evolving mesh and
   realistic-stiffness campaigns still gate completion.
+  The [evolving common articulated/material system](r13-articulated-hybrid.md)
+  now passes a finite brake-stop campaign with six localized mode changes and
+  exact full-state restart. A [full-inertia inventory impulse](r13-inventory-impact.md)
+  is verified separately; boundary localization/holding remain to be joined.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

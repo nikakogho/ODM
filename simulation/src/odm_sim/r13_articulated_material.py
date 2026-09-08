@@ -3,12 +3,45 @@
 The material carrier is the upper body's COM frame. Body base inertias exclude
 additional explicit rotors. This is not yet a supported trajectory integrator.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 import numpy as np
 from . import r13_common_assembly as assembly
 from .stage12a2_energy_ports import finite, EnergyError
 world=assembly.world
 b=world.body
+
+
+@dataclass(frozen=True)
+class Body:
+    """Only force-kernel parameters; no historical scenario-file restrictions."""
+    lower_mass_kg: float
+    upper_mass_kg: float
+    lower_inertia_local_kg_m2: tuple
+    upper_inertia_local_kg_m2: tuple
+    lower_com_to_joint_local_m: tuple
+    joint_to_upper_com_local_m: tuple
+    gravity_m_per_s2: float
+    joint_stiffness_local_n_m_per_rad: tuple
+    joint_damping_local_n_m_s_per_rad: tuple
+    joint_limit_local_rad: tuple
+    joint_limit_stiffness_local_n_m_per_rad: tuple
+    joint_limit_damping_local_n_m_s_per_rad: tuple
+    baumgarte_frequency_rad_per_s: float
+    baumgarte_damping_ratio: float
+    def __post_init__(self):
+        for name in ('lower_mass_kg','upper_mass_kg'): finite(getattr(self,name),name,positive=True)
+        for name in ('gravity_m_per_s2','baumgarte_frequency_rad_per_s','baumgarte_damping_ratio'): finite(getattr(self,name),name,nonnegative=True)
+        for item in fields(self):
+            value=getattr(self,item.name)
+            if isinstance(value,tuple):
+                if len(value)!=3: raise EnergyError('body parameter needs three components')
+                positive='inertia' in item.name or item.name=='joint_limit_local_rad'
+                nonnegative='stiffness' in item.name or 'damping' in item.name
+                for x in value: finite(x,item.name,positive=positive,nonnegative=nonnegative)
+            elif item.name not in ('lower_mass_kg','upper_mass_kg','gravity_m_per_s2','baumgarte_frequency_rad_per_s','baumgarte_damping_ratio'):
+                raise EnergyError('body vector parameters must be tuples')
+    @classmethod
+    def from_scenario(cls,scenario): return cls(**{item.name:getattr(scenario,item.name) for item in fields(cls)})
 
 
 @dataclass(frozen=True)
@@ -56,8 +89,8 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
     return result
 
 
-def evaluate(model,state,lower,scenario,configuration,**kwargs):
+def evaluate(model,state,lower,scenario,configuration,selected=None,known_zero=(),exclude=(),**kwargs):
     raw=assemble(model,state,lower,scenario,**kwargs)
-    result=assembly.traction_from_assembly(model,state,configuration,raw)
+    result=assembly.traction_from_assembly(model,state,configuration,raw,selected,known_zero,exclude)
     result['joint_heat_power']=raw['joint_heat_power']; result['joint_gap']=raw['joint_gap']
     return result

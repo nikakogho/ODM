@@ -110,7 +110,7 @@ def traction_response(model,state,configuration,rotors=(),speeds=(),torques=(),f
     return traction_from_assembly(model,state,configuration,base)
 
 
-def traction_from_assembly(model,state,configuration,base):
+def traction_from_assembly(model,state,configuration,base,selected=None,known_zero=(),exclude=()):
     """Evaluate guide contact against an already assembled unconstrained system."""
     from . import r13_coulomb_traction as contact
     lm,ls,r,_=world.local_view(model,state); n=len(state.v); size=len(base['velocity'])
@@ -118,7 +118,26 @@ def traction_from_assembly(model,state,configuration,base):
     transform=world.velocity_transform(model,r)
     j=np.zeros((size,data['incidence'].shape[1])); j[:n]=transform.T@data['incidence']
     normal_a=np.zeros((j.shape[1],size)); normal_a[:,:n]=data['normal_acceleration']@transform
-    chosen=contact.modes.choose(base['mobility'],base['velocity'],base['acceleration'],j,data['normal_constant'],normal_a,data['static'],data['kinetic'],data['target'])
+    relative=j.T@base['velocity']
+    tolerance=64*np.finfo(float).eps*np.sum(abs(j),axis=0)*max(float(np.max(abs(base['velocity']))),1e-30)
+    resolved=np.where(abs(relative)<=tolerance,0.,relative)
+    if selected is None:
+        if known_zero:
+            p=base['mobility']; columns=j[:,list(known_zero)]
+            remaining=p-p@columns@np.linalg.pinv(columns.T@p@columns,rcond=1e-12)@columns.T@p
+            diagonal=np.diag(j.T@p@j); residual=np.diag(j.T@remaining@j)
+            known_zero=tuple(k for k in range(j.shape[1]) if k in known_zero or (abs(residual[k])<1e-10*max(1e-30,diagonal[k]) and abs(relative[k])<1e-9))
+        chosen=contact.modes.choose(base['mobility'],base['velocity'],base['acceleration'],j,data['normal_constant'],normal_a,data['static'],data['kinetic'],data['target'],known_zero=known_zero,exclude=exclude)
+    else:
+        from .r13_hybrid_traction import Transition
+        chosen=contact.modes.fixed_mode(base['mobility'],base['acceleration'],j,data['normal_constant'],normal_a,data['static'],data['kinetic'],data['target'],selected)
+        if chosen is None: raise Transition('capacity_or_normal_limit')
+        reversed_contacts=tuple(k for k,mode in enumerate(selected) if mode in (-1,1) and mode*resolved[k]<0)
+        if reversed_contacts: raise Transition('zero_slip',reversed_contacts)
+        if any(abs(relative[k])>1e-8 for k,mode in enumerate(selected) if mode==0): raise EnergyError('unresolved assembled static velocity drift')
+    heat=-sum(chosen['forces'][k]*resolved[k] for k,mode in enumerate(chosen['modes']) if mode in (-1,1))
+    # Includes roundoff work in resolved-zero slip rows, never physical heat.
+    static_power=float(chosen['forces']@relative)+heat
     generalized=j@chosen['forces']
     result=solve(base['mass'],base['unconstrained_rhs']+generalized,base['constraint'],base['constraint_target'],base['velocity'])
     normal=[]
@@ -130,6 +149,6 @@ def traction_from_assembly(model,state,configuration,base):
     energy_rate=reference['energy_rate']+np.array(state.v)@reference['mass']@delta+base['velocity']@extra_matrix@result['acceleration']+base.get('extra_potential_rate',0.)
     result.update(energy=base['energy'],momenta=base['momenta'],energy_rate=float(energy_rate),
                   external_power=reference['power']+base.get('extra_external_power',0.),
-                  friction_power_loss=chosen['power_loss'],modes=tuple(chosen['modes']),contact_forces=chosen['forces'],
+                  friction_power_loss=float(heat),static_power=float(static_power),modes=tuple(chosen['modes']),contact_forces=chosen['forces'],
                   minimum_normal_per_length=float(min(normal)),contact_incidence=j,base=base)
     return result
