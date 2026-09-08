@@ -1,0 +1,63 @@
+"""Instantaneous articulated-body/material common force balance.
+
+The material carrier is the upper body's COM frame. Body base inertias exclude
+additional explicit rotors. This is not yet a supported trajectory integrator.
+"""
+from dataclasses import dataclass
+import numpy as np
+from . import r13_common_assembly as assembly
+from .stage12a2_energy_ports import finite, EnergyError
+world=assembly.world
+b=world.body
+
+
+@dataclass(frozen=True)
+class LowerState:
+    position: tuple
+    quaternion: tuple
+    velocity: tuple
+    omega: tuple
+    def __post_init__(self):
+        if tuple(map(len,(self.position,self.quaternion,self.velocity,self.omega)))!=(3,4,3,3): raise EnergyError('lower-body state dimensions')
+        for x in (*self.position,*self.quaternion,*self.velocity,*self.omega): finite(x,'lower-body state')
+        if abs(np.linalg.norm(self.quaternion)-1)>1e-10: raise EnergyError('lower-body quaternion must be unit')
+
+
+def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_torque=(0.,0.,0.),rotors=(),speeds=(),torques=()):
+    if model.cable.carrier_mass!=scenario.upper_mass_kg or model.cable.carrier_inertia!=scenario.upper_inertia_local_kg_m2:
+        raise EnergyError('upper-body mass/base-inertia ownership mismatch')
+    if tuple(model.cable.gravity)!=(0.,-scenario.gravity_m_per_s2,0.): raise EnergyError('one common gravity field required')
+    for x in (*lower_force,*lower_torque): finite(x,'lower-body external wrench')
+    if len(lower_force)!=3 or len(lower_torque)!=3: raise EnergyError('lower-body external wrench dimension')
+    raw=world.evaluate(model,state,force,check_contact=False); n=len(state.v)
+    tensor=np.asarray(b.diagonal_world(lower.quaternion,scenario.lower_inertia_local_kg_m2)); mass= scenario.lower_mass_kg
+    matrix=np.zeros((n+6,n+6)); matrix[:n,:n]=raw['mass']; matrix[n:n+3,n:n+3]=mass*np.eye(3); matrix[n+3:,n+3:]=tensor
+    rhs=np.r_[raw['unconstrained_rhs'],mass*np.array(model.cable.gravity)+lower_force,np.asarray(lower_torque)-np.cross(lower.omega,tensor@lower.omega)]
+    relative,_,joint_torque,loss=b._joint_rotation(scenario,lower.quaternion,state.q[9:13],lower.omega,state.v[9:12]); joint_torque=np.array(joint_torque)
+    rhs[9:12]+=joint_torque; rhs[n+3:]-=joint_torque
+    velocity=np.r_[state.v,lower.velocity,lower.omega]
+    added=assembly.add_rotors(matrix,rhs,velocity,state.q[9:13],rotors,speeds,torques)
+    c=np.pad(raw['constraint'],((0,0),(0,6+len(rotors))))
+    first_arm=np.array(b.rotate(lower.quaternion,scenario.lower_com_to_joint_local_m))
+    second_arm=np.array(b.rotate(state.q[9:13],tuple(-x for x in scenario.joint_to_upper_com_local_m)))
+    gap=np.array(lower.position)+first_arm-np.array(state.q[3:6])-second_arm
+    speed=np.array(lower.velocity)+np.cross(lower.omega,first_arm)-np.array(state.v[3:6])-np.cross(state.v[9:12],second_arm)
+    joint,target=assembly.ball_joint(len(added['velocity']),n,n+3,3,9,first_arm,second_arm,lower.omega,state.v[9:12],gap,speed,scenario.baumgarte_frequency_rad_per_s,scenario.baumgarte_damping_ratio)
+    result=assembly.solve(added['mass'],added['rhs'],np.vstack((c,joint)),np.r_[raw['constraint_target'],target],added['velocity'])
+    joint_energy=0.
+    for angle,k,limit,klimit in zip(relative,scenario.joint_stiffness_local_n_m_per_rad,scenario.joint_limit_local_rad,scenario.joint_limit_stiffness_local_n_m_per_rad):
+        joint_energy+=.5*k*angle*angle+.5*klimit*max(0.,abs(angle)-limit)**2
+    lower_p=mass*np.array(lower.velocity); lower_h=np.cross(lower.position,lower_p)+tensor@lower.omega
+    result.update(base=raw,energy=raw['energy']+added['energy']+.5*mass*np.dot(lower.velocity,lower.velocity)+.5*np.array(lower.omega)@tensor@lower.omega-mass*np.dot(model.cable.gravity,lower.position)+joint_energy,
+                  momenta=(raw['momenta'][0]+lower_p,raw['momenta'][1]+lower_h+added['angular_momentum']),
+                  extra_potential_rate=-mass*np.dot(model.cable.gravity,lower.velocity)-joint_torque@(np.array(state.v[9:12])-lower.omega)-loss,
+                  extra_external_power=float(np.dot(lower_force,lower.velocity)+np.dot(lower_torque,lower.omega)+np.dot(speeds,torques)),
+                  joint_heat_power=loss,joint_gap=float(np.linalg.norm(gap)),joint_speed=float(np.linalg.norm(speed)))
+    return result
+
+
+def evaluate(model,state,lower,scenario,configuration,**kwargs):
+    raw=assemble(model,state,lower,scenario,**kwargs)
+    result=assembly.traction_from_assembly(model,state,configuration,raw)
+    result['joint_heat_power']=raw['joint_heat_power']; result['joint_gap']=raw['joint_gap']
+    return result

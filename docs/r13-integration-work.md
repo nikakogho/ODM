@@ -70,6 +70,10 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   an evolving friction/brake event campaign and passes 956 full tests.
   [Explicit remaining closure gates](r13-closure-gates.md) include the actual
   candidate's multi-turn route, not just a short single-arc reference.
+  A [common articulated/material/rotor force assembly](r13-common-assembly.md)
+  now passes 100 seeded force-balance cases and 36 focused dependency tests.
+  This closes the instantaneous assembly prerequisite, not evolving supported
+  trajectories or the remaining geometry/drive connections.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

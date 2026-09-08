@@ -77,6 +77,8 @@ def evaluate(model, state, force=None, check_contact=True):
     result = dict(row)
     result['acceleration'] = transform.T @ row['acceleration']
     result['mass'] = transform.T @ row['mass'] @ transform
+    result['unconstrained_rhs'] = transform.T @ row['unconstrained_rhs']
+    result['constraint'] = row['constraint'] @ transform
     total_mass = model.cable.carrier_mass + model.cable.right_mass + row['material_mass']
     result['energy'] -= total_mass * np.dot(model.cable.gravity, origin)
     p, h = row['momenta']; p = r @ p

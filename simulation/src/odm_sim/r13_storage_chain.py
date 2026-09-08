@@ -161,7 +161,8 @@ def evaluate(model,state,force=None,check_contact=True):
     matrix,potential=integrals(model,q); epsilon=1e-25; dm=np.zeros((size,size,size)); dv=np.zeros(size)
     for k in range(size):
         z=q.astype(complex); z[k]+=1j*epsilon; mm,vv=integrals(model,z); dm[:,:,k]=mm.imag/epsilon; dv[k]=np.imag(vv)/epsilon
-    mrate=np.einsum('ijk,k->ij',dm,v); free=np.linalg.solve(matrix,force-dv+.5*np.einsum('i,ijk,j->k',v,dm,v)-mrate@v)
+    mrate=np.einsum('ijk,k->ij',dm,v); rhs=force-dv+.5*np.einsum('i,ijk,j->k',v,dm,v)-mrate@v
+    free=np.linalg.solve(matrix,rhs)
     gap,jac=constraint(model,q); jacdot=constraint(model,q.astype(complex)+1j*epsilon*v)[1].imag/epsilon
     inverse_jac=np.linalg.solve(matrix,jac.T); reaction=np.linalg.solve(jac@inverse_jac,-jacdot@v-jac@free)
     acceleration=free+inverse_jac@reaction; constraint_power=float((jac@v)@reaction)
@@ -174,7 +175,8 @@ def evaluate(model,state,force=None,check_contact=True):
         bdot=arc_point(model,q.astype(complex)+1j*epsilon*v,u+1j*epsilon*udot)[2].imag/epsilon
         normal.append(float(tension/model.cable.radius+model.cable.density/stretch*((b@acceleration+bdot@v-np.asarray(model.cable.gravity))@radial)))
     if check_contact and min(normal)<-1e-7: raise EnergyError('finite guide loses unilateral contact')
-    return {'mass':matrix,'acceleration':acceleration,'energy':float(.5*v@matrix@v+potential),'power':float(force@v),
+    return {'mass':matrix,'unconstrained_rhs':rhs,'constraint':jac,'constraint_target':-jacdot@v,
+            'acceleration':acceleration,'energy':float(.5*v@matrix@v+potential),'power':float(force@v),
             'constraint_power':constraint_power,'constraint_gap':float(np.linalg.norm(gap)),
             'constraint_speed':float(np.linalg.norm(jac@v)),'constraint_acceleration':float(np.linalg.norm(jac@acceleration+jacdot@v)),
             'energy_rate':float(v@matrix@acceleration+.5*v@mrate@v+dv@v),'momenta':(linear,angular),
