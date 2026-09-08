@@ -89,8 +89,8 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
     return result
 
 
-def evaluate(model,state,lower,scenario,configuration,selected=None,known_zero=(),exclude=(),**kwargs):
+def evaluate(model,state,lower,scenario,configuration,selected=None,known_zero=(),exclude=(),dry_links=(),**kwargs):
     raw=assemble(model,state,lower,scenario,**kwargs)
-    result=assembly.traction_from_assembly(model,state,configuration,raw,selected,known_zero,exclude)
+    result=assembly.traction_from_assembly(model,state,configuration,raw,selected,known_zero,exclude,dry_links)
     result['joint_heat_power']=raw['joint_heat_power']; result['joint_gap']=raw['joint_gap']
     return result

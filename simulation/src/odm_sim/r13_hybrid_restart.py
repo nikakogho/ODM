@@ -20,11 +20,13 @@ def sources():
     return {'files':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in FILES},'numpy':np.__version__,'scipy':scipy.__version__}
 
 
-def validate(model,state,configuration):
+def validate(model,state,configuration,contact_count=None):
+    count=configuration.order+1 if contact_count is None else contact_count
+    if type(count) is not int or not 1<=count<=16: raise EnergyError('invalid restart contact count')
     hybrid.contact.sliding.chain.validate(model,state.mechanical)
     for value in (state.friction_heat,state.projection_work,state.static_work): finite(value,'hybrid restart ledger')
     if state.friction_heat<-1e-12: raise EnergyError('invalid hybrid friction ledger')
-    if state.modes is not None and (len(state.modes)!=configuration.order+1 or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
+    if state.modes is not None and (len(state.modes)!=count or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
         raise EnergyError('invalid hybrid restart modes')
     previous=0.
     for event in state.events:
@@ -34,7 +36,7 @@ def validate(model,state,configuration):
             raise EnergyError('inconsistent hybrid event clock')
         if event['reason'] not in ('zero_slip','capacity_or_normal_limit','interval_reselection'): raise EnergyError('unknown hybrid event kind')
         for field in ('before','after'):
-            if len(event[field])!=configuration.order+1 or any(type(x) is not int or x not in (-1,0,1,2) for x in event[field]): raise EnergyError('invalid hybrid event modes')
+            if len(event[field])!=count or any(type(x) is not int or x not in (-1,0,1,2) for x in event[field]): raise EnergyError('invalid hybrid event modes')
         previous=event['time']
 
 

@@ -110,7 +110,34 @@ def traction_response(model,state,configuration,rotors=(),speeds=(),torques=(),f
     return traction_from_assembly(model,state,configuration,base)
 
 
-def traction_from_assembly(model,state,configuration,base,selected=None,known_zero=(),exclude=()):
+@dataclass(frozen=True)
+class DryLink:
+    """Scalar relative-velocity contact between two owned velocity coordinates.
+
+    Torque capacities are explicit, not inferred from pressure or motor current.
+    This is a friction link, not a disconnecting limiter latch.
+    """
+    first: int
+    second: int
+    static_capacity: float
+    kinetic_capacity: float
+    def __post_init__(self):
+        if any(type(k) is not int or k<0 for k in (self.first,self.second)) or self.first==self.second:
+            raise EnergyError('invalid dry link ownership')
+        finite(self.static_capacity,'dry static capacity',nonnegative=True)
+        finite(self.kinetic_capacity,'dry kinetic capacity',nonnegative=True)
+        if self.kinetic_capacity>self.static_capacity: raise EnergyError('dry kinetic capacity exceeds static')
+
+
+def dry_incidence(size,links):
+    j=np.zeros((size,len(links)))
+    for k,link in enumerate(links):
+        if max(link.first,link.second)>=size: raise EnergyError('dry link exceeds owned velocity coordinates')
+        j[link.first,k]=1.; j[link.second,k]=-1.
+    return j
+
+
+def traction_from_assembly(model,state,configuration,base,selected=None,known_zero=(),exclude=(),dry_links=()):
     """Evaluate guide contact against an already assembled unconstrained system."""
     from . import r13_coulomb_traction as contact
     lm,ls,r,_=world.local_view(model,state); n=len(state.v); size=len(base['velocity'])
@@ -118,6 +145,13 @@ def traction_from_assembly(model,state,configuration,base,selected=None,known_ze
     transform=world.velocity_transform(model,r)
     j=np.zeros((size,data['incidence'].shape[1])); j[:n]=transform.T@data['incidence']
     normal_a=np.zeros((j.shape[1],size)); normal_a[:,:n]=data['normal_acceleration']@transform
+    if dry_links:
+        j=np.column_stack((j,dry_incidence(size,dry_links)))
+        normal_a=np.vstack((normal_a,np.zeros((len(dry_links),size))))
+        data={**data,'normal_constant':np.r_[data['normal_constant'],np.ones(len(dry_links))],
+              'static':np.r_[data['static'],[x.static_capacity for x in dry_links]],
+              'kinetic':np.r_[data['kinetic'],[x.kinetic_capacity for x in dry_links]],
+              'target':np.r_[data['target'],np.zeros(len(dry_links))]}
     relative=j.T@base['velocity']
     tolerance=64*np.finfo(float).eps*np.sum(abs(j),axis=0)*max(float(np.max(abs(base['velocity']))),1e-30)
     resolved=np.where(abs(relative)<=tolerance,0.,relative)

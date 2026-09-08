@@ -21,8 +21,18 @@ class Model:
     body: object
     contact: object
     rotors: tuple = ()
+    dry_links: tuple = ()
     def __post_init__(self):
         if not isinstance(self.body,physical.Body): object.__setattr__(self,'body',physical.Body.from_scenario(self.body))
+        size=chain.coordinate_count(self.material)+6+len(self.rotors)
+        if self.contact.order+1+len(self.dry_links)>16: raise EnergyError('too many assembled scalar contacts')
+        physical.assembly.dry_incidence(size,self.dry_links)
+        owned={14,16,*range(size-len(self.rotors),size)}
+        if any(x.first not in owned or x.second not in owned for x in self.dry_links):
+            raise EnergyError('assembled dry torque links require owned relative rotor coordinates')
+        axes={14:(0.,0.,1.),16:(0.,0.,1.),**{size-len(self.rotors)+i:r.axis_local for i,r in enumerate(self.rotors)}}
+        if any(np.linalg.norm(np.array(axes[x.first])-axes[x.second])>1e-12 for x in self.dry_links):
+            raise EnergyError('direct dry clutch links require aligned rotor axes')
 
 
 @dataclass(frozen=True)
@@ -44,12 +54,12 @@ def validate(model,state):
     if len(state.rotor_angles)!=len(model.rotors) or len(state.rotor_speeds)!=len(model.rotors): raise EnergyError('assembled rotor state ownership mismatch')
     for x in (*state.rotor_angles,*state.rotor_speeds,state.friction_heat,state.joint_heat,state.static_work,state.projection_work): finite(x,'assembled hybrid state')
     if state.friction_heat<-1e-12 or state.joint_heat<0: raise EnergyError('negative assembled physical heat')
-    if state.modes is not None and (len(state.modes)!=model.contact.order+1 or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
+    if state.modes is not None and (len(state.modes)!=model.contact.order+1+len(model.dry_links) or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
         raise EnergyError('invalid assembled mode state')
     # Reuse event-history validation without reconstructing any saved state.
     lm,ls,_,_=world.local_view(model.material,state.material)
     probe=world_hybrid.hybrid.State(ls,state.friction_heat,state.projection_work,state.static_work,state.modes,state.events)
-    world_hybrid.restart.validate(lm,probe,model.contact)
+    world_hybrid.restart.validate(lm,probe,model.contact,model.contact.order+1+len(model.dry_links))
 
 
 def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
@@ -58,7 +68,7 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
         raise EnergyError('assembled input must contain physical forces and relative torques only')
     supplied={**supplied}; supplied.setdefault('torques',(0.,)*len(model.rotors))
     return physical.evaluate(model.material,state.material,state.lower,model.body,model.contact,selected,known_zero,exclude,
-                             rotors=model.rotors,speeds=state.rotor_speeds,**supplied)
+                             rotors=model.rotors,speeds=state.rotor_speeds,dry_links=model.dry_links,**supplied)
 
 
 def accounted(model,state):
@@ -101,6 +111,7 @@ def project(model,state,indices):
     lm,ls,r,_=world.local_view(model.material,state.material)
     local=world_hybrid.hybrid.incidence(lm,np.array(ls.q),model.contact)
     n=len(state.material.v); j=np.zeros((len(raw['velocity']),local.shape[1])); j[:n]=world.velocity_transform(model.material,r).T@local
+    if model.dry_links: j=np.column_stack((j,physical.assembly.dry_incidence(len(raw['velocity']),model.dry_links)))
     columns=j[:,list(indices)]; p=raw['mobility']; v=raw['velocity']; before=.5*v@raw['mass']@v
     v=v-p@columns@np.linalg.lstsq(columns.T@p@columns,columns.T@v,rcond=1e-12)[0]
     lower=replace(state.lower,velocity=tuple(map(float,v[n:n+3])),omega=tuple(map(float,v[n+3:n+6])))
@@ -147,7 +158,7 @@ BODY_FIELDS=('lower_mass_kg','upper_mass_kg','lower_inertia_local_kg_m2','upper_
 
 
 def configuration(model):
-    return {'material':asdict(model.material),'body':{k:getattr(model.body,k) for k in BODY_FIELDS},'contact':asdict(model.contact),'rotors':[asdict(r) for r in model.rotors]}
+    return {'material':asdict(model.material),'body':{k:getattr(model.body,k) for k in BODY_FIELDS},'contact':asdict(model.contact),'rotors':[asdict(r) for r in model.rotors],'dry_links':[asdict(x) for x in model.dry_links]}
 
 
 def sources():
