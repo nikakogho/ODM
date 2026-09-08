@@ -83,6 +83,12 @@ def frame(kin,segment,local):
 def evaluate(model,state,rotor_torques=None):
     if len(state.body)!=26: raise EnergyError('body requires 26 states')
     if rotor_torques is None: rotor_torques=(0.,)*len(model.rotors)
+    port_diagnostics={}
+    if callable(rotor_torques):
+        supplied=rotor_torques(state)
+        if isinstance(supplied,dict):
+            rotor_torques=supplied['torques']; port_diagnostics={k:v for k,v in supplied.items() if k!='torques'}
+        else: rotor_torques=supplied
     if len(state.rotor_angles)!=len(model.rotors) or len(state.rotor_speeds)!=len(model.rotors): raise EnergyError('rotor state count mismatch')
     for value in (*state.body,*state.rotor_angles,*state.rotor_speeds,*rotor_torques,state.rotor_work,state.connector_heat,state.body_heat,state.constraint_work): finite(value,'coupled state')
     if min(state.connector_heat,state.body_heat)<0: raise EnergyError('negative physical heat')
@@ -134,11 +140,12 @@ def evaluate(model,state,rotor_torques=None):
         body_energy+=.5*model.body.joint_limit_stiffness_local_n_m_per_rad[i]*max(0.,abs(relative[i])-model.body.joint_limit_local_rad[i])**2
     return {'body':result,'cable':row,'energy':body_energy+row['energy']+connector_energy+rotor_energy,
             'spin_rates':spin_rates,'rotor_power':float(np.dot(rotor_torques,state.rotor_speeds)),
+            'port_diagnostics':port_diagnostics,
             'connector_loss':connector_loss,'connector_power':connector_power,'mounted_guide_power':mounted_power,
             'body_forces':forces,'body_torques':torques,'connector_energy':connector_energy}
 
 
-def step(model,state,dt,*,rotor_torques=None):
+def step(model,state,dt,*,rotor_torques=None,return_stages=False):
     finite(dt,'coupled timestep',positive=True)
     if dt>evaluate(model,state)['cable']['extra_dt_limit']: raise EnergyError('unresolved mounted-guide timestep')
     if dt>subcycling.limit(model.cable,state.cable): raise EnergyError('unresolved cable timestep')
@@ -156,14 +163,16 @@ def step(model,state,dt,*,rotor_torques=None):
                   heat=float(z[-12]),work=float(z[-11]),impulse=tuple(map(float,z[-10:-7])),angular_impulse=tuple(map(float,z[-7:-4])))
         return State(tuple(map(float,z[:26])),c,float(z[-4]),float(z[-3]),float(z[-2]),
                      tuple(map(float,z[26:26+count])),tuple(map(float,z[26+count:offset])),float(z[-1]))
+    stages=[]
     def derivative(z,fraction):
         temporary=unpack(z,fraction); r=evaluate(model,temporary,rotor_torques); c=r['cable']; b=r['body']
+        stages.append(r)
         return np.concatenate((b.derivative,temporary.rotor_speeds,r['spin_rates'],c['position_rate'].ravel(),c['acceleration'].ravel(),
                                (c['loss'],c['work'],*c['impulse_rate'],*c['angular_impulse_rate'],r['connector_loss'],b.joint_damping_power_w,b.constraint_power_w,r['rotor_power'])))
     k1=derivative(y,0.); k2=derivative(y+dt*k1/2,.5); k3=derivative(y+dt*k2/2,.5); k4=derivative(y+dt*k3,1.)
     result=unpack(y+dt*(k1+2*k2+2*k3+k4)/6,1.)
     result=replace(result,body=body._normalize_state(result.body)); evaluate(model,result)
-    return result
+    return (result,stages) if return_stages else result
 
 
 def source_manifest():

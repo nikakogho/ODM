@@ -39,6 +39,8 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   motor, compliant gear, independent clutch/limiter/brake and traction rotor.
   Keep the R08 physical fault topology distinct from command loss. Validate
   power and heat across every connection rather than copying output traces.
+  A [shared drive connection](r13-drive-connection.md) now runs with static
+  holding fixed; longer stopping and mechanical limiter trip tests remain.
 - **R13.d — material-transfer closure:** connect finite storage, feed, guide
   and spatial active cable with continuous material inventory. Moving cut
   momentum includes advected momentum, not tension alone. Guide reactions
