@@ -3,7 +3,6 @@
 Supports dependent contact rows and partial sticking. A mode solve is
 instantaneous; it is not by itself a contact event integrator.
 """
-from itertools import product
 import math
 import numpy as np
 from scipy.optimize import linprog
@@ -14,7 +13,7 @@ def validate(p,v,free,j,n0,na,static,kinetic,target):
     size=len(v); count=len(n0)
     if p.shape!=(size,size) or free.shape!=(size,) or j.shape!=(size,count) or na.shape!=(count,size) or static.shape!=(count,) or kinetic.shape!=(count,) or target.shape!=(count,):
         raise EnergyError('Coulomb mode dimensions disagree')
-    if not 1<=count<=9: raise EnergyError('Coulomb reference supports one to nine contacts')
+    if not 1<=count<=16: raise EnergyError('Coulomb reference supports one to sixteen scalar contacts')
     if any(not np.all(np.isfinite(a)) for a in (p,v,free,j,n0,na,static,kinetic,target)): raise EnergyError('nonfinite Coulomb mode input')
     if np.any(kinetic<0) or np.any(static<kinetic): raise EnergyError('invalid Coulomb coefficients')
     if np.max(abs(p-p.T))>1e-10 or np.min(np.linalg.eigvalsh(p))<-1e-10: raise EnergyError('Coulomb mobility is not passive')
@@ -57,6 +56,23 @@ def fixed_mode(p,free,j,n0,na,static,kinetic,target,modes):
     return {'modes':tuple(modes),'forces':forces,'acceleration':acceleration,'normal':normal,'force_residual':residual}
 
 
+def ordered_modes(options):
+    """Exactly the stable product/sort order, without materializing 3**N tuples."""
+    lower=[0]*(len(options)+1); upper=lower.copy()
+    for k in range(len(options)-1,-1,-1):
+        counts=[int(x in (-1,1)) for x in options[k]]
+        lower[k]=lower[k+1]+min(counts); upper[k]=upper[k+1]+max(counts)
+    def visit(k,left,prefix):
+        if not lower[k]<=left<=upper[k]: return
+        if k==len(options):
+            yield tuple(prefix); return
+        for mode in options[k]:
+            prefix.append(mode)
+            yield from visit(k+1,left-int(mode in (-1,1)),prefix)
+            prefix.pop()
+    for count in range(lower[0],upper[0]+1): yield from visit(0,count,[])
+
+
 def choose(mobility,velocity,free_acceleration,incidence,normal_constant,normal_acceleration,static,kinetic,target=None,max_modes=30000,known_zero=(),exclude=()):
     p,v,free,j,n0,na,static,kinetic=[np.asarray(x,dtype=float) for x in (mobility,velocity,free_acceleration,incidence,normal_constant,normal_acceleration,static,kinetic)]
     target=np.zeros(len(n0)) if target is None else np.asarray(target,dtype=float)
@@ -71,7 +87,7 @@ def choose(mobility,velocity,free_acceleration,incidence,normal_constant,normal_
         relative[index]=0.
     options=[(2,) if cap==0 else ((0,1,-1) if speed==0 else (int(math.copysign(1.,speed)),)) for speed,cap in zip(relative,static)]
     tried=0
-    for modes in sorted(product(*options),key=lambda values:sum(x in (-1,1) for x in values)):
+    for modes in ordered_modes(options):
         if tuple(modes) in exclude: continue
         tried+=1
         if tried>max_modes: raise EnergyError('Coulomb mode search budget exhausted; no physical verdict')
