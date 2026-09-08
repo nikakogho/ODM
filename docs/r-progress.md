@@ -14,4 +14,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R06 | Complete (component scope) | [R06](r06.md): independent rotor states, exact common lock/hold, 2,000 switching steps; partial-slip numerical limits explicit |
 | R07 | Complete (component scope) | [R07](r07.md): power-conjugate 140 KV motor, compliant/backlash gearbox and thermal ledgers; 33 focused tests |
 | R08 | Complete (component scope) | [R08](r08.md): finite electrical stores, passive fault paths, expected overvoltage failure; 818 full tests |
-| R09–R33 | Pending | Proceed in order after passing predecessor gates |
+| R09 | Complete (component scope) | [R09](r09.md): nonlinear slack ALE, dynamic connector pickup, failed coarse peak gate resolved at 128/256 cells; 63 focused tests |
+| R10–R33 | Pending | Proceed in order after passing predecessor gates |
