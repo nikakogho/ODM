@@ -1,5 +1,10 @@
 # Remaining simulation work after Stage 9A
 
+For current executable stopping points after `a6f7191`, use
+[Remaining checkpoints R01–R40](remaining-checkpoints.md). The stage history
+and technical background below remain historical context; R IDs are the
+stable endpoint names for future "continue through" requests.
+
 ## Purpose
 
 This file is the forward work breakdown from the current shared-state 3D model
