@@ -23,10 +23,15 @@ class TopologyBoundary(EnergyError):
                           'diode_zero':'diode current zero','diode_conduction':'diode conduction'}[boundary]+' requires localization')
 
 
+class LimiterBoundary(EnergyError):
+    def __init__(self): super().__init__('mechanical disconnecting limiter requires localization')
+
+
 @dataclass(frozen=True)
 class Model(mechanical.Model):
     circuit: circuit.Circuit = field(default_factory=circuit.Circuit)
     gear: gear.Model = field(default_factory=gear.Model)
+    limiter_link: int | None = None
     def __post_init__(self):
         super().__post_init__()
         if len(self.rotors)!=3: raise EnergyError('powered material requires motor, gear output and intermediate rotors')
@@ -36,12 +41,17 @@ class Model(mechanical.Model):
             raise EnergyError('powered motor constitutive metadata disagree')
         if np.linalg.norm(np.array(self.rotors[0].axis_local)-self.rotors[1].axis_local)>1e-12:
             raise EnergyError('parallel-axis gearbox reference requires aligned axes')
+        if self.limiter_link is not None:
+            if type(self.limiter_link) is not int or not 0<=self.limiter_link<len(self.dry_links): raise EnergyError('invalid disconnecting limiter link')
+            if self.dry_links[self.limiter_link].static_capacity<=0: raise EnergyError('disconnecting limiter needs positive trip capacity')
 
 
 @dataclass(frozen=True)
 class State(mechanical.State):
     electrical: electrical.State = field(default_factory=electrical.State)
     gear_heat: float = 0.
+    limiter_tripped: bool = False
+    limiter_trip_bracket: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -72,6 +82,12 @@ def validate(model,state):
     if type(state.electrical.bms_open) is not bool: raise EnergyError('invalid BMS latch')
     for key in ELECTRICAL_FIELDS: finite(getattr(state.electrical,key),key,nonnegative=key.endswith('heat'))
     finite(state.gear_heat,'gear heat',nonnegative=True)
+    if type(state.limiter_tripped) is not bool: raise EnergyError('invalid mechanical limiter latch')
+    if state.limiter_tripped:
+        if model.limiter_link is None or state.limiter_trip_bracket is None or len(state.limiter_trip_bracket)!=2: raise EnergyError('missing mechanical limiter trip evidence')
+        for x in state.limiter_trip_bracket: finite(x,'limiter trip clock',nonnegative=True)
+        if not state.limiter_trip_bracket[0]<=state.limiter_trip_bracket[1]<=state.material.time: raise EnergyError('invalid mechanical limiter trip clock')
+    elif state.limiter_trip_bracket is not None: raise EnergyError('unlatched mechanical limiter trip evidence')
     c=model.circuit; e=state.electrical
     if not 0<e.bus<c.maximum_bus_voltage or not c.empty_voltage<=e.ocv<=c.full_voltage:
         raise EnergyError('powered physical voltage boundary')
@@ -102,7 +118,24 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
     resistance=c.motor_resistance+(c.esc_resistance if conducting else c.snubber_resistance)
     motor_torque=c.kt*e.current-c.viscous*w
     torques=(motor_torque-contact['torque']/model.gear.ratio,contact['torque'],0.)
-    row=mechanical.evaluate(model,state,{'torques':torques},selected,known_zero,exclude)
+    effective=model
+    if model.limiter_link is not None and state.limiter_tripped:
+        links=list(model.dry_links); links[model.limiter_link]=replace(links[model.limiter_link],static_capacity=0.,kinetic_capacity=0.)
+        effective=replace(model,dry_links=tuple(links),limiter_link=None)
+    try:
+        row=mechanical.evaluate(effective,state,{'torques':torques},selected,known_zero,exclude)
+    except mechanical.Transition as failure:
+        # Identify an actual limiter overload before the generic contact engine
+        # starts a second nested event search. Other contact transitions retain
+        # their original localization path and force certificate.
+        if (failure.reason=='capacity_or_normal_limit' and model.limiter_link is not None and
+                not state.limiter_tripped and not command.localization_probe and selected is not None):
+            zeros=tuple(k for k,mode in enumerate(selected) if mode==0)
+            candidate=mechanical.evaluate(effective,state,{'torques':torques},None,zeros)
+            if candidate['modes'][model.contact.order+1+model.limiter_link] in (-1,1): raise LimiterBoundary() from failure
+        raise
+    if model.limiter_link is not None and not state.limiter_tripped and not command.localization_probe:
+        if row['modes'][model.contact.order+1+model.limiter_link] in (-1,1): raise LimiterBoundary()
     internal_power=float(np.dot(torques,state.rotor_speeds))
     rates=np.array(((duty*e.bus-resistance*e.current-c.kt*w)/c.inductance if command.mode!='open' else 0.,
                     (ib-duty*e.current-(e.bus/c.dump_resistance if command.dump else 0.))/c.bus_capacity,
@@ -189,6 +222,7 @@ def restore(model,payload):
         data=dict(payload['state']); material=dict(data.pop('material')); material['q']=tuple(material['q']); material['v']=tuple(material['v'])
         lower={k:tuple(v) for k,v in data.pop('lower').items()}; electric=electrical.State(**data.pop('electrical'))
         for key in ('rotor_angles','rotor_speeds'): data[key]=tuple(data[key])
+        if data.get('limiter_trip_bracket') is not None: data['limiter_trip_bracket']=tuple(data['limiter_trip_bracket'])
         data['modes']=None if data['modes'] is None else tuple(data['modes'])
         data['events']=tuple({**x,'before':tuple(x['before']),'after':tuple(x['after'])} for x in data['events'])
         result=State(mechanical.world.State(**material),mechanical.physical.LowerState(**lower),electrical=electric,**data)
