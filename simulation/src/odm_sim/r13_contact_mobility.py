@@ -56,8 +56,8 @@ def operators(model,state):
     return mass,(mobility+mobility.T)/2,constraint,velocity
 
 
-def choose_mode(mobility,velocity,force,incidence,static,kinetic):
-    relative=incidence.T@velocity; free=mobility@force; options=[]
+def choose_mode(mobility,velocity,force,incidence,static,kinetic,free_acceleration=None):
+    relative=incidence.T@velocity; free=mobility@force if free_acceleration is None else np.asarray(free_acceleration); options=[]
     # Dot products after a known constraint projection need a machine-scale
     # zero test. This is not a user-adjustable physical stiction deadband.
     scale=np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)

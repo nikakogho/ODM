@@ -26,8 +26,11 @@ class Model:
     gear: gear.Model
     contacts: dry.Drive
     dt: float = .000002
+    limiter_behavior: str = 'disconnecting'
     def __post_init__(self):
         finite(self.dt,'shared timestep',positive=True)
+        if self.limiter_behavior not in ('friction','disconnecting'): raise EnergyError('unknown limiter behavior')
+        if self.limiter_behavior=='disconnecting' and self.contacts.limiter_static<=0: raise EnergyError('disconnecting limiter needs a positive threshold')
         rotors=self.mechanical.rotors
         if len(rotors)!=4: raise EnergyError('owned motor, gear output, intermediate and traction rotors required')
         if rotors[0].inertia!=self.electrical.inertia or rotors[0].inertia!=self.gear.motor_inertia: raise EnergyError('one owned motor inertia required')
@@ -67,6 +70,9 @@ class State:
     gear_temperature: float = 25.
     motor_cooling: float = 0.
     gear_cooling: float = 0.
+    limiter_tripped: bool = False
+    limiter_trip_time: float | None = None
+    limiter_trip_window: tuple | None = None
 
 
 def mesh(model,state):
@@ -89,6 +95,14 @@ def validate(model,state):
     for x in (state.motor_temperature,state.gear_temperature,state.motor_cooling,state.gear_cooling): finite(x,'thermal state')
     expected=state.tick*model.dt
     if state.mechanical.cable.time!=expected or state.electrical.time!=expected: raise EnergyError('drive states do not share the integer clock')
+    if type(state.limiter_tripped) is not bool: raise EnergyError('limiter latch must be boolean')
+    if state.limiter_tripped:
+        if state.limiter_trip_time is None or state.limiter_trip_window is None: raise EnergyError('limiter trip evidence missing')
+        if len(state.limiter_trip_window)!=2: raise EnergyError('limiter trip window needs two times')
+        for value in state.limiter_trip_window: finite(value,'limiter trip bound',nonnegative=True)
+        finite(state.limiter_trip_time,'limiter trip time',nonnegative=True)
+        if not 0<=state.limiter_trip_window[0]<=state.limiter_trip_time==state.limiter_trip_window[1]<=expected: raise EnergyError('limiter trip window inconsistent')
+    elif state.limiter_trip_time is not None or state.limiter_trip_window is not None: raise EnergyError('unlatched trip evidence')
     mechanical.evaluate(model.mechanical,state.mechanical)
 
 
@@ -118,8 +132,28 @@ def contact_step(model,s,command,dt):
     return electrical.replace_velocities(s,row['velocity']),row['heat']
 
 
+def update_limiter(model,state,command):
+    """Ideal mechanical threshold/latch, with one-physics-tick event bracket.
+
+    This is not a sensor-based supervisor. Detent travel and release delay
+    remain provisional; the threshold check is resolved on the physics clock.
+    """
+    if model.limiter_behavior!='disconnecting' or state.limiter_tripped or not command.limiter: return state
+    s=state.mechanical; torque=mesh(model,s)['torque']; motor=model.electrical.kt*state.electrical.current-model.electrical.viscous*s.rotor_speeds[0]
+    free=mechanical.evaluate(model.mechanical,s,(motor-torque/model.gear.ratio,torque,0.,0.))
+    d=free['body'].derivative; acceleration=np.array((*d[7:13],*d[20:26],*free['spin_rates']))
+    _,mobility,_,velocity=contact.operators(model.mechanical,s); incidence,static,kinetic=contact_configuration(model,command)
+    modes,_,_=contact.choose_mode(mobility,velocity,np.zeros(len(velocity)),incidence,static,kinetic,acceleration)
+    if modes[1] in (-1,1):
+        time=state.tick*model.dt
+        return replace(state,limiter_tripped=True,limiter_trip_time=time,limiter_trip_window=(max(0.,time-model.dt),time))
+    return state
+
+
 def step(model,state,command=Command()):
-    validate(model,state); dt=model.dt; s=state.mechanical; e=state.electrical
+    validate(model,state); state=update_limiter(model,state,command)
+    if state.limiter_tripped: command=replace(command,limiter=False)
+    dt=model.dt; s=state.mechanical; e=state.electrical
     switches={k:getattr(command,k) for k in ('contactor','control_power','motor_isolated','force_dump')}
     incidence,static,_=contact_configuration(model,command)
     s,e=electrical.step(model.electrical,model.mechanical,s,e,0,command.duty,dt/2,static_contacts=(incidence,static),**switches)
@@ -163,7 +197,7 @@ def sources():
 
 def snapshot(model,state):
     validate(model,state)
-    doc={'kind':'R13C_DRIVE_WORLD','version':1,'hardware_predictive':False,'motion_authorized':False,
+    doc={'kind':'R13C_DRIVE_WORLD','version':2,'hardware_predictive':False,'motion_authorized':False,
          'configuration':mechanical.serialization.digest(mechanical.serialization.plain(model)),
          'sources':sources(),'state':mechanical.serialization.plain(state)}
     doc['integrity']=mechanical.serialization.digest(doc)
@@ -173,7 +207,7 @@ def snapshot(model,state):
 def restore(model,document):
     doc=json.loads(json.dumps(document,allow_nan=False)); integrity=doc.pop('integrity',None)
     if mechanical.serialization.digest(doc)!=integrity: raise EnergyError('drive snapshot integrity')
-    if doc.get('kind')!='R13C_DRIVE_WORLD' or doc.get('version')!=1 or doc.get('hardware_predictive') is not False or doc.get('motion_authorized') is not False:
+    if doc.get('kind')!='R13C_DRIVE_WORLD' or doc.get('version')!=2 or doc.get('hardware_predictive') is not False or doc.get('motion_authorized') is not False:
         raise EnergyError('drive snapshot schema')
     if doc.get('configuration')!=mechanical.serialization.digest(mechanical.serialization.plain(model)) or doc.get('sources')!=sources(): raise EnergyError('stale drive source or configuration')
     values=doc['state']; mvalues=values['mechanical']; c=dict(mvalues['cable'])
@@ -182,6 +216,7 @@ def restore(model,document):
     mech=mechanical.State(tuple(mvalues['body']),mechanical.cable.State(**c),mvalues['connector_heat'],mvalues['body_heat'],mvalues['constraint_work'],
                           tuple(mvalues['rotor_angles']),tuple(mvalues['rotor_speeds']),mvalues['rotor_work'])
     state=State(mech,electrical.State(**values['electrical']),values['gear_heat'],tuple(values['contact_heat']),values['tick'],
-                values['motor_temperature'],values['gear_temperature'],values['motor_cooling'],values['gear_cooling'])
+                values['motor_temperature'],values['gear_temperature'],values['motor_cooling'],values['gear_cooling'],
+                values['limiter_tripped'],values['limiter_trip_time'],tuple(values['limiter_trip_window']) if values['limiter_trip_window'] is not None else None)
     if snapshot(model,state)!=document: raise EnergyError('noncanonical drive state')
     return state

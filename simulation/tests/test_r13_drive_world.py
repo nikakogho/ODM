@@ -12,7 +12,8 @@ def fixture(dt=2e-6):
     d=m.dry.Drive(inertias=(g.output_inertia,.004,.01))
     mechanical=replace(mechanical,rotors=tuple(m.mechanical.rotor.Rotor(j) for j in (g.motor_inertia,*d.inertias)))
     state=replace(state,rotor_angles=(.04,0.,0.,0.),rotor_speeds=(100.,2.,-1.,3.))
-    model=m.Model(mechanical,c,g,d,dt)
+    # Explicit friction-limiter reference; the design default disconnects.
+    model=m.Model(mechanical,c,g,d,dt,limiter_behavior='friction')
     return model,m.State(state,m.electrical.State(current=2.))
 
 
