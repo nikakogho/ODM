@@ -1,0 +1,104 @@
+{
+  "checkpoint": "R04",
+  "passed": true,
+  "gates": {
+    "second_order_modal_reference": true,
+    "energy_balance": true,
+    "event_time_refines": true,
+    "all_overload_events_localized": true
+  },
+  "modal_refinement": [
+    {
+      "steps": 10,
+      "position_error": 2.3610583512745364e-06,
+      "energy_residual": 0.0,
+      "positions": [
+        0.13000000001045028,
+        0.2600000003906675,
+        0.3900000121999201,
+        0.5200003009206788,
+        0.6500053856466139,
+        0.7800612205913791,
+        0.9103558072531794,
+        1.040781341947015
+      ]
+    },
+    {
+      "steps": 20,
+      "position_error": 5.962766914668904e-07,
+      "energy_residual": -2.7755575615628914e-17,
+      "positions": [
+        0.13000000000356282,
+        0.26000000019167213,
+        0.39000000799583495,
+        0.5200002437434322,
+        0.6500049927919506,
+        0.7800606265677391,
+        0.9103575720348392,
+        1.0407811407009173
+      ]
+    },
+    {
+      "steps": 40,
+      "position_error": 1.4944835691199643e-07,
+      "energy_residual": -5.551115123125783e-17,
+      "positions": [
+        0.13000000000251413,
+        0.26000000015398,
+        0.39000000706800547,
+        0.5200002298854783,
+        0.6500048933489745,
+        0.7800604761562213,
+        0.9103580188631738,
+        1.0407810891040261
+      ]
+    },
+    {
+      "steps": 80,
+      "position_error": 3.738584208878848e-08,
+      "energy_residual": -1.3877787807814457e-16,
+      "positions": [
+        0.13000000000228668,
+        0.2600000001452567,
+        0.39000000684373437,
+        0.5200002264492789,
+        0.6500048684095914,
+        0.7800604384336663,
+        0.9103581309256886,
+        1.0407810761236511
+      ]
+    }
+  ],
+  "events": [
+    {
+      "steps": 1,
+      "release_time": 0.0007516890341015526,
+      "energy_residual": 1.6653345369377348e-16
+    },
+    {
+      "steps": 2,
+      "release_time": 0.0007513149725354449,
+      "energy_residual": 2.498001805406602e-16
+    },
+    {
+      "steps": 4,
+      "release_time": 0.0007511907864921765,
+      "energy_residual": -1.1102230246251565e-16
+    },
+    {
+      "steps": 8,
+      "release_time": 0.0007511442726397575,
+      "energy_residual": -2.7755575615628914e-16
+    },
+    {
+      "steps": 16,
+      "release_time": 0.0007511326399819605,
+      "energy_residual": -3.0531133177191805e-16
+    }
+  ],
+  "sources": {
+    "scripts\\run_r04.py": "b3a5e4a5833474a0bbadab184b36b0b715443f4867f33034d8770ea234ac0223",
+    "src\\odm_sim\\r04_termination.py": "f70996093e7984fa07df76d87c53dc155c98909f0a9bad2547cc2cc1f0b441d1"
+  },
+  "limits": "fixed-material taut 1D cable; stationary supports; release energy is unresolved failure energy, not asserted heat"
+}

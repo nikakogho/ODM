@@ -9,4 +9,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R01 | Complete | [R01](r01.md): 771 full tests; 100 exact restarts |
 | R02 | Complete | [R02](r02.md): finite evolving arc, contact-loss guard, seven campaign gates |
 | R03 | Complete (component scope) | [R03](r03.md): passive friction ports, 1,000 randomized cases, five campaign gates; runtime coupling remains R13 |
-| R04–R33 | Pending | Proceed in order after passing predecessor gates |
+| R04 | Complete (component scope) | [R04](r04.md): coupled dynamic taut cable/connector, modal and release-time refinement; 56 focused tests |
+| R05–R33 | Pending | Proceed in order after passing predecessor gates |
