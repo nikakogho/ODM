@@ -242,3 +242,12 @@ New physics remains disabled. An inherited brake-energy boundary error was
 exposed in the legacy power-loss case; the next gate is its correction and
 explicit coupling interfaces, before adding the remaining detailed physics.
 See `docs/stage-12a1.md` for the diagnosis and full Stage 12A integration path.
+
+Stage 12A-2 corrects those reduced energy boundaries and supplies instance-owned
+force/energy ports. Its 20 campaign gates and 670-test regression pass, including
+43 focused tests and 3,000 seeded component states. The new default is 0.5 ms:
+the 1 ms drive-command-loss case failed the fixed interface-energy tolerance,
+so its failed result is retained and 0.25 ms refinement is checked. The
+supported reference still has about 61 mm overshoot, and it is still not a
+continuous launch-to-stop or hardware-validated model. Distributed moving
+cable/guide/termination coupling is next (12A-3). See `docs/stage-12a2.md`.

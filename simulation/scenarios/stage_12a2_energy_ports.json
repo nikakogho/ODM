@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "checkpoint": "12A-2",
+  "reference_scenario": "scenarios/stage_12a1_shared_timeline.json",
+  "reference_checkpoint": "results/stage_12a1/shared_timeline_reference/stage_12a1_checkpoint.json",
+  "hardware_predictive": false,
+  "motion_authorized": false,
+  "support_release_authorized": false,
+  "maximum_person_mass_kg": 120,
+  "carried_system_mass_kg": 40,
+  "physics_dt_s": [0.001, 0.0005, 0.00025],
+  "accepted_maximum_dt_s": 0.0005,
+  "restart_ticks": [0, 1, 9, 10, 11, 399, 400, 401, 799, 800, 801, 4999, 5000, 5001],
+  "fault_time_s": 2.5,
+  "acceptance_gates": {
+    "maximum_body_energy_residual_j": 0.001,
+    "maximum_rotor_energy_residual_j": 1e-8,
+    "maximum_interface_work_mismatch_j": 0.02,
+    "maximum_interface_refinement_ratio": 0.8,
+    "maximum_final_position_refinement_difference_m": 0.002,
+    "maximum_peak_tension_refinement_difference_n": 2.0,
+    "maximum_thermal_energy_residual_j": 1e-6,
+    "maximum_electrical_power_residual_w": 1e-7,
+    "maximum_nominal_final_rise_error_m": 0.004,
+    "maximum_nominal_height_overshoot_m": 0.061
+  },
+  "not_modeled": [
+    "continuous launch-to-stop; initial state remains reconstructed and supported",
+    "distributed cable and independent guide or free-spool dynamics",
+    "motor rotor dynamics after clutch disengagement or limiter trip",
+    "battery-limited regeneration response, dump resistor, and bus transient dynamics",
+    "measured gearbox breakaway friction, motor inductance, switching and four-quadrant ESC limits",
+    "physical rotor housing reaction angular momentum",
+    "dynamic harness straps or body contact pressures",
+    "A6 attachment, environment, structure and Stage11B supervisor feedback",
+    "hardware calibration, held-out validation, or human-use suitability"
+  ]
+}

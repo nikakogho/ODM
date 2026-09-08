@@ -296,11 +296,25 @@ environment and supervisory feedback remain disabled. It also exposes an
 inherited energy-boundary error during braking, including a 25.7 J residual in
 the power-loss case. Passing equivalence is not fault-physics validation.
 
-## Immediate next gate: Stage 12A-2
+## Stage 12A-2 — reduced energy ports
 
-Correct and separately verify body/cable and drive/brake energy accounting,
-then expose explicit force/state interfaces before enabling additional physics.
-The detailed six-checkpoint Stage 12A path is in `docs/stage-12a1.md`.
+The new owned coupling layer separates body/cable and rotor/brake energy,
+includes changing-length cable energy and damping, and corrects reduced
+reverse-motion/friction accounting. It passes 20 numerical gates and the
+670-test regression (43 new focused tests). The accepted default is 0.5 ms,
+verified against 0.25 ms; the rejected 1 ms fault result remains visible.
+The legacy off-switch still reproduces all 21,040 saved values exactly.
+Battery-limited regeneration and disconnected-rotor dynamics are explicit
+scope errors, not physically verified recoveries. See `docs/stage-12a2.md`.
+
+## Immediate next gate: Stage 12A-3
+
+Couple distributed cable, guides and terminations to the actual moving body,
+capstan and attachment endpoints. Recover the verified reduced model with
+these additions disabled; reconcile endpoint, tail and material/strain-energy
+fluxes without double counting. Require convergence and stable substeps before
+attachment/environment/supervisor feedback is introduced. The full six-part
+Stage 12A integration path remains in `docs/stage-12a1.md`.
 
 The overall integration requirement remains:
 

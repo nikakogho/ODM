@@ -241,6 +241,25 @@ still the supported-motion reference, not continuous launch-to-stop or the
 new coupled fault model. The inherited fault energy-boundary issue is recorded
 in `docs/stage-12a1.md` and must be resolved before fault-physics validation.
 
+Stage 12A-2 adds instance-owned reduced cable/drivetrain energy ports:
+
+```powershell
+python simulation/scripts/extract_stage12a2_ports.py --check
+python -m unittest simulation.tests.test_stage12a2_energy_ports -v
+python simulation/scripts/run_stage_12a2.py
+python simulation/scripts/run_parallel_regression.py --output simulation/results/stage_12a2/verification --workers 4
+python simulation/scripts/run_stage_12a2.py --seal
+.venv-reports/Scripts/python.exe simulation/scripts/render_stage_12a2_report.py
+```
+
+The new consistent-mode default is 0.5 ms; legacy mode retains 1 ms. The
+coarse 1 ms power-loss run fails the fixed interface-energy tolerance and is
+retained as a rejected numerical resolution. Read `docs/stage-12a2.md` for
+energy boundaries, verification and remaining model limits. Battery-limited
+regeneration and disconnected-clutch dynamics are explicitly unsupported,
+not silently balanced or labeled safe. This is still supported motion, not
+continuous launch-to-stop.
+
 To preserve a full regression log and before/after source manifest:
 
 ```powershell
