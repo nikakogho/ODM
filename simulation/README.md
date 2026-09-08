@@ -260,6 +260,16 @@ regeneration and disconnected-clutch dynamics are explicitly unsupported,
 not silently balanced or labeled safe. This is still supported motion, not
 continuous launch-to-stop.
 
+Stage 12A-3 has an isolated moving-endpoint preflight, not integrated cable
+dynamics or a completed stage:
+
+```powershell
+python simulation/scripts/run_stage12a3_endpoint_preflight.py
+```
+
+See `docs/stage-12a3-assessment.md` for the discovered slack-law discrepancy,
+the opt-in candidate, targeted test scope and required dynamic/transport gates.
+
 To preserve a full regression log and before/after source manifest:
 
 ```powershell

@@ -1,0 +1,31 @@
+{
+  "status": "ENDPOINT_PREFLIGHT_PASSED_NOT_INTEGRATED",
+  "tests_run": 51,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_manifest": {
+    "scripts/run_stage12a3_endpoint_preflight.py": "0dc70cebad5f5271fe86d82808cd603e28104eaa1621bd6cbca3845924cbb205",
+    "src/odm_sim/stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "src/odm_sim/stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "tests/test_stage12a3_endpoint_ports.py": "e23434a04cd833ee3b2c5d518c7ef37da7c0bc31f5fe66e9415b0dbd3bd2f795",
+    "tests/test_stage10a_flexible_cable_benchmarks.py": "05b038175a78cab969623709e2821edb35a55abbfef228dcf0340ebadbfedf8f"
+  },
+  "hardware_predictive": false,
+  "timeline_enabled": false,
+  "stage12a3_complete": false,
+  "random_reduced_endpoint_states": 5000,
+  "random_distributed_states": 2000,
+  "distributed_force_laws_per_state": 2,
+  "slack_example_tension_n": {
+    "legacy": 10.000000000000002,
+    "taut_only_candidate": 0.0
+  },
+  "unresolved": [
+    "dynamic slack pickup and mesh/timestep convergence",
+    "payout and cable mass/strain-energy transport",
+    "guide/termination dynamics inside timeline",
+    "measured damping and stiffness, including slack behavior"
+  ]
+}

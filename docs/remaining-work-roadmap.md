@@ -316,6 +316,14 @@ fluxes without double counting. Require convergence and stable substeps before
 attachment/environment/supervisor feedback is introduced. The full six-part
 Stage 12A integration path remains in `docs/stage-12a1.md`.
 
+The first 12A-3 endpoint preflight now passes 51 targeted tests, including
+7,000 seeded endpoint/distributed states. It exposes different slack-damping
+laws in the reduced and distributed cable models; an explicit candidate cutoff
+is tested but neither distributed option is enabled in the timeline. The next
+implementation is the fixed-material dynamic moving-endpoint/slack-pickup
+benchmark, followed by payout transport. Stage 12A-3 is not complete. See
+`docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
+
 The overall integration requirement remains:
 
 Preserve the state/input/time contract and supported reference. Enable the flexible
