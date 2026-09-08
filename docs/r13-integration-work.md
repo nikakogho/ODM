@@ -48,6 +48,8 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   momentum includes advected momentum, not tension alone. Guide reactions
   and rotor work must include that term. No artificial endpoint pin or
   prescribed spool speed may substitute for this feedback.
+  A [closed 1D ALE inertia/transfer preflight](r13-material-transfer.md) now
+  passes; spatial/storage integration is still open.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only
