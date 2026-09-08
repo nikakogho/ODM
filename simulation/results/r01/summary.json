@@ -1,0 +1,702 @@
+{
+  "checkpoint": "R01",
+  "passed": true,
+  "gates": {
+    "every_state_equal": true,
+    "two_autonomous_reversals": true,
+    "all_residuals_below_1e_minus_10": true,
+    "complete_tick_count": true,
+    "source_stability": true
+  },
+  "restart_seed": 120101,
+  "restart_count": 100,
+  "sources": {
+    "__init__.py": "bf8a159a5e88dad5ededbaaebfd458861bbe4c628506a28691f6baccf3e79100",
+    "anchor_a1_launch.py": "b7ea13bdce54efa0f843c615342e7be9684615ca71dee13ad81971592a67955b",
+    "anchor_a2_trajectory.py": "106926656a72762830cda726a746d202d8a2db1d9a476e74d03ea01265887b39",
+    "anchor_a3_contact.py": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+    "anchor_a4_control.py": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+    "anchor_a5_dual_projectile_3d.py": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+    "anchor_a5b_continuous_capture_3d.py": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+    "cable_component.py": "1bdf318cfd394549a3f6ebeb7c5637f7d87a7589d8deddfcf4b41e311192d082",
+    "integration_i1.py": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+    "integration_i2_braced_hold_3d.py": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+    "integration_i2_motion_geometry_3d.py": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869",
+    "integration_i2_supported_ascent_3d.py": "46dcb52660d9800f3ca4b9d75032778a8dee5bf53b5823c7475b56ea9f7804c3",
+    "integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "r01_passive_world.py": "cc6a4694124f906d17be52be4c4761e5cd5ae5a3943ceedb567a7b6be3473c74",
+    "stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+    "stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+    "stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7",
+    "stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+    "stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb",
+    "stage04_architecture.py": "30596ad6a3b11998b18a9d6a6416d2dfaef596ce599a5312d1c01511b9d70deb",
+    "stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+    "stage04_sizing.py": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+    "stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+    "stage06_two_cable_2d.py": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+    "stage07_articulated_body_2d.py": "63ccfd2e5c5215a12055f555fa1ea9fddd07501727d5a766c7397a91ec43de2b",
+    "stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "stage08b_coupled_dual_winch_3d.py": "b12064555c982247780d21d8cf00a4008780119a5d89ea44c50cf59ab13cd943",
+    "stage09a_harness_geometry_3d.py": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105",
+    "stage09b0_strap_contact_benchmarks.py": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+    "stage09b1_routed_static_harness_3d.py": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+    "stage09b2_static_yoke_hardware_3d.py": "750d14443dacc24f348dbdba1e16364c52463d4d64f0cc77d4b7bf616c2a4154",
+    "stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "stage11a_environment_structure_contacts.py": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+    "stage11b_sensing_fault_supervision.py": "5b8ffd3798b253783cff47b0ae633ba166f2d203332a423deab0d88d40d7c010",
+    "stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "stage12a2_owned_kernel.py": "8c02b06e3e28492318d065710daa45e478f1db9817723239ffa5c3bc9c7dbcdb",
+    "stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+    "stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+    "stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "stage12a3_guide_boundary.py": "48af554d0a44c6f28712f07b0f13a87b8fc5f25fcf3c520c1e7f5095d48ab7ce",
+    "stage12a3_joined_cable.py": "9271156fa181899408c16ea0dc14276935964914746ae1f91e8199ae92b93cfa",
+    "stage12a3_storage.py": "646f83ad28bc7689a9570c804919b25631dbe093b63962f3bb9d76ca84d61ade",
+    "stage12a3_transport.py": "7b82bc26ad2c21c5ef4f7a2c6ce77e0bfbc079b339c4c11a0ea71d718eccd3a2",
+    "stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "stage12a_supported_kernel.py": "b24f955c0001dbdbbedd32c9dd266b8264413abf50b1352c8156deba1dbb1b77",
+    "stage_a6_detailed_attachment_uncertainty.py": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+    "svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44"
+  },
+  "runner_sha256": "217b9347f6788f6c22221c60ac1c46e7e054a7c4eb6e16d50a85903f8411a615",
+  "final_diagnostics": {
+    "material": {
+      "ea": 100.0,
+      "rho": 0.2
+    },
+    "dt": 5e-05,
+    "minimum_span": 0.001,
+    "inlet": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "outlet": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "tick": 2400,
+    "status": "RUNNING",
+    "event": "",
+    "initial_energy": 0.04524669056918077,
+    "initial_mass": 0.2,
+    "external_work": 4.3679204269351046e-16,
+    "numerical_defect": 7.868577348328978e-05,
+    "previous_feed_sign": 1,
+    "reversals": 2,
+    "maximum_mass_error": 0.0,
+    "maximum_energy_error": 4.5102810375396984e-17,
+    "maximum_momentum_step_error": 1.350205854782761e-18,
+    "maximum_guide_power": 6.893374759897597e-13,
+    "maximum_guide_gap": 3.7816971776294395e-16
+  },
+  "trace": [
+    {
+      "time": 5e-05,
+      "cut": 0.5000000836797455,
+      "reversals": 0,
+      "numerical_defect": 3.948177650092699e-08
+    },
+    {
+      "time": 0.00125,
+      "cut": 0.500005671275511,
+      "reversals": 0,
+      "numerical_defect": 9.851510669699193e-07
+    },
+    {
+      "time": 0.00245,
+      "cut": 0.5000180782610486,
+      "reversals": 0,
+      "numerical_defect": 1.927194620981315e-06
+    },
+    {
+      "time": 0.00365,
+      "cut": 0.5000371905589724,
+      "reversals": 0,
+      "numerical_defect": 2.8656263382706437e-06
+    },
+    {
+      "time": 0.00485,
+      "cut": 0.5000628470065912,
+      "reversals": 0,
+      "numerical_defect": 3.8004600712328307e-06
+    },
+    {
+      "time": 0.006050000000000001,
+      "cut": 0.5000948406782233,
+      "reversals": 0,
+      "numerical_defect": 4.731709623822383e-06
+    },
+    {
+      "time": 0.00725,
+      "cut": 0.500132920526696,
+      "reversals": 0,
+      "numerical_defect": 5.65938875280933e-06
+    },
+    {
+      "time": 0.008450000000000001,
+      "cut": 0.5001767933312171,
+      "reversals": 0,
+      "numerical_defect": 6.5835111640703825e-06
+    },
+    {
+      "time": 0.00965,
+      "cut": 0.5002261259366858,
+      "reversals": 0,
+      "numerical_defect": 7.504090510330325e-06
+    },
+    {
+      "time": 0.01085,
+      "cut": 0.5002805477675041,
+      "reversals": 0,
+      "numerical_defect": 8.421140386811327e-06
+    },
+    {
+      "time": 0.01205,
+      "cut": 0.5003396535970625,
+      "reversals": 0,
+      "numerical_defect": 9.334674327638598e-06
+    },
+    {
+      "time": 0.013250000000000001,
+      "cut": 0.5004030065523315,
+      "reversals": 0,
+      "numerical_defect": 1.0244705804095255e-05
+    },
+    {
+      "time": 0.014450000000000001,
+      "cut": 0.5004701413313937,
+      "reversals": 0,
+      "numerical_defect": 1.1151248222061871e-05
+    },
+    {
+      "time": 0.01565,
+      "cut": 0.5005405676103107,
+      "reversals": 0,
+      "numerical_defect": 1.2054314924143245e-05
+    },
+    {
+      "time": 0.01685,
+      "cut": 0.5006137736144656,
+      "reversals": 0,
+      "numerical_defect": 1.29539191936201e-05
+    },
+    {
+      "time": 0.01805,
+      "cut": 0.5006892298284248,
+      "reversals": 0,
+      "numerical_defect": 1.3850074260048778e-05
+    },
+    {
+      "time": 0.01925,
+      "cut": 0.50076639281748,
+      "reversals": 0,
+      "numerical_defect": 1.4742793308666902e-05
+    },
+    {
+      "time": 0.02045,
+      "cut": 0.5008447091333221,
+      "reversals": 0,
+      "numerical_defect": 1.5632089490274365e-05
+    },
+    {
+      "time": 0.021650000000000003,
+      "cut": 0.500923619275807,
+      "reversals": 0,
+      "numerical_defect": 1.651797593132942e-05
+    },
+    {
+      "time": 0.022850000000000002,
+      "cut": 0.5010025616824609,
+      "reversals": 0,
+      "numerical_defect": 1.740046574487744e-05
+    },
+    {
+      "time": 0.024050000000000002,
+      "cut": 0.5010809767173028,
+      "reversals": 0,
+      "numerical_defect": 1.8279572038266967e-05
+    },
+    {
+      "time": 0.02525,
+      "cut": 0.5011583106306505,
+      "reversals": 0,
+      "numerical_defect": 1.915530791743794e-05
+    },
+    {
+      "time": 0.02645,
+      "cut": 0.5012340194619138,
+      "reversals": 0,
+      "numerical_defect": 2.0027686488875013e-05
+    },
+    {
+      "time": 0.02765,
+      "cut": 0.5013075728578815,
+      "reversals": 0,
+      "numerical_defect": 2.0896720855395623e-05
+    },
+    {
+      "time": 0.02885,
+      "cut": 0.5013784577797281,
+      "reversals": 0,
+      "numerical_defect": 2.1762424107257816e-05
+    },
+    {
+      "time": 0.03005,
+      "cut": 0.50144618207287,
+      "reversals": 0,
+      "numerical_defect": 2.262480930948288e-05
+    },
+    {
+      "time": 0.03125,
+      "cut": 0.5015102778748777,
+      "reversals": 0,
+      "numerical_defect": 2.3483889483786463e-05
+    },
+    {
+      "time": 0.03245,
+      "cut": 0.5015703048379175,
+      "reversals": 0,
+      "numerical_defect": 2.433967758849742e-05
+    },
+    {
+      "time": 0.03365,
+      "cut": 0.5016258531436028,
+      "reversals": 0,
+      "numerical_defect": 2.5192186497713376e-05
+    },
+    {
+      "time": 0.03485,
+      "cut": 0.5016765462897127,
+      "reversals": 0,
+      "numerical_defect": 2.6041428980327908e-05
+    },
+    {
+      "time": 0.03605,
+      "cut": 0.5017220436299427,
+      "reversals": 0,
+      "numerical_defect": 2.6887417681750042e-05
+    },
+    {
+      "time": 0.03725,
+      "cut": 0.5017620426496826,
+      "reversals": 0,
+      "numerical_defect": 2.7730165108798277e-05
+    },
+    {
+      "time": 0.038450000000000005,
+      "cut": 0.5017962809627615,
+      "reversals": 0,
+      "numerical_defect": 2.856968362180065e-05
+    },
+    {
+      "time": 0.039650000000000005,
+      "cut": 0.5018245380161436,
+      "reversals": 0,
+      "numerical_defect": 2.9405985431652654e-05
+    },
+    {
+      "time": 0.040850000000000004,
+      "cut": 0.5018466364916738,
+      "reversals": 0,
+      "numerical_defect": 3.0239082603640555e-05
+    },
+    {
+      "time": 0.042050000000000004,
+      "cut": 0.5018624433961578,
+      "reversals": 0,
+      "numerical_defect": 3.106898706943875e-05
+    },
+    {
+      "time": 0.043250000000000004,
+      "cut": 0.5018718708332929,
+      "reversals": 0,
+      "numerical_defect": 3.189571064393312e-05
+    },
+    {
+      "time": 0.04445,
+      "cut": 0.5018748764532373,
+      "reversals": 1,
+      "numerical_defect": 3.271926504684608e-05
+    },
+    {
+      "time": 0.04565,
+      "cut": 0.501871463577883,
+      "reversals": 1,
+      "numerical_defect": 3.353966192914254e-05
+    },
+    {
+      "time": 0.04685,
+      "cut": 0.5018616810021945,
+      "reversals": 1,
+      "numerical_defect": 3.4356912898818315e-05
+    },
+    {
+      "time": 0.04805,
+      "cut": 0.5018456224742512,
+      "reversals": 1,
+      "numerical_defect": 3.517102954723669e-05
+    },
+    {
+      "time": 0.04925,
+      "cut": 0.5018234258588983,
+      "reversals": 1,
+      "numerical_defect": 3.5982023472807406e-05
+    },
+    {
+      "time": 0.05045,
+      "cut": 0.5017952719921039,
+      "reversals": 1,
+      "numerical_defect": 3.678990630113024e-05
+    },
+    {
+      "time": 0.05165,
+      "cut": 0.5017613832353044,
+      "reversals": 1,
+      "numerical_defect": 3.7594689698740996e-05
+    },
+    {
+      "time": 0.05285,
+      "cut": 0.5017220217410844,
+      "reversals": 1,
+      "numerical_defect": 3.8396385381681e-05
+    },
+    {
+      "time": 0.05405,
+      "cut": 0.5016774874435479,
+      "reversals": 1,
+      "numerical_defect": 3.9195005117644705e-05
+    },
+    {
+      "time": 0.05525,
+      "cut": 0.5016281157886345,
+      "reversals": 1,
+      "numerical_defect": 3.999056072174351e-05
+    },
+    {
+      "time": 0.05645,
+      "cut": 0.5015742752214172,
+      "reversals": 1,
+      "numerical_defect": 4.0783064045833706e-05
+    },
+    {
+      "time": 0.05765,
+      "cut": 0.5015163644490784,
+      "reversals": 1,
+      "numerical_defect": 4.157252696599875e-05
+    },
+    {
+      "time": 0.05885,
+      "cut": 0.5014548094997902,
+      "reversals": 1,
+      "numerical_defect": 4.2358961364213216e-05
+    },
+    {
+      "time": 0.060050000000000006,
+      "cut": 0.5013900605990864,
+      "reversals": 1,
+      "numerical_defect": 4.314237911025656e-05
+    },
+    {
+      "time": 0.061250000000000006,
+      "cut": 0.501322588886551,
+      "reversals": 1,
+      "numerical_defect": 4.392279204333202e-05
+    },
+    {
+      "time": 0.062450000000000006,
+      "cut": 0.5012528829966869,
+      "reversals": 1,
+      "numerical_defect": 4.470021195426138e-05
+    },
+    {
+      "time": 0.06365,
+      "cut": 0.5011814455287188,
+      "reversals": 1,
+      "numerical_defect": 4.5474650571589864e-05
+    },
+    {
+      "time": 0.06485,
+      "cut": 0.5011087894307824,
+      "reversals": 1,
+      "numerical_defect": 4.624611954966856e-05
+    },
+    {
+      "time": 0.06605,
+      "cut": 0.5010354343244727,
+      "reversals": 1,
+      "numerical_defect": 4.7014630461656576e-05
+    },
+    {
+      "time": 0.06725,
+      "cut": 0.5009619027960528,
+      "reversals": 1,
+      "numerical_defect": 4.7780194795874614e-05
+    },
+    {
+      "time": 0.06845,
+      "cut": 0.5008887166807702,
+      "reversals": 1,
+      "numerical_defect": 4.854282395556561e-05
+    },
+    {
+      "time": 0.06965,
+      "cut": 0.5008163933666756,
+      "reversals": 1,
+      "numerical_defect": 4.930252926311357e-05
+    },
+    {
+      "time": 0.07085000000000001,
+      "cut": 0.5007454421441039,
+      "reversals": 1,
+      "numerical_defect": 5.0059321964609355e-05
+    },
+    {
+      "time": 0.07205,
+      "cut": 0.5006763606265517,
+      "reversals": 1,
+      "numerical_defect": 5.081321323770552e-05
+    },
+    {
+      "time": 0.07325000000000001,
+      "cut": 0.5006096312680771,
+      "reversals": 1,
+      "numerical_defect": 5.156421419798274e-05
+    },
+    {
+      "time": 0.07445,
+      "cut": 0.5005457180015641,
+      "reversals": 1,
+      "numerical_defect": 5.231233590784895e-05
+    },
+    {
+      "time": 0.07565000000000001,
+      "cut": 0.5004850630212397,
+      "reversals": 1,
+      "numerical_defect": 5.305758938194127e-05
+    },
+    {
+      "time": 0.07685,
+      "cut": 0.5004280837317053,
+      "reversals": 1,
+      "numerical_defect": 5.379998559215324e-05
+    },
+    {
+      "time": 0.07805000000000001,
+      "cut": 0.5003751698844784,
+      "reversals": 1,
+      "numerical_defect": 5.453953547248855e-05
+    },
+    {
+      "time": 0.07925,
+      "cut": 0.5003266809216165,
+      "reversals": 1,
+      "numerical_defect": 5.527624991924843e-05
+    },
+    {
+      "time": 0.08045000000000001,
+      "cut": 0.5002829435444516,
+      "reversals": 1,
+      "numerical_defect": 5.6010139792794095e-05
+    },
+    {
+      "time": 0.08165,
+      "cut": 0.5002442495237808,
+      "reversals": 1,
+      "numerical_defect": 5.674121591743228e-05
+    },
+    {
+      "time": 0.08285000000000001,
+      "cut": 0.5002108537660956,
+      "reversals": 1,
+      "numerical_defect": 5.746948907861191e-05
+    },
+    {
+      "time": 0.08405,
+      "cut": 0.500182972648544,
+      "reversals": 1,
+      "numerical_defect": 5.819497002269858e-05
+    },
+    {
+      "time": 0.08525,
+      "cut": 0.5001607826333696,
+      "reversals": 1,
+      "numerical_defect": 5.891766945595456e-05
+    },
+    {
+      "time": 0.08645,
+      "cut": 0.5001444191705531,
+      "reversals": 1,
+      "numerical_defect": 5.963759804242935e-05
+    },
+    {
+      "time": 0.08765,
+      "cut": 0.5001339758953045,
+      "reversals": 1,
+      "numerical_defect": 6.0354766404140114e-05
+    },
+    {
+      "time": 0.08885,
+      "cut": 0.5001295041249418,
+      "reversals": 1,
+      "numerical_defect": 6.106918512128329e-05
+    },
+    {
+      "time": 0.09005,
+      "cut": 0.5001310126575618,
+      "reversals": 2,
+      "numerical_defect": 6.17808647321999e-05
+    },
+    {
+      "time": 0.09125,
+      "cut": 0.500138467872763,
+      "reversals": 2,
+      "numerical_defect": 6.248981573483275e-05
+    },
+    {
+      "time": 0.09245,
+      "cut": 0.5001517941325465,
+      "reversals": 2,
+      "numerical_defect": 6.31960485878956e-05
+    },
+    {
+      "time": 0.09365000000000001,
+      "cut": 0.5001708744784075,
+      "reversals": 2,
+      "numerical_defect": 6.389957370978375e-05
+    },
+    {
+      "time": 0.09485,
+      "cut": 0.5001955516185493,
+      "reversals": 2,
+      "numerical_defect": 6.460040148090554e-05
+    },
+    {
+      "time": 0.09605000000000001,
+      "cut": 0.5002256291971281,
+      "reversals": 2,
+      "numerical_defect": 6.529854224263457e-05
+    },
+    {
+      "time": 0.09725,
+      "cut": 0.5002608733354662,
+      "reversals": 2,
+      "numerical_defect": 6.599400629624455e-05
+    },
+    {
+      "time": 0.09845000000000001,
+      "cut": 0.5003010144332944,
+      "reversals": 2,
+      "numerical_defect": 6.668680390330833e-05
+    },
+    {
+      "time": 0.09965,
+      "cut": 0.5003457492162748,
+      "reversals": 2,
+      "numerical_defect": 6.737694528275925e-05
+    },
+    {
+      "time": 0.10085000000000001,
+      "cut": 0.5003947430143757,
+      "reversals": 2,
+      "numerical_defect": 6.806444061091543e-05
+    },
+    {
+      "time": 0.10205,
+      "cut": 0.5004476322540805,
+      "reversals": 2,
+      "numerical_defect": 6.8749300020432e-05
+    },
+    {
+      "time": 0.10325000000000001,
+      "cut": 0.5005040271459625,
+      "reversals": 2,
+      "numerical_defect": 6.94315336005058e-05
+    },
+    {
+      "time": 0.10445,
+      "cut": 0.5005635145478413,
+      "reversals": 2,
+      "numerical_defect": 7.01111513976907e-05
+    },
+    {
+      "time": 0.10565000000000001,
+      "cut": 0.5006256609825589,
+      "reversals": 2,
+      "numerical_defect": 7.078816341849273e-05
+    },
+    {
+      "time": 0.10685,
+      "cut": 0.5006900157883902,
+      "reversals": 2,
+      "numerical_defect": 7.146257963209363e-05
+    },
+    {
+      "time": 0.10805000000000001,
+      "cut": 0.5007561143792503,
+      "reversals": 2,
+      "numerical_defect": 7.213440997484374e-05
+    },
+    {
+      "time": 0.10925,
+      "cut": 0.5008234815911503,
+      "reversals": 2,
+      "numerical_defect": 7.280366435602828e-05
+    },
+    {
+      "time": 0.11045,
+      "cut": 0.5008916350908453,
+      "reversals": 2,
+      "numerical_defect": 7.347035266176e-05
+    },
+    {
+      "time": 0.11165,
+      "cut": 0.5009600888222444,
+      "reversals": 2,
+      "numerical_defect": 7.413448476112361e-05
+    },
+    {
+      "time": 0.11285,
+      "cut": 0.501028356465998,
+      "reversals": 2,
+      "numerical_defect": 7.479607050965911e-05
+    },
+    {
+      "time": 0.11405,
+      "cut": 0.5010959548876603,
+      "reversals": 2,
+      "numerical_defect": 7.545511975178346e-05
+    },
+    {
+      "time": 0.11525,
+      "cut": 0.5011624075500103,
+      "reversals": 2,
+      "numerical_defect": 7.61116423215677e-05
+    },
+    {
+      "time": 0.11645000000000001,
+      "cut": 0.5012272478654594,
+      "reversals": 2,
+      "numerical_defect": 7.676564804099881e-05
+    },
+    {
+      "time": 0.11765,
+      "cut": 0.501290022464999,
+      "reversals": 2,
+      "numerical_defect": 7.741714671538613e-05
+    },
+    {
+      "time": 0.11885000000000001,
+      "cut": 0.5013502943608248,
+      "reversals": 2,
+      "numerical_defect": 7.80661481266133e-05
+    }
+  ],
+  "physical_stop_at_exhaustion_modeled": false,
+  "person_timeline_enabled": false,
+  "hardware_predictive": false
+}
