@@ -62,4 +62,19 @@ and faster-transfer cases are still needed. The recorded run times span
 3.5–33 seconds per 1 ms trajectory under concurrent local workload: this
 reference is not a practical full-system integrator yet.
 
+## Stronger campaign: failed, retained
+
+The 20 ms distorted/faster-transfer campaign is saved separately at
+`simulation/results/r13d-spatial-stress/summary.json`. Energy and momentum
+budgets pass, and a deliberately fast 10 m/s material-rate case correctly
+raises contact loss. However, the timestep-refinement gate fails: final
+velocity changes are 2.33e-8 then 1.11e-8 m/s, not the required reduction.
+Eight-versus-sixteen-point quadrature changes velocity by **1.83e-4 m/s**,
+above the 1e-6 m/s budget. This campaign is **not qualified**.
+
+The fixed quadrature of a tension-only curved span can poorly resolve a
+moving taut/slack boundary. The next correction will locate those boundaries
+and integrate the taut portions explicitly; the failed evidence stays intact.
+Passing global conservation alone does not settle that spatial-force error.
+
 ![Closed spatial reference](../simulation/results/r13d-spatial/spatial-reference.png)
