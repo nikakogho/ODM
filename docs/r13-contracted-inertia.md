@@ -35,6 +35,7 @@ an isolated reproducible speedup gate.
 Evidence: `simulation/results/r13d-contracted-inertia/summary.json`.
 The full regression passes **979 tests**, zero failures/errors/skips, exact
 discovered/executed IDs and unchanged source manifests (337.3 seconds).
-The evolving mesh campaign is still in progress.
+The [evolving mesh campaign](r13-distributed-evolution.md) also passes all seven
+declared gates; it does not yet qualify realistic stiffness or peak loads.
 Even the improved runtime is not real-time, and realistic-duration/stiffness
 performance remains an explicit integration requirement.

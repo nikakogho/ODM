@@ -28,3 +28,14 @@ configuration-dependent inertia/elastic integration as the dominant work,
 not the small linear solve. No real-time or long-endurance performance claim
 is currently justified. Optimization must preserve the reference results and
 stateless/restart contracts before it is used for broad campaigns.
+
+## Parameter audit item retained
+
+The storage-chain reference embeds the earlier spatial parameter record. Its
+`left_mass` field is not a physical mass in this chain: the left point is a
+storage-exit mesh coordinate, and the total translational mass is carrier mass
+plus right-end mass plus the entire material inventory. The inherited field
+must be removed or explicitly deprecated in the consolidated parameter contract;
+changing it currently does not add a connector mass. A real finite connector
+must be represented as its own physical inertia/connection, not inferred from
+that unused inherited field.
