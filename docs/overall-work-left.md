@@ -97,3 +97,9 @@ actual hardware.
 Progress and evidence for this step are recorded in
 [the dynamic cable benchmark report](stage-12a3-dynamic-cable.md). The main
 stage roadmap remains [remaining-work-roadmap.md](remaining-work-roadmap.md).
+
+Subsequent computer-only progress: [transport and guide balances](stage-12a3-transport.md)
+and [finite inventory/restart accounting](stage-12a3-storage.md) advance
+package 1 further. They do not complete geometry-compatible elastic payout,
+drive coupling or empirical validation. The original range should not be
+reinterpreted as a precise counter decremented by each new file or test suite.

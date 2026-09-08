@@ -327,6 +327,12 @@ An isolated conservative transport substep and moving-cut/steady-guide
 balance now pass six campaign gates, including 10,000 random boundary steps.
 This is not yet geometry-compatible elastic payout or a finite reel. See
 [the transport checkpoint](stage-12a3-transport.md) for scope and next gates.
+Finite material ownership now also has an isolated partition/restart layer:
+10,000 cut changes and 200 restarts pass, with overpayout rejected. A further
+5,000-case moving-cut check recovers the reduced elastic energy-rate limit.
+See [finite storage](stage-12a3-storage.md). Physical reel dynamics and
+geometry-compatible elastic payout remain open; these primitives are not
+yet enabled in the person/drive timeline.
 Stage 12A-3 is not complete. See
 `docs/stage-12a3-assessment.md` for the uncertainty assessment and concrete gates.
 See [the dynamic benchmark report](stage-12a3-dynamic-cable.md) for current
