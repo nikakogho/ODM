@@ -1,0 +1,136 @@
+{
+  "checkpoint": "R06",
+  "passed": true,
+  "gates": {
+    "locked_reduction_exact": true,
+    "no_spurious_stick_heat": true,
+    "slip_refinement": true,
+    "energy_balance": true
+  },
+  "refinement": [
+    {
+      "steps": 64,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 0.0
+    },
+    {
+      "steps": 128,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 0.0
+    },
+    {
+      "steps": 256,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 1.734723475976807e-18
+    },
+    {
+      "steps": 512,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 1.734723475976807e-18
+    },
+    {
+      "steps": 1024,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 1.734723475976807e-18
+    },
+    {
+      "steps": 2048,
+      "omega": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "locked_reference_error": 2.220446049250313e-16,
+      "splitting_heat_in_ideal_stick_case": 0.0,
+      "energy_residual": 1.734723475976807e-18
+    }
+  ],
+  "slip_refinement": [
+    {
+      "steps": 64,
+      "omega": [
+        0.0747767857306258,
+        0.007812500008782043,
+        -0.015625000000000003
+      ],
+      "heat": 0.5879953221911005
+    },
+    {
+      "steps": 128,
+      "omega": [
+        0.03738839285714286,
+        0.0039062499999999983,
+        -0.007812500000000002
+      ],
+      "heat": 0.587509270336677
+    },
+    {
+      "steps": 256,
+      "omega": [
+        0.01869419642857143,
+        0.0019531249999999991,
+        -0.003906250000000001
+      ],
+      "heat": 0.5872817186738865
+    },
+    {
+      "steps": 512,
+      "omega": [
+        0.009347098214285716,
+        0.0009765624999999996,
+        -0.0019531250000000004
+      ],
+      "heat": 0.5871683393619548
+    },
+    {
+      "steps": 8192,
+      "omega": [
+        0.0005841936383928572,
+        6.103515624999997e-05,
+        -0.00012207031250000003
+      ],
+      "heat": 0.5870622056448981
+    }
+  ],
+  "slip_errors": [
+    0.07419259209223293,
+    0.03680419921875001,
+    0.018110002790178575,
+    0.008762904575892858
+  ],
+  "sources": {
+    "scripts\\run_r06.py": "e0a6c9083459d471e5e10024873b45d27710eed522a89898df058ba6f8e9c2e9",
+    "src\\odm_sim\\r06_drive.py": "2e0cd13050480de3073ed7255b32e4339801ee0d94be10058be27065c4d42af1"
+  },
+  "warning": "common locked branch solved exactly; partial-slip switching still requires timestep refinement"
+}

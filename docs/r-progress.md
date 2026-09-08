@@ -11,4 +11,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R03 | Complete (component scope) | [R03](r03.md): passive friction ports, 1,000 randomized cases, five campaign gates; runtime coupling remains R13 |
 | R04 | Complete (component scope) | [R04](r04.md): coupled dynamic taut cable/connector, modal and release-time refinement; 56 focused tests |
 | R05 | Complete (component scope) | [R05](r05.md): finite smooth winding, material energy/momentum flux, ideal stop impulses; 50 focused tests |
-| R06–R33 | Pending | Proceed in order after passing predecessor gates |
+| R06 | Complete (component scope) | [R06](r06.md): independent rotor states, exact common lock/hold, 2,000 switching steps; partial-slip numerical limits explicit |
+| R07–R33 | Pending | Proceed in order after passing predecessor gates |
