@@ -27,6 +27,14 @@ def system(model,state,contact=Contact(),force=None):
     base=sliding.chain.evaluate(model,state,force,check_contact=False); q=np.array(state.q); v=np.array(state.v)
     matrix=base['mass']; inverse=np.linalg.inv(matrix); _,constraint=sliding.chain.constraint(model,q)
     invc=inverse@constraint.T; gram=constraint@invc; mobility=inverse-invc@np.linalg.solve(gram,constraint@inverse)
+    return {'base':base,'mobility':mobility,'velocity':v,'constraint':constraint,'inverse':inverse,'gram':gram,
+            **kinematics(model,state,contact)}
+
+
+def kinematics(model,state,contact=Contact()):
+    """Contact maps only; the common assembly owns its material force solve."""
+    if contact.order<model.arc_degree+1: raise EnergyError('underresolved Coulomb contact field')
+    q=np.array(state.q); v=np.array(state.v)
     sampled=replace(model,cable=replace(model.cable,quadrature_order=contact.order))
     ports=sliding.ports(sampled,state); incidence=np.column_stack([p['incidence'] for p in ports]+[np.eye(len(q))[:,14]])
     normal=np.r_[[p['normal_constant'] for p in ports],1.]
@@ -35,8 +43,8 @@ def system(model,state,contact=Contact(),force=None):
     kinetic_caps=np.r_[contact.mu_kinetic*weights,contact.brake_torque]
     epsilon=1e-25; nodes=sliding.chain.spatial.quadrature(contact.order)[0]
     target=np.r_[[-float((static.incidence(model,q.astype(complex)+1j*epsilon*v,u).imag/epsilon)@v) for u in nodes],0.]
-    return {'base':base,'mobility':mobility,'velocity':v,'incidence':incidence,'normal_constant':normal,'normal_acceleration':normal_acceleration,
-            'static':static_caps,'kinetic':kinetic_caps,'target':target,'constraint':constraint,'inverse':inverse,'gram':gram}
+    return {'incidence':incidence,'normal_constant':normal,'normal_acceleration':normal_acceleration,
+            'static':static_caps,'kinetic':kinetic_caps,'target':target}
 
 
 def evaluate(model,state,contact=Contact(),force=None):

@@ -87,3 +87,19 @@ Full regression for the current cache/adaptive/scaled-passivity implementation:
 **1,060 passed**, no failures/errors/skips, exact unique test-ID coverage,
 unchanged source/test/scenario manifest, 345.5 s. Evidence:
 `simulation/results/r13d-adaptive-full/regression.json`.
+
+## Single-owner assembly adopted
+
+Contact kinematics are now separated from standalone material dynamics. The
+common body/contact path performs one material-force assembly, not two. The
+standalone contact solver still assembles its own dynamics as before.
+Validation: 32 focused tests, nine repeated electrical/event comparisons, and
+four stiff short runs. Every stiff final vector matches the pre-extraction
+baseline bit-for-bit; frozen accelerations and the original powered trajectory
+also match exactly. The internal-cap bypass is additionally guarded so calling
+the mechanical RK4 entry point directly cannot inherit adaptive privileges.
+
+The stiff fixture is now in `simulation/tests/r13_stiff_fixture.py`, included in
+the normal hashed test-input manifest rather than imported from an untracked
+script dependency. Evidence: `r13d-single-assembly-tests`,
+`r13d-single-assembly-events`, and `r13d-single-assembly-stiff` under results.

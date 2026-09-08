@@ -59,11 +59,13 @@ class AdaptiveTrialTests(unittest.TestCase):
             with self.assertRaises(m.EnergyError): check(bad)
 
     def test_stiff_internal_cap_is_plain_float_and_has_headroom(self):
-        from simulation.scripts.probe_r13d_stiff_supported import fixture as stiff_fixture
+        from simulation.tests.r13_stiff_fixture import fixture as stiff_fixture
         model,state=stiff_fixture(1); model=replace(model,adaptive=a.Settings(rtol=1e-8,atol=1e-11))
         result=m.base.step(model,state,1e-7)
         self.assertEqual(result.material.time,1e-7)
         self.assertLess(abs(m.base.accounted(model,result)-m.base.accounted(model,state)),1e-8)
+        with self.assertRaisesRegex(m.EnergyError,'wave timestep'):
+            m.base.base.mechanical.step(model,state,1e-3)
 
 
 if __name__=='__main__': unittest.main()

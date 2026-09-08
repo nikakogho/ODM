@@ -170,7 +170,7 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,kernel=None):
     engine=sys.modules[__name__] if kernel is None else kernel
     engine.validate(model,state); finite(dt,'assembled timestep',positive=True); finite(event_tolerance,'assembled event tolerance',positive=True)
     _,local,_,_=world.local_view(model.material,state.material)
-    if getattr(model,'adaptive',None) is None and dt*np.sqrt(model.material.cable.ea/model.material.cable.density)>.05*chain.minimum_interval(model.material,local.q): raise EnergyError('unresolved assembled material wave timestep')
+    if (kernel is None or getattr(model,'adaptive',None) is None) and dt*np.sqrt(model.material.cable.ea/model.material.cable.density)>.05*chain.minimum_interval(model.material,local.q): raise EnergyError('unresolved assembled material wave timestep')
     zeros=() if state.modes is None else tuple(k for k,mode in enumerate(state.modes) if mode==0)
     chosen=engine.evaluate(model,state,inputs,known_zero=zeros)['modes']
     if state.modes is not None and chosen!=state.modes:

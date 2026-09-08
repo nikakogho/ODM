@@ -141,7 +141,7 @@ def traction_from_assembly(model,state,configuration,base,selected=None,known_ze
     """Evaluate guide contact against an already assembled unconstrained system."""
     from . import r13_coulomb_traction as contact
     lm,ls,r,_=world.local_view(model,state); n=len(state.v); size=len(base['velocity'])
-    data=contact.system(lm,ls,configuration)
+    data=contact.kinematics(lm,ls,configuration)
     transform=world.velocity_transform(model,r)
     j=np.zeros((size,data['incidence'].shape[1])); j[:n]=transform.T@data['incidence']
     normal_a=np.zeros((j.shape[1],size)); normal_a[:,:n]=data['normal_acceleration']@transform
