@@ -12,4 +12,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R04 | Complete (component scope) | [R04](r04.md): coupled dynamic taut cable/connector, modal and release-time refinement; 56 focused tests |
 | R05 | Complete (component scope) | [R05](r05.md): finite smooth winding, material energy/momentum flux, ideal stop impulses; 50 focused tests |
 | R06 | Complete (component scope) | [R06](r06.md): independent rotor states, exact common lock/hold, 2,000 switching steps; partial-slip numerical limits explicit |
-| R07–R33 | Pending | Proceed in order after passing predecessor gates |
+| R07 | Complete (component scope) | [R07](r07.md): power-conjugate 140 KV motor, compliant/backlash gearbox and thermal ledgers; 33 focused tests |
+| R08–R33 | Pending | Proceed in order after passing predecessor gates |

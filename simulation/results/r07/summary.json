@@ -1,0 +1,154 @@
+{
+  "checkpoint": "R07",
+  "passed": true,
+  "gates": {
+    "all_energy_residuals_bounded": true,
+    "each_backlash_case_refines": true,
+    "fine_energy_residuals": true,
+    "thermal_response": true
+  },
+  "cases": [
+    {
+      "backlash": 0.0,
+      "refinement": [
+        {
+          "steps": 100,
+          "output_angle": 0.2092955330344457,
+          "energy_residual": 3.318325404971616e-08,
+          "motor_temperature": 25.00055669821689,
+          "gear_temperature": 25.000018003687938
+        },
+        {
+          "steps": 200,
+          "output_angle": 0.20927309273214617,
+          "energy_residual": 1.2081715249610565e-08,
+          "motor_temperature": 25.000556697997585,
+          "gear_temperature": 25.000017954919688
+        },
+        {
+          "steps": 400,
+          "output_angle": 0.20928488195054953,
+          "energy_residual": 1.9318556875188263e-09,
+          "motor_temperature": 25.00055669811212,
+          "gear_temperature": 25.000017990087365
+        },
+        {
+          "steps": 800,
+          "output_angle": 0.20928562915961782,
+          "energy_residual": 5.076455468825108e-10,
+          "motor_temperature": 25.000556698127685,
+          "gear_temperature": 25.00001798707594
+        },
+        {
+          "steps": 3200,
+          "output_angle": 0.20928311539901998,
+          "energy_residual": 4.6011322491846043e-11,
+          "motor_temperature": 25.000556698097377,
+          "gear_temperature": 25.00001798445604
+        }
+      ],
+      "errors": [
+        1.2417635425726603e-05,
+        1.0022666873804598e-05,
+        1.7665515295584022e-06,
+        2.51376059784425e-06
+      ]
+    },
+    {
+      "backlash": 0.002,
+      "refinement": [
+        {
+          "steps": 100,
+          "output_angle": 0.2097067439009566,
+          "energy_residual": 2.64519583332567e-06,
+          "motor_temperature": 25.000556598601033,
+          "gear_temperature": 25.00002041562978
+        },
+        {
+          "steps": 200,
+          "output_angle": 0.20968122043134937,
+          "energy_residual": -1.26621815011574e-06,
+          "motor_temperature": 25.000556598378097,
+          "gear_temperature": 25.00002034433313
+        },
+        {
+          "steps": 400,
+          "output_angle": 0.20969637028121027,
+          "energy_residual": 1.6880298555274078e-07,
+          "motor_temperature": 25.000556598467263,
+          "gear_temperature": 25.000020371616554
+        },
+        {
+          "steps": 800,
+          "output_angle": 0.20968881347102036,
+          "energy_residual": 2.9788864772247944e-09,
+          "motor_temperature": 25.000556598422616,
+          "gear_temperature": 25.000020359462987
+        },
+        {
+          "steps": 3200,
+          "output_angle": 0.20969050118438728,
+          "energy_residual": 1.7274440925819142e-09,
+          "motor_temperature": 25.00055659843694,
+          "gear_temperature": 25.000020363348977
+        }
+      ],
+      "errors": [
+        1.624271656930354e-05,
+        9.280753037910205e-06,
+        5.869096822985753e-06,
+        1.6877133669213062e-06
+      ]
+    },
+    {
+      "backlash": 0.02,
+      "refinement": [
+        {
+          "steps": 100,
+          "output_angle": 0.2152736300226693,
+          "energy_residual": 1.7942559730259523e-05,
+          "motor_temperature": 25.000555856796286,
+          "gear_temperature": 25.000049080874867
+        },
+        {
+          "steps": 200,
+          "output_angle": 0.21533038500834678,
+          "energy_residual": -5.484410599464982e-06,
+          "motor_temperature": 25.000555857645068,
+          "gear_temperature": 25.00004940730064
+        },
+        {
+          "steps": 400,
+          "output_angle": 0.21533955877136898,
+          "energy_residual": 5.869532652684093e-07,
+          "motor_temperature": 25.000555857843285,
+          "gear_temperature": 25.00004948462552
+        },
+        {
+          "steps": 800,
+          "output_angle": 0.2153232906175028,
+          "energy_residual": 1.8754391101162473e-07,
+          "motor_temperature": 25.000555857504075,
+          "gear_temperature": 25.000049379761673
+        },
+        {
+          "steps": 3200,
+          "output_angle": 0.2153278572834626,
+          "energy_residual": 2.0735684153207852e-08,
+          "motor_temperature": 25.000555857524027,
+          "gear_temperature": 25.00004941620604
+        }
+      ],
+      "errors": [
+        5.422726079329365e-05,
+        2.527724884182625e-06,
+        1.1701487906384811e-05,
+        4.56666595979871e-06
+      ]
+    }
+  ],
+  "sources": {
+    "scripts\\run_r07.py": "52a720651ae33d16d80249280259c6b4ba46e60d3a9784d5b053fc1bed061aec",
+    "src\\odm_sim\\r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5"
+  }
+}
