@@ -1,5 +1,6 @@
 """Stronger closed-spatial reference cases, with failed domains preserved."""
 from dataclasses import replace
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -32,8 +33,9 @@ def trial(dt,order=8,speed=1.5,duration=.02):
 
 
 if __name__=='__main__':
-    out=ROOT/'results/r13d-spatial-stress'; out.mkdir(parents=True,exist_ok=True)
-    paths=(Path(__file__),ROOT/'src/odm_sim/r13_spatial_ale.py')
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,default=ROOT/'results/r13d-spatial-stress-resolved')
+    out=parser.parse_args().output; out.mkdir(parents=True,exist_ok=True)
+    paths=(Path(__file__),ROOT/'src/odm_sim/r13_spatial_ale.py',ROOT/'src/odm_sim/r13_taut_quadrature.py')
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     rows=[]
     for dt in (1e-4,5e-5,2.5e-5):

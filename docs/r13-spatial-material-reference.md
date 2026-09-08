@@ -77,4 +77,27 @@ moving taut/slack boundary. The next correction will locate those boundaries
 and integrate the taut portions explicitly; the failed evidence stays intact.
 Passing global conservation alone does not settle that spatial-force error.
 
+## Slack-boundary correction: stronger campaign passes
+
+The corrected campaign is separate at
+`simulation/results/r13d-spatial-stress-resolved/summary.json`. All original
+seven gates pass without changing their budgets. Energy errors are 5.87e-9,
+2.66e-10 and 7.90e-11 J. Final velocity differences reduce from 3.02e-8 to
+9.37e-10 m/s. Eight-versus-sixteen-point quadrature changes the final velocity
+by 8.9e-16 m/s. The same saved distorted state independently shows the old
+fixed-quadrature acceleration changing with resolution, while resolved
+8/16-point acceleration agrees to about 1e-13 m/s2.
+
+The correction finds the quartic roots where the cubic span's material
+tangent has unit length, then integrates only the taut intervals. First
+derivatives include the correct moving-boundary behavior because elastic
+energy vanishes at a taut/slack boundary; this does not justify arbitrary
+higher derivatives through that boundary. Three dedicated tests check
+known roots, exact polynomial energy and independent finite differences.
+
+The high-speed failure is inadmissible already at its initial state. The
+historical output field `last_valid_time: 0` is the starting timestamp, **not**
+evidence that a physical interval was accepted before detachment. This is a
+domain-rejection test, not a localized detachment/recontact simulation.
+
 ![Closed spatial reference](../simulation/results/r13d-spatial/spatial-reference.png)
