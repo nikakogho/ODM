@@ -5,20 +5,47 @@ arc. This is a representation/kinematics primitive, not a friction solver.
 Degree one recovers the earlier uniform-strain arc exactly.
 """
 import math
+from functools import lru_cache
 import numpy as np
 from .stage12a2_energy_ports import finite, EnergyError
 
 
 def basis(degree,u):
     if type(degree) is not int or not 1<=degree<=32: raise EnergyError('arc material degree outside 1..32')
-    return np.array([math.comb(degree,k)*u**k*(1-u)**(degree-k) for k in range(degree+1)])
+    return _basis(degree,u).copy()
+
+
+@lru_cache(maxsize=1024,typed=True)
+def _basis(degree,u):
+    result=np.array([math.comb(degree,k)*u**k*(1-u)**(degree-k) for k in range(degree+1)])
+    result.flags.writeable=False
+    return result
 
 
 def derivative_basis(degree,u):
+    return _derivative_basis(degree,u).copy()
+
+
+@lru_cache(maxsize=1024,typed=True)
+def _derivative_basis(degree,u):
     lower=np.array([math.comb(degree-1,k)*u**k*(1-u)**(degree-1-k) for k in range(degree)])
     result=np.zeros(degree+1,dtype=lower.dtype)
     result[1:]+=lower; result[:-1]-=lower
-    return degree*result
+    result=degree*result
+    result.flags.writeable=False
+    return result
+
+
+@lru_cache(maxsize=33)
+def _powers(degree):
+    # Cache factors separately: reassociating their product changes roundoff.
+    return tuple((np.polynomial.Polynomial((0.,1.))**k,
+                  np.polynomial.Polynomial((1.,-1.))**(degree-k)) for k in range(degree+1))
+
+
+def clear_numerical_caches():
+    """Discard only pure basis data; no mechanical or solver state is cached."""
+    _basis.cache_clear(); _derivative_basis.cache_clear(); _powers.cache_clear()
 
 
 def validate(controls):
@@ -65,7 +92,8 @@ def elastic_integral(controls,arc_length,ea,nodes,weights):
     degree=len(controls)-1
     poly=np.polynomial.Polynomial((0.,))
     for k,value in enumerate(np.real(controls)):
-        poly+=value*math.comb(degree,k)*np.polynomial.Polynomial((0.,1.))**k*np.polynomial.Polynomial((1.,-1.))**(degree-k)
+        left,right=_powers(degree)[k]
+        poly+=value*math.comb(degree,k)*left*right
     threshold=poly.deriv()-arc_length; coefficients=threshold.coef
     scale=max(1.,float(np.max(abs(coefficients))))
     while len(coefficients)>1 and abs(coefficients[-1])<1e-14*scale: coefficients=coefficients[:-1]
