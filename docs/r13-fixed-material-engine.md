@@ -75,3 +75,57 @@ Remaining adoption gates include friction/contact refinement and passivity,
 actual multi-turn routing and material clearance, enough retained inventory,
 drive/electrical/body coupling on one clock, state/energy ownership, equivalent
 reference limits, supported geometry, failure cases and useful-duration runtime.
+
+## Holding and multi-turn contact investigation (2026-09-09)
+
+Three retained holding probes compare RK4 timestep refinement and implicitfast.
+In the two-node below-capacity test, the default soft constraint creeps;
+ten no-slip refinement iterations eliminate measured tangential drift. This
+is a bounded result, not a general static-friction validation. High-load slide
+errors are nonmonotone with timestep and still require normal-impulse and
+contact-energy analysis. Evidence: `r13-fixed-material-holding-probe`,
+`r13-fixed-material-holding-implicit`, `r13-fixed-material-holding-rk4-fine`.
+
+The first six-turn capstan probe loses much of its contact support. Inspection
+of the [versioned engine collision source](https://raw.githubusercontent.com/google-deepmind/mujoco/3.12.0/src/engine/engine_collision_driver.c)
+confirms flex contacts are filtered to `mjMAXCONPAIR` per pair. The observed
+50-contact saturation therefore cannot be interpreted as physical traction
+failure. That original failed/incomplete-model evidence is retained in
+`r13-fixed-material-capstan-probe`.
+
+An opt-in `contact_chunk_edges` partitions contact geometry without changing
+the physical nodes, their masses, or the tension-only tendons. Each edge occurs
+exactly once. Boundary vertices reference the same existing bodies. Contact
+masks explicitly disable all cable-cable collisions, including across chunks;
+this remains a declared omission, not a self-contact implementation. Four
+schema tests pass, including ownership and invalid chunk-size rejection.
+Dynamic refinement and contact coverage remain separate acceptance gates.
+
+The nine independent partition checks pass all nine gates. For 6 turns with
+64 edges/turn, chunks of 8, 16 and 24 edges each recover all 384 contacts,
+versus 50 unpartitioned. There are no duplicate edges or coincident contacts;
+body masses, passive elastic forces and energy remain bitwise identical.
+Below the cap, edge sets agree. Evidence: `r13-contact-partition-checks-v2`;
+the initial strict-scalar fixture error is retained separately.
+
+The chunked dynamic probe finishes five of six cases. Six turns/coarse mesh
+at 0.1 ms has 169 active contacts and maximum speed 0.373 m/s, versus 8.31 m/s
+with the truncated contact set. The six-turn fine mesh reaches only 7.5 us
+before its 45 s computation budget is exceeded (48.6 s between checks).
+Therefore restored contact coverage does not solve the runtime gate. The
+quarter-turn coarse case also gains 5.49 uJ of mechanical energy minus
+external work; contact storage/work has not yet been separated from friction.
+Neither useful-duration performance nor passivity is qualified.
+
+Ten-step solver-cost diagnostics vary solver/cone and numerical tolerances;
+none establishes the required speedup (roughly 0.14-0.22 s per ten steps).
+These cost probes ran alongside the full regression, so they are diagnostic,
+not clean hardware benchmarks. No changed setting was adopted. Full regression
+passes 1,067 tests with unchanged inputs and exact IDs (324.3 s).
+
+Next experimental route: build upstream commit
+`297f5fc6592e89fc41960251e88b6cf94fd7573e` (development 3.13.0), whose source
+contains the position-implicit `discrete` integrator absent from release 3.12.0.
+The build and Python environment are isolated under `.experimental` and
+`.venv-contact-dev`; the accepted runtime and pinned release are untouched.
+Successful compilation alone will not qualify this integrator or its damping.

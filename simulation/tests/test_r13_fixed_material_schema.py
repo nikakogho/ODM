@@ -5,6 +5,23 @@ from simulation.src.odm_sim import r13_fixed_material_engine as m
 
 
 class FixedMaterialSchemaTests(unittest.TestCase):
+    def test_contact_chunks_own_every_edge_once_without_extra_mass(self):
+        c=m.Cable(tuple((i*.01,0.,0.) for i in range(100)),(.01,)*99,(0.,)*100)
+        root=m.document(c,1e-7,contact=True,contact_chunk_edges=16)
+        edges=[]
+        for flex in root.findall('.//flex'):
+            bodies=flex.attrib['body'].split(); ids=list(map(int,flex.attrib['element'].split()))
+            edges.extend((bodies[a],bodies[b]) for a,b in zip(ids[::2],ids[1::2]))
+            self.assertLessEqual(len(ids)//2,16)
+            self.assertEqual(flex.find('contact').attrib['contype'],'2')
+            self.assertEqual(flex.find('contact').attrib['conaffinity'],'1')
+        self.assertEqual(edges,[(f'cable_node_{i}',f'cable_node_{i+1}') for i in range(99)])
+        self.assertEqual(len(root.findall('.//inertial')),100)
+        self.assertEqual(len(root.findall('./tendon/spatial')),99)
+        self.assertAlmostEqual(sum(float(x.attrib['mass']) for x in root.findall('.//inertial')),sum(c.masses))
+        for size in (0,-1,True,1.5):
+            with self.assertRaises(m.EnergyError): m.document(c,1e-7,contact_chunk_edges=size)
+
     def fixture(self): return m.Cable(((0.,0.,0.),(.1,0.,0.),(.3,0.,0.)),(.1,.2),(0.,0.,.1))
 
     def test_lumped_mass_is_owned_once_for_nonuniform_mesh(self):

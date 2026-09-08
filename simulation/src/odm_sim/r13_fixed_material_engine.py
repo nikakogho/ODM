@@ -43,12 +43,14 @@ class Cable:
 def numbers(values): return ' '.join(format(float(x),'.17g') for x in values)
 
 
-def document(cable,dt,gravity=(0.,0.,0.),*,contact=False,friction=.2):
+def document(cable,dt,gravity=(0.,0.,0.),*,contact=False,friction=.2,contact_chunk_edges=None):
     finite(dt,'engine timestep',positive=True)
     if len(gravity)!=3: raise EnergyError('gravity needs three coordinates')
     for value in gravity: finite(value,'gravity')
     finite(friction,'contact friction',nonnegative=True)
     if type(contact) is not bool: raise EnergyError('contact flag must be boolean')
+    if contact_chunk_edges is not None and (type(contact_chunk_edges) is not int or contact_chunk_edges<1):
+        raise EnergyError('contact chunk size must be a positive integer')
     root=ET.Element('mujoco',model='R13 fixed-material experimental cable')
     option=ET.SubElement(root,'option',timestep=format(dt,'.17g'),gravity=numbers(gravity),integrator='RK4',cone='elliptic',solver='Newton',tolerance='1e-12',iterations='100')
     ET.SubElement(option,'flag',autoreset='disable',energy='enable')
@@ -69,10 +71,19 @@ def document(cable,dt,gravity=(0.,0.,0.),*,contact=False,friction=.2):
         tendon=ET.SubElement(tendons,'spatial',name=f'cable_edge_{i}',stiffness=format(cable.ea/length,'.17g'),springlength=numbers((0.,length)),damping='0')
         for j in (i,i+1): ET.SubElement(tendon,'site',site=f'cable_site_{j}')
     if contact:
-        flex=ET.SubElement(ET.SubElement(root,'deformable'),'flex',name='cable_contact',dim='1',body=' '.join(bodies),vertex=numbers(vertices),
-                           element=' '.join(str(x) for i in range(len(cable.points)-1) for x in (i,i+1)),radius=format(cable.radius,'.17g'))
-        ET.SubElement(flex,'edge',stiffness='0',damping='0')
-        ET.SubElement(flex,'contact',condim='1' if friction==0 else '3',selfcollide='none',friction=numbers((friction,0.,0.)),solref='.0001 1',solimp='.9 .95 .001')
+        deformable=ET.SubElement(root,'deformable')
+        size=contact_chunk_edges or len(cable.reference_lengths)
+        for start in range(0,len(cable.reference_lengths),size):
+            stop=min(start+size,len(cable.reference_lengths)); count=stop-start
+            # Each edge belongs to exactly one contact flex. Shared boundary
+            # vertices reference existing bodies: no new mass or tendon.
+            name='cable_contact' if start==0 else f'cable_contact_{start}'
+            flex=ET.SubElement(deformable,'flex',name=name,dim='1',body=' '.join(bodies[start:stop+1]),vertex=numbers(vertices[3*start:3*(stop+1)]),
+                               element=' '.join(str(x) for i in range(count) for x in (i,i+1)),radius=format(cable.radius,'.17g'))
+            ET.SubElement(flex,'edge',stiffness='0',damping='0')
+            # All cable-cable contact is disabled in this bounded prototype,
+            # including between chunks; environment geoms retain type 1.
+            ET.SubElement(flex,'contact',contype='2',conaffinity='1',condim='1' if friction==0 else '3',selfcollide='none',friction=numbers((friction,0.,0.)),solref='.0001 1',solimp='.9 .95 .001')
     return root
 
 

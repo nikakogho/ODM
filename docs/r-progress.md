@@ -60,3 +60,15 @@ tests and exact pre-change stiff trajectories. A separate
 [fixed-material compiled-engine experiment](r13-fixed-material-engine.md)
 passes axial modal and 3D free-cable prerequisites, but its soft-contact sweep
 has an explicit failed region. It is not a replacement runtime or an R13 seal.
+
+The optional contact investigation confirms and removes a 50-contact-per-pair
+representation cap using disjoint edge patches with shared physical nodes.
+Four schema tests and nine independent partition cases pass; the latter
+recover all 384 six-turn contacts without duplicate mass/elasticity/contact
+edges. Holding/slide probes and original failed capstan trajectories are
+retained. Fine multi-turn runtime and contact passivity remain failed/open;
+R13 is not complete and R14 onward are not being skipped.
+
+Full source-bound regression after the contact partition: **1,067 tests pass**,
+exact test-ID coverage and unchanged inputs, 324.3 s. Evidence:
+`simulation/results/r13-contact-partition-full/regression.json`.
