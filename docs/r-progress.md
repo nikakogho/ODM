@@ -16,4 +16,5 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R08 | Complete (component scope) | [R08](r08.md): finite electrical stores, passive fault paths, expected overvoltage failure; 818 full tests |
 | R09 | Complete (component scope) | [R09](r09.md): nonlinear slack ALE, dynamic connector pickup, failed coarse peak gate resolved at 128/256 cells; 63 focused tests |
 | R10 | Complete (bounded component scope) | [R10](r10.md): planar sag/contact and conservative remap; 51 focused tests; abrupt-boundary energy uncertainty explicitly remains for R12/R13 |
-| R11–R33 | Pending | Proceed in order after passing predecessor gates |
+| R11 | Complete (bounded component scope) | [R11](r11.md): 3D guide/bending and moving-guide work, torsion port, self-contact domain guard; 60 focused tests and exact R10 replay |
+| R12–R33 | Pending | Proceed in order after passing predecessor gates |

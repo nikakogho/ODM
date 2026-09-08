@@ -39,8 +39,8 @@ def contact(dt):
     return {'dt':dt,'peak_contact':peak,'energy_error':maximum,'heat':state.heat,'snapshots':snapshots,'trace':trace}
 
 
-def main():
-    out=ROOT/'results/r10'; out.mkdir(parents=True,exist_ok=True)
+def main(out=None):
+    out=out or ROOT/'results/r10'; out.mkdir(parents=True,exist_ok=True)
     moving=[transport(n) for n in (8,16,32,64)]; contacts=[contact(dt) for dt in (.0001,.00005,.000025)]
     abrupt=[transport(n,True) for n in (32,64,128,256)]
     abrupt_changes=[abs(b['energy_discrepancy']-a['energy_discrepancy']) for a,b in zip(abrupt,abrupt[1:])]
