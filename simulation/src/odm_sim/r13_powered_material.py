@@ -76,6 +76,7 @@ class Command:
     mode: str = 'pwm'
     dump_release: float | None = None
     localization_probe: bool = False
+    inventory_probe: bool = False
     def __post_init__(self):
         finite(self.duty,'powered PWM duty')
         if not -1<=self.duty<=1: raise EnergyError('powered duty outside range')
@@ -85,6 +86,7 @@ class Command:
         if self.mode=='diode' and abs(self.duty)!=1: raise EnergyError('passive diode duty must select a rail')
         if self.dump_release is not None: finite(self.dump_release,'dump release',positive=True)
         if type(self.localization_probe) is not bool: raise EnergyError('invalid localization probe flag')
+        if type(self.inventory_probe) is not bool: raise EnergyError('invalid inventory probe flag')
 
 
 ELECTRICAL_FIELDS=('current','bus','ocv','motor_heat','esc_heat','battery_heat','dump_heat','snubber_heat')
@@ -162,7 +164,7 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_s
         links=list(model.dry_links); links[model.limiter_link]=replace(links[model.limiter_link],static_capacity=0.,kinetic_capacity=0.)
         effective=replace(model,dry_links=tuple(links),limiter_link=None)
     try:
-        row=mechanical.evaluate(effective,state,{'torques':torques},selected,known_zero,exclude)
+        row=mechanical.evaluate(effective,state,{'torques':torques},selected,known_zero,exclude,_inventory_probe=command.inventory_probe)
     except mechanical.Transition as failure:
         # Identify an actual limiter overload before the generic contact engine
         # starts a second nested event search. Other contact transitions retain
@@ -170,7 +172,7 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_s
         if (failure.reason=='capacity_or_normal_limit' and model.limiter_link is not None and
                 not state.limiter_tripped and not command.localization_probe and selected is not None):
             zeros=tuple(k for k,mode in enumerate(selected) if mode==0)
-            candidate=mechanical.evaluate(effective,state,{'torques':torques},None,zeros)
+            candidate=mechanical.evaluate(effective,state,{'torques':torques},None,zeros,_inventory_probe=command.inventory_probe)
             if candidate['modes'][model.contact.order+1+model.limiter_link] in (-1,1): raise LimiterBoundary() from failure
         raise
     if model.limiter_link is not None and not state.limiter_tripped and not command.localization_probe:
@@ -242,7 +244,7 @@ def project(model,state,indices): return mechanical.project(model,state,indices)
 def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,_localization_probe=False):
     c=model.circuit
     finite(dt,'powered timestep',positive=True)
-    if isinstance(inputs,Command) and inputs.localization_probe and not _localization_probe: raise EnergyError('localization probe is not a public accepted trajectory')
+    if isinstance(inputs,Command) and (inputs.localization_probe or inputs.inventory_probe) and not _localization_probe: raise EnergyError('localization probe is not a public accepted trajectory')
     frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
     thermal_times=[capacity/conductance for capacity,conductance in ((model.gear.motor_capacity,model.gear.motor_conductance),(model.gear.gear_capacity,model.gear.gear_conductance)) if conductance>0]
     electrical_time=min(c.inductance/(motor_resistance(model,state)+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)

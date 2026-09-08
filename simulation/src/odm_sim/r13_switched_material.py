@@ -42,9 +42,9 @@ def validate(model,state):
         previous=event['time']
 
 
-def command(model,controls,branches,probe=False):
+def command(model,controls,branches,probe=False,inventory_probe=False):
     return base.Command(branches.duty,controls.contactor,branches.dump,branches.motor_mode,
-                        None if controls.force_dump else model.dump_release_voltage,probe)
+                        None if controls.force_dump else model.dump_release_voltage,probe,inventory_probe)
 
 
 def update(state,branches,reason,start):
@@ -62,32 +62,32 @@ def evaluate(model,state,controls=topology.Controls()):
     return base.evaluate(model,state,command(model,controls,state.branches))
 
 
-def step(model,state,dt,controls=topology.Controls(),event_tolerance=1e-10):
+def step(model,state,dt,controls=topology.Controls(),event_tolerance=1e-10,*,_inventory_probe=False):
     validate(model,state); finite(dt,'switched interval',positive=True); finite(event_tolerance,'switch event tolerance',positive=True)
     if not isinstance(controls,topology.Controls): raise EnergyError('controls must be constant explicit topology controls within an interval')
     selected=topology.resolve(model.circuit,state.electrical,state.rotor_speeds[0],controls,state.branches,model.dump_release_voltage)
     if selected!=state.branches: state=update(state,selected,'command_or_initial',state.material.time)
     # Initial mismatch/overload opens at the current time, without an impulse.
     if model.limiter_link is not None and not state.limiter_tripped:
-        try: base.evaluate(model,state,command(model,controls,state.branches))
+        try: base.evaluate(model,state,command(model,controls,state.branches,inventory_probe=_inventory_probe))
         except base.LimiterBoundary:
             state=replace(state,limiter_tripped=True,limiter_trip_bracket=(state.material.time,state.material.time))
     end=state.material.time+dt
     for _ in range(64):
         remaining=end-state.material.time
         if remaining<=0: validate(model,state); return state
-        fixed=command(model,controls,state.branches)
-        try: return base.step(model,state,remaining,fixed,event_tolerance)
+        fixed=command(model,controls,state.branches,inventory_probe=_inventory_probe)
+        try: return base.step(model,state,remaining,fixed,event_tolerance,_localization_probe=_inventory_probe)
         except (base.TopologyBoundary,base.LimiterBoundary) as failure:
             low=0.; high=remaining; last=failure
             for _ in range(60):
                 if high-low<=min(event_tolerance,dt*1e-5): break
                 middle=(low+high)/2
-                try: base.step(model,state,middle,fixed,event_tolerance); low=middle
+                try: base.step(model,state,middle,fixed,event_tolerance,_localization_probe=_inventory_probe); low=middle
                 except (base.TopologyBoundary,base.LimiterBoundary) as found: high=middle; last=found
             # Smooth extension to the upper bracket selects the post-event side.
             # All stores are retained; only diode extinction projects tiny I.
-            advanced=base.step(model,state,high,command(model,controls,state.branches,True),event_tolerance,_localization_probe=True)
+            advanced=base.step(model,state,high,command(model,controls,state.branches,True,_inventory_probe),event_tolerance,_localization_probe=True)
             margins=topology.margins(model.circuit,advanced.electrical,advanced.rotor_speeds[0],controls,state.branches,model.dump_release_voltage)
             primary=None if isinstance(last,base.LimiterBoundary) else last.boundary
             if any(value<0 and name!=primary for name,value in margins.items()):

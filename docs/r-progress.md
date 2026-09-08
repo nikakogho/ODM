@@ -40,3 +40,9 @@ The [coupled guide/inventory impulse](r13-inventory-contact-impulse.md) now
 passes 20 seeded cases, contact refinement and seven campaign gates; full
 regression is 1,044 passing tests. Boundary time localization and unilateral
 holding/release are still the next integration work.
+
+[Finite reserve events](r13-finite-inventory.md) now localize lower-limit impacts,
+hold, rebound and release on the shared clock, with exact restarts and 1,051
+full passing tests. The abrupt upper-limit impact remains explicitly rejected
+by the retained-contact idealization; a finite-duration retrieval-stop solution
+and the other R13 closure gates remain open.

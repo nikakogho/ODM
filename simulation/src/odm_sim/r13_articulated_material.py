@@ -57,7 +57,7 @@ class LowerState:
         if abs(np.linalg.norm(self.quaternion)-1)>1e-10: raise EnergyError('lower-body quaternion must be unit')
 
 
-def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_torque=(0.,0.,0.),rotors=(),speeds=(),torques=(),receiver=None,pads=()):
+def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_torque=(0.,0.,0.),rotors=(),speeds=(),torques=(),receiver=None,pads=(),inventory_mode='free'):
     if model.cable.carrier_mass!=scenario.upper_mass_kg or model.cable.carrier_inertia!=scenario.upper_inertia_local_kg_m2:
         raise EnergyError('upper-body mass/base-inertia ownership mismatch')
     if tuple(model.cable.gravity)!=(0.,-scenario.gravity_m_per_s2,0.): raise EnergyError('one common gravity field required')
@@ -80,7 +80,12 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
     gap=np.array(lower.position)+first_arm-np.array(state.q[3:6])-second_arm
     speed=np.array(lower.velocity)+np.cross(lower.omega,first_arm)-np.array(state.v[3:6])-np.cross(state.v[9:12],second_arm)
     joint,target=assembly.ball_joint(len(added['velocity']),n,n+3,3,9,first_arm,second_arm,lower.omega,state.v[9:12],gap,speed,scenario.baumgarte_frequency_rad_per_s,scenario.baumgarte_damping_ratio)
-    result=assembly.solve(added['mass'],added['rhs'],np.vstack((c,joint)),np.r_[raw['constraint_target'],target],added['velocity'])
+    combined=np.vstack((c,joint)); targets=np.r_[raw['constraint_target'],target]
+    if inventory_mode not in ('free','empty','full'): raise EnergyError('invalid assembled inventory mode')
+    if inventory_mode!='free':
+        stop=np.zeros((1,len(added['velocity']))); stop[0,15]=1.
+        combined=np.vstack((combined,stop)); targets=np.r_[targets,0.]
+    result=assembly.solve(added['mass'],added['rhs'],combined,targets,added['velocity'])
     joint_energy=0.
     for angle,k,limit,klimit in zip(relative,scenario.joint_stiffness_local_n_m_per_rad,scenario.joint_limit_local_rad,scenario.joint_limit_stiffness_local_n_m_per_rad):
         joint_energy+=.5*k*angle*angle+.5*klimit*max(0.,abs(angle)-limit)**2
@@ -92,6 +97,7 @@ def assemble(model,state,lower,scenario,force=None,lower_force=(0.,0.,0.),lower_
                   joint_heat_power=loss,joint_gap=float(np.linalg.norm(gap)),joint_speed=float(np.linalg.norm(speed)))
     result['energy']+=support['energy']; result['extra_potential_rate']+=support['potential_rate']
     result['boundary']=support; result['boundary_heat_power']=support['heat_power']
+    result['inventory_held']=inventory_mode!='free'
     return result
 
 
@@ -100,4 +106,5 @@ def evaluate(model,state,lower,scenario,configuration,selected=None,known_zero=(
     result=assembly.traction_from_assembly(model,state,configuration,raw,selected,known_zero,exclude,dry_links)
     result['joint_heat_power']=raw['joint_heat_power']; result['joint_gap']=raw['joint_gap']
     result['boundary_heat_power']=raw['boundary_heat_power']; result['boundary']=raw['boundary']
+    result['inventory_reaction']=float(result['reactions'][-1]) if raw['inventory_held'] else 0.
     return result

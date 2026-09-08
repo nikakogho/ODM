@@ -10,6 +10,7 @@ import sys
 import numpy as np
 from . import r13_articulated_material as physical
 from . import r13_world_hybrid as world_hybrid
+from . import r13_inventory_limits as inventory
 from .r13_hybrid_traction import Transition
 from .stage12a2_energy_ports import EnergyError, finite
 world=physical.world
@@ -25,9 +26,13 @@ class Model:
     dry_links: tuple = ()
     receiver: physical.boundary.ReceiverSpring | None = None
     pads: tuple = ()
+    inventory_limits: inventory.Limits | None = None
     def __post_init__(self):
         if self.receiver is not None and not isinstance(self.receiver,physical.boundary.ReceiverSpring): raise EnergyError('invalid receiver boundary')
         if not isinstance(self.pads,tuple) or any(not isinstance(p,physical.boundary.Pad) for p in self.pads): raise EnergyError('invalid pad boundaries')
+        if self.inventory_limits is not None:
+            if not isinstance(self.inventory_limits,inventory.Limits) or self.inventory_limits.maximum>=min(self.material.storage.capacity,self.material.cable.length):
+                raise EnergyError('inventory reserve stops must stay inside geometric capacity')
         if not isinstance(self.body,physical.Body): object.__setattr__(self,'body',physical.Body.from_scenario(self.body))
         size=chain.coordinate_count(self.material)+6+len(self.rotors)
         if self.contact.order+1+len(self.dry_links)>16: raise EnergyError('too many assembled scalar contacts')
@@ -53,6 +58,7 @@ class State:
     modes: tuple | None = None
     events: tuple = ()
     boundary_heat: float = 0.
+    inventory_mode: str = 'free'
 
 
 def validate(model,state,*,_stage=False):
@@ -61,6 +67,11 @@ def validate(model,state,*,_stage=False):
     for x in (*state.rotor_angles,*state.rotor_speeds,state.friction_heat,state.joint_heat,state.static_work,state.projection_work): finite(x,'assembled hybrid state')
     if state.friction_heat<-1e-12 or state.joint_heat<0: raise EnergyError('negative assembled physical heat')
     finite(state.boundary_heat,'boundary heat',nonnegative=True)
+    if state.inventory_mode not in ('free','empty','full'): raise EnergyError('invalid inventory mode')
+    if state.inventory_mode!='free':
+        if model.inventory_limits is None: raise EnergyError('held inventory lacks configured stop')
+        if abs(state.material.q[16]-model.inventory_limits.value(state.inventory_mode))>1e-8 or abs(state.material.v[15])>1e-8:
+            raise EnergyError('held inventory position/velocity drift')
     if state.modes is not None and (len(state.modes)!=model.contact.order+1+len(model.dry_links) or any(type(x) is not int or x not in (-1,0,1,2) for x in state.modes)):
         raise EnergyError('invalid assembled mode state')
     # A localized contact bracket can straddle an unfinished internal RK state.
@@ -72,17 +83,24 @@ def validate(model,state,*,_stage=False):
     world_hybrid.restart.validate(lm,probe,model.contact,model.contact.order+1+len(model.dry_links))
 
 
-def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_stage=False):
+def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=(),*,_stage=False,_inventory_probe=False):
+    if model.inventory_limits is not None and state.inventory_mode=='free' and not _inventory_probe:
+        side=inventory.crossing(model.inventory_limits,state.material.q[16],state.material.v[15])
+        if side is not None: raise inventory.Crossing(side)
     supplied={} if inputs is None else (inputs(state) if callable(inputs) else inputs)
     if not isinstance(supplied,dict) or set(supplied)-{'force','lower_force','lower_torque','torques'}:
         raise EnergyError('assembled input must contain physical forces and relative torques only')
     supplied={**supplied}; supplied.setdefault('torques',(0.,)*len(model.rotors))
-    return physical.evaluate(model.material,state.material,state.lower,model.body,model.contact,selected,known_zero,exclude,
-                             rotors=model.rotors,speeds=state.rotor_speeds,dry_links=model.dry_links,receiver=model.receiver,pads=model.pads,**supplied)
+    row=physical.evaluate(model.material,state.material,state.lower,model.body,model.contact,selected,known_zero,exclude,
+                             rotors=model.rotors,speeds=state.rotor_speeds,dry_links=model.dry_links,receiver=model.receiver,pads=model.pads,inventory_mode=state.inventory_mode,**supplied)
+    if state.inventory_mode!='free' and not _inventory_probe:
+        direction=1. if state.inventory_mode=='empty' else -1.
+        if direction*row['inventory_reaction'] < -1e-9: raise inventory.Release(state.inventory_mode)
+    return row
 
 
 def accounted(model,state):
-    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads)
+    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads,inventory_mode=state.inventory_mode)
     return raw['energy']+state.friction_heat+state.joint_heat+state.boundary_heat-state.material.work-state.material.constraint_work-state.static_work-state.projection_work
 
 
@@ -136,7 +154,7 @@ def trial(model,state,dt,inputs):
 
 def project(model,state,indices):
     if not indices: return state
-    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads)
+    raw=physical.assemble(model.material,state.material,state.lower,model.body,rotors=model.rotors,speeds=state.rotor_speeds,torques=(0.,)*len(model.rotors),receiver=model.receiver,pads=model.pads,inventory_mode=state.inventory_mode)
     lm,ls,r,_=world.local_view(model.material,state.material)
     local=world_hybrid.hybrid.incidence(lm,np.array(ls.q),model.contact)
     n=len(state.material.v); j=np.zeros((len(raw['velocity']),local.shape[1])); j[:n]=world.velocity_transform(model.material,r).T@local
@@ -189,12 +207,13 @@ BODY_FIELDS=('lower_mass_kg','upper_mass_kg','lower_inertia_local_kg_m2','upper_
 
 def configuration(model):
     return {'material':asdict(model.material),'body':{k:getattr(model.body,k) for k in BODY_FIELDS},'contact':asdict(model.contact),'rotors':[asdict(r) for r in model.rotors],'dry_links':[asdict(x) for x in model.dry_links],
-            'receiver':None if model.receiver is None else asdict(model.receiver),'pads':[asdict(p) for p in model.pads]}
+            'receiver':None if model.receiver is None else asdict(model.receiver),'pads':[asdict(p) for p in model.pads],
+            'inventory_limits':None if model.inventory_limits is None else asdict(model.inventory_limits)}
 
 
 def sources():
     result=world_hybrid.sources()
-    for name in ('r13_articulated_hybrid.py','r13_articulated_material.py','r13_common_assembly.py','r13_support_boundary.py'):
+    for name in ('r13_articulated_hybrid.py','r13_articulated_material.py','r13_common_assembly.py','r13_support_boundary.py','r13_inventory_limits.py'):
         result['files'][name]=hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
     return result
 
