@@ -85,6 +85,11 @@ Evidence: `simulation/results/r13a/full-verification/regression.json`.
   now passes a finite brake-stop campaign with six localized mode changes and
   exact full-state restart. A [full-inertia inventory impulse](r13-inventory-impact.md)
   is verified separately; boundary localization/holding remain to be joined.
+  [Dry drivetrain contacts](r13-dry-links.md) and the
+  [common-stage powered join](r13-powered-material.md) now evolve with the
+  material state. [Localized electrical switching](r13-switched-material.md)
+  covers passive diode, BMS and dump events in short provisional references;
+  the mechanical disconnecting-limiter latch and supported seal remain open.
 - **R13.e — supported-runtime seal:** import the actual supported geometry
   and complete state, run legacy-off equivalence, boundary restarts, nominal
   and fault refinements, uncertainty budgets and performance checks. Only

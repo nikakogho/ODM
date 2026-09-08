@@ -15,6 +15,14 @@ from . import r07_motor_gear as gear
 from .stage12a2_energy_ports import EnergyError, finite
 
 
+class TopologyBoundary(EnergyError):
+    def __init__(self,boundary):
+        self.boundary=boundary
+        super().__init__({'bms_discharge':'BMS topology discharge','bms_charge':'BMS topology charge',
+                          'dump_engage':'dump topology engagement','dump_release':'dump topology release',
+                          'diode_zero':'diode current zero','diode_conduction':'diode conduction'}[boundary]+' requires localization')
+
+
 @dataclass(frozen=True)
 class Model(mechanical.Model):
     circuit: circuit.Circuit = field(default_factory=circuit.Circuit)
@@ -42,12 +50,17 @@ class Command:
     battery_connected: bool = True
     dump: bool = False
     mode: str = 'pwm'
+    dump_release: float | None = None
+    localization_probe: bool = False
     def __post_init__(self):
         finite(self.duty,'powered PWM duty')
         if not -1<=self.duty<=1: raise EnergyError('powered duty outside range')
         if type(self.battery_connected) is not bool or type(self.dump) is not bool: raise EnergyError('powered switches must be boolean')
-        if self.mode not in ('pwm','snubber'): raise EnergyError('topology not implemented in fixed-topology reference')
-        if self.mode=='snubber' and self.duty!=0: raise EnergyError('isolated motor cannot receive PWM')
+        if self.mode not in ('pwm','snubber','diode','open'): raise EnergyError('topology not implemented in fixed-topology reference')
+        if self.mode in ('snubber','open') and self.duty!=0: raise EnergyError('isolated/open motor cannot receive PWM')
+        if self.mode=='diode' and abs(self.duty)!=1: raise EnergyError('passive diode duty must select a rail')
+        if self.dump_release is not None: finite(self.dump_release,'dump release',positive=True)
+        if type(self.localization_probe) is not bool: raise EnergyError('invalid localization probe flag')
 
 
 ELECTRICAL_FIELDS=('current','bus','ocv','motor_heat','esc_heat','battery_heat','dump_heat','snubber_heat')
@@ -76,18 +89,26 @@ def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
     c=model.circuit; e=state.electrical; w=state.rotor_speeds[0]; contact=mesh(model,state)
     connected=command.battery_connected and not e.bms_open
     ib=(e.ocv-e.bus)/c.battery_resistance if connected else 0.
-    if ib>c.discharge_limit or ib < -c.charge_limit: raise EnergyError('BMS topology event requires localization')
-    if not command.dump and e.bus>=c.dump_voltage: raise EnergyError('dump topology event requires localization')
-    duty=command.duty; resistance=c.motor_resistance+(c.esc_resistance if command.mode=='pwm' else c.snubber_resistance)
+    if command.dump_release is not None and command.dump_release>=c.dump_voltage: raise EnergyError('invalid dump hysteresis')
+    if command.mode=='open' and e.current!=0: raise EnergyError('open branch cannot delete inductive current')
+    if not command.localization_probe:
+        if ib>c.discharge_limit: raise TopologyBoundary('bms_discharge')
+        if ib < -c.charge_limit: raise TopologyBoundary('bms_charge')
+        if not command.dump and e.bus>=c.dump_voltage: raise TopologyBoundary('dump_engage')
+        if command.dump and command.dump_release is not None and e.bus<command.dump_release: raise TopologyBoundary('dump_release')
+        if command.mode=='diode' and command.duty*e.current>0: raise TopologyBoundary('diode_zero')
+        if command.mode=='open' and abs(c.kt*w)>e.bus: raise TopologyBoundary('diode_conduction')
+    duty=command.duty; conducting=command.mode in ('pwm','diode')
+    resistance=c.motor_resistance+(c.esc_resistance if conducting else c.snubber_resistance)
     motor_torque=c.kt*e.current-c.viscous*w
     torques=(motor_torque-contact['torque']/model.gear.ratio,contact['torque'],0.)
     row=mechanical.evaluate(model,state,{'torques':torques},selected,known_zero,exclude)
     internal_power=float(np.dot(torques,state.rotor_speeds))
-    rates=np.array(((duty*e.bus-resistance*e.current-c.kt*w)/c.inductance,
+    rates=np.array(((duty*e.bus-resistance*e.current-c.kt*w)/c.inductance if command.mode!='open' else 0.,
                     (ib-duty*e.current-(e.bus/c.dump_resistance if command.dump else 0.))/c.bus_capacity,
                     -ib/c.chemical_capacity,
                     c.motor_resistance*e.current**2+c.viscous*w*w,
-                    c.esc_resistance*e.current**2 if command.mode=='pwm' else 0.,
+                    c.esc_resistance*e.current**2 if conducting else 0.,
                     c.battery_resistance*ib*ib,e.bus**2/c.dump_resistance if command.dump else 0.,
                     c.snubber_resistance*e.current**2 if command.mode=='snubber' else 0.))
     electric_rate=c.inductance*e.current*rates[0]+c.bus_capacity*e.bus*rates[1]+c.chemical_capacity*e.ocv*rates[2]
@@ -133,9 +154,10 @@ def trial(model,state,dt,inputs):
 def project(model,state,indices): return mechanical.project(model,state,indices)
 
 
-def step(model,state,dt,inputs=None,event_tolerance=1e-10):
+def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,_localization_probe=False):
     c=model.circuit
     finite(dt,'powered timestep',positive=True)
+    if isinstance(inputs,Command) and inputs.localization_probe and not _localization_probe: raise EnergyError('localization probe is not a public accepted trajectory')
     frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
     if dt>min(c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)/10 or dt*frequency>.05:
         raise EnergyError('unresolved powered electrical/gear timescale')

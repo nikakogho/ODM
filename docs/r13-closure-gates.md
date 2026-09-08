@@ -3,6 +3,12 @@
 These are substeps of R13, not new R numbers and not passed checkpoints.
 The user-requested endpoint remains R33.
 
+Progress within these still-open gates: the common articulated assembly now
+evolves through contact events; dry drivetrain links, the electrical/gear join
+and localized electrical switching are implemented in short soft-material
+references. This does not close the realistic-stiffness, finite-end, multi-turn,
+disconnecting-limiter or supported-runtime acceptance requirements below.
+
 | Substep | Required implementation | Evidence needed before acceptance |
 |---|---|---|
 | D1: common inertia assembly | Expose unprojected material force balance; solve body joint, storage constraints and traction pressure together | Recover standalone material and old articulated-body limits; joint/contact force and power residuals; arbitrary orientation and rotor axes |
