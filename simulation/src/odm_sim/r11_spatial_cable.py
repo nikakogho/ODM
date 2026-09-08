@@ -5,6 +5,7 @@ this component's domain. Self-contact is detected and rejected, not simulated
 as transparent crossings. Torsion has a separate verified port model.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 import numpy as np
 from . import r10_planar_cable as base
@@ -23,8 +24,11 @@ class Guide:
     damping: float = 2.
     friction: float = .1
     slip_regularization: float = .01
+    quadrature_order: int = 0
 
     def __post_init__(self):
+        if type(self.quadrature_order) is not int or self.quadrature_order not in (0,2,4,8,16):
+            raise EnergyError('guide quadrature order must be 0, 2, 4, 8 or 16')
         for vec in (self.center,self.axis,self.velocity,self.angular_velocity):
             if len(vec)!=3: raise EnergyError('guide requires spatial vectors')
             for x in vec: finite(x,'guide vector')
@@ -39,6 +43,33 @@ class Guide:
             u=omega/speed; angle=speed*time
             axis=axis*math.cos(angle)+np.cross(u,axis)*math.sin(angle)+u*(u@axis)*(1-math.cos(angle))
         return center,axis
+
+
+@lru_cache(maxsize=4)
+def gauss(order):
+    return np.polynomial.legendre.leggauss(order)
+
+
+def contact_samples(guide,radial_start,radial_edge,effective_radius):
+    """Reference-length quadrature on the actual penetrating segment interval.
+
+    Order zero preserves the historical closest-point lumped approximation.
+    """
+    a=float(radial_edge@radial_edge); b=2*float(radial_start@radial_edge)
+    if guide.quadrature_order==0:
+        return ((max(0.,min(1.,-b/(2*a))) if a>1e-24 else .5,1.),)
+    c=float(radial_start@radial_start)-effective_radius**2
+    if a<=1e-24:
+        if c>=0: return ()
+        lo,hi=0.,1.
+    else:
+        discriminant=b*b-4*a*c
+        if discriminant<=0: return ()
+        root=math.sqrt(discriminant)
+        lo=max(0.,(-b-root)/(2*a)); hi=min(1.,(-b+root)/(2*a))
+        if hi<=lo: return ()
+    nodes,weights=gauss(guide.quadrature_order)
+    return tuple((float((lo+hi)/2+x*(hi-lo)/2),float(w*(hi-lo)/2)) for x,w in zip(nodes,weights))
 
 
 def segment_distance(a,b,c,d):
@@ -99,25 +130,24 @@ class Model(base.Model):
             for j in range(n):
                 edge=edges[j]; start=p[j]-center
                 radial_start=start-axis*(start@axis); radial_edge=edge-axis*(edge@axis)
-                denominator=float(radial_edge@radial_edge)
-                t=max(0.,min(1.,-float(radial_start@radial_edge)/denominator)) if denominator>1e-24 else .5
-                point=p[j]+t*edge; radial=point-center-axis*((point-center)@axis); radius=float(np.linalg.norm(radial))
-                penetration=guide.radius+self.diameter/2-radius
-                if penetration<=0: continue
-                if abs(float((point-center)@axis))>=guide.half_length: raise EnergyError('guide rim/end contact outside lateral-surface model')
-                if radius<1e-12: raise EnergyError('undefined guide-axis contact normal')
-                surface=np.asarray(guide.velocity)+np.cross(np.asarray(guide.angular_velocity),point-center)
-                normal=radial/radius; speed=(1-t)*v[j]+t*v[j+1]-surface; vn=float(speed@normal)
-                spring=guide.stiffness*penetration; load=max(0.,spring-guide.damping*vn)
-                tangent_speed=speed-vn*normal
-                friction=-guide.friction*load*tangent_speed/math.sqrt(float(tangent_speed@tangent_speed)+guide.slip_regularization**2)
-                contact=h*(load*normal+friction)
-                external[j]+=(1-t)*contact; external[j+1]+=t*contact
-                resultant-=contact; moment-=np.cross(point-center,contact); work+=float(contact@surface)
-                stored=.5*h*guide.stiffness*penetration**2
-                nodal_energy[j]+=(1-t)*stored; nodal_energy[j+1]+=t*stored
-                loss+=h*((load-spring)*(-vn)-float(friction@tangent_speed))
-                limit=min(limit,.1*math.sqrt(self.rho/guide.stiffness),.1*self.rho/(guide.damping+guide.friction*load/guide.slip_regularization+1e-30))
+                for t,weight in contact_samples(guide,radial_start,radial_edge,guide.radius+self.diameter/2):
+                    point=p[j]+t*edge; radial=point-center-axis*((point-center)@axis); radius=float(np.linalg.norm(radial))
+                    penetration=guide.radius+self.diameter/2-radius
+                    if penetration<=0: continue
+                    if abs(float((point-center)@axis))>=guide.half_length: raise EnergyError('guide rim/end contact outside lateral-surface model')
+                    if radius<1e-12: raise EnergyError('undefined guide-axis contact normal')
+                    surface=np.asarray(guide.velocity)+np.cross(np.asarray(guide.angular_velocity),point-center)
+                    normal=radial/radius; speed=(1-t)*v[j]+t*v[j+1]-surface; vn=float(speed@normal)
+                    spring=guide.stiffness*penetration; load=max(0.,spring-guide.damping*vn)
+                    tangent_speed=speed-vn*normal
+                    friction=-guide.friction*load*tangent_speed/math.sqrt(float(tangent_speed@tangent_speed)+guide.slip_regularization**2)
+                    measure=h*weight; contact=measure*(load*normal+friction)
+                    external[j]+=(1-t)*contact; external[j+1]+=t*contact
+                    resultant-=contact; moment-=np.cross(point-center,contact); work+=float(contact@surface)
+                    stored=.5*measure*guide.stiffness*penetration**2
+                    nodal_energy[j]+=(1-t)*stored; nodal_energy[j+1]+=t*stored
+                    loss+=measure*((load-spring)*(-vn)-float(friction@tangent_speed))
+                    limit=min(limit,.1*math.sqrt(self.rho/guide.stiffness),.1*self.rho/(guide.damping+guide.friction*load/guide.slip_regularization+1e-30))
             wrenches.append({'force_on_guide':tuple(map(float,resultant)),'moment_on_guide':tuple(map(float,moment))})
         force+=external
         measure=np.full(n+1,h); measure[[0,-1]]/=2

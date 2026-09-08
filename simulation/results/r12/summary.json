@@ -1,0 +1,123 @@
+{
+  "checkpoint": "R12",
+  "passed": true,
+  "gates": {
+    "stiff_linear_semigroup": true,
+    "stiff_linear_energy": true,
+    "guide_peak_mesh_refines": true,
+    "guide_peak_time_resolved": true,
+    "guide_energy_budget": true
+  },
+  "linear": [
+    {
+      "cells": 16,
+      "setup_seconds": 0.001299499999731779,
+      "100_steps_seconds": 0.004412100010085851,
+      "midpoint_100_steps_seconds": 0.008177400042768568,
+      "semigroup_error": 1.1444790503755548e-10,
+      "energy_error": 8.881784197001252e-16,
+      "midpoint_velocity_error": 0.001573157615584323,
+      "admissibility": {
+        "admissible": true,
+        "minimum_cable_extension_bound": 0.0005949061132286356,
+        "minimum_termination_force_bound": 951.783163781611,
+        "maximum_termination_force_bound": 952.9787409866818,
+        "dynamic_energy": 9.374999999999999e-08
+      }
+    },
+    {
+      "cells": 32,
+      "setup_seconds": 0.03637809999054298,
+      "100_steps_seconds": 0.005181299988180399,
+      "midpoint_100_steps_seconds": 0.010679699946194887,
+      "semigroup_error": 2.7276084277501333e-10,
+      "energy_error": 1.7763568394002505e-15,
+      "midpoint_velocity_error": 0.0016976008758909627,
+      "admissibility": {
+        "admissible": true,
+        "minimum_cable_extension_bound": 0.0002973806154719618,
+        "minimum_termination_force_bound": 951.7831548680342,
+        "maximum_termination_force_bound": 952.9787499002587,
+        "dynamic_energy": 9.375000000000002e-08
+      }
+    },
+    {
+      "cells": 64,
+      "setup_seconds": 0.1517013999982737,
+      "100_steps_seconds": 0.008395300013944507,
+      "midpoint_100_steps_seconds": 0.021171099971979856,
+      "semigroup_error": 5.920178305918178e-10,
+      "energy_error": 1.7763568394002505e-15,
+      "midpoint_velocity_error": 0.0017574443639785105,
+      "admissibility": {
+        "admissible": true,
+        "minimum_cable_extension_bound": 0.00014863963881803257,
+        "minimum_termination_force_bound": 951.7831498658925,
+        "maximum_termination_force_bound": 952.9787549024004,
+        "dynamic_energy": 9.375000000000002e-08
+      }
+    }
+  ],
+  "mesh": [
+    {
+      "cells": 16,
+      "dt": 5e-06,
+      "duration": 0.002,
+      "seconds": 6.823956599982921,
+      "peak_guide_force": 0.3006903804760078,
+      "energy_error": 1.5265566588595902e-16,
+      "midpoint": [
+        1.0255395072071713e-07,
+        0.05980004608809008,
+        9.996650623766938e-05
+      ]
+    },
+    {
+      "cells": 32,
+      "dt": 5e-06,
+      "duration": 0.002,
+      "seconds": 7.556493500014767,
+      "peak_guide_force": 0.29734036742208686,
+      "energy_error": 1.942890293094024e-16,
+      "midpoint": [
+        1.0463218858557234e-07,
+        0.05980004650232847,
+        9.99658804237724e-05
+      ]
+    },
+    {
+      "cells": 64,
+      "dt": 5e-06,
+      "duration": 0.002,
+      "seconds": 16.468659900012426,
+      "peak_guide_force": 0.2955788834694896,
+      "energy_error": 8.326672684688674e-17,
+      "midpoint": [
+        1.0516601282781207e-07,
+        0.05980004660696953,
+        9.996572029083767e-05
+      ]
+    }
+  ],
+  "temporal": {
+    "cells": 64,
+    "dt": 2.5e-06,
+    "duration": 0.002,
+    "seconds": 35.3240753999562,
+    "peak_guide_force": 0.29557888346953404,
+    "energy_error": 6.938893903907228e-17,
+    "midpoint": [
+      1.0516601283573731e-07,
+      0.059800046606969595,
+      9.996572029083667e-05
+    ]
+  },
+  "last_relative_peak_change": 0.0059594377376390355,
+  "sources": {
+    "scripts\\run_r12.py": "b144af461c1874a2902add31350ac5d4bc60cfaf623746bd186a4322dcb8b025",
+    "src\\odm_sim\\r12_linear_block.py": "0a943f45d7bcd545eefc0bfb7b5cc58509a4985843b3ca2d57d455fdd1f0454c",
+    "src\\odm_sim\\r12_contact_events.py": "36a716ea0e31bd791a8bc013084d08dc14d6f51611e15982e9371a2dbcbc2201",
+    "src\\odm_sim\\r11_spatial_cable.py": "d713fd9cfac811ba3a158c30fa15b90b9d1324c168994fce2da1ce1098006121",
+    "src\\odm_sim\\r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146"
+  }
+}
