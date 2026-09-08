@@ -1,0 +1,175 @@
+"""Common-stage electrical/gear/articulated material reference, fixed topology.
+
+Switching thresholds are explicit guards until the topology-event layer is
+joined. No implicit power-loss behavior or limiter latch is claimed here.
+"""
+from dataclasses import dataclass, field, replace, asdict
+import hashlib
+from pathlib import Path
+import sys
+import numpy as np
+from . import r13_articulated_hybrid as mechanical
+from . import r13_electrical_port as electrical
+from . import r08_circuit as circuit
+from . import r07_motor_gear as gear
+from .stage12a2_energy_ports import EnergyError, finite
+
+
+@dataclass(frozen=True)
+class Model(mechanical.Model):
+    circuit: circuit.Circuit = field(default_factory=circuit.Circuit)
+    gear: gear.Model = field(default_factory=gear.Model)
+    def __post_init__(self):
+        super().__post_init__()
+        if len(self.rotors)!=3: raise EnergyError('powered material requires motor, gear output and intermediate rotors')
+        if self.rotors[0].inertia!=self.circuit.inertia or self.rotors[0].inertia!=self.gear.motor_inertia or self.rotors[1].inertia!=self.gear.output_inertia:
+            raise EnergyError('powered rotor inertia metadata disagree')
+        if self.circuit.motor_resistance!=self.gear.resistance or self.circuit.viscous!=self.gear.motor_viscous:
+            raise EnergyError('powered motor constitutive metadata disagree')
+        if np.linalg.norm(np.array(self.rotors[0].axis_local)-self.rotors[1].axis_local)>1e-12:
+            raise EnergyError('parallel-axis gearbox reference requires aligned axes')
+
+
+@dataclass(frozen=True)
+class State(mechanical.State):
+    electrical: electrical.State = field(default_factory=electrical.State)
+    gear_heat: float = 0.
+
+
+@dataclass(frozen=True)
+class Command:
+    duty: float = 0.
+    battery_connected: bool = True
+    dump: bool = False
+    mode: str = 'pwm'
+    def __post_init__(self):
+        finite(self.duty,'powered PWM duty')
+        if not -1<=self.duty<=1: raise EnergyError('powered duty outside range')
+        if type(self.battery_connected) is not bool or type(self.dump) is not bool: raise EnergyError('powered switches must be boolean')
+        if self.mode not in ('pwm','snubber'): raise EnergyError('topology not implemented in fixed-topology reference')
+        if self.mode=='snubber' and self.duty!=0: raise EnergyError('isolated motor cannot receive PWM')
+
+
+ELECTRICAL_FIELDS=('current','bus','ocv','motor_heat','esc_heat','battery_heat','dump_heat','snubber_heat')
+
+
+def validate(model,state):
+    mechanical.validate(model,state)
+    if state.electrical.time!=state.material.time: raise EnergyError('powered states do not share one clock')
+    if type(state.electrical.bms_open) is not bool: raise EnergyError('invalid BMS latch')
+    for key in ELECTRICAL_FIELDS: finite(getattr(state.electrical,key),key,nonnegative=key.endswith('heat'))
+    finite(state.gear_heat,'gear heat',nonnegative=True)
+    c=model.circuit; e=state.electrical
+    if not 0<e.bus<c.maximum_bus_voltage or not c.empty_voltage<=e.ocv<=c.full_voltage:
+        raise EnergyError('powered physical voltage boundary')
+
+
+def mesh(model,state):
+    return gear.mesh(model.gear,state.rotor_angles[0]/model.gear.ratio-state.rotor_angles[1],
+                     state.rotor_speeds[0]/model.gear.ratio-state.rotor_speeds[1])
+
+
+def evaluate(model,state,inputs=None,selected=None,known_zero=(),exclude=()):
+    validate(model,state)
+    command=Command() if inputs is None else (inputs(state) if callable(inputs) else inputs)
+    if not isinstance(command,Command): raise EnergyError('powered input must be an explicit Command')
+    c=model.circuit; e=state.electrical; w=state.rotor_speeds[0]; contact=mesh(model,state)
+    connected=command.battery_connected and not e.bms_open
+    ib=(e.ocv-e.bus)/c.battery_resistance if connected else 0.
+    if ib>c.discharge_limit or ib < -c.charge_limit: raise EnergyError('BMS topology event requires localization')
+    if not command.dump and e.bus>=c.dump_voltage: raise EnergyError('dump topology event requires localization')
+    duty=command.duty; resistance=c.motor_resistance+(c.esc_resistance if command.mode=='pwm' else c.snubber_resistance)
+    motor_torque=c.kt*e.current-c.viscous*w
+    torques=(motor_torque-contact['torque']/model.gear.ratio,contact['torque'],0.)
+    row=mechanical.evaluate(model,state,{'torques':torques},selected,known_zero,exclude)
+    internal_power=float(np.dot(torques,state.rotor_speeds))
+    rates=np.array(((duty*e.bus-resistance*e.current-c.kt*w)/c.inductance,
+                    (ib-duty*e.current-(e.bus/c.dump_resistance if command.dump else 0.))/c.bus_capacity,
+                    -ib/c.chemical_capacity,
+                    c.motor_resistance*e.current**2+c.viscous*w*w,
+                    c.esc_resistance*e.current**2 if command.mode=='pwm' else 0.,
+                    c.battery_resistance*ib*ib,e.bus**2/c.dump_resistance if command.dump else 0.,
+                    c.snubber_resistance*e.current**2 if command.mode=='snubber' else 0.))
+    electric_rate=c.inductance*e.current*rates[0]+c.bus_capacity*e.bus*rates[1]+c.chemical_capacity*e.ocv*rates[2]
+    gear_rate=contact['torque']*(state.rotor_speeds[0]/model.gear.ratio-state.rotor_speeds[1])-contact['loss']
+    row.update(mechanical_energy_rate=row['energy_rate'],energy_rate=row['energy_rate']+electric_rate+gear_rate,
+               energy=row['energy']+electrical.energy(c,e)+contact['energy'],
+               external_power=row['external_power']-internal_power,electrical_rates=rates,gear_heat_power=contact['loss'],
+               electrical_heat_power=float(sum(rates[3:])),internal_mechanical_port_power=internal_power,
+               battery_current=ib,mesh=contact)
+    return row
+
+
+def accounted(model,state):
+    return mechanical.accounted(model,state)+electrical.energy(model.circuit,state.electrical)+electrical.heat(state.electrical)+mesh(model,state)['energy']+state.gear_heat
+
+
+def packed(state):
+    return np.r_[mechanical.packed(state),[getattr(state.electrical,k) for k in ELECTRICAL_FIELDS],state.gear_heat]
+
+
+def unpacked(model,template,z,time):
+    state=mechanical.unpacked(model,template,z[:-9],time)
+    electric=replace(template.electrical,time=time,**dict(zip(ELECTRICAL_FIELDS,map(float,z[-9:-1]))))
+    return replace(state,electrical=electric,gear_heat=float(z[-1]))
+
+
+def trial(model,state,dt,inputs):
+    y=packed(state); nv=len(state.material.v); world=mechanical.world
+    def rhs(z,f):
+        current=unpacked(model,state,z,state.material.time+f*dt)
+        row=evaluate(model,current,inputs,selected=state.modes); a=row['acceleration']
+        qdot=np.r_[current.material.v[:9],world.body.quat_derivative_world(current.material.q[9:13],current.material.v[9:12]),current.material.v[12:]]
+        lower_qdot=(*current.lower.velocity,*world.body.quat_derivative_world(current.lower.quaternion,current.lower.omega))
+        return np.r_[qdot,a[:nv],lower_qdot,a[nv:nv+6],current.rotor_speeds,a[nv+6:],
+                     row['external_power'],row['constraint_power'],row['friction_power_loss'],row['joint_heat_power'],row['static_power'],
+                     row['electrical_rates'],row['gear_heat_power']]
+    k1=rhs(y,0); k2=rhs(y+dt*k1/2,.5); k3=rhs(y+dt*k2/2,.5); k4=rhs(y+dt*k3,1)
+    result=unpacked(model,state,y+dt*(k1+2*k2+2*k3+k4)/6,state.material.time+dt)
+    evaluate(model,result,inputs,selected=state.modes)
+    return result
+
+
+def project(model,state,indices): return mechanical.project(model,state,indices)
+
+
+def step(model,state,dt,inputs=None,event_tolerance=1e-10):
+    c=model.circuit
+    finite(dt,'powered timestep',positive=True)
+    frequency=np.sqrt(model.gear.stiffness*(1/(model.gear.ratio**2*model.gear.motor_inertia)+1/model.gear.output_inertia))
+    if dt>min(c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance),c.bus_capacity*c.battery_resistance)/10 or dt*frequency>.05:
+        raise EnergyError('unresolved powered electrical/gear timescale')
+    return mechanical.step(model,state,dt,inputs,event_tolerance,kernel=sys.modules[__name__])
+
+
+def sources():
+    result=mechanical.sources()
+    for name in ('r13_powered_material.py','r13_electrical_port.py','r08_circuit.py','r07_motor_gear.py'):
+        result['files'][name]=hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+    return result
+
+
+def snapshot(model,state):
+    validate(model,state)
+    raw={'version':1,'configuration':mechanical.world_hybrid.restart.digest(asdict(model)),
+         'sources':sources(),'state':asdict(state)}
+    return {**raw,'integrity':mechanical.world_hybrid.restart.digest(raw)}
+
+
+def restore(model,payload):
+    if not isinstance(payload,dict) or set(payload)!={'version','configuration','sources','state','integrity'}: raise EnergyError('invalid powered snapshot envelope')
+    raw={k:v for k,v in payload.items() if k!='integrity'}
+    try: digest=mechanical.world_hybrid.restart.digest(raw)
+    except (TypeError,ValueError) as exc: raise EnergyError('invalid powered snapshot encoding') from exc
+    if payload['version']!=1 or payload['integrity']!=digest or payload['sources']!=sources() or payload['configuration']!=mechanical.world_hybrid.restart.digest(asdict(model)):
+        raise EnergyError('powered snapshot configuration/source/integrity mismatch')
+    try:
+        data=dict(payload['state']); material=dict(data.pop('material')); material['q']=tuple(material['q']); material['v']=tuple(material['v'])
+        lower={k:tuple(v) for k,v in data.pop('lower').items()}; electric=electrical.State(**data.pop('electrical'))
+        for key in ('rotor_angles','rotor_speeds'): data[key]=tuple(data[key])
+        data['modes']=None if data['modes'] is None else tuple(data['modes'])
+        data['events']=tuple({**x,'before':tuple(x['before']),'after':tuple(x['after'])} for x in data['events'])
+        result=State(mechanical.world.State(**material),mechanical.physical.LowerState(**lower),electrical=electric,**data)
+        validate(model,result)
+    except (TypeError,ValueError,KeyError) as exc: raise EnergyError('invalid powered snapshot state') from exc
+    return result

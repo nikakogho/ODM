@@ -6,6 +6,7 @@ force solve. This is still separate from the electrical/supported runtime seal.
 from dataclasses import dataclass, replace, asdict
 from pathlib import Path
 import hashlib
+import sys
 import numpy as np
 from . import r13_articulated_material as physical
 from . import r13_world_hybrid as world_hybrid
@@ -119,12 +120,13 @@ def project(model,state,indices):
                    projection_work=state.projection_work+float(.5*v@raw['mass']@v-before))
 
 
-def step(model,state,dt,inputs=None,event_tolerance=1e-10):
-    validate(model,state); finite(dt,'assembled timestep',positive=True); finite(event_tolerance,'assembled event tolerance',positive=True)
+def step(model,state,dt,inputs=None,event_tolerance=1e-10,*,kernel=None):
+    engine=sys.modules[__name__] if kernel is None else kernel
+    engine.validate(model,state); finite(dt,'assembled timestep',positive=True); finite(event_tolerance,'assembled event tolerance',positive=True)
     _,local,_,_=world.local_view(model.material,state.material)
     if dt*np.sqrt(model.material.cable.ea/model.material.cable.density)>.05*chain.minimum_interval(model.material,local.q): raise EnergyError('unresolved assembled material wave timestep')
     zeros=() if state.modes is None else tuple(k for k,mode in enumerate(state.modes) if mode==0)
-    chosen=evaluate(model,state,inputs,known_zero=zeros)['modes']
+    chosen=engine.evaluate(model,state,inputs,known_zero=zeros)['modes']
     if state.modes is not None and chosen!=state.modes:
         event={'time':state.material.time,'bracket_end':state.material.time,'reason':'interval_reselection','before':state.modes,'after':chosen}
         state=replace(state,events=(*state.events,event))
@@ -133,19 +135,19 @@ def step(model,state,dt,inputs=None,event_tolerance=1e-10):
         remaining=end-state.material.time
         if remaining<=0: return state
         try:
-            accepted=trial(model,state,remaining,inputs)
-            return project(model,accepted,tuple(k for k,mode in enumerate(state.modes) if mode==0))
+            accepted=engine.trial(model,state,remaining,inputs)
+            return engine.project(model,accepted,tuple(k for k,mode in enumerate(state.modes) if mode==0))
         except Transition as failure:
             low=0.; high=remaining; accepted=state; last=failure
             for _ in range(60):
                 if high-low<=min(event_tolerance,dt*1e-5): break
                 middle=(low+high)/2
-                try: accepted=trial(model,state,middle,inputs); low=middle
+                try: accepted=engine.trial(model,state,middle,inputs); low=middle
                 except Transition as found: high=middle; last=found
             old=state.modes; zeros=set(k for k,mode in enumerate(old) if mode==0)
             if last.reason=='zero_slip': zeros.update(last.indices)
-            accepted=project(model,accepted,tuple(sorted(zeros)))
-            chosen=evaluate(model,accepted,inputs,known_zero=tuple(sorted(zeros)),exclude=(old,) if last.reason!='zero_slip' else ())['modes']
+            accepted=engine.project(model,accepted,tuple(sorted(zeros)))
+            chosen=engine.evaluate(model,accepted,inputs,known_zero=tuple(sorted(zeros)),exclude=(old,) if last.reason!='zero_slip' else ())['modes']
             if chosen==old and low<=event_tolerance: raise EnergyError('unresolved zero-time assembled contact transition')
             event={'time':accepted.material.time,'bracket_end':state.material.time+high,'reason':last.reason,'before':old,'after':chosen}
             state=replace(accepted,modes=chosen,events=(*state.events,event))
