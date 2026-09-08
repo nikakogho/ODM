@@ -1,6 +1,7 @@
 """Source/configuration/runtime-bound restart of the hybrid traction reference."""
 from dataclasses import asdict
 import hashlib
+import importlib.metadata
 import json
 from pathlib import Path
 import numpy as np
@@ -9,7 +10,7 @@ from . import r13_hybrid_traction as hybrid
 from .stage12a2_energy_ports import finite, EnergyError
 
 FILES=('r13_hybrid_restart.py','r13_hybrid_traction.py','r13_coulomb_traction.py','r13_coulomb_modes.py','r13_static_traction.py',
-       'r13_sliding_traction.py','r13_storage_chain.py','r13_spatial_ale.py','r13_wound_geometry.py','r13_arc_material.py','r13_taut_quadrature.py','r13_hermite_span.py','stage12a2_energy_ports.py')
+       'r13_sliding_traction.py','r13_storage_chain.py','r13_spatial_ale.py','r13_wound_geometry.py','r13_arc_material.py','r13_taut_quadrature.py','r13_hermite_span.py','r13_compiled_hermite.py','stage12a2_energy_ports.py')
 
 
 def digest(value): return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
@@ -17,7 +18,11 @@ def digest(value): return hashlib.sha256(json.dumps(value,sort_keys=True,separat
 
 def sources():
     root=Path(__file__).parent
-    return {'files':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in FILES},'numpy':np.__version__,'scipy':scipy.__version__}
+    versions={}
+    for name in ('numba','llvmlite'):
+        try: versions[name]=importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError: versions[name]=None
+    return {'files':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in FILES},'numpy':np.__version__,'scipy':scipy.__version__,**versions}
 
 
 def validate(model,state,configuration,contact_count=None):

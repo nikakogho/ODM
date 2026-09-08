@@ -27,6 +27,7 @@ class Model:
     storage_core_inertia: float = .001
     arc_degree: int = 1
     span_cells: int = 1
+    numerical_backend: str = 'reference'
     def __post_init__(self):
         if self.storage.density!=self.cable.density: raise EnergyError('one material density required')
         if len(self.storage_offset)!=3: raise EnergyError('storage mount needs three coordinates')
@@ -34,6 +35,8 @@ class Model:
         finite(self.storage_core_inertia,'storage core inertia',positive=True)
         if type(self.arc_degree) is not int or self.arc_degree not in (1,2,4,8): raise EnergyError('arc degree must be 1, 2, 4 or 8')
         if type(self.span_cells) is not int or self.span_cells not in (1,2,4,8): raise EnergyError('span cells must be 1, 2, 4 or 8')
+        if self.numerical_backend not in ('reference','compiled'): raise EnergyError('unknown material numerical backend')
+        if self.numerical_backend=='compiled' and self.cable.elastic_quadrature!='resolved': raise EnergyError('compiled material requires resolved elastic quadrature')
 
 
 @dataclass(frozen=True)
@@ -190,9 +193,12 @@ def integrals(model,q,*,fast=True,velocity=None):
     potential=0.; g=np.asarray(model.cable.gravity)
     nodes,weights=spatial.quadrature(model.cable.quadrature_order)
     for func,h in ((feed_point,q[12]-q[15]),(active_point,model.cable.length-q[13])):
-        if model.span_cells>1:
+        if model.span_cells>1 or model.numerical_backend=='compiled':
             if model.cable.elastic_quadrature!='resolved': raise EnergyError('distributed spans require resolved taut quadrature')
-            mm,vv=hermite.integrals(*span_data(model,q,'feed' if func is feed_point else 'active',frame),model.cable.density,model.cable.ea,model.cable.gravity,model.cable.quadrature_order,velocity)
+            method=hermite.integrals
+            if model.numerical_backend=='compiled':
+                from .r13_compiled_hermite import integrals as method
+            mm,vv=method(*span_data(model,q,'feed' if func is feed_point else 'active',frame),model.cable.density,model.cable.ea,model.cable.gravity,model.cable.quadrature_order,velocity)
             matrix+=mm; potential+=vv
             continue
         for u,w in zip(nodes,weights):

@@ -1,4 +1,4 @@
-# R13 practical-runtime option: checked, not yet enabled
+# R13 practical-runtime option: initial dependency check
 
 The explicit common-state reference remains too slow for useful-duration
 realistic-stiffness campaigns. Preserving the reference while compiling its
@@ -27,3 +27,8 @@ Before adoption:
 
 A speedup does not justify coarsening a failed contact/mesh/peak-load gate or
 replacing the changing-material system with the ineligible frozen linear block.
+
+Subsequent work installed these pinned wheels and implemented an explicit
+optional backend; see [compiled material integration](r13-compiled-hermite.md)
+for its tests, measured speedup and remaining qualification gates. The account
+above preserves what was and was not done during the initial dry run.
