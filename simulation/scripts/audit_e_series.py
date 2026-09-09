@@ -14,7 +14,14 @@ def accept(row):
     operation={'reached_terminal':row.get('execution_completed') is True,'receivers_retained':s.get('receiver_seated_throughout') is True,
         'wall_retained':s.get('wall_support_lost_during_ascent') is False,'no_support_release':s.get('support_release_occurred') is False,
         'brakes_applied':s.get('holding_brakes_applied_at_terminal') is True}
-    if faults: operation['fault_held']=s.get('terminal_state')=='I2_2C_FAULT_BRAKE_HELD'
+    if faults:
+        operation['fault_held']=s.get('terminal_state')=='I2_2C_FAULT_BRAKE_HELD'
+        operation['no_ground_used']=s.get('ground_used_during_ascent') is False
+        # Inherited supported-ascent scenario bound, not a new safety claim.
+        descent=s.get('fault_descent_m')
+        operation['fault_descent_within_015m']=type(descent) in (float,int) and math.isfinite(descent) and 0<=descent<=.15
+        speed=s.get('final_com_speed_m_per_s')
+        operation['terminal_speed_within_005m_s']=type(speed) in (float,int) and math.isfinite(speed) and 0<=speed<=.05
     else:
         operation['command_completed']=s.get('completed') is True
         for key,limit in [('final_rise_error_m',.004),('maximum_height_overshoot_m',.061)]:

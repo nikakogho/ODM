@@ -2,6 +2,14 @@ import unittest
 from simulation.scripts.audit_e_series import accept,compare,wave_screen,distributed_dynamic_stiffness
 
 class AuditTests(unittest.TestCase):
+    def test_brake_held_does_not_excuse_excessive_descent(self):
+        r=dict(name='fault',fault_requested='power_loss',execution_completed=True,numerical_gates={'energy':True},
+            summary=dict(terminal_state='I2_2C_FAULT_BRAKE_HELD',receiver_seated_throughout=True,wall_support_lost_during_ascent=False,
+                         support_release_occurred=False,holding_brakes_applied_at_terminal=True,ground_used_during_ascent=False,
+                         fault_descent_m=.226,final_com_speed_m_per_s=0.))
+        self.assertFalse(accept(r)['accepted'])
+        r['summary']['fault_descent_m']=.15; self.assertTrue(accept(r)['accepted'])
+
     def test_empty_or_failed_execution_not_accepted(self):
         self.assertFalse(accept(dict(name='empty'))['accepted'])
     def test_false_numeric_gate_rejects(self):
