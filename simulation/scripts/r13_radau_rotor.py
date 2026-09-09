@@ -41,7 +41,7 @@ class Model:
     def rhs(self,time,y,torque):
         x,v,omega=self.unpack(y); n=x.size
         f=g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[0]
-        contact=friction.evaluate(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
+        contact=friction.values(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
         derivative=np.r_[v.ravel(),((f+contact[0])/self.mass[:,None]).ravel(),omega,(torque(time)+contact[1])/self.inertia,contact[2],torque(time)*omega]
         for node in self.pinned:
             derivative[3*node:3*node+3]=0.; derivative[n+3*node:n+3*node+3]=0.
@@ -64,7 +64,7 @@ class Model:
         x,v,omega=self.unpack(y)
         return sum(g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[1:3])+.5*np.sum(self.mass[:,None]*v*v)+.5*self.inertia*omega**2
 
-    def step(self,y,start,duration,torque,rtol=1e-7,deadline=None):
+    def step(self,y,start,duration,torque,rtol=1e-7,deadline=None,banded=False):
         n=3*len(self.mass)
         if not np.isfinite(start) or not np.isfinite(duration) or duration<=0 or not 3e-14<=rtol<.1: raise ValueError('invalid interval or tolerance')
         if y.shape!=(2*n+4,) or np.any(~np.isfinite(y)) or any(np.any(y[n+3*i:n+3*i+3]!=0) for i in self.pinned): raise ValueError('invalid state or fixed-node velocity')
@@ -72,7 +72,11 @@ class Model:
         def fun(t,state):
             if deadline is not None and time.perf_counter()>deadline: raise RuntimeError('Radau case wall-time budget exceeded')
             return self.rhs(t,state,torque)
-        solution=solve_ivp(fun,(start,start+duration),y,method='Radau',
+        method='Radau'
+        if banded:
+            from simulation.scripts.r13_bordered_radau import BorderedRadau
+            method=BorderedRadau
+        solution=solve_ivp(fun,(start,start+duration),y,method=method,
                            jac=lambda t,state:self.jac(t,state,torque),rtol=rtol,atol=atol,max_step=duration)
         if not solution.success: raise RuntimeError(solution.message)
         return solution.y[:,-1].copy(),solution

@@ -5,6 +5,22 @@ from simulation.scripts import r13_penalty_jacobian_probe as g
 
 
 @njit(cache=False)
+def values(x,v,omega,rest,stiffness,radius,mu,epsilon):
+    force=np.zeros_like(x); torque=0.; heat=0.; identity=np.eye(3)
+    R=np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,0.]])
+    for i in range(len(rest)):
+        w,n,_,_,N,_=g.geometry(x[i],x[i+1],rest[i],stiffness,radius)
+        if N<=0: continue
+        p=w[0]*x[i]+w[1]*x[i+1]; arm=g.mv(R,p)
+        relative=w[0]*v[i]+w[1]*v[i+1]-omega*arm
+        P=identity-g.outer(n,n); tangent=g.mv(P,relative)
+        speed=np.sqrt(g.dot(tangent,tangent)+epsilon**2)
+        f=-mu*N*tangent/speed; torque-=g.dot(arm,f); heat-=g.dot(f,tangent)
+        for a in range(2): force[i+a]+=w[a]*f
+    return force,torque,heat
+
+
+@njit(cache=False)
 def evaluate(x,v,omega,rest,stiffness,radius,mu,epsilon):
     size=x.size; force=np.zeros_like(x); torque=0.; heat=0.
     bx=np.zeros((11,size)); bv=np.zeros((11,size)); column=np.zeros(size)
