@@ -15,9 +15,10 @@ The common prepared fixture SHA-256 is
 | `r1303-narrow-band-256` | Same endpoint equations, 1e-10 approximate-Jacobian boundary band | 256 at 1.25/0.625 us | Full-pulse/replay qualification in progress; both retained single-step failures recover at unchanged root tolerance |
 | `r1303-quasi-finer-128` | Same endpoint equations, midpoint-Hessian correction matrix with exact-matrix fallback | 128 at 0.3125/0.15625 us | In progress |
 | `r1303-quasi-finer-256` | Same accelerated correction method | 256 at 1.25/0.3125/0.15625 us | In progress; 1.25 us is an explicit whole-trajectory equivalence case |
-| `r1303-midpoint-pulse-128` | Different midpoint time integration with guarded endpoint fallback | 128 at 5/2.5 us | First case completes and replays; second is replaying |
+| `r1303-midpoint-pulse-128` | Different midpoint time integration with guarded endpoint fallback | 128 at 5/2.5 us | Complete with exact replays, rejected at 3.43% displacement and 86.55% velocity difference; see [rejection report](r13-03-midpoint-rejection.md) |
 | `r1303-midpoint-pulse-256` | Same midpoint time integration | 256 at 5/2.5 us | First case is replaying; not yet accepted |
-| `r1303-midpoint-finer-128` | Same midpoint time integration | 128 at 1.25/0.625 us | In progress |
+| `r1303-midpoint-finer-128` | Same midpoint time integration | 128 at 1.25/0.625 us | Deliberately interrupted; incomplete, not acceptance evidence |
+| `r1303-quasi-tight-root-128` | Endpoint equations with the same 12-iteration quasi-Newton candidate | 128 at 0.15625 us, root 1e-10 m/s | Prospective tight-root comparison in progress; does not assume the candidate window passes |
 
 ## Source separation
 
