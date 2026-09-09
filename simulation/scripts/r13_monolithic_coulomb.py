@@ -108,7 +108,7 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
     if solver=='dense': solution=root(evaluate,guess,method='hybr',options={'xtol':1e-10,'maxfev':max_calls})
     else:
         from simulation.scripts.r13_monolithic_jacobian import solve
-        solution=solve(evaluate,guess,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned)
+        solution=solve(evaluate,guess,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned,inverse,model.mu)
     residual,new,velocity,spin,impulses,conservative,cable_impulse,heat=evaluate(solution.x,True)
     certificate=float(np.max(abs(residual)))
     if not np.isfinite(certificate) or certificate>tolerance: raise RuntimeError(f'Monolithic root residual {certificate:g} m/s; {solution.message}')

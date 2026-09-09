@@ -21,6 +21,8 @@ class MonolithicJacobianTests(unittest.TestCase):
                     return evaluate_state(a,x,v,model.rest,model.mass,inverse,model.inertia,model.ea,model.stiffness,
                                           model.radius,model.mu,model.external_forces,pinned,rho,dt,.1,w)[0]
                 J=jacobian(fun,z,x,dt,model.rest,model.radius,model.stiffness,model.inertia,rho,pinned=pinned).toarray()
+                analytic=jacobian(fun,z,x,dt,model.rest,model.radius,model.stiffness,model.inertia,rho,pinned=pinned,inverse=inverse,mu=model.mu).toarray()
+                np.testing.assert_allclose(analytic,J,rtol=2e-5,atol=2e-7)
                 dense=np.zeros_like(J)
                 for column in range(len(z)):
                     h=1e-7*(1+abs(z[column])); plus=z.copy(); minus=z.copy(); plus[column]+=h; minus[column]-=h
@@ -60,6 +62,14 @@ class MonolithicJacobianTests(unittest.TestCase):
             full=geometry.geometry(a,b,.03,1e6,1.); values=contact_values(a,b,.03,1e6,1.)
             np.testing.assert_array_equal(values[0],full[0]); np.testing.assert_array_equal(values[1],full[1])
             self.assertEqual(values[2],full[4])
+
+    def test_zero_contact_disk_has_zero_velocity_derivative(self):
+        from simulation.scripts.r13_monolithic_jacobian import impulse_derivatives
+        model,x,v=monolithic.MonolithicCoulombTests().fixture(); n=x.size
+        z=np.zeros(2*n+4); rho=np.ones(len(x)); pinned=np.ones(len(x),dtype=bool)
+        matrices,weights,column=impulse_derivatives(z,x,.01,model.rest,model.radius,model.stiffness,0.,rho,pinned)
+        np.testing.assert_array_equal(matrices,np.tile(np.eye(3),(len(x),1,1)))
+        np.testing.assert_array_equal(column[:2*n],0.)
 
 
 if __name__=='__main__': unittest.main()

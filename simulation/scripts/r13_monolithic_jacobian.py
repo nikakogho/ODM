@@ -47,19 +47,51 @@ def rotor_row(z,x,dt,rest,radius,stiffness,inertia,rho,pinned):
     return row
 
 
-def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pinned=None):
+@njit(cache=False)
+def impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,pinned):
+    count=len(x); n=3*count; velocity=z[:n].reshape(count,3).copy()
+    for i in range(count):
+        if pinned[i]: velocity[i]=0.
+    new=x+dt*velocity; spin=z[2*n+1]/radius; q=z[n:2*n].reshape(count,3)
+    matrices=np.zeros((count,3,3)); weights=np.zeros((count,2)); column=np.zeros(2*n+4)
+    for i in range(count-1):
+        w,normal,_,_,pressure,_=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        weights[i]=w; point=w[0]*new[i]+w[1]*new[i+1]; arm=np.array([-point[1],point[0],0.])
+        relative=w[0]*velocity[i]+w[1]*velocity[i+1]-spin*arm
+        P=np.eye(3)-np.outer(normal,normal); proposed=P@(q[i]-relative)
+        length=np.sqrt(np.dot(proposed,proposed)); bound=mu*pressure*dt/rho[i]
+        if bound<=0: D=np.zeros((3,3))
+        elif length>bound:
+            unit=proposed/length; D=(bound/length)*(P-np.outer(unit,unit))
+        else: D=P
+        matrices[i]=np.eye(3)-D; column[n+3*i:n+3*(i+1)]=-D@arm/radius
+    matrices[-1]=np.eye(3); column[2*n+1]=1.
+    return matrices,weights,column
+
+
+def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pinned=None,inverse=None,mu=None):
     count=len(x); n=3*count; rows,cols,groups=structure(count); data=np.zeros(len(rows))
     steps=relative_step*(1+abs(z)); node=np.arange(2*n)//3%count
     colors=(np.arange(2*n)//n)*9+(np.arange(2*n)%3)*3+node%3
-    for group in range(18):
+    analytic=inverse is not None and mu is not None
+    for group in range(9 if analytic else 18):
         selected=np.flatnonzero(colors==group)
         if not len(selected): continue
         plus=z.copy(); minus=z.copy(); plus[selected]+=steps[selected]; minus[selected]-=steps[selected]
         difference=fun(plus)-fun(minus); mask=groups==group
         data[mask]=difference[rows[mask]]/(2*steps[cols[mask]])
-    omega=2*n+1; plus=z.copy(); minus=z.copy(); plus[omega]+=steps[omega]; minus[omega]-=steps[omega]
-    column=(fun(plus)-fun(minus))/(2*steps[omega])
     mask=np.zeros(count,dtype=np.bool_) if pinned is None else pinned
+    omega=2*n+1
+    if analytic:
+        matrices,weights,column=impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,mask)
+        selected=np.flatnonzero(cols>=n); edge=(cols[selected]-n)//3; component=cols[selected]%3; target=rows[selected]
+        contact=target>=n
+        data[selected[contact]]=matrices[edge[contact],(target[contact]-n)%3,component[contact]]
+        momentum=~contact; node=target[momentum]//3; e=edge[momentum]
+        data[selected[momentum]]=-inverse[node]*weights[e,node-e]*rho[e]*(target[momentum]%3==component[momentum])
+    else:
+        plus=z.copy(); minus=z.copy(); plus[omega]+=steps[omega]; minus[omega]-=steps[omega]
+        column=(fun(plus)-fun(minus))/(2*steps[omega])
     global_row=rotor_row(z,x,dt,rest,radius,stiffness,inertia,rho,mask)
     rr=np.r_[rows,np.arange(2*n),np.full(2*n,omega),np.arange(2*n,2*n+4)]
     cc=np.r_[cols,np.full(2*n,omega),np.arange(2*n),np.arange(2*n,2*n+4)]
@@ -68,12 +100,12 @@ def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pin
     return result
 
 
-def solve(fun,initial,x,dt,rest,radius,stiffness,inertia,rho,tolerance,pinned=None):
+def solve(fun,initial,x,dt,rest,radius,stiffness,inertia,rho,tolerance,pinned=None,inverse=None,mu=None):
     z=initial.copy(); residual=fun(z)
     for iteration in range(60):
         if np.max(abs(residual))<=tolerance:
             return SimpleNamespace(x=z,message='Certified monolithic Newton root',iterations=iteration)
-        J=jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,pinned=pinned)
+        J=jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,pinned=pinned,inverse=inverse,mu=mu)
         try: correction=Factor(J).solve(-residual)
         except (np.linalg.LinAlgError,ValueError):
             # Minimum-norm Newton correction for redundant reaction directions.
