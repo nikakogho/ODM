@@ -40,3 +40,18 @@ The main-branch evidence/import/diagnostic integration regression in
 zero failures/errors/skips and no changed source files, in 490.065 seconds.
 Experimental solver branches have separate scoped tests and are not silently
 included in this count. No R13 or later checkpoint completion is asserted.
+
+## Unsplit dry contact added as an experiment
+
+The endpoint-Coulomb reference now has a completed 32-mesh 10 ms pulse and
+exact midpoint replay, with numerical kinetic loss kept separate from friction
+work. Its 5 us attempt initially hit a 300 s budget. The fixed-coordinate
+roundoff failure and duplicate test-discovery failure are both retained.
+[Detailed method, results and boundaries](r13-monolithic-endpoint-reference.md).
+
+After including the experimental solver and its tests on main, the full suite
+passes **1,179 tests**, with exact test-ID coverage, zero failures/errors/skips
+and no source changes, in 596.568 seconds. Evidence:
+`simulation/results/r13-monolithic-main-full/regression.json`.
+This regression includes experimental code without enabling it in the
+supported-body runtime. R13 and R14–R33 remain open.

@@ -1,6 +1,9 @@
 # Candidate next numerical method: monolithic dry-friction step
 
-Status: derived implementation proposal, not implemented or accepted. It is
+Historical proposal; the bare midpoint variant below was rejected. The later
+endpoint prototype is implemented experimentally: see
+[current reference status](r13-monolithic-endpoint-reference.md). Neither is
+an accepted supported runtime. The original proposal follows. It is
 distinct from the old split conservative/Coulomb update, whose refinement
 results failed. The immediate running comparisons remain the priority.
 
