@@ -119,3 +119,16 @@ Four focused tests check this separation (`r1304-radau-pair-focused-v2`).
 
 R13.04c/d remain open. The 1233-test full candidate regression predates these
 Radau changes; it is not the final regression for the selected solver.
+
+The completed two-stage 0.625 us, 2 ms prefix comparison now bounds the
+combined matrix implementation changes over a trajectory. Final displacement
+differs by 9.0081e-15 m and velocity by 2.3873e-9 m/s (relative 3.4436e-7).
+Observable-history relative differences are below 6e-10. Both runs replay
+exactly internally, but cross-implementation states are not bitwise identical.
+Evidence: `r1304-radau2-compact-prefix-equivalence`, commit `13daa14`.
+
+Timing terminology matters: the probe's `first_step_elapsed_s` includes the
+first integration step and its remaining compilation, but excludes imports
+and earlier fixture/model initialization. It is not complete cold-process
+latency. Final R13.04 runtime reporting must measure whole-process wall time
+separately, and retain concurrent-host-load limitations.
