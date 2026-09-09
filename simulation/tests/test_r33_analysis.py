@@ -1,5 +1,6 @@
 import json
 import unittest
+from dataclasses import replace
 from simulation.src.odm_sim.r33_analysis import discrepancy,local_identifiability
 from simulation.src.odm_sim.measurement_record import parse_record
 
@@ -24,6 +25,8 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(self.compare(clock_standard_uncertainty=.1)['status'],'INCONCLUSIVE')
     def test_configuration_mismatch(self):
         with self.assertRaises(ValueError): self.compare(configuration_sha256='b'*64)
+    def test_forged_metadata_rejected(self):
+        with self.assertRaises(ValueError): self.compare(replace(record(),origin='measured'))
     def test_extrapolation_rejected(self):
         with self.assertRaises(ValueError): discrepancy(record(),'position',[.1,2.],[0.,2.],configuration_sha256='a'*64,absolute_tolerance=.1,relative_tolerance=0.,reference_scale=1.,numerical_bound=0.)
     def test_nonfinite_negative_boolean_rejected(self):

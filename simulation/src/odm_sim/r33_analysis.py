@@ -1,7 +1,7 @@
 """Diagnostic comparison and local identifiability; not physical qualification."""
 import math
 import numpy as np
-from simulation.src.odm_sim.measurement_record import ImportedRecord, number
+from simulation.src.odm_sim.measurement_record import ImportedRecord, number, parse_record
 
 
 def vector(v,name):
@@ -20,6 +20,7 @@ def discrepancy(record,channel,model_times,model_values,*,configuration_sha256,
     acceptance. The stated coverage factor is not a coverage proof.
     """
     if not isinstance(record,ImportedRecord): raise ValueError('Parsed byte-bound record required')
+    if parse_record(record.raw_bytes)!=record: raise ValueError('Record metadata disagrees with retained bytes')
     doc=record.document()
     if doc['configuration_sha256']!=configuration_sha256: raise ValueError('Configuration mismatch')
     if channel not in doc['channels']: raise ValueError('Missing channel')
