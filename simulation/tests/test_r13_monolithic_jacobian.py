@@ -8,6 +8,17 @@ from simulation.tests import test_r13_monolithic_coulomb as monolithic
 
 
 class MonolithicJacobianTests(unittest.TestCase):
+    def test_roundoff_boundary_derivative_predicts_outward_direction(self):
+        from simulation.scripts.r13_monolithic_jacobian import impulse_derivatives
+        model,x,v=monolithic.MonolithicCoulombTests().fixture(); n=x.size; dt=.01
+        rho=np.ones(len(x)); pinned=np.ones(len(x),dtype=bool)
+        _,_,pressure=contact_values(x[0],x[1],model.rest[0],model.stiffness,model.radius)
+        bound=model.mu*pressure*dt; z=np.zeros(2*n+4); z[n+1]=np.nextafter(bound,0.)
+        blocks,_,_,_=impulse_derivatives(z,x,dt,model.rest,model.radius,model.stiffness,model.mu,rho,pinned)
+        # Radially outward at the disk boundary: projected impulse is constant,
+        # so derivative of impulse-minus-projection is the identity in this direction.
+        self.assertAlmostEqual(blocks[0,1,1],1.,places=12)
+
     def test_colored_core_and_global_row_match_individual_columns(self):
         for pinned_nodes in ((),(0,)):
             for impulse_scale in (1e-6,1e-3):

@@ -63,8 +63,11 @@ def impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,pinned):
         length=np.sqrt(np.dot(proposed,proposed)); bound=mu*pressure*dt/rho[i]
         unit=np.zeros(3)
         if bound<=0: full=np.zeros((3,3))
-        elif length>bound:
-            unit=proposed/length; full=(bound/length)*(I-np.outer(unit,unit))
+        elif length>=bound*(1-1e-12):
+            # At floating-point proximity to the nonsmooth boundary use the
+            # exterior limiting generalized derivative. The residual projection
+            # itself remains exact; this is not a friction regularization.
+            unit=proposed/length; full=min(1.,bound/length)*(I-np.outer(unit,unit))
         else: full=I
         D=full@P
         matrices[i]=np.eye(3)-D; column[n+3*i:n+3*(i+1)]=-D@arm/radius
