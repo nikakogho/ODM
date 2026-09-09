@@ -45,3 +45,20 @@ actuator dynamics and sensing; establish actual tooth geometry/material and
 failure limits; include carrier reaction and correct brake/limiter placement;
 then rerun the complete supported-chain fault and endurance gates. Ideal
 feedback and a convenient retention potential cannot substitute for these.
+
+## Higher-load follow-up (not qualified)
+
+The parameterized runner now allows explicit load, flank width, duration,
+load-transfer ramp and timestep inputs. With the steeper 0.005 rad flank,
+`r13-clutch-50Nm-dynamic` transfers 50 Nm in 4 ms. All restarts are exact but
+the fine energy gate fails; peak tooth torque reaches about 699 Nm and the
+ideal actuator saturates at 300 N. Static retention alone did not predict this
+impact load.
+
+`r13-clutch-50Nm-slow-transfer` instead prescribes a 100 ms load ramp and runs
+for 200 ms. Peak tooth torque falls to roughly 169 Nm and the actuator peak to
+207 N. The last two peak values differ by about 0.9%, but the energy discrepancy
+is not monotonically converged (about -157, +106, +8.4 microjoules across the
+three timesteps). No strength, controller or full-chain qualification follows.
+The prescribed load ramp needs an actual load-transfer mechanism in the joined
+model; it cannot be assumed available under arbitrary supported-load conditions.

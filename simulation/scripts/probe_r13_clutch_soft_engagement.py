@@ -1,6 +1,6 @@
 """Explicit ideal-feedback actuator screen, not a selected hardware controller."""
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict,replace
 import hashlib
 import math
 from pathlib import Path
@@ -14,11 +14,17 @@ from simulation.scripts.run_regression import manifest
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); a=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--torque',type=float,default=1.); parser.add_argument('--flank-width',type=float,default=.03)
+    parser.add_argument('--load-ramp',type=float,default=.004)
+    parser.add_argument('--timesteps',type=float,nargs='+',default=[1e-5,5e-6,2.5e-6])
+    parser.add_argument('--duration',type=float,default=.04); a=parser.parse_args()
+    if not np.isfinite(a.torque) or not np.isfinite(a.duration) or a.duration<.04: parser.error('finite torque and duration >= .04 required')
+    if not np.isfinite(a.load_ramp) or a.load_ramp<=0 or any(not np.isfinite(dt) or dt<=0 or dt>a.duration/2 for dt in a.timesteps): parser.error('positive ramp and valid timesteps required')
     if a.output.exists(): raise SystemExit('Refusing to overwrite soft-engagement screen')
-    a.output.mkdir(parents=True); p=m.Parameters(); before=manifest(); rows=[]
-    for dt in (1e-5,5e-6,2.5e-6):
-        duration=.04; count=round(duration/dt); state=m.State(); e0=m.energy(p,state); peaks=np.zeros(3); trace=[]; saved=None; start=time.perf_counter()
+    a.output.mkdir(parents=True); p=replace(m.Parameters(),flank_width_rad=a.flank_width); before=manifest(); rows=[]
+    for dt in a.timesteps:
+        duration=a.duration; count=round(duration/dt); state=m.State(); e0=m.energy(p,state); peaks=np.zeros(3); trace=[]; saved=None; start=time.perf_counter()
         def loads(t,q,v):
             if t<.02:
                 target=.5*p.travel_m*(1-math.cos(math.pi*t/.02)); speed=.5*p.travel_m*math.pi/.02*math.sin(math.pi*t/.02)
@@ -27,7 +33,7 @@ if __name__=='__main__':
             s=target/p.travel_m; feedforward=32*p.latch_barrier_J/p.travel_m*s*(s-1)*(2*s-1)+p.axial_mass_kg*acceleration+p.axial_damping_N_s_per_m*speed
             commanded=feedforward+1e6*(target-q[2])+450.*(speed-v[2])
             axial=max(-300.,min(300.,commanded)) if t<.032 else 0.
-            torque=0. if t<.024 else .5*(1-math.cos(math.pi*min((t-.024)/.004,1.)))
+            torque=0. if t<.024 else a.torque*.5*(1-math.cos(math.pi*min((t-.024)/a.load_ramp,1.)))
             return torque,-torque,axial
         for index in range(count):
             state=m.step(p,state,dt,loads); efforts=loads(state.time_s,state.q,state.v); result=m.evaluate(p,state.q,state.v,efforts)
@@ -46,4 +52,5 @@ if __name__=='__main__':
            'fine_energy_ledger':abs(rows[-1]['energy_closure_J'])<1e-4*max(abs(rows[-1]['final']['external_work_J']),.01)}
     (a.output/'summary.json').write_text(dumps({'rows':rows,'gates':gates,'passed':all(gates.values()),'source_manifest':before,'sources_unchanged':before==manifest(),
         'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'parameters':asdict(p),
-        'scope':'Ideal noiseless axial PD/feedforward, 20 ms closing profile, 300 N force bound, later 1 Nm load, actuator disabled at 32 ms. No actual actuator or safety-controller validation.'}))
+        'load_torque_Nm':a.torque,'load_ramp_s':a.load_ramp,
+        'scope':'Ideal noiseless axial PD/feedforward, 20 ms closing profile, 300 N force bound, declared later torque load, actuator disabled at 32 ms. No actual actuator or safety-controller validation.'}))
