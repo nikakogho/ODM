@@ -60,6 +60,17 @@ def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,extern
     return residual,new,velocity,spin,impulses,conservative,cable_impulse,heat
 
 
+@njit(cache=False)
+def contact_scaling(x,rest,inverse,inertia,stiffness,radius):
+    rho=np.ones(len(x))
+    for i in range(len(x)-1):
+        w,normal,_,_,_,_=geometry.geometry(x[i],x[i+1],rest[i],stiffness,radius)
+        point=w[0]*x[i]+w[1]*x[i+1]
+        mobility=w[0]**2*inverse[i]+w[1]**2*inverse[i+1]+(point[0]**2+point[1]**2)/inertia
+        rho[i]=1/max(mobility,1e-30)
+    return rho
+
+
 def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadline=None,solver='dense'):
     x=np.array(x,dtype=float,copy=True); v=np.array(v,dtype=float,copy=True)
     count=len(model.mass); n=3*count; radius=model.radius
@@ -69,13 +80,9 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
         raise ValueError('Invalid step or nonlinear tolerance')
     if any(np.any(v[i]!=0) for i in model.pinned): raise ValueError('Pinned velocity must be zero')
     if solver not in ('dense','banded'): raise ValueError('Unknown root solver')
-    inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.; rho=np.ones(count)
+    inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.
     pinned=np.zeros(count,dtype=np.bool_); pinned[list(model.pinned)]=True
-    for i in range(count-1):
-        w,normal,*_=geometry.geometry(x[i],x[i+1],model.rest[i],model.stiffness,radius)
-        point=w[0]*x[i]+w[1]*x[i+1]; arm=np.cross([0.,0.,1.],point)
-        mobility=w[0]**2*inverse[i]+w[1]**2*inverse[i+1]+arm@arm/model.inertia
-        rho[i]=1/max(mobility,1e-30)
+    rho=contact_scaling(x,model.rest,inverse,model.inertia,model.stiffness,radius)
     calls=0
     def evaluate(z,details=False):
         nonlocal calls

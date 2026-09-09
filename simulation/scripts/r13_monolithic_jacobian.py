@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import lsmr
+from numba import njit
 from simulation.scripts.r13_bordered_radau import Factor
 from simulation.scripts import r13_penalty_jacobian_probe as g
 
@@ -27,6 +28,25 @@ def structure(count):
     return result
 
 
+@njit(cache=False)
+def rotor_row(z,x,dt,rest,radius,stiffness,inertia,rho,pinned):
+    count=len(x); n=3*count
+    velocity=z[:n].reshape(count,3).copy()
+    for i in range(count):
+        if pinned[i]: velocity[i]=0.
+    new=x+dt*velocity; impulses=z[n:2*n].reshape(count,3)*rho[:,None]
+    row=np.zeros(2*n); R=np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,0.]])
+    for i in range(count-1):
+        w,normal,dweight,_,_,_=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        point=w[0]*new[i]+w[1]*new[i+1]; arm=R@point
+        for b in range(2):
+            if pinned[i+b]: continue
+            dpoint=w[b]*np.eye(3)+np.outer(new[i+1]-new[i],dweight[b])
+            row[3*(i+b):3*(i+b+1)]+=radius/inertia*dt*(R@dpoint).T@impulses[i]
+        row[n+3*i:n+3*(i+1)]=radius/inertia*rho[i]*arm
+    return row
+
+
 def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pinned=None):
     count=len(x); n=3*count; rows,cols,groups=structure(count); data=np.zeros(len(rows))
     steps=relative_step*(1+abs(z)); node=np.arange(2*n)//3%count
@@ -39,18 +59,8 @@ def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pin
         data[mask]=difference[rows[mask]]/(2*steps[cols[mask]])
     omega=2*n+1; plus=z.copy(); minus=z.copy(); plus[omega]+=steps[omega]; minus[omega]-=steps[omega]
     column=(fun(plus)-fun(minus))/(2*steps[omega])
-    velocity=z[:n].reshape(count,3).copy()
-    if pinned is not None: velocity[pinned]=0.
-    new=x+dt*velocity; impulses=z[n:2*n].reshape(count,3)*rho[:,None]
-    global_row=np.zeros(2*n); R=np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,0.]])
-    for i in range(count-1):
-        w,normal,dweight,_,_,_=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
-        point=w[0]*new[i]+w[1]*new[i+1]; arm=R@point
-        for b in range(2):
-            if pinned is not None and pinned[i+b]: continue
-            dpoint=w[b]*np.eye(3)+np.outer(new[i+1]-new[i],dweight[b])
-            global_row[3*(i+b):3*(i+b+1)]+=radius/inertia*dt*(R@dpoint).T@impulses[i]
-        global_row[n+3*i:n+3*(i+1)]=radius/inertia*rho[i]*arm
+    mask=np.zeros(count,dtype=np.bool_) if pinned is None else pinned
+    global_row=rotor_row(z,x,dt,rest,radius,stiffness,inertia,rho,mask)
     rr=np.r_[rows,np.arange(2*n),np.full(2*n,omega),np.arange(2*n,2*n+4)]
     cc=np.r_[cols,np.full(2*n,omega),np.arange(2*n),np.arange(2*n,2*n+4)]
     values=np.r_[data,column[:2*n],global_row,np.ones(4)]
