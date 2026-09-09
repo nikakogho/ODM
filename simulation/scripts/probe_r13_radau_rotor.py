@@ -42,11 +42,14 @@ if __name__=='__main__':
         try: tolerance_cases.append((rtol,AbsoluteTolerances(**values)))
         except ValueError as exc: p.error(str(exc))
     if a.output.exists(): raise SystemExit('Refusing overwrite')
-    fixtures=json.loads(a.fixture.read_text())['rows']
+    fixture_bytes=a.fixture.read_bytes()
+    fixture_hash=hashlib.sha256(fixture_bytes).hexdigest()
+    fixtures=json.loads(fixture_bytes)['rows']
     if a.meshes is not None:
         if not set(a.meshes).issubset({f['mesh'] for f in fixtures}): p.error('Requested mesh is not present in the fixture')
         fixtures=[f for f in fixtures if f['mesh'] in a.meshes]
     a.output.mkdir(parents=True); before=manifest(); rows=[]
+    (a.output/'input-fixture.json').write_bytes(fixture_bytes)
     for fixture in fixtures:
         x=np.array(fixture['positions']); rest=np.array(fixture['reference_lengths']); mass=np.zeros(len(x))
         mass[:-1]+=.5*.015*rest; mass[1:]+=.5*.015*rest; mass[[0,-1]]+=.01
@@ -84,8 +87,9 @@ if __name__=='__main__':
                     if index+1==count//2: saved=y.copy()
                     (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'rtol':rtol,'phase':'forward','completed_macros':index+1,'total_macros':count,'elapsed_s':time.perf_counter()-start}))
                 elapsed=time.perf_counter()-start; resumed=saved
+                restart_start=time.perf_counter()
                 for index in range(count//2,count):
-                    resumed,_=model.step(resumed,index*dt,dt,torque,rtol,banded=a.banded,absolute_tolerances=tolerances,full_newton=a.full_newton)
+                    resumed,_=model.step(resumed,index*dt,dt,torque,rtol,deadline=restart_start+a.case_budget,banded=a.banded,absolute_tolerances=tolerances,full_newton=a.full_newton)
                     (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'rtol':rtol,'phase':'restart','completed_macros':index+1-count//2,'total_macros':count-count//2,'elapsed_s':time.perf_counter()-start}))
                 restart=np.array_equal(y,resumed)
             except Exception as exc: failure=str(exc); elapsed=time.perf_counter()-start
@@ -95,6 +99,7 @@ if __name__=='__main__':
                  'angle':y[2*n],'omega':ww,'trace':trace,'final_positions':xx,'final_velocity':vv,'final_state':y,'statistics':stats,'last_internal_diagnostic':diagnostics}
             rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity','final_state')}),flush=True)
     (a.output/'summary.json').write_text(dumps({'rows':rows,'source_manifest':before,'sources_unchanged':before==manifest(),
-        'fixture_sha256':hashlib.sha256(a.fixture.read_bytes()).hexdigest(),'method':'radau-regularized','banded':a.banded,'full_newton':a.full_newton,
+        'fixture_sha256':fixture_hash,'fixture_unchanged':fixture_bytes==a.fixture.read_bytes(),'input_fixture_snapshot':'input-fixture.json',
+        'case_budget_s_per_phase':a.case_budget,'method':'radau-regularized','banded':a.banded,'full_newton':a.full_newton,
         'physical_parameters':{'inertia_kg_m2':model.inertia,'ea_N':model.ea,'normal_line_stiffness_N_m2':model.stiffness,'radius_m':model.radius,'mu':model.mu,'density_kg_m':.015,'endpoint_mass_kg':.01,'pinned':'both endpoints' if a.tail_force is None else 'first endpoint','tail_force_N':a.tail_force,'external_force_energy':'constant-world-force potential -F dot x'},
         'scope':'Fixed cylinder carrier; exact restart only at declared macro boundaries, no internal-integrator restart claim. Numerical damping is not physical heat; quadrature_J=0 supplies no compensating ledger.'}))

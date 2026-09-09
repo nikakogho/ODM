@@ -15,6 +15,10 @@ class RadauAuditTests(unittest.TestCase):
 
     def test_complete_cartesian_evidence(self): self.assertTrue(audit([self.report()])['passed'])
 
+    def test_changed_fixture_is_not_certified_by_source_guard(self):
+        r=self.report(); r['fixture_unchanged']=False
+        self.assertFalse(audit([r])['gates']['provenance'])
+
     def test_incomplete_or_nonpassive_or_duplicate_time_rejected(self):
         original=self.report()['rows'][0]
         for change in ('failure','restart','time','heat','energy','angle','nan','clock'):

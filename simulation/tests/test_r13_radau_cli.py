@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -29,6 +30,10 @@ class RadauCLITests(unittest.TestCase):
             result=self.command(output,['--fixture',str(fixture),'--meshes','8','--duration','.001','--macro-step','.001','--rtols','1e-6','--case-budget','30'])
             self.assertEqual(result.returncode,0,result.stderr)
             report=json.loads((output/'summary.json').read_text()); self.assertTrue(report['sources_unchanged'])
+            self.assertTrue(report['fixture_unchanged'])
+            self.assertEqual((output/'input-fixture.json').read_bytes(),fixture.read_bytes())
+            self.assertEqual(report['fixture_sha256'],hashlib.sha256(fixture.read_bytes()).hexdigest())
+            self.assertEqual(report['case_budget_s_per_phase'],30)
             self.assertEqual(len(report['rows']),1); row=report['rows'][0]
             self.assertIsNone(row['failure']); self.assertTrue(row['restart_exact'])
             self.assertAlmostEqual(row['trace'][-1]['time'],.001)

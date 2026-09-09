@@ -77,3 +77,15 @@ Fifteen focused tests pass in `r13-radau-audit-focused`. The full source-bound
 regression now passes **1,137 tests**, exact test-ID coverage and no changed
 source files, in 493.1 seconds (`r13-radau-contract-full`). Full-duration contact
 qualification is separate and still pending. No R13 completion is implied.
+
+## Campaign input and restart bounds
+
+The runner now reads fixture bytes once, hashes those exact bytes and retains
+`input-fixture.json` beside its output. It separately reports whether the
+original fixture changed during execution; the audit rejects an explicit
+changed-fixture result. Older results without that field retain their older
+provenance boundary rather than acquiring a retroactive input snapshot.
+The restart replay now has its own wall-time budget, equal to the forward
+budget. This bounds both phases without changing the numerical method or
+acceptance tolerances. Runs already active on an older source revision retain
+the old behavior and are not modified in flight.

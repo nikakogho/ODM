@@ -34,7 +34,8 @@ def audit(reports):
     rows=[r for report in reports for r in report.get('rows',[])]
     signatures=[json.dumps({'fixture':r.get('fixture_sha256'),'parameters':r.get('physical_parameters')},sort_keys=True) for r in reports]
     provenance=bool(reports) and all(r.get('sources_unchanged') is True and bool(r.get('source_manifest')) and isinstance(r.get('source_manifest'),dict)
-        and r.get('method')=='radau-regularized' and bool(r.get('physical_parameters')) and bool(r.get('fixture_sha256')) for r in reports)
+        and r.get('method')=='radau-regularized' and bool(r.get('physical_parameters')) and bool(r.get('fixture_sha256'))
+        and r.get('fixture_unchanged',True) is True for r in reports)
     comparisons=[]
     def tolerance(r): return (r['rtol'],tuple(sorted(r['absolute_tolerances'].items())))
     def identity(r): return (r['mesh'],r['dt'],r['epsilon'],tolerance(r))
