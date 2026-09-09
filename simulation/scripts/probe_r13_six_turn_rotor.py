@@ -38,10 +38,14 @@ if __name__=='__main__':
                             'maximum_displacement_m':float(np.max(np.linalg.norm(x-initial,axis=1))),'heat_J':heat,'shaft_work_J':work,
                             'energy_closure_J':energy+heat-work-initial_energy,'quadrature_J':quadrature,'force_residual_N_equivalent':r,'iterations':it,'calls':calls})
                         if index+1==count//2: saved=(x.copy(),v.copy(),angle,omega,heat,work)
+                        if (index+1)%20==0 or index+1==count:
+                            (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'amplitude_Nm':amplitude,'dt':dt,'phase':'forward','completed_steps':index+1,'total_steps':count,'elapsed_s':time.perf_counter()-start}))
                         if time.perf_counter()-start>a.case_budget: raise RuntimeError('Case time budget exceeded; not a completed result')
                     elapsed=time.perf_counter()-start; xr,vr,ar,wr,hr,workr=saved
                     for index in range(count//2,count):
                         oldangle=ar; result,torque=advance(xr,vr,ar,wr,index); xr,vr,ar,wr,h,*_=result; hr+=h; workr+=torque*(ar-oldangle)
+                        if (index+1)%20==0 or index+1==count:
+                            (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'amplitude_Nm':amplitude,'dt':dt,'phase':'restart','completed_steps':index+1-count//2,'total_steps':count-count//2,'elapsed_s':time.perf_counter()-start}))
                     restart=np.array_equal(x,xr) and np.array_equal(v,vr) and angle==ar and omega==wr and heat==hr and work==workr
                 except Exception as exc: failure=str(exc); elapsed=time.perf_counter()-start
                 row={'mesh':fixture['mesh'],'amplitude_Nm':amplitude,'dt':dt,'duration':a.duration,'elapsed_with_possible_JIT_s':elapsed,

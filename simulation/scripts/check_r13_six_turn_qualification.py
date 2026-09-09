@@ -22,9 +22,12 @@ def metrics(row):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--campaigns',nargs='+',default=['r13-six-turn-rotor-fixed-pins','r13-six-turn-rotor-refinement','r13-six-turn-rotor-128'])
+    p.add_argument('--temporal-mesh',type=int,default=128); p.add_argument('--temporal-dts',type=float,nargs=2,default=[.000125,.0000625])
+    p.add_argument('--spatial-meshes',type=int,nargs=2,default=[64,128]); p.add_argument('--spatial-dt',type=float,default=.0000625); a=p.parse_args()
     if a.output.exists(): raise SystemExit('Refusing to overwrite qualification evidence')
-    names=('r13-six-turn-rotor-fixed-pins','r13-six-turn-rotor-refinement','r13-six-turn-rotor-128')
+    names=a.campaigns
     rows=[]; hashes={}
     for name in names:
         path=ROOT/'simulation/results'/name/'summary.json'
@@ -33,7 +36,7 @@ if __name__=='__main__':
     a.output.mkdir(parents=True)
     complete=all(r['failure'] is None and r['restart_exact'] and abs(r['trace'][-1]['time']-r['duration'])<1e-12 for r in rows)
     comparisons=[]
-    for kind,key1,key2 in (('temporal',(128,.000125),(128,.0000625)),('spatial',(64,.0000625),(128,.0000625))):
+    for kind,key1,key2 in (('temporal',(a.temporal_mesh,a.temporal_dts[0]),(a.temporal_mesh,a.temporal_dts[1])),('spatial',(a.spatial_meshes[0],a.spatial_dt),(a.spatial_meshes[1],a.spatial_dt))):
         first=next(r for r in rows if r['mesh']==key1[0] and r['dt']==key1[1] and r['amplitude_Nm']==5)
         second=next(r for r in rows if r['mesh']==key2[0] and r['dt']==key2[1] and r['amplitude_Nm']==5)
         m1=metrics(first); m2=metrics(second)

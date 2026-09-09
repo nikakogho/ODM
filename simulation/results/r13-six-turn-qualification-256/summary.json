@@ -1,0 +1,69 @@
+{
+  "gates": {
+    "campaign_completion_and_restarts": true,
+    "temporal_one_percent": false,
+    "spatial_one_percent": true,
+    "reversal_symmetry": true,
+    "discrete_energy_identity": true,
+    "quadrature_small_relative_to_work": true,
+    "passive_friction": true
+  },
+  "passed": false,
+  "comparisons": [
+    {
+      "kind": "temporal",
+      "first": [
+        128,
+        6.25e-05
+      ],
+      "second": [
+        128,
+        3.125e-05
+      ],
+      "relative_observable_differences": {
+        "angle": 0.0009971372603452906,
+        "final_spin": 0.033486718988340956,
+        "peak_spin": 0.0010087962076726388,
+        "peak_displacement": 0.01814730861672527,
+        "heat": 0.003440281585674703,
+        "work": 0.0003895505421966845
+      },
+      "passed": false
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        128,
+        6.25e-05
+      ],
+      "second": [
+        256,
+        6.25e-05
+      ],
+      "relative_observable_differences": {
+        "angle": 0.00020581139488814733,
+        "final_spin": 0.0023395092861233074,
+        "peak_spin": 3.7968225723572005e-06,
+        "peak_displacement": 0.000833931769847042,
+        "heat": 9.813124257599637e-05,
+        "work": 8.578244945193911e-05
+      },
+      "passed": true
+    }
+  ],
+  "reversal_errors": [
+    8.993028544068693e-11,
+    3.1236790931643554e-11,
+    4.6266990239018924e-11,
+    1.2065459742416351e-11
+  ],
+  "source_hashes": {
+    "r13-six-turn-rotor-fixed-pins": "d325898204d79ccb65546eb3ef79ce6315a50b5dbbb098b7c5dd2cc0ae6b5b1a",
+    "r13-six-turn-rotor-refinement": "c9e2bbd17e52e304e51f1fb3c3c3795681efe52e852d665841be7325cdebadc5",
+    "r13-six-turn-rotor-128": "0d1da253e64402ffba409bd6d3d43e73571c01b18ecc52938bfc3a7b27fbad33",
+    "r13-six-turn-rotor-time-fine": "a9d03bd99fdb4bda0353c1e62fc011a64026373779c68a4fb878c6c49047c713",
+    "r13-six-turn-rotor-256": "21ba5878ef87921c613f51af28a5c28d6b54913f3e5a497b3688dad7e5c60ab2"
+  },
+  "runner_sha256": "554d732dc8453421e27137cde9dfb0ca619a036d2e9909658d8f8f10ac726b6d",
+  "scope": "Fixed carrier and cylinder axis only; no supported-body or real-data validation."
+}

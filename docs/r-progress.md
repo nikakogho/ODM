@@ -140,3 +140,11 @@ all scripts; **1,084 full tests pass**, zero changed inputs and exact IDs,
 379.5 s (`r13-force-only-full`). The positive-clutch integration requirements
 are written down explicitly, but that mechanism is not yet implemented.
 R13 remains open and R14--R33 are not marked complete.
+
+The 256-mesh fixed-carrier rotor run now completes with exact restart, and its
+fixed-timestep comparison against 128 elements per turn meets the declared
+one-percent spatial gates. The finer timestep comparison still fails final
+spin and peak displacement; this is explicitly retained. A further force-only
+geometry simplification passes 36 exact value cases, 11 focused tests and exact
+32/64 trajectory replays. The last full suite remains the preceding 1,084-test
+run; further temporal cases are in progress, with visible progress records.

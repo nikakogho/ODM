@@ -119,3 +119,26 @@ scripts during all guarded runs.
 The still-unimplemented positive clutch has its own
 [explicit integration contract](r13-positive-clutch-contract.md). Neither a
 friction contact nor a converged rotor case substitutes for that mechanism.
+
+## Finer spatial comparison and remaining temporal gate
+
+The 256-mesh 62.5 us run completes and restarts exactly
+(`r13-six-turn-rotor-256`). At the same timestep, 128 versus 256 elements per
+turn now meets all declared one-percent observable targets; final spin differs
+by about 0.234%. This is a fixed-timestep spatial comparison, not proof of
+joint spatial/temporal convergence.
+
+The 128-mesh 62.5 versus 31.25 us comparison still fails: final spin differs
+by 3.35% and peak cable displacement by 1.81%. The unchanged gates and both
+outcomes are retained in `r13-six-turn-qualification-256`. Finer temporal
+cases are required; do not relabel this as an integrated acceptance seal.
+
+The force-only path now avoids constructing unused geometry derivatives.
+Its values remain exact in all 36 randomized cases, 11 focused tests pass,
+and the retained 32/64-mesh trajectories replay exactly, including every
+saved trace field. Evidence: `r13-rotating-force-minimal-geometry`,
+`r13-minimal-geometry-focused`, `r13-six-turn-minimal-exact`.
+The last full 1,084-test regression predates this final pure-evaluation change;
+the new change has the focused and exact-replay evidence just listed.
+Long campaigns now write a separate progress record for forward and restart
+phases without changing the physics trace or accepted state.
