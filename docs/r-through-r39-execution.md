@@ -43,6 +43,7 @@ open. All unbought parts and harness/routing positions remain candidates.
 | R24 initial repair | Verified for bounded supported cases; final R24 open | 4a53f3a implementation, 1,296-test regression, five motion cases, refinement and fault counterexamples; see r24-initial-control-repair.md |
 | R05 routing screen | Analytical substep verified; parent open | 4f87a48; physical rotor graph exposes launch-inertia and static-tail incompatibilities; see r05-launch-routing-reconciliation.md |
 | R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope; routing screen is not dynamic integration |
+| R07/R08 shared state | Fixed-housing electrical/gear substep verified; parents open | One motor rotor and shared midpoint power balance; retained roundoff failure and unchanged-gate repair; see r08-shared-electrical-gear.md |
 | R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
 | R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |
