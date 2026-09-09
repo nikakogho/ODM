@@ -85,7 +85,11 @@ def validate(config):
         number(config[section]['mass_kg'],section,strict=section=='person')
         f=number(config[section]['lower_fraction'],section,strict=False)
         if f>1: raise InputError('Allocation fraction exceeds one')
-    for key,v in config['body'].items(): vec(v,key,positive='gyration' in key)
+    for key,v in config['body'].items():
+        values=vec(v,key,positive='gyration' in key)
+        if 'gyration' in key:
+            squared=[x*x for x in values]
+            if 2*max(squared)>sum(squared)+1e-12: raise InputError('Principal inertias violate triangle inequality')
     for key,v in config['geometry'].items():
         if key.endswith('_m') and key not in ('wall_plane_z_m','wall_standoff_m'): vec(v,key)
         else: number(v,key,minimum=-math.inf if key=='wall_plane_z_m' else 0.)

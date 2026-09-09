@@ -83,6 +83,9 @@ class EngineeringInputTests(unittest.TestCase):
     def test_historical_drive_restriction_remains(self):
         with self.assertRaises(ValueError): replace(self.d.i22b.i21.a5b.drive,battery_series=12)
 
+    def test_impossible_principal_inertias_rejected(self):
+        with self.assertRaises(e.InputError): self.changed(lambda c:c['body'].update(lower_radius_gyration_m=[10.,1.,1.]))
+
     def test_changed_input_rejects_old_restart(self):
         d,x,eyes,_=self.changed(); case=e.p.ascent.Case('input-restart')
         w=e.energy.EnergyWorld(d,case,x,eyes); w.advance(11); snapshot=w.snapshot()

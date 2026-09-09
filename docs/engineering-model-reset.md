@@ -27,7 +27,8 @@ old R checkpoints. R14 onward remains a backlog to reconcile at E07.
 | E07 | Release the integrated simulation and reconcile backlog | Latest-source regression, independent limits, restart/event tests, usable runtime, comprehensible 3D interface, assumptions and measurement requests; map remaining R work without claiming hardware validation |
 
 Every E checkpoint gets a report and commit. [E01 recovery is complete](e01-reduced-baseline.md);
-E02 is next. The full
+[E02 input-interface verification is complete](e02-engineering-inputs.md); E03
+is next. The full
 editable integrated simulation is not being declared complete by this reset.
 
 ## Accuracy and effort policy

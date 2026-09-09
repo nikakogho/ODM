@@ -8,6 +8,7 @@ import time
 ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT))
 from simulation.src.odm_sim import e02_engineering_inputs as e
 from simulation.scripts.run_regression import manifest
+from simulation.scripts.audit_e02_inputs import assess
 
 
 def main():
@@ -34,7 +35,7 @@ def main():
     a.output.mkdir(parents=True); (a.output/'input.json').write_bytes(raw); rows=[]
     for c in configs:
         t=time.perf_counter(); print('prepare '+c['name'],flush=True)
-        row=dict(name=c['name'],inputs=c,passed=False,failure=None)
+        row=dict(name=c['name'],inputs=c,execution_completed=False,input_execution_passed=False,motion_targets_passed=False,failure=None)
         try:
             dynamic,state,fit,report=e.prepare(d,x,eyes,c); row['initialization']=report
             if report['ready']:
@@ -44,7 +45,8 @@ def main():
                     if time.perf_counter()-t>600: raise TimeoutError('E02 ten-minute case budget')
                     world.advance(min(200,world.steps-world.index+1))
                 result=world.result(); row.update(summary=result.summary,energy=world.energy,samples=result.samples,
-                    passed=result.summary['completed'] and not result.summary['support_release_occurred'])
+                    execution_completed=result.summary['completed'] and not result.summary['support_release_occurred'])
+                row.update(assess(row))
             else: row['failure']='Initialization did not settle within declared bounds; motion not run'
         except Exception as ex: row['failure']=str(ex)
         row['elapsed_s']=time.perf_counter()-t; rows.append(row)
@@ -52,8 +54,9 @@ def main():
         print(json.dumps({k:v for k,v in row.items() if k not in ('samples','inputs','initialization')}),flush=True)
     report=dict(rows=rows,sources_unchanged=before==manifest(),input_unchanged=raw==a.config.read_bytes(),source_manifest=before,
                 elapsed_s=time.perf_counter()-start,hardware_predictive=False,scope='E02 supported input propagation, initialization and nominal smoke cases, not architecture qualification')
-    report['passed']=report['sources_unchanged'] and report['input_unchanged'] and all(r['passed'] for r in rows)
-    (a.output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)); return 0 if report['passed'] else 1
+    report['input_interface_passed']=report['sources_unchanged'] and report['input_unchanged'] and all(r['input_execution_passed'] for r in rows)
+    report['all_motion_targets_passed']=all(r['motion_targets_passed'] for r in rows)
+    (a.output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)); return 0 if report['input_interface_passed'] else 1
 
 
 if __name__=='__main__': raise SystemExit(main())
