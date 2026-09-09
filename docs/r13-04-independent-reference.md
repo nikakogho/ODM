@@ -1,0 +1,61 @@
+# R13.04 independent reference and runtime evidence (gate still open)
+
+This is enabling evidence. R13.04 cannot close before R13.02 and R13.03 pass.
+
+## Independently solvable contact limit
+
+With the cable fixed and its normal load constant, the rotor satisfies
+`J * angular_acceleration = applied_torque - friction_torque`.
+During sliding, friction torque has magnitude `C` and opposes spin. At rest,
+it balances applied torque up to `C`. Each constant-torque interval therefore
+has an exact quadratic angle trajectory, a linear speed trajectory and an
+analytically calculated stop time. After stopping, the rotor either stays put
+or accelerates in the opposite direction according to the applied torque.
+
+The independent implementation imports no cable solver, projection equation,
+Jacobian or numerical time integrator. It explicitly splits at stop events.
+Two hundred randomized cases check energy and subdivision equivalence. Further
+tests cover holding, stopping, reversal, invalid parameters and convergence of
+the actual coupled solver toward this independent answer.
+
+The intentionally simple comparison geometry has a 1 m cylinder, a fixed
+segment at radius 0.9 m, reference length 0.02 m and line-normal stiffness
+5000 N/m2. Thus its normal force is 10 N and, with friction coefficient 0.2,
+the resisting torque capacity is 1.8 Nm. Rotor inertia is 0.002 kg m2.
+These are authored limiting-case parameters, not the proposed hardware geometry.
+
+The 0.24 s sequence starts at 10 rad/s, applies 1 Nm for 0.04 s, -3 Nm for
+0.08 s and zero torque for 0.12 s. It exercises stop, hold, reversal and stop.
+
+| Step | Maximum angle error | Friction heat error | Numerical kinetic loss |
+|---|---:|---:|---:|
+| 1 ms | 0.029 rad | 0.00882 J | 0.07582 J |
+| 0.5 ms | 0.0145 rad | 0.004455 J | 0.037955 J |
+| 0.25 ms | 0.00725 rad | 0.00223875 J | 0.01898875 J |
+
+All declared reference gates pass: successive errors/losses reduce by more
+than 40 percent, finest angle error is below 0.01 rad, energy defects are below
+1e-9 J and sources remain unchanged. This is first-order numerical convergence,
+not disappearance of physical friction. Four focused tests pass.
+
+## Runtime boundary
+
+The first simple-reference step, including compilation, took 14.96 s. Warm
+0.24 s trajectories took 0.164, 0.327 and 0.644 s for the three resolutions.
+Those numbers do not describe the deforming six-turn cable. The multi-turn
+campaign's own forward/replay costs and mesh scaling must be reported separately
+after its accepted accuracy window is established. All timings are observations
+on this host under concurrent work, not a controlled hardware benchmark.
+
+## What this reference does not establish
+
+The closed-form solution qualifies the dry-friction event/rotor limit. It is
+not an independent solution of the complete deforming six-turn cable, body or
+drive assembly. Those models retain their own conservation, refinement and
+later integrated cross-solver obligations. Do not describe this plot as
+independent physical validation of the full system.
+
+Evidence currently retained on branch `codex/r1304-independent-reference`,
+commit `3b15269`, in `simulation/results/r1304-independent-reference` and
+`simulation/results/r1304-independent-focused`; promotion awaits predecessor
+gates. The plot has been visually inspected.
