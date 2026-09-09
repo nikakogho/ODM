@@ -64,6 +64,13 @@ class MonolithicAuditTests(unittest.TestCase):
         self.assertFalse(audit([a,b])['gates']['same_fixture_and_equations'])
         del b['source_manifest']['scripts/'+CORE[0]]; self.assertFalse(audit([b])['passed'])
 
+    def test_windows_manifest_paths_and_alias_collision(self):
+        report=synthetic_report()
+        report['source_manifest']={k.replace('/','\\'):v for k,v in report['source_manifest'].items()}
+        self.assertTrue(audit([report])['passed'])
+        report['source_manifest']['scripts/'+CORE[0]]='a'*64
+        self.assertFalse(audit([report])['gates']['provenance'])
+
     def test_peak_and_trajectory_errors_cannot_hide_behind_endpoints(self):
         a=synthetic_row(dt=.0005); b=copy.deepcopy(a)
         b['trace'][0]['maximum_tension_N']=41.

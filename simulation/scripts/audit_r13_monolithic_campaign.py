@@ -74,7 +74,9 @@ def audit(reports):
         for report in reports:
             provenance &= report['sources_unchanged'] is True and report['fixture_unchanged'] is True
             provenance &= report['method']=='monolithic-endpoint-coulomb-discrete-gradient'
-            hashes={name:report['source_manifest']['scripts/'+name] for name in CORE}
+            source={key.replace('\\','/'):value for key,value in report['source_manifest'].items()}
+            provenance &= len(source)==len(report['source_manifest'])
+            hashes={name:source['scripts/'+name] for name in CORE}
             values=[report['fixture_sha256'],*hashes.values()]
             provenance &= all(type(v) is str and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in values)
             parameters=report['physical_parameters']

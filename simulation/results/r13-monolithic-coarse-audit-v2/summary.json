@@ -1,0 +1,138 @@
+{
+  "gates": {
+    "provenance": true,
+    "same_fixture_and_equations": true,
+    "unique_cases": true,
+    "all_rows_valid": false,
+    "timestep_one_percent": false,
+    "spatial_one_percent": false,
+    "root_tolerance_one_percent": false
+  },
+  "passed": false,
+  "comparisons": [
+    {
+      "kind": "timestep",
+      "first": [
+        32,
+        0.0001,
+        1e-08
+      ],
+      "second": [
+        32,
+        5e-05,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "timestep",
+      "first": [
+        32,
+        5e-05,
+        1e-08
+      ],
+      "second": [
+        32,
+        2e-05,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "timestep",
+      "first": [
+        64,
+        0.0001,
+        1e-08
+      ],
+      "second": [
+        64,
+        5e-05,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "timestep",
+      "first": [
+        64,
+        5e-05,
+        1e-08
+      ],
+      "second": [
+        64,
+        2e-05,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        32,
+        0.0001,
+        1e-08
+      ],
+      "second": [
+        64,
+        0.0001,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        32,
+        5e-05,
+        1e-08
+      ],
+      "second": [
+        64,
+        5e-05,
+        1e-08
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        32,
+        2e-05,
+        1e-08
+      ],
+      "second": [
+        64,
+        2e-05,
+        1e-08
+      ],
+      "passed": false,
+      "relative_errors": {
+        "angle": 0.024402071662117327,
+        "final_spin": 0.023840258128337618,
+        "heat": 0.011699025479747214,
+        "shaft_work": 0.01072387128935331,
+        "peak_spin": 0.009545419691819247,
+        "peak_tension": 0.004069463705643134,
+        "peak_displacement": 0.006176559517179252
+      },
+      "trajectory_relative_errors": {
+        "angle_rad": 0.010477281757361779,
+        "omega_rad_s": 0.01698197760065997,
+        "heat_J": 0.011699025479747214,
+        "maximum_tension_N": 0.030424863332563078
+      }
+    }
+  ],
+  "scope": "Local fixed-carrier numerical audit only. No body, drivetrain, inventory, hardware or R13 qualification.",
+  "inputs": {
+    "simulation\\results\\r13-monolithic-coarse-time\\summary.json": "c1789a02ef1db75a4bf59554171a52f7320a8b0763ff299ab1213f1e5ef4ccc1"
+  },
+  "inputs_unchanged": true
+}
