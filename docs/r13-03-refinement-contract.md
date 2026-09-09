@@ -20,6 +20,12 @@ for comparisons; no unexplained fixture hash substitution is permitted.
   128-elements-per-turn, 2.5-microsecond case.
 - Existing one-percent limits on final angle/spin, heat, shaft work, peak spin,
   peak tension and peak displacement, plus angle/spin/heat/tension histories.
+- Supplement those observables with a one-percent comparison of saved final
+  cable displacement and velocity fields. Compare both piecewise-linear fields
+  on the union of normalized reference-material grids, not only coarse nodes;
+  measure displacement from each prepared initial geometry. Normalize by the
+  finer field's maximum vector magnitude, with a 1e-9 SI scale floor for zero
+  fields. This does not claim full transient nodal-field-history validation.
 - Existing energy, angular impulse and numerical-loss budgets stay unchanged;
   numerical loss is not counted as physical heat.
 - All comparisons in the declared window must pass. If not, refine further or
