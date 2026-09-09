@@ -148,3 +148,21 @@ spin and peak displacement; this is explicitly retained. A further force-only
 geometry simplification passes 36 exact value cases, 11 focused tests and exact
 32/64 trajectory replays. The last full suite remains the preceding 1,084-test
 run; further temporal cases are in progress, with visible progress records.
+
+The next temporal campaign fails qualification: the 15.625 us final spin changes
+substantially and the 7.8125 us case exceeds its budget before completion.
+Inspection also found an overwritten source-manifest variable in the six-turn
+runner. Its old reports have invalid source-freeze certification; this is now
+documented explicitly in `r13-proximal-contact-investigation.md`, not repaired
+retroactively. A separate passive-impulse/conservative split is being tested.
+R13 remains open; subsequent R checkpoints cannot inherit a passing status from
+these incomplete or nonconverged experiments.
+
+The reduced positive-clutch reference is committed, including power-off,
+misalignment and actuator-work checks, plus a saved-state load visualization.
+Its preceding full suite passed 1,096 tests. The new optional conic-assisted
+friction split completes coarse cases but rejects finer ones at its strict
+contact certificate. Current full regression passes **1,101 tests**, exact IDs
+and unchanged source inputs, 416.0 seconds (`r13-proximal-full`). R13 remains
+open; its next contact-solver refinement has independent analytic tests but
+has not yet qualified the integrated motion.
