@@ -27,7 +27,7 @@ class RadauCLITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             folder=Path(folder); fixture=folder/'fixture.json'; output=folder/'output'
             fixture.write_text(json.dumps({'rows':[{'mesh':8,'positions':[[2.,0.,0.],[2.,0.,1.]],'reference_lengths':[1.]}]}))
-            result=self.command(output,['--fixture',str(fixture),'--meshes','8','--duration','.001','--macro-step','.001','--rtols','1e-6','--case-budget','30'])
+            result=self.command(output,['--fixture',str(fixture),'--meshes','8','--duration','.001','--macro-step','.001','--rtols','1e-6','--case-budget','30','--save-macro-states'])
             self.assertEqual(result.returncode,0,result.stderr)
             report=json.loads((output/'summary.json').read_text()); self.assertTrue(report['sources_unchanged'])
             self.assertTrue(report['fixture_unchanged'])
@@ -37,6 +37,11 @@ class RadauCLITests(unittest.TestCase):
             self.assertEqual(len(report['rows']),1); row=report['rows'][0]
             self.assertIsNone(row['failure']); self.assertTrue(row['restart_exact'])
             self.assertAlmostEqual(row['trace'][-1]['time'],.001)
+            snapshot=json.loads((output/'macro-8-1e-06-0001.json').read_text())
+            self.assertEqual(snapshot['state'],row['final_state'])
+            self.assertEqual(snapshot['fixture_sha256'],report['fixture_sha256'])
+            self.assertEqual(snapshot['source_manifest'],report['source_manifest'])
+            self.assertEqual(snapshot['time_s'],.001)
 
 
 if __name__=='__main__': unittest.main()

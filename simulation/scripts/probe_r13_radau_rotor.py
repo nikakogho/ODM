@@ -17,6 +17,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True)
     p.add_argument('--banded',action='store_true')
     p.add_argument('--full-newton',action='store_true')
+    p.add_argument('--save-macro-states',action='store_true')
     p.add_argument('--meshes',type=int,nargs='+')
     p.add_argument('--tail-force',type=float)
     p.add_argument('--allow-initial-load-jump',action='store_true')
@@ -85,6 +86,11 @@ if __name__=='__main__':
                                       'heat_J':state[-2],'shaft_work_J':state[-1],'energy_closure_J':energy,'quadrature_J':0.})
                         if abs(energy)>1e-7+1e-4*abs(state[-1]): raise RuntimeError('Radau physical energy-closure gate failed')
                     if index+1==count//2: saved=y.copy()
+                    if a.save_macro_states:
+                        snapshot={'mesh':fixture['mesh'],'rtol':rtol,'macro_index':index+1,'time_s':(index+1)*dt,
+                                  'state':y,'fixture_sha256':fixture_hash,'source_manifest':before,
+                                  'scope':'Accepted macro state for diagnosis; not a standalone authorized runtime checkpoint'}
+                        (a.output/f'macro-{fixture["mesh"]}-{rtol:g}-{index+1:04d}.json').write_text(dumps(snapshot))
                     (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'rtol':rtol,'phase':'forward','completed_macros':index+1,'total_macros':count,'elapsed_s':time.perf_counter()-start}))
                 elapsed=time.perf_counter()-start; resumed=saved
                 restart_start=time.perf_counter()
