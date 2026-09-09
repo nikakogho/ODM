@@ -21,7 +21,31 @@ No later checkpoint is complete merely because a prerequisite exists.
 | R13 | In progress, not sealed | [Integration substeps](r13-integration-work.md): closed storage/distributed material, evolving articulated assembly, electrical/gear join, switching and limiter latch. [Optional compiled integration](r13-compiled-hermite.md) passes reference event equivalence and 1019 full tests; measured whole-material steps are about 2–3x faster. [Remaining closure gates](r13-closure-gates.md): practical realistic-stiffness runtime, finite ends, multi-turn routing, thermal feedback, supported seal and broader event/fault qualification |
 | R14–R33 | Pending | Proceed in order after passing predecessor gates |
 
-Latest R13 substep: [common thermal join](r13-thermal-join-contract.md) now
+## Current status (2026-09-09; R13 still open)
+
+The latest completed full suite has **1,122 passing tests**, exact test-ID
+coverage and unchanged sources, 442.3 seconds (`r13-conservative-repair-full`).
+The corresponding 38-test focused set passes; the finer multi-turn campaign
+is still running.
+The energy-consistent, adaptive fixed-carrier reference completes all four
+coarse cases with exact restarts and physical energy closure. Its automated
+audit **fails the one-percent refinement gate**. It is not enabled in the
+supported-body runtime.
+
+The separate reduced clutch's 50 Nm transfer case now passes its bounded
+energy/refinement checks with about 169 Nm transient tooth torque, using an
+ideal actuator and a prescribed slow load transfer. Actual hardware suitability
+is not established; [market restrictions](r13-clutch-market-boundary.md) rule
+out treating a generic tooth-clutch torque rating as lifting qualification.
+
+Outstanding integration still includes finite full-retrieval stops, actual
+multi-turn/storage/tail-drive geometry, the selected brake/limiter/clutch path,
+free-orientation articulated support, and complete electrical/thermal/fault
+campaigns. R14–R33 remain pending, not silently skipped.
+
+## Earlier R13 substeps and retained evidence
+
+Earlier R13 substep: [common thermal join](r13-thermal-join-contract.md) now
 passes hot/cold refinement and exact restart, with separate resistance reference
 temperature. The original thermal implementation passed 1,024 full tests;
 the reference correction passed 15 focused tests and seven campaign gates.

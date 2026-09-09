@@ -9,6 +9,33 @@ from simulation.src.odm_sim import r13_penalty_contact as contact
 from simulation.scripts import probe_r13_implicit_penalty as conservative
 
 
+class ContactFailure(RuntimeError):
+    def __init__(self,message,witness):
+        super().__init__(message); self.witness=witness
+
+
+def adaptive_step(*args,max_depth=10,max_attempts=200,**kwargs):
+    """Retry the complete split step, not only one failed force evaluation.
+
+    External force/torque remain constant over this caller-owned interval.
+    No accuracy claim follows from nonlinear convergence alone.
+    """
+    attempts=0
+    def advance(values,depth):
+        nonlocal attempts
+        attempts+=1
+        if attempts>max_attempts: raise RuntimeError('Adaptive split attempt budget exceeded')
+        try: return step(*values,**kwargs)
+        except RuntimeError:
+            if depth>=max_depth: raise
+            half=list(values); half[-1]*=.5
+            first=advance(tuple(half),depth+1)
+            half[:4]=first[:4]; last=advance(tuple(half),depth+1)
+            return (*last[:4],first[4]+last[4],first[5]+last[5],max(first[6],last[6]),max(first[7],last[7]))
+    result=advance(args,0)
+    return result,attempts
+
+
 @njit(cache=False)
 def impulse(x,v,omega,mass,inverse_mass,inertia,normals,weights,normal_force,mu,dt,tolerance,max_iterations,warm=None):
     updated=v.copy(); spin=omega; impulses=np.zeros_like(normals)
@@ -56,7 +83,7 @@ def impulse(x,v,omega,mass,inverse_mass,inertia,normals,weights,normal_force,mu,
     return updated,spin,initial-final,residual,iteration+1
 
 
-def step(x,v,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,external,torque,dt,pinned=(),tolerance=1e-10,max_iterations=20000,oracle=False):
+def step(x,v,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,external,torque,dt,pinned=(),tolerance=1e-10,max_iterations=20000,oracle=False,discrete_gradient=False):
     if not np.isfinite(inertia) or inertia<=0: raise ValueError('positive inertia required')
     if not np.isfinite(dt) or dt<=0: raise ValueError('positive timestep required')
     if not np.isfinite(mu) or mu<0: raise ValueError('nonnegative friction required')
@@ -67,16 +94,22 @@ def step(x,v,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,external,torqu
     inverse_mass=1/mass.copy(); inverse_mass[list(pinned)]=0.
     def kick(position,velocity,spin):
         values=contact.evaluate(position,rest,ea,stiffness,radius)
+        witness={'x':position,'v':velocity,'omega':spin,'mass':mass,'inverse_mass':inverse_mass,'inertia':inertia,
+                 'normals':values[3],'weights':values[4],'normal_force':values[5],'mu':mu,'dt':dt/2,'tolerance':tolerance}
         warm=None
         if oracle:
             from simulation.scripts.r13_sparse_rotor_oracle import solve
-            warm,_=solve(position,velocity,spin,inverse_mass,inertia,*values[3:6],mu,dt/2)
+            try: warm,_=solve(position,velocity,spin,inverse_mass,inertia,*values[3:6],mu,dt/2)
+            except Exception as exc: raise ContactFailure(str(exc),witness) from exc
         result=impulse(position,velocity,spin,mass,inverse_mass,inertia,*values[3:6],mu,dt/2,tolerance,max_iterations,warm)
-        if result[3]>tolerance: raise RuntimeError('Coulomb impulse failed final shared-state certificate')
+        if result[3]>tolerance: raise ContactFailure(f'Coulomb impulse failed final shared-state certificate: {result[3]:.6g} m/s',witness)
         if result[2]<-1e-12: raise RuntimeError('Coulomb impulse added kinetic energy')
         return result
     first=kick(x,v,omega)
-    new,velocity,_,loss,quadrature,error,iterations,calls=conservative.step(
+    kernel=conservative
+    if discrete_gradient:
+        from simulation.scripts import r13_discrete_gradient_step as kernel
+    new,velocity,_,loss,quadrature,error,iterations,calls=kernel.step(
         x,first[0],rest,mass,ea,stiffness,radius,0.,1e-6,external,dt,pinned=pinned,theta=.5)
     half_spin=first[1]+dt*torque/(2*inertia)
     new_angle=angle+dt*half_spin

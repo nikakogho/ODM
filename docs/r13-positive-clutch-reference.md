@@ -89,6 +89,9 @@ boundary crossing's total energy-error budget and unchanged-state failure.
 
 This qualifies this declared reduced numerical case, not actual tooth strength,
 real actuator feedback, arbitrary load transfer, fatigue or the R13 joined
-drive/body chain. The latest complete full suite still predates this adaptive
-helper; its ordinary focused tests and retained campaigns are the current
-evidence until the next full regression.
+drive/body chain. The first report predated a full suite with this adaptive
+helper; its ordinary focused tests and retained campaigns were the evidence
+until the subsequent full regression. That subsequent main-checkout run,
+`r13-conservative-repair-full`, now passes **1,122 tests**, exact IDs and
+unchanged sources, 442.3 seconds. It includes this adaptive helper but does not
+override the full-chain and hardware limitations above.

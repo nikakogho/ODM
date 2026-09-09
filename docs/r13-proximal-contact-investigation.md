@@ -61,3 +61,10 @@ the final contact certificate. Source guards pass; none is a completed motion
 case. Full regression `r13-proximal-full` passes **1,101 tests**, exact IDs,
 unchanged inputs, 416.0 seconds. Regression compatibility does not override
 the failed dynamic qualification.
+
+The semismooth refinement subsequently completes some finer cases, but their
+conservative quadrature error is catastrophic: the 32-mesh 31.25 us case has
+about 32.6 J error against only 0.089 J shaft work. It is invalid despite exact
+restart. Other cases hit singular Newton tangents; failed contact witnesses
+are retained for independent replay. See `r13-discrete-gradient-contact.md`
+for the conservative repair and its still-open timestep qualification.

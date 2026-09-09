@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 from simulation.scripts import r13_proximal_rotor_step as m
 
@@ -44,6 +45,25 @@ class ProximalRotorTests(unittest.TestCase):
         for warm in (np.array([[1e8,1e8,1e8]]),np.array([[0.,-1e8,0.]])):
             result=m.impulse(*args,warm)
             self.assertAlmostEqual(result[1],expected[1]); self.assertGreaterEqual(result[2],0.)
+
+    def test_retry_subdivides_complete_state_and_heat(self):
+        initial=np.zeros((2,3)); args=(initial,initial.copy(),0.,0.,.125)
+        def trial(x,v,angle,omega,dt):
+            if dt>.03125: raise RuntimeError('declared nonlinear failure')
+            return x+dt,v.copy(),angle+dt,omega,2*dt,3*dt,0.,1
+        with patch.object(m,'step',side_effect=trial): result,attempts=m.adaptive_step(*args)
+        np.testing.assert_array_equal(initial,np.zeros((2,3)))
+        np.testing.assert_array_equal(result[0],np.full((2,3),.125))
+        self.assertEqual(result[4],.25); self.assertEqual(result[5],.375); self.assertEqual(attempts,7)
+
+    def test_retry_budget_rejects_instead_of_returning_partial_state(self):
+        with patch.object(m,'step',side_effect=RuntimeError('failure')):
+            with self.assertRaisesRegex(RuntimeError,'attempt budget'): m.adaptive_step(None,None,0.,0.,.125,max_attempts=3)
+
+    def test_invalid_domain_is_not_retried(self):
+        with patch.object(m,'step',side_effect=ValueError('outside domain')) as mock:
+            with self.assertRaises(ValueError): m.adaptive_step(None,None,0.,0.,.125)
+            self.assertEqual(mock.call_count,1)
 
 
 if __name__=='__main__': unittest.main()

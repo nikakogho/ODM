@@ -25,6 +25,24 @@ class DiscreteGradientContactTests(unittest.TestCase):
         x,rest=self.fixture()
         np.testing.assert_allclose(forces(x,x,rest,2.5e6,1e9,.0325),evaluate(x,rest,2.5e6,1e9,.0325)[0],rtol=1e-8,atol=1e-6)
 
+    def test_tiny_increment_is_continuous(self):
+        x,rest=self.fixture(); f0=forces(x,x,rest,2.5e6,1e9,.0325)
+        direction=np.random.default_rng(41).normal(size=x.shape)
+        for size in (1e-12,1e-14,1e-16):
+            value=forces(x,x+size*direction,rest,2.5e6,1e9,.0325)
+            self.assertLess(np.max(abs(value-f0)),1e10*size+1e-6)
+
+    def test_colored_tangent_matches_individual_columns(self):
+        from simulation.scripts.r13_discrete_gradient_step import tangent
+        x,rest=self.fixture(); new=x+np.random.default_rng(17).normal(size=x.shape)*1e-6
+        band=tangent(x,new,rest,2.5e6,1e9,.0325); dense=np.zeros((x.size,x.size)); h=1e-8
+        for col in range(x.size):
+            d=np.zeros(x.size); d[col]=h; d=d.reshape(x.shape)
+            expected=(forces(x,new+d,rest,2.5e6,1e9,.0325)-forces(x,new-d,rest,2.5e6,1e9,.0325)).ravel()/(2*h)
+            actual=np.zeros(x.size)
+            for row in range(max(0,col-5),min(x.size,col+6)): actual[row]=band[5+row-col,col]
+            np.testing.assert_array_equal(actual,expected)
+
     def test_time_reversal_symmetry(self):
         x,rest=self.fixture(); new=x+np.random.default_rng(7).normal(size=x.shape)*1e-5
         np.testing.assert_allclose(forces(x,new,rest,2.5e6,1e9,.0325),forces(new,x,rest,2.5e6,1e9,.0325),rtol=1e-9,atol=1e-7)

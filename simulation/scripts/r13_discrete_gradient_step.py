@@ -5,6 +5,19 @@ from simulation.scripts.r13_discrete_gradient_contact import forces
 from simulation.src.odm_sim.r13_penalty_contact import evaluate
 
 
+def tangent(old,new,rest,ea,stiffness,radius):
+    size=old.size; band=np.zeros((11,size)); h=1e-8
+    for color in range(9):
+        direction=np.zeros(size); direction[color::9]=h; direction=direction.reshape(old.shape)
+        derivative=(forces(old,new+direction,rest,ea,stiffness,radius)-forces(old,new-direction,rest,ea,stiffness,radius)).ravel()/(2*h)
+        for column in range(color,size,9):
+            # Support is three neighboring NODE blocks, not every row in the
+            # enclosing scalar band. The latter mixes adjacent color sources.
+            for row in range(max(0,3*(column//3-1)),min(size,3*(column//3+2))):
+                band[5+row-column,column]=derivative[row]
+    return band
+
+
 def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinned=(),theta=.5,force_tolerance=1e-5):
     if mu!=0 or theta!=.5: raise ValueError('Conservative midpoint only')
     if not np.isfinite(dt) or dt<=0 or np.any(mass<=0): raise ValueError('positive timestep/masses required')
@@ -21,14 +34,7 @@ def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinne
     for iteration in range(100):
         r=residual(delta); calls+=1; error=float(max(abs(r)))
         if error<force_tolerance: break
-        band=np.zeros((11,size)); h=1e-8
-        for color in range(9):
-            direction=np.zeros(size); direction[color::9]=h; direction=direction.reshape(old.shape)
-            derivative=(forces(old,old+delta+direction,rest,ea,stiffness,radius)-forces(old,old+delta-direction,rest,ea,stiffness,radius)).ravel()/(2*h)
-            calls+=2
-            for column in range(color,size,9):
-                for row in range(max(0,column-5),min(size,column+6)):
-                    band[5+row-column,column]=-derivative[row]
+        band=-tangent(old,old+delta,rest,ea,stiffness,radius); calls+=18
         band[5]+=inertia
         for row in fixed:
             for col in range(max(0,row-5),min(size,row+6)): band[5+row-col,col]=1. if row==col else 0.

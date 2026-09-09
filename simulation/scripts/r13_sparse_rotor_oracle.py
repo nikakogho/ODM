@@ -33,5 +33,8 @@ def solve(x,v,omega,inverse_mass,inertia,normals,weights,normal_force,mu,dt):
     values=np.array(result.x[:2*count]).reshape(-1,2)*scale
     # Feasible seed only. The caller must certify the final shared state itself.
     values*=np.minimum(1.,bounds/np.maximum(np.linalg.norm(values,axis=1),1e-300))[:,None]
+    from simulation.scripts.r13_semismooth_friction import solve as refine
+    refined,certificate=refine(W,q,u,inertia,bounds,values.ravel(),tolerance=1e-11)
+    values=refined.reshape(-1,2)
     for k,i in enumerate(active): impulses[i]=values[k]@basis[k]
-    return impulses,{'status':str(result.status),'iterations':result.iterations,'solve_s':result.solve_time}
+    return impulses,{'status':str(result.status),'iterations':result.iterations,'solve_s':result.solve_time,'refinement':certificate}
