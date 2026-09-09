@@ -1,0 +1,52 @@
+# R13.03 campaign register
+
+No campaign below currently closes R13.03. This register separates numerical
+experiments from accepted results; it is not a full-system physics claim.
+All use the provisional six-turn, fixed-cylinder, 40 N prepared-tail, 5 Nm
+sin-squared 10 ms benchmark. Mesh counts are **elements per turn**.
+The common prepared fixture SHA-256 is
+`f41d97defcbc7f3e4f866171ba0b2a8ff61b385ff0cb88f6b9eed2a01de1a13b`.
+
+| Campaign/output directory | Numerical variant | Cases | Status |
+|---|---|---|---|
+| `r1303-fine-spatial` | Original endpoint method, narrow 1e-12 Jacobian boundary band | 128/256 at 5/2.5 us | Complete, rejected: both 256 cases fail; report retained in `codex/r1303-fine-grid`, commit `b75f6bf` |
+| `r1303-finer-time-128` | Same original endpoint method | 128 at 1.25/0.625 us | First case completes and replays exactly; second is replaying. The earlier 2.5/1.25 us velocity comparison fails at 4.48% |
+| `r1303-finer-time-256` | Same original endpoint method | 256 at 1.25/0.625 us | Complete, rejected: line-search failures at steps 4534 and 8675; commit `b5ff4fa` |
+| `r1303-narrow-band-256` | Same endpoint equations, 1e-10 approximate-Jacobian boundary band | 256 at 1.25/0.625 us | Full-pulse/replay qualification in progress; both retained single-step failures recover at unchanged root tolerance |
+| `r1303-quasi-finer-128` | Same endpoint equations, midpoint-Hessian correction matrix with exact-matrix fallback | 128 at 0.3125/0.15625 us | In progress |
+| `r1303-quasi-finer-256` | Same accelerated correction method | 256 at 1.25/0.3125/0.15625 us | In progress; 1.25 us is an explicit whole-trajectory equivalence case |
+| `r1303-midpoint-pulse-128` | Different midpoint time integration with guarded endpoint fallback | 128 at 5/2.5 us | First case completes and replays; second is replaying |
+| `r1303-midpoint-pulse-256` | Same midpoint time integration | 256 at 5/2.5 us | First case is replaying; not yet accepted |
+| `r1303-midpoint-finer-128` | Same midpoint time integration | 128 at 1.25/0.625 us | In progress |
+
+## Source separation
+
+- `414354c`: narrow Jacobian-boundary candidate and retained-failure regression.
+- `1fc5618`: correction-matrix acceleration, not a new physical residual.
+  Equivalent cherry-pick on the independent-reference branch: `8230e7c`.
+- `8c8aaf0`: midpoint time-integrator experiment. This is a different method,
+  not interchangeable with the endpoint reports.
+- `429ca02`: longer approximate-matrix iteration experiment, single-step tests
+  and timings only. It is not substituted into running campaigns.
+- `9ad1de7`: assembled 12-iteration-fallback candidate with explicit accelerated
+  dry/elastic independent-reference tests; those eight focused checks pass.
+  Full regression is in progress in `r1304-candidate-full`.
+
+No active worktree's source is edited while its source-guarded run is active.
+Commits of unchanged source and completed evidence do not alter a running
+solver. Timings are measured on a shared, concurrently loaded host; cold
+compilation, warm stepping and complete forward/replay costs are distinct.
+
+## Acceptance still required
+
+1. Complete the proposed window and replay its cases exactly.
+2. Pass the existing one-percent aggregate **and local final-field** tests.
+3. Compare spatial resolutions at temporally qualified steps.
+4. Tighten the root tolerance within that accepted window.
+5. Verify any accelerated complete trajectory against the original correction
+   method; a one-step speed test is insufficient.
+6. Assemble the final source-bound regression and runtime/limitation report.
+
+Explicit window selection preserves its full parent report and lists excluded
+cases. It cannot select failed cases and does not itself constitute a pass.
+Original failures are not deleted when a finer window is tested.
