@@ -19,4 +19,5 @@ class ElasticReferenceTests(unittest.TestCase):
             for key in ('position_error_m','velocity_error_m_s','numerical_loss_J'): self.assertLess(b[key],.6*a[key])
         self.assertLess(rows[-1]['position_error_m'],5e-5)
         self.assertLess(rows[-1]['velocity_error_m_s'],.003)
+        self.assertLess(max(rows[-1]['relative_position_error'],rows[-1]['relative_velocity_error']),.01)
         self.assertTrue(all(abs(r['energy_defect_J'])<1e-10 for r in rows))
