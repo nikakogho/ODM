@@ -108,3 +108,16 @@ that defect is corrected in a separate fixed-end fixture. Smooth-load runs
 are faster, but still fail spatial/model-equivalence comparison. All failures,
 scope limits and source hashes are retained in the implicit reference report.
 R13 is still open; R14--R33 have not been represented as completed.
+
+The follow-up isolates another fixture issue: the 100 mm free leads were not
+subdivided when the wrap was refined. With complete-span refinement, the 100 N
+pulse's fine-mesh peak displacement agrees within 0.18% and friction loss within
+0.40%. An independent small-deflection continuum string limit converges to
+0.28% trace error. Full regression: **1,081 passing tests**, exact IDs and
+unchanged inputs, 329.7 s (`r13-refined-leads-full`).
+
+A separate [evolving rotor reference](r13-rotating-contact-reference.md) now
+passes analytical impulse, momentum, passive-work, derivative, cross-integrator
+and exact-restart prerequisites. Its carrier remains fixed and its evolving
+cross-check is only 0.2 us; six-turn moving-rotor and actual supported-chain
+campaigns are still required. No R13 seal or later checkpoint is claimed.

@@ -35,10 +35,11 @@ def forces(old,delta,rest,mass,ea,stiffness,radius,mu,epsilon,dt):
     return average,friction,heat
 
 
-def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinned=(),theta=1.):
+def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinned=(),theta=1.,force_tolerance=1e-5):
     if not .5<=theta<=1.: raise ValueError('theta must lie in [0.5, 1]')
     if not np.isfinite(dt) or dt<=0: raise ValueError('positive finite timestep required')
     if not np.isfinite(epsilon) or epsilon<=0: raise ValueError('positive finite friction regularization required')
+    if not np.isfinite(force_tolerance) or force_tolerance<=0: raise ValueError('positive finite force tolerance required')
     if any(i<0 or i>=len(old) or int(i)!=i for i in pinned): raise ValueError('invalid pinned node')
     if any(np.any(velocity[i]!=0) for i in pinned): raise ValueError('pinned node must have zero initial velocity')
     shape=old.shape; delta=dt*velocity.copy(); count=old.size
@@ -57,7 +58,7 @@ def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinne
     calls=0
     for iteration in range(240):
         r=residual(delta); calls+=1; error=float(max(abs(r)))
-        if error<1e-5:
+        if error<force_tolerance:
             if phase==len(phases)-1: break
             phase+=1; current_epsilon=phases[phase]; continue
         # Block-neighbor sparsity: nine colors cover all coordinate columns.

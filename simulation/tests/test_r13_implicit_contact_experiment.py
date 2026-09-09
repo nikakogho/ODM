@@ -50,5 +50,10 @@ class ImplicitContactExperimentTests(unittest.TestCase):
         for dt in (0.,-1.,float('nan'),float('inf')):
             with self.assertRaises(ValueError): solver.step(x,v,*args[:-1],dt,theta=.5)
 
+    def test_invalid_force_tolerance_rejected(self):
+        x,v,args=self.fixture()
+        for tolerance in (0.,-1.,float('nan'),float('inf')):
+            with self.assertRaises(ValueError): solver.step(x,v,*args,force_tolerance=tolerance)
+
 
 if __name__=='__main__': unittest.main()

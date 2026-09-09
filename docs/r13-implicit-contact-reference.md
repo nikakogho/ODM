@@ -83,7 +83,7 @@ and invalid theta, timestep and moving-pin states. Full regression passes
 Four original six-turn midpoint transients complete, without numerical kinetic
 loss. Two finer 32-element-per-turn runs restart exactly; at about 0.125 us the
 net quadrature/energy error is 0.65 microjoule, with discrete energy-identity
-error about 4.5 pic joules. This does not prove speed or spatial convergence.
+error about 4.5 picojoules. This does not prove speed or spatial convergence.
 Evidence: `r13-midpoint-capstan`, `r13-midpoint-refinement`,
 `r13-midpoint-analytical-reference`, `r13-theta-backward-reference`.
 
@@ -111,3 +111,42 @@ However, even at 0.25 ms steps the 32/64 meshes give peak displacement about
 failed spatial/model-equivalence gate. Correcting the endpoint defect does
 not solve all discrepancies. No slow-bandwidth qualification, moving capstan,
 drivetrain or supported-body acceptance is inferred from these runs.
+
+## Refine the complete free span, not just the wrap
+
+The small-load midpoint and backward-velocity runs agree with each other but
+retain a large 32/64 mesh difference. A separate frozen linear tangent-system
+calculation reproduces the dominant difference and locates the largest motion
+at node 1, the free-lead/wrap transition. This rules out blaming only the
+nonlinear Newton iteration. The 100 mm free lead had remained one straight
+element while the wrap alone was refined: it could not develop transverse sag.
+
+The corrected study subdivides both free leads at the wrap's element scale,
+without duplicating mass. All ten 1 N / 100 N pulse cases complete and restart
+exactly. At 0.25 ms steps, peak displacement differs across the 32/64 meshes by
+about 0.55% (1 N) and 0.18% (100 N). In the 100 N case frictional loss differs
+by about 0.40%; tiny 1 N friction losses do not yet show comparable relative
+convergence. The original confounded cases remain in the repository.
+
+Evidence: `r13-smooth-small-midpoint`, `r13-smooth-small-backward`,
+`r13-linear-contact-response`, `r13-capstan-refined-leads`,
+`r13-smooth-refined-leads`, `r13-smooth-refined-leads-large`.
+The latter contains `refinement.png`, visually checked against its saved traces.
+Additional regularization sweeps are retained in
+`r13-refined-leads-epsilon-fine` and `r13-refined-leads-epsilon-coarse`; their
+completion alone is not a universal contact-law convergence claim.
+
+An independent, 201-odd-mode continuum string solution checks the free-span
+limit over three meshes and three timesteps. The larger initial load has
+non-negligible nonlinear axial stiffening, absent from the linear oracle;
+those differences are retained, not called solver errors. At one-tenth load,
+the fine trace differs by 0.28% and decreases with both refinements. The force
+residual target is now an explicit validated argument; the tighter study uses
+1e-7 N, while the existing default remains 1e-5 N.
+Evidence: `r13-transverse-string-reference`, `r13-transverse-string-tight`,
+`r13-transverse-string-small`, `r13-implicit-tolerance-focused` (six tests).
+
+Full regression now passes **1,081 tests** with exact IDs and unchanged inputs,
+329.7 s (`r13-refined-leads-full`). These are still fixed-cylinder prerequisites,
+not R13 completion. Moving rotor work is separately documented in
+[the rotating reference](r13-rotating-contact-reference.md).

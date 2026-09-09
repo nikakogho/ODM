@@ -15,7 +15,8 @@ from simulation.scripts import r13_penalty_jacobian_probe as derivatives
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True); p.add_argument('--fixed-endpoints',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True); p.add_argument('--fixed-endpoints',action='store_true')
+    p.add_argument('--refine-leads',action='store_true'); a=p.parse_args()
     if a.output.exists(): raise SystemExit('Refusing to overwrite equilibrium evidence')
     a.output.mkdir(parents=True); rows=[]
     for mesh in (32,64):
@@ -26,6 +27,11 @@ if __name__=='__main__':
             tangent=np.array([0.,1.,.033/(12*np.pi*radius)]); tangent/=np.linalg.norm(tangent)
             x[0]=np.array([radius,0.,-.0165])-.1*tangent
             x[-1]=np.array([radius,0.,.0165])+.1*tangent
+        if a.refine_leads:
+            max_length=2*np.pi*radius/mesh
+            left=np.linspace(x[0],x[1],int(np.ceil(np.linalg.norm(x[1]-x[0])/max_length))+1)
+            right=np.linspace(x[-2],x[-1],int(np.ceil(np.linalg.norm(x[-1]-x[-2])/max_length))+1)
+            x=np.concatenate((left[:-1],x[1:-1],right[1:]))
         # Authored new reference lengths: equal 40 N initial axial preload.
         # Endpoints are fixed; unlike the original test, no 1000/40 N pull is applied.
         rest=np.linalg.norm(np.diff(x,axis=0),axis=1)/(1+40/ea)
@@ -53,7 +59,7 @@ if __name__=='__main__':
                     x=proposal; break
             else: polish_failure='No energy-nonincreasing residual-reducing Newton step'; break
         f,axial,normal,n,t,N=contact.evaluate(x,rest,ea,k,radius)
-        row={'mesh':mesh,'fixed_common_endpoints':a.fixed_endpoints,'elapsed_s':time.perf_counter()-start,'optimizer_success':bool(result.success),'message':str(result.message),
+        row={'mesh':mesh,'fixed_common_endpoints':a.fixed_endpoints,'refined_leads':a.refine_leads,'elapsed_s':time.perf_counter()-start,'optimizer_success':bool(result.success),'message':str(result.message),
              'calls':count,'polish_residuals_N':polish,'polish_failure':polish_failure,'free_force_residual_N':float(np.max(np.abs(f[1:-1]))),'positions':x,'reference_lengths':rest,
              'initial_positions':initial,'endpoint_reactions':-f[[0,-1]],'normal_contacts':int(np.count_nonzero(N)),
              'axial_energy_J':axial,'normal_energy_J':normal,'fixture_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
