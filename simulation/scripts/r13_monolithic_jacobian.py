@@ -54,19 +54,30 @@ def impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,pinned):
         if pinned[i]: velocity[i]=0.
     new=x+dt*velocity; spin=z[2*n+1]/radius; q=z[n:2*n].reshape(count,3)
     matrices=np.zeros((count,3,3)); weights=np.zeros((count,2)); column=np.zeros(2*n+4)
+    velocity_blocks=np.zeros((count,2,3,3)); I=np.eye(3); S=np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,0.]])
     for i in range(count-1):
-        w,normal,_,_,pressure,_=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        w,normal,dweight,dnormal,pressure,k=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
         weights[i]=w; point=w[0]*new[i]+w[1]*new[i+1]; arm=np.array([-point[1],point[0],0.])
         relative=w[0]*velocity[i]+w[1]*velocity[i+1]-spin*arm
         P=np.eye(3)-np.outer(normal,normal); proposed=P@(q[i]-relative)
         length=np.sqrt(np.dot(proposed,proposed)); bound=mu*pressure*dt/rho[i]
-        if bound<=0: D=np.zeros((3,3))
+        unit=np.zeros(3)
+        if bound<=0: full=np.zeros((3,3))
         elif length>bound:
-            unit=proposed/length; D=(bound/length)*(P-np.outer(unit,unit))
-        else: D=P
+            unit=proposed/length; full=(bound/length)*(I-np.outer(unit,unit))
+        else: full=I
+        D=full@P
         matrices[i]=np.eye(3)-D; column[n+3*i:n+3*(i+1)]=-D@arm/radius
+        vector=q[i]-relative
+        for b in range(2):
+            if pinned[i+b]: continue
+            dpoint=dt*(w[b]*I+np.outer(new[i+1]-new[i],dweight[b]))
+            drelative=w[b]*I+dt*np.outer(velocity[i+1]-velocity[i],dweight[b])-spin*S@dpoint
+            proposed_derivative=-(np.dot(normal,vector)*I+np.outer(normal,vector))@(dt*dnormal[b])-P@drelative
+            dbound=-mu*dt/rho[i]*k*w[b]*normal*dt if pressure>0 else np.zeros(3)
+            velocity_blocks[i,b]=-full@proposed_derivative-np.outer(unit,dbound)
     matrices[-1]=np.eye(3); column[2*n+1]=1.
-    return matrices,weights,column
+    return matrices,weights,column,velocity_blocks
 
 
 def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pinned=None,inverse=None,mu=None):
@@ -83,7 +94,9 @@ def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pin
     mask=np.zeros(count,dtype=np.bool_) if pinned is None else pinned
     omega=2*n+1
     if analytic:
-        matrices,weights,column=impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,mask)
+        matrices,weights,column,velocity_blocks=impulse_derivatives(z,x,dt,rest,radius,stiffness,mu,rho,mask)
+        selected=np.flatnonzero((cols<n)&(rows>=n)); edge=(rows[selected]-n)//3; endpoint=cols[selected]//3-edge
+        data[selected]=velocity_blocks[edge,endpoint,(rows[selected]-n)%3,cols[selected]%3]
         selected=np.flatnonzero(cols>=n); edge=(cols[selected]-n)//3; component=cols[selected]%3; target=rows[selected]
         contact=target>=n
         data[selected[contact]]=matrices[edge[contact],(target[contact]-n)%3,component[contact]]

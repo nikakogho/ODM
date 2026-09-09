@@ -67,9 +67,28 @@ class MonolithicJacobianTests(unittest.TestCase):
         from simulation.scripts.r13_monolithic_jacobian import impulse_derivatives
         model,x,v=monolithic.MonolithicCoulombTests().fixture(); n=x.size
         z=np.zeros(2*n+4); rho=np.ones(len(x)); pinned=np.ones(len(x),dtype=bool)
-        matrices,weights,column=impulse_derivatives(z,x,.01,model.rest,model.radius,model.stiffness,0.,rho,pinned)
+        matrices,weights,column,velocity_blocks=impulse_derivatives(z,x,.01,model.rest,model.radius,model.stiffness,0.,rho,pinned)
         np.testing.assert_array_equal(matrices,np.tile(np.eye(3),(len(x),1,1)))
         np.testing.assert_array_equal(column[:2*n],0.)
+        np.testing.assert_array_equal(velocity_blocks,0.)
+
+    def test_near_disk_boundary_uses_one_consistent_derivative_branch(self):
+        model,x,v=monolithic.MonolithicCoulombTests().fixture(); count=len(x); n=x.size; dt=.001
+        inverse=1/model.mass; pinned=np.zeros(count,dtype=bool); rho=np.full(count,.01)
+        pressure=geometry.geometry(x[0],x[1],model.rest[0],model.stiffness,model.radius)[4]
+        bound=model.mu*pressure*dt/rho[0]; z=np.zeros(2*n+4); z[n+1]=bound*(1-1e-9)
+        def fun(a):
+            return evaluate_state(a,x,v,model.rest,model.mass,inverse,model.inertia,model.ea,model.stiffness,
+                                 model.radius,model.mu,model.external_forces,pinned,rho,dt,0.,0.)[0]
+        full=jacobian(fun,z,x,dt,model.rest,model.radius,model.stiffness,model.inertia,rho,pinned=pinned,inverse=inverse,mu=model.mu).toarray()
+        central=jacobian(fun,z,x,dt,model.rest,model.radius,model.stiffness,model.inertia,rho,pinned=pinned).toarray()
+        direction=np.zeros_like(z); direction[1]=1.; direction[n+1]=-1.
+        h=1e-8; one_sided=(fun(z+h*direction)-fun(z))/h
+        self.assertAlmostEqual(float((full@direction)[n+1]),one_sided[n+1],delta=1e-6)
+        # A broad central perturbation averages across stick/slip. Combining
+        # that velocity block with a single-branch impulse block is inconsistent.
+        mixed=full.copy(); mixed[n:2*n,:n]=central[n:2*n,:n]
+        self.assertGreater(abs(float((mixed@direction)[n+1])-one_sided[n+1]),.1)
 
     def test_impulse_guess_changes_only_numerical_start(self):
         model,x,v=monolithic.MonolithicCoulombTests().fixture()
