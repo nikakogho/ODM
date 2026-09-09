@@ -1,0 +1,58 @@
+         190961 function calls (190801 primitive calls) in 2.399 seconds
+
+   Ordered by: cumulative time
+   List reduced from 215 to 50 due to restriction <50>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    0.000    0.000    2.399    0.240 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\profile_r13_monolithic_step.py:33(solve)
+       10    0.002    0.000    2.399    0.240 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_monolithic_coulomb.py:86(step)
+       10    0.003    0.000    2.388    0.239 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_monolithic_jacobian.py:71(solve)
+       80    0.105    0.001    2.186    0.027 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_monolithic_jacobian.py:50(jacobian)
+     3140    2.099    0.001    2.103    0.001 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_monolithic_coulomb.py:99(evaluate)
+       80    0.031    0.000    0.124    0.002 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_bordered_radau.py:14(__init__)
+      480    0.002    0.000    0.048    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_index.py:29(__getitem__)
+      640    0.004    0.000    0.044    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:30(__init__)
+      320    0.000    0.000    0.021    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:553(_get_sliceXslice)
+      320    0.001    0.000    0.020    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:709(_get_submatrix)
+      160    0.001    0.000    0.017    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_coo.py:32(__init__)
+     1120    0.002    0.000    0.016    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_base.py:1695(_get_index_dtype)
+     1120    0.008    0.000    0.013    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_sputils.py:263(get_index_dtype)
+      160    0.013    0.000    0.013    0.000 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_bordered_radau.py:33(band)
+       80    0.003    0.000    0.013    0.000 C:\Users\nikak\source\repos\ODM\.experimental\radau-worktree\simulation\scripts\r13_bordered_radau.py:38(solve)
+       80    0.000    0.000    0.010    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_csc.py:140(_get_arrayXslice)
+       80    0.001    0.000    0.010    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:654(_minor_index_fancy)
+     1440    0.002    0.000    0.009    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\_core\numeric.py:675(flatnonzero)
+      330    0.007    0.000    0.008    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\lib\_index_tricks_impl.py:343(__getitem__)
+       80    0.000    0.000    0.008    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_csc.py:131(_get_sliceXarray)
+       80    0.002    0.000    0.008    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:579(_major_index_fancy)
+       80    0.000    0.000    0.007    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:492(sum)
+       80    0.000    0.000    0.007    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:995(tocoo)
+       80    0.001    0.000    0.007    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_base.py:1439(sum)
+      640    0.002    0.000    0.007    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:166(check_format)
+       80    0.001    0.000    0.007    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_coo.py:414(_coo_to_compressed)
+      480    0.004    0.000    0.006    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_index.py:298(_validate_indices)
+      160    0.001    0.000    0.006    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_coo.py:203(_check)
+      240    0.000    0.000    0.006    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:1072(sum_duplicates)
+      160    0.002    0.000    0.006    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\_lib\_util.py:1100(wrapper)
+  660/580    0.002    0.000    0.006    0.000 {built-in method builtins.abs}
+      160    0.000    0.000    0.006    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_base.py:1006(__matmul__)
+     1600    0.001    0.000    0.005    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\_core\fromnumeric.py:48(_wrapfunc)
+      800    0.002    0.000    0.005    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:1132(prune)
+      320    0.005    0.000    0.005    0.000 {built-in method scipy.sparse._sparsetools.get_csr_submatrix}
+       80    0.000    0.000    0.005    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_data.py:37(__abs__)
+      160    0.001    0.000    0.005    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_base.py:875(_matmul_dispatch)
+       80    0.004    0.000    0.004    0.000 {built-in method scipy.sparse._sparsetools.coo_tocsr}
+      800    0.002    0.000    0.004    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_sputils.py:443(check_shape)
+    19010    0.004    0.000    0.004    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numba\core\serialize.py:30(_numba_unpickle)
+     2200    0.004    0.000    0.004    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       80    0.000    0.000    0.004    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:1189(_with_data)
+    16430    0.003    0.000    0.004    0.000 {built-in method builtins.isinstance}
+     3440    0.001    0.000    0.004    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_base.py:372(nnz)
+     4780    0.003    0.000    0.003    0.000 {built-in method numpy.array}
+     1440    0.001    0.000    0.003    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\_core\fromnumeric.py:2031(nonzero)
+    22910    0.003    0.000    0.003    0.000 {built-in method builtins.len}
+     1520    0.002    0.000    0.003    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\_core\fromnumeric.py:1917(ravel)
+       80    0.000    0.000    0.003    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\sparse\_compressed.py:1124(sort_indices)
+       80    0.000    0.000    0.003    0.000 C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\scipy\linalg\_decomp_lu.py:134(lu_solve)
+
+

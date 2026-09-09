@@ -30,6 +30,18 @@ class Result:
 
 
 @njit(cache=False)
+def contact_values(a,b,reference,stiffness,radius):
+    # Same closest-segment geometry as geometry.geometry, without its unused
+    # derivative tensors. This is a value evaluation, not a new contact law.
+    d=b-a; dxy=d.copy(); dxy[2]=0.; axy=a.copy(); axy[2]=0.
+    denominator=geometry.dot(dxy,dxy)
+    t=.5 if denominator<1e-28 else min(1.,max(0.,-geometry.dot(axy,dxy)/denominator))
+    r=axy+t*dxy; rho=np.sqrt(geometry.dot(r,r))
+    normal=r/rho; weights=np.array([1-t,t])
+    return weights,normal,stiffness*reference*max(0.,radius-rho)
+
+
+@njit(cache=False)
 def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,external,pinned,rho,dt,torque,omega):
     count=len(mass); n=3*count
     velocity=z[:n].reshape(count,3).copy(); impulses=z[n:2*n].reshape(count,3)*rho[:,None]
@@ -41,7 +53,7 @@ def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,extern
     conservative=forces(x,new,rest,ea,stiffness,radius)
     cable_impulse=np.zeros_like(x); rotational=0.; heat=0.; contact_residual=np.zeros_like(x)
     for i in range(count-1):
-        w,normal,_,_,pressure,_=geometry.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        w,normal,pressure=contact_values(new[i],new[i+1],rest[i],stiffness,radius)
         point=w[0]*new[i]+w[1]*new[i+1]; arm=np.array([-point[1],point[0],0.])
         relative=w[0]*velocity[i]+w[1]*velocity[i+1]-spin*arm
         tangent=relative-normal*np.dot(normal,relative)
@@ -64,7 +76,7 @@ def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,extern
 def contact_scaling(x,rest,inverse,inertia,stiffness,radius):
     rho=np.ones(len(x))
     for i in range(len(x)-1):
-        w,normal,_,_,_,_=geometry.geometry(x[i],x[i+1],rest[i],stiffness,radius)
+        w,normal,_=contact_values(x[i],x[i+1],rest[i],stiffness,radius)
         point=w[0]*x[i]+w[1]*x[i+1]
         mobility=w[0]**2*inverse[i]+w[1]**2*inverse[i+1]+(point[0]**2+point[1]**2)/inertia
         rho[i]=1/max(mobility,1e-30)

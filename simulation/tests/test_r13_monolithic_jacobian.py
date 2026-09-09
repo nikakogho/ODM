@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from simulation.scripts.r13_monolithic_coulomb import evaluate_state,step
+from simulation.scripts.r13_monolithic_coulomb import evaluate_state,step,contact_values
+from simulation.scripts import r13_penalty_jacobian_probe as geometry
 from simulation.scripts.r13_monolithic_jacobian import jacobian,structure
 from simulation.tests import test_r13_continuous_rotor_contact as continuous
 from simulation.tests import test_r13_monolithic_coulomb as monolithic
@@ -48,6 +49,17 @@ class MonolithicJacobianTests(unittest.TestCase):
 
     def test_cached_structure_is_read_only(self):
         for array in structure(5): self.assertFalse(array.flags.writeable)
+
+    def test_value_only_contact_matches_full_geometry(self):
+        rng=np.random.default_rng(7)
+        segments=[(rng.normal(size=3),rng.normal(size=3)) for _ in range(30)]
+        segments += [(np.array([.9,0.,0.]),np.array([.9,0.,1.])),
+                     (np.array([2.,0.,0.]),np.array([3.,0.,0.])),
+                     (np.array([3.,0.,0.]),np.array([2.,0.,0.]))]
+        for a,b in segments:
+            full=geometry.geometry(a,b,.03,1e6,1.); values=contact_values(a,b,.03,1e6,1.)
+            np.testing.assert_array_equal(values[0],full[0]); np.testing.assert_array_equal(values[1],full[1])
+            self.assertEqual(values[2],full[4])
 
 
 if __name__=='__main__': unittest.main()
