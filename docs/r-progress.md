@@ -23,14 +23,24 @@ No later checkpoint is complete merely because a prerequisite exists.
 
 ## Current status (2026-09-09; R13 still open)
 
-The latest completed full suite has **1,122 passing tests**, exact test-ID
-coverage and unchanged sources, 442.3 seconds (`r13-conservative-repair-full`).
-The corresponding 38-test focused set passes; the finer multi-turn campaign
-is still running.
-The energy-consistent, adaptive fixed-carrier reference completes all four
-coarse cases with exact restarts and physical energy closure. Its automated
-audit **fails the one-percent refinement gate**. It is not enabled in the
-supported-body runtime.
+The latest completed full suite has **1,199 passing tests** and unchanged
+sources, 495.7 seconds (`r13-incremental-and-import-main-full`). More recent
+solver changes have 20 passing focused tests (`r13-cold-retry-focused`); the
+new complete regression is running and is not yet claimed passed.
+
+The unsplit endpoint-Coulomb reference completes 32- and 64-element fine-time
+cases with exact replays. Tightening the root tolerance to 1e-10 m/s does not
+resolve the 128-element Newton failures. A reconstructed rejected step succeeds
+with a cold impulse guess; [failure diagnostics and certified retry](r13-newton-starting-guess-audit.md)
+are implemented, and the new 128-element campaign is running. The one-percent
+spatial refinement gate remains open. Numerical loss is explicitly distinct
+from physical friction heat. This model is not enabled in the supported runtime.
+
+A common translating-carrier precursor passes nine dynamics/Jacobian tests,
+including momentum exchange, gravity, refinement and dense/banded agreement.
+It prescribes carrier orientation and is not the full articulated-body join.
+Its new on-disk checkpoint test exposed a digest mismatch under Windows newline
+translation; the failed test is retained and that driver is not accepted.
 
 The separate reduced clutch's 50 Nm transfer case now passes its bounded
 energy/refinement checks with about 169 Nm transient tooth torque, using an
