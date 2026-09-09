@@ -46,13 +46,13 @@ def main():
             ('heat_J',1000.,'Friction work [mJ]'),('numerical_loss_J',1e6,'Numerical kinetic loss [microjoules]')]
     colors=plt.get_cmap('tab10'); meshes=sorted({r['mesh'] for r in rows}); steps=sorted({r['dt'] for r in rows},reverse=True)
     for row in rows:
-        trace=row['trace']; label=f"mesh {row['mesh']}, step {row['dt']*1e6:g} us"
+        trace=row['trace']; label=f"{row['mesh']} elems/turn, step {row['dt']*1e6:g} us"
         color=colors(meshes.index(row['mesh'])%10); style=('-', '--', ':', '-.')[steps.index(row['dt'])%4]
         for axis,(field,scale,title) in zip(axes.flat,fields):
             axis.plot([p['time']*1000 for p in trace],[p[field]*scale for p in trace],label=label,color=color,ls=style,lw=1.7)
             axis.set(xlabel='Simulated time [ms]',ylabel=title); axis.grid(alpha=.2)
     axes[0,0].legend(fontsize=9)
-    fig.suptitle('R13 fixed-carrier pulse: completed runs still require refinement',fontsize=13)
+    fig.suptitle('R13 fixed-carrier pulse: saved-run refinement comparison',fontsize=13)
     fig.supxlabel(f"Constant {reports[0]['tail_force_N']:g} N tail; {reports[0]['amplitude_Nm']:g} N m torque pulse. No body/harness/drive join.\n"
                   f"{excluded} incomplete cases not plotted; their failures remain in the source reports.",fontsize=10)
     fig.savefig(a.output/'comparison.png',dpi=150); plt.close(fig)
