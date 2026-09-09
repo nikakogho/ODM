@@ -17,7 +17,7 @@ A=np.array([[(88-7*root)/360,(296-169*root)/1800,(-2+3*root)/225],
 C=np.array([(4-root)/10,(4+root)/10,1.])
 
 
-def collocation(fun,jac,y,t,h,scale,statistics,max_iterations=20):
+def collocation(fun,jac,y,t,h,scale,statistics,max_iterations=20,banded=False):
     """Return owned stages, or reject without mutating the input."""
     n=len(y); eye=sparse.eye(n,format='csc')
     z=h*C[:,None]*fun(t,y)[None,:]
@@ -30,7 +30,11 @@ def collocation(fun,jac,y,t,h,scale,statistics,max_iterations=20):
         derivatives=[jac(t+C[i]*h,y+z[i]) for i in range(3)]
         blocks=[[((eye if i==j else sparse.csc_matrix((n,n)))-h*A[i,j]*derivatives[j]) for j in range(3)] for i in range(3)]
         M=sparse.bmat(blocks,format='csc'); scaled=inv@M@direct
-        factor=splu(scaled.tocsc()); statistics['nlu']+=1
+        if banded:
+            from simulation.scripts.r13_bordered_radau import Factor
+            factor=Factor(scaled.tocsc(),stages=3)
+        else: factor=splu(scaled.tocsc())
+        statistics['nlu']+=1
         correction=(scaling*factor.solve(-residual_value.ravel()/scaling)).reshape(3,n)
         if np.any(~np.isfinite(correction)): raise RuntimeError('Nonfinite full Newton correction')
         norm=float(np.max(abs(residual_value)/scale)); length=1.
@@ -47,7 +51,7 @@ def collocation(fun,jac,y,t,h,scale,statistics,max_iterations=20):
     raise RuntimeError('Full Newton iteration budget exceeded')
 
 
-def advance(model,y,start,duration,torque,rtol,atol,deadline=None,progress=None):
+def advance(model,y,start,duration,torque,rtol,atol,deadline=None,progress=None,banded=False):
     statistics={'nfev':0,'njev':0,'nlu':0,'newton_iterations':0,'rejections':0}
     def fun(t,state):
         if deadline is not None and time.perf_counter()>deadline: raise TimeoutError('Full Newton case wall-time budget exceeded')
@@ -63,9 +67,9 @@ def advance(model,y,start,duration,torque,rtol,atol,deadline=None,progress=None)
         if t+h==t or h<10*np.spacing(max(abs(t),1e-12)): raise RuntimeError('Full Newton step below clock resolution')
         scale=atol+rtol*abs(current)
         try:
-            whole=collocation(fun,jac,current,t,h,scale,statistics)[-1]
-            half=collocation(fun,jac,current,t,h/2,scale,statistics)[-1]
-            fine=collocation(fun,jac,half,t+h/2,h/2,atol+rtol*abs(half),statistics)[-1]
+            whole=collocation(fun,jac,current,t,h,scale,statistics,banded=banded)[-1]
+            half=collocation(fun,jac,current,t,h/2,scale,statistics,banded=banded)[-1]
+            fine=collocation(fun,jac,half,t+h/2,h/2,atol+rtol*abs(half),statistics,banded=banded)[-1]
             # Richardson divisor 2**5-1 for the fifth-order endpoint method.
             error=float(np.max(abs(fine-whole)/(31*(atol+rtol*np.maximum(abs(current),abs(fine))))))
         except RuntimeError:

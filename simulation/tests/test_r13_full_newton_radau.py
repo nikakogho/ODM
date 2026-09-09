@@ -55,5 +55,14 @@ class FullNewtonTests(unittest.TestCase):
             np.testing.assert_array_equal(expected,observed); self.assertTrue(events)
             self.assertTrue(all(isinstance(v,(float,int,np.floating)) for event in events for v in event.values()))
 
+    def test_banded_full_stage_physical_root_agrees(self):
+        from simulation.tests import test_r13_continuous_rotor_contact as fixtures
+        model,y=fixtures.ContinuousRotorTests().fixture(); scale=np.full(len(y),1e-6)
+        fun=lambda t,state:model.rhs(t,state,lambda time:.1)
+        jac=lambda t,state:model.jac(t,state,lambda time:.1)
+        a=collocation(fun,jac,y,0.,1e-7,scale,self.stats())
+        b=collocation(fun,jac,y,0.,1e-7,scale,self.stats(),banded=True)
+        np.testing.assert_allclose(a,b,rtol=1e-9,atol=1e-12)
+
 
 if __name__=='__main__': unittest.main()

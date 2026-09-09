@@ -96,7 +96,7 @@ class Model:
         atol=tolerances.vector(n)
         if full_newton:
             from simulation.scripts.r13_full_newton_radau import advance
-            return advance(self,y,start,duration,torque,rtol,atol,deadline,progress)
+            return advance(self,y,start,duration,torque,rtol,atol,deadline,progress,banded)
         def fun(t,state):
             if deadline is not None and time.perf_counter()>deadline: raise RuntimeError('Radau case wall-time budget exceeded')
             return self.rhs(t,state,torque)

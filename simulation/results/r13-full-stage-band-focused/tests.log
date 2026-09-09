@@ -1,0 +1,54 @@
+test_bordered_macro_agrees_and_restarts (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_bordered_macro_agrees_and_restarts) ... ok
+test_force_only_is_bitwise_identical (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_force_only_is_bitwise_identical) ... ok
+test_real_and_complex_physical_linear_solve (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_real_and_complex_physical_linear_solve) ... ok
+test_three_stage_factor_matches_dense (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_three_stage_factor_matches_dense) ... FAIL
+test_unexpected_long_range_rope_coupling_rejected (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_unexpected_long_range_rope_coupling_rejected) ... ok
+test_banded_full_stage_physical_root_agrees (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_banded_full_stage_physical_root_agrees) ... ok
+test_deadline_and_failure_preserve_input (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_deadline_and_failure_preserve_input) ... ok
+test_free_rotor_energy_and_exact_macro_restart (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_free_rotor_energy_and_exact_macro_restart) ... ok
+test_nonlinear_stage_jacobians_against_independent_reference (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_nonlinear_stage_jacobians_against_independent_reference) ... ok
+test_progress_is_observational (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_progress_is_observational) ... ok
+test_tableau_and_stiff_linear_stages (simulation.tests.test_r13_full_newton_radau.FullNewtonTests.test_tableau_and_stiff_linear_stages) ... ok
+test_dimensioned_order_and_legacy_mapping (simulation.tests.test_r13_radau_tolerances.ToleranceTests.test_dimensioned_order_and_legacy_mapping) ... ok
+test_explicit_legacy_replay_and_custom_free_rotor (simulation.tests.test_r13_radau_tolerances.ToleranceTests.test_explicit_legacy_replay_and_custom_free_rotor) ... ok
+test_reject_invalid_scales (simulation.tests.test_r13_radau_tolerances.ToleranceTests.test_reject_invalid_scales) ... ok
+
+======================================================================
+FAIL: test_three_stage_factor_matches_dense (simulation.tests.test_r13_bordered_radau.BorderedRadauTests.test_three_stage_factor_matches_dense)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_bordered_radau.py", line 32, in test_three_stage_factor_matches_dense
+    np.testing.assert_allclose(Factor(M,stages=3).solve(rhs),np.linalg.solve(M.toarray(),rhs),rtol=1e-9,atol=1e-9)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-09, atol=1e-09
+
+Mismatched elements: 53 / 204 (26%)
+First 5 mismatches are at indices:
+ [4, 1]: 0.0517030826019868 (ACTUAL), 0.05170308434492526 (DESIRED)
+ [7, 1]: 0.4347925992149091 (ACTUAL), 0.43479260085381277 (DESIRED)
+ [10, 0]: 0.37956859354228745 (ACTUAL), 0.37956859194999654 (DESIRED)
+ [13, 0]: 0.02804585430515688 (ACTUAL), 0.028045852595024387 (DESIRED)
+ [15, 0]: -19267.983776570953 (ACTUAL), -19267.983796449185 (DESIRED)
+Max absolute difference among violations: 0.00030475
+Max relative difference among violations: 7.55576172e-08
+ ACTUAL: array([[-9.454098e-01, -1.474734e+00],
+       [-7.499162e-01, -6.760552e-01],
+       [ 3.420743e-01,  1.001317e+00],...
+ DESIRED: array([[-9.454098e-01, -1.474734e+00],
+       [-7.499162e-01, -6.760552e-01],
+       [ 3.420743e-01,  1.001317e+00],...
+
+----------------------------------------------------------------------
+Ran 14 tests in 10.207s
+
+FAILED (failures=1)

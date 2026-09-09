@@ -19,6 +19,27 @@ class BorderedRadauTests(unittest.TestCase):
         A=sparse.eye(34,format='lil'); A[0,9]=.1
         with self.assertRaises(ValueError): Factor(A.tocsc())
 
+    def test_three_stage_factor_matches_dense(self):
+        from simulation.scripts.r13_full_newton_radau import A as tableau
+        model,y=fixtures.ContinuousRotorTests().fixture(); size=len(y); eye=sparse.eye(size,format='csc')
+        jacobians=[]
+        for speed in (.01,.03,-.01):
+            state=y.copy(); state[-3]=speed; jacobians.append(model.jac(0.,state,lambda t:.1))
+        matrix=sparse.bmat([[(eye if i==j else sparse.csc_matrix((size,size)))-1e-5*tableau[i,j]*jacobians[j] for j in range(3)] for i in range(3)],format='csc')
+        # Raw metre/velocity/energy coordinates have condition number ~1e12.
+        # Check forward agreement in dimensioned coordinates, as used by the
+        # full Newton solver, instead of demanding unattainable raw accuracy.
+        physical_scale=np.tile(np.r_[np.full(15,1e-9),np.full(15,1e-5),1e-9,1e-5,1e-9,1e-9],3)
+        self.assertGreater(np.linalg.cond(matrix.toarray()),1e10)
+        matrix=(sparse.diags(1/physical_scale)@matrix@sparse.diags(physical_scale)).tocsc()
+        self.assertLess(np.linalg.cond(matrix.toarray()),1e6)
+        rhs=np.random.default_rng(139).normal(size=(3*size,2))
+        for scalar in (1.,1.+.2j):
+            M=scalar*matrix
+            np.testing.assert_allclose(Factor(M,stages=3).solve(rhs),np.linalg.solve(M.toarray(),rhs),rtol=1e-9,atol=1e-9)
+        for invalid in (0,True,1.5):
+            with self.assertRaises(ValueError): Factor(matrix,stages=invalid)
+
     def test_force_only_is_bitwise_identical(self):
         model,y=fixtures.ContinuousRotorTests().fixture(); x,v,w=model.unpack(y)
         for speed in (w,0.,-1.):

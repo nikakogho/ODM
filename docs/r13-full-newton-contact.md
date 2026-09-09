@@ -27,3 +27,31 @@ receive only scalar diagnostics and are tested not to change results.
 The fixed carrier, missing supported-body/drivetrain join and provisional
 material/geometry boundaries are unchanged. No physical material damping or
 unexplained energy correction is introduced.
+
+## Initial six-turn outcome and structured linear solve
+
+The initial two-millisecond campaign fails its 180 s budget for both meshes.
+The 32-mesh case completes the first millisecond with shaft speed
+0.0374506609 rad/s and accepted internal progress to approximately 1.092 ms.
+The 64-mesh case has no completed macro, although diagnostics show internally
+accepted progress to approximately 0.495 ms. Neither is a successful complete
+or restarted trajectory.
+
+A further implementation generalizes the bordered factorization to three
+stages: 18 rope states per node and 12 shaft/ledger border states. It rejects
+couplings outside the declared neighboring-node structure. Fourteen focused
+tests now pass in `r13-full-stage-band-focused-v2`, including a stage-specific
+physical-root comparison and real/complex scaled-matrix comparisons.
+
+The initial matrix test failed an over-stringent componentwise forward-error
+requirement on an unscaled mixed-unit matrix. An independent diagnostic gave
+condition number 1.455e12, relative infinity-norm solution difference 8.03e-10,
+and componentwise backward error 3.21e-10. Dimensioned scaling reduced the
+tested condition number to 2.87e4 and the scaled comparison error to 7.73e-13.
+The corrected test verifies the conditioning and independent forward agreement
+in scaled coordinates; the original failed report is retained. This does not
+prove all future physical matrices are well conditioned.
+
+Full Newton already scales its equations by their dimensioned local tolerances.
+The new structured path is optional and still needs full-trajectory accuracy
+and runtime evidence. Its initial campaign is not yet complete.
