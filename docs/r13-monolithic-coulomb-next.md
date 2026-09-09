@@ -61,3 +61,24 @@ An endpoint-velocity projection cannot simply be substituted while retaining
 the midpoint heat formula: its physical and numerical work require a fresh
 derivation. The isolated stopping/no-spurious-reversal test is therefore a
 blocking precursor, not an optional stress case to add after a capstan demo.
+
+## Literature boundary and next prototype
+
+Acary's study treats nonsmooth elastodynamics with unilateral contact and
+separates algorithmic energy/dissipation from mechanical work. Its Moreau–Jean
+formulation uses endpoint contact velocities alongside a theta-method for
+smooth terms; it is not the bare midpoint friction rule proposed above.
+This supports investigating an impulse/endpoint formulation, but does not
+supply a proof for our nonlinear rope, moving friction geometry or capstan
+thermal ledger. [Primary research report, sections 4–5](https://arxiv.org/html/1410.2499).
+
+The next bounded prototype will therefore start with backward-Euler endpoint
+kinematics, a monolithic Coulomb impulse equation, and the existing conservative
+discrete gradient. Its kinetic algorithmic loss is explicitly
+`0.5 sum(m |v_new-v_old|²) + 0.5 J (omega_new-omega_old)²`.
+That term must remain numerical loss, never physical friction heat. Physical
+friction work uses endpoint relative velocity in this first-order scheme.
+Both that work approximation and all trajectory/force errors require step
+refinement. Angular-momentum consistency with moving contact geometry needs
+its own check; no theorem for a linear fixed-geometry system is transferred
+to this nonlinear case by assertion.
