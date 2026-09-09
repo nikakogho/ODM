@@ -47,10 +47,34 @@ campaign's own forward/replay costs and mesh scaling must be reported separately
 after its accepted accuracy window is established. All timings are observations
 on this host under concurrent work, not a controlled hardware benchmark.
 
+## Independent deforming-cable limit
+
+A second reference evolves three taut axial elements with the first node fixed,
+constant 10 N preload, 1 m reference lengths, EA = 1000 N and free-node masses
+1.5, 2 and 1 kg. Small initial perturbations keep every element taut, which the
+campaign explicitly checks. The cable stays clear of the cylinder, so there is
+no contact or physical friction heat.
+
+An independently assembled incidence/stiffness matrix and matrix exponential
+give the exact linear motion. They do not use the cable force evaluator or its
+time integrator. Tests check the exact propagator's energy identity and
+composition, then compare actual solver displacement and velocity trajectories.
+
+The finest 0.125 ms step gives maximum errors of 0.8385 percent in displacement
+and 0.9493 percent in velocity, passing the one-percent trajectory gate.
+The error decreases on each of five successive timesteps. Energy defects are
+below 3e-14 J. Numerical energy loss is retained separately, not described as
+physical damping. Both focused tests pass, and saved plots show the coarse
+method's numerical damping and its reduction under refinement.
+
+Evidence: `r1304-elastic-reference-v2`, `r1304-elastic-focused-v2` and the
+visually checked, readable `r1304-elastic-plot-v2`.
+
 ## What this reference does not establish
 
-The closed-form solution qualifies the dry-friction event/rotor limit. It is
-not an independent solution of the complete deforming six-turn cable, body or
+The closed-form rotor and matrix-exponential cable solutions qualify separate
+dry-friction and elastic-deformation limits. Neither is an independent solution
+of the complete deforming six-turn cable, body or
 drive assembly. Those models retain their own conservation, refinement and
 later integrated cross-solver obligations. Do not describe this plot as
 independent physical validation of the full system.
