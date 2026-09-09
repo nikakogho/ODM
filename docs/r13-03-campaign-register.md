@@ -19,6 +19,16 @@ The common prepared fixture SHA-256 is
 | `r1303-midpoint-pulse-256` | Same midpoint time integration | 256 at 5/2.5 us | First case completes and replays exactly; subsequent case deliberately interrupted; no final campaign guard |
 | `r1303-midpoint-finer-128` | Same midpoint time integration | 128 at 1.25/0.625 us | Deliberately interrupted; incomplete, not acceptance evidence |
 | `r1303-quasi-tight-root-128` | Endpoint equations with the same 12-iteration quasi-Newton candidate | 128 at 0.15625 us, root 1e-10 m/s | Prospective tight-root comparison in progress; does not assume the candidate window passes |
+| `r1303-radau-prefix-128` | Two-stage Radau IIA with unsmoothed stage contact | 128 at 5/2.5 us, 2 ms prefix | Rejected first-step roots; absolute-coordinate force cancellation diagnosed and retained on `codex/r1303-radau-coulomb` |
+| `r1303-radau-increment-prefix-128` | Same Radau equations, increment-preserving endpoint force evaluation | Same prefix | Corrected prefix/replay in progress; eight focused tests pass; not a full 10 ms pulse |
+
+The completed 128-resolution 0.3125 us endpoint row replays exactly. Its
+preliminary comparison with 0.625 us gives 7.00% final velocity difference,
+so this next pair also fails; final whole-campaign provenance is still pending.
+
+The 512/1024 static fixture family is now prepared and rechecked at the
+unchanged 1e-6 N final force gate. See [preparation evidence](r13-03-finer-static-preparation.md).
+It has not yet passed a dynamic spatial-refinement campaign.
 
 ## Source separation
 
