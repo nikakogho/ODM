@@ -28,7 +28,8 @@ def valid(row):
         if row['failure'] is not None or row['restart_exact'] is not True: return False
         dt,duration,tol=(row[k] for k in ('dt','duration','root_tolerance_m_s'))
         if not all(finite(v) and v>0 for v in (dt,duration,tol)): return False
-        if duration!=row['forcing_duration']: return False  # A prefix cannot close this gate.
+        if duration!=.01 or duration!=row['forcing_duration'] or tol>1e-9: return False
+        # This seal is for the declared 10 ms pulse, not a relabeled prefix or loose root.
         count=round(duration/dt); trace=row['trace']
         if count<2 or len(trace)!=count or abs(count*dt-duration)>1e-12: return False
         prior=0.

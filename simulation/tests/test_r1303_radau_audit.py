@@ -6,9 +6,9 @@ from simulation.scripts.audit_r1303_radau_campaign import CORE,FIELDS,PHYSICAL,a
 class RadauAuditTests(unittest.TestCase):
     def inputs(self):
         rows=[]
-        for mesh,dt,tol in ((8,.5,1e-9),(8,.25,1e-9),(16,.5,1e-9),(16,.25,1e-9),(16,.25,1e-10)):
-            trace=[dict({k:0. for k in FIELDS},time=(i+1)*dt,maximum_tension_N=40.) for i in range(round(1/dt))]
-            rows.append(dict(mesh=mesh,dt=dt,duration=1.,forcing_duration=1.,root_tolerance_m_s=tol,failure=None,restart_exact=True,
+        for mesh,dt,tol in ((8,.005,1e-9),(8,.0025,1e-9),(16,.005,1e-9),(16,.0025,1e-9),(16,.0025,1e-10)):
+            trace=[dict({k:0. for k in FIELDS},time=(i+1)*dt,maximum_tension_N=40.) for i in range(round(.01/dt))]
+            rows.append(dict(mesh=mesh,dt=dt,duration=.01,forcing_duration=.01,root_tolerance_m_s=tol,failure=None,restart_exact=True,
                              trace=trace,angle=0.,omega=0.,heat_J=0.,shaft_work_J=0.,external_work_J=0.,energy_balance_remainder_J=0.,
                              angular_balance_remainder_Nms=0.,maximum_root_residual_m_s=0.,final_positions=[[1.,0.,0.],[2.,0.,0.]],
                              final_velocity=[[0.,0.,0.],[0.,0.,0.]],final_stage_guess=[[0.]*16]*2))
@@ -63,3 +63,11 @@ class RadauAuditTests(unittest.TestCase):
         self.assertTrue(audit([report],[f])['passed'])
         other=copy.deepcopy(report); other['factor_solver']='full-border'
         self.assertFalse(audit([report,other],[f,f])['gates']['same_fixture_and_equations'])
+
+    def test_shortened_pulse_and_loose_declared_roots_cannot_close_gate(self):
+        report,_=self.inputs(); row=report['rows'][0]
+        row['root_tolerance_m_s']=1e-6; self.assertFalse(valid(row))
+        row['root_tolerance_m_s']=1e-9
+        row.update(duration=.002,forcing_duration=.002,dt=.001)
+        for i,p in enumerate(row['trace']): p['time']=(i+1)*.001
+        self.assertFalse(valid(row))
