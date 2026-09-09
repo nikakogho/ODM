@@ -45,7 +45,9 @@ def valid(row):
         root=row['maximum_root_residual_m_s']
         if not finite(root) or not 0<=root<=tol: return False
         x=np.asarray(row['final_positions'],dtype=float); v=np.asarray(row['final_velocity'],dtype=float); guess=np.asarray(row['final_stage_guess'],dtype=float)
-        if x.ndim!=2 or x.shape[1]!=3 or len(x)<2 or v.shape!=x.shape or guess.shape!=(2,2*x.size+4): return False
+        stages=row.get('stages',2)
+        if type(stages) is not int or stages not in (2,3): return False
+        if x.ndim!=2 or x.shape[1]!=3 or len(x)<2 or v.shape!=x.shape or guess.shape!=(stages,2*x.size+4): return False
         if any(not np.all(np.isfinite(a)) for a in (x,v,guess)): return False
         saved_v=guess[-1,:x.size].reshape(x.shape).copy(); saved_v[0]=0.
         if not np.array_equal(saved_v,v) or guess[-1,2*x.size+1]/PHYSICAL['contact_radius_m']!=row['omega']: return False
@@ -74,15 +76,19 @@ def audit(reports,fixtures):
     rows=[]; row_fixtures={}; signatures=[]; provenance=bool(reports) and len(reports)==len(fixtures)
     try:
         for report,fixture in zip(reports,fixtures):
-            provenance &= report['sources_unchanged'] is True and report['fixture_unchanged'] is True and report['method']=='two-stage-radau-iia-unsmoothed-coulomb'
+            stages=report.get('stages',2)
+            provenance &= type(stages) is int and stages in (2,3)
+            method=('two' if stages==2 else 'three')+'-stage-radau-iia-unsmoothed-coulomb'
+            provenance &= report['sources_unchanged'] is True and report['fixture_unchanged'] is True and report['method']==method
             source={k.replace('\\','/'):v for k,v in report['source_manifest'].items()}; provenance &= len(source)==len(report['source_manifest'])
             hashes={name:source['scripts/'+name] for name in CORE}; values=[report['fixture_sha256'],*hashes.values()]
             provenance &= all(type(v) is str and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in values)
             parameters=report['physical_parameters']; provenance &= all(parameters.get(k)==v for k,v in PHYSICAL.items())
-            signatures.append(json.dumps([hashes,report['fixture_sha256'],parameters],sort_keys=True))
+            signatures.append(json.dumps([hashes,report['fixture_sha256'],parameters,stages,method],sort_keys=True))
             ff={r['mesh']:r for r in fixture['rows']}; provenance &= len(ff)==len(fixture['rows'])
             for row in report['rows']:
                 rows.append(row); row_fixtures[id(row)]=ff[row['mesh']]
+                provenance &= row.get('stages',2)==stages
                 provenance &= np.shape(row['final_positions'])==np.shape(ff[row['mesh']]['positions'])
     except (KeyError,TypeError,ValueError): provenance=False
     comparisons=[]; ids=[]

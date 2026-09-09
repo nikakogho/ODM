@@ -45,3 +45,10 @@ class RadauAuditTests(unittest.TestCase):
     def test_restart_state_must_match_reported_final_velocity(self):
         report,_=self.inputs(); row=report['rows'][0]; row['final_velocity'][1][1]=.01
         self.assertFalse(valid(row))
+
+    def test_three_stage_rows_require_matching_method_and_cannot_mix(self):
+        first,f=self.inputs(); third=copy.deepcopy(first); third.update(stages=3,method='three-stage-radau-iia-unsmoothed-coulomb')
+        for row in third['rows']: row.update(stages=3,final_stage_guess=[[0.]*16 for _ in range(3)])
+        self.assertTrue(audit([third],[f])['passed'])
+        self.assertFalse(audit([first,third],[f,f])['gates']['same_fixture_and_equations'])
+        third['rows'][0]['stages']=2; self.assertFalse(audit([third],[f])['passed'])
