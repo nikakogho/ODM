@@ -1,0 +1,47 @@
+import copy
+import unittest
+from simulation.scripts.audit_r1303_radau_campaign import CORE,FIELDS,PHYSICAL,audit,valid
+
+
+class RadauAuditTests(unittest.TestCase):
+    def inputs(self):
+        rows=[]
+        for mesh,dt,tol in ((8,.5,1e-9),(8,.25,1e-9),(16,.5,1e-9),(16,.25,1e-9),(16,.25,1e-10)):
+            trace=[dict({k:0. for k in FIELDS},time=(i+1)*dt,maximum_tension_N=40.) for i in range(round(1/dt))]
+            rows.append(dict(mesh=mesh,dt=dt,duration=1.,forcing_duration=1.,root_tolerance_m_s=tol,failure=None,restart_exact=True,
+                             trace=trace,angle=0.,omega=0.,heat_J=0.,shaft_work_J=0.,external_work_J=0.,energy_balance_remainder_J=0.,
+                             angular_balance_remainder_Nms=0.,maximum_root_residual_m_s=0.,final_positions=[[1.,0.,0.],[2.,0.,0.]],
+                             final_velocity=[[0.,0.,0.],[0.,0.,0.]],final_stage_guess=[[0.]*16]*2))
+        report=dict(rows=rows,sources_unchanged=True,fixture_unchanged=True,method='two-stage-radau-iia-unsmoothed-coulomb',
+                    source_manifest={'scripts/'+name:'a'*64 for name in CORE},fixture_sha256='b'*64,
+                    physical_parameters=copy.deepcopy(PHYSICAL))
+        fixture=dict(rows=[dict(mesh=n,positions=[[1.,0.,0.],[2.,0.,0.]],reference_lengths=[1.]) for n in (8,16)])
+        return report,fixture
+
+    def test_complete_declared_synthetic_window_and_missing_gates(self):
+        report,f=self.inputs(); self.assertTrue(audit([report],[f])['passed'])
+        report['rows'].pop(); self.assertFalse(audit([report],[f])['gates']['root_tolerance_one_percent'])
+
+    def test_prefix_failure_root_and_balance_rejected(self):
+        report,_=self.inputs()
+        for change in (dict(forcing_duration=2.),dict(restart_exact=False),dict(failure='failed'),dict(maximum_root_residual_m_s=1e-6)):
+            row=copy.deepcopy(report['rows'][0]); row.update(change); self.assertFalse(valid(row))
+        row=copy.deepcopy(report['rows'][0]); row['trace'][0]['energy_balance_remainder_J']=1e-3; self.assertFalse(valid(row))
+        row=copy.deepcopy(report['rows'][0]); row['trace'][0]['heat_J']=-1e-3; self.assertFalse(valid(row))
+
+    def test_local_fields_cannot_hide_behind_matching_aggregate_metrics(self):
+        report,f=self.inputs(); report['rows'][-1]['final_velocity'][1][1]=.01
+        report['rows'][-1]['final_stage_guess'][-1][4]=.01
+        result=audit([report],[f]); self.assertFalse(result['passed'])
+        self.assertTrue(result['gates']['all_rows_valid']); self.assertFalse(result['gates']['root_tolerance_one_percent'])
+
+    def test_unbound_changed_method_duplicate_and_missing_source_rejected(self):
+        original,f=self.inputs()
+        for mutate in (lambda r:r.update(sources_unchanged=False),lambda r:r.update(method='endpoint'),lambda r:r['source_manifest'].pop('scripts/'+CORE[0])):
+            report=copy.deepcopy(original); mutate(report); self.assertFalse(audit([report],[f])['passed'])
+        report=copy.deepcopy(original); report['rows'].append(copy.deepcopy(report['rows'][0])); self.assertFalse(audit([report],[f])['gates']['unique_cases'])
+        report=copy.deepcopy(original); report['physical_parameters'].pop('ea_N'); self.assertFalse(audit([report],[f])['gates']['provenance'])
+
+    def test_restart_state_must_match_reported_final_velocity(self):
+        report,_=self.inputs(); row=report['rows'][0]; row['final_velocity'][1][1]=.01
+        self.assertFalse(valid(row))
