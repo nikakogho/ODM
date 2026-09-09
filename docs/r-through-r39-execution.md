@@ -41,10 +41,28 @@ open. All unbought parts and harness/routing positions remain candidates.
 | Checkpoint | Status | Evidence |
 |---|---|---|
 | R24 initial repair | Verified for bounded supported cases; final R24 open | 4a53f3a implementation, 1,296-test regression, five motion cases, refinement and fault counterexamples; see r24-initial-control-repair.md |
-| R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope |
-| R14–R23 integration | Open | No continuous deployment-to-loaded-motion claim |
+| R05 routing screen | Analytical substep verified; parent open | 4f87a48; physical rotor graph exposes launch-inertia and static-tail incompatibilities; see r05-launch-routing-reconciliation.md |
+| R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope; routing screen is not dynamic integration |
+| R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
+| R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |
-| R30–R33 | Open | E02 schema and earlier screens are partial inputs |
+| R30/R32 | Open | E02 schema and earlier screens are partial inputs; no whole-design optimization acceptance |
+| R31 bought-component audit | Source-boundary substep documented; parent open | fce4ca8; motor shaft variants and transient ratings are not manufacturing inputs; see r31-bought-component-boundaries.md |
+| R33 analysis tools | Enabling substep verified; final protocol open | 8797177 and 2a3ca57; uncertainty-aware comparison, identifiability, forged metadata rejection; see r33-validation-protocol-draft.md |
 | R34–R36 | External evidence gates open | No invented physical data |
-| R37–R39 | Open | E07 viewer is reduced-state replay only |
+| R37 | Open | E07 viewer is reduced-state replay only |
+| R38 solver-backed editor | Browser-verified reduced-model substep; parent open | 0a8267f; real edited-mass recalculation, invalid inputs, playback and narrow layout; see r38-supported-explorer.md |
+| R39 reproducibility | Fresh-environment substep passed; parent open | 1,356 tests, zero failures/errors/skips, exact IDs and unchanged sources; pinned dependencies and preflight; see r39-reproducibility-preflight.md |
 | R40 | Outside this acceptance request; open | Requires integrated and empirical evidence |
+
+## Next unresolved engineering dependency
+
+Resolve the actual payout/storage/load path before joining the launcher to the
+supported body. The current lightweight launch assumption and supported capstan
+assembly cannot be connected by replacing inertia or tail load at capture.
+The continuous 1D benchmark establishes a state/energy-accounting reference,
+not a physical solution to that architecture mismatch. Candidate winding-drum
+and independently braked output architectures must be evaluated explicitly.
+Then join electrical and housing reactions, distributed cable effects, capture,
+body and harness with feedback. The remaining computer work is substantial;
+R34's missing real measurements are not the cause of those implementation gaps.
