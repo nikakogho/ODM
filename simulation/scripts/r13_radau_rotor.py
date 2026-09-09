@@ -71,6 +71,12 @@ class Model:
         return derivative
 
     def jac(self,time,y,torque):
+        from simulation.scripts.r13_radau_sparse import assemble
+        x,v,omega=self.unpack(y)
+        c=friction.evaluate(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
+        return assemble(g.conservative(x,self.rest,self.ea,self.stiffness,self.radius),c,self.mass,self.inertia,torque(time),self.pinned)
+
+    def jac_reference(self,time,y,torque):
         x,v,omega=self.unpack(y); n=x.size
         c=friction.evaluate(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
         inverse=sparse.diags(np.repeat(1/self.mass,3)); J=sparse.lil_matrix((2*n+4,2*n+4))
