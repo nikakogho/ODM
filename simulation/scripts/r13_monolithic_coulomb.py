@@ -27,6 +27,7 @@ class Result:
     axial_angular_defect_Nms: float
     residual_m_s: float
     calls: int
+    rejected_root_attempts: tuple = ()
 
 
 @njit(cache=False)
@@ -110,10 +111,19 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
         return result if details else result[0]
     guess=np.r_[v.ravel(),np.zeros(n+4)]; guess[2*n+1]=radius*omega
     if impulse_guess is not None: guess[n:2*n-3]=(impulse_guess/rho[:-1,None]).ravel()
+    rejected=[]
     if solver=='dense': solution=root(evaluate,guess,method='hybr',options={'xtol':1e-10,'maxfev':max_calls})
     else:
-        from simulation.scripts.r13_monolithic_jacobian import solve
-        solution=solve(evaluate,guess,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned,inverse,model.mu)
+        from simulation.scripts.r13_monolithic_jacobian import solve,NewtonFailure
+        try:
+            solution=solve(evaluate,guess,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned,inverse,model.mu)
+        except NewtonFailure as exc:
+            if impulse_guess is None: raise
+            rejected.append(exc.witness)
+            # Restart only the algebraic guess, not time or physics. Shared
+            # evaluation/deadline budgets and the original certificate apply.
+            cold=guess.copy(); cold[n:2*n]=0.
+            solution=solve(evaluate,cold,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned,inverse,model.mu)
     residual,new,velocity,spin,impulses,conservative,cable_impulse,heat=evaluate(solution.x,True)
     certificate=float(np.max(abs(residual)))
     if not np.isfinite(certificate) or certificate>tolerance: raise RuntimeError(f'Monolithic root residual {certificate:g} m/s; {solution.message}')
@@ -129,4 +139,4 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
     angular_defect=angular(new,velocity,spin)-angular(x,v,omega)-external_angular
     if heat < -1e-10: raise RuntimeError('Endpoint contact produced negative friction heat')
     return Result(new.copy(),velocity.copy(),angle+dt*spin,float(spin),impulses[:-1].copy(),float(heat),float(algorithmic),
-                  float(shaft_work),float(external_work),float(defect),float(angular_defect),certificate,calls)
+                  float(shaft_work),float(external_work),float(defect),float(angular_defect),certificate,calls,tuple(rejected))

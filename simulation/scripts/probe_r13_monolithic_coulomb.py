@@ -45,7 +45,7 @@ def main():
             count=round(args.duration/dt); x=initial.copy(); v=np.zeros_like(x); angle=0.; w=0.; heat=0.; numerical=0.; shaft=0.; work=0.
             e0=energy(x,v,w); trace=[]; failure=None; restart=False; saved=None; start=time.perf_counter(); calls=0; maximum_root=0.; angular_defect=0.
             maximum_tension=0.; maximum_normal=0.; maximum_friction=0.; maximum_angular_defect=0.
-            previous=None
+            previous=None; failure_witness=None; rejected_attempts=[]
             if count//2==0: saved=(x.copy(),v.copy(),angle,w,heat,numerical,shaft,work,previous)
             def advance(x,v,angle,w,index,deadline,previous):
                 torque=args.torque*np.sin(np.pi*((index+1)*dt)/args.duration)**2
@@ -53,6 +53,8 @@ def main():
             try:
                 for index in range(count):
                     result=advance(x,v,angle,w,index,start+args.phase_budget,previous)
+                    if result.rejected_root_attempts:
+                        rejected_attempts.append(dict(step_index=index,attempts=result.rejected_root_attempts))
                     x,v,angle,w=result.positions,result.velocity,result.angle,result.omega
                     previous=result.impulses.copy() if args.warm_start else None
                     heat+=result.friction_heat_J; numerical+=result.algorithmic_loss_J; shaft+=result.shaft_work_J; work+=result.external_work_J
@@ -80,15 +82,17 @@ def main():
                     hh+=result.friction_heat_J; nn+=result.algorithmic_loss_J; ss+=result.shaft_work_J; ee+=result.external_work_J
                     if index%10==0: (args.output/'progress.json').write_text(dumps(dict(mesh=fixture['mesh'],dt=dt,phase='replay',completed=index+1,total=count,elapsed_s=time.perf_counter()-replay_start)))
                 restart=np.array_equal(x,xx) and np.array_equal(v,vv) and (angle,w,heat,numerical,shaft,work)==(aa,ww,hh,nn,ss,ee) and (not args.warm_start or np.array_equal(previous,pp))
-            except Exception as exc: failure=str(exc); forward=time.perf_counter()-start
+            except Exception as exc:
+                failure=str(exc); forward=time.perf_counter()-start
+                failure_witness=getattr(exc,'witness',None)
             row=dict(mesh=fixture['mesh'],dt=dt,duration=args.duration,root_tolerance_m_s=args.root_tolerance,
-                     failure=failure,restart_exact=restart,forward_elapsed_s=forward,total_elapsed_s=time.perf_counter()-start,
+                     failure=failure,failure_witness=failure_witness,rejected_root_attempts=rejected_attempts,restart_exact=restart,forward_elapsed_s=forward,total_elapsed_s=time.perf_counter()-start,
                      angle=angle,omega=w,trace=trace,heat_J=heat,numerical_loss_J=numerical,shaft_work_J=shaft,external_work_J=work,
                      numerical_loss_gate=numerical<=1e-7+.01*(abs(shaft)+abs(work)),maximum_root_residual_m_s=maximum_root,
                      accumulated_axial_angular_defect_Nms=angular_defect,maximum_accumulated_angular_defect_Nms=maximum_angular_defect,
                      maximum_tension_N=maximum_tension,maximum_element_normal_force_N=maximum_normal,
                      maximum_element_mean_friction_force_N=maximum_friction,
-                     calls=calls,final_positions=x,final_velocity=v)
+                     calls=calls,final_positions=x,final_velocity=v,final_impulse_guess=previous)
             rows.append(row); (args.output/'partial.json').write_text(dumps(dict(rows=rows)))
             print(dumps({k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity')}),flush=True)
     (args.output/'summary.json').write_text(dumps(dict(rows=rows,source_manifest=before,sources_unchanged=before==manifest(),

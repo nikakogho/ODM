@@ -113,6 +113,18 @@ def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pin
     return result
 
 
+class NewtonFailure(RuntimeError):
+    """Owned algebraic failure witness; never an accepted physical state."""
+    def __init__(self, message, z, residual, iteration, correction=None, linear_residual=None):
+        super().__init__(message)
+        self.witness = dict(iteration=int(iteration), iterate=z.copy(), residual=residual.copy(),
+                            maximum_residual_index=int(np.argmax(abs(residual))),
+                            maximum_residual=float(np.max(abs(residual))),
+                            residual_norm=float(np.linalg.norm(residual)),
+                            correction=None if correction is None else correction.copy(),
+                            linear_residual=linear_residual)
+
+
 def solve(fun,initial,x,dt,rest,radius,stiffness,inertia,rho,tolerance,pinned=None,inverse=None,mu=None):
     z=initial.copy(); residual=fun(z)
     for iteration in range(60):
@@ -124,11 +136,12 @@ def solve(fun,initial,x,dt,rest,radius,stiffness,inertia,rho,tolerance,pinned=No
             # Minimum-norm Newton correction for redundant reaction directions.
             # This changes the algebraic solve, not the physical contact law.
             correction=lsmr(J,-residual,atol=1e-12,btol=1e-12,maxiter=2000)[0]
-        if np.any(~np.isfinite(correction)): raise RuntimeError('Nonfinite monolithic Newton correction')
+        if np.any(~np.isfinite(correction)): raise NewtonFailure('Nonfinite monolithic Newton correction',z,residual,iteration)
+        linear_residual=float(np.max(abs(J@correction+residual)))
         old_norm=np.linalg.norm(residual)
         for power in range(30):
             candidate=z+correction*2.**(-power); value=fun(candidate)
             if np.linalg.norm(value)<old_norm or np.max(abs(value))<=tolerance:
                 z=candidate; residual=value; break
-        else: raise RuntimeError('Monolithic Newton line search failed')
-    raise RuntimeError('Monolithic Newton iteration budget exceeded')
+        else: raise NewtonFailure('Monolithic Newton line search failed',z,residual,iteration,correction,linear_residual)
+    raise NewtonFailure('Monolithic Newton iteration budget exceeded',z,residual,60)
