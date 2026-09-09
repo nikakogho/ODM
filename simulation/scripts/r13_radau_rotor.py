@@ -8,6 +8,29 @@ from simulation.scripts import r13_penalty_jacobian_probe as g
 from simulation.scripts import r13_continuous_rotor_contact as friction
 
 
+@dataclass(frozen=True)
+class AbsoluteTolerances:
+    """Dimensioned local error scales; not bounds on global physical error."""
+    position_m: float
+    velocity_m_s: float
+    angle_rad: float
+    spin_rad_s: float
+    energy_J: float
+
+    def __post_init__(self):
+        for value in self.__dict__.values():
+            if isinstance(value,bool) or not np.isscalar(value) or not np.isfinite(value) or value<=0:
+                raise ValueError('Absolute tolerances must be positive finite scalars')
+
+    @classmethod
+    def legacy(cls,rtol):
+        return cls(rtol*1e-3,rtol,rtol*1e-3,rtol,rtol*1e-3)
+
+    def vector(self,n):
+        return np.r_[np.full(n,self.position_m),np.full(n,self.velocity_m_s),
+                     self.angle_rad,self.spin_rad_s,self.energy_J,self.energy_J]
+
+
 def matrix(band):
     size=band.shape[1]; rr=[]; cc=[]; data=[]
     for offset in range(-5,6):
@@ -64,11 +87,13 @@ class Model:
         x,v,omega=self.unpack(y)
         return sum(g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[1:3])+.5*np.sum(self.mass[:,None]*v*v)+.5*self.inertia*omega**2
 
-    def step(self,y,start,duration,torque,rtol=1e-7,deadline=None,banded=False):
+    def step(self,y,start,duration,torque,rtol=1e-7,deadline=None,banded=False,absolute_tolerances=None):
         n=3*len(self.mass)
         if not np.isfinite(start) or not np.isfinite(duration) or duration<=0 or not 3e-14<=rtol<.1: raise ValueError('invalid interval or tolerance')
         if y.shape!=(2*n+4,) or np.any(~np.isfinite(y)) or any(np.any(y[n+3*i:n+3*i+3]!=0) for i in self.pinned): raise ValueError('invalid state or fixed-node velocity')
-        atol=np.r_[np.full(n,rtol*1e-3),np.full(n,rtol),rtol*1e-3,rtol,rtol*1e-3,rtol*1e-3]
+        tolerances=AbsoluteTolerances.legacy(rtol) if absolute_tolerances is None else absolute_tolerances
+        if not isinstance(tolerances,AbsoluteTolerances): raise ValueError('Expected dimensioned absolute tolerances')
+        atol=tolerances.vector(n)
         def fun(t,state):
             if deadline is not None and time.perf_counter()>deadline: raise RuntimeError('Radau case wall-time budget exceeded')
             return self.rhs(t,state,torque)

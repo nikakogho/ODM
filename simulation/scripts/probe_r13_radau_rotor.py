@@ -8,7 +8,7 @@ import sys
 import time
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT))
-from simulation.scripts.r13_radau_rotor import Model
+from simulation.scripts.r13_radau_rotor import Model, AbsoluteTolerances
 from simulation.scripts.run_regression import manifest
 from simulation.src.odm_sim.r13_reporting import dumps
 
@@ -20,22 +20,37 @@ if __name__=='__main__':
     p.add_argument('--rtols',type=float,nargs='+',default=[1e-6,1e-8]); p.add_argument('--macro-step',type=float,default=.001)
     p.add_argument('--duration',type=float,default=.01); p.add_argument('--epsilon',type=float,default=1e-6)
     p.add_argument('--pulse-duration',type=float)
+    for name in ('position-m','velocity-m-s','angle-rad','spin-rad-s','energy-J'):
+        p.add_argument('--atol-'+name,type=float)
     p.add_argument('--torque',type=float,default=5.); p.add_argument('--case-budget',type=float,default=180.); a=p.parse_args()
+    if any(not np.isfinite(value) or value<=0 for value in (a.duration,a.macro_step,a.epsilon,a.case_budget)) or not np.isfinite(a.torque): p.error('Positive finite times, epsilon and budget; finite torque required')
+    if a.pulse_duration is not None and (not np.isfinite(a.pulse_duration) or a.pulse_duration<=0): p.error('Positive finite pulse duration required')
+    if any(not np.isfinite(tol) or not 3e-14<=tol<.1 for tol in a.rtols): p.error('Invalid relative tolerance')
+    count=round(a.duration/a.macro_step)
+    if count<1 or not np.isclose(count*a.macro_step,a.duration,rtol=1e-12,atol=0): p.error('Duration must be a positive integer number of macro intervals')
+    tolerance_cases=[]
+    for rtol in a.rtols:
+        values=asdict(AbsoluteTolerances.legacy(rtol))
+        for name in values:
+            value=getattr(a,'atol_'+name)
+            if value is not None: values[name]=value
+        try: tolerance_cases.append((rtol,AbsoluteTolerances(**values)))
+        except ValueError as exc: p.error(str(exc))
     if a.output.exists(): raise SystemExit('Refusing overwrite')
     a.output.mkdir(parents=True); before=manifest(); rows=[]
     for fixture in json.loads(a.fixture.read_text())['rows']:
         x=np.array(fixture['positions']); rest=np.array(fixture['reference_lengths']); mass=np.zeros(len(x))
         mass[:-1]+=.5*.015*rest; mass[1:]+=.5*.015*rest; mass[[0,-1]]+=.01
         model=Model(rest,mass,epsilon=a.epsilon,pinned=(0,len(x)-1)); n=x.size
-        for rtol in a.rtols:
+        for rtol,tolerances in tolerance_cases:
             y=np.r_[x.ravel(),np.zeros(n+4)]; initial=y.copy(); e0=model.energy(y)
-            count=round(a.duration/a.macro_step); dt=a.duration/count; trace=[]; saved=None; failure=None; restart=False
+            dt=a.duration/count; trace=[]; saved=initial.copy() if count//2==0 else None; failure=None; restart=False
             stats={'nfev':0,'njev':0,'nlu':0,'internal_steps':0}; start=time.perf_counter()
             pulse_duration=a.duration if a.pulse_duration is None else a.pulse_duration
             torque=lambda t:a.torque*np.sin(np.pi*t/pulse_duration)**2 if t<=pulse_duration else 0.
             try:
                 for index in range(count):
-                    y,solution=model.step(y,index*dt,dt,torque,rtol,deadline=start+a.case_budget,banded=a.banded)
+                    y,solution=model.step(y,index*dt,dt,torque,rtol,deadline=start+a.case_budget,banded=a.banded,absolute_tolerances=tolerances)
                     for key in ('nfev','njev','nlu'): stats[key]+=getattr(solution,key)
                     stats['internal_steps']+=len(solution.t)-1
                     for k in range(1,len(solution.t)):
@@ -48,15 +63,16 @@ if __name__=='__main__':
                     (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'rtol':rtol,'phase':'forward','completed_macros':index+1,'total_macros':count,'elapsed_s':time.perf_counter()-start}))
                 elapsed=time.perf_counter()-start; resumed=saved
                 for index in range(count//2,count):
-                    resumed,_=model.step(resumed,index*dt,dt,torque,rtol,banded=a.banded)
+                    resumed,_=model.step(resumed,index*dt,dt,torque,rtol,banded=a.banded,absolute_tolerances=tolerances)
                     (a.output/'progress.json').write_text(dumps({'mesh':fixture['mesh'],'rtol':rtol,'phase':'restart','completed_macros':index+1-count//2,'total_macros':count-count//2,'elapsed_s':time.perf_counter()-start}))
                 restart=np.array_equal(y,resumed)
             except Exception as exc: failure=str(exc); elapsed=time.perf_counter()-start
             xx,vv,ww=model.unpack(y)
-            row={'mesh':fixture['mesh'],'dt':dt,'rtol':rtol,'duration':a.duration,'pulse_duration':pulse_duration,'amplitude_Nm':a.torque,'epsilon':a.epsilon,
+            row={'mesh':fixture['mesh'],'dt':dt,'rtol':rtol,'absolute_tolerances':asdict(tolerances),'duration':a.duration,'pulse_duration':pulse_duration,'amplitude_Nm':a.torque,'epsilon':a.epsilon,
                  'failure':failure,'restart_exact':restart,'elapsed_s':elapsed,'total_with_restart_s':time.perf_counter()-start,
                  'angle':y[2*n],'omega':ww,'trace':trace,'final_positions':xx,'final_velocity':vv,'final_state':y,'statistics':stats}
             rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity','final_state')}),flush=True)
     (a.output/'summary.json').write_text(dumps({'rows':rows,'source_manifest':before,'sources_unchanged':before==manifest(),
         'fixture_sha256':hashlib.sha256(a.fixture.read_bytes()).hexdigest(),'method':'radau-regularized','banded':a.banded,
+        'physical_parameters':{'inertia_kg_m2':model.inertia,'ea_N':model.ea,'normal_line_stiffness_N_m2':model.stiffness,'radius_m':model.radius,'mu':model.mu,'density_kg_m':.015,'endpoint_mass_kg':.01,'pinned':'both endpoints'},
         'scope':'Fixed cylinder carrier; exact restart only at declared macro boundaries, no internal-integrator restart claim. Numerical damping is not physical heat; quadrature_J=0 supplies no compensating ledger.'}))

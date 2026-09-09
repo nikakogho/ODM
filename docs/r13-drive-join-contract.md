@@ -5,9 +5,23 @@ Status: design contract, not an integrated powered result.
 ## Owned states and ports
 
 The material state owns traction and storage angles and relative angular speeds.
-The articulated state owns each other rotor exactly once. The intended chain is
-motor → compliant gearbox → clutch → intermediate shaft → disconnecting limiter
-→ traction rotor. A friction contact is not itself a disconnecting limiter:
+The articulated state owns each other rotor exactly once. The existing reduced
+powered fixture uses motor → compliant gearbox → clutch → intermediate shaft
+→ disconnecting limiter → traction rotor. **That fixture order is not the
+selected hardware candidate.** The Stage 4C/A1 candidate is motor →
+load-disconnecting limiter → spring-applied brake at the gearbox input → 16:1
+gearbox → positive launch clutch → traction capstan, with controlled tail/storage
+downstream. The former wording incorrectly called the fixture order the
+intended chain; this distinction is now explicit.
+
+Before D5 can pass, the integrated topology must either implement the candidate
+order or document and justify a replacement design and its fault behavior.
+In particular, a brake upstream of an open launch clutch does not hold the
+capstan load. A separate downstream holding path or a rigorously constrained
+operating state is required for any claim of load holding with that clutch
+open. No independent downstream brake has been silently added to the model.
+
+A friction contact is not itself a disconnecting limiter:
 the latter also needs its mechanical trip condition, latched state and event.
 
 The common mechanical mass matrix includes carrier/rotor cross terms. All

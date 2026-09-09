@@ -190,3 +190,18 @@ contact certificate. Current full regression passes **1,101 tests**, exact IDs
 and unchanged source inputs, 416.0 seconds (`r13-proximal-full`). R13 remains
 open; its next contact-solver refinement has independent analytic tests but
 has not yet qualified the integrated motion.
+
+The conservative split's energy/tangent repairs and the reduced 50 Nm clutch
+transfer are now checkpointed. The continuous Radau alternative has verified
+force derivatives, bordered linear algebra, explicit dimensioned local error
+scales and a separate fail-closed refinement audit. Full regression passes
+**1,137 tests**, exact IDs, no changed sources, 493.1 s
+(`r13-radau-contract-full`). See `r13-radau-contact-reference.md` for the failed
+full-pulse attempts and the limited successful 1 ms prefixes. Unit/regression
+success does not resolve their practical full-duration contact gate.
+
+An inconsistency in `r13-drive-join-contract.md` is also corrected: its reduced
+fixture order differs from the candidate hardware load path. Neither the old
+fixture nor the isolated positive clutch establishes the required brake/load
+holding behavior for the candidate chain. R13 remains open. R14--R33 have not
+been claimed complete or bypassed.

@@ -55,3 +55,25 @@ Different adaptive iteration counts mean an algebraically equivalent linear
 solver is not automatically a trajectory or performance qualification. In
 particular, the loose-tolerance run takes substantially more internal steps;
 no speedup claim is made from these uncontrolled comparisons.
+
+## Dimensioned error scales and separate audit axes
+
+`AbsoluteTolerances` now records position (m), velocity (m/s), shaft angle
+(rad), shaft speed (rad/s) and energy (J) separately. The default expands to
+exactly the old vector; an explicit legacy-vector replay is bitwise identical
+in its test. These are local error scales, not guaranteed global error bounds.
+The underlying Radau method still uses an RMS error norm and relative scaling
+of absolute coordinate values. Mesh size and coordinate-origin sensitivity
+therefore remain explicit considerations before moving-body adoption.
+
+The new Radau audit separates tolerance, macro-clock, mesh and friction-
+regularization comparisons. It checks signed final speed/angle (so reversal
+cannot disappear under absolute values), completion, monotonic trace time,
+energy, passive heat, exact restart, endpoint consistency, source guards and
+physical-fixture provenance. Missing comparison axes fail closed. A passing
+synthetic audit fixture tests the audit logic; it is not a simulation result.
+
+Fifteen focused tests pass in `r13-radau-audit-focused`. The full source-bound
+regression now passes **1,137 tests**, exact test-ID coverage and no changed
+source files, in 493.1 seconds (`r13-radau-contract-full`). Full-duration contact
+qualification is separate and still pending. No R13 completion is implied.
