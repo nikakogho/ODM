@@ -10,13 +10,13 @@ The common prepared fixture SHA-256 is
 | Campaign/output directory | Numerical variant | Cases | Status |
 |---|---|---|---|
 | `r1303-fine-spatial` | Original endpoint method, narrow 1e-12 Jacobian boundary band | 128/256 at 5/2.5 us | Complete, rejected: both 256 cases fail; report retained in `codex/r1303-fine-grid`, commit `b75f6bf` |
-| `r1303-finer-time-128` | Same original endpoint method | 128 at 1.25/0.625 us | First case completes and replays exactly; second is replaying. The earlier 2.5/1.25 us velocity comparison fails at 4.48% |
+| `r1303-finer-time-128` | Same original endpoint method | 128 at 1.25/0.625 us | Complete, both exact replays and guards pass; rejected at 4.7814% final velocity difference |
 | `r1303-finer-time-256` | Same original endpoint method | 256 at 1.25/0.625 us | Complete, rejected: line-search failures at steps 4534 and 8675; commit `b5ff4fa` |
 | `r1303-narrow-band-256` | Same endpoint equations, 1e-10 approximate-Jacobian boundary band | 256 at 1.25/0.625 us | Full-pulse/replay qualification in progress; both retained single-step failures recover at unchanged root tolerance |
 | `r1303-quasi-finer-128` | Same endpoint equations, midpoint-Hessian correction matrix with exact-matrix fallback | 128 at 0.3125/0.15625 us | In progress |
 | `r1303-quasi-finer-256` | Same accelerated correction method | 256 at 1.25/0.3125/0.15625 us | In progress; 1.25 us is an explicit whole-trajectory equivalence case |
 | `r1303-midpoint-pulse-128` | Different midpoint time integration with guarded endpoint fallback | 128 at 5/2.5 us | Complete with exact replays, rejected at 3.43% displacement and 86.55% velocity difference; see [rejection report](r13-03-midpoint-rejection.md) |
-| `r1303-midpoint-pulse-256` | Same midpoint time integration | 256 at 5/2.5 us | First case is replaying; not yet accepted |
+| `r1303-midpoint-pulse-256` | Same midpoint time integration | 256 at 5/2.5 us | First case completes and replays exactly; subsequent case deliberately interrupted; no final campaign guard |
 | `r1303-midpoint-finer-128` | Same midpoint time integration | 128 at 1.25/0.625 us | Deliberately interrupted; incomplete, not acceptance evidence |
 | `r1303-quasi-tight-root-128` | Endpoint equations with the same 12-iteration quasi-Newton candidate | 128 at 0.15625 us, root 1e-10 m/s | Prospective tight-root comparison in progress; does not assume the candidate window passes |
 
@@ -31,7 +31,8 @@ The common prepared fixture SHA-256 is
   and timings only. It is not substituted into running campaigns.
 - `9ad1de7`: assembled 12-iteration-fallback candidate with explicit accelerated
   dry/elastic independent-reference tests; those eight focused checks pass.
-  Full regression is in progress in `r1304-candidate-full`.
+  Full regression passed all 1233 tests in `r1304-candidate-full`; source-bound
+  evidence is retained in commit `a73c0c2` on that branch.
 
 No active worktree's source is edited while its source-guarded run is active.
 Commits of unchanged source and completed evidence do not alter a running

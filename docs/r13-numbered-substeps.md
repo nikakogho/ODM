@@ -45,12 +45,12 @@ These suffixes expose discovered work without renumbering the original IDs.
 | R13.03a | Audit the original temporal/spatial candidate | Complete as a rejected candidate; 64/128 spatial observables and 128 local temporal velocity miss 1% |
 | R13.03b | Add and test local cable-field acceptance | Complete; union-material-grid displacement/velocity checks and CLI rejection tests |
 | R13.03c | Resolve newly exposed 256-resolution Newton failures | Candidate fixes diagnosed and focused-tested; complete pulse qualification pending |
-| R13.03d | Establish a passing temporal and spatial window | Open; endpoint and isolated midpoint experiments running; no accepted window yet |
+| R13.03d | Establish a passing temporal and spatial window | Open; finer endpoint experiments running, midpoint exploration rejected and stopped; no accepted window yet |
 | R13.03e | Tighten roots in the accepted window and seal its evidence | Open; the earlier tight-root reference is not a substitute for this final accepted window |
 | R13.04a | Compare dry-rotor events against an independent exact solution | Bounded reference passes |
 | R13.04b | Compare deforming cable motion against an independent exact linear solution | Bounded reference passes at its declared finest timestep |
 | R13.04c | Publish accepted multi-turn runtime and scaling limits | Open until R13.03d/e select a qualified window |
-| R13.04d | Assemble final regression, plots, limits and checkpoint | Main baseline passed 1223 tests; final selected-method regression/seal pending |
+| R13.04d | Assemble final regression, plots, limits and checkpoint | Main baseline passed 1223 tests; assembled acceleration candidate passed 1233; accepted-window seal still pending |
 
 No suffix completion implies the parent is complete. In particular, analytical
 limits and a full unit suite do not bypass the failed field-refinement gate.
