@@ -55,3 +55,10 @@ and no source changes, in 596.568 seconds. Evidence:
 `simulation/results/r13-monolithic-main-full/regression.json`.
 This regression includes experimental code without enabling it in the
 supported-body runtime. R13 and R14–R33 remain open.
+
+The analytical impulse-Jacobian and value-only geometry optimizations,
+explicit numerical warm-start state and fail-closed audit subsequently pass
+the full **1,188-test** regression in 561.543 seconds, with exact coverage,
+no failures/errors/skips and unchanged sources. Evidence:
+`r13-monolithic-optimized-main-full`. This run precedes the incremental-strain
+roundoff fix and does not cover that later change.
