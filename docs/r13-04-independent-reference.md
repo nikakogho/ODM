@@ -90,3 +90,32 @@ candidates and acceptance-tool additions require their own final assembled
 validation. Their provisional runtime experiments are documented in the
 [refinement contract](r13-03-refinement-contract.md); no accepted multi-turn
 resolution or production-performance claim is available yet.
+
+## Higher-order candidate reference and cost checks
+
+The separate Radau candidate has additional bounded analytical checks:
+two- and three-stage smooth spring propagation, fifth-order refinement in the
+three-stage smooth limit, exact restart, and dry sliding/holding limits.
+The three-stage coefficients satisfy all 17 rooted-tree conditions through
+order five. These tests establish properties of the integrator, not measured
+cable accuracy or fifth-order convergence through stick/slip events.
+
+The compact matrix factorization has three independent tests against dense
+solutions and the full bordered factorization, including complex matrices,
+multiple right-hand sides, and rejection of nonidentity or coupled variables.
+The assembled candidate passes 19 focused tests (`77e5258`). A retained warm
+512-resolution step has identical final state and stage guess in all six
+alternating factor comparisons. Median full/compact times are 0.5948/0.5221 s.
+That approximately 1.14x improvement is a local benchmark on a shared host,
+not a full-trajectory speedup claim. Cold compilation is excluded from these
+warm medians and retained separately in the benchmark evidence.
+
+Whole-prefix comparisons are being performed before adoption. Their report
+tool requires completed unchanged campaigns, fixture hashes, successful exact
+restart, matched physical parameters and pulse duration. It reports local
+fields and observable histories, but always sets `qualified_window=false`:
+one agreeing pair cannot substitute for temporal, spatial and root refinement.
+Four focused tests check this separation (`r1304-radau-pair-focused-v2`).
+
+R13.04c/d remain open. The 1233-test full candidate regression predates these
+Radau changes; it is not the final regression for the selected solver.
