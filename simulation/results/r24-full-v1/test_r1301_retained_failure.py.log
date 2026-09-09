@@ -1,0 +1,23 @@
+test_r1301_retained_failure (unittest.loader._FailedTest.test_r1301_retained_failure) ... ERROR
+
+======================================================================
+ERROR: test_r1301_retained_failure (unittest.loader._FailedTest.test_r1301_retained_failure)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r1301_retained_failure
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r1301_retained_failure.py", line 8, in <module>
+    from simulation.scripts.r13_radau_rotor import Model
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_radau_rotor.py", line 5, in <module>
+    from scipy import sparse
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

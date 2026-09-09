@@ -1,6 +1,6 @@
 # R24 initial supported-controller repair
 
-Status: candidate verification in progress. This is not final R24 acceptance
+Status: initial repair verified and checkpointed. This is not final R24 acceptance
 for the future full launch/harness model.
 
 ## What changed
@@ -48,14 +48,21 @@ It shows the short 0.5 m body-rise task, not the full 16 m line-duty requirement
 - Focused 22 tests passed, including 2,000 seeded known-solution allocations,
   impossible-force/degenerate-moment cases, original controller equivalence,
   split-drive tests and before/on/after moving-controller-tick restarts.
-- Initial full regression used system Python without SciPy and consequently
-  fails module imports. It is retained as `r24-full-v1`; a replacement run in
-  `.venv-reports` is in progress. No skipped modules count as a pass.
+- Initial full regression used system Python without SciPy: 1,139 discovered
+  tests, 4 failures and 57 errors, retained as `r24-full-v1`. The replacement
+  `.venv-reports` run `r24-full-v2` passes **1,296 tests**, no failures/errors/
+  skips, exact test-ID coverage and unchanged source, in 661.72 seconds.
 - Fine nominal (0.1 ms) also passes. Coarse/fine final-position difference is
   0.0284 mm and peak-tension difference 0.0861 N, below unchanged 2 mm / 2 N
-  budgets, with the same terminal outcome. Other fine cases are pending.
-- Fault campaign is pending. Weak-brake and low-friction failures must remain
-  visible; improved control cannot manufacture missing capacity.
+  budgets, with the same terminal outcome. Asymmetric-eye and soft-line fine
+  cases also pass: position differences 0.0311 / 0.0262 mm and peak-tension
+  differences 0.0823 / 0.0847 N. Sources were unchanged during all campaigns.
+- Five fault cases pass: hold power loss, moving power loss, remote loss,
+  left clutch open and slow local brake. Low friction still exits at the
+  unsupported-slip boundary. Weak brake descends about 212 mm at coarse step,
+  also failing the interface-energy limit. Its fine-step run passes numerical
+  gates but still fails descent; coarse/fine differences are 0.702 mm and
+  0.903 N, with the same terminal outcome. It remains an inadequate-brake case.
 - The allocation solver reports an unattainable moment, but integrated output
   still needs that diagnostic surfaced explicitly. Broad geometry acceptance
   is not established by the single changed-eye case.

@@ -1,0 +1,23 @@
+test_assembled_traction_recovers_standalone_and_power_with_support (test_r13_common_assembly.CommonAssemblyTests.test_assembled_traction_recovers_standalone_and_power_with_support) ... ERROR
+test_bad_inertia_dependent_constraints_and_bad_axes_rejected (test_r13_common_assembly.CommonAssemblyTests.test_bad_inertia_dependent_constraints_and_bad_axes_rejected) ... ok
+test_ball_joint_recovers_old_articulated_body_kernel (test_r13_common_assembly.CommonAssemblyTests.test_ball_joint_recovers_old_articulated_body_kernel) ... ok
+test_extra_support_changes_material_pressure_response (test_r13_common_assembly.CommonAssemblyTests.test_extra_support_changes_material_pressure_response) ... ok
+test_random_added_rotors_recover_independent_carrier_solver (test_r13_common_assembly.CommonAssemblyTests.test_random_added_rotors_recover_independent_carrier_solver) ... ok
+test_unprojected_material_reconstruction (test_r13_common_assembly.CommonAssemblyTests.test_unprojected_material_reconstruction) ... ok
+
+======================================================================
+ERROR: test_assembled_traction_recovers_standalone_and_power_with_support (test_r13_common_assembly.CommonAssemblyTests.test_assembled_traction_recovers_standalone_and_power_with_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_common_assembly.py", line 70, in test_assembled_traction_recovers_standalone_and_power_with_support
+    from simulation.src.odm_sim import r13_coulomb_traction as contact
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_coulomb_traction.py", line 9, in <module>
+    from . import r13_static_traction as static
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_static_traction.py", line 8, in <module>
+    from scipy.optimize import linprog
+ModuleNotFoundError: No module named 'scipy'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.299s
+
+FAILED (errors=1)

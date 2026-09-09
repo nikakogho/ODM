@@ -40,7 +40,7 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 | Checkpoint | Status | Evidence |
 |---|---|---|
-| R24 initial repair | In development; not accepted | Opt-in controller, allocation tests and counterexample campaign |
+| R24 initial repair | Verified for bounded supported cases; final R24 open | 4a53f3a implementation, 1,296-test regression, five motion cases, refinement and fault counterexamples; see r24-initial-control-repair.md |
 | R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope |
 | R14–R23 integration | Open | No continuous deployment-to-loaded-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |

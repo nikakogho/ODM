@@ -1,0 +1,23 @@
+test_r13_proximal_rotor_step (unittest.loader._FailedTest.test_r13_proximal_rotor_step) ... ERROR
+
+======================================================================
+ERROR: test_r13_proximal_rotor_step (unittest.loader._FailedTest.test_r13_proximal_rotor_step)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r13_proximal_rotor_step
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_proximal_rotor_step.py", line 4, in <module>
+    from simulation.scripts import r13_proximal_rotor_step as m
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_proximal_rotor_step.py", line 7, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,22 @@
+test_invalid_inputs_rejected_before_output (test_probe_r13_monolithic_coulomb.MonolithicCampaignTests.test_invalid_inputs_rejected_before_output) ... ok
+test_small_source_bound_full_campaign_and_replay (test_probe_r13_monolithic_coulomb.MonolithicCampaignTests.test_small_source_bound_full_campaign_and_replay) ... FAIL
+
+======================================================================
+FAIL: test_small_source_bound_full_campaign_and_replay (test_probe_r13_monolithic_coulomb.MonolithicCampaignTests.test_small_source_bound_full_campaign_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_probe_r13_monolithic_coulomb.py", line 28, in test_small_source_bound_full_campaign_and_replay
+    self.assertEqual(run.returncode,0,run.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\probe_r13_monolithic_coulomb.py", line 10, in <module>
+    from simulation.scripts.r13_radau_rotor import Model
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_radau_rotor.py", line 5, in <module>
+    from scipy import sparse
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.700s
+
+FAILED (failures=1)

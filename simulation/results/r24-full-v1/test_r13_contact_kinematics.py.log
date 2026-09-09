@@ -1,0 +1,25 @@
+test_r13_contact_kinematics (unittest.loader._FailedTest.test_r13_contact_kinematics) ... ERROR
+
+======================================================================
+ERROR: test_r13_contact_kinematics (unittest.loader._FailedTest.test_r13_contact_kinematics)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r13_contact_kinematics
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_contact_kinematics.py", line 7, in <module>
+    from simulation.src.odm_sim import r13_coulomb_traction as c,r13_powered_material as m
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_coulomb_traction.py", line 9, in <module>
+    from . import r13_static_traction as static
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_static_traction.py", line 8, in <module>
+    from scipy.optimize import linprog
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

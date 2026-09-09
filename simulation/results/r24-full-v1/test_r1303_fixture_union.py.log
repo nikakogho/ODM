@@ -1,0 +1,25 @@
+test_r1303_fixture_union (unittest.loader._FailedTest.test_r1303_fixture_union) ... ERROR
+
+======================================================================
+ERROR: test_r1303_fixture_union (unittest.loader._FailedTest.test_r1303_fixture_union)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r1303_fixture_union
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r1303_fixture_union.py", line 2, in <module>
+    from simulation.scripts.combine_r1303_fixtures import checked_row
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\combine_r1303_fixtures.py", line 9, in <module>
+    from simulation.scripts import r13_penalty_jacobian_probe as g
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_penalty_jacobian_probe.py", line 3, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

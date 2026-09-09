@@ -1,0 +1,23 @@
+test_r13_incremental_discrete_gradient (unittest.loader._FailedTest.test_r13_incremental_discrete_gradient) ... ERROR
+
+======================================================================
+ERROR: test_r13_incremental_discrete_gradient (unittest.loader._FailedTest.test_r13_incremental_discrete_gradient)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r13_incremental_discrete_gradient
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_incremental_discrete_gradient.py", line 5, in <module>
+    from simulation.scripts import r13_discrete_gradient_contact as original
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_discrete_gradient_contact.py", line 8, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,31 @@
+test_invalid_intervals_tolerances_and_mesh_are_rejected (test_r13_radau_cli.RadauCLITests.test_invalid_intervals_tolerances_and_mesh_are_rejected) ... FAIL
+test_single_macro_has_an_initial_state_restart (test_r13_radau_cli.RadauCLITests.test_single_macro_has_an_initial_state_restart) ... FAIL
+
+======================================================================
+FAIL: test_invalid_intervals_tolerances_and_mesh_are_rejected (test_r13_radau_cli.RadauCLITests.test_invalid_intervals_tolerances_and_mesh_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_radau_cli.py", line 23, in test_invalid_intervals_tolerances_and_mesh_are_rejected
+    self.assertIn('error:',result.stderr,args)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'error:' not found in 'Traceback (most recent call last):\n  File "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scripts\\probe_r13_radau_rotor.py", line 11, in <module>\n    from simulation.scripts.r13_radau_rotor import Model, AbsoluteTolerances\n  File "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scripts\\r13_radau_rotor.py", line 5, in <module>\n    from scipy import sparse\nModuleNotFoundError: No module named \'scipy\'\n' : ['--duration', '.0005', '--macro-step', '.001']
+
+======================================================================
+FAIL: test_single_macro_has_an_initial_state_restart (test_r13_radau_cli.RadauCLITests.test_single_macro_has_an_initial_state_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_radau_cli.py", line 31, in test_single_macro_has_an_initial_state_restart
+    self.assertEqual(result.returncode,0,result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\probe_r13_radau_rotor.py", line 11, in <module>
+    from simulation.scripts.r13_radau_rotor import Model, AbsoluteTolerances
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_radau_rotor.py", line 5, in <module>
+    from scipy import sparse
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.275s
+
+FAILED (failures=2)

@@ -1,0 +1,69 @@
+test_geometry_and_fixed_label_jacobian (test_r13_mount_offset.MountOffsetTests.test_geometry_and_fixed_label_jacobian) ... ok
+test_invalid_offset (test_r13_mount_offset.MountOffsetTests.test_invalid_offset) ... ok
+test_material_continuity_and_power_conservation (test_r13_mount_offset.MountOffsetTests.test_material_continuity_and_power_conservation) ... ERROR
+test_offset_freefall_and_invariant_relative_slip (test_r13_mount_offset.MountOffsetTests.test_offset_freefall_and_invariant_relative_slip) ... ERROR
+test_time_refinement_energy_and_momenta (test_r13_mount_offset.MountOffsetTests.test_time_refinement_energy_and_momenta) ... ERROR
+test_world_restart_binds_mount_geometry (test_r13_mount_offset.MountOffsetTests.test_world_restart_binds_mount_geometry) ... ERROR
+
+======================================================================
+ERROR: test_material_continuity_and_power_conservation (test_r13_mount_offset.MountOffsetTests.test_material_continuity_and_power_conservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 42, in test_material_continuity_and_power_conservation
+    row=m.evaluate(model,state)
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 257, in evaluate
+    matrix,potential=integrals(model,q); epsilon=1e-25; dv=np.zeros(size)
+                     ~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 200, in integrals
+    from .r13_compiled_hermite import integrals as method
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_compiled_hermite.py", line 8, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+======================================================================
+ERROR: test_offset_freefall_and_invariant_relative_slip (test_r13_mount_offset.MountOffsetTests.test_offset_freefall_and_invariant_relative_slip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 51, in test_offset_freefall_and_invariant_relative_slip
+    row=m.evaluate(model,state); expected=np.zeros(17); expected[[2,5,8]]=-9.81
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 257, in evaluate
+    matrix,potential=integrals(model,q); epsilon=1e-25; dv=np.zeros(size)
+                     ~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 200, in integrals
+    from .r13_compiled_hermite import integrals as method
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_compiled_hermite.py", line 8, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+======================================================================
+ERROR: test_time_refinement_energy_and_momenta (test_r13_mount_offset.MountOffsetTests.test_time_refinement_energy_and_momenta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 59, in test_time_refinement_energy_and_momenta
+    start=m.consistent_state(model,start.q,v); initial=m.evaluate(model,start)
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 257, in evaluate
+    matrix,potential=integrals(model,q); epsilon=1e-25; dv=np.zeros(size)
+                     ~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_storage_chain.py", line 200, in integrals
+    from .r13_compiled_hermite import integrals as method
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_compiled_hermite.py", line 8, in <module>
+    from numba import njit
+ModuleNotFoundError: No module named 'numba'
+
+======================================================================
+ERROR: test_world_restart_binds_mount_geometry (test_r13_mount_offset.MountOffsetTests.test_world_restart_binds_mount_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_mount_offset.py", line 76, in test_world_restart_binds_mount_geometry
+    from simulation.src.odm_sim import r13_world_hybrid as world
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_world_hybrid.py", line 12, in <module>
+    from . import r13_hybrid_restart as restart
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\r13_hybrid_restart.py", line 8, in <module>
+    import scipy
+ModuleNotFoundError: No module named 'scipy'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+FAILED (errors=4)

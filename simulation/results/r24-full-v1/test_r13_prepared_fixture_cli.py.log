@@ -1,0 +1,21 @@
+test_explicit_fixture_is_bound_and_balanced (test_r13_prepared_fixture_cli.PreparedFixtureCLITests.test_explicit_fixture_is_bound_and_balanced) ... FAIL
+
+======================================================================
+FAIL: test_explicit_fixture_is_bound_and_balanced (test_r13_prepared_fixture_cli.PreparedFixtureCLITests.test_explicit_fixture_is_bound_and_balanced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_prepared_fixture_cli.py", line 19, in test_explicit_fixture_is_bound_and_balanced
+    self.assertEqual(result.returncode,0,result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\prepare_r13_tail_load_fixture.py", line 10, in <module>
+    from simulation.scripts.r13_equilibrated_load import prepare
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_equilibrated_load.py", line 7, in <module>
+    from scipy.linalg import solve_banded
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.142s
+
+FAILED (failures=1)

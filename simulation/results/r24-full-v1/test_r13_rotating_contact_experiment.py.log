@@ -1,0 +1,23 @@
+test_r13_rotating_contact_experiment (unittest.loader._FailedTest.test_r13_rotating_contact_experiment) ... ERROR
+
+======================================================================
+ERROR: test_r13_rotating_contact_experiment (unittest.loader._FailedTest.test_r13_rotating_contact_experiment)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r13_rotating_contact_experiment
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_rotating_contact_experiment.py", line 4, in <module>
+    from simulation.scripts import r13_rotating_implicit_step as model
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_rotating_implicit_step.py", line 3, in <module>
+    from scipy.linalg import solve_banded
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

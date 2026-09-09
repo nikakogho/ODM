@@ -1,0 +1,23 @@
+test_r1304_exact_dry_rotor (unittest.loader._FailedTest.test_r1304_exact_dry_rotor) ... ERROR
+
+======================================================================
+ERROR: test_r1304_exact_dry_rotor (unittest.loader._FailedTest.test_r1304_exact_dry_rotor)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r1304_exact_dry_rotor
+Traceback (most recent call last):
+  File "C:\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r1304_exact_dry_rotor.py", line 4, in <module>
+    from simulation.scripts.r13_monolithic_coulomb import step
+  File "C:\Users\nikak\source\repos\ODM\simulation\scripts\r13_monolithic_coulomb.py", line 9, in <module>
+    from scipy.optimize import root
+ModuleNotFoundError: No module named 'scipy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
