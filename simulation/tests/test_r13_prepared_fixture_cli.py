@@ -25,6 +25,8 @@ class PreparedFixtureCLITests(unittest.TestCase):
             invalid=folder/'invalid'; command[command.index('--output')+1]=str(invalid)
             result=subprocess.run(command+['--target','nan'],cwd=root,capture_output=True,text=True,timeout=60)
             self.assertNotEqual(result.returncode,0); self.assertFalse(invalid.exists())
+            result=subprocess.run(command+['--force-tolerance','0.00001'],cwd=root,capture_output=True,text=True,timeout=60)
+            self.assertNotEqual(result.returncode,0); self.assertFalse(invalid.exists())
 
 
 if __name__=='__main__': unittest.main()

@@ -8,10 +8,10 @@ from scipy.linalg import solve_banded
 from simulation.scripts import r13_penalty_jacobian_probe as g
 
 
-def prepare(initial,reference,target,ea=2.5e6,stiffness=1e9,radius=.0325):
+def prepare(initial,reference,target,ea=2.5e6,stiffness=1e9,radius=.0325,force_tolerance=1e-7):
     x=np.array(initial,dtype=float,copy=True); rest=np.array(reference,dtype=float,copy=True)
     if x.ndim!=2 or x.shape[1]!=3 or len(x)<3 or rest.shape!=(len(x)-1,) or np.any(~np.isfinite(x)) or np.any(~np.isfinite(rest)) or np.any(rest<=0): raise ValueError('Invalid geometry/reference arrays')
-    if any(not np.isfinite(v) or v<=0 for v in (target,ea,stiffness,radius)): raise ValueError('Positive finite target/material parameters required')
+    if any(isinstance(v,bool) or not np.isfinite(v) or v<=0 for v in (target,ea,stiffness,radius,force_tolerance)): raise ValueError('Positive finite target/material/solver parameters required')
     direction=x[-1]-x[-2]
     if np.linalg.norm(direction)<=1e-12: raise ValueError('Collapsed endpoint interval')
     direction/=np.linalg.norm(direction); base=x[-1].copy(); offset=0.; previous_offset=0.; history=[]
@@ -31,7 +31,7 @@ def prepare(initial,reference,target,ea=2.5e6,stiffness=1e9,radius=.0325):
         for inner in range(80):
             force,axial,normal,*_=g.evaluate(x,rest,ea,stiffness,radius)
             residual=float(np.max(abs(force[1:-1])))
-            if residual<1e-7: break
+            if residual<force_tolerance: break
             matrix=-g.conservative(x,rest,ea,stiffness,radius)[:,3:-3].copy()
             delta=solve_banded((5,5),matrix,force[1:-1].ravel()).reshape(-1,3)
             for power in range(30):

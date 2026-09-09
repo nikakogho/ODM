@@ -25,5 +25,13 @@ class EquilibratedLoadTests(unittest.TestCase):
         x[-1]=x[-2]
         with self.assertRaises(ValueError): prepare(x,np.ones(2),40.)
 
+    def test_internal_tolerance_is_explicit_and_validated(self):
+        rest=np.ones(3); x=np.column_stack((np.full(4,2.),np.zeros(4),np.arange(4)*1.01))
+        fine,_,_=prepare(x,rest,40.,ea=1000.)
+        coarse,_,_=prepare(x,rest,40.,ea=1000.,force_tolerance=1e-6)
+        np.testing.assert_allclose(fine,coarse,atol=1e-10)
+        for tolerance in (0.,-1.,float('nan'),True):
+            with self.assertRaises(ValueError): prepare(x,rest,40.,force_tolerance=tolerance)
+
 
 if __name__=='__main__': unittest.main()
