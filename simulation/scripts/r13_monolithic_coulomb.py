@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import time
 import numpy as np
 from scipy.optimize import root
+from numba import njit
 from simulation.scripts import r13_penalty_jacobian_probe as geometry
 from simulation.scripts.r13_discrete_gradient_contact import forces
 
@@ -28,7 +29,38 @@ class Result:
     calls: int
 
 
-def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadline=None):
+@njit(cache=False)
+def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,external,pinned,rho,dt,torque,omega):
+    count=len(mass); n=3*count
+    velocity=z[:n].reshape(count,3).copy(); impulses=z[n:2*n].reshape(count,3)*rho[:,None]
+    # Fixed coordinates are excluded from the physical trial state. Their
+    # auxiliary solver slots have identity equations, not projected dynamics.
+    for i in range(count):
+        if pinned[i]: velocity[i]=0.
+    spin=z[2*n+1]/radius; new=x+dt*velocity
+    conservative=forces(x,new,rest,ea,stiffness,radius)
+    cable_impulse=np.zeros_like(x); rotational=0.; heat=0.; contact_residual=np.zeros_like(x)
+    for i in range(count-1):
+        w,normal,_,_,pressure,_=geometry.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        point=w[0]*new[i]+w[1]*new[i+1]; arm=np.array([-point[1],point[0],0.])
+        relative=w[0]*velocity[i]+w[1]*velocity[i+1]-spin*arm
+        tangent=relative-normal*np.dot(normal,relative)
+        proposed=impulses[i]-rho[i]*tangent; proposed-=normal*np.dot(normal,proposed)
+        bound=mu*pressure*dt; length=np.sqrt(np.dot(proposed,proposed))
+        if length>bound: proposed*=bound/length
+        contact_residual[i]=(impulses[i]-proposed)/rho[i]
+        cable_impulse[i]+=w[0]*impulses[i]; cable_impulse[i+1]+=w[1]*impulses[i]
+        rotational+=np.dot(arm,impulses[i]); heat-=np.dot(impulses[i],relative)
+    contact_residual[-1]=z[n:2*n].reshape(count,3)[-1]
+    momentum=velocity-v-inverse[:,None]*(dt*(conservative+external)+cable_impulse)
+    for i in range(count):
+        if pinned[i]: momentum[i]=z[3*i:3*i+3]
+    spin_residual=radius*(spin-omega-(dt*torque-rotational)/inertia)
+    residual=np.concatenate((momentum.ravel(),contact_residual.ravel(),np.array([z[2*n],spin_residual,z[2*n+2],z[2*n+3]])))
+    return residual,new,velocity,spin,impulses,conservative,cable_impulse,heat
+
+
+def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadline=None,solver='dense'):
     x=np.array(x,dtype=float,copy=True); v=np.array(v,dtype=float,copy=True)
     count=len(model.mass); n=3*count; radius=model.radius
     if count<2 or x.shape!=(count,3) or v.shape!=x.shape or np.any(~np.isfinite(x)) or np.any(~np.isfinite(v)):
@@ -36,7 +68,9 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
     if any(isinstance(t,bool) or not np.isscalar(t) or not np.isfinite(t) for t in (angle,omega,dt,torque,tolerance)) or dt<=0 or tolerance<=0 or isinstance(max_calls,bool) or not isinstance(max_calls,int) or max_calls<1:
         raise ValueError('Invalid step or nonlinear tolerance')
     if any(np.any(v[i]!=0) for i in model.pinned): raise ValueError('Pinned velocity must be zero')
+    if solver not in ('dense','banded'): raise ValueError('Unknown root solver')
     inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.; rho=np.ones(count)
+    pinned=np.zeros(count,dtype=np.bool_); pinned[list(model.pinned)]=True
     for i in range(count-1):
         w,normal,*_=geometry.geometry(x[i],x[i+1],model.rest[i],model.stiffness,radius)
         point=w[0]*x[i]+w[1]*x[i+1]; arm=np.cross([0.,0.,1.],point)
@@ -48,30 +82,14 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
         calls+=1
         if deadline is not None and time.perf_counter()>deadline: raise TimeoutError('Monolithic Coulomb deadline exceeded')
         if calls>max_calls: raise RuntimeError('Monolithic Coulomb evaluation budget exceeded')
-        velocity=z[:n].reshape(count,3); impulses=z[n:2*n].reshape(count,3)*rho[:,None]
-        spin=z[-1]/radius; new=x+dt*velocity
-        conservative=forces(x,new,model.rest,model.ea,model.stiffness,radius)
-        cable_impulse=np.zeros_like(x); rotational=0.; heat=0.; contact_residual=np.zeros_like(x)
-        for i in range(count-1):
-            w,normal,_,_,pressure,_=geometry.geometry(new[i],new[i+1],model.rest[i],model.stiffness,radius)
-            point=w[0]*new[i]+w[1]*new[i+1]; arm=np.cross([0.,0.,1.],point)
-            relative=w[0]*velocity[i]+w[1]*velocity[i+1]-spin*arm
-            tangent=relative-normal*(normal@relative)
-            proposed=impulses[i]-rho[i]*tangent; proposed-=normal*(normal@proposed)
-            bound=model.mu*pressure*dt; length=np.linalg.norm(proposed)
-            if length>bound: proposed*=bound/length
-            contact_residual[i]=(impulses[i]-proposed)/rho[i]
-            cable_impulse[i]+=w[0]*impulses[i]; cable_impulse[i+1]+=w[1]*impulses[i]
-            rotational+=arm@impulses[i]; heat-=impulses[i]@relative
-        contact_residual[-1]=z[n:2*n].reshape(count,3)[-1]
-        momentum=velocity-v-inverse[:,None]*(dt*(conservative+model.external_forces)+cable_impulse)
-        for i in model.pinned: momentum[i]=velocity[i]
-        spin_residual=radius*(spin-omega-(dt*torque-rotational)/model.inertia)
-        residual=np.r_[momentum.ravel(),contact_residual.ravel(),spin_residual]
-        if details: return residual,new,velocity,spin,impulses,conservative,cable_impulse,heat
-        return residual
-    guess=np.r_[v.ravel(),np.zeros(n),radius*omega]
-    solution=root(evaluate,guess,method='hybr',options={'xtol':1e-10,'maxfev':max_calls})
+        result=evaluate_state(z,x,v,model.rest,model.mass,inverse,model.inertia,model.ea,model.stiffness,radius,model.mu,
+                              model.external_forces,pinned,rho,dt,torque,omega)
+        return result if details else result[0]
+    guess=np.r_[v.ravel(),np.zeros(n+4)]; guess[2*n+1]=radius*omega
+    if solver=='dense': solution=root(evaluate,guess,method='hybr',options={'xtol':1e-10,'maxfev':max_calls})
+    else:
+        from simulation.scripts.r13_monolithic_jacobian import solve
+        solution=solve(evaluate,guess,x,dt,model.rest,radius,model.stiffness,model.inertia,rho,tolerance,pinned)
     residual,new,velocity,spin,impulses,conservative,cable_impulse,heat=evaluate(solution.x,True)
     certificate=float(np.max(abs(residual)))
     if not np.isfinite(certificate) or certificate>tolerance: raise RuntimeError(f'Monolithic root residual {certificate:g} m/s; {solution.message}')

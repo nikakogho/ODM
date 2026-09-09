@@ -1,0 +1,53 @@
+import unittest
+import numpy as np
+from simulation.scripts.r13_monolithic_coulomb import evaluate_state,step
+from simulation.scripts.r13_monolithic_jacobian import jacobian,structure
+from simulation.tests import test_r13_continuous_rotor_contact as continuous
+from simulation.tests import test_r13_monolithic_coulomb as monolithic
+
+
+class MonolithicJacobianTests(unittest.TestCase):
+    def test_colored_core_and_global_row_match_individual_columns(self):
+        for pinned_nodes in ((),(0,)):
+            for impulse_scale in (1e-6,1e-3):
+                model,y=continuous.ContinuousRotorTests().fixture(); x,v,w=model.unpack(y); count=len(x); n=x.size
+                inverse=1/model.mass.copy(); inverse[list(pinned_nodes)]=0.
+                pinned=np.zeros(count,dtype=bool); pinned[list(pinned_nodes)]=True
+                rho=np.full(count,.01); dt=1e-7
+                z=np.r_[v.ravel(),np.random.default_rng(8).normal(size=n)*impulse_scale,np.zeros(4)]
+                z[2*n+1]=model.radius*w
+                def fun(a):
+                    return evaluate_state(a,x,v,model.rest,model.mass,inverse,model.inertia,model.ea,model.stiffness,
+                                          model.radius,model.mu,model.external_forces,pinned,rho,dt,.1,w)[0]
+                J=jacobian(fun,z,x,dt,model.rest,model.radius,model.stiffness,model.inertia,rho,pinned=pinned).toarray()
+                dense=np.zeros_like(J)
+                for column in range(len(z)):
+                    h=1e-7*(1+abs(z[column])); plus=z.copy(); minus=z.copy(); plus[column]+=h; minus[column]-=h
+                    dense[:,column]=(fun(plus)-fun(minus))/(2*h)
+                np.testing.assert_allclose(J,dense,rtol=2e-5,atol=2e-7)
+                np.testing.assert_allclose(J[2*n+1],dense[2*n+1],rtol=2e-5,atol=1e-9)
+
+    def test_banded_root_agrees_with_dense_moving_case(self):
+        model,y=continuous.ContinuousRotorTests().fixture(); x,v,w=model.unpack(y)
+        dense=step(model,x,v,0.,w,1e-8,torque=.1)
+        banded=step(model,x,v,0.,w,1e-8,torque=.1,solver='banded')
+        np.testing.assert_allclose(banded.velocity,dense.velocity,atol=5e-9,rtol=0)
+        np.testing.assert_allclose(banded.positions,dense.positions,atol=1e-12,rtol=0)
+        self.assertAlmostEqual(banded.omega,dense.omega,places=8)
+        self.assertLess(abs(banded.energy_defect_J),1e-9)
+
+    def test_redundant_static_reactions_preserve_hold(self):
+        model,x,v=monolithic.MonolithicCoulombTests().fixture()
+        result=step(model,x,v,0.,0.,.01,torque=1.,solver='banded')
+        self.assertLess(abs(result.omega),1e-8)
+        self.assertLess(result.residual_m_s,1e-9)
+        self.assertLess(abs(result.energy_defect_J),1e-9)
+        np.testing.assert_array_equal(result.velocity[list(model.pinned)],0.)
+        again=step(model,result.positions,result.velocity,result.angle,result.omega,.01,torque=1.,solver='banded')
+        np.testing.assert_array_equal(again.positions,x)
+
+    def test_cached_structure_is_read_only(self):
+        for array in structure(5): self.assertFalse(array.flags.writeable)
+
+
+if __name__=='__main__': unittest.main()

@@ -1,0 +1,79 @@
+"""Colored local derivatives plus an explicit global rotor-reaction row."""
+from functools import lru_cache
+from types import SimpleNamespace
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import lsmr
+from simulation.scripts.r13_bordered_radau import Factor
+from simulation.scripts import r13_penalty_jacobian_probe as g
+
+
+@lru_cache(maxsize=16)
+def structure(count):
+    n=3*count; rows=[]; columns=[]; groups=[]
+    for kind in (0,1):
+        for node in range(count):
+            if kind==0:
+                targets=[3*i+j for i in range(max(0,node-1),min(count,node+2)) for j in range(3)]
+                targets += [n+3*i+j for i in (node-1,node) if 0<=i<count-1 for j in range(3)]
+            else:
+                targets=([3*i+j for i in (node,node+1) for j in range(3)] if node<count-1 else [])
+                targets += [n+3*node+j for j in range(3)]
+            for component in range(3):
+                rows.extend(targets); columns.extend([kind*n+3*node+component]*len(targets))
+                groups.extend([kind*9+component*3+node%3]*len(targets))
+    result=tuple(np.array(a,dtype=int) for a in (rows,columns,groups))
+    for a in result: a.flags.writeable=False
+    return result
+
+
+def jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,relative_step=1e-7,pinned=None):
+    count=len(x); n=3*count; rows,cols,groups=structure(count); data=np.zeros(len(rows))
+    steps=relative_step*(1+abs(z)); node=np.arange(2*n)//3%count
+    colors=(np.arange(2*n)//n)*9+(np.arange(2*n)%3)*3+node%3
+    for group in range(18):
+        selected=np.flatnonzero(colors==group)
+        if not len(selected): continue
+        plus=z.copy(); minus=z.copy(); plus[selected]+=steps[selected]; minus[selected]-=steps[selected]
+        difference=fun(plus)-fun(minus); mask=groups==group
+        data[mask]=difference[rows[mask]]/(2*steps[cols[mask]])
+    omega=2*n+1; plus=z.copy(); minus=z.copy(); plus[omega]+=steps[omega]; minus[omega]-=steps[omega]
+    column=(fun(plus)-fun(minus))/(2*steps[omega])
+    velocity=z[:n].reshape(count,3).copy()
+    if pinned is not None: velocity[pinned]=0.
+    new=x+dt*velocity; impulses=z[n:2*n].reshape(count,3)*rho[:,None]
+    global_row=np.zeros(2*n); R=np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,0.]])
+    for i in range(count-1):
+        w,normal,dweight,_,_,_=g.geometry(new[i],new[i+1],rest[i],stiffness,radius)
+        point=w[0]*new[i]+w[1]*new[i+1]; arm=R@point
+        for b in range(2):
+            if pinned is not None and pinned[i+b]: continue
+            dpoint=w[b]*np.eye(3)+np.outer(new[i+1]-new[i],dweight[b])
+            global_row[3*(i+b):3*(i+b+1)]+=radius/inertia*dt*(R@dpoint).T@impulses[i]
+        global_row[n+3*i:n+3*(i+1)]=radius/inertia*rho[i]*arm
+    rr=np.r_[rows,np.arange(2*n),np.full(2*n,omega),np.arange(2*n,2*n+4)]
+    cc=np.r_[cols,np.full(2*n,omega),np.arange(2*n),np.arange(2*n,2*n+4)]
+    values=np.r_[data,column[:2*n],global_row,np.ones(4)]
+    result=sparse.csc_matrix((values,(rr,cc)),shape=(2*n+4,2*n+4)); result.eliminate_zeros()
+    return result
+
+
+def solve(fun,initial,x,dt,rest,radius,stiffness,inertia,rho,tolerance,pinned=None):
+    z=initial.copy(); residual=fun(z)
+    for iteration in range(60):
+        if np.max(abs(residual))<=tolerance:
+            return SimpleNamespace(x=z,message='Certified monolithic Newton root',iterations=iteration)
+        J=jacobian(fun,z,x,dt,rest,radius,stiffness,inertia,rho,pinned=pinned)
+        try: correction=Factor(J).solve(-residual)
+        except (np.linalg.LinAlgError,ValueError):
+            # Minimum-norm Newton correction for redundant reaction directions.
+            # This changes the algebraic solve, not the physical contact law.
+            correction=lsmr(J,-residual,atol=1e-12,btol=1e-12,maxiter=2000)[0]
+        if np.any(~np.isfinite(correction)): raise RuntimeError('Nonfinite monolithic Newton correction')
+        old_norm=np.linalg.norm(residual)
+        for power in range(30):
+            candidate=z+correction*2.**(-power); value=fun(candidate)
+            if np.linalg.norm(value)<old_norm or np.max(abs(value))<=tolerance:
+                z=candidate; residual=value; break
+        else: raise RuntimeError('Monolithic Newton line search failed')
+    raise RuntimeError('Monolithic Newton iteration budget exceeded')
