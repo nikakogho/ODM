@@ -3,6 +3,10 @@
 These are substeps of R13, not new R numbers and not passed checkpoints.
 The user-requested endpoint remains R33.
 
+The executable, stable stopping-point breakdown is now
+[R13.01–R13.22](r13-numbered-substeps.md). The D/E gates below remain the
+acceptance obligations; the numbered plan maps every one of them explicitly.
+
 Progress within these still-open gates: the common articulated assembly now
 evolves through contact events; dry drivetrain links, the electrical/gear join
 and localized electrical switching are implemented in short soft-material

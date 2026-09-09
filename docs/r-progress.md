@@ -4,6 +4,10 @@ Requested endpoint: R33 inclusive. Baseline: `538e966`.
 Checkpoint definitions remain in [remaining-checkpoints.md](remaining-checkpoints.md).
 No later checkpoint is complete merely because a prerequisite exists.
 
+R13 now has explicit remaining-work stopping points:
+[R13.01–R13.22](r13-numbered-substeps.md). These are open integration gates,
+not a renaming of earlier successful component experiments.
+
 | Checkpoint | Status | Evidence |
 |---|---|---|
 | R01 | Complete | [R01](r01.md): 771 full tests; 100 exact restarts |
