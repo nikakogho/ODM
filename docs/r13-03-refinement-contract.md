@@ -43,3 +43,30 @@ iteration budget restored. Material reference lengths are unchanged. This is
 fixture preparation by endpoint displacement, not simulated pretensioning.
 Both final meshes have loaded free-force residual below 5e-8 N, against the
 unchanged 1e-6 N fixture acceptance threshold.
+
+## Rejected candidates and ongoing diagnosis
+
+The 128-resolution final-field temporal comparison at 5/2.5 microseconds gives
+0.7204% displacement error but 3.928% velocity error. This candidate fails even
+though its aggregate temporal observables pass. The next temporal candidate is
+1.25/0.625 microseconds; the same one-percent limits apply. No accepted window
+has yet been established.
+
+The 256-resolution, 5-microsecond case fails at step 1318 on the Newton iteration
+budget. Resuming its rejected algebraic iterate finds a certified root; this is
+diagnostic evidence only, not a complete pulse. The 256-resolution,
+1.25-microsecond case instead fails at step 4534 in the line search. Its saved
+direction enters sliding from a point only 2.63e-11 relatively inside the
+projection boundary. A change in finite-difference spacing does not resolve
+the directional mismatch.
+
+An experimental approximate-Jacobian band of sqrt(machine epsilon) recovers
+that step but fails an existing derivative-consistency test and is rejected.
+A narrower 1e-10 relative band passes the 21 focused tests and a permanent
+reproduction test for the newly retained failure. Its exact root residual is
+1.67e-10 m/s, below the unchanged 1e-9 gate. Full pulse/replay qualification is
+still running on an isolated branch; no main-runtime promotion is claimed.
+
+A separate midpoint-kinematics experiment is also isolated and unaccepted.
+Its analytic-limit tests do not replace this mesh/time/field campaign. These
+alternatives must not be combined into an audit under an unchanged-method label.
