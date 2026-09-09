@@ -33,7 +33,7 @@ def main():
     report={'coverage':'declared modules only, not full repository','modules':args.modules,'tests':result.testsRun,
         'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),
         'passed':result.wasSuccessful() and bool(expected) and exact and before==sources(),'sources_unchanged':before==sources(),'sources':before,
-        'source_scope':'src/**/*.py, tests/**/*.py, scenarios/*.json','test_id_coverage_exact':exact,
+        'source_scope':'src/**/*.py, tests/**/*.py, scripts/**/*.py, scenarios/*.json','test_id_coverage_exact':exact,
         'expected_ids':expected,'executed_ids':result.executed_ids,
         'elapsed_s':time.perf_counter()-start,'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     args.output.mkdir(parents=True,exist_ok=True)

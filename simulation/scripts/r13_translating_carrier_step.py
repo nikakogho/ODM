@@ -8,6 +8,7 @@ from scipy.linalg import solve_banded
 from simulation.scripts import probe_r13_implicit_penalty as base
 from simulation.scripts import r13_penalty_jacobian_probe as jac
 from simulation.scripts import r13_rotating_implicit_forces as friction
+from simulation.scripts import r13_rotating_implicit_values as force_values
 
 
 def band_product(band,right):
@@ -30,7 +31,7 @@ def step(old,velocity,center,carrier_velocity,angle,omega,rest,mass,carrier_mass
     def evaluate(d,b):
         relative_old=old-center; relative_delta=d-b[:3]
         conservative=base.forces(relative_old,relative_delta,rest,mass,ea,stiffness,radius,0.,epsilon,dt)[0]
-        fr=friction.evaluate(relative_old,relative_delta,b[3],rest,stiffness,radius,mu,phases[phase],dt)
+        fr=force_values.evaluate(relative_old,relative_delta,b[3],rest,stiffness,radius,mu,phases[phase],dt)
         total=conservative+fr[0]
         rope=(2*mass[:,None]*(d-dt*velocity)/dt**2-total-external).ravel(); rope[fixed]=d.ravel()[fixed]
         small=2*bm*(b-dt*np.r_[carrier_velocity,omega])/dt**2-np.r_[-np.sum(total,axis=0)+carrier_force,fr[1]+torque]
@@ -41,7 +42,9 @@ def step(old,velocity,center,carrier_velocity,angle,omega,rest,mass,carrier_mass
         if error<1e-5:
             if phase==len(phases)-1: break
             phase+=1; continue
-        K=fr[3].copy(); relative_old=old-center; relative_delta=delta-border[:3]
+        relative_old=old-center; relative_delta=delta-border[:3]
+        derivative=friction.evaluate(relative_old,relative_delta,border[3],rest,stiffness,radius,mu,phases[phase],dt)
+        K=derivative[3].copy()
         for node,weight in ((.1127016653792583,5./18),(.5,4./9),(.8872983346207417,5./18)):
             K+=node*weight*jac.conservative(relative_old+node*relative_delta,rest,ea,stiffness,radius)
         A=-K.copy(); A[5]+=np.repeat(2*mass/dt**2,3)
@@ -51,8 +54,8 @@ def step(old,velocity,center,carrier_velocity,angle,omega,rest,mass,carrier_mass
         for offset in range(-5,6):
             columns=np.arange(max(0,-offset),min(count,count-offset)); rows=columns+offset
             for axis in range(3): EK[axis,columns]+=E[rows,axis]*K[5+offset,columns]
-        B=np.column_stack((KE,-fr[4])); C=np.vstack((EK,-fr[5]))
-        D=np.diag(2*bm/dt**2); D[:3,:3]-=E.T@KE; D[:3,3]+=E.T@fr[4]; D[3,:3]+=fr[5]@E; D[3,3]-=fr[6]
+        B=np.column_stack((KE,-derivative[4])); C=np.vstack((EK,-derivative[5]))
+        D=np.diag(2*bm/dt**2); D[:3,:3]-=E.T@KE; D[:3,3]+=E.T@derivative[4]; D[3,:3]+=derivative[5]@E; D[3,3]-=derivative[6]
         for i in fixed:
             B[i]=0.
             for j in range(max(0,i-5),min(count,i+6)): A[5+i-j,j]=1. if i==j else 0.

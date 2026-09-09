@@ -28,5 +28,13 @@ class RotatingContactExperimentTests(unittest.TestCase):
         for inertia in (0.,-1.,float('nan')):
             with self.assertRaises(ValueError): model.step(x,v,0.,0.,*args[:2],inertia,*args[3:])
 
+    def test_force_only_preserves_all_values(self):
+        x,v,args=self.fixture(); rng=np.random.default_rng(13132)
+        for _ in range(5):
+            delta=rng.normal(size=x.shape)*1e-7; spin=float(rng.normal()*1e-6)
+            inputs=(x,delta,spin,args[0],args[4],args[5],args[6],args[7],args[-1])
+            expected=model.friction.evaluate(*inputs)[:3]; actual=model.force_values.evaluate(*inputs)
+            for first,second in zip(expected,actual): np.testing.assert_array_equal(first,second)
+
 
 if __name__=='__main__': unittest.main()

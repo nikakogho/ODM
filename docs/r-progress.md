@@ -130,3 +130,13 @@ Finer rotor runs retain a failed spatial/time-resolution gate, so a generated
 An orientation-locked translating carrier also passes local momentum, energy,
 gravity, moving-frame and restart prerequisites. It is not yet the actual
 articulated supported-body join, and R13 remains open.
+
+The 128-mesh rotor study passes completion, reversal, passivity and energy
+bookkeeping but fails the declared one-percent final-speed refinement gates.
+Further temporal/spatial checks remain in progress. A force-only line-search
+path is independently exact in 36 cases and replays the retained six-turn and
+translating-carrier trajectories exactly. The expanded source guard includes
+all scripts; **1,084 full tests pass**, zero changed inputs and exact IDs,
+379.5 s (`r13-force-only-full`). The positive-clutch integration requirements
+are written down explicitly, but that mechanism is not yet implemented.
+R13 remains open and R14--R33 are not marked complete.

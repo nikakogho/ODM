@@ -9,6 +9,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT))
 from simulation.scripts import r13_rotating_implicit_step as model
 from simulation.src.odm_sim.r13_reporting import dumps
+from simulation.scripts.run_regression import manifest
 
 
 if __name__=='__main__':
@@ -17,7 +18,7 @@ if __name__=='__main__':
     p.add_argument('--fixture',type=Path,default=ROOT/'simulation/results/r13-capstan-refined-leads/summary.json')
     p.add_argument('--duration',type=float,default=.01); p.add_argument('--case-budget',type=float,default=120.); a=p.parse_args()
     if a.output.exists(): raise SystemExit('Refusing to overwrite six-turn rotor evidence')
-    a.output.mkdir(parents=True); source=a.fixture; fixtures=json.loads(source.read_text())['rows']; rows=[]
+    a.output.mkdir(parents=True); before=manifest(); source=a.fixture; fixtures=json.loads(source.read_text())['rows']; rows=[]
     for fixture in fixtures:
         for amplitude in a.torques:
             for dt0 in a.timesteps:
@@ -47,5 +48,6 @@ if __name__=='__main__':
                     'failure':failure,'restart_exact':restart,'trace':trace,'final_positions':x,'final_velocity':v,'angle':angle,'omega':omega}
                 rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({key:value for key,value in row.items() if key not in ('trace','final_positions','final_velocity')}),flush=True)
     (a.output/'summary.json').write_text(dumps({'rows':rows,'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'source_manifest':before,'sources_unchanged':before==manifest(),
         'model_sha256':hashlib.sha256(Path(model.__file__).read_bytes()).hexdigest(),'friction_sha256':hashlib.sha256(Path(model.friction.__file__).read_bytes()).hexdigest(),
         'fixture_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'scope':'Six turns, refined fixed-end leads, evolving rotor on fixed carrier. No gearbox, battery, storage or supported body.'}))

@@ -16,7 +16,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_manifest_covers_test_fixtures_and_scenarios(self):
         paths=[x.replace('\\','/') for x in m.sources()]
-        for name in ('tests/test_r13_powered_material.py','src/odm_sim/r13_powered_material.py','scenarios/stage_08a_multibody_3d.json'):
+        for name in ('tests/test_r13_powered_material.py','src/odm_sim/r13_powered_material.py','scenarios/stage_08a_multibody_3d.json','scripts/r13_rotating_implicit_step.py','scripts/r13_rotating_implicit_values.py','scripts/run_regression.py'):
             self.assertIn(name,paths)
 
 

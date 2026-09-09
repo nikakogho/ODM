@@ -4,6 +4,7 @@ from scipy.linalg import solve_banded
 from simulation.scripts import probe_r13_implicit_penalty as base
 from simulation.scripts import r13_penalty_jacobian_probe as jac
 from simulation.scripts import r13_rotating_implicit_forces as friction
+from simulation.scripts import r13_rotating_implicit_values as force_values
 
 
 def step(old,velocity,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,epsilon,external,torque,dt,pinned=()):
@@ -17,7 +18,7 @@ def step(old,velocity,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,epsil
     phases=sorted(set((max(epsilon,1e-3),max(epsilon,1e-4),max(epsilon,1e-5),epsilon)),reverse=True); phase=0
     def evaluate(d,s):
         conservative=base.forces(old,d,rest,mass,ea,stiffness,radius,0.,epsilon,dt)[0]
-        result=friction.evaluate(old,d,s,rest,stiffness,radius,mu,phases[phase],dt)
+        result=force_values.evaluate(old,d,s,rest,stiffness,radius,mu,phases[phase],dt)
         rope=(2*mass[:,None]*(d-dt*velocity)/dt**2-conservative-result[0]-external).ravel()
         rope[fixed]=d.ravel()[fixed]
         rotor=2*inertia*(s-dt*omega)/dt**2-result[1]-torque
@@ -29,7 +30,8 @@ def step(old,velocity,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,epsil
         if error<1e-5:
             if phase==len(phases)-1: break
             phase+=1; continue
-        band=-result[3].copy(); column=-result[4].copy(); row=-result[5].copy(); corner=2*inertia/dt**2-result[6]
+        derivative=friction.evaluate(old,delta,spin_delta,rest,stiffness,radius,mu,phases[phase],dt)
+        band=-derivative[3].copy(); column=-derivative[4].copy(); row=-derivative[5].copy(); corner=2*inertia/dt**2-derivative[6]
         for node,weight in ((.1127016653792583,5./18),(.5,4./9),(.8872983346207417,5./18)):
             band-=node*weight*jac.conservative(old+node*delta,rest,ea,stiffness,radius)
         band[5]+=np.repeat(2*mass/dt**2,3)

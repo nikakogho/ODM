@@ -86,3 +86,36 @@ gravity. Linear momentum, total-energy identity, passive friction and exact
 restarts pass; Galilean position error is below 1.1e-17 m.
 Evidence: `r13-translating-carrier`. Arbitrary orientation, body articulation,
 real support geometry and useful-duration integration remain required.
+
+## Declared numerical gate and exact force-only optimization
+
+The fixed-carrier experiment now has explicit one-percent targets for angle,
+final/peak spin, displacement, friction loss and shaft work. The 64/128 mesh
+comparison and 128-mesh timestep comparison pass all but final spin. That metric
+differs by about 1.74% spatially and 1.48% temporally in the initial comparison;
+both gates are recorded as failed (`r13-six-turn-qualification`). At a further
+31.25 us step the 128-mesh final spin changes again to about 1.092 rad/s, so
+the failure is not closed (`r13-six-turn-rotor-time-fine`). A 256-element fixture
+has been prepared with a free-force residual below 4.5e-8 N. Its evolving
+campaign must be evaluated before drawing further conclusions.
+
+Line searches previously computed full derivative matrices when only forces
+were needed. A force-only path matches force, torque and heat exactly in all
+36 randomized cases across 32/64/128 meshes. The retained 128-mesh 0.125 ms
+trajectory replays exactly, including its entire saved trace, angle, speed,
+positions and velocities. All six translating-carrier cases also replay exactly.
+Evidence: `r13-rotating-force-only`, `r13-six-turn-force-only-exact`,
+`r13-translating-carrier-exact-replay`. Microtimings favor the force-only call,
+but overlapping campaigns make total-run comparisons an uncontrolled benchmark.
+
+The source guard now also hashes **all Python scripts**, because experimental
+kernels are imported from that directory. The older guard explicitly covered
+only src/tests/scenarios; its reports must not be relabeled as covering scripts.
+The expanded full regression passes **1,084 tests**, exact IDs, zero changed
+inputs and 179 script hashes, 379.5 s (`r13-force-only-full`). Eleven focused
+tests also pass (`r13-force-only-focused`). The source freeze now includes
+scripts during all guarded runs.
+
+The still-unimplemented positive clutch has its own
+[explicit integration contract](r13-positive-clutch-contract.md). Neither a
+friction contact nor a converged rotor case substitutes for that mechanism.
