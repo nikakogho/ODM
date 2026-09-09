@@ -44,3 +44,20 @@ and spatial convergence; comparison against completed regularized cases as
 epsilon shrinks; exact declared-clock restart. Only then attempt six-turn,
 controlled-tail, realistic-stiffness operation. No claim of R13 closure follows
 from this proposal.
+
+## Pre-implementation objection: midpoint stopping can be wrong
+
+The bare midpoint contact equation above is not sufficient. For an isolated
+rotor with positive initial speed and enough Coulomb impulse to stop it, an
+interior-disk midpoint solution can enforce zero *average* speed by returning
+the negative initial speed at the endpoint. That preserves kinetic energy and
+reports zero midpoint friction heat, yet is the wrong stopping trajectory.
+Consequently, exact work balance does not qualify this proposed method.
+
+Before implementation is promoted, it needs either localized slip-to-stick
+events with a consistent post-event constraint solve, or a different contact
+time discretization with an independently justified dissipation/error split.
+An endpoint-velocity projection cannot simply be substituted while retaining
+the midpoint heat formula: its physical and numerical work require a fresh
+derivation. The isolated stopping/no-spurious-reversal test is therefore a
+blocking precursor, not an optional stress case to add after a capstan demo.
