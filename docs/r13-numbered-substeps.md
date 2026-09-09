@@ -1,5 +1,11 @@
 # R13: stable remaining-work substeps
 
+**2026-09-09 approved plan revision:** the detailed capstan numerical track is
+parked, unpassed. The active execution sequence is now E01–E07 in
+[the engineering-model reset](engineering-model-reset.md). The numbered
+requirements below are retained as historical/backlog definitions, not the
+current critical path. No old gate is marked passed by this revision.
+
 These are the executable breakdown of the still-open R13 integration seal.
 They do not renumber R14–R40. Historical R13.a–d experiments remain evidence,
 not equivalent completion claims for the integration gates below.
@@ -8,7 +14,7 @@ R13.01 is complete: see [the reproduced failure and diagnosis](r13-01-failure-di
 R13.02 is complete: see [robust stepping evidence](r13-02-robust-stepping.md).
 R13.03–R13.22 remain open. Several have substantial implementation
 and component evidence already; reuse and audit that work rather than rebuild
-it. R13.03 is the current execution gate. Completion must be recorded against
+it. R13.03 was the pre-reset execution gate. Completion must be recorded against
 the final coupled model boundary, not inferred from a test count.
 
 ## Rules for every substep

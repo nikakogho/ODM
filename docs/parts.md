@@ -1,5 +1,9 @@
 # ODM Gear Project
 
+Current execution plan: [engineering-model reset, E01–E07](engineering-model-reset.md).
+The detailed capstan research is parked, not qualified. Historical stage
+records below remain valid only within their stated model boundaries.
+
 ## Overview
 A wearable mechatronics system using a dual-motor cable-winding mechanism for rapid line deployment and high-torque retraction. Powered by BLDC motors, planetary gearboxes, and VESC controllers.
 
