@@ -49,6 +49,7 @@ class Model:
     mu: float=.2
     epsilon: float=1e-6
     pinned: tuple=()
+    external_forces: np.ndarray | None=None
 
     def __post_init__(self):
         self.rest=np.array(self.rest,dtype=float,copy=True); self.mass=np.array(self.mass,dtype=float,copy=True)
@@ -56,16 +57,24 @@ class Model:
         if any(not np.isfinite(v) or v<=0 for v in (self.inertia,self.ea,self.stiffness,self.radius,self.epsilon)) or not np.isfinite(self.mu) or self.mu<0: raise ValueError('invalid material/contact parameters')
         if any(isinstance(i,bool) or not isinstance(i,int) or i<0 or i>=len(self.mass) for i in self.pinned): raise ValueError('invalid pinned nodes')
         self.rest.flags.writeable=False; self.mass.flags.writeable=False
+        forces=np.zeros((len(self.mass),3)) if self.external_forces is None else np.array(self.external_forces,dtype=float,copy=True)
+        if forces.shape!=(len(self.mass),3) or np.any(~np.isfinite(forces)): raise ValueError('Expected finite constant world forces per node')
+        forces.flags.writeable=False; self.external_forces=forces
 
     def unpack(self,y):
         n=3*len(self.mass)
         return y[:n].reshape(-1,3),y[n:2*n].reshape(-1,3),y[2*n+1]
 
+    def initial_force_residual(self,x):
+        force=g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[0]+self.external_forces
+        free=[i for i in range(len(self.mass)) if i not in self.pinned]
+        return float(np.max(abs(force[free]))) if free else 0.
+
     def rhs(self,time,y,torque):
         x,v,omega=self.unpack(y); n=x.size
         f=g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[0]
         contact=friction.values(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
-        derivative=np.r_[v.ravel(),((f+contact[0])/self.mass[:,None]).ravel(),omega,(torque(time)+contact[1])/self.inertia,contact[2],torque(time)*omega]
+        derivative=np.r_[v.ravel(),((f+contact[0]+self.external_forces)/self.mass[:,None]).ravel(),omega,(torque(time)+contact[1])/self.inertia,contact[2],torque(time)*omega]
         for node in self.pinned:
             derivative[3*node:3*node+3]=0.; derivative[n+3*node:n+3*node+3]=0.
         return derivative
@@ -91,7 +100,7 @@ class Model:
 
     def energy(self,y):
         x,v,omega=self.unpack(y)
-        return sum(g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[1:3])+.5*np.sum(self.mass[:,None]*v*v)+.5*self.inertia*omega**2
+        return sum(g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[1:3])+.5*np.sum(self.mass[:,None]*v*v)+.5*self.inertia*omega**2-np.sum(self.external_forces*x)
 
     def step(self,y,start,duration,torque,rtol=1e-7,deadline=None,banded=False,absolute_tolerances=None,full_newton=False,progress=None):
         n=3*len(self.mass)

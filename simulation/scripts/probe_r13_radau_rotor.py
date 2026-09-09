@@ -18,6 +18,8 @@ if __name__=='__main__':
     p.add_argument('--banded',action='store_true')
     p.add_argument('--full-newton',action='store_true')
     p.add_argument('--meshes',type=int,nargs='+')
+    p.add_argument('--tail-force',type=float)
+    p.add_argument('--allow-initial-load-jump',action='store_true')
     p.add_argument('--fixture',type=Path,default=ROOT/'simulation/results/r13-capstan-refined-leads/summary.json')
     p.add_argument('--rtols',type=float,nargs='+',default=[1e-6,1e-8]); p.add_argument('--macro-step',type=float,default=.001)
     p.add_argument('--duration',type=float,default=.01); p.add_argument('--epsilon',type=float,default=1e-6)
@@ -28,6 +30,7 @@ if __name__=='__main__':
     if any(not np.isfinite(value) or value<=0 for value in (a.duration,a.macro_step,a.epsilon,a.case_budget)) or not np.isfinite(a.torque): p.error('Positive finite times, epsilon and budget; finite torque required')
     if a.pulse_duration is not None and (not np.isfinite(a.pulse_duration) or a.pulse_duration<=0): p.error('Positive finite pulse duration required')
     if any(not np.isfinite(tol) or not 3e-14<=tol<.1 for tol in a.rtols): p.error('Invalid relative tolerance')
+    if a.tail_force is not None and (not np.isfinite(a.tail_force) or a.tail_force<0): p.error('Tail force must be finite and nonnegative')
     count=round(a.duration/a.macro_step)
     if count<1 or not np.isclose(count*a.macro_step,a.duration,rtol=1e-12,atol=0): p.error('Duration must be a positive integer number of macro intervals')
     tolerance_cases=[]
@@ -47,7 +50,13 @@ if __name__=='__main__':
     for fixture in fixtures:
         x=np.array(fixture['positions']); rest=np.array(fixture['reference_lengths']); mass=np.zeros(len(x))
         mass[:-1]+=.5*.015*rest; mass[1:]+=.5*.015*rest; mass[[0,-1]]+=.01
-        model=Model(rest,mass,epsilon=a.epsilon,pinned=(0,len(x)-1)); n=x.size
+        forces=np.zeros_like(x); tail_direction=(x[-1]-x[-2])/np.linalg.norm(x[-1]-x[-2])
+        if a.tail_force is not None: forces[-1]=a.tail_force*tail_direction
+        model=Model(rest,mass,epsilon=a.epsilon,pinned=(0,len(x)-1) if a.tail_force is None else (0,),external_forces=forces); n=x.size
+        initial_residual=model.initial_force_residual(x)
+        if initial_residual>1e-6 and not a.allow_initial_load_jump:
+            message=f'Initial free-node force imbalance {initial_residual:.9g} N exceeds 1e-6 N. Prepare a balanced fixture, or explicitly request a load-jump experiment.'
+            (a.output/'failure.md').write_text(message); raise SystemExit(message)
         for rtol,tolerances in tolerance_cases:
             y=np.r_[x.ravel(),np.zeros(n+4)]; initial=y.copy(); e0=model.energy(y)
             dt=a.duration/count; trace=[]; saved=initial.copy() if count//2==0 else None; failure=None; restart=False
@@ -81,11 +90,11 @@ if __name__=='__main__':
                 restart=np.array_equal(y,resumed)
             except Exception as exc: failure=str(exc); elapsed=time.perf_counter()-start
             xx,vv,ww=model.unpack(y)
-            row={'mesh':fixture['mesh'],'dt':dt,'rtol':rtol,'absolute_tolerances':asdict(tolerances),'duration':a.duration,'pulse_duration':pulse_duration,'amplitude_Nm':a.torque,'epsilon':a.epsilon,
+            row={'mesh':fixture['mesh'],'dt':dt,'rtol':rtol,'absolute_tolerances':asdict(tolerances),'duration':a.duration,'pulse_duration':pulse_duration,'amplitude_Nm':a.torque,'epsilon':a.epsilon,'tail_force_N':a.tail_force,'tail_force_direction':tail_direction,'initial_free_force_residual_N':initial_residual,'initial_load_jump_allowed':a.allow_initial_load_jump,
                  'failure':failure,'restart_exact':restart,'elapsed_s':elapsed,'total_with_restart_s':time.perf_counter()-start,
                  'angle':y[2*n],'omega':ww,'trace':trace,'final_positions':xx,'final_velocity':vv,'final_state':y,'statistics':stats,'last_internal_diagnostic':diagnostics}
             rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity','final_state')}),flush=True)
     (a.output/'summary.json').write_text(dumps({'rows':rows,'source_manifest':before,'sources_unchanged':before==manifest(),
         'fixture_sha256':hashlib.sha256(a.fixture.read_bytes()).hexdigest(),'method':'radau-regularized','banded':a.banded,'full_newton':a.full_newton,
-        'physical_parameters':{'inertia_kg_m2':model.inertia,'ea_N':model.ea,'normal_line_stiffness_N_m2':model.stiffness,'radius_m':model.radius,'mu':model.mu,'density_kg_m':.015,'endpoint_mass_kg':.01,'pinned':'both endpoints'},
+        'physical_parameters':{'inertia_kg_m2':model.inertia,'ea_N':model.ea,'normal_line_stiffness_N_m2':model.stiffness,'radius_m':model.radius,'mu':model.mu,'density_kg_m':.015,'endpoint_mass_kg':.01,'pinned':'both endpoints' if a.tail_force is None else 'first endpoint','tail_force_N':a.tail_force,'external_force_energy':'constant-world-force potential -F dot x'},
         'scope':'Fixed cylinder carrier; exact restart only at declared macro boundaries, no internal-integrator restart claim. Numerical damping is not physical heat; quadrature_J=0 supplies no compensating ledger.'}))
