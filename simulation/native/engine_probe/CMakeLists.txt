@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(odm_engine_probe LANGUAGES CXX)
+find_package(mujoco CONFIG REQUIRED)
+add_executable(odm_engine_probe main.cpp)
+target_compile_features(odm_engine_probe PRIVATE cxx_std_17)
+target_link_libraries(odm_engine_probe PRIVATE mujoco::mujoco)

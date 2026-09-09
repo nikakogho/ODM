@@ -43,10 +43,10 @@ def exact(cells,duration,perturbation):
     return inverse*(vectors@(modal*np.cos(omega*duration))),inverse*(vectors@(-modal*omega*np.sin(omega*duration)))
 
 
-def run(cells,fraction,duration,out):
+def run(cells,fraction,duration,out,integrator='RK4'):
     crossing=(1./cells)/np.sqrt(2.5e6/.015); steps=int(np.ceil(duration/(fraction*crossing)))
     if steps%2: steps+=1
-    dt=duration/steps; source=xml(cells,dt); name=f'cells-{cells}-fraction-{fraction}'
+    dt=duration/steps; source=xml(cells,dt).replace('integrator="RK4"',f'integrator="{integrator}"'); name=f'cells-{cells}-fraction-{fraction}'
     (out/(name+'.xml')).write_text(source,encoding='utf-8')
     model=mujoco.MjModel.from_xml_string(source); state=mujoco.MjData(model)
     equilibrium=100./2.5e6*np.arange(1,cells+1)/cells
@@ -79,18 +79,22 @@ def run(cells,fraction,duration,out):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); parser.add_argument('--duration',type=float,default=.001)
+    parser.add_argument('--integrator',default='RK4',choices=('RK4','discrete'))
+    parser.add_argument('--fractions',type=float,nargs='+',default=(.2,.1))
     args=parser.parse_args(); out=args.output
     if out.exists(): raise SystemExit('Refusing to overwrite engine probe')
     if not np.isfinite(args.duration) or args.duration<=0: raise SystemExit('Invalid duration')
+    if .1 not in args.fractions or any(not np.isfinite(x) or x<=0 for x in args.fractions):
+        raise SystemExit('Positive finite wave fractions must include the existing 0.1 comparison gate')
     out.mkdir(parents=True); before=manifest(); rows=[]
     inputs={'mujoco':mujoco.__version__,'numpy':np.__version__,'python':platform.python_version(),
             'environment':{d.metadata['Name']:d.version for d in importlib.metadata.distributions()},
             'source_manifest':before,'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            'duration':args.duration,'scope':'Fixed-material 1D finite-EA axial chain only; no guide, contact, storage, body or electrical integration.'}
+            'duration':args.duration,'integrator':args.integrator,'fractions':args.fractions,'scope':'Fixed-material 1D finite-EA axial chain only; no guide, contact, storage, body or electrical integration.'}
     (out/'inputs.json').write_text(json.dumps(inputs,indent=2),encoding='utf-8')
     for cells in (16,32,64):
-        for fraction in (.2,.1):
-            try: row=run(cells,fraction,args.duration,out); row['failure']=None
+        for fraction in args.fractions:
+            try: row=run(cells,fraction,args.duration,out,args.integrator); row['failure']=None
             except Exception as exc: row={'cells':cells,'wave_fraction':fraction,'failure':str(exc)}
             rows.append(row); (out/'partial.json').write_text(json.dumps({'rows':rows},indent=2),encoding='utf-8'); print(json.dumps(row),flush=True)
     complete=all(r['failure'] is None for r in rows)

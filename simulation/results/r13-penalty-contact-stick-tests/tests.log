@@ -1,0 +1,39 @@
+test_conservative_force_matches_energy_gradient_including_contact (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_conservative_force_matches_energy_gradient_including_contact) ... ok
+test_exact_stick_candidate_satisfies_all_coupled_contacts (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_exact_stick_candidate_satisfies_all_coupled_contacts) ... ok
+test_friction_single_contact_exact_stop_or_sliding_and_heat (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_friction_single_contact_exact_stop_or_sliding_and_heat) ... ok
+test_many_contacts_are_passive_and_impulse_balances_momentum (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_many_contacts_are_passive_and_impulse_balances_momentum) ... FAIL
+test_no_contact_no_compression_and_internal_momentum (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_no_contact_no_compression_and_internal_momentum) ... ok
+test_step_matches_explicit_symmetric_composition (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_step_matches_explicit_symmetric_composition) ... ok
+
+======================================================================
+FAIL: test_many_contacts_are_passive_and_impulse_balances_momentum (simulation.tests.test_r13_penalty_contact.PenaltyReferenceTests.test_many_contacts_are_passive_and_impulse_balances_momentum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\simulation\tests\test_r13_penalty_contact.py", line 69, in test_many_contacts_are_passive_and_impulse_balances_momentum
+    np.testing.assert_allclose(np.sum(normals*impulse,axis=1),0.,atol=1e-15)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\testing\_private\utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-reports\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-15
+
+Mismatched elements: 1 / 8 (12.5%)
+Mismatch at index:
+ [3]: 9.821462219894439e-15 (ACTUAL), 0.0 (DESIRED)
+Max absolute difference among violations: 9.82146222e-15
+Max relative difference among violations: inf
+ ACTUAL: array([-8.673617e-19,  4.336809e-19,  6.505213e-19,  9.821462e-15,
+       -2.168404e-19,  2.710505e-20, -2.032879e-20, -5.421011e-20])
+ DESIRED: array(0.)
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.573s
+
+FAILED (failures=1)

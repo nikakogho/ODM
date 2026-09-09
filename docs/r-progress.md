@@ -72,3 +72,19 @@ R13 is not complete and R14 onward are not being skipped.
 Full source-bound regression after the contact partition: **1,067 tests pass**,
 exact test-ID coverage and unchanged inputs, 324.3 s. Evidence:
 `simulation/results/r13-contact-partition-full/regression.json`.
+
+Further R13 experiments are documented in
+[development engine build](r13-development-engine-build.md) and
+[explicit contact reference](r13-explicit-contact-reference.md). The new native
+implicit route damps axial modes and fails large-step capstan tests; its Python
+bindings also have a reproducible Windows linker failure. The independent
+conservative-contact reference passes six prerequisite tests but still has
+unresolved friction convergence and runtime. A stale cross-file JIT cache was
+caught and its outputs rejected; new experimental kernels disable disk caches.
+Neither route is adopted and R13 remains open.
+
+The independent cone-program oracle confirms the frozen friction formulation;
+the worst retained coordinate-solver case reaches its original target at 3,721
+iterations. Full regression: **1,073 passing tests**, exact IDs and unchanged
+inputs, 324.8 s (`r13-contact-reference-full`). Dynamic convergence and useful
+runtime remain open; the remaining requested endpoint is still R33.

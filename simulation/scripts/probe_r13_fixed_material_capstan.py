@@ -32,11 +32,12 @@ def fixture(turns,per_turn,ratio):
     return c,force,radius,pitch
 
 
-def run(turns,per_turn,ratio,duration,out,seconds_budget,chunk_edges=None):
+def run(turns,per_turn,ratio,duration,out,seconds_budget,chunk_edges=None,integrator='RK4',timestep=None,noslip=10):
     c,force,radius,pitch=fixture(turns,per_turn,ratio)
-    count=int(np.ceil(duration/(.05*min(c.reference_lengths)/np.sqrt(c.ea/c.density))))
+    count=int(np.ceil(duration/(timestep or (.05*min(c.reference_lengths)/np.sqrt(c.ea/c.density)))))
     count=40*int(np.ceil(count/40)); dt=duration/count
-    root=cable.document(c,dt,contact=True,friction=.2,contact_chunk_edges=chunk_edges); root.find('option').set('noslip_iterations','10')
+    root=cable.document(c,dt,contact=True,friction=.2,contact_chunk_edges=chunk_edges)
+    root.find('option').attrib.update(noslip_iterations=str(noslip),integrator=integrator)
     params={'condim':'3','friction':'.2 0 0','solref':'.0001 1','solimp':'.9999 .9999 .001'}
     for contact in root.findall('.//flex/contact'): contact.attrib.update(params)
     ET.SubElement(root.find('worldbody'),'geom',name='fixed_capstan',type='cylinder',size=cable.numbers((radius,pitch*turns/2+.02)),**params)
@@ -63,17 +64,22 @@ def run(turns,per_turn,ratio,duration,out,seconds_budget,chunk_edges=None):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); parser.add_argument('--duration',type=float,default=1e-4)
-    parser.add_argument('--seconds-budget',type=float,default=45.); parser.add_argument('--chunk-edges',type=int); args=parser.parse_args(); out=args.output
+    parser.add_argument('--seconds-budget',type=float,default=45.); parser.add_argument('--chunk-edges',type=int)
+    parser.add_argument('--integrator',choices=('RK4','discrete'),default='RK4'); parser.add_argument('--dt',type=float)
+    parser.add_argument('--noslip',type=int,default=10); args=parser.parse_args(); out=args.output
     if out.exists(): raise SystemExit('Refusing to overwrite capstan probe')
     if not np.isfinite(args.duration) or args.duration<=0 or not np.isfinite(args.seconds_budget) or args.seconds_budget<=0: raise SystemExit('Invalid probe limits')
+    if args.dt is not None and (not np.isfinite(args.dt) or args.dt<=0): raise SystemExit('Invalid timestep')
+    if args.noslip<0: raise SystemExit('Invalid no-slip iteration count')
     out.mkdir(parents=True); before=manifest()
     inputs={'source_manifest':before,'mujoco':mujoco.__version__,'duration':args.duration,'seconds_budget':args.seconds_budget,'chunk_edges':args.chunk_edges,
+            'integrator':args.integrator,'timestep':args.dt,'noslip':args.noslip,
             'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'scope':'Fixed cylindrical capstan, finite material nodes and actual endpoint loads. No drive/body/storage connection or claimed static equilibrium.'}
     (out/'inputs.json').write_text(dumps(inputs),encoding='utf-8'); rows=[]
     for turns,ratio in ((.25,1.2),(1.,2.),(6.,25.)):
         for per_turn in (32,64):
-            try: row=run(turns,per_turn,ratio,args.duration,out,args.seconds_budget,args.chunk_edges)
+            try: row=run(turns,per_turn,ratio,args.duration,out,args.seconds_budget,args.chunk_edges,args.integrator,args.dt,args.noslip)
             except Exception as exc: row={'turns':turns,'per_turn':per_turn,'failure':str(exc)}
             rows.append(row); (out/'partial.json').write_text(dumps({'rows':rows}),encoding='utf-8')
             print(dumps({k:row.get(k) for k in ('turns','per_turn','failure','elapsed_s')}),flush=True)
