@@ -4,9 +4,10 @@ These are the executable breakdown of the still-open R13 integration seal.
 They do not renumber R14–R40. Historical R13.a–d experiments remain evidence,
 not equivalent completion claims for the integration gates below.
 
-All IDs below are open at publication. Several have substantial implementation
+R13.01 is complete: see [the reproduced failure and diagnosis](r13-01-failure-diagnosis.md).
+R13.02–R13.22 remain open. Several have substantial implementation
 and component evidence already; reuse and audit that work rather than rebuild
-it. R13.01 is the current starting point. Completion must be recorded against
+it. R13.02 is the current execution gate. Completion must be recorded against
 the final coupled model boundary, not inferred from a test count.
 
 ## Rules for every substep
