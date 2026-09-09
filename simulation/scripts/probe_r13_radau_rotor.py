@@ -17,6 +17,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True)
     p.add_argument('--banded',action='store_true')
     p.add_argument('--full-newton',action='store_true')
+    p.add_argument('--meshes',type=int,nargs='+')
     p.add_argument('--fixture',type=Path,default=ROOT/'simulation/results/r13-capstan-refined-leads/summary.json')
     p.add_argument('--rtols',type=float,nargs='+',default=[1e-6,1e-8]); p.add_argument('--macro-step',type=float,default=.001)
     p.add_argument('--duration',type=float,default=.01); p.add_argument('--epsilon',type=float,default=1e-6)
@@ -38,8 +39,12 @@ if __name__=='__main__':
         try: tolerance_cases.append((rtol,AbsoluteTolerances(**values)))
         except ValueError as exc: p.error(str(exc))
     if a.output.exists(): raise SystemExit('Refusing overwrite')
+    fixtures=json.loads(a.fixture.read_text())['rows']
+    if a.meshes is not None:
+        if not set(a.meshes).issubset({f['mesh'] for f in fixtures}): p.error('Requested mesh is not present in the fixture')
+        fixtures=[f for f in fixtures if f['mesh'] in a.meshes]
     a.output.mkdir(parents=True); before=manifest(); rows=[]
-    for fixture in json.loads(a.fixture.read_text())['rows']:
+    for fixture in fixtures:
         x=np.array(fixture['positions']); rest=np.array(fixture['reference_lengths']); mass=np.zeros(len(x))
         mass[:-1]+=.5*.015*rest; mass[1:]+=.5*.015*rest; mass[[0,-1]]+=.01
         model=Model(rest,mass,epsilon=a.epsilon,pinned=(0,len(x)-1)); n=x.size
