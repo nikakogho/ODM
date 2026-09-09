@@ -17,6 +17,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--torque',type=float,default=1.); parser.add_argument('--flank-width',type=float,default=.03)
     parser.add_argument('--load-ramp',type=float,default=.004)
+    parser.add_argument('--adaptive',action='store_true')
     parser.add_argument('--timesteps',type=float,nargs='+',default=[1e-5,5e-6,2.5e-6])
     parser.add_argument('--duration',type=float,default=.04); a=parser.parse_args()
     if not np.isfinite(a.torque) or not np.isfinite(a.duration) or a.duration<.04: parser.error('finite torque and duration >= .04 required')
@@ -35,17 +36,28 @@ if __name__=='__main__':
             axial=max(-300.,min(300.,commanded)) if t<.032 else 0.
             torque=0. if t<.024 else a.torque*.5*(1-math.cos(math.pi*min((t-.024)/a.load_ramp,1.)))
             return torque,-torque,axial
+        refinement={'accepted_substeps':0,'rk_steps':0,'maximum_depth':0,'roundoff_allowance_J':0.,'absolute_energy_defect_J':0.}
+        def advance(current):
+            if not a.adaptive: return m.step(p,current,dt,loads)
+            from simulation.scripts.r13_clutch_adaptive_reference import step
+            result,stats=step(p,current,dt,loads)
+            for key in ('accepted_substeps','rk_steps','roundoff_allowance_J','absolute_energy_defect_J'): refinement[key]+=stats[key]
+            refinement['maximum_depth']=max(refinement['maximum_depth'],stats['maximum_depth'])
+            for key in ('peak_contact_force_N','peak_contact_torque_Nm','peak_actuator_force_N'): refinement[key]=max(refinement.get(key,0.),stats[key])
+            return result
         for index in range(count):
-            state=m.step(p,state,dt,loads); efforts=loads(state.time_s,state.q,state.v); result=m.evaluate(p,state.q,state.v,efforts)
+            state=advance(state); efforts=loads(state.time_s,state.q,state.v); result=m.evaluate(p,state.q,state.v,efforts)
             peaks=np.maximum(peaks,(result['contact_force_N'],abs(result['contact_torque_Nm']),abs(efforts[2])))
             if (index+1)%(count//80)==0: trace.append({'time_s':state.time_s,'q':state.q,'v':state.v,'heat_J':state.heat_J,'work_J':state.external_work_J,
                 'actuator_force_N':efforts[2],'contact_force_N':result['contact_force_N'],'contact_torque_Nm':result['contact_torque_Nm'],
                 'energy_closure_J':m.energy(p,state)+state.heat_J-state.external_work_J-e0})
             if index+1==count//2: saved=state
-        elapsed=time.perf_counter()-start; resumed=saved
-        for _ in range(count-count//2): resumed=m.step(p,resumed,dt,loads)
+        elapsed=time.perf_counter()-start; resumed=saved; forward_refinement=refinement.copy()
+        if a.adaptive: peaks=np.maximum(peaks,[refinement['peak_contact_force_N'],refinement['peak_contact_torque_Nm'],refinement['peak_actuator_force_N']])
+        for _ in range(count-count//2): resumed=advance(resumed)
         row={'dt':dt,'duration':duration,'elapsed_s':elapsed,'restart_exact':state==resumed,'final':asdict(state),'peak_contact_force_N':peaks[0],
-             'peak_contact_torque_Nm':peaks[1],'peak_actuator_force_N':peaks[2],'energy_closure_J':m.energy(p,state)+state.heat_J-state.external_work_J-e0,'trace':trace}
+             'peak_contact_torque_Nm':peaks[1],'peak_actuator_force_N':peaks[2],'energy_closure_J':m.energy(p,state)+state.heat_J-state.external_work_J-e0,'trace':trace,
+             'adaptive':a.adaptive,'forward_refinement':forward_refinement}
         rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({key:value for key,value in row.items() if key not in ('trace','final')}),flush=True)
     gates={'restarts':all(row['restart_exact'] for row in rows),'force_bound':all(row['peak_actuator_force_N']<=300 for row in rows),
            'closed_after_actuator_power_loss':rows[-1]['final']['q'][2]>.9*p.travel_m,

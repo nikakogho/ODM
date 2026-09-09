@@ -67,3 +67,28 @@ The next two finer timesteps (`r13-clutch-50Nm-slow-transfer-finer`) retain
 exact restart and peaks near 169 Nm, but the finest energy error worsens from
 -0.62 to -3.11 microjoules. Its declared energy gate still fails. Boundary-aware
 integration remains necessary; a smaller timestep alone has not sealed it.
+
+## Boundary-aware numerical follow-up
+
+The optional adaptive reference never projects energy or changes the physical
+state to enforce conservation. It compares one RK4 step with two half steps,
+and allocates a fixed absolute energy-error budget across the accepted pieces
+of each outer interval. Floating-point allowance is separately accumulated.
+Allocating error strictly proportional to each tiny subinterval failed at a
+derivative discontinuity; the three failed attempts and their diagnostic times
+are preserved under `r13-clutch-50Nm-adaptive[-v2/-v3]`.
+
+`r13-clutch-50Nm-adaptive-v5` completes the 200 ms / 50 Nm / 100 ms ramp case
+at outer intervals 10 and 5 us with exact restarts. Peaks include both accepted
+half-step endpoints, not only the coarser saved plot samples: 169.0145012 and
+169.0145015 Nm tooth torque, about 281.691 N contact force and 206.734 N ideal
+actuator force. Energy closure is -3.35e-10 and -1.36e-10 J. The independently
+accumulated absolute local defects are below 8e-10 J; reported roundoff
+allowance is below 4.3e-11 J. Sixteen focused tests pass, including a contact
+boundary crossing's total energy-error budget and unchanged-state failure.
+
+This qualifies this declared reduced numerical case, not actual tooth strength,
+real actuator feedback, arbitrary load transfer, fatigue or the R13 joined
+drive/body chain. The latest complete full suite still predates this adaptive
+helper; its ordinary focused tests and retained campaigns are the current
+evidence until the next full regression.
