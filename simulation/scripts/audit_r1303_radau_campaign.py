@@ -81,10 +81,13 @@ def audit(reports,fixtures):
             method=('two' if stages==2 else 'three')+'-stage-radau-iia-unsmoothed-coulomb'
             provenance &= report['sources_unchanged'] is True and report['fixture_unchanged'] is True and report['method']==method
             source={k.replace('\\','/'):v for k,v in report['source_manifest'].items()}; provenance &= len(source)==len(report['source_manifest'])
-            hashes={name:source['scripts/'+name] for name in CORE}; values=[report['fixture_sha256'],*hashes.values()]
+            factor=report['factor_solver']
+            provenance &= factor in ('full-border','compact-identity-elimination')
+            required=CORE+(('r1304_compact_factor.py',) if factor=='compact-identity-elimination' else ())
+            hashes={name:source['scripts/'+name] for name in required}; values=[report['fixture_sha256'],*hashes.values()]
             provenance &= all(type(v) is str and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in values)
             parameters=report['physical_parameters']; provenance &= all(parameters.get(k)==v for k,v in PHYSICAL.items())
-            signatures.append(json.dumps([hashes,report['fixture_sha256'],parameters,stages,method],sort_keys=True))
+            signatures.append(json.dumps([hashes,report['fixture_sha256'],parameters,stages,method,factor],sort_keys=True))
             ff={r['mesh']:r for r in fixture['rows']}; provenance &= len(ff)==len(fixture['rows'])
             for row in report['rows']:
                 rows.append(row); row_fixtures[id(row)]=ff[row['mesh']]

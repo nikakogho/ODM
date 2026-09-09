@@ -14,7 +14,7 @@ class RadauAuditTests(unittest.TestCase):
                              final_velocity=[[0.,0.,0.],[0.,0.,0.]],final_stage_guess=[[0.]*16]*2))
         report=dict(rows=rows,sources_unchanged=True,fixture_unchanged=True,method='two-stage-radau-iia-unsmoothed-coulomb',
                     source_manifest={'scripts/'+name:'a'*64 for name in CORE},fixture_sha256='b'*64,
-                    physical_parameters=copy.deepcopy(PHYSICAL))
+                    physical_parameters=copy.deepcopy(PHYSICAL),factor_solver='full-border')
         fixture=dict(rows=[dict(mesh=n,positions=[[1.,0.,0.],[2.,0.,0.]],reference_lengths=[1.]) for n in (8,16)])
         return report,fixture
 
@@ -52,3 +52,14 @@ class RadauAuditTests(unittest.TestCase):
         self.assertTrue(audit([third],[f])['passed'])
         self.assertFalse(audit([first,third],[f,f])['gates']['same_fixture_and_equations'])
         third['rows'][0]['stages']=2; self.assertFalse(audit([third],[f])['passed'])
+
+    def test_factor_implementation_must_be_explicit_and_source_bound(self):
+        report,f=self.inputs()
+        del report['factor_solver']; self.assertFalse(audit([report],[f])['passed'])
+        report['factor_solver']='unknown'; self.assertFalse(audit([report],[f])['passed'])
+        report['factor_solver']='compact-identity-elimination'
+        self.assertFalse(audit([report],[f])['passed'])
+        report['source_manifest']['scripts/r1304_compact_factor.py']='c'*64
+        self.assertTrue(audit([report],[f])['passed'])
+        other=copy.deepcopy(report); other['factor_solver']='full-border'
+        self.assertFalse(audit([report,other],[f,f])['gates']['same_fixture_and_equations'])

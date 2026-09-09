@@ -62,3 +62,44 @@ compilation, warm stepping and complete forward/replay costs are distinct.
 Explicit window selection preserves its full parent report and lists excluded
 cases. It cannot select failed cases and does not itself constitute a pass.
 Original failures are not deleted when a finer window is tested.
+
+## Higher-order and runtime investigation checkpoint
+
+The corrected two-stage Radau 2 ms prefixes now complete and replay exactly.
+The 5/2.5 us pair still differs by 8.3927% in final cable velocity. The
+1.25/0.625 us pair improves to 2.4436% (displacement 0.01450%), but still fails
+the unchanged 1% velocity gate. Finer-prefix evidence is retained in candidate
+commit `15120ed`; prefixes cannot close the required full 10 ms pulse audit.
+
+The three-stage, fifth-order Radau variant is now under investigation. Its
+17 rooted-tree order conditions through order five, smooth spring convergence,
+stiff-limit stability, cross-stage Jacobian and dry friction tests pass.
+Together with the two-stage and retained linear-failure tests, this is 16
+focused tests (`4415d9b`). Formal smooth order does not guarantee that order
+at the nonsmooth contact transitions. Full-border 128-resolution prefixes at
+2.5/1.25 us are running; compact-factor prefixes at 1.25/0.625 us are separate.
+
+Larger-mesh short probes exposed an ill-conditioned Newton direction, not
+physical high velocity. A 1e-12 correction-matrix reaction-diagonal
+stabilization plus an absolute residual check recovers the retained failures
+without changing the nonlinear equations or their tolerance. The 512/1024
+ten-step probes replay exactly, with final root residuals around 1e-14 m/s
+and no least-squares fallback. This is feasibility evidence, not refinement.
+
+A compact factorization eliminates only explicitly verified uncoupled identity
+variables. Three independent factor tests and the assembled 19 focused solver
+tests pass (`77e5258`). In six alternating retained 512-resolution warm-step
+measurements, median time decreases from 0.5948 to 0.5221 seconds, with exactly
+identical states and stage guesses. Whole-prefix equivalence remains in
+progress. Matrix construction also has exact sparse-array equivalence tests.
+
+The tight-root endpoint 128-resolution, 0.15625 us full pulse completes and
+replays exactly (`7ea69aa`): maximum root 9.9969e-11 m/s, forward 3474.10 s,
+total including replay 6265.80 s. Comparison with the normal-root counterpart
+awaits its completed campaign. This is not an accepted temporal window.
+
+The Radau acceptance audit now requires an explicit factor implementation and
+binds compact runs to the compact-factor source hash. Seven audit tests pass.
+Earlier exploratory reports without this explicit metadata are not silently
+promoted to acceptance reports; final qualification must be rerun with the
+metadata-producing driver. No active campaign source has been edited.
