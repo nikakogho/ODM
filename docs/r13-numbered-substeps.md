@@ -36,8 +36,6 @@ the final coupled model boundary, not inferred from a test count.
 | R13.03 | Qualify timestep, mesh and root accuracy | Pass separately declared temporal, spatial and root-tolerance refinements for trajectories, peak loads, heat and work. Retain coarse failures; define the accepted resolution window. |
 | R13.04 | Establish an independent numerical reference and runtime baseline | Recover analytical limits and compare selected trajectories against an independently implemented method with its own accuracy evidence. Publish cold/warm runtime and cost scaling for a declared benchmark; do not call a correct but impractical solver production-ready. |
 
-## Complete rope path and inventory
-
 ### Execution detail for the current R13.04 stopping point
 
 These suffixes expose discovered work without renumbering the original IDs.
@@ -56,6 +54,8 @@ These suffixes expose discovered work without renumbering the original IDs.
 
 No suffix completion implies the parent is complete. In particular, analytical
 limits and a full unit suite do not bypass the failed field-refinement gate.
+
+## Complete rope path and inventory
 
 | ID | Name | Required completion evidence |
 |---|---|---|
