@@ -79,7 +79,14 @@ drive assembly. Those models retain their own conservation, refinement and
 later integrated cross-solver obligations. Do not describe this plot as
 independent physical validation of the full system.
 
-Evidence currently retained on branch `codex/r1304-independent-reference`,
-commit `3b15269`, in `simulation/results/r1304-independent-reference` and
-`simulation/results/r1304-independent-focused`; promotion awaits predecessor
-gates. The plot has been visually inspected.
+The bounded reference implementation and evidence are now present on main in
+`simulation/results/r1304-independent-reference` and
+`simulation/results/r1304-independent-focused`, along with the elastic reference.
+This does not close the parent gate. The plots have been visually inspected.
+
+The main baseline full regression passed 1223 tests with unchanged sources,
+zero failures/errors/skips, in 1445.036 seconds (`4a16df0`). Subsequent numerical
+candidates and acceptance-tool additions require their own final assembled
+validation. Their provisional runtime experiments are documented in the
+[refinement contract](r13-03-refinement-contract.md); no accepted multi-turn
+resolution or production-performance claim is available yet.

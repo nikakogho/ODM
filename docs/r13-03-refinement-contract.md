@@ -70,3 +70,25 @@ still running on an isolated branch; no main-runtime promotion is claimed.
 A separate midpoint-kinematics experiment is also isolated and unaccepted.
 Its analytic-limit tests do not replace this mesh/time/field campaign. These
 alternatives must not be combined into an audit under an unchanged-method label.
+
+The unmodified 256-resolution run also fails at step 8675 at 0.625 microseconds.
+The narrow active-set candidate recovers that saved step at 6.77e-12 m/s, but
+full trajectory/replay qualification is still required. The original 128/256,
+5/2.5-microsecond campaign is complete and rejected: the 256 cases exhaust the
+iteration and 2400-second forward budgets respectively, with unchanged sources.
+
+## Bounded acceleration experiment
+
+The later quasi-Newton experiment approximates only the conservative part of
+the correction matrix with a midpoint Hessian. It uses the original residual,
+root tolerance, physical heat and numerical-loss ledger. It falls back to the
+original matrix when the approximate line search fails and after 12 iterations.
+The source/provenance audit distinguishes its numerical mode and requires its
+extra implementation hash. This is not the separate midpoint time integrator.
+
+At the retained 256-resolution failure, alternating warmed measurements give
+median step costs of 3.251 s for the original matrix and 2.504 s for the candidate
+(1.30x), with maximum state difference 1.05e-11. This is one difficult step under
+concurrent host load, not a whole-pulse speed estimate. Focused derivative/root
+and provenance checks pass. Full accelerated campaigns at 0.3125/0.15625
+microseconds are in progress; they retain the same 1% acceptance limits.
