@@ -62,3 +62,10 @@ the full **1,188-test** regression in 561.543 seconds, with exact coverage,
 no failures/errors/skips and unchanged sources. Evidence:
 `r13-monolithic-optimized-main-full`. This run precedes the incremental-strain
 roundoff fix and does not cover that later change.
+
+The incremental-strain implementation, saved scientific plotting and
+cross-configuration evidence importer then pass the full **1,199-test** suite
+in 495.655 seconds, exact coverage and unchanged sources, with no failures,
+errors or skips. Evidence: `r13-incremental-and-import-main-full`. The later
+carrier-translation precursor and consistent stick/slip Jacobian have their
+own focused evidence and are not included in this historical count.
