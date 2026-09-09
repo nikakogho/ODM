@@ -31,8 +31,13 @@ The expanded seven-test suite also passes uniform-gravity relative-motion
 equivalence and successive coupled-motion timestep refinement, with decreasing
 explicit numerical loss and retained force/work residual checks.
 
-The solver is deliberately a small dense reference (2–64 nodes), not a claimed
-practical six-turn production solver. Its local force model and prescribed
+The dense reference is limited to 2–64 nodes. A banded implementation now
+passes full local/global finite-difference checks and dense-solution agreement
+with free/fixed carrier translation and free/pinned cable nodes. Its global
+reaction rows are reconstructed from local unprojected momentum and per-edge
+rotor contributions, not extracted from aliased global colored differences.
+The expanded nine-test suite passes. A six-turn runtime campaign remains open.
+Its local force model and prescribed
 orientation boundary must be retained in comparisons. Arbitrary carrier
 orientation/rotation, common rotor inertias and body joints, finite material
 inventory, real drivetrain and supported motion remain separate required joins.

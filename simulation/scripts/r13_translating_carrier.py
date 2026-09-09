@@ -43,7 +43,7 @@ def evaluate(z,x,v,c,u,rest,mass,inverse,body_inverse,inertia,ea,stiffness,radiu
     spin=z[2*n+1]/radius; impulses=z[n:2*n].reshape(count,3)*rho[:,None]
     old_local=x-c; increment=dt*(velocity-carrier); local=old_local+increment
     conservative=forces(old_local,increment,rest,ea,stiffness,radius)
-    cable=np.zeros_like(x); rotational=0.; heat=0.; contact=np.zeros_like(x)
+    cable=np.zeros_like(x); rotational=0.; heat=0.; contact=np.zeros_like(x); rotational_parts=np.zeros(count)
     for i in range(count-1):
         w,normal,pressure=contact_values(local[i],local[i+1],rest[i],stiffness,radius)
         point=w[0]*local[i]+w[1]*local[i+1]; arm=np.array([-point[1],point[0],0.])
@@ -54,19 +54,20 @@ def evaluate(z,x,v,c,u,rest,mass,inverse,body_inverse,inertia,ea,stiffness,radiu
         if length>bound: proposed*=bound/length
         contact[i]=(impulses[i]-proposed)/rho[i]
         cable[i]+=w[0]*impulses[i]; cable[i+1]+=w[1]*impulses[i]
-        rotational+=np.dot(arm,impulses[i]); heat-=np.dot(impulses[i],relative)
+        rotational_parts[i]=np.dot(arm,impulses[i]); rotational+=rotational_parts[i]; heat-=np.dot(impulses[i],relative)
     contact[-1]=z[n:2*n].reshape(count,3)[-1]
     momentum=velocity-v-inverse[:,None]*(dt*(conservative+external)+cable)
+    raw_momentum=velocity-v-(dt*(conservative+external)+cable)/mass[:,None]
     for i in range(count):
         if pinned[i]: momentum[i]=z[3*i:3*i+3]
     body=carrier-u-body_inverse*(dt*body_force-np.sum(dt*conservative+cable,axis=0))
     if body_inverse==0: body=np.array([z[2*n],z[2*n+2],z[2*n+3]])
     rotor=radius*(spin-omega-(dt*torque-rotational)/inertia)
     residual=np.concatenate((momentum.ravel(),contact.ravel(),np.array([body[0],rotor,body[1],body[2]])))
-    return residual,velocity,carrier,spin,impulses,conservative,cable,heat,rotational
+    return residual,velocity,carrier,spin,impulses,conservative,cable,heat,rotational,raw_momentum,rotational_parts
 
 
-def step(model,state,carrier_mass,dt,*,torque=0.,carrier_force=(0.,0.,0.),fixed_carrier=False,tolerance=1e-9,deadline=None):
+def step(model,state,carrier_mass,dt,*,torque=0.,carrier_force=(0.,0.,0.),fixed_carrier=False,tolerance=1e-9,deadline=None,solver='dense'):
     if not isinstance(state,State): raise ValueError('Explicit state required')
     for value in (carrier_mass,dt,tolerance,torque):
         if isinstance(value,bool) or not np.isscalar(value) or not np.isfinite(value): raise ValueError('Finite numeric controls required')
@@ -74,7 +75,8 @@ def step(model,state,carrier_mass,dt,*,torque=0.,carrier_force=(0.,0.,0.),fixed_
     force=np.array(carrier_force,dtype=float)
     if force.shape!=(3,) or not np.all(np.isfinite(force)): raise ValueError('Finite world carrier force required')
     x=state.positions; v=state.velocity; c=state.carrier_position; u=state.carrier_velocity; count=len(model.mass); n=x.size
-    if count!=len(x) or not 2<=count<=64: raise ValueError('Dense precursor requires 2 to 64 owned nodes')
+    if solver not in ('dense','banded'): raise ValueError('Unknown carrier solver')
+    if count!=len(x) or count<2 or (solver=='dense' and count>64): raise ValueError('At least two owned nodes required; dense precursor is limited to 64')
     if fixed_carrier and np.any(u!=0): raise ValueError('Fixed carrier cannot start moving')
     if any(np.any(v[i]!=0) for i in model.pinned): raise ValueError('Pinned velocity must be zero')
     inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.; body_inverse=0. if fixed_carrier else 1/carrier_mass
@@ -94,8 +96,11 @@ def step(model,state,carrier_mass,dt,*,torque=0.,carrier_force=(0.,0.,0.),fixed_
                         model.external_forces,force,pinned,rho,dt,torque,state.omega)
         return result if details else result[0]
     guess=np.r_[v.ravel(),np.zeros(n),u[0],model.radius*state.omega,u[1],u[2]]
-    solution=root(residual,guess,method='hybr',options={'xtol':1e-10,'maxfev':15000})
-    r,vv,uu,ww,impulses,conservative,cable,heat,rotational=residual(solution.x,True)
+    if solver=='dense': solution=root(residual,guess,method='hybr',options={'xtol':1e-10,'maxfev':15000})
+    else:
+        from simulation.scripts.r13_translating_jacobian import solve
+        solution=solve(lambda z:residual(z,True),guess,model.mass,pinned,body_inverse,model.radius,model.inertia,tolerance)
+    r,vv,uu,ww,impulses,conservative,cable,heat,rotational,raw,parts=residual(solution.x,True)
     certificate=float(np.max(abs(r)))
     if not np.isfinite(certificate) or certificate>tolerance: raise RuntimeError(f'Carrier root residual {certificate:g}: {solution.message}')
     result=State(x+dt*vv,vv,c+dt*uu,uu,state.angle+dt*ww,float(ww))
