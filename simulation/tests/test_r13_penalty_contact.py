@@ -4,6 +4,30 @@ from simulation.src.odm_sim import r13_penalty_contact as m
 
 
 class PenaltyReferenceTests(unittest.TestCase):
+    def test_warm_impulse_is_feasible_passive_and_recovers_cold_solution(self):
+        rng=np.random.default_rng(130914); count=8; v=rng.normal(size=(count+1,3)); mass=rng.uniform(.1,1.,count+1)
+        normals=rng.normal(size=(count,3)); normals/=np.linalg.norm(normals,axis=1)[:,None]
+        t=rng.uniform(.2,.8,count); normal=rng.uniform(1.,100.,count)
+        cold=m.friction(v,mass,normals,t,normal,.2,.01,10000)
+        for warm in (cold[1],rng.normal(size=(count,3))*100.,-cold[1]):
+            result=m.friction(v,mass,normals,t,normal,.2,.01,10000,1e-12,warm)
+            np.testing.assert_allclose(result[0],cold[0],atol=1e-11,rtol=0)
+            self.assertGreaterEqual(result[2],0.); self.assertLess(result[3],1e-12)
+            self.assertTrue(np.all(np.linalg.norm(result[1],axis=1)<=.2*normal*.01+1e-14))
+        reused=m.friction(v,mass,normals,t,normal,.2,.01,10000,1e-12,cold[1])
+        self.assertLessEqual(reused[-1],2)
+
+    def test_warm_step_restarts_with_owned_guesses(self):
+        x=np.array([[.032,-.01,0.],[.032,.01,0.]])
+        v=np.array([[0.,.1,0.],[0.,.1,0.]]); rest=np.array([.01999]); mass=np.array([.01,.01])
+        warm=np.zeros((2,1,3)); external=np.zeros_like(x); args=(rest,mass,2.5e6,1e9,.0325,.2,external,1e-8)
+        for _ in range(3): x,v,warm,*_=m.step_warm(x,v,warm,*args)
+        saved=(x.copy(),v.copy(),warm.copy())
+        for _ in range(4): x,v,warm,*_=m.step_warm(x,v,warm,*args)
+        xr,vr,wr=saved
+        for _ in range(4): xr,vr,wr,*_=m.step_warm(xr,vr,wr,*args)
+        np.testing.assert_array_equal(xr,x); np.testing.assert_array_equal(vr,v); np.testing.assert_array_equal(wr,warm)
+
     def test_exact_stick_candidate_satisfies_all_coupled_contacts(self):
         count=64; mass=np.linspace(.1,1.,count+1); angles=np.linspace(0.,3.,count)
         normals=np.column_stack((np.cos(angles),np.sin(angles),np.zeros(count)))

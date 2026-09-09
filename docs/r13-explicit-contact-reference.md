@@ -76,3 +76,14 @@ Evidence: `r13-friction-cone-oracle`, `r13-friction-residual-witness`,
 
 Full regression after this reference: **1,073 tests pass**, exact IDs and
 unchanged source inputs, 324.8 s (`r13-contact-reference-full`).
+
+Explicit warm-start force guesses now have eight focused tests, including
+adversarial guesses and exact restart. They are carried as two explicit arrays,
+not hidden solver history; guesses are projected onto current friction disks
+and rejected if they add kinetic energy. The coarse capstan meets the original
+velocity residual, but the fine case still reaches its 10,000-iteration cap.
+Fine runtime is about 100 s per 0.1 ms. This is not a practical runtime seal.
+Evidence: `r13-penalty-warm-tests`, `r13-penalty-capstan-warm`.
+
+The separate [implicit experiment](r13-implicit-contact-reference.md) quantifies
+its numerical losses instead of disguising them as physical damping.

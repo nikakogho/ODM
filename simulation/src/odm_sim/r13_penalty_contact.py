@@ -66,7 +66,7 @@ def stick_candidate(velocity,mass,normals,weights,normal_force,mu,dt):
 
 
 @njit(cache=False)
-def friction(velocity,mass,normals,weights,normal_force,mu,dt,max_iterations=500,tolerance=1e-12):
+def friction(velocity,mass,normals,weights,normal_force,mu,dt,max_iterations=500,tolerance=1e-12,warm=None):
     result=velocity.copy(); impulse=np.zeros_like(normals); residual=np.inf
     initial=.5*np.sum(mass[:,None]*velocity**2)
     accepted,trial=stick_candidate(velocity,mass,normals,weights,normal_force,mu,dt)
@@ -82,6 +82,20 @@ def friction(velocity,mass,normals,weights,normal_force,mu,dt,max_iterations=500
         if residual<tolerance and .5*np.sum(mass[:,None]*result**2)<=initial+1e-14:
             return result,trial,initial-.5*np.sum(mass[:,None]*result**2),residual,0
         result=velocity.copy()
+    if warm is not None:
+        candidate=np.zeros_like(normals); warm_velocity=velocity.copy()
+        for i in range(len(weights)):
+            bound=mu*normal_force[i]*dt
+            if bound<=0: continue
+            n=normals[i]; value=warm[i]-np.dot(warm[i],n)/np.dot(n,n)*n
+            norm=np.sqrt(np.dot(value,value))
+            if norm>bound: value*=bound/norm
+            candidate[i]=value
+            warm_velocity[i]+=(1-weights[i])/mass[i]*value; warm_velocity[i+1]+=weights[i]/mass[i+1]*value
+        # A numerical guess is never allowed to add kinetic energy. Reject
+        # stale/misaligned guesses and start at the feasible zero impulse.
+        if .5*np.sum(mass[:,None]*warm_velocity**2)<=initial:
+            result=warm_velocity; impulse=candidate
     for iteration in range(max_iterations):
         residual=0.
         for i in range(len(weights)):
@@ -123,3 +137,16 @@ def step(points,velocity,reference,mass,ea,line_stiffness,contact_radius,mu,exte
     kicked=middle+.5*dt*(f+external)/mass[:,None]
     final,impulse2,heat2,residual2,it2=friction(kicked,mass,normals,weights,normal_force,mu,.5*dt)
     return position,final,heat1+heat2,max(residual1,residual2),max(it1,it2)
+
+
+@njit(cache=False)
+def step_warm(points,velocity,warm_forces,reference,mass,ea,line_stiffness,contact_radius,mu,external,dt):
+    """Same physical split, with two explicit restart-owned numerical guesses."""
+    f,_,_,normals,weights,normal_force=evaluate(points,reference,ea,line_stiffness,contact_radius)
+    damped,impulse1,heat1,residual1,it1=friction(velocity,mass,normals,weights,normal_force,mu,.5*dt,10000,1e-12,warm_forces[0]*(.5*dt))
+    middle=damped+.5*dt*(f+external)/mass[:,None]; position=points+dt*middle
+    f,_,_,normals,weights,normal_force=evaluate(position,reference,ea,line_stiffness,contact_radius)
+    kicked=middle+.5*dt*(f+external)/mass[:,None]
+    final,impulse2,heat2,residual2,it2=friction(kicked,mass,normals,weights,normal_force,mu,.5*dt,10000,1e-12,warm_forces[1]*(.5*dt))
+    warm=np.empty_like(warm_forces); warm[0]=impulse1/(.5*dt); warm[1]=impulse2/(.5*dt)
+    return position,final,warm,heat1+heat2,max(residual1,residual2),max(it1,it2)

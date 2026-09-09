@@ -88,3 +88,14 @@ the worst retained coordinate-solver case reaches its original target at 3,721
 iterations. Full regression: **1,073 passing tests**, exact IDs and unchanged
 inputs, 324.8 s (`r13-contact-reference-full`). Dynamic convergence and useful
 runtime remain open; the remaining requested endpoint is still R33.
+
+The banded implicit contact prototype now completes four short six-turn cases,
+but substantial numerical kinetic loss disqualifies a fast-transient accuracy
+claim. Analytical recurrence, derivative and restart checks are retained in
+[the implicit reference report](r13-implicit-contact-reference.md). Frozen
+moving-carrier/relative-rotor contact maps pass power, inertia and momentum
+checks; their owned projected friction solver converges in all 20 cases.
+Four independent cone-oracle cases retain reduced-precision status, explicitly
+not counted as strict oracle passes. These are prerequisites, not an evolving
+body/drive join. Full regression: **1,075 passing tests**, exact IDs and
+unchanged inputs, 339.5 s (`r13-warm-contact-full`). R13 remains open.
