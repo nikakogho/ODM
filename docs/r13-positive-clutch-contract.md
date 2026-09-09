@@ -1,4 +1,8 @@
-# R13 positive-clutch integration contract (not implemented)
+# R13 positive-clutch integration contract (reduced reference implemented)
+
+A fixed-housing, three-degree-of-freedom potential-based reference now exists.
+See `r13-positive-clutch-reference.md` for evidence and limitations. Full carrier,
+brake, limiter and supported-chain integration remains unimplemented.
 
 The proposed load path includes a positive, bistable disconnect between the
 gearbox and traction rotor. The existing dry-friction link is not evidence that

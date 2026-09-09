@@ -1,0 +1,47 @@
+# R13 positive clutch: reduced reference, not hardware qualification
+
+The experimental model owns two rotary inertias and one axial engagement mass.
+Periodic tapered clearance and a double-well retention potential produce both
+rotary and axial contact forces from one shared potential. Contact damping and
+axial damping have explicit heat ledgers. Positions and velocities are never
+snapped to an engaged state. The housing is fixed in this reference.
+
+All dimensions, inertia, compliance and retention parameters are provisional.
+This is neither a selected tooth drawing nor a fatigue, fracture, actuator,
+manufacturing or rated-torque calculation. It remains disabled in the supported
+runtime and does not close R13.
+
+## Retained evidence
+
+Full regression `r13-positive-clutch-full`: **1,096 tests pass**, exact test-ID
+coverage, no source changes during the run, 344.4 seconds. This seals only the
+current reduced reference and regression compatibility, not the R13 chain.
+
+- `r13-positive-clutch-focused-v4`: 12 tests cover potential gradients, power
+  identities, independent open rotors, bistability, misalignment, restart,
+  momentum, stop ownership, retention limits and same-stage feedback.
+- `r13-positive-clutch-campaign`: 18 short cases complete with exact restart.
+  The aggressive closing pulse reaches about 2,877 N contact force and 232 Nm
+  tooth torque. Numerical completion does not make this a suitable design.
+- `r13-clutch-soft-engagement`: three timestep levels using an ideal noiseless
+  feedback actuator; peak actuator force about 207 N, contact force 183 N and
+  tooth torque 18.3 Nm. Fine energy closure is about -6.1e-8 J. The final state
+  remains closed after actuator power removal under the declared 1 Nm load.
+- `r13-clutch-retention-screen-v2`: all three declared gates pass. The original
+  flank width has a reduced-model retention limit of 20.53 Nm and rejects a
+  50 Nm static equilibrium. A steeper 0.005 rad flank gives a model limit of
+  123.17 Nm and retains the screened 50/100 Nm equilibria. These are retention
+  limits, not strength ratings. Signed torque was screened as well.
+
+The original retention-screen reporting failure is preserved separately. The
+initial focused-test failures are also retained; later directories contain the
+corrected runs. No failed evidence is relabeled as passing.
+
+## Remaining obligations
+
+Validate backlash reversals and boundary restarts over longer durations;
+establish timestep convergence of impact peaks, not only energy; model realistic
+actuator dynamics and sensing; establish actual tooth geometry/material and
+failure limits; include carrier reaction and correct brake/limiter placement;
+then rerun the complete supported-chain fault and endurance gates. Ideal
+feedback and a convenient retention potential cannot substitute for these.

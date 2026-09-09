@@ -1,0 +1,117 @@
+test_contact_and_axial_forces_are_one_potential_gradient (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_contact_and_axial_forces_are_one_potential_gradient) ... ERROR
+test_exact_restart_and_rotary_momentum (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_exact_restart_and_rotary_momentum) ... ERROR
+test_full_power_identity_random_states (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_full_power_identity_random_states) ... ERROR
+test_invalid_parameters_rejected (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_invalid_parameters_rejected) ... ok
+test_misalignment_blocks_axial_travel_not_angle_snap (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_misalignment_blocks_axial_travel_not_angle_snap) ... ERROR
+test_open_rotors_remain_independent (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_open_rotors_remain_independent) ... ERROR
+test_periodic_geometry (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_periodic_geometry) ... ok
+test_static_torque_needs_corresponding_axial_retention (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_static_torque_needs_corresponding_axial_retention) ... ok
+test_two_retention_equilibria_without_power (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_two_retention_equilibria_without_power) ... ERROR
+
+======================================================================
+ERROR: test_contact_and_axial_forces_are_one_potential_gradient (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_contact_and_axial_forces_are_one_potential_gradient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 34, in test_contact_and_axial_forces_are_one_potential_gradient
+    result=m.evaluate(p,q,np.zeros(3)); numerical=[]
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+======================================================================
+ERROR: test_exact_restart_and_rotary_momentum (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_exact_restart_and_rotary_momentum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 62, in test_exact_restart_and_rotary_momentum
+    for _ in range(20): state=m.step(p,state,1e-7)
+                              ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 106, in step
+    k1=rhs(state.time_s,initial); k2=rhs(state.time_s+.5*dt,initial+.5*dt*k1)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 104, in rhs
+    result=evaluate(p,y[:3],y[3:6],loads(time))
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+======================================================================
+ERROR: test_full_power_identity_random_states (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_full_power_identity_random_states)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 44, in test_full_power_identity_random_states
+    result=m.evaluate(p,q,v,loads)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+======================================================================
+ERROR: test_misalignment_blocks_axial_travel_not_angle_snap (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_misalignment_blocks_axial_travel_not_angle_snap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 57, in test_misalignment_blocks_axial_travel_not_angle_snap
+    state=m.State(q=q); evolved=m.step(p,state,1e-7)
+                                ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 106, in step
+    k1=rhs(state.time_s,initial); k2=rhs(state.time_s+.5*dt,initial+.5*dt*k1)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 104, in rhs
+    result=evaluate(p,y[:3],y[3:6],loads(time))
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+======================================================================
+ERROR: test_open_rotors_remain_independent (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_open_rotors_remain_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 15, in test_open_rotors_remain_independent
+    result=m.step(p,state,1e-4)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 106, in step
+    k1=rhs(state.time_s,initial); k2=rhs(state.time_s+.5*dt,initial+.5*dt*k1)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 104, in rhs
+    result=evaluate(p,y[:3],y[3:6],loads(time))
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+======================================================================
+ERROR: test_two_retention_equilibria_without_power (simulation.tests.test_r13_positive_clutch_reference.PositiveClutchReferenceTests.test_two_retention_equilibria_without_power)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\tests\test_r13_positive_clutch_reference.py", line 22, in test_two_retention_equilibria_without_power
+    state=m.State(q=(0.,0.,x)); result=m.step(p,state,1e-5)
+                                       ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 106, in step
+    k1=rhs(state.time_s,initial); k2=rhs(state.time_s+.5*dt,initial+.5*dt*k1)
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 104, in rhs
+    result=evaluate(p,y[:3],y[3:6],loads(time))
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\r13_positive_clutch_reference.py", line 64, in evaluate
+    for value in (*q,*v,*loads): finite(value,'mechanical input')
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.experimental\clutch-worktree\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid mechanical input
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.115s
+
+FAILED (errors=6)
