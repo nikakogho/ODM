@@ -94,7 +94,9 @@ def main():
                      maximum_element_mean_friction_force_N=maximum_friction,
                      calls=calls,final_positions=x,final_velocity=v,final_impulse_guess=previous)
             rows.append(row); (args.output/'partial.json').write_text(dumps(dict(rows=rows)))
-            print(dumps({k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity')}),flush=True)
+            console={k:v for k,v in row.items() if k not in ('trace','final_positions','final_velocity','final_impulse_guess','failure_witness','rejected_root_attempts')}
+            console['rejected_root_attempt_count']=len(rejected_attempts)
+            print(dumps(console),flush=True)
     (args.output/'summary.json').write_text(dumps(dict(rows=rows,source_manifest=before,sources_unchanged=before==manifest(),
         fixture_sha256=hashlib.sha256(raw).hexdigest(),fixture_unchanged=raw==args.fixture.read_bytes(),
         method='monolithic-endpoint-coulomb-discrete-gradient',tail_force_N=args.tail_force,amplitude_Nm=args.torque,warm_start=args.warm_start,
