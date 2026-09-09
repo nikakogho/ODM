@@ -8,7 +8,8 @@ import numpy as np
 
 FIELDS=('angle_rad','omega_rad_s','heat_J','numerical_loss_J','shaft_work_J','external_work_J',
         'energy_defect_J','maximum_displacement_m','maximum_tension_N','maximum_element_normal_force_N','angular_defect_Nms')
-CORE=('r13_monolithic_coulomb.py','r13_monolithic_jacobian.py','r13_discrete_gradient_contact.py','r13_penalty_jacobian_probe.py','r13_radau_rotor.py')
+CORE=('r13_monolithic_coulomb.py','r13_monolithic_jacobian.py','r13_discrete_gradient_contact.py',
+      'r13_incremental_discrete_gradient.py','r13_penalty_jacobian_probe.py','r13_radau_rotor.py')
 
 
 def finite(value):

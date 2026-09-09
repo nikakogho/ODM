@@ -9,7 +9,7 @@ import numpy as np
 from scipy.optimize import root
 from numba import njit
 from simulation.scripts import r13_penalty_jacobian_probe as geometry
-from simulation.scripts.r13_discrete_gradient_contact import forces
+from simulation.scripts.r13_incremental_discrete_gradient import forces
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,7 @@ def evaluate_state(z,x,v,rest,mass,inverse,inertia,ea,stiffness,radius,mu,extern
     for i in range(count):
         if pinned[i]: velocity[i]=0.
     spin=z[2*n+1]/radius; new=x+dt*velocity
-    conservative=forces(x,new,rest,ea,stiffness,radius)
+    conservative=forces(x,dt*velocity,rest,ea,stiffness,radius)
     cable_impulse=np.zeros_like(x); rotational=0.; heat=0.; contact_residual=np.zeros_like(x)
     for i in range(count-1):
         w,normal,pressure=contact_values(new[i],new[i+1],rest[i],stiffness,radius)
