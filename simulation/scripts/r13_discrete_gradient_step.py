@@ -5,8 +5,8 @@ from simulation.scripts.r13_discrete_gradient_contact import forces
 from simulation.src.odm_sim.r13_penalty_contact import evaluate
 
 
-def tangent(old,new,rest,ea,stiffness,radius):
-    size=old.size; band=np.zeros((11,size)); h=1e-8
+def tangent(old,new,rest,ea,stiffness,radius,step_size=1e-10):
+    size=old.size; band=np.zeros((11,size)); h=step_size
     for color in range(9):
         direction=np.zeros(size); direction[color::9]=h; direction=direction.reshape(old.shape)
         derivative=(forces(old,new+direction,rest,ea,stiffness,radius)-forces(old,new-direction,rest,ea,stiffness,radius)).ravel()/(2*h)

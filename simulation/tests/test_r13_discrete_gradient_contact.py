@@ -35,13 +35,14 @@ class DiscreteGradientContactTests(unittest.TestCase):
     def test_colored_tangent_matches_individual_columns(self):
         from simulation.scripts.r13_discrete_gradient_step import tangent
         x,rest=self.fixture(); new=x+np.random.default_rng(17).normal(size=x.shape)*1e-6
-        band=tangent(x,new,rest,2.5e6,1e9,.0325); dense=np.zeros((x.size,x.size)); h=1e-8
-        for col in range(x.size):
-            d=np.zeros(x.size); d[col]=h; d=d.reshape(x.shape)
-            expected=(forces(x,new+d,rest,2.5e6,1e9,.0325)-forces(x,new-d,rest,2.5e6,1e9,.0325)).ravel()/(2*h)
-            actual=np.zeros(x.size)
-            for row in range(max(0,col-5),min(x.size,col+6)): actual[row]=band[5+row-col,col]
-            np.testing.assert_array_equal(actual,expected)
+        for h in (1e-8,1e-10):
+            band=tangent(x,new,rest,2.5e6,1e9,.0325,step_size=h)
+            for col in range(x.size):
+                d=np.zeros(x.size); d[col]=h; d=d.reshape(x.shape)
+                expected=(forces(x,new+d,rest,2.5e6,1e9,.0325)-forces(x,new-d,rest,2.5e6,1e9,.0325)).ravel()/(2*h)
+                actual=np.zeros(x.size)
+                for row in range(max(0,col-5),min(x.size,col+6)): actual[row]=band[5+row-col,col]
+                np.testing.assert_array_equal(actual,expected)
 
     def test_time_reversal_symmetry(self):
         x,rest=self.fixture(); new=x+np.random.default_rng(7).normal(size=x.shape)*1e-5

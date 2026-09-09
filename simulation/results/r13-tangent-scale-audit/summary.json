@@ -1,0 +1,135 @@
+{
+  "gates": {
+    "source_guards": true,
+    "single_method": true,
+    "valid_rows": true,
+    "temporal_comparisons": true,
+    "spatial_comparisons": true,
+    "one_percent_refinement": false
+  },
+  "passed": false,
+  "rows": [
+    {
+      "mesh": 32,
+      "dt": 3.125e-05,
+      "complete": true,
+      "finite": true,
+      "physical_energy_closure": true,
+      "bookkeeping_identity": true,
+      "passive": true
+    },
+    {
+      "mesh": 32,
+      "dt": 1.5625e-05,
+      "complete": true,
+      "finite": true,
+      "physical_energy_closure": true,
+      "bookkeeping_identity": true,
+      "passive": true
+    },
+    {
+      "mesh": 64,
+      "dt": 3.125e-05,
+      "complete": true,
+      "finite": true,
+      "physical_energy_closure": true,
+      "bookkeeping_identity": true,
+      "passive": true
+    },
+    {
+      "mesh": 64,
+      "dt": 1.5625e-05,
+      "complete": true,
+      "finite": true,
+      "physical_energy_closure": true,
+      "bookkeeping_identity": true,
+      "passive": true
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "temporal",
+      "first": [
+        32,
+        3.125e-05
+      ],
+      "second": [
+        32,
+        1.5625e-05
+      ],
+      "passed": false,
+      "relative_errors": {
+        "angle": 0.4655418620990621,
+        "final_spin": 2.5924152582155275,
+        "peak_spin": 0.33548746330780627,
+        "peak_displacement": 0.09274906087065335,
+        "heat": 0.23998266275204216,
+        "work": 0.3252350573711285
+      }
+    },
+    {
+      "kind": "temporal",
+      "first": [
+        64,
+        3.125e-05
+      ],
+      "second": [
+        64,
+        1.5625e-05
+      ],
+      "passed": false,
+      "relative_errors": {
+        "angle": 0.45792461994281397,
+        "final_spin": 2.01709260701147,
+        "peak_spin": 0.4125852900290901,
+        "peak_displacement": 0.18269878059876526,
+        "heat": 0.24534513211859832,
+        "work": 0.34233566524347425
+      }
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        32,
+        3.125e-05
+      ],
+      "second": [
+        64,
+        3.125e-05
+      ],
+      "passed": false,
+      "relative_errors": {
+        "angle": 0.04670552134940034,
+        "final_spin": 0.11294687572638616,
+        "peak_spin": 0.08024761570051644,
+        "peak_displacement": 0.11806662467742339,
+        "heat": 0.026264739531063255,
+        "work": 0.0407067781744344
+      }
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        32,
+        1.5625e-05
+      ],
+      "second": [
+        64,
+        1.5625e-05
+      ],
+      "passed": false,
+      "relative_errors": {
+        "angle": 0.05166032685710211,
+        "final_spin": 0.25500777863810625,
+        "peak_spin": 0.027150217260269522,
+        "peak_displacement": 0.14969462425065108,
+        "heat": 0.022053692342862023,
+        "work": 0.028328221532882954
+      }
+    }
+  ],
+  "inputs": {
+    "simulation\\results\\r13-six-turn-tangent-scale\\summary.json": "5dcd53618cabe827d4cf33c33d825ba49ef536f1313ce24f7a78383fe4b2b152"
+  },
+  "scope": "Numerical fixed-carrier audit only; no physical-data or supported-chain qualification."
+}
