@@ -13,7 +13,7 @@ from simulation.scripts.run_regression import manifest
 
 def main():
     source=ROOT/'simulation/results/r1304-elastic-reference-v2/summary.json'
-    output=ROOT/'simulation/results/r1304-elastic-plot'
+    output=ROOT/'simulation/results/r1304-elastic-plot-v2'
     if output.exists(): raise ValueError('Refusing overwrite')
     raw=source.read_bytes(); report=json.loads(raw)
     if report['passed'] is not True: raise ValueError('Passing reference evidence required')
@@ -27,6 +27,8 @@ def main():
         axes[1].loglog([r['dt']*1000 for r in rows],[r[field]*100 for r in rows],'o-',label=label)
     axes[1].axhline(1.,color='black',ls=':',label='1% acceptance limit')
     axes[1].set(xlabel='Time step (ms)',ylabel='Maximum trajectory error (%)',title='Error against independent matrix exponential')
+    axes[1].set_xticks([r['dt']*1000 for r in rows],labels=[f"{r['dt']*1000:g}" for r in rows])
+    axes[1].minorticks_off()
     axes[1].legend(fontsize=8)
     for ax in axes: ax.grid(alpha=.2)
     fig.suptitle('R13.04 independent reference: three taut axial elements, no capstan contact')
