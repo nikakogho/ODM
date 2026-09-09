@@ -34,7 +34,12 @@ cases now complete with exact replays, and 23 focused tests pass. R13.03 remains
 open: a new local final-velocity comparison fails the 1% temporal gate at 3.93%,
 so finer runs are in progress. Independent R13.04 reference work is enabling
 evidence, not a seal. A subsequent reference-branch full suite passed 1220 tests;
-final assembled-source validation still remains.
+final selected-method validation still remains. The main baseline subsequently
+passed 1223 tests with no changed sources (`r1301-r1304-main-assembled-full`,
+commit `4a16df0`); later diagnostic/acceptance-tool additions do not alter that
+historical manifest. The further 2.5/1.25-microsecond final velocity comparison
+also fails, at 4.48%. [Current execution suffixes](r13-numbered-substeps.md)
+make the unresolved work explicit.
 
 ### Earlier status snapshot (superseded for solver failure and test counts)
 
