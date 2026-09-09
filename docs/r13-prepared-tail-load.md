@@ -30,3 +30,7 @@ This authors a balanced initial state. It does not simulate the preceding
 pretensioning process, infer a measured cable length, or establish dynamic
 contact convergence. Actual load-history effects remain outside this elastic
 reference model.
+
+The post-integration full regression in `r13-prepared-tail-full` passed all
+1,156 discovered tests in 538.609 seconds with exact executed-test coverage.
+This checks software regression, not the outstanding dynamic convergence gate.
