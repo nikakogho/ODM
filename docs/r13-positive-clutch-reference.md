@@ -62,3 +62,8 @@ is not monotonically converged (about -157, +106, +8.4 microjoules across the
 three timesteps). No strength, controller or full-chain qualification follows.
 The prescribed load ramp needs an actual load-transfer mechanism in the joined
 model; it cannot be assumed available under arbitrary supported-load conditions.
+
+The next two finer timesteps (`r13-clutch-50Nm-slow-transfer-finer`) retain
+exact restart and peaks near 169 Nm, but the finest energy error worsens from
+-0.62 to -3.11 microjoules. Its declared energy gate still fails. Boundary-aware
+integration remains necessary; a smaller timestep alone has not sealed it.
