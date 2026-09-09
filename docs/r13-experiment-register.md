@@ -23,3 +23,20 @@ As of this register, the balanced-tail 32-mesh, 1e-3-relative-tolerance test has
 completed the forward 10 ms interval in 689.218 s with accepted energy checks;
 restart replay and finer/tighter comparisons are still running. This is not
 yet a qualified trajectory or a practical whole-system runtime.
+
+## Subsequent verified progress
+
+The first balanced-tail trajectory later completed exact midpoint replay;
+`d65b2b2` retains it and the failed shorter attempts. The epsilon=1e-4 candidate
+also completed at 32, 64 and 128 subdivisions. At relative tolerance 1e-5 and
+energy absolute scale 1e-11 J, the 64-to-128 differences in the six recorded
+metrics are all below 0.5%. This is a local comparison across independently
+prepared meshes, not a passing all-axis campaign audit: tighter tolerances and
+the dry-friction limit remain open, and the 128 mesh uses its separately
+hashed fixture rather than the older combined 32/64 fixture file.
+
+The main-branch evidence/import/diagnostic integration regression in
+`r13-evidence-tools-full` passes all **1,166 tests**, exact test-ID coverage,
+zero failures/errors/skips and no changed source files, in 490.065 seconds.
+Experimental solver branches have separate scoped tests and are not silently
+included in this count. No R13 or later checkpoint completion is asserted.
