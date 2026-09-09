@@ -161,6 +161,9 @@ class OwnedPhysicsKernel:
             body_energy += 0.5 * s.a5b.cable.stiffness_n_per_m(runtime.paid_length_m) * extension ** 2
         return body_energy
 
+    def requested_line_tension(self, world, side):
+        return world.requested_tension
+
 class OwnedKernel:
 
     def _initialize(self, initial_state):
@@ -384,7 +387,7 @@ class OwnedKernel:
                     self.motor_active = self.brake_fraction < 1.0 - 1e-09
             self.max_change = self.s.max_tension_slew_n_per_s * self.s.controller_period_s
             for self.side in ('left', 'right'):
-                self.bounded_request = min(self.requested_tension, self.tensions[self.side] + self.s.gates['maximum_tension_tracking_error_n'])
+                self.bounded_request = min(self.physics.requested_line_tension(self, self.side), self.tensions[self.side] + self.s.gates['maximum_tension_tracking_error_n'])
                 self.bounded_request = max(self.bounded_request, self.tensions[self.side] - self.s.gates['maximum_tension_tracking_error_n'])
                 self.target_tensions[self.side] += _clamp(self.bounded_request - self.target_tensions[self.side], -self.max_change, self.max_change)
                 self.axis = self.state.axes[self.side]

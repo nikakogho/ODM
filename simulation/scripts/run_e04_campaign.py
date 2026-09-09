@@ -51,14 +51,14 @@ def specs(stage,config):
     return rows
 
 
-def run_case(d,x,eyes,c,name,fault,fault_time,dt):
+def run_case(d,x,eyes,c,name,fault,fault_time,dt,world_class=model.SplitWorld):
     start=time.perf_counter(); row=dict(name=name,inputs=c,fault_requested=fault,fault_time_s=fault_time,dt_s=dt,failure=None,frames=[],execution_completed=False)
     try:
         dynamic,state,fit,report=inputs.prepare(d,x,eyes,c); row['initialization']=report
         if not report['ready']: raise ValueError('Initial equilibrium failed')
         case=inputs.p.ascent.Case(name,'none' if fault=='left_clutch_open' else fault,fault_time)
         brake_apply_s=.1 if name=='slow-local-brake' else .03
-        w=model.SplitWorld(dynamic,case,state,fit,dt_s=dt,brake_apply_s=brake_apply_s)
+        w=world_class(dynamic,case,state,fit,dt_s=dt,brake_apply_s=brake_apply_s)
         row['local_disconnect_brake_apply_s']=brake_apply_s
         row['load_side_equivalent_inertia_kg_m2']=w.split_load_inertia
         row['load_side_brake_capacity_nm']=dynamic.i22b.i21.a5b.drive.brake_output_torque_n_m

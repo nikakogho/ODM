@@ -46,6 +46,14 @@ def generate():
                 return [node,override]
             return node
     cls=CurrentPort().visit(cls)
+    # An explicit opt-in controller port; the default returns the original
+    # scalar verbatim, retaining the sealed reference's arithmetic.
+    class AllocationPort(ast.NodeTransformer):
+        def visit_Assign(self,node):
+            if len(node.targets)==1 and ast.unparse(node.targets[0])=='self.bounded_request' and ast.unparse(node.value).startswith('min(self.requested_tension,'):
+                node.value.args[0]=ast.parse('self.physics.requested_line_tension(self, self.side)',mode='eval').body
+            return self.generic_visit(node)
+    cls=AllocationPort().visit(cls)
     # The port reports event-resolved mean speed; the legacy mode returns the
     # original trapezoidal value for exact off-switch equivalence.
     for node in ast.walk(cls):
@@ -59,6 +67,7 @@ def generate():
         fn.args.args.insert(0,ast.arg(arg="self"))
         fn=Route("self",namespace,local).visit(fn)
         methods.append(fn)
+    methods.extend(ast.parse('def requested_line_tension(self, world, side):\n return world.requested_tension').body)
     physics=ast.ClassDef(name="OwnedPhysicsKernel",bases=[],keywords=[],body=methods,decorator_list=[])
     header='"""Generated owned force routing. Regenerate with extract_stage12a2_ports.py."""\n'
     header+='\n'.join(ast.unparse(n) for n in imports)+'\nVec3 = body3d.Vec3\n'
