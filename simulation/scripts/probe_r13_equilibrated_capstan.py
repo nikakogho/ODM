@@ -16,12 +16,22 @@ from simulation.scripts import r13_penalty_jacobian_probe as derivatives
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True); p.add_argument('--fixed-endpoints',action='store_true')
-    p.add_argument('--refine-leads',action='store_true'); a=p.parse_args()
+    p.add_argument('--refine-leads',action='store_true'); p.add_argument('--meshes',type=int,nargs='+',default=[32,64]); a=p.parse_args()
     if a.output.exists(): raise SystemExit('Refusing to overwrite equilibrium evidence')
     a.output.mkdir(parents=True); rows=[]
-    for mesh in (32,64):
+    for mesh in a.meshes:
         path=ROOT/f'simulation/results/r13-fixed-material-capstan-chunked/turns-6.0-mesh-{mesh}-initial.json'
-        fixture=json.loads(path.read_text()); c=fixture['cable']; x=np.array(c['points']); ea=c['ea']; k=1e9; radius=.0325
+        ea=2.5e6; k=1e9; radius=.0325
+        if path.exists():
+            fixture=json.loads(path.read_text()); c=fixture['cable']; x=np.array(c['points']); ea=c['ea']; fixture_hash=hashlib.sha256(path.read_bytes()).hexdigest(); generated=None
+        else:
+            if mesh<8: raise ValueError('At least eight elements per turn required')
+            angles=np.linspace(0.,12*np.pi,6*mesh+1); vertex_radius=radius/np.cos(np.pi/mesh)
+            x=np.column_stack((vertex_radius*np.cos(angles),vertex_radius*np.sin(angles),.0055*(angles/(2*np.pi)-3)))
+            first=x[1]-x[0]; first/=np.linalg.norm(first); last=x[-1]-x[-2]; last/=np.linalg.norm(last)
+            x=np.vstack((x[0]-.1*first,x,x[-1]+.1*last))
+            generated={'turns':6,'elements_per_turn':mesh,'virtual_radius_m':radius,'pitch_m':.0055,'lead_length_m':.1,'ea_N':ea}
+            fixture_hash=hashlib.sha256(dumps(generated).encode()).hexdigest()
         if a.fixed_endpoints:
             # Analytic common helix tangent, not the mesh-dependent first chord.
             tangent=np.array([0.,1.,.033/(12*np.pi*radius)]); tangent/=np.linalg.norm(tangent)
@@ -62,7 +72,7 @@ if __name__=='__main__':
         row={'mesh':mesh,'fixed_common_endpoints':a.fixed_endpoints,'refined_leads':a.refine_leads,'elapsed_s':time.perf_counter()-start,'optimizer_success':bool(result.success),'message':str(result.message),
              'calls':count,'polish_residuals_N':polish,'polish_failure':polish_failure,'free_force_residual_N':float(np.max(np.abs(f[1:-1]))),'positions':x,'reference_lengths':rest,
              'initial_positions':initial,'endpoint_reactions':-f[[0,-1]],'normal_contacts':int(np.count_nonzero(N)),
-             'axial_energy_J':axial,'normal_energy_J':normal,'fixture_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+             'axial_energy_J':axial,'normal_energy_J':normal,'fixture_sha256':fixture_hash,'generated_geometry_inputs':generated}
         rows.append(row); (a.output/'partial.json').write_text(dumps({'rows':rows})); print(dumps({key:value for key,value in row.items() if key not in ('positions','reference_lengths','initial_positions')}),flush=True)
     (a.output/'summary.json').write_text(dumps({'rows':rows,'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'contact_sha256':hashlib.sha256(Path(contact.__file__).read_bytes()).hexdigest(),

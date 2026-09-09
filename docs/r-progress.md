@@ -121,3 +121,12 @@ passes analytical impulse, momentum, passive-work, derivative, cross-integrator
 and exact-restart prerequisites. Its carrier remains fixed and its evolving
 cross-check is only 0.2 us; six-turn moving-rotor and actual supported-chain
 campaigns are still required. No R13 seal or later checkpoint is claimed.
+
+Eight six-turn evolving-rotor runs now finish with exact restarts after fixing
+roundoff in prescribed endpoint coordinates. Full regression is **1,083 passing
+tests**, exact IDs and unchanged inputs, 336.8 s (`r13-rotating-pins-full`).
+Finer rotor runs retain a failed spatial/time-resolution gate, so a generated
+128-element-per-turn equilibrium is prepared for the next comparison.
+An orientation-locked translating carrier also passes local momentum, energy,
+gravity, moving-frame and restart prerequisites. It is not yet the actual
+articulated supported-body join, and R13 remains open.

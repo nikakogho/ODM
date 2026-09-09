@@ -47,3 +47,42 @@ analytical torque response. Evidence: `r13-rotating-implicit-step`.
 
 Passing these local identities must not be substituted for those integration
 gates, physical parameter validation or human-use authorization.
+
+## Six-turn runs and exact fixed coordinates
+
+The first six-turn campaign stopped after its first step: a constrained linear
+solve left a fixed node with about 3e-19 m/s velocity. The subsequent exact
+fixed-node check rejected it. The constrained update now eliminates prescribed
+increments exactly in both implicit candidates; no nonzero-velocity tolerance
+was introduced. The failed run is retained in `r13-six-turn-rotor-probe`.
+Two new rotating tests and six existing implicit tests pass. Full regression:
+**1,083 passing tests**, exact IDs and unchanged inputs, 336.8 s in
+`r13-rotating-pins-full`.
+
+Eight six-turn cases (32/64 elements per turn, refined leads, +/-5 Nm pulse,
+0.5/0.25 ms steps, 10 ms duration) now complete and restart exactly. Reversal
+recovers opposite angle/speed and matching work/heat to roundoff-level
+differences. Further positive-torque cases at 0.125/0.0625 ms also complete.
+However, the 32-element final spin shifts from roughly 1.00 to 0.885 rad/s
+under refinement, while the 64-element result approaches 1.038 rad/s. This is
+an unresolved spatial/time-resolution gate, not a qualified final-speed claim.
+Evidence: `r13-six-turn-rotor-fixed-pins`, `r13-six-turn-rotor-refinement`.
+
+A 128-element-per-turn fixture is generated with explicit geometry inputs and
+common fixed endpoints, with both leads refined. Its equilibrium free-force
+residual is below 2.3e-8 N (`r13-capstan-refined-128`). This supplies the next
+spatial check; merely creating that fixture does not pass the dynamic gate.
+
+## Translating carrier prerequisite
+
+`r13_translating_carrier_step.py` adds three carrier translations to the bordered
+solve, with one carrier mass and one relative shaft inertia. Contact force on
+the carrier is the opposite of the total rope contact force, on the same step.
+The carrier orientation remains externally constrained; this is not a free
+rigid body or the articulated supported configuration.
+
+Six 0.2 us two-node cases cover 0.2/160 kg carriers, stationary/moving frames and
+gravity. Linear momentum, total-energy identity, passive friction and exact
+restarts pass; Galilean position error is below 1.1e-17 m.
+Evidence: `r13-translating-carrier`. Arbitrary orientation, body articulation,
+real support geometry and useful-duration integration remain required.

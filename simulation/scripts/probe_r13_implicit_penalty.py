@@ -73,9 +73,11 @@ def step(old,velocity,rest,mass,ea,stiffness,radius,mu,epsilon,external,dt,pinne
             columns=np.arange(max(0,-offset),min(count,count-offset))
             jac[5+offset,columns]/=scale[columns+offset]
         correction=solve_banded((5,5),jac,-r/scale,check_finite=True)
+        correction[fixed]=0.
         objective=float(np.linalg.norm(r/scale)); factor=1.
         for _ in range(25):
             proposal=flat+factor*correction
+            proposal[fixed]=0.
             trial=residual(proposal); calls+=1
             if np.linalg.norm(trial/scale)<objective: delta=proposal.reshape(shape); break
             factor*=.5

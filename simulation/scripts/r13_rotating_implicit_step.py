@@ -37,6 +37,8 @@ def step(old,velocity,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,epsil
             column[i]=0.
             for j in range(max(0,i-5),min(count,i+6)): band[5+i-j,j]=1. if i==j else 0.
         solutions=solve_banded((5,5),band,np.column_stack((-r,column)))
+        # Exact prescribed DOFs are eliminated, not accepted with solver roundoff.
+        solutions[fixed]=0.
         correction=solutions[:,0]; response=solutions[:,1]
         schur=corner-row@response
         if not np.isfinite(schur) or abs(schur)<1e-20: raise RuntimeError('singular rotor Schur complement')
@@ -44,6 +46,7 @@ def step(old,velocity,angle,omega,rest,mass,inertia,ea,stiffness,radius,mu,epsil
         objective=np.linalg.norm(np.r_[r/scale,rr/rotor_scale*radius])
         for power in range(25):
             factor=2.**(-power); proposal=delta+factor*correction.reshape(old.shape); spin_proposal=spin_delta+factor*rotation
+            proposal.ravel()[fixed]=0.
             trial,tr,*_=evaluate(proposal,spin_proposal); calls+=1
             if np.linalg.norm(np.r_[trial/scale,tr/rotor_scale*radius])<objective:
                 delta=proposal; spin_delta=spin_proposal; break
