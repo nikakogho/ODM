@@ -1,0 +1,123 @@
+{
+  "gates": {
+    "provenance": true,
+    "same_fixture_and_equations": true,
+    "unique_cases": true,
+    "all_rows_valid": false,
+    "timestep_one_percent": false,
+    "spatial_one_percent": false,
+    "root_tolerance_one_percent": true
+  },
+  "passed": false,
+  "comparisons": [
+    {
+      "kind": "timestep",
+      "first": [
+        128,
+        5e-06,
+        1e-09
+      ],
+      "second": [
+        128,
+        2.5e-06,
+        1e-09
+      ],
+      "passed": true,
+      "relative_errors": {
+        "angle": 0.005053157659503383,
+        "final_spin": 0.004230447941175569,
+        "heat": 0.00011362880418565819,
+        "shaft_work": 0.00022707573392013197,
+        "peak_spin": 0.0010292662992174503,
+        "peak_tension": 0.0002511699107537159,
+        "peak_displacement": 0.00038075419839841285
+      },
+      "trajectory_relative_errors": {
+        "angle_rad": 0.0008106263550395425,
+        "omega_rad_s": 0.0029587108039646056,
+        "heat_J": 0.00035719958435951796,
+        "maximum_tension_N": 0.000994302690326315
+      }
+    },
+    {
+      "kind": "timestep",
+      "first": [
+        256,
+        5e-06,
+        1e-09
+      ],
+      "second": [
+        256,
+        2.5e-06,
+        1e-09
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        128,
+        5e-06,
+        1e-09
+      ],
+      "second": [
+        256,
+        5e-06,
+        1e-09
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "spatial",
+      "first": [
+        128,
+        2.5e-06,
+        1e-09
+      ],
+      "second": [
+        256,
+        2.5e-06,
+        1e-09
+      ],
+      "passed": false,
+      "reason": "Incomplete or invalid input row"
+    },
+    {
+      "kind": "root_tolerance",
+      "first": [
+        128,
+        2.5e-06,
+        1e-09
+      ],
+      "second": [
+        128,
+        2.5e-06,
+        1e-10
+      ],
+      "passed": true,
+      "relative_errors": {
+        "angle": 2.1649294722598976e-11,
+        "final_spin": 1.0545253106505055e-11,
+        "heat": 3.6468940995589895e-12,
+        "shaft_work": 2.575606018334408e-12,
+        "peak_spin": 4.012391687842641e-12,
+        "peak_tension": 2.9048628305619503e-10,
+        "peak_displacement": 2.4373151581384e-12
+      },
+      "trajectory_relative_errors": {
+        "angle_rad": 4.627460256941805e-12,
+        "omega_rad_s": 3.333408334594693e-11,
+        "heat_J": 8.291996551947138e-11,
+        "maximum_tension_N": 1.858598188362943e-09
+      }
+    }
+  ],
+  "scope": "Local fixed-carrier numerical audit only. No body, drivetrain, inventory, hardware or R13 qualification.",
+  "inputs": {
+    ".experimental\\full-newton-worktree\\simulation\\results\\r1303-fine-spatial\\summary.json": "0aaca267b11b43134d48d5aa828dc93777fee78303e21660c9f4cb90f2e77999",
+    "simulation\\results\\r1303-fine-root\\summary.json": "3f742ae1f290703d6909247fdbab461b4b4623078ae29067f7403cd9f29d5488"
+  },
+  "inputs_unchanged": true
+}
