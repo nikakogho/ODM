@@ -83,7 +83,7 @@ def contact_scaling(x,rest,inverse,inertia,stiffness,radius):
     return rho
 
 
-def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadline=None,solver='dense'):
+def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadline=None,solver='dense',impulse_guess=None):
     x=np.array(x,dtype=float,copy=True); v=np.array(v,dtype=float,copy=True)
     count=len(model.mass); n=3*count; radius=model.radius
     if count<2 or x.shape!=(count,3) or v.shape!=x.shape or np.any(~np.isfinite(x)) or np.any(~np.isfinite(v)):
@@ -92,6 +92,10 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
         raise ValueError('Invalid step or nonlinear tolerance')
     if any(np.any(v[i]!=0) for i in model.pinned): raise ValueError('Pinned velocity must be zero')
     if solver not in ('dense','banded'): raise ValueError('Unknown root solver')
+    if impulse_guess is not None:
+        impulse_guess=np.array(impulse_guess,dtype=float,copy=True)
+        if impulse_guess.shape!=(count-1,3) or not np.all(np.isfinite(impulse_guess)):
+            raise ValueError('Impulse guess must contain one finite world impulse per element')
     inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.
     pinned=np.zeros(count,dtype=np.bool_); pinned[list(model.pinned)]=True
     rho=contact_scaling(x,model.rest,inverse,model.inertia,model.stiffness,radius)
@@ -105,6 +109,7 @@ def step(model,x,v,angle,omega,dt,torque=0.,tolerance=1e-9,max_calls=10000,deadl
                               model.external_forces,pinned,rho,dt,torque,omega)
         return result if details else result[0]
     guess=np.r_[v.ravel(),np.zeros(n+4)]; guess[2*n+1]=radius*omega
+    if impulse_guess is not None: guess[n:2*n-3]=(impulse_guess/rho[:-1,None]).ravel()
     if solver=='dense': solution=root(evaluate,guess,method='hybr',options={'xtol':1e-10,'maxfev':max_calls})
     else:
         from simulation.scripts.r13_monolithic_jacobian import solve

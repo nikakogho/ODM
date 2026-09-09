@@ -71,5 +71,17 @@ class MonolithicJacobianTests(unittest.TestCase):
         np.testing.assert_array_equal(matrices,np.tile(np.eye(3),(len(x),1,1)))
         np.testing.assert_array_equal(column[:2*n],0.)
 
+    def test_impulse_guess_changes_only_numerical_start(self):
+        model,x,v=monolithic.MonolithicCoulombTests().fixture()
+        first=step(model,x,v,0.,100.,.01,torque=1.,solver='banded')
+        original=first.impulses.copy()
+        cold=step(model,first.positions,first.velocity,first.angle,first.omega,.01,torque=1.,solver='banded')
+        warm=step(model,first.positions,first.velocity,first.angle,first.omega,.01,torque=1.,solver='banded',impulse_guess=first.impulses)
+        self.assertAlmostEqual(warm.omega,cold.omega,places=8)
+        self.assertAlmostEqual(warm.friction_heat_J,cold.friction_heat_J,places=8)
+        np.testing.assert_array_equal(first.impulses,original)
+        for guess in (np.zeros((2,3)),np.full((1,3),np.nan)):
+            with self.assertRaises(ValueError): step(model,x,v,0.,0.,.01,impulse_guess=guess)
+
 
 if __name__=='__main__': unittest.main()

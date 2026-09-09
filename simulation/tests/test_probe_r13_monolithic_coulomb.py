@@ -24,10 +24,11 @@ class MonolithicCampaignTests(unittest.TestCase):
     def test_small_source_bound_full_campaign_and_replay(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); fixture=root/'fixture.json'; raw=self.fixture(fixture); output=root/'result'
-            run=self.run_cli(fixture,output)
+            run=self.run_cli(fixture,output,'--warm-start')
             self.assertEqual(run.returncode,0,run.stderr)
             report=json.loads((output/'summary.json').read_text()); row=report['rows'][0]
             self.assertTrue(report['sources_unchanged']); self.assertTrue(report['fixture_unchanged'])
+            self.assertTrue(report['warm_start'])
             self.assertEqual(report['fixture_sha256'],hashlib.sha256(raw).hexdigest())
             self.assertEqual((output/'input-fixture.json').read_bytes(),raw)
             self.assertIsNone(row['failure']); self.assertTrue(row['restart_exact'])
