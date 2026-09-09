@@ -1,5 +1,11 @@
 # R13.03 campaign register
 
+**Parked on 2026-09-09 after user-approved engineering-model reset.**
+Descriptions of running work below are historical. Owned unfinished campaigns
+were stopped with retained partial data and interruption notes; see
+[the active plan and archive commits](engineering-model-reset.md).
+The completed three-stage prefix is retained in `8b128d9`, not a full-pulse seal.
+
 No campaign below currently closes R13.03. This register separates numerical
 experiments from accepted results; it is not a full-system physics claim.
 All use the provisional six-turn, fixed-cylinder, 40 N prepared-tail, 5 Nm

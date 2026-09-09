@@ -1,9 +1,9 @@
 # Remaining simulation work after Stage 9A
 
-For current executable stopping points after `a6f7191`, use
-[Remaining checkpoints R01–R40](remaining-checkpoints.md). The stage history
-and technical background below remain historical context; R IDs are the
-stable endpoint names for future "continue through" requests.
+For current executable stopping points, use the approved
+[engineering-first E01–E07 plan](engineering-model-reset.md).
+[R01–R40](remaining-checkpoints.md) remains a traceable backlog. The stage
+history and technical background below are historical context.
 
 ## Purpose
 

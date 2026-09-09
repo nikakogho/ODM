@@ -26,7 +26,8 @@ old R checkpoints. R14 onward remains a backlog to reconcile at E07.
 | E06 | Add only decision-relevant detailed physics | For each proposed refinement, name the affected output and show discrepancy versus reduced model; retain higher fidelity if it changes ranking, margin or behavior materially |
 | E07 | Release the integrated simulation and reconcile backlog | Latest-source regression, independent limits, restart/event tests, usable runtime, comprehensible 3D interface, assumptions and measurement requests; map remaining R work without claiming hardware validation |
 
-Every E checkpoint gets a report and commit. E01 is the current task. The full
+Every E checkpoint gets a report and commit. [E01 recovery is complete](e01-reduced-baseline.md);
+E02 is next. The full
 editable integrated simulation is not being declared complete by this reset.
 
 ## Accuracy and effort policy
