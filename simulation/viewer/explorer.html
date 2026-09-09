@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODM · supported-model explorer</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;margin:0;background:#f5f6f7;color:#202a35}main{max-width:1300px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}p{max-width:90ch;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(0,1fr);gap:20px}textarea{width:100%;height:470px;font:13px ui-monospace,monospace;padding:12px;border:1px solid #9ba7b4;border-radius:5px;resize:vertical}button{padding:10px 15px;margin:10px 8px 10px 0;border:1px solid #597086;border-radius:5px;cursor:pointer;font:inherit;background:white}button.primary{background:#204b66;color:white}button:disabled{opacity:.5;cursor:wait}#status{min-height:48px;white-space:pre-wrap;overflow-wrap:anywhere}iframe{width:100%;min-height:760px;border:1px solid #b7c1ca;border-radius:5px;background:white}.warning{border-left:4px solid #b06a12;padding-left:12px}label{display:block;margin:8px 0}a{color:#174f78}@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:1fr}textarea{height:300px;font-size:16px}iframe{min-height:800px}}
+</style>
+<main><h1>Supported-model explorer</h1>
+<p class="warning">This recomputes the reduced 0.5 m supported ascent. It does not simulate launch, dynamic harness straps or the complete mechanism. All unmeasured inputs remain provisional. Camera movement is not physics recalculation.</p>
+<div class="layout"><section><label for="config">Exact inputs · SI units, Y upward</label><textarea id="config" spellcheck="false" aria-label="Simulation input JSON"></textarea>
+<button id="run" class="primary" disabled>Recompute physics</button><button id="reset">Restore reference inputs</button>
+<p id="status" role="status" aria-live="polite">Loading local configuration…</p>
+<p>Person and equipment mass are separate. Edit geometry, cable, gearbox or battery fields; invalid or unsupported configurations are rejected. One calculation runs at a time and may take a minute. No hardware is controlled.</p></section>
+<section><iframe id="view" title="Recorded 3D supported-motion simulation" src="/viewer/e-series.html?campaign=r24-control-v1"></iframe></section></div></main>
+<script>
+const $=id=>document.getElementById(id);let reference,token,busy=false;
+const show=message=>$('status').textContent=message;
+async function initialize(){try{const r=await fetch('/api/config');if(!r.ok)throw Error('Start the explorer server, not a static file preview.');const data=await r.json();reference=data.config;token=data.token;$('config').value=JSON.stringify(reference,null,2);$('run').disabled=false;show('Ready. The view currently shows the saved reference campaign.');}catch(e){show(e.message);}}
+$('reset').onclick=()=>{if(!busy&&reference){$('config').value=JSON.stringify(reference,null,2);show('Reference inputs restored. Recompute to change the displayed physics.');}};
+$('run').onclick=async()=>{if(busy)return;try{const config=JSON.parse($('config').value);busy=true;$('run').disabled=true;$('reset').disabled=true;show('Submitting edited inputs…');const response=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-ODM-Token':token},body:JSON.stringify({config})});const data=await response.json();if(!response.ok)throw Error(data.error||'Request rejected');show('Recomputing equilibrium and actual motion. The old view remains visible until this finishes.');poll(data.id);}catch(e){show('Not run: '+e.message);finish();}};
+function finish(){busy=false;$('run').disabled=false;$('reset').disabled=false;}
+async function poll(id){try{const response=await fetch('/api/jobs/'+encodeURIComponent(id));const job=await response.json();if(!response.ok)throw Error(job.error);if(job.status==='running'){setTimeout(()=>poll(id),1000);return;}if(job.status==='failed')throw Error(job.error);$('view').src='/viewer/e-series.html?campaign='+encodeURIComponent(id);show(job.acceptance?.accepted?'Calculation complete. Passed the reduced-model gates; not physical validation.':'Calculation complete but NOT accepted. '+(job.failure||'Inspect the operation and numerical gates in the view.'));finish();}catch(e){show('Calculation failed: '+e.message);finish();}}
+initialize();
+</script></html>
