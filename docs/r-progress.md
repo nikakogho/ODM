@@ -1,6 +1,7 @@
 # R01–R33 execution ledger
 
-Requested endpoint: R33 inclusive. Baseline: `538e966`.
+Original endpoint: R33 inclusive. Current requested stopping point: R13.04
+inclusive. Baseline: `538e966`.
 Checkpoint definitions remain in [remaining-checkpoints.md](remaining-checkpoints.md).
 No later checkpoint is complete merely because a prerequisite exists.
 
@@ -26,6 +27,16 @@ not a renaming of earlier successful component experiments.
 | R14–R33 | Pending | Proceed in order after passing predecessor gates |
 
 ## Current status (2026-09-09; R13 still open)
+
+R13.01 and [R13.02](r13-02-robust-stepping.md) are complete in their declared
+numerical-foundation scope. All four original 64/128-element-per-turn pulse
+cases now complete with exact replays, and 23 focused tests pass. R13.03 remains
+open: a new local final-velocity comparison fails the 1% temporal gate at 3.93%,
+so finer runs are in progress. Independent R13.04 reference work is enabling
+evidence, not a seal. A subsequent reference-branch full suite passed 1220 tests;
+final assembled-source validation still remains.
+
+### Earlier status snapshot (superseded for solver failure and test counts)
 
 The latest completed full suite has **1,199 passing tests** and unchanged
 sources, 495.7 seconds (`r13-incremental-and-import-main-full`). More recent
