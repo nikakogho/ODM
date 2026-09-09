@@ -40,7 +40,7 @@ def prepare(initial,reference,target,ea=2.5e6,stiffness=1e9,radius=.0325):
                 f,a,n,*_=g.evaluate(trial,rest,ea,stiffness,radius)
                 if a+n<=axial+normal+1e-16 and np.linalg.norm(f[1:-1])<np.linalg.norm(force[1:-1]): x=trial; break
             else: raise RuntimeError(f'Equilibrium line search failed at free-force residual {residual:g} N')
-        else: raise RuntimeError('Equilibrium iteration budget exceeded')
+        else: raise RuntimeError(f'Equilibrium iteration budget exceeded at residual {residual:g} N and outer iteration {outer}')
         reaction=-force[-1]; tension=float(np.linalg.norm(reaction)); error=tension-target
         history.append(dict(offset_m=offset,tail_reaction_N=tension,free_force_residual_N=residual,inner_iterations=inner))
         if abs(error)<1e-6:
