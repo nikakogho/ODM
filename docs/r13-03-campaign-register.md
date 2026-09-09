@@ -103,3 +103,11 @@ binds compact runs to the compact-factor source hash. Seven audit tests pass.
 Earlier exploratory reports without this explicit metadata are not silently
 promoted to acceptance reports; final qualification must be rerun with the
 metadata-producing driver. No active campaign source has been edited.
+
+The metadata-producing candidate is checkpointed as `6cc964e` on
+`codex/r1303-radau-full-pulse`. Its solver preflight passed 26 focused tests;
+the subsequent tightened acceptance contract passed eight tests separately.
+Full 10 ms three-stage compact-factor campaigns are now running:
+`r1303-radau5-full-128` and `r1303-radau5-full-256`, each at 2.5/1.25 us.
+Their source tree is frozen. These are prospective qualification runs, not
+an assertion that the selected meshes or steps will pass.
