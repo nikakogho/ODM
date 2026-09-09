@@ -99,3 +99,12 @@ Four independent cone-oracle cases retain reduced-precision status, explicitly
 not counted as strict oracle passes. These are prerequisites, not an evolving
 body/drive join. Full regression: **1,075 passing tests**, exact IDs and
 unchanged inputs, 339.5 s (`r13-warm-contact-full`). R13 remains open.
+
+The midpoint alternative removes the artificial kinetic loss by a checked
+work identity, with **1,080 full passing tests** (`r13-midpoint-full`, 335.8 s).
+Its fine short contact run has sub-microjoule net energy error and exact
+restarts. Equilibrium probes also uncovered mesh-dependent endpoint geometry;
+that defect is corrected in a separate fixed-end fixture. Smooth-load runs
+are faster, but still fail spatial/model-equivalence comparison. All failures,
+scope limits and source hashes are retained in the implicit reference report.
+R13 is still open; R14--R33 have not been represented as completed.

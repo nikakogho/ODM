@@ -64,3 +64,50 @@ Evidence: `r13-moving-contact-port-checks`, `r13-moving-friction-owned-solver`.
 The full source-bound regression passes 1,075 tests in `r13-warm-contact-full`.
 `r13-implicit-penalty-small-ops/solver-comparison.png` shows the unresolved
 speed disagreement and separates physical friction from numerical loss.
+
+## Midpoint update and equilibrium investigation
+
+The experimental step now exposes `theta` in `[0.5, 1]` with the old value 1
+unchanged by default. The displacement velocity is
+`delta_x / dt = (1-theta)*v_old + theta*v_new`. Its numerical kinetic loss is
+`(theta-0.5)*sum(m*delta_v^2)`. At 0.5 it vanishes by the discrete work identity,
+not by deleting an energy residual. Conservative quadrature error is still
+reported separately. Nonzero initial velocity on a fixed node is rejected.
+
+Independent spring recurrences pass for both endpoints of the theta range.
+Five new unit tests cover momentum/work, exact contact restarts, input ownership,
+and invalid theta, timestep and moving-pin states. Full regression passes
+**1,080 tests**, exact IDs and unchanged hashed inputs, 335.8 s in
+`r13-midpoint-full`. The experiments remain disabled in the accepted runtime.
+
+Four original six-turn midpoint transients complete, without numerical kinetic
+loss. Two finer 32-element-per-turn runs restart exactly; at about 0.125 us the
+net quadrature/energy error is 0.65 microjoule, with discrete energy-identity
+error about 4.5 pic joules. This does not prove speed or spatial convergence.
+Evidence: `r13-midpoint-capstan`, `r13-midpoint-refinement`,
+`r13-midpoint-analytical-reference`, `r13-theta-backward-reference`.
+
+The original transient is not initially in equilibrium. A separate fixed-end,
+equal-authored-preload fixture was therefore minimized and Newton-polished.
+The initial optimizer hits its iteration limit; that failure is retained.
+Polishing reduces the free force residual below 4e-9 N. Normal compliance
+reduces the relaxed end tension to roughly 13 N; the authored initial 40 N
+preload must not be reported as the final tension. This is not the 1000/40 N
+holding case. Evidence: `r13-capstan-equilibrium-probe`,
+`r13-capstan-equilibrium-polished`.
+
+An important fixture defect was then found: the old 32/64 meshes also moved
+their lead endpoints by about 5 mm, because lead directions used the first
+polygon chord. Their response difference is confounded, not a pure spatial
+error. `r13-capstan-common-endpoints` uses one analytic helix tangent and exactly
+identical endpoint coordinates. Its free force residual is below 4e-9 N.
+Reference lengths are still authored per mesh for initial preload; a full
+continuum/material-domain equivalence audit remains needed.
+
+Six 10 ms smooth radial-pulse runs on the corrected fixture all restart exactly
+(`r13-smooth-common-endpoints`). Post-compilation runtime is about 1--4 s.
+However, even at 0.25 ms steps the 32/64 meshes give peak displacement about
+39/88 micrometres and friction loss about 33/132 microjoules. This is an explicit
+failed spatial/model-equivalence gate. Correcting the endpoint defect does
+not solve all discrepancies. No slow-bandwidth qualification, moving capstan,
+drivetrain or supported-body acceptance is inferred from these runs.
