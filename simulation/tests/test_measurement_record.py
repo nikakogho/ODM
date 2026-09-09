@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 from simulation.src.odm_sim.measurement_record import parse_record,import_record,audit_partitions
 
@@ -82,6 +84,21 @@ class MeasurementRecordTests(unittest.TestCase):
         self.assertEqual(result['declared_physical_held_out_records'],1)
         with self.assertRaises(ValueError): audit_partitions([self.parse(first),self.parse(first)])
         with self.assertRaises(ValueError): audit_partitions([])
+
+    def test_cli_preserves_inputs_and_refuses_invalid_or_overwrite(self):
+        root=Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder); record=folder/'record.json'; config=folder/'config.json'; output=folder/'output'
+            raw=json.dumps(self.fixture()).encode(); record.write_bytes(raw); config.write_bytes(b'{}')
+            def run(target):
+                return subprocess.run([sys.executable,str(root/'simulation/scripts/inspect_measurement_records.py'),
+                    '--configuration',str(config),'--output',str(target),str(record)],cwd=root,capture_output=True,text=True,timeout=30)
+            result=run(output); self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual((output/'input-0000.json').read_bytes(),raw)
+            report=json.loads((output/'summary.json').read_text()); self.assertEqual(report['declared_physical_held_out_records'],0)
+            self.assertTrue(report['sources_unchanged']); self.assertNotEqual(run(output).returncode,0)
+            config.write_bytes(b'{"changed":true}'); bad=folder/'bad'
+            self.assertNotEqual(run(bad).returncode,0); self.assertFalse(bad.exists())
 
 
 if __name__=='__main__': unittest.main()

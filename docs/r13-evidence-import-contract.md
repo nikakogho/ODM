@@ -12,6 +12,18 @@ tested configuration. Parsed documents returned to callers are independent
 copies. No parameter fitting, inferred damping or automatic unit conversion
 occurs during import.
 
+Local inspection command (substitute actual input paths):
+
+```powershell
+.venv-reports/Scripts/python.exe simulation/scripts/inspect_measurement_records.py --configuration tested-configuration.json --output inspection record-one.json record-two.json
+```
+
+The output directory must not exist. The command retains exact input snapshots,
+configuration bytes, source hashes and a format/partition summary. Each call
+groups records from one tested configuration; a cross-configuration campaign
+still needs its consolidated partition audit. Missing or mismatched evidence
+is rejected before creating the output directory.
+
 ## Required record contents
 
 Each record identifies the experiment group, specimen, procedure, acquisition
