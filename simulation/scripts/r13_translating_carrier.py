@@ -74,7 +74,7 @@ def step(model,state,carrier_mass,dt,*,torque=0.,carrier_force=(0.,0.,0.),fixed_
     force=np.array(carrier_force,dtype=float)
     if force.shape!=(3,) or not np.all(np.isfinite(force)): raise ValueError('Finite world carrier force required')
     x=state.positions; v=state.velocity; c=state.carrier_position; u=state.carrier_velocity; count=len(model.mass); n=x.size
-    if count!=len(x) or count>64: raise ValueError('Dense precursor requires 2 to 64 owned nodes')
+    if count!=len(x) or not 2<=count<=64: raise ValueError('Dense precursor requires 2 to 64 owned nodes')
     if fixed_carrier and np.any(u!=0): raise ValueError('Fixed carrier cannot start moving')
     if any(np.any(v[i]!=0) for i in model.pinned): raise ValueError('Pinned velocity must be zero')
     inverse=1/model.mass.copy(); inverse[list(model.pinned)]=0.; body_inverse=0. if fixed_carrier else 1/carrier_mass

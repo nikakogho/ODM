@@ -57,5 +57,29 @@ class TranslatingCarrierTests(unittest.TestCase):
         self.assertLess(np.linalg.norm(result['linear_momentum_defect_Ns']),1e-10)
         self.assertLess(abs(result['energy_defect_J']),1e-9)
 
+    def test_uniform_gravity_preserves_relative_contact_motion(self):
+        model,state=self.fixture(); gravity=np.array([0.,-9.81,0.]); mass=120.; dt=1e-4
+        falling=replace(model,external_forces=model.mass[:,None]*gravity)
+        a=step(model,state,mass,dt); b=step(falling,state,mass,dt,carrier_force=mass*gravity)
+        np.testing.assert_allclose(b['state'].velocity,a['state'].velocity+dt*gravity,atol=1e-9,rtol=0)
+        np.testing.assert_allclose(b['state'].carrier_velocity,a['state'].carrier_velocity+dt*gravity,atol=1e-9,rtol=0)
+        np.testing.assert_allclose(b['state'].positions,a['state'].positions+dt*dt*gravity,atol=1e-11,rtol=0)
+        self.assertAlmostEqual(a['state'].omega,b['state'].omega,places=7)
+        self.assertAlmostEqual(a['friction_heat_J'],b['friction_heat_J'],places=8)
+
+    def test_temporal_refinement_of_coupled_motion(self):
+        model,initial=self.fixture(); finals=[]; losses=[]
+        for count in (20,40,80):
+            state=initial; loss=0.; heat=0.; work=0.; defects=[]
+            for i in range(count):
+                result=step(model,state,2.,.005/count,torque=.1); state=result['state']
+                loss+=result['algorithmic_loss_J']; heat+=result['friction_heat_J']; work+=result['external_work_J']; defects.append(result['energy_defect_J'])
+                self.assertLess(np.linalg.norm(result['linear_momentum_defect_Ns']),1e-9)
+            self.assertLess(abs(sum(defects)),1e-8)
+            finals.append(np.r_[state.positions.ravel(),state.velocity.ravel(),state.carrier_position,state.carrier_velocity,state.angle,state.omega])
+            losses.append(loss)
+        self.assertLess(np.linalg.norm(finals[2]-finals[1]),.7*np.linalg.norm(finals[1]-finals[0]))
+        self.assertLess(losses[2],.7*losses[1]); self.assertLess(losses[1],.7*losses[0])
+
 
 if __name__=='__main__': unittest.main()
