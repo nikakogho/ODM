@@ -1,0 +1,78 @@
+"""Stateless fixed-macro-interval Radau reference, not accepted runtime."""
+from dataclasses import dataclass
+import time
+import numpy as np
+from scipy import sparse
+from scipy.integrate import solve_ivp
+from simulation.scripts import r13_penalty_jacobian_probe as g
+from simulation.scripts import r13_continuous_rotor_contact as friction
+
+
+def matrix(band):
+    size=band.shape[1]; rr=[]; cc=[]; data=[]
+    for offset in range(-5,6):
+        col=np.arange(max(0,-offset),min(size,size-offset)); rr.extend(col+offset); cc.extend(col); data.extend(band[5+offset,col])
+    result=sparse.csc_matrix((data,(rr,cc)),shape=(size,size)); result.eliminate_zeros(); return result
+
+
+@dataclass
+class Model:
+    rest: np.ndarray
+    mass: np.ndarray
+    inertia: float=.002
+    ea: float=2.5e6
+    stiffness: float=1e9
+    radius: float=.0325
+    mu: float=.2
+    epsilon: float=1e-6
+    pinned: tuple=()
+
+    def __post_init__(self):
+        self.rest=np.array(self.rest,dtype=float,copy=True); self.mass=np.array(self.mass,dtype=float,copy=True)
+        if self.mass.ndim!=1 or self.rest.shape!=(len(self.mass)-1,) or np.any(~np.isfinite(self.mass)) or np.any(~np.isfinite(self.rest)) or np.any(self.mass<=0) or np.any(self.rest<=0): raise ValueError('positive finite material arrays required')
+        if any(not np.isfinite(v) or v<=0 for v in (self.inertia,self.ea,self.stiffness,self.radius,self.epsilon)) or not np.isfinite(self.mu) or self.mu<0: raise ValueError('invalid material/contact parameters')
+        if any(isinstance(i,bool) or not isinstance(i,int) or i<0 or i>=len(self.mass) for i in self.pinned): raise ValueError('invalid pinned nodes')
+        self.rest.flags.writeable=False; self.mass.flags.writeable=False
+
+    def unpack(self,y):
+        n=3*len(self.mass)
+        return y[:n].reshape(-1,3),y[n:2*n].reshape(-1,3),y[2*n+1]
+
+    def rhs(self,time,y,torque):
+        x,v,omega=self.unpack(y); n=x.size
+        f=g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[0]
+        contact=friction.evaluate(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
+        derivative=np.r_[v.ravel(),((f+contact[0])/self.mass[:,None]).ravel(),omega,(torque(time)+contact[1])/self.inertia,contact[2],torque(time)*omega]
+        for node in self.pinned:
+            derivative[3*node:3*node+3]=0.; derivative[n+3*node:n+3*node+3]=0.
+        return derivative
+
+    def jac(self,time,y,torque):
+        x,v,omega=self.unpack(y); n=x.size
+        c=friction.evaluate(x,v,omega,self.rest,self.stiffness,self.radius,self.mu,self.epsilon)
+        inverse=sparse.diags(np.repeat(1/self.mass,3)); J=sparse.lil_matrix((2*n+4,2*n+4))
+        J[:n,n:2*n]=sparse.eye(n)
+        J[n:2*n,:n]=inverse@matrix(g.conservative(x,self.rest,self.ea,self.stiffness,self.radius)+c[3])
+        J[n:2*n,n:2*n]=inverse@matrix(c[4]); J[n:2*n,2*n+1]=(c[5]/np.repeat(self.mass,3))[:,None]
+        J[2*n,2*n+1]=1.; J[2*n+1,:n]=c[6]/self.inertia; J[2*n+1,n:2*n]=c[7]/self.inertia; J[2*n+1,2*n+1]=c[8]/self.inertia
+        J[2*n+2,:n]=c[9]; J[2*n+2,n:2*n]=c[10]; J[2*n+2,2*n+1]=c[11]; J[2*n+3,2*n+1]=torque(time)
+        for node in self.pinned:
+            for row in (*range(3*node,3*node+3),*range(n+3*node,n+3*node+3)): J.rows[row]=[]; J.data[row]=[]
+        return J.tocsc()
+
+    def energy(self,y):
+        x,v,omega=self.unpack(y)
+        return sum(g.evaluate(x,self.rest,self.ea,self.stiffness,self.radius)[1:3])+.5*np.sum(self.mass[:,None]*v*v)+.5*self.inertia*omega**2
+
+    def step(self,y,start,duration,torque,rtol=1e-7,deadline=None):
+        n=3*len(self.mass)
+        if not np.isfinite(start) or not np.isfinite(duration) or duration<=0 or not 3e-14<=rtol<.1: raise ValueError('invalid interval or tolerance')
+        if y.shape!=(2*n+4,) or np.any(~np.isfinite(y)) or any(np.any(y[n+3*i:n+3*i+3]!=0) for i in self.pinned): raise ValueError('invalid state or fixed-node velocity')
+        atol=np.r_[np.full(n,rtol*1e-3),np.full(n,rtol),rtol*1e-3,rtol,rtol*1e-3,rtol*1e-3]
+        def fun(t,state):
+            if deadline is not None and time.perf_counter()>deadline: raise RuntimeError('Radau case wall-time budget exceeded')
+            return self.rhs(t,state,torque)
+        solution=solve_ivp(fun,(start,start+duration),y,method='Radau',
+                           jac=lambda t,state:self.jac(t,state,torque),rtol=rtol,atol=atol,max_step=duration)
+        if not solution.success: raise RuntimeError(solution.message)
+        return solution.y[:,-1].copy(),solution
