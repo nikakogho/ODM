@@ -61,3 +61,23 @@ the source-bound comparison correctly rejects mixing old and new sources.
 The eight-cell run has a bounded 1200-second budget: the prior four-cell run
 took 490 seconds and eight cells require approximately twice the CFL steps.
 This budget permits a diagnostic refinement run, not relaxation of its gates.
+
+Both fresh lifecycle runs completed with unchanged sources: four cells in
+455.26 s and eight cells in 1029.91 s. Their maximum energy discrepancies are
+8.35e-8 and 4.58e-8 J respectively. Neither achieves quiet hold at one second.
+These timings include concurrent work on the host and are not a controlled
+before/after lifecycle speed benchmark.
+
+The four/eight-cell comparison **fails** unchanged gates. Capture timing differs
+by 0.11336 ms (limit 0.100 ms) and motor angle by 0.10653 rad (limit 0.001 for
+shared coordinates). Position 0.444 mm, material velocity 0.01982 m/s, tension
+0.515 N and shared rates 0.04249 remain inside their declared limits. The earlier
+two/four-cell motor angle difference was 0.07880 rad, so these meshes do not
+demonstrate monotonic convergence. A diagnostic decomposition confirms that
+motor angle, not person position, dominates the aggregate coordinate error;
+the original gate remains failed, not reclassified on this basis.
+
+Evidence: `work/r25-viscosity6-sparse-mesh4-v1`,
+`work/r25-viscosity6-sparse-mesh8-v1`,
+`work/r25-viscosity6-sparse-mesh-comparison-v1`, and
+`work/r25-viscosity6-sparse-coordinate-diagnostic-v1`.
