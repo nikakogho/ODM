@@ -8,7 +8,7 @@ def sources():
     paths=list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))+[Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
     for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py','*body_winding_join*.py','*body_join_fixture*.py','*body_drive_join*.py','*body_hybrid*.py','*cable_mesh_compare*.py','*cable_bending*.py','*constitutive_environment*.py','*cable_self_contact*.py','*body_surface_contact*.py','*spherical_strap_route*.py','*routed_body_strap*.py','*arrow_mass*.py','*cable_spectrum*.py','*arrow_join*.py','*sparse_winding_mass*.py'):
         paths+=list(Path('scripts').glob(pattern))
-    paths+=list(Path('scripts').glob('*body_environment_join*.py'))+list(Path('scripts').glob('*body_capture*.py'))
+    paths+=list(Path('scripts').glob('*body_environment_join*.py'))+list(Path('scripts').glob('*body_capture*.py'))+list(Path('scripts').glob('*articulated_compiled*.py'))+list(Path('scripts').glob('*articulated*campaign*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -32,6 +32,7 @@ names+=['scripts.test_sparse_winding_mass']
 names+=['scripts.test_body_environment_join']
 names+=['scripts.test_body_capture_join']
 names+=['scripts.test_body_capture_restart']
+names+=['scripts.test_articulated_compiled','scripts.test_articulated_campaign_assessment']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

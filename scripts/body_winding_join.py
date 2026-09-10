@@ -49,9 +49,11 @@ class Model:
     contacts: tuple = ()
     routed_straps: tuple = ()
     cable_environment: e.Environment | None = None
+    backend: str = 'reference'
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model) or not isinstance(self.person,b.Model):raise ValueError('Explicit chassis/cable and person models')
+        if self.backend not in ('reference','compiled'):raise ValueError('Known mechanics backend')
         if self.mechanical.person_mass or self.mechanical.lower_mass:raise ValueError('Do not count the articulated person twice')
         if self.mechanical.gravity!=self.person.gravity:raise ValueError('One shared gravity field')
         if self.cable_environment is not None and (not isinstance(self.cable_environment,e.Environment) or self.cable_environment.mechanical!=self.mechanical):raise ValueError('Cable environment must own the same mechanical model')
@@ -111,12 +113,28 @@ def environment(m,q,v):
     return force,heat,u,loads,rows,routes
 
 
+def person_evaluate(m,q,v,force=None):
+    if m.backend=='reference':return b.evaluate(m.person,q,v,force)
+    from scripts import articulated_compiled
+    return articulated_compiled.evaluate(m.person,q,v,force)
+
+
+def cable_evaluate(m,q,v):
+    if m.backend=='reference':return w.evaluate(m.mechanical,q,v)
+    from experiments import variational_compiled as compiled
+    mm=m.mechanical;acc,matrix=compiled.evaluate_raw(compiled.parameters(mm),q,v,np.zeros(mm.size));canonical=matrix@v;_,j=w.rotation(q[3:6])
+    momentum=canonical[:3].copy();angular=np.cross(q[:3],canonical[:3])+np.linalg.solve(j.T,canonical[3:6])
+    for i in range(mm.cells):
+        k=7+3*i;momentum+=canonical[k:k+3];angular+=np.cross(q[k:k+3],canonical[k:k+3])
+    return dict(acceleration=acc,mass=matrix,energy=float(.5*v@matrix@v+w.potential(mm,q)),momentum=momentum,angular_momentum=angular)
+
+
 def evaluate(m,q,v,force=None):
     q=np.asarray(q,dtype=float);v=np.asarray(v,dtype=float);validate(m,q,v);n=m.mechanical.size
     external=np.zeros(m.size) if force is None else np.asarray(force,dtype=float)
     if external.shape!=(m.size,) or not np.all(np.isfinite(external)):raise ValueError('Complete finite external force')
     sf,heat,u,loads,contacts,routes=environment(m,q,v);applied=sf+external
-    cable=w.evaluate(m.mechanical,q[:n],v[:n]);person=b.evaluate(m.person,q[n:],v[n:],applied[n:])
+    cable=cable_evaluate(m,q[:n],v[:n]);person=person_evaluate(m,q[n:],v[n:],applied[n:])
     acc=np.concatenate((cable['acceleration']+np.linalg.solve(cable['mass'],applied[:n]),person['acceleration']))
     matrix=np.zeros((m.size,m.size));matrix[:n,:n]=cable['mass'];matrix[n:,n:]=person['mass']
     return dict(acceleration=acc,mass=matrix,energy=cable['energy']+person['energy']+u,

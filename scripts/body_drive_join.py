@@ -50,7 +50,7 @@ def validate(m,s):
 def accounted(m,s):
     validate(m,s);n=m.mechanical.mechanical.size;q=np.asarray(s.q);v=np.asarray(s.v)
     cable=d.accounted(d.Model(m.mechanical.mechanical,m.electrical),local(m,s))
-    person=body.b.evaluate(m.mechanical.person,q[n:],v[n:])
+    person=body.person_evaluate(m.mechanical,q[n:],v[n:])
     return cable+person['energy']+body.environment(m.mechanical,q,v)[2]
 
 
@@ -58,7 +58,10 @@ class FreeCoordinates:
     def __init__(self,m,q,v):self.model=m;self.q=np.asarray(q);self.v=np.asarray(v)
     def expand(self,q):return q
     def mapping(self,q):return np.eye(self.model.size)
-    def response(self,q,v,force,backend):return body.w.evaluate(self.model,q,v,force)['acceleration'],{}
+    def response(self,q,v,force,backend):
+        if backend=='reference':return body.w.evaluate(self.model,q,v,force)['acceleration'],{}
+        from experiments import variational_compiled as compiled
+        return compiled.evaluate_raw(compiled.parameters(self.model),q,v,force)[0],{}
 
 
 def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.,friction=None,_event_probe=False):
@@ -83,10 +86,10 @@ def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.,
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(losses)!=2 or not np.all(np.isfinite(losses)) or min(losses)<0:raise ValueError('Passive complete friction force/heat required')
             sf+=extra
         f=sf[:nc].copy();f[-2]+=c.kt*circuit[0]-mesh/gear.ratio-c.viscous*cv[-2];f[-1]+=output*radius
-        acc,reactions=locked.response(z[:nr],u[:nr],f,'reference')
+        acc,reactions=locked.response(z[:nr],u[:nr],f,m.mechanical.backend)
         for kind,value in reactions.items():
             if not _event_probe and abs(value)>(clutch_capacity if kind=='clutch' else brake_capacity)+1e-10:raise d.CapacityTransition(kind)
-        person=body.b.evaluate(m.mechanical.person,q[nc:],v[nc:],sf[nc:]);dc=np.array((de[0],de[3],de[4],*de[5:12]))
+        person=body.person_evaluate(m.mechanical,q[nc:],v[nc:],sf[nc:]);dc=np.array((de[0],de[3],de[4],*de[5:12]))
         return np.concatenate((u,acc,person['acceleration'],dc,(heat+person['heat_rate'],*losses)))
     y=np.concatenate((locked.q,s.q[nc:],locked.v,s.v[nc:],s.circuit,(s.environment_heat,s.clutch_heat,s.brake_heat)))
     a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);f=rhs(y+dt*c);end=y+dt*(a+2*b+2*c+f)/6

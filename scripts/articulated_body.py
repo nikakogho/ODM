@@ -57,7 +57,7 @@ def frames(m,q):
         if i==0:
             center=q[:3];velocity=np.zeros_like(omega);velocity[:,:3]=np.eye(3)
         else:
-            pr,po,pc,pv=result[segment.parent];pa=pr@np.array(segment.parent_joint);ca=r@np.array(segment.child_joint)
+            pr,po,pc,pv=result[segment.parent];pa=pr@np.asarray(segment.parent_joint,dtype=q.dtype);ca=r@np.asarray(segment.child_joint,dtype=q.dtype)
             center=pc+pa-ca;velocity=pv-skew(pa)@po+skew(ca)@omega
         result.append((r,omega,center,velocity))
     return result
@@ -72,14 +72,14 @@ def point(m,q,index,local):
 def mass(m,q):
     q=np.asarray(q)*1.
     result=np.zeros((m.size,m.size),dtype=q.dtype)
-    for s,(r,o,c,v) in zip(m.segments,frames(m,q)):result+=s.mass*v.T@v+o.T@(r@np.diag(s.inertia)@r.T)@o
+    for s,(r,o,c,v) in zip(m.segments,frames(m,q)):result+=s.mass*v.T@v+o.T@(r@np.diag(np.asarray(s.inertia,dtype=q.dtype))@r.T)@o
     return result
 
 
 def potential(m,q):
     f=frames(m,q);value=0.
     for i,s in enumerate(m.segments):
-        r,o,c,v=f[i];value-=s.mass*np.asarray(m.gravity)@c
+        r,o,c,v=f[i];value-=s.mass*np.asarray(m.gravity,dtype=np.asarray(q).dtype)@c
         if i:value+=.5*s.stiffness*(3-np.trace(f[s.parent][0].T@r))
     return value
 

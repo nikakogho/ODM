@@ -81,3 +81,11 @@ Evidence: `work/r25-viscosity6-sparse-mesh4-v1`,
 `work/r25-viscosity6-sparse-mesh8-v1`,
 `work/r25-viscosity6-sparse-mesh-comparison-v1`, and
 `work/r25-viscosity6-sparse-coordinate-diagnostic-v1`.
+
+A sixteen-cell run is now explicitly budgeted at 3000 s, retaining all physical
+parameters, timestep guards, adaptive tolerances and comparison thresholds.
+This bounded increase follows the measured 1029.91 s eight-cell run and doubled
+CFL step count plus increased per-step work. Its purpose is to test whether
+the spatial error begins to converge; it must not be called passed before
+completion, source verification and comparison. A failure or exhausted budget
+must retain its state rather than silently extending or loosening the test.
