@@ -15,7 +15,7 @@ def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
 def sources():
-    paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'simulation/src/odm_sim').glob('*.py'))+[Path(__file__).resolve()]
+    paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'simulation/src/odm_sim').glob('*.py'))+[Path(__file__).resolve(),ROOT/'scripts/variational_dissipation.py',ROOT/'scripts/cable_bending.py']
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 
@@ -55,7 +55,7 @@ def pack(model,environment,state,schedule,*,dt,energy_reference):
     d.validate(model,state.drive);commands(schedule)
     if environment.mechanical!=model.mechanical:raise ValueError('Shared mechanical parameter ownership required')
     if not np.isfinite(dt) or not 0<dt<=model.electrical.transfer.dt:raise ValueError('Bounded dt required')
-    payload=dict(schema='variational-restart-v1',parameter_status='provisional-not-measured',model=asdict(model),springs=[asdict(s) for s in environment.springs],state=asdict(state),schedule=schedule,dt=dt,energy_reference=energy_reference,sources=sources(),runtime=runtime())
+    payload=dict(schema='variational-restart-v2',parameter_status='provisional-not-measured',model=asdict(model),springs=[asdict(s) for s in environment.springs],dissipation=asdict(environment.dissipation),bending=asdict(environment.bending),state=asdict(state),schedule=schedule,dt=dt,energy_reference=energy_reference,sources=sources(),runtime=runtime())
     envelope=dict(payload=payload,sha256=digest(payload))
     unpack(canonical(envelope))
     return envelope
@@ -72,11 +72,11 @@ def unique(pairs):
 def unpack(text):
     envelope=json.loads(text,object_pairs_hook=unique,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Nonfinite JSON')))
     if not isinstance(envelope,dict) or set(envelope)!={'payload','sha256'} or digest(envelope['payload'])!=envelope['sha256']:raise ValueError('Restart integrity mismatch')
-    p=envelope['payload'];expected={'schema','parameter_status','model','springs','state','schedule','dt','energy_reference','sources','runtime'}
-    if set(p)!=expected or p['schema']!='variational-restart-v1' or p['parameter_status']!='provisional-not-measured':raise ValueError('Unsupported restart schema or provenance')
+    p=envelope['payload'];expected={'schema','parameter_status','model','springs','dissipation','bending','state','schedule','dt','energy_reference','sources','runtime'}
+    if set(p)!=expected or p['schema']!='variational-restart-v2' or p['parameter_status']!='provisional-not-measured':raise ValueError('Unsupported restart schema or provenance')
     if p['sources']!=sources() or p['runtime']!=runtime():raise ValueError('Source/runtime mismatch')
     model=restore(d.Model(w.Model(),d.electrical.from_inputs(reference())),p['model'])
-    springs=tuple(restore(e.Spring(e.Point('upper'),e.Point('hook'),0.,0.),row) for row in p['springs']);environment=e.Environment(model.mechanical,springs)
+    springs=tuple(restore(e.Spring(e.Point('upper'),e.Point('hook'),0.,0.),row) for row in p['springs']);environment=e.Environment(model.mechanical,springs,restore(e.dissipation.Parameters(),p['dissipation']),restore(e.bending.Parameters(),p['bending']))
     raw=p['state']
     if set(raw)!={'drive','modes','projection_work','events'}:raise ValueError('Complete hybrid state required')
     drive=restore(d.initial(model),raw['drive']);d.validate(model,drive)

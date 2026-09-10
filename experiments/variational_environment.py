@@ -6,6 +6,7 @@ the same virtual-work mapping. This is not a latch/contact model.
 from dataclasses import dataclass
 import numpy as np
 from . import variational_winding as w
+from scripts import variational_dissipation as dissipation,cable_bending as bending
 
 
 @dataclass(frozen=True)
@@ -76,17 +77,23 @@ class Spring:
 class Environment:
     mechanical: w.Model
     springs: tuple = ()
+    dissipation: dissipation.Parameters = dissipation.Parameters(air_density=0.)
+    bending: bending.Parameters = bending.Parameters()
 
     def __post_init__(self):
         if not isinstance(self.springs,tuple) or not all(isinstance(s,Spring) for s in self.springs):raise ValueError('Explicit spring collection')
+        if not isinstance(self.dissipation,dissipation.Parameters) or not isinstance(self.bending,bending.Parameters):raise ValueError('Explicit constitutive parameter types')
 
     def evaluate(self,q,v):
         force=np.zeros(self.mechanical.size);heat=0.;potential=0.
         for spring in self.springs:
             f,h,u=spring.evaluate(self.mechanical,q,v);force+=f;heat+=h;potential+=u
+        extra,air,strain=dissipation.evaluate(self.mechanical,q,v,self.dissipation);force+=extra;heat+=air+strain
+        extra,stored=bending.evaluate(self.mechanical,q,self.bending);force+=extra;potential+=stored
         return force,heat,potential
 
     def __call__(self,q,v):
         force,heat,_=self.evaluate(q,v);return force,heat
 
-    def potential(self,q):return self.evaluate(q,np.zeros(self.mechanical.size))[2]
+    def potential(self,q):
+        return sum(s.evaluate(self.mechanical,q,np.zeros(self.mechanical.size))[2] for s in self.springs)+bending.evaluate(self.mechanical,q,self.bending)[1]

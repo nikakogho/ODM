@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def sources():
-    paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'scripts').glob('body_*.py'))+[ROOT/'scripts/articulated_body.py',ROOT/'scripts/reduced_coulomb.py',ROOT/'scripts/variational_restart.py']+list((ROOT/'simulation/src/odm_sim').rglob('*.py'))
+    paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'scripts').glob('body_*.py'))+[ROOT/'scripts/articulated_body.py',ROOT/'scripts/reduced_coulomb.py',ROOT/'scripts/variational_restart.py',ROOT/'scripts/variational_dissipation.py',ROOT/'scripts/cable_bending.py']+list((ROOT/'simulation/src/odm_sim').rglob('*.py'))
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 

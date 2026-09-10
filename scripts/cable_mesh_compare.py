@@ -27,7 +27,8 @@ def compare(rows):
     if configs[0]!=configs[1] or counts[0]==counts[1]:raise ValueError('Only mesh count may differ in mechanical parameters')
     for key in ('controller_parameters','controller_period','receiver','adaptive_tolerances','adaptive','dt_scale'):
         if rows[0][key]!=rows[1][key]:raise ValueError('Matching controller, receiver and solver parameters required')
-    if rows[0]['environment']['springs']!=rows[1]['environment']['springs'] or rows[0]['model']['electrical']!=rows[1]['model']['electrical']:raise ValueError('Matching environment and electrical model required')
+    environments=[{k:v for k,v in row['environment'].items() if k!='mechanical'} for row in rows]
+    if environments[0]!=environments[1] or rows[0]['model']['electrical']!=rows[1]['model']['electrical']:raise ValueError('Matching environment and electrical model required')
     models=[w.Model(**{k:tuple(v) if isinstance(v,list) else v for k,v in r['model']['mechanical'].items()}) for r in rows]
     states=[r['final_state']['hybrid']['drive'] for r in rows]
     if abs(states[0]['time']-states[1]['time'])>1e-10:raise ValueError('Matching physical horizon required')

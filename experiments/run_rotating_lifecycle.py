@@ -12,12 +12,12 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 def sources():
-    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py'),Path('scripts/variational_dissipation.py'),Path('scripts/cable_bending.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=1.);p.add_argument('--dt-scale',type=float,default=1.);p.add_argument('--cells',type=int,default=2);p.add_argument('--adaptive',action='store_true');p.add_argument('--tolerance',type=float,default=1e-8);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=1.);p.add_argument('--dt-scale',type=float,default=1.);p.add_argument('--cells',type=int,default=2);p.add_argument('--adaptive',action='store_true');p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--strain-viscosity',type=float,default=0.);p.add_argument('--air-density',type=float,default=0.);p.add_argument('--bending-rigidity',type=float,default=0.);a=p.parse_args()
     if a.output.exists():p.error('Refusing overwrite')
     if not 0<a.duration<=4 or not 0<a.dt_scale<=1:p.error('Bounded inputs')
     a.output.mkdir(parents=True);manifest=sources();start=time.perf_counter()
@@ -27,7 +27,7 @@ def main():
     for x,y in ((-.15,.2),(.15,.2),(-.15,-.2),(.15,-.2)):
         springs.append(e.Spring(e.Point('upper',(x,y,0.)),e.Point('person',(x,y,0.)),rest,10000.,100.,'tension'))
     springs.extend((e.Spring(e.Point('upper'),e.Point('person'),.2,100000.,100.,'compression'),e.Spring(e.Point('world',m.mechanical.person_position),e.Point('person'),0.,10000.,100.),e.Spring(e.Point('upper',m.mechanical.outlet),e.Point('hook'),.6,1000.,0.,'compression')))
-    base=e.Environment(m.mechanical,tuple(springs));receiver=c.Receiver();state=c.State(h.State(d.initial(m,length=.3)))
+    base=e.Environment(m.mechanical,tuple(springs),e.dissipation.Parameters(air_density=a.air_density,strain_viscosity=a.strain_viscosity),e.bending.Parameters(a.bending_rigidity));receiver=c.Receiver();state=c.State(h.State(d.initial(m,length=.3)))
     params=controller.Parameters(approach_enabled=True);clock_params=supervisor.Parameters(params);clock=supervisor.State();control=clock.feedback;energy=c.accounted(m,base,receiver,state);frames=[];step=0;max_energy=0.;next_frame=0.
     def observe():
         q=np.array(state.hybrid.drive.q);v=np.array(state.hybrid.drive.v);_,_,_,points,_=w.kinematics(m.mechanical,q)

@@ -3,6 +3,7 @@
 No coefficient is measured. Zero-air/zero-viscosity remain exact baselines.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import numpy as np
 from experiments import variational_winding as w
 
@@ -20,10 +21,15 @@ class Parameters:
             if type(value) not in (int,float) or not np.isfinite(value) or value<0:raise ValueError('Nonnegative finite dissipation input')
 
 
+@lru_cache(maxsize=4)
+def quadrature_rule(order):return np.polynomial.legendre.leggauss(order)
+
+
 def evaluate(m,q,v,p,quadrature=4):
     if quadrature not in (2,4,8,16):raise ValueError('Explicit quadrature order required')
+    if p.air_density==0 and p.strain_viscosity==0:return np.zeros(m.size),0.,0.
     q=np.asarray(q);v=np.asarray(v);_,_,_,points,maps=w.kinematics(m,q);force=np.zeros(m.size);air_heat=0.;strain_heat=0.;h=q[6]/m.cells
-    nodes,weights=np.polynomial.legendre.leggauss(quadrature)
+    nodes,weights=quadrature_rule(quadrature) if p.air_density else ((),())
     for i in range(m.cells):
         edge=points[i+1]-points[i];length=np.linalg.norm(edge)
         if length<1e-14:continue

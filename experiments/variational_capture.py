@@ -42,7 +42,7 @@ def hook(model,state):
 
 def environment(base,receiver,state):
     if state.anchor is None or state.failed:return base
-    return e.Environment(base.mechanical,(*base.springs,e.Spring(e.Point('world',state.anchor),e.Point('hook'),0.,receiver.stiffness,receiver.damping)))
+    return replace(base,springs=(*base.springs,e.Spring(e.Point('world',state.anchor),e.Point('hook'),0.,receiver.stiffness,receiver.damping)))
 
 
 def load(model,receiver,state):
