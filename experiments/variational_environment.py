@@ -51,6 +51,9 @@ class Spring:
 
     def evaluate(self,m,q,v):
         a,ja=point(m,q,self.a);b,jb=point(m,q,self.b);delta=b-a;distance=float(np.linalg.norm(delta))
+        if self.rest==0 and self.mode=='both':
+            relative=(jb-ja)@v
+            return -(jb-ja).T@(self.stiffness*delta+self.damping*relative),float(self.damping*(relative@relative)),float(.5*self.stiffness*(delta@delta))
         if distance<1e-12:
             if self.rest or self.damping:raise ValueError('Coincident axial spring endpoints have undefined direction')
             return np.zeros(m.size),0.,0.
