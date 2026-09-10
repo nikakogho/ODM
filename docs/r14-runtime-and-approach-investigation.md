@@ -69,6 +69,28 @@ are explicitly the commands for the just-completed step.
 
 ## Still open
 
+## Pre-contact governor: short mesh check passed
+
+`work/r14-approach-governor-{16,32}-v1` both complete 0.6 s without a contact
+domain violation. The 16/32-cell results differ by 0.0000005995 s in capture
+time, 0.0000003120 m in payout, 0.00003838 m in hook position, and 0.5463 N in
+endpoint tension. Maximum energy discrepancies are 6.15e-7 and 2.08e-7 J.
+The frozen-limit comparison is retained in
+`work/r14-approach-governor-comparison-v1/mesh-short.json`.
+
+At 0.6 s the arrest brake has not yet released, so these are **not retrieval
+or hold passes**. The 16-cell continuation reaches 2 s with no domain exit and
+incremental energy discrepancy below 5.5e-8 J, but has not yet met the quiet
+hold gate. No physical ledger was reset at the continuation boundary.
+
+`scripts/resume_material_fixture.py` loads the exact source-bound checkpoint.
+Its energy reference is explicitly incremental, while every physical heat,
+work and electrical store is carried forward. `scripts/test_material_restart.py`
+separately passes serialized restart checks both before and after capture and
+aperture-miss events; these are stronger than copying an in-memory dataclass.
+
+## Still open after this substep
+
 Pre-contact governor results, time/mesh and distance-error checks; general
 spatial gravity/target geometry; finite receiver/keeper and mount behavior;
 rotating/articulated body and harness coupling; complete useful duty and
