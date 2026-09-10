@@ -21,7 +21,19 @@ The first mesh test mistakenly required strictly decreasing error even though
 the aligned parallel geometry was already exact to 4e-17 J. It now checks all
 mesh energies against the analytical value to 1e-12 J. No physical gate changed.
 
-Crucially, this component is NOT yet added to the moving-material energy ledger.
-Its potential depends on reference cell length, transported geometry and closest
-features. Adding only its nodal forces to the existing ALE solver would leave
-the transport terms incomplete. The earlier capture failure remains unresolved.
+The subsequent experimental ALE potential coupling is documented in
+`r11-contact-transport-derivation.md`. It includes reference-length and geometry
+transport terms rather than adding nodal forces alone. The earlier baseline
+capture failure remains unresolved until a continuous spatial campaign passes.
+
+A narrow crossing can fall between whole-segment Gauss nodes. The updated
+implementation splits quadrature at exact point-to-segment capsule support
+boundaries (including segment end caps) before integrating. Tests explicitly
+exercise a narrow crossing near the end of a metre-long segment.
+
+The compiled implementation initially hit unsupported NumPy `diff(axis=...)`
+and optional-tuple lowering. Equivalent explicit differences and typed nearest
+candidate variables repaired these compilation issues. No fast-math is used.
+Seeded contact force/energy/heat comparisons check it against the reference;
+the capsule-support geometry helper is shared, so that part is not an
+independent implementation oracle.

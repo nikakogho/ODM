@@ -76,3 +76,29 @@ class SelfContactTests(unittest.TestCase):
             a=p.copy();b=p.copy();a[i,1]+=1e-7;b[i,1]-=1e-7
             grad=(c.cable(m,a,v,1./6)['energy']-c.cable(m,b,v,1./6)['energy'])/2e-7
             self.assertAlmostEqual(grad,-row['force'][i,1],places=5)
+
+    def test_compiled_contact_matches_reference_seeded_geometries(self):
+        rng=np.random.default_rng(83)
+        for _ in range(30):
+            p=self.hairpin(6)+rng.normal(0.,.0001,(14,3));v=rng.normal(0.,.1,p.shape)
+            m=c.Model(order=4);a=c.cable(m,p,v,1./6);b=c.cable(m,p,v,1./6,compiled=True)
+            np.testing.assert_allclose(a['force'],b['force'],atol=1e-11,rtol=1e-11)
+            self.assertAlmostEqual(a['energy'],b['energy'],places=12);self.assertAlmostEqual(a['loss'],b['loss'],places=11)
+
+    def test_narrow_crossing_contact_is_not_missed_by_gauss_nodes(self):
+        # The crossing is near x=.01 on a metre-long segment, far from ordinary
+        # low-order whole-segment Gauss nodes. The capsule support must be split.
+        p=np.array(((0.,0.,0.),(1.,0.,0.),(.01,-.5,.004),(.01,.5,.004)))
+        v=np.zeros_like(p);energies=[]
+        for order in (2,4,8,16):
+            r=c.cable(c.Model(order=order,damping=0.),p,v,1.,compiled=True)
+            self.assertGreater(r['energy'],0.);energies.append(r['energy'])
+            np.testing.assert_allclose(r['force'].sum(axis=0),0.,atol=1e-12)
+        self.assertLess(abs(energies[-1]-energies[-2]),1e-7)
+
+    def test_compiled_separation_bound_matches_independent_geometry(self):
+        from simulation.src.odm_sim.r11_spatial_cable import segment_distance
+        rng=np.random.default_rng(921)
+        for _ in range(30):
+            p=rng.normal(0.,.01,(6,3));expected=min(.005,min(segment_distance(p[i],p[i+1],p[j],p[j+1]) for i in range(5) for j in range(i+2,5)))
+            self.assertAlmostEqual(c.minimum_distance_raw(p,.1,.005),expected,places=12)

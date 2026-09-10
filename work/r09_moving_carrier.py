@@ -9,6 +9,7 @@ import numpy as np
 from . import r09_closed_reel_independent as fixed
 from simulation.src.odm_sim import r10_planar_cable as cable
 from simulation.src.odm_sim.r14_transfer_1d import geometry
+from . import r09_transport as transport
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,7 @@ def evaluate(m,y,drive_force=0.,hook_force=(0.,0.,0.),body_force=(0.,0.,0.)):
     # evaluation; outer paid length remains the sole inventory coordinate.
     state=cable.State(0.,length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
     gravity=np.asarray(m.gravity);fh=np.asarray(hook_force)+m.hook_mass*gravity
-    row=cable.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),fh))
+    row=transport.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),fh),m.transport)
     acceleration=row['acceleration'].copy();position_rate=row['position_rate'];m0=m.density*h/2
     radius,j,rp=geometry(m.winding(),length);rotor_mass=j/radius**2
     carrier_mass=m.dry_carrier_mass+m.density*(m.total_length-length)

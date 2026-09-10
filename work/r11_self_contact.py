@@ -7,6 +7,7 @@ coincident centerlines have no unique normal and are rejected, not kicked apart.
 from dataclasses import dataclass
 from functools import lru_cache
 import numpy as np
+from numba import njit
 from simulation.src.odm_sim.stage12a2_energy_ports import finite
 
 
@@ -62,7 +63,7 @@ def pair(m,p,v,reference_lengths):
     return dict(force=force,energy=float(energy),loss=float(heat),samples=contacts)
 
 
-def cable(m,p,v,h):
+def cable(m,p,v,h,*,compiled=False):
     """Nearest nonlocal segment per quadrature point, avoiding mesh duplicates.
 
     Adjacent material within two diameters is excluded from self-contact. This
@@ -72,26 +73,99 @@ def cable(m,p,v,h):
     finite(h,'uniform reference cell length',positive=True)
     if p.ndim!=2 or p.shape[1]!=3 or p.shape!=v.shape or len(p)<3 or not np.all(np.isfinite(p)) or not np.all(np.isfinite(v)):
         raise ValueError('Finite spatial cable required')
-    edges=np.diff(p,axis=0);square=np.sum(edges*edges,axis=1)
+    points,weights=quadrature(m.order)
+    result=(cable_compiled if compiled else cable_raw)(p,v,h,m.diameter,m.stiffness,m.damping,points,weights)
+    return dict(force=result[0],energy=result[1],loss=result[2],pairs=result[3])
+
+
+@njit(cache=True)
+def capsule_bounds(start,direction,other,edge,radius):
+    """Exact parameter support of a segment inside another segment's capsule."""
+    square=np.dot(edge,edge);b0=np.dot(start-other,edge)/square;b1=np.dot(direction,edge)/square
+    cuts=[0.,1.]
+    if abs(b1)>1e-15:
+        for level in (0.,1.):
+            a=(level-b0)/b1
+            if 0.<a<1.:cuts.append(a)
+    cuts.sort();bounds=[]
+    for k in range(len(cuts)-1):
+        lo=cuts[k];hi=cuts[k+1];mid=(lo+hi)/2;b=b0+b1*mid
+        if b<=0.:offset=start-other;delta=direction
+        elif b>=1.:offset=start-other-edge;delta=direction
+        else:offset=start-other-b0*edge;delta=direction-b1*edge
+        aa=np.dot(delta,delta);bb=2*np.dot(offset,delta);cc=np.dot(offset,offset)-radius*radius
+        if aa<=1e-24:
+            if cc<0.:bounds.append(lo);bounds.append(hi)
+        else:
+            discriminant=bb*bb-4*aa*cc
+            if discriminant>0.:
+                root=np.sqrt(discriminant);left=max(lo,(-bb-root)/(2*aa));right=min(hi,(-bb+root)/(2*aa))
+                if right>left:bounds.append(left);bounds.append(right)
+    return bounds
+
+
+def cable_raw(p,v,h,diameter,stiffness,damping,points,weights):
+    edges=p[1:]-p[:-1];square=np.sum(edges*edges,axis=1)
     if np.any(square<=1e-24):raise ValueError('Collapsed contact segment')
     lower=np.minimum(p[:-1],p[1:]);upper=np.maximum(p[:-1],p[1:]);force=np.zeros_like(p)
-    energy=loss=0.;pairs=set();points,weights=quadrature(m.order)
+    energy=loss=0.;pairs=set()
     for i in range(len(p)-1):
-        for a,weight in zip(points,weights):
-            x=(1-a)*p[i]+a*p[i+1];best=None
+        bounds=[0.,1.]
+        for j in range(len(p)-1):
+            if abs(j-i)<=1 or (abs(j-i)-1)*h<2*diameter:continue
+            if np.any(lower[i]>upper[j]+diameter) or np.any(lower[j]>upper[i]+diameter):continue
+            for value in capsule_bounds(p[i],edges[i],p[j],edges[j],diameter):bounds.append(value)
+        if len(bounds)==2:continue
+        bounds.sort();sample_points=[];sample_weights=[]
+        for interval in range(len(bounds)-1):
+            lo=bounds[interval];hi=bounds[interval+1]
+            if hi-lo<=1e-14:continue
+            for index in range(len(points)):
+                sample_points.append(lo+(hi-lo)*points[index]);sample_weights.append((hi-lo)*weights[index])
+        for sample in range(len(sample_points)):
+            a=sample_points[sample];weight=sample_weights[sample]
+            x=(1-a)*p[i]+a*p[i+1];best_distance=diameter;best_j=-1;best_b=0.;best_offset=np.zeros(3)
             for j in range(len(p)-1):
-                if abs(j-i)<=1 or (abs(j-i)-1)*h<2*m.diameter:continue
-                if np.any(x<lower[j]-m.diameter) or np.any(x>upper[j]+m.diameter):continue
-                b=float(np.clip((x-p[j])@edges[j]/square[j],0.,1.))
+                if abs(j-i)<=1 or (abs(j-i)-1)*h<2*diameter:continue
+                if np.any(x<lower[j]-diameter) or np.any(x>upper[j]+diameter):continue
+                b=max(0.,min(1.,float((x-p[j])@edges[j]/square[j])))
                 offset=x-p[j]-b*edges[j];distance=float(np.linalg.norm(offset))
-                if distance<m.diameter and (best is None or distance<best[0]):best=(distance,j,b,offset)
-            if best is None:continue
-            distance,j,b,offset=best
+                if distance<best_distance:best_distance=distance;best_j=j;best_b=b;best_offset=offset
+            if best_j<0:continue
+            distance=best_distance;j=best_j;b=best_b;offset=best_offset
             if distance<=1e-12:raise ValueError('Coincident centerlines have undefined contact normal')
             normal=offset/distance;speed=(1-a)*v[i]+a*v[i+1]-(1-b)*v[j]-b*v[j+1]
-            vn=float(speed@normal);penetration=m.diameter-distance;spring=m.stiffness*penetration
-            load=max(0.,spring-m.damping*vn);measure=.5*h*weight;f=measure*load*normal
+            vn=float(speed@normal);penetration=diameter-distance;spring=stiffness*penetration
+            load=max(0.,spring-damping*vn);measure=.5*h*weight;f=measure*load*normal
             force[i]+=(1-a)*f;force[i+1]+=a*f;force[j]-=(1-b)*f;force[j+1]-=b*f
-            energy+=.5*measure*m.stiffness*penetration**2;loss+=measure*(load-spring)*(-vn)
-            pairs.add(tuple(sorted((i,j))))
-    return dict(force=force,energy=float(energy),loss=float(loss),pairs=len(pairs))
+            energy+=.5*measure*stiffness*penetration**2;loss+=measure*(load-spring)*(-vn)
+            pairs.add((min(i,j),max(i,j)))
+    return force,float(energy),float(loss),len(pairs)
+
+
+cable_compiled=njit(cache=True)(cable_raw)
+
+
+@njit(cache=True)
+def minimum_distance_raw(p,h,diameter):
+    chord=p[-1]-p[0];size=np.sqrt(np.dot(chord,chord))
+    if size>0.:
+        projection=p@chord/size
+        if np.all(projection[1:]-projection[:-1]>diameter+1e-12):return diameter
+    result=1e30;n=len(p)-1
+    for i in range(n):
+        for j in range(i+2,n):
+            if (j-i-1)*h<2*diameter:continue
+            u=p[i+1]-p[i];v=p[j+1]-p[j];w=p[i]-p[j]
+            aa=np.dot(u,u);bb=np.dot(u,v);cc=np.dot(v,v);dd=np.dot(u,w);ee=np.dot(v,w)
+            if min(aa,cc)<=1e-24:return 0.
+            det=aa*cc-bb*bb
+            if det>1e-14*aa*cc:
+                s=(bb*ee-cc*dd)/det;t=(aa*ee-bb*dd)/det
+                if 0.<=s<=1. and 0.<=t<=1.:
+                    d=w+s*u-t*v;result=min(result,np.sqrt(np.dot(d,d)))
+            for s in (0.,1.):
+                t=max(0.,min(1.,(ee+s*bb)/cc));d=w+s*u-t*v;result=min(result,np.sqrt(np.dot(d,d)))
+            for t in (0.,1.):
+                s=max(0.,min(1.,(t*bb-dd)/aa));d=w+s*u-t*v;result=min(result,np.sqrt(np.dot(d,d)))
+    return min(diameter,result)

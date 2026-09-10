@@ -9,9 +9,11 @@ from numba import njit
 
 def parameters(m):
     gravity=getattr(m,'gravity',(0.,0.,0.))
+    scheme=getattr(m,'transport','upwind')
+    if scheme not in ('upwind','centered','energy_centered'):raise ValueError('Unknown transport scheme')
     return np.array((m.cells,m.ea,m.density,m.hook_mass,m.hardware_inertia,m.total_length,
                      m.core_radius,m.diameter**2/(4*m.width*m.packing),m.viscosity,
-                     getattr(m,'dry_carrier_mass',160.),*gravity),dtype=float)
+                     getattr(m,'dry_carrier_mass',160.),*gravity,('upwind','centered','energy_centered').index(scheme)),dtype=float)
 
 
 @njit(cache=True)
@@ -25,6 +27,7 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
     g=(p[1]-p[0])/h;v[0]=y[3:6]+u*g
     force=np.zeros((n+1,3));masses=np.empty(n+1);weights=np.ones(n+1);weights[0]=weights[n]=.5
     energy=0.;loss=0.;peak=0.;momentum=np.zeros(3)
+    elastic_stress=np.empty((n,3));elastic_magnitude=np.empty(n)
     for k in range(n+1):
         masses[k]=rho*h*weights[k]
         for j in range(3):force[k,j]=masses[k]*a[10+j]
@@ -35,6 +38,7 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
         if distance<=1e-12:raise ValueError('Collapsed cable element')
         unit[k]=edges[k]/distance;gradient[k]=edges[k]/h
         strain=max(0.,distance/h-1.);elastic=ea*strain;rate=np.sum((v[k+1]-v[k])*unit[k])
+        elastic_stress[k]=elastic*unit[k];elastic_magnitude[k]=elastic
         tension=max(0.,elastic+a[8]*rate/h) if strain>0 else 0.
         for j in range(3):
             force[k,j]+=tension*unit[k,j];force[k+1,j]-=tension*unit[k,j]
@@ -45,14 +49,20 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
     for k in range(1,n+1):
         speed=(speeds[k-1]+speeds[k])/2
         donor=k if speed>=0 else k-1
-        for j in range(3):flow[k,j]=rho*speed*v[donor,j]
+        for j in range(3):flow[k,j]=rho*speed*((v[k-1,j]+v[k,j])/2 if a[13] else v[donor,j])
     acceleration=np.empty((n+1,3));position_rate=np.empty((n+1,3))
     for k in range(n+1):
         speed=speeds[k]
         index=0 if k==0 else n-1 if k==n else k if speed>=0 else k-1
         for j in range(3):
             acceleration[k,j]=(force[k,j]+(flow[k+1,j]-flow[k,j])-rho*u/n*weights[k]*v[k,j])/masses[k]
-            position_rate[k,j]=v[k,j]+speed*gradient[index,j]
+            local=(gradient[k-1,j]+gradient[k,j])/2 if a[13] and 0<k<n else gradient[index,j]
+            if a[13]==2 and 0<k<n:
+                denominator=elastic_magnitude[k-1]+elastic_magnitude[k]
+                if denominator>0.:
+                    total=elastic_stress[k-1,j]+elastic_stress[k,j]
+                    local=total/denominator+total/(2*ea)
+            position_rate[k,j]=v[k,j]+speed*local
     stored=a[5]-length;r=np.sqrt(a[6]**2+a[7]*stored);rp=-a[7]/(2*r)
     inertia=a[4]+rho*(a[6]**2*stored+.5*a[7]*stored**2);rotor_mass=inertia/r**2
     carrier_mass=a[9]+rho*stored;m0=masses[0]

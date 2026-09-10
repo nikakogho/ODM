@@ -1,7 +1,11 @@
 # Contact potential in the reduced ALE carrier model
 
-This is a proposed discrete potential coupling, not a repair that relabels
+This is an experimentally implemented discrete potential coupling, not a repair that relabels
 the existing ALE energy residual as heat.
+
+The additional power identity now passes independent directional derivatives
+for positive/negative/zero payout and for zero/nonzero normal damping. This
+does not remove the independently measured baseline transport discrepancy.
 
 At fixed active closest features/reference-neighborhood topology, the contact
 potential U is linear in reference cell length h=L/N. Its explicit partial
@@ -40,3 +44,6 @@ coupling, and separately retain the whole-world residual as a failing gate.
 The current local-neighborhood cutoff changes with h. Its topology may only
 change where affected contact energy is zero, or it needs a separate smooth/
 event-consistent formulation. Never ignore a nonzero potential jump there.
+The experiment currently rejects active contact when h <= two diameters,
+keeping accepted active-contact cases on the constant exclusion topology.
+This restriction is a model domain, not a final mesh-resolution strategy.

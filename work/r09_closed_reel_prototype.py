@@ -8,6 +8,7 @@ from functools import lru_cache
 import numpy as np
 from simulation.src.odm_sim import r10_planar_cable as cable
 from simulation.src.odm_sim import r14_transfer_1d as reel
+from . import r09_transport as transport
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class Model:
     diameter: float = .005
     packing: float = .8
     viscosity: float = 0.
+    transport: str = 'upwind'
 
     @lru_cache(maxsize=32)
     def cable(self):return cable.Model(dimension=3,cells=self.cells,ea=self.ea,rho=self.density,
@@ -49,7 +51,7 @@ def evaluate(m,y,drive_force=0.,hook_force=(0.,0.,0.)):
     # The outer state owns global inventory; subtracting total-(total-length)
     # here would give its mass/gradient a different rounded length.
     state=cable.State(0.,length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
-    row=cable.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),hook_force))
+    row=transport.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),hook_force),m.transport)
     acceleration=row['acceleration'].copy();position_rate=row['position_rate'].copy()
     r,j,rp=reel.geometry(m.winding(),length);mass=j/r**2;m0=m.density*h/2
     force0=m0*acceleration[0]

@@ -43,3 +43,13 @@ class EnvironmentTests(unittest.TestCase):
     def test_environment_callback_rejects_invalid_heat(self):
         m=self.model();s=world.drive.initial(m)
         with self.assertRaises(ValueError):world.drive.step(m,s,1e-5,environment=lambda t,y:((0.,0.,0.),(0.,0.,0.),-1.))
+
+    def test_aperture_miss_does_not_reset_flight(self):
+        m=self.model();e=world.Environment(receiver_x=.6);s=world.initial(e,m);y=np.asarray(s.drive.mechanical);n=m.mechanical.cells
+        y[6]=.59999;y[8:8+3*n].reshape(n,3)[:,0]=np.linspace(0.,.59999,n+1)[1:]
+        y[8:8+3*n].reshape(n,3)[:,1]=.1
+        y[8+3*n:8+6*n].reshape(n,3)[:,0]=1.
+        s=replace(s,drive=replace(s.drive,mechanical=tuple(map(float,y))))
+        end=world.step(e,m,s,2e-5,isolated=True)
+        self.assertTrue(end.missed);self.assertFalse(end.captured);self.assertIsNone(end.capture_point)
+        later=world.step(e,m,end,1e-5,isolated=True);self.assertTrue(later.missed)
