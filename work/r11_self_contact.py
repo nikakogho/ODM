@@ -107,6 +107,11 @@ def capsule_bounds(start,direction,other,edge,radius):
 def cable_raw(p,v,h,diameter,stiffness,damping,points,weights):
     edges=p[1:]-p[:-1];square=np.sum(edges*edges,axis=1)
     if np.any(square<=1e-24):raise ValueError('Collapsed contact segment')
+    chord=p[-1]-p[0];size=np.sqrt(np.dot(chord,chord))
+    if size>0.:
+        projection=p@chord/size
+        if np.all(projection[1:]-projection[:-1]>diameter+1e-12):
+            return np.zeros_like(p),0.,0.,0
     lower=np.minimum(p[:-1],p[1:]);upper=np.maximum(p[:-1],p[1:]);force=np.zeros_like(p)
     energy=loss=0.;pairs=set()
     for i in range(len(p)-1):

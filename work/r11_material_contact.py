@@ -19,6 +19,9 @@ def augment(m,c,y,d,row,*,compiled=False):
     gradients=np.diff(p,axis=0)/h;g=gradients[0]
     v=np.vstack((y[3:6]+u*g,y[8+3*n:8+6*n].reshape(-1,3)))
     total=contact.cable(c,p,v,float(h),compiled=compiled)
+    if total['pairs']==0:
+        row.update(contact_energy=0.,contact_heat_rate=0.,contact_reel_force=0.,contact_pairs=0)
+        return d,row
     if total['energy']>0. and h<=2*c.diameter:
         raise ValueError('Active contact below local-neighborhood validity bound')
     elastic=contact.cable(replace(c,damping=0.),p,v,float(h),compiled=compiled) if c.damping and total['energy']>0. else total

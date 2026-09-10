@@ -17,6 +17,17 @@ def parameters(m):
 
 
 @njit(cache=True)
+def mobility_raw(a,y):
+    n=int(a[0]);rho=a[2];length=y[6];h=length/n;g=(y[8:11]-y[:3])/h
+    stored=a[5]-length;r=np.sqrt(a[6]**2+a[7]*stored);rp=-a[7]/(2*r)
+    inertia=a[4]+rho*(a[6]**2*stored+.5*a[7]*stored**2);rotor_mass=inertia/r**2
+    body=a[9]+rho*stored;m0=rho*h*.5
+    effective=rotor_mass+m0*np.dot(g,g)-m0*m0*np.dot(g,g)/(body+m0)
+    response=np.zeros(4);response[3]=1/effective;response[:3]=-m0*g/(body+m0)*response[3]
+    return r,rp,response
+
+
+@njit(cache=True)
 def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
     n=int(a[0]);ea=a[1];rho=a[2];mh=a[3];length=y[6];u=y[7];h=length/n
     if not 0<length<a[5]:raise ValueError('Material inventory outside domain')

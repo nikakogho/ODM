@@ -8,6 +8,26 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 class ClosedMaterialDriveTests(unittest.TestCase):
     def model(self):return j.Model(j.mechanical.Model(),j.electrical.from_inputs(reference()))
 
+    def test_open_clutch_is_exact_identity(self):
+        m=self.model();y=np.asarray(j.initial(m).mechanical);r=j.mobility(m,y)['radius']
+        candidates=np.random.default_rng(394).uniform(-100,100,1000)
+        u=next(float(v) for v in candidates if r*(v/r)!=v)
+        y[7]=u
+        z,w,q,linked=j.clutch(m,y,17.123,0.,.001)
+        np.testing.assert_array_equal(z,y)
+        self.assertEqual((w,q,linked),(17.123,0.,False))
+
+    def test_direct_mobility_matches_full_material_in_seeded_geometries(self):
+        rng=np.random.default_rng(715)
+        for backend in ('reference','compiled'):
+            m=replace(self.model(),numerical_backend=backend)
+            for _ in range(30):
+                y=np.asarray(j.initial(m,length=float(rng.uniform(.2,20))).mechanical)
+                y[8:11]+=rng.normal(0,.03,3)
+                a=j.mobility(m,y);b=j.material(m,y)[1]
+                for key in ('radius','radius_derivative','response'):
+                    np.testing.assert_allclose(a[key],b[key],rtol=2e-14,atol=1e-14)
+
     def test_friction_impulse_preserves_linear_momentum_and_accounts_heat(self):
         m=self.model();s=j.initial(m,stretch=1.01,speed=.1);s=replace(s,gear_omega=-10.)
         e=j.accounted(m,s);p=j.mechanical.evaluate(m.mechanical,np.asarray(s.mechanical))[1]['momentum']
