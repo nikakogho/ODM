@@ -1,0 +1,5117 @@
+{
+  "passed": true,
+  "sources_unchanged": true,
+  "source_manifest": {
+    "repository": {
+      "scenarios\\anchor_a1_launch.json": "9d5e20196cf23fffce2f5718434bc45abca2ce63f526039cec9ec5b2821cd197",
+      "scenarios\\anchor_a2_trajectory.json": "0c263871606c1b7d001cf08df549a741a28d334467929ba076d07657df051dda",
+      "scenarios\\anchor_a3_contact_capture.json": "82e43d6246924f7d4aa94093d1f873c2cf08c726275f3a4fedd479cdb9ae01e8",
+      "scenarios\\anchor_a4_remote_faults.json": "79a415611d024845d569003e9559c1aa6300bafea296f49fc4fcb53727542daa",
+      "scenarios\\anchor_a5_dual_projectile_3d.json": "4055858fbfed93ed648dff70c09398229aa257fc55938e214ab5cf16e7129961",
+      "scenarios\\anchor_a5b_continuous_capture_proof_3d.json": "3250870aae9df80fb48ccb44ac74ee229844bd1c2aa834d3adb37088003c5401",
+      "scenarios\\e02_supported_reference.json": "e17032f0978f63e30dd6f6386e6d27e4449028302cb6cc696bf43c608a4d360e",
+      "scenarios\\e03_architecture.json": "a53f19f0291896c3b62156e7fb55a089fd870bde88068e91744bbf38ef2716d2",
+      "scenarios\\integration_i1_deployment_retraction.json": "7d1f9304ea6e34e0fe85092935de2dfe67486dc9ee2f388a9c5a68cc501bfe74",
+      "scenarios\\integration_i2_braced_hold_3d.json": "91430a3c8a972f5a09ea4d3279d9c2d87ff1e2c1c2fb99ee5fb7068bdff3bc8f",
+      "scenarios\\integration_i2_motion_geometry_3d.json": "8d6da388f3acc6a13241ed85f7332902ced83b0492ab07f7f1e0dbc99d2c1733",
+      "scenarios\\integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+      "scenarios\\integration_i2_supported_transition_3d.json": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+      "scenarios\\r13_support_off_baseline.json": "89120fd8611ee34471e77addfd53c7e5571fd7994d73eb5aa2182e4c36accf3a",
+      "scenarios\\r13_thermal_off_baseline.json": "b3d72302f0c47b71593775adf33e44ae6c0af67bc93ae0b94df0509795643e23",
+      "scenarios\\r30_winding_reference.json": "bf9ba3f203a4038bb7bfef9eb680d493c95ffd4e76ec4922a1ea87e179bf96f5",
+      "scenarios\\stage_01_toy_1d.json": "8dcbcae8d6735053afd5b959bd553e8bbcc3633d5f9193d159981bdb574aaec6",
+      "scenarios\\stage_02_ideal_winch.json": "9a05b45a30bb3a603132089bed83e97ca6bd6531d904efd81cdeb92aa8d55947",
+      "scenarios\\stage_03_electrical_1d.json": "bf80c60a4bed35db7a90c65b691b42f0dd140e674cc7ab220751b0c0d7fe633e",
+      "scenarios\\stage_04_parameterized_sizing.json": "3a714ad79c8f2134a736a4bb60a7bc6a71d7d11f0cae34623a33df557751460e",
+      "scenarios\\stage_04b_feasible_architecture.json": "7d633bb420b739a6af860244f5a8e46daab8e250dfc4c65f74a3e00128f93683",
+      "scenarios\\stage_04c_traction_dynamics.json": "d8eb6a474c577a11be94834d2de5d8b045ff0b95222e379c912fc0be2765e3ad",
+      "scenarios\\stage_05_controller_thermal.json": "2e60f82e6ed8521ef3242d37ab392d76051aefe8f01d4d107d8aa9aa7ef9298c",
+      "scenarios\\stage_06_two_cable_2d.json": "5a9176763c1e713902c2005b48133a29f7a1f888e4c2fe691ea7e17c3a2cfe5c",
+      "scenarios\\stage_07_articulated_body_2d.json": "4be30c180fed3bb9590ee116a285043fc6dde085da12a204a81a480a334a8713",
+      "scenarios\\stage_08a_multibody_3d.json": "185c87d7cc1f64523ecd652bbc2f09813e2ab5b8fdd29e8dbf277397a559e261",
+      "scenarios\\stage_08b_coupled_dual_winch_3d.json": "69755a38705d180fef512b03eaa65e1503b0714fc137c0eb4af6ca53e8030950",
+      "scenarios\\stage_09a_harness_geometry_3d.json": "bed2cff3889b78e322dd92c95e8a652069eaff69c290c2f68d8bc4d306dcd30b",
+      "scenarios\\stage_09b0_strap_contact_benchmarks.json": "63078de602d8eeb3c4589aa26f0bba12ae2cf0748d9c5e10ed4917c34f2e5c58",
+      "scenarios\\stage_09b1_routed_static_harness_3d.json": "79d8e633801208c498e91b2b54a7c8970cf12115146bb06b19fa9e5dd26a2990",
+      "scenarios\\stage_09b2_static_yoke_hardware_3d.json": "2306a09530040b2d93adab1fa4c7e1e20f66c690c478741dd1df950701925965",
+      "scenarios\\stage_09b3_changed_geometry_motion_3d.json": "672b6c4dbab30ad50c080d501142a7de0ab051e3019cd670ba82869c5bae2e5f",
+      "scenarios\\stage_10a_flexible_cable_benchmarks.json": "c65440eee0332cc89e295eecc0fb41f5c604aa6b36786b8abaae5852eda50638",
+      "scenarios\\stage_10b_guides_terminations_capstan_storage.json": "876ae19a2cdb7b7f5622972263179a27aede46e7385dd49c131d00f8937d861a",
+      "scenarios\\stage_11a_environment_structure_contacts.json": "51078a17fa037c6d3ecf6b60c5dade0de50e0a1d5b8ab375a1fae0499aaeef62",
+      "scenarios\\stage_11b_sensing_fault_supervision.json": "b564f4d9459a9c1d7fdb4e0ceb12c7307ffa3f4d5a8ef04a88bc91b483084b19",
+      "scenarios\\stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2",
+      "scenarios\\stage_12a2_energy_ports.json": "09a3371380d4063f67b81cc930c13802972e6bf8fac339349b7442f7ff9424ca",
+      "scenarios\\stage_a6_detailed_attachment_uncertainty.json": "0f895345849d9c8119cb96398cf4f17ffc1a8f50110308d4f6ff80548e0ab830",
+      "scripts\\analyze_r13e_energy_roundoff.py": "fc515d3f584d7b407f93552506148ef1c003db5e3405470b38ea0ceabcd0e9fb",
+      "scripts\\audit_e02_inputs.py": "a144536a75f813eca020ff7ec2d8c7cf3463ecc8e1a21cf981bcb75ccfa5c328",
+      "scripts\\audit_e_series.py": "dd750f1d6e58bfd9eb908e3b35cdccd2c11b3f35ef4eb5e2eb45d5fbd7e13e8f",
+      "scripts\\audit_r1303_radau_campaign.py": "dd0889b1451550f187d8f86d4e3d0b5545023887be224e074de9ecc8d0108932",
+      "scripts\\audit_r13_monolithic_campaign.py": "37e1902d3074e9b07de9f21e2aa306cf2a4fea7ac453bdf9c899774edf12e86e",
+      "scripts\\audit_r13_radau_campaign.py": "d5c7890b8a9dbd00ead78fc0be3a8c82b9bf1ce63f99d911b309307fcfe9daf1",
+      "scripts\\audit_r13_rotor_campaign.py": "e1aeeeaf999eac639654944d4f3cfdab43ac619b35cd23b1edf387f72a509854",
+      "scripts\\audit_r14_transfer.py": "dd75506aebcccef13b5fa8b1e426b3fc6503774921ee947cc5abd103cd00cd93",
+      "scripts\\audit_stage_10_11_artifacts.py": "5d7cddbe0f1d73c4294d9c8ad26e1f4bc90d752af5a9864e1d4ccd1e5eee1a87",
+      "scripts\\benchmark_r13_radau_assembly.py": "df764b9d6af4208d5870366bb87ccb6dd2b7dc727118227a5be58b35f8d41e0b",
+      "scripts\\benchmark_r13d_arc_cache_candidate.py": "7841fb66f0fb9526f97b90d20286f634956cb11fb5a9a39f9d3456f612beda00",
+      "scripts\\benchmark_r13d_compiled_chain.py": "199580d5eba997479efaf489cce4c9b514dd89525a8091d5000839a94e582c28",
+      "scripts\\benchmark_r13d_compiled_hermite.py": "6e8a1320b036118cc8906791220fabf3ed933b949f7b97c5372b75ede9b89f0e",
+      "scripts\\benchmark_r13d_contact_assembly_candidate.py": "2bca57d9e04173b85020fde878b221527274e3f038f0ac6d8603136dcf0853c6",
+      "scripts\\benchmark_r13d_contracted_inertia.py": "addca1a71cb2383b440d6b1fd624fdafdd4a1bc38ec35c6b3c2731cb08d43db1",
+      "scripts\\benchmark_r13d_integrals.py": "91a29c415372b760e2b66e7b9d98a50b92e643eafa7702f3512a1c98b1c5b39e",
+      "scripts\\capture_r13_friction_witness.py": "ed6467c6884fbade42ba37ee388d8a04c0cccfa5ab629431eea9a6552d84f4d0",
+      "scripts\\capture_r13d_thermal_off_baseline.py": "f8df134747db74ba5cd8e9b946a74b2b3f432b59ad418aafe1a5907988d77f09",
+      "scripts\\capture_r13e_support_off_baseline.py": "7a357933050a6b653993c21eeecb1dd3305aeef5770f43aa7676bcfac21cb87e",
+      "scripts\\check_r13_clutch_retention_screen.py": "ea278a20febbb3ea9cafc47fa66b04e5e93d7dcc49af19aedd3c9257899b219a",
+      "scripts\\check_r13_contact_partition.py": "8ff4fbdb45db0b6cb318f3581a75fe6e0ec22e43666cb28cb45b2fa8e01aa520",
+      "scripts\\check_r13_exact_report_replay.py": "3a12d0599cc63f09c4a6b9201424381451077ecb8ccfe674ec83ccbd34773158",
+      "scripts\\check_r13_implicit_reference.py": "2168dff1ee2ffa8659f3e973efa456b66cab6d3c0ca7da76c0bb7bb274c13646",
+      "scripts\\check_r13_linear_contact_response.py": "fbd306a51306410e9e6bdc9a6fe48c753a97f9d5f968d4deaa9a8db37dd49609",
+      "scripts\\check_r13_moving_contact_ports.py": "65f233be9894ba896fd77a97bbbe33e4584b221de473a71a926caed3186eaad8",
+      "scripts\\check_r13_moving_friction_impulse.py": "4bb659308f52ca4b0be803790c84c182ad50a10b899bdf772a6d59a76d685542",
+      "scripts\\check_r13_penalty_jacobian.py": "0cc655dab8c7862029be3b0350c6f09694f83294f79a1dd6ac90d4ed5b486089",
+      "scripts\\check_r13_rotating_contact_reference.py": "466e8641fe0f93b618920618e69940860dca32595abfd766b8bf5fa766c3b2ae",
+      "scripts\\check_r13_rotating_force_only.py": "03404fdf4837e74a13609caffbde50b55efc7378696ea07a65c910131a4366e4",
+      "scripts\\check_r13_rotating_implicit_derivatives.py": "28462fbd0dc352eb3c8a5a997f17c4d57cbbd587376b3c7b353ae6c3175fe40d",
+      "scripts\\check_r13_rotating_implicit_step.py": "2fff2a1785ae6ddf73127f2bbdd7f3d528bc5cff84be0ec784f719d69ebc3153",
+      "scripts\\check_r13_six_turn_qualification.py": "554d732dc8453421e27137cde9dfb0ca619a036d2e9909658d8f8f10ac726b6d",
+      "scripts\\check_r13_sparse_rotor_oracle.py": "0f1930ee30e70a35adffa2068e33af8672ca2aabfd156991f0265089a8f4a148",
+      "scripts\\check_r13_translating_carrier.py": "043d2a0492c10670eb08f818dcd543a9ea3aa4b71f2d26701715c2c1ee58183b",
+      "scripts\\check_r13_transverse_string_reference.py": "70cb94b8042d98ad1bfb620a97b2fbf57720e2d439ec0a23bc33068ce973730e",
+      "scripts\\check_r30_winding_inputs.py": "46cb26effc3316350fce4b804e70d2469773a5cf8397b8dd9d02c76ec60130dc",
+      "scripts\\check_stage12a3_cross_solver.py": "8c899266cceb972b4b2681f410059bdbf437eb80c788de951de305995e7ad693",
+      "scripts\\check_stage12a3_passive_guide.py": "67edd825773636a2a177b1db7112a04bd993b41ee72949c1e6a9097c14f3a839",
+      "scripts\\check_stage12a3_reduced_limit.py": "79c6ac6add2d068893a9ae8727d1d5202871b3dd1e880923e86ef8ff06ab1f20",
+      "scripts\\check_stage12a3_storage_flux.py": "8c8e0e01b2aa2051e74d040646e01c1330bcbafeb62c74d3188f0269a4da0f30",
+      "scripts\\check_supported_environment.py": "ca8803982d0c88647f202463aeff07542037800438d9349abdda14788a82432e",
+      "scripts\\combine_r1303_fixtures.py": "aeecc0132d17ee4dadfb525c0588ecee566c9f09431f24d62c6b94b4a25b8c80",
+      "scripts\\diagnose_anchor_a5b_control.py": "47839c67553dc84fbc15ee6c46b114bc1af02c849af24ec5f9e49f391c3ce010",
+      "scripts\\diagnose_r1301_direction.py": "d6c86db0a12bc1786efbc2c646390ff0925c372c6b1422813e061f4d63cf04e0",
+      "scripts\\diagnose_r1303_iteration.py": "453bf0a4006bda6eed78429259267658fc04aa12e1ccd595e1b24b14b27d9511",
+      "scripts\\diagnose_stage12a_energy_boundary.py": "959a56be8407f04349edf8a93c8b3058c172e080d875496852b0df10b637736b",
+      "scripts\\extract_stage12a2_ports.py": "05e0ebe4ebe7dfeee470cf70ded85bd5c819333786ed96e827fc0bf91d397c67",
+      "scripts\\extract_stage12a_supported_kernel.py": "2e568d0f85ee971f7818517cde43d93d344d5673d603971b475b35b1b4396340",
+      "scripts\\finalize_r13d_articulated_hybrid.py": "d5ae0529fe5a1db34cde29a70373eb93f48b004206cc1cbb75ef3d61da12be02",
+      "scripts\\finalize_r13d_world_orientation.py": "8994e439c25f748c2d9d62a0d32377b1d68783b4e54ad4100280422a2966c515",
+      "scripts\\inspect_measurement_campaign.py": "717da40d3bf61e550f987153c5f056c6696014479fac725886fb1bc9e93481b9",
+      "scripts\\inspect_measurement_records.py": "5f3ca4f9076049e65f814bdb1df2575294cc46ea144397d0edd1c4faf4814904",
+      "scripts\\inspect_r13_contact_prefix.py": "b098c6144e505c694847e9b823ea5bd5e13424cc9e92f31de73076751985867e",
+      "scripts\\plot_r08.py": "ecb773c01cd91f5d9a3982fbab03840a1b24ff94b5c51089147e0d7fbce22f8f",
+      "scripts\\plot_r09.py": "6e048876f507f9eb4d3b6014cfffe7c4ac0a87282335528c2252870eaeb403bf",
+      "scripts\\plot_r10.py": "306288ee8c6844e9f766a0f44998117cc2c176b44f5d19e2c7a834e30db8c7a5",
+      "scripts\\plot_r11.py": "01af91480a429eef966a5d9d2a41e7357885af5c64f68d6accc12d7b0e5e19fd",
+      "scripts\\plot_r12.py": "6c266185671ad458bd6afbc3163b49e31ead32ef0faad73588d506a764574676",
+      "scripts\\plot_r1304_elastic_reference.py": "e466ffad608e2596dbc5c6723019e2cec32ba2a0de25a3eafa789aa8e31ba7a6",
+      "scripts\\plot_r13_clutch_reference.py": "983e507aedbeac6fc94073a168770feb7cf1e3c1f8ef550dfb33ec0d2dc7af24",
+      "scripts\\plot_r13_contact_partition.py": "a7b5e28996036d7f4ed0caf634924fee418ed1e9dd79e868de06a4dd19cf94e1",
+      "scripts\\plot_r13_contact_solver_limits.py": "4fe74990cead6eac449d12a8cc32932f09e97c0742118adc1af37eef5b9d615d",
+      "scripts\\plot_r13_monolithic_comparison.py": "331bad7a95f949072e46562b451509a5f90dfc4f363e85ea10de21311226d96e",
+      "scripts\\plot_r13_refined_leads.py": "93d3794e6a8b5855713021fe04a7a8290b5a16038ec6797c5906452544b73a92",
+      "scripts\\plot_r13a.py": "a9e7f9254fa8e5d6c9c9db51a327b2a6150de79458ca1e56dc7bb0ffc214caa1",
+      "scripts\\plot_r13d_articulated_hybrid.py": "3f119e83845d6d654a879ee70ba660be0a7f0bb0605b6cc2d2d1105c82bc5d3f",
+      "scripts\\plot_r13d_capstan_helix.py": "83843933ae010580c91039af14713fc466348b889ca17f384f167fb3ba1787c8",
+      "scripts\\plot_r13d_compiled_events.py": "030b46cacf335f0ab479312e6065387f452ade8c4030296bd130788bb335508d",
+      "scripts\\plot_r13d_distributed_evolution.py": "4ec7416bb56fb47bffd4b0b3b9cbf71706e07c8e937fe4ba9dc107cc9b72ac1f",
+      "scripts\\plot_r13d_dry_links.py": "c6dde6259b4e9ae521ebe63706358b1586151c9b60a7f27f1dea5735b8a6d01d",
+      "scripts\\plot_r13d_finite_inventory.py": "638d13c6e0b20ab336579ce4260124583b2e0f68c23bddfaedddb7834e8a477b",
+      "scripts\\plot_r13d_hybrid.py": "34a93175c20150a82e0637f61cfb4df71c41b933afc4859d445bf0ca51b0e67e",
+      "scripts\\plot_r13d_material_limiter.py": "e23b1d96e5e3be0cfa605196d376b7850048767f33b82aa58c4f3c9e0705cfa0",
+      "scripts\\plot_r13d_material_thermal.py": "7d7c35a706015d13e2198e6e9bffdc29ac7e67ee15b5d57dea15c03e8456fd89",
+      "scripts\\plot_r13d_powered_material.py": "08495f7afaf4336d618cec789ed8e0789bd38bfee06f3b7f28aeaf66417993f2",
+      "scripts\\plot_r13d_stiff_support.py": "126fceab015c948b941d35bed34c9ee2eae1f7192c4690ac7c976da319a513a1",
+      "scripts\\plot_r13d_storage.py": "82ed0f7ea4282fc0c32cc85568b7c9eaa5f4096832c9659c25e90770b0e012c7",
+      "scripts\\plot_r13d_switched_material.py": "fd0483e306fed211f691aa67aeb3ee7346aed1e4e323bd1c8e75cf92618421bb",
+      "scripts\\plot_r13d_traction.py": "8dbdc5c2b246988121122ae6a5286aea0b4a329a991b89e580e6765cd61c6cde",
+      "scripts\\plot_r13d_world_orientation.py": "243ad218d640673b215758f809dacffa190f5c16054035baf06d93d708bf4da5",
+      "scripts\\plot_r14_transfer.py": "fa1e33174c62db4f0a8e1b054a90d754e7dedc9be24c83912f4a90f1ea9add2c",
+      "scripts\\plot_r14_winding.py": "8705b1a7c34b9743a0418fb9c56b8e7db8beaf71f93a15ad2c971d17537e075c",
+      "scripts\\prepare_r13_tail_load_fixture.py": "e5d34613c7648af6a050db73a6c686d7a64639cc910d12c120d8e7fd00655835",
+      "scripts\\probe_r10_energy.py": "ab7aa483e75dc3ee1e405aa96bbf77ea9e98064d9136b8594b7a39d93ca4eaa8",
+      "scripts\\probe_r1304_elastic_reference.py": "d051c35b9d2b6d7a2a4253180c4114a1853addfa1b34eb51b9f0ee1467f63844",
+      "scripts\\probe_r1304_reference.py": "6dcfac6a203dcf48435e5ccf54cf9d7f7213885c9a7c91900398045d135957a3",
+      "scripts\\probe_r13_clutch_soft_engagement.py": "447e823eb7e5ad6f6d1588c7228154f798dc20010cc461dc5099a1a9150fb772",
+      "scripts\\probe_r13_compiled_contact_engine.py": "11b3b72ae7327709ca2388b7499f2eecfe22bdb538c62b3fc8fd48d630a619f1",
+      "scripts\\probe_r13_contact_solver_cost.py": "5f2732c72f630617ba3186a529835df49ba78e3e4c1e87eb796da004b20e6dcf",
+      "scripts\\probe_r13_discrete_low_mode.py": "6fbaf05d76b7fb1556a4b810c6ed97764be31fc215c184d9d23d1044a37f3508",
+      "scripts\\probe_r13_equilibrated_capstan.py": "8ce8591f235c0dec03b4a9f898924582a2f39e59a479e97ff312a87251a91cd4",
+      "scripts\\probe_r13_failed_step.py": "a7b084ff3c5e40c3169e41213ecbc3c82775629c1f12ec8cd50ef9b2712a449b",
+      "scripts\\probe_r13_fixed_material_capstan.py": "a7d1cf85fec81dd9914947ce2e73580ca1efdb1b7b5c2db8f91c821f644b3593",
+      "scripts\\probe_r13_fixed_material_contact.py": "2eaeb28bcf7c70215eab6c4145a1c4c06ba69932d7b69d975146743755e4ce25",
+      "scripts\\probe_r13_fixed_material_holding.py": "0208353f20141e1570e709cf1fe4c72da5ca7963b5898f61a40723ed64fc26bb",
+      "scripts\\probe_r13_fixed_material_spatial.py": "1b2b41f02b58b875c5ba58f7b6338e847f550cb2f3f1a049b775bfd3b87033a9",
+      "scripts\\probe_r13_friction_oracle.py": "467214064b9de56fa4bce0abcc9aae9948964f5a23973b6f8f59c4a12f43238a",
+      "scripts\\probe_r13_hold.py": "a67652484d8511222cfd4e7284d90a676de4d36a31846c5995e1e466d7d2b7b6",
+      "scripts\\probe_r13_implicit_penalty.py": "627fc532be3fc8e24ceb942cfba06602b3c49508aec67145cd915b8afa70485d",
+      "scripts\\probe_r13_monolithic_coulomb.py": "8e14754c7f8c6f307e185a0ef436051bc9259378e3d711df2996ede362abc5f4",
+      "scripts\\probe_r13_native_capstan.py": "a470e18d8d5c6d67a5c4f04b8296ad931aeba6ceb86bf7037ae4ebd4307a0b4f",
+      "scripts\\probe_r13_native_discrete.py": "2b587abb87a09380ce01b364d157c86d213500887de3b4d5a53040eff7f94394",
+      "scripts\\probe_r13_penalty_capstan.py": "1af5669af8708f45c88fcea0e090fbf25f665be305604b5f9e4b20583d0cf4d5",
+      "scripts\\probe_r13_positive_clutch.py": "9c63fe54bdd7c461d710911ae454a54fcf21c92e04a91d95d52308878c0bcc99",
+      "scripts\\probe_r13_radau_rotor.py": "b79c1fa7017ab638c64371ee01314da9c06e283a826270c1c8196ed0279e086b",
+      "scripts\\probe_r13_six_turn_rotor.py": "91a957d24da1bbfd4777a52d1094863dbcf2b1fbcb3ed6d25811dbbe03d227ab",
+      "scripts\\probe_r13_smooth_contact_response.py": "d710bc254d88a411f4b7d7b3ef46459a1b60ac0a279ca1b210c94194708a13a3",
+      "scripts\\probe_r13_stop.py": "2f0502796e78099f677adfaad847d07b7512ad640b0050b007ef26227f79759d",
+      "scripts\\probe_r13d_stiff_integrators.py": "8d965cc5d662eddf583e0586ced60341230cb8dc04e5ce4306ff4f1a84f206a0",
+      "scripts\\probe_r13d_stiff_supported.py": "db313a172a2b7dff2a85179e8688704d92b156b1fa6e36714026fa06cc21e939",
+      "scripts\\profile_r13_implicit_kernel.py": "2965d1c135f83a9fa3ba5b5249bbb9153016f70fdebc18a93c20628de9860b82",
+      "scripts\\r1303_cable_field_audit.py": "4e7d369b34fed7aeaf29ead985bc86ee2ce20d212446904202f27304e9e10fd7",
+      "scripts\\r1303_resolution_scales.py": "5b8d1de2cd2472a9c0b7d4e12597dd6767433e1602b38d34b123329ebe258ac7",
+      "scripts\\r1303_select_window.py": "f96b7b8ca89c3ff8ad257ff6fdde202dbea810fc528557b390e0585140ef0b08",
+      "scripts\\r1304_exact_dry_rotor.py": "160185e65cde3b561e7719b94f60d54d2a1d12d428dbf7f0a716abfca2b8c1ed",
+      "scripts\\r1304_linear_chain_reference.py": "8db3d551c281fb01cc849b3f53b1a584a47d8ba24f32fc31ac9d7674cb40162f",
+      "scripts\\r1304_radau_pair.py": "f1cde8c2a158cdf1969d16995f57dc889bb500f1530573563bef96a5c8b13f5e",
+      "scripts\\r13_bordered_radau.py": "342f03b8728b6f0092e5e422da7b9706f05118311ba756b2c28409b9faff9f9a",
+      "scripts\\r13_clutch_adaptive_reference.py": "0288b916f1aed3039133c58ade238f571c77b4c3a8eb826890c4f4cc1781367f",
+      "scripts\\r13_continuous_rotor_contact.py": "1ff816b2a87e32240cdf01de5f33b1d7d16afcab943e129f5c0a8ae0b684c731",
+      "scripts\\r13_discrete_gradient_contact.py": "0363f1cabf3ca64b283295709291a0ef7e7c9bdfea565a36347eb2b93600e2b1",
+      "scripts\\r13_discrete_gradient_step.py": "8317f0c503889b75fe8868933e71b36b4646dfc9c4d4ebb297d22f29d752118f",
+      "scripts\\r13_equilibrated_load.py": "92eaf040052883d487426e92ced436d46ead3c9abdc8c31d5d2e607b4fdf9fb5",
+      "scripts\\r13_full_newton_radau.py": "be9e587d9311f66603191a1bd06452b0c1c84500b52f00da2b7f925d8b39fe42",
+      "scripts\\r13_incremental_discrete_gradient.py": "b08bd67a412a83fd9a2803bc5c91045f77615f19245fffb059a36fd46afd714d",
+      "scripts\\r13_monolithic_coulomb.py": "11862df767ed04c59506ca4c698a55a14700054945aefc279385296fb98e064f",
+      "scripts\\r13_monolithic_jacobian.py": "6d411afdfe1eee280b367d555129d6271f14734e08c8613dfa6515d6e07c8be4",
+      "scripts\\r13_penalty_jacobian_probe.py": "7b582422c800aba91670a5817e1816b05c1b0f893e5ea2010ddd4e8f24d1bd17",
+      "scripts\\r13_proximal_rotor_step.py": "0f09c3019830b71f8d580b091b89f590f7a1e1686772703adc44dd80b68a30bc",
+      "scripts\\r13_radau_rotor.py": "1148655f1164eeddea2b5a1f9f1d1b52021fb8af78cb225047e5af06c1d5a34c",
+      "scripts\\r13_radau_sparse.py": "560c2940eb081de704df8751a409859a48b39c1bbef1948e1c916c5cbab90ee3",
+      "scripts\\r13_rotating_contact_reference.py": "01520a31113ff26d21423b835a9bccfc7c84a3b241fb7b5b2d32aa86763e4832",
+      "scripts\\r13_rotating_implicit_forces.py": "1cb56b139b729093b660d10b9e3d458d0d36f12642b6ff1d419fda6274f604f0",
+      "scripts\\r13_rotating_implicit_step.py": "3e07bf87d9950a88e56659a840b1d70d4a3bc5d429d24eadd2d023f5e4fd4f06",
+      "scripts\\r13_rotating_implicit_values.py": "8e194eaa1760c4872b4263695cff798bedf2223ebfdc0e0501242dbbf312bdad",
+      "scripts\\r13_semismooth_friction.py": "96de29c5ff6130eafe4c8bf52d1c314ed953e2e6553080a2b697e429daacf9e4",
+      "scripts\\r13_sparse_rotor_oracle.py": "5566a02ace358ee8983d338d881889dfd338576e1e608e28b543a80743822381",
+      "scripts\\r13_translating_carrier.py": "37d58ef18e6da0f4dfe46e23cf79df28b4ed78a9383ab4f301715e160a0c8ee2",
+      "scripts\\r13_translating_carrier_step.py": "727ce82294bb44a79d8b37dfc899ac556a4fbceb13a789f90238fc42ecb55ee5",
+      "scripts\\r13_translating_jacobian.py": "67a5b4b911bdbd3fdc55d0b849b9426e7ad643457cdd6682a048addcef73a3a8",
+      "scripts\\record_r13_development_engine.py": "137b9f952b8ac36fe3e173500f8fc702b02637199e356b09eb66641c2b8f3370",
+      "scripts\\refine_r13d_hybrid_events.py": "cf5b5f35dd1fe36fad7a9e4499a4cd5bae5b7b65b18d23713211c3e26b14c293",
+      "scripts\\render_stage12a3_ale.py": "14507c07d27e9ebc5e3dc7bec4414e3d4954ebf9f396a86b93f3faffc0834e8b",
+      "scripts\\render_stage12a3_dynamic_benchmark.py": "dc6ee4d77cb2fa1689e62199b6c9d598581b7cc414e734f0d8dafa1e6fe3dedb",
+      "scripts\\render_stage12a3_guide.py": "23c1b716b108803cea361a613b22407f7740dd06ea29e2f44ae181ce41e98fbb",
+      "scripts\\render_stage12a3_joined.py": "106ea7aee871aecdb523f6a8ce1fd381b266fae114ac9069e2ed6bdfa709ed0d",
+      "scripts\\render_stage12a3_transport.py": "8b75f0c1835cab7ab69fd5e04c0b7ec393cba492197c9e08cf035fc4e3ab5131",
+      "scripts\\render_stage_10_11_report.py": "e547662b8fa7e8d92faf52df881fa605ba02c0048d0778f2c664833264782cf8",
+      "scripts\\render_stage_12a1_report.py": "8267ff9ddb64f10edf67b59d54978bd343c9aba1d15320d84d6b3c8380b8cda7",
+      "scripts\\render_stage_12a2_report.py": "6fd074058849716821a4239cc3398f8b2b0da5f0ec9ea6bb702fbd2a87bd3614",
+      "scripts\\run_anchor_a1.py": "6087730364e2372f6b6eeb2b702a581c727b85157face94e94f19aef16cc23ee",
+      "scripts\\run_anchor_a2.py": "3e1f9563e2c66ca2a66e7fb8982b07090d4336a66f22b08116693f0adc176256",
+      "scripts\\run_anchor_a3.py": "20d5eeaa2c9e83fef11821b6469a25eb7dafe058bb0ac3a91145b282c2c88fe7",
+      "scripts\\run_anchor_a4.py": "1d5e5be11469849ed12a497bf1b2a094b783decd8ec0e485887fd318b615e66e",
+      "scripts\\run_anchor_a5.py": "ce3476253ddf4423d7d9f256794df72dcde7c915d6b5de81bfa879db2d09050d",
+      "scripts\\run_anchor_a5b.py": "b89ce9a30a96a7f61432738611e0941192d8d63876deb1688b829220ef4d4b92",
+      "scripts\\run_e01_reduced_baseline.py": "1776b85b8f895b5e04c998f6c167674f8cfb866e71beed5dcb62e125ab74fd9c",
+      "scripts\\run_e02_engineering_inputs.py": "a03f54be9149eaa92868eabc78349e13b58f36a70dbdbe47c6f1ab9004c564a9",
+      "scripts\\run_e03_architecture.py": "0cb07e5b31a9c927d3781ee4bb31814bd8e6bab2cb65d67501e0563f32245943",
+      "scripts\\run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+      "scripts\\run_focused_checkpoint.py": "546d10d361709bb22ae252f6ca5a52eeeb63daf99f1bdc9ba4a821f5b27e7e5f",
+      "scripts\\run_integration_i1.py": "ab0c6a29419b42e741df2e1774c71dab465941d86bf2a2c0d90926375310a16b",
+      "scripts\\run_integration_i2.py": "310c035e8518aa43172ca4b81172b81e5f16dd8177db36a4810363c3f27d6c59",
+      "scripts\\run_integration_i2_geometry.py": "b2ac75efe9bef33745cac7f3ab93a1c07d36d4ef3a1194330e53b3b1ba70c118",
+      "scripts\\run_integration_i2_supported_ascent.py": "9eb41b5f0b55d36ce02a7e16362a4cd5e3cfc58b7aea45b065f0aa128c6613f1",
+      "scripts\\run_integration_i2_supported_transition.py": "b3293a8e09e39512cca1ca5254419ed5e9b189a12bc2b347737421f8f46f99bd",
+      "scripts\\run_parallel_regression.py": "48e62b335e8e667ed473a056fa5d623c51c88877013a16f5f97000535ec59d02",
+      "scripts\\run_r01.py": "217b9347f6788f6c22221c60ac1c46e7e054a7c4eb6e16d50a85903f8411a615",
+      "scripts\\run_r02.py": "4491a0036ffd58023114d792af071e70a80a5fa109949788b0d56b2e0c14befa",
+      "scripts\\run_r03.py": "c4e398ae89d9a62eff366472458d7e86fb045cfe5ba9093c15e49581655879f8",
+      "scripts\\run_r04.py": "b3a5e4a5833474a0bbadab184b36b0b715443f4867f33034d8770ea234ac0223",
+      "scripts\\run_r05.py": "19b3df00bd117db4f0fa7f270a5ef205e0bb2cb2a2a50936826f6b7ceac96f22",
+      "scripts\\run_r05_routing.py": "c0d152b5d2151e30e2879fbefbd868e21bb9a6fd049d5cfd40a478467136ab82",
+      "scripts\\run_r06.py": "e0a6c9083459d471e5e10024873b45d27710eed522a89898df058ba6f8e9c2e9",
+      "scripts\\run_r07.py": "52a720651ae33d16d80249280259c6b4ba46e60d3a9784d5b053fc1bed061aec",
+      "scripts\\run_r08.py": "ae9cc64c5de06a200c0153a1bcc50127e68ecaa66670c01429514d1b177fd5dc",
+      "scripts\\run_r08_geared_campaign.py": "f40550fee054f7bb395ccda4236539fb4bdb099e21a2edf4febe64e79547b938",
+      "scripts\\run_r09.py": "f8aa86fa3767db7457f28d19b3bc2da56370844aed670e434042d471abc0dc6f",
+      "scripts\\run_r10.py": "69c5fb8002c7bc7cce583b7ec6c6d18bad0a8dba58af61051fcebca4e26496c0",
+      "scripts\\run_r11.py": "9060e9cffd17aa971d41ee1e96c49217a407384b999973ea830ec62f3c4dec2e",
+      "scripts\\run_r12.py": "b144af461c1874a2902add31350ac5d4bc60cfaf623746bd186a4322dcb8b025",
+      "scripts\\run_r13_trip.py": "6029ceee22dd355937e17adbf4c05aaa28124e17c210e06d4af23dd228f9dfdd",
+      "scripts\\run_r13a.py": "7e7e8ad50030d243ecdd8dd6e72d07089f5b95ea4c5425481bbdfa447dfc1ca9",
+      "scripts\\run_r13b.py": "9a0bd1ab2822d57664d33c5c0109c56ba46e34392194db0d86f2f08dff54736b",
+      "scripts\\run_r13c.py": "1f898f42c3485189c05fedc08353a077415f4e79f431535548a9358327db87e4",
+      "scripts\\run_r13d_adaptive_comparison.py": "e9094f02fdad4160c5976b624dd1bf09749cf0de73550d9f106c2de6994d3a8b",
+      "scripts\\run_r13d_arc.py": "3b2456807364867c0f653b801cd475cde467c982fdc158cb5ea80f7b371b4395",
+      "scripts\\run_r13d_articulated_hybrid.py": "c02f8f0e978e15d7e11794b80d410fbe3dca52a6d6cdf1487ce923dc31b33c6d",
+      "scripts\\run_r13d_common_assembly.py": "753f86ee459cf28b99bf90da8d3c1e0d95fb05327731d981807d10341061548a",
+      "scripts\\run_r13d_compiled_events.py": "427b16cc0489e8cbd37243961330560c67a00f9a5d7f3d877921767d31761951",
+      "scripts\\run_r13d_distributed_evolution.py": "02de6bf3f9957dd43d17da5c6c34996cb37e073e7c7967d8671724fec908cfbf",
+      "scripts\\run_r13d_dry_links.py": "ef8d9a0dc69d037229de47cdf11d96458f197ae705d774d46dc6ea6188b588dd",
+      "scripts\\run_r13d_finite_inventory.py": "04834074bd8fb5965c21c0bfc84ab2e60caef28174b1893ca019d9cd136ad570",
+      "scripts\\run_r13d_hybrid.py": "4cffe723e737007c30812994cd960541a83793c1fb2cbc6f8cad6301b519ce0f",
+      "scripts\\run_r13d_inventory_contact.py": "b5488c870041b6310afd6f3824eb979b3b31fb3ac183656fbd1eb78f64d14544",
+      "scripts\\run_r13d_material_limiter.py": "25d650d8786c1475954f289b210b00d444f06eb7c8b2895cf16701c2e18c6395",
+      "scripts\\run_r13d_material_thermal.py": "8af56bd8aaf17ab959998404077b31018e2d34299925cf3ea87b1d3f190d04a2",
+      "scripts\\run_r13d_powered_material.py": "fcfdf5fe6acc0e66e491aaccb22d30df7c72cc138f9b586826dd14787190fe58",
+      "scripts\\run_r13d_preflight.py": "1f88474d8b70d3003b2631108a1c9814bd7ec5d90f04a3f9dee49646c8e38979",
+      "scripts\\run_r13d_spatial.py": "17303ccc032eee86ccff76e92c621c4f835cb537987f364f6338c095ad56b08d",
+      "scripts\\run_r13d_storage.py": "b7317eb77c6feac567482ffa4aae01c0f971dab514234320b4924624a276294e",
+      "scripts\\run_r13d_switched_material.py": "c029aa53d10a7f14d7dfa313830e0dbee68eff334c5907f732394b22237fdc7a",
+      "scripts\\run_r13d_traction.py": "1f1be0ffc4617ce1c6e2f8127d46d349b7a7e0eb8c3441698b0e202c9dcaea84",
+      "scripts\\run_r13d_world_orientation.py": "5fe003cb9e9952498c4337b1ca0bd5ec0206c7591645bf5b1da43a5f6f7b4cc8",
+      "scripts\\run_r13e_compensated_events.py": "c0abf39135071b0bb394e0b6751080f5e21e68ae5c10f75fe171c2e2a3ef111c",
+      "scripts\\run_r13e_mount_offset.py": "3480519a64993e5feda403f4ba048c53f2948eb0962f1cc0b2def5b35ab53857",
+      "scripts\\run_r13e_support_boundary.py": "cc54518c1a8814259b4a3ae33c16d9f400a6496bf6a8bbb63cbbd16af34464c1",
+      "scripts\\run_r14_brake_campaign.py": "71cac76ebf1707325edf6be4c352b1c7cce3a6a1479f5be6efcdae0e90883986",
+      "scripts\\run_r14_electrical_campaign.py": "590c0d6002b8f9a8f32336abb22b7fe69882be974914b8870b8603ec35a41b93",
+      "scripts\\run_r14_transfer_1d.py": "bc710873866193238254e7d2f52f786fc05665d43afe233893b469800124955c",
+      "scripts\\run_r14_transfer_failures.py": "a2c6836d1b7d1c25c0f1a71e97f4cd77e377065f52341667a4df0a4de8282b88",
+      "scripts\\run_r14_winding_campaign.py": "b4cbf762a2e8bb7de0423d671d96348e20e5435a334da8eb7aeed4a3db2d8db3",
+      "scripts\\run_r24_campaign.py": "cfb2679ec40dc6c1fb5260a99ded1955ebae18834e2d658147ad5c3cf2581d0b",
+      "scripts\\run_regression.py": "ef1ae185ab4436de810f4d27f725f3908641dee2d13d5ff72eb1b407fb9db534",
+      "scripts\\run_stage12a3_ale.py": "1de9b60d2ce319be46406a0e1c7e3a83768add95ce87c8568644e46bad1afffc",
+      "scripts\\run_stage12a3_dynamic_benchmark.py": "e2de5feb9c6a979ce139302b5e4e729efaa9fdf66cd7cdc09a01f7cfa3b0baf6",
+      "scripts\\run_stage12a3_endpoint_preflight.py": "0dc70cebad5f5271fe86d82808cd603e28104eaa1621bd6cbca3845924cbb205",
+      "scripts\\run_stage12a3_guide.py": "0a3004d5bdda3ba0f352129d61419bbb5554d7eeba7d94ad0947791d88542e1f",
+      "scripts\\run_stage12a3_joined.py": "5a47197af57cb787c38326f4ec9d69d949ed75927a779d5d1ff9f0fbaee79903",
+      "scripts\\run_stage12a3_storage.py": "3d9bc44450591ccbbace80b07be8e57eb1d771171529bf4469015e8a8c36588d",
+      "scripts\\run_stage12a3_transport.py": "c6289532266af7b3493cd210d747d0503420a3cf7e30ddb1b334292a229cf1c4",
+      "scripts\\run_stage_01.py": "1592e7af329b286b7a8792dfee01f1ca48b50fce07d7d4651f0947ea13c5adb6",
+      "scripts\\run_stage_02.py": "46aa334bc3c3209df775c87739973ff870fcffd98e2db36dd49d8d2e9443dc0f",
+      "scripts\\run_stage_03.py": "f427cc588e64135d680421604304723b21a2eec19c977dd5de75e9775208f868",
+      "scripts\\run_stage_04_architecture.py": "7e0c1c4851045c11bc254a942827a57760dfc80a3a67517c5bcda330531136a2",
+      "scripts\\run_stage_04_dynamics.py": "b0d7a7efb77cf38e8d4a44c9fcac8a447d4383a8729a5f60fe39ccffc882d721",
+      "scripts\\run_stage_04_sizing.py": "a42a97c9352ed216606155c3649eb1113f848eae304a30673c781905cce39c82",
+      "scripts\\run_stage_05.py": "ebefe6b795507ffef85c7fad306e5fdf7a6ef4ef006428663b6111c142ca2501",
+      "scripts\\run_stage_06.py": "40a42ad17dbed5a30e5a968110d24e717b3fec0f20630959fdc4b22c8c23d85c",
+      "scripts\\run_stage_07.py": "85e047db3eaebee184466f8a2443e50d9c355e1f404e2d9be7fd721ce07314a2",
+      "scripts\\run_stage_08a.py": "d6cff3795fdcec6886378f981536ecb0d4319984909721f7dba4e6a24c5d6b57",
+      "scripts\\run_stage_08b.py": "e28183ee9aa495ba4f3edf2c5e01379ac01adc2abd10ec8846f63b5dd4410b38",
+      "scripts\\run_stage_09a.py": "10ea0e3597afa74aed641f25f77e9b99a6ff855842f0a051b91f7946d4e19e0f",
+      "scripts\\run_stage_09b0.py": "015ddb669253d98d0ae294b7cae79f0aca1499cb39ef3fa2ad9ac8735c32c022",
+      "scripts\\run_stage_09b1.py": "7fa6f36875ef1a7f6dda3cc463db92882c0faae1419f117aead232c0c15ea6b7",
+      "scripts\\run_stage_09b2.py": "1e18c9854d16eabed345f27bf243718ecdf6e14c9d5bbd5ab8e81e9627b5013f",
+      "scripts\\run_stage_09b3.py": "ae6411b3fb3932a4947d175b6c9e4f90eda0529e5f3e46929ee6b5cf437726f3",
+      "scripts\\run_stage_10a.py": "4854e81603604ad8b3a2e61c974062111b571cacb823b7904c9e2a8116709c84",
+      "scripts\\run_stage_10b.py": "b95344803f113e359bd88d9dca14ac8ce8a5cca8c1bd63dac92ce4e4a4a65112",
+      "scripts\\run_stage_11a.py": "3e066f493462c5b995695839594bbd57b2bd7cfb8205bcc9c8ce8d9d90cccf5e",
+      "scripts\\run_stage_11b.py": "e1d09e798065d0da020939f047ad0f47bc1f80f50a829024f40216ae4e7260c0",
+      "scripts\\run_stage_12a1.py": "3cd7996126b48447a2284c96136904b1e7641779d57155dd56756a46e4aaf58c",
+      "scripts\\run_stage_12a2.py": "8288f4e7e10aa415bc6900aa90ea6df61d92578677c7a99ec3cc6e0e9c60281a",
+      "scripts\\run_stage_a6.py": "96cba611822346849ad29e481ed8822a5f32b59a592ca6fd2b7c92f5c111c8d3",
+      "scripts\\stress_r13d_spatial.py": "b5930ef1369db0efed2bf7bb2011a77a1d3c8fda0b3e9f990537fa58cd1adf8f",
+      "src\\odm_sim\\__init__.py": "bf8a159a5e88dad5ededbaaebfd458861bbe4c628506a28691f6baccf3e79100",
+      "src\\odm_sim\\anchor_a1_launch.py": "b7ea13bdce54efa0f843c615342e7be9684615ca71dee13ad81971592a67955b",
+      "src\\odm_sim\\anchor_a2_trajectory.py": "106926656a72762830cda726a746d202d8a2db1d9a476e74d03ea01265887b39",
+      "src\\odm_sim\\anchor_a3_contact.py": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+      "src\\odm_sim\\anchor_a4_control.py": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+      "src\\odm_sim\\anchor_a5_dual_projectile_3d.py": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+      "src\\odm_sim\\anchor_a5b_continuous_capture_3d.py": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+      "src\\odm_sim\\cable_component.py": "1bdf318cfd394549a3f6ebeb7c5637f7d87a7589d8deddfcf4b41e311192d082",
+      "src\\odm_sim\\e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+      "src\\odm_sim\\e03_architecture.py": "4fc8def76c6b7e0b54b9cbe329eacec8a6598616aca89d264a8ab925171f2a32",
+      "src\\odm_sim\\e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+      "src\\odm_sim\\integration_i1.py": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+      "src\\odm_sim\\integration_i2_braced_hold_3d.py": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+      "src\\odm_sim\\integration_i2_motion_geometry_3d.py": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869",
+      "src\\odm_sim\\integration_i2_supported_ascent_3d.py": "46dcb52660d9800f3ca4b9d75032778a8dee5bf53b5823c7475b56ea9f7804c3",
+      "src\\odm_sim\\integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+      "src\\odm_sim\\measurement_record.py": "f71ca8d572ac80f1baf4e31098e581760f5617948fb041c4f1e59eb7b0c77d17",
+      "src\\odm_sim\\r01_passive_world.py": "cc6a4694124f906d17be52be4c4761e5cd5ae5a3943ceedb567a7b6be3473c74",
+      "src\\odm_sim\\r02_finite_guide.py": "05f50ba463612dc0bf7e4729f02c11ee1d64591170d99c368e632bd03141bef0",
+      "src\\odm_sim\\r03_friction.py": "789a84912f08e58fcc20e3518fb01c120dbbd7293862faf28e7d9406ca92fb7f",
+      "src\\odm_sim\\r04_termination.py": "f70996093e7984fa07df76d87c53dc155c98909f0a9bad2547cc2cc1f0b441d1",
+      "src\\odm_sim\\r05_reel.py": "3433470a61ec2f9bcd41d000b603eb3ae97cdbf367f0cc6e0ce9764e49e2fe35",
+      "src\\odm_sim\\r05_routing.py": "88a811ca38531257a0643acbb5c486c5947f5f547511d959ce3218ec9ac41c36",
+      "src\\odm_sim\\r06_drive.py": "2e0cd13050480de3073ed7255b32e4339801ee0d94be10058be27065c4d42af1",
+      "src\\odm_sim\\r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+      "src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+      "src\\odm_sim\\r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+      "src\\odm_sim\\r09_slack_cable.py": "d775b526538f39b7fa7c16bed11616e583dcc1aff336a9be79e5396eea80ab12",
+      "src\\odm_sim\\r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146",
+      "src\\odm_sim\\r11_spatial_cable.py": "d713fd9cfac811ba3a158c30fa15b90b9d1324c168994fce2da1ce1098006121",
+      "src\\odm_sim\\r11_torsion.py": "3cb16d187b3841c680fa4c9d7f520545fb107c0ed2dde023fa34bd2ec45a9cd4",
+      "src\\odm_sim\\r12_contact_events.py": "36a716ea0e31bd791a8bc013084d08dc14d6f51611e15982e9371a2dbcbc2201",
+      "src\\odm_sim\\r12_linear_block.py": "0a943f45d7bcd545eefc0bfb7b5cc58509a4985843b3ca2d57d455fdd1f0454c",
+      "src\\odm_sim\\r12_subcycling.py": "d73fa14ddb2adda72a939196ca65f4213c294ed8b4a2cf60b30746364ff99d16",
+      "src\\odm_sim\\r13_adaptive_trial.py": "62af8a2dd4c34df603ffdc3d6a4fefef86fc8cce37bcdb0eb89581b12f64cc32",
+      "src\\odm_sim\\r13_ale_lagrange.py": "e0032dfda8f371aee7964e9934a80092e04710e352a1bfc9752016c1d743edca",
+      "src\\odm_sim\\r13_arc_material.py": "3b7597f8d079c9e65ae1ae60328d6e17494172ce1c00d9108a44e469e66dd817",
+      "src\\odm_sim\\r13_articulated_hybrid.py": "802e267bf87b8be3ebe58792454dd3648ee5d502b46893f60beb4cc6dd9361a7",
+      "src\\odm_sim\\r13_articulated_material.py": "720feb442276f9c14281953e10326384ae7b39e27f33c95a66edf329f7ff96ed",
+      "src\\odm_sim\\r13_body_cable.py": "6aa437c6573e67660b8b0332cc0b1251a255f38ab37913bfce851bb8a1a32163",
+      "src\\odm_sim\\r13_capstan_helix.py": "1e231086f352f60c3f56ecce6730f94612153751b84dfc91dfe3db428c119f53",
+      "src\\odm_sim\\r13_common_assembly.py": "24ce5b35348017e56ca0cd8d5e49e45bc1e0387c2c8fda43ad028fd4a0aa4b1f",
+      "src\\odm_sim\\r13_compiled_hermite.py": "7f920e1ab0dab7c233fd575e9d63697a83a53925d5068c99f1a9a04ca26d5367",
+      "src\\odm_sim\\r13_contact_mobility.py": "e4b9ae8a79751a15dfe32fb909a4a4a911766438b629bd8c159b56731e211380",
+      "src\\odm_sim\\r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab",
+      "src\\odm_sim\\r13_coulomb_traction.py": "57bbbed33996f3de521cc6ef1a9a1548e4ea69113fcd1d355c5ce7f24bd02b35",
+      "src\\odm_sim\\r13_drive_world.py": "e1552ee8b0a0140d7e15de7f8a6c18ea5344b6f340d679d7814b7c18590ceb89",
+      "src\\odm_sim\\r13_electrical_port.py": "06a95061f585e8bfea1e6e3da7580ca4272d2490a1d37bab8302a0c606e25265",
+      "src\\odm_sim\\r13_finite_inventory.py": "a88d169364301272eb107e97305fdb34eff2244413a13eb4e7166fb5d4977324",
+      "src\\odm_sim\\r13_fixed_material_engine.py": "c24abccc5ebbd2eac6dddea1f8fb3bff767408522a5d49cfbc2601a7a7e2e7f4",
+      "src\\odm_sim\\r13_hermite_span.py": "87319af44c02fa7ef1231b00cfe9a7653ff0927ebba210412c4a9400a523873b",
+      "src\\odm_sim\\r13_hybrid_restart.py": "84d1f397f2a48386d93b1ee7c2699bc1e1576cd284434a05b632bf465d43a7e1",
+      "src\\odm_sim\\r13_hybrid_traction.py": "10f86ce23cf7dfdcb8fb09306d99e8496e9d670c35018bfb5b764eca538742bd",
+      "src\\odm_sim\\r13_inventory_contact.py": "e1650dc4e55d6999db080fec4c0e7128f6dd306b525b07e5fea0ed454525f572",
+      "src\\odm_sim\\r13_inventory_impact.py": "f6a5c0112e1443f5065b41cd6d911969a088941bd7ce20f4911fe64ee58d1a31",
+      "src\\odm_sim\\r13_inventory_limits.py": "b235cbe477dba1ebf2f6e3a7f6b3cd033e7421e5f3d6fe595ac2f06e7bc32d8c",
+      "src\\odm_sim\\r13_penalty_contact.py": "d7e3a279ba48f48184f049eb66253a3b44b2423e631e4cf8bd98f95a4ab916fa",
+      "src\\odm_sim\\r13_positive_clutch_reference.py": "590959ec6b6f4d990c24000cd16a730b571be9e1a3747fd9255c0cabfe751f32",
+      "src\\odm_sim\\r13_power_topology.py": "c28e62c22c5e6daa661b88ee1cb044cef2f6d4d364e864280a69872d439981a4",
+      "src\\odm_sim\\r13_powered_material.py": "136f46fdbd2a828b8551cb1dc620925328e609cf6ba148c93662f84a9301aa26",
+      "src\\odm_sim\\r13_reference_solver.py": "aa2ac4aee6813c34da15c80cd9f117fd9eb8edeb358966d7a5809ab738f3bb69",
+      "src\\odm_sim\\r13_reporting.py": "bf50920a43ced4f6a0f779390611bada9d17b48bf0007c7a6a16038d1f867bd0",
+      "src\\odm_sim\\r13_rotor_carrier.py": "e1a7100e01effed08b5369e167a77de224e8d344f1626c260b66ca03a2427152",
+      "src\\odm_sim\\r13_sliding_traction.py": "f3e1f28ab4ec6e96ae42d41a22fe01a235b1fd580e3b659ee35caa51397658a3",
+      "src\\odm_sim\\r13_spatial_ale.py": "a7cd12aa517af84eb789c194b0ebb131c59bf5d06873f106daaad6ee0865c21f",
+      "src\\odm_sim\\r13_static_traction.py": "01ea912e7fbba93b89e41f2848a3907c6fccd38d910372d99c68e44fbb89f2c1",
+      "src\\odm_sim\\r13_storage_chain.py": "df5b773bd6ef9ebc844bcad45648cb28a8f48003a359c55af0a2ab4bffb9cdd5",
+      "src\\odm_sim\\r13_support_boundary.py": "00881960c214e92081bcc18c27fed6f5a163f21cfdea13081e0f47c86cdeb4cd",
+      "src\\odm_sim\\r13_switched_material.py": "0fc44c93cec20f50b2aedca9d5b66e918e660475f2e05685e9b07daca542b8f1",
+      "src\\odm_sim\\r13_taut_quadrature.py": "c690dc3af60632981d69e738bdeaaaed67115d56e01080eb32cfed3558a2d316",
+      "src\\odm_sim\\r13_world_hybrid.py": "651a99aeb473023625fdbdf623500192fcb21ea3bdb82c7971cd70dac4b8d15b",
+      "src\\odm_sim\\r13_world_orientation.py": "4b21c5397f461f64a105bcf28d54f1b78e75d65f3db5e51205bd5d255ae6e590",
+      "src\\odm_sim\\r13_wound_geometry.py": "7af81cfca3f5a4562cea81c326090e8bdfe5a7eefdc6de3091bb3982f5603e0b",
+      "src\\odm_sim\\r14_electrical_transfer.py": "d53239f38f6b865dd9cf953e535371a521782ca8df7a123a6c7fb1717fc5e160",
+      "src\\odm_sim\\r14_transfer_1d.py": "da94be3795d28c953a9e34961622cfe4fccdb45368bbcfcbd67b56c4fe8d01fd",
+      "src\\odm_sim\\r24_control.py": "af441fa3531291c07338742ff38feb43b6d5b6ed5a29391cea23e3a88a205624",
+      "src\\odm_sim\\r30_winding_inputs.py": "6eafb5756e67b73ed5948b47a07e5775ffa7ae5ab150ccd4513c4b5481878ac7",
+      "src\\odm_sim\\r33_analysis.py": "a195ecf089bb6f5af317def7294b0ce59068c2ce5efd3cca0f896de1b68d16d0",
+      "src\\odm_sim\\r38_explorer.py": "570c93511b72f29479ea295b7d4bf19d6920a5fbd223a1080c46a1c9566e6a65",
+      "src\\odm_sim\\stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+      "src\\odm_sim\\stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+      "src\\odm_sim\\stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7",
+      "src\\odm_sim\\stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+      "src\\odm_sim\\stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb",
+      "src\\odm_sim\\stage04_architecture.py": "30596ad6a3b11998b18a9d6a6416d2dfaef596ce599a5312d1c01511b9d70deb",
+      "src\\odm_sim\\stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+      "src\\odm_sim\\stage04_sizing.py": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+      "src\\odm_sim\\stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+      "src\\odm_sim\\stage06_two_cable_2d.py": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+      "src\\odm_sim\\stage07_articulated_body_2d.py": "63ccfd2e5c5215a12055f555fa1ea9fddd07501727d5a766c7397a91ec43de2b",
+      "src\\odm_sim\\stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+      "src\\odm_sim\\stage08b_coupled_dual_winch_3d.py": "b12064555c982247780d21d8cf00a4008780119a5d89ea44c50cf59ab13cd943",
+      "src\\odm_sim\\stage09a_harness_geometry_3d.py": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105",
+      "src\\odm_sim\\stage09b0_strap_contact_benchmarks.py": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+      "src\\odm_sim\\stage09b1_routed_static_harness_3d.py": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+      "src\\odm_sim\\stage09b2_static_yoke_hardware_3d.py": "750d14443dacc24f348dbdba1e16364c52463d4d64f0cc77d4b7bf616c2a4154",
+      "src\\odm_sim\\stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+      "src\\odm_sim\\stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+      "src\\odm_sim\\stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+      "src\\odm_sim\\stage11a_environment_structure_contacts.py": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+      "src\\odm_sim\\stage11b_sensing_fault_supervision.py": "5b8ffd3798b253783cff47b0ae633ba166f2d203332a423deab0d88d40d7c010",
+      "src\\odm_sim\\stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+      "src\\odm_sim\\stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+      "src\\odm_sim\\stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+      "src\\odm_sim\\stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+      "src\\odm_sim\\stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+      "src\\odm_sim\\stage12a3_guide_boundary.py": "48af554d0a44c6f28712f07b0f13a87b8fc5f25fcf3c520c1e7f5095d48ab7ce",
+      "src\\odm_sim\\stage12a3_joined_cable.py": "9271156fa181899408c16ea0dc14276935964914746ae1f91e8199ae92b93cfa",
+      "src\\odm_sim\\stage12a3_storage.py": "646f83ad28bc7689a9570c804919b25631dbe093b63962f3bb9d76ca84d61ade",
+      "src\\odm_sim\\stage12a3_transport.py": "7b82bc26ad2c21c5ef4f7a2c6ce77e0bfbc079b339c4c11a0ea71d718eccd3a2",
+      "src\\odm_sim\\stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+      "src\\odm_sim\\stage12a_supported_kernel.py": "b24f955c0001dbdbbedd32c9dd266b8264413abf50b1352c8156deba1dbb1b77",
+      "src\\odm_sim\\stage_a6_detailed_attachment_uncertainty.py": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+      "src\\odm_sim\\svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44",
+      "tests\\r13_stiff_fixture.py": "66270ab4f5c5ed2e4b25f1c35c01fdde93468584c1f3bb818a583a79a163d836",
+      "tests\\test_anchor_a1_launch.py": "ba83d33b7b92689332fd5979fbbbfcd90865f92dc057ca565997bc81ac64005e",
+      "tests\\test_anchor_a2_trajectory.py": "d4f731d22de17245b128656c2d346e558ef16677226cb224e96491593319ec5b",
+      "tests\\test_anchor_a3_contact.py": "9f229bc781eccbe62f8e16cc45d03878d2efa6e49c4e7b9c2c6ee93592d96e65",
+      "tests\\test_anchor_a4_control.py": "360eb7b990c2b7b985140339fb897620b2e8c0f0c5c646467b8682b12781d1c6",
+      "tests\\test_anchor_a5_dual_projectile_3d.py": "ed4233749b44a09a4823a8899c4976d68ca53faecdb7d3a5120543073a91e13b",
+      "tests\\test_anchor_a5b_continuous_capture_3d.py": "6bf913e5372c8214d52d53c7c46f9d1dc843b21de2ab6e34948fb14a5484b6eb",
+      "tests\\test_audit_r13_monolithic_campaign.py": "f4fc97eb1f2bcea77edc8063fd6ee7a2c54f219f7c3616bb88c045496aa7a6df",
+      "tests\\test_cable_component.py": "4d9a312f4aea65da868aa45c5dbb9bc8f78dae41e875bce5744d39b902eec329",
+      "tests\\test_e01_reduced_baseline.py": "a9244453ccf5499534c047da29ff7b1b0f65debab820981c587b57f4b6dd383b",
+      "tests\\test_e02_acceptance.py": "83bf2b45a7786481384b35beb61ac6c579f645bc9215e3fee1724c2d16617fca",
+      "tests\\test_e02_engineering_inputs.py": "915b9008213dc4f3461b9e5ed003d1c208b02b4814884a99b895e085d05d4e05",
+      "tests\\test_e03_architecture.py": "f44306b2424613c327bb6de02761e600dbd51f10e36962372919f7261b851f83",
+      "tests\\test_e04_split_drive.py": "b2bbb683ec588895e77bce91c6ce251f524537d884482e55702ff12b2981d5e6",
+      "tests\\test_e_series_audit.py": "21317ebfc889b94e83839216c34eec6c2855a6b1e04b7cb77a1a8dce8ab1fb9b",
+      "tests\\test_focused_checkpoint_runner.py": "78f44a407362782733c555a208315985a3dc6e89348a0686d192cbdfbb68ed13",
+      "tests\\test_integration_i1.py": "859c33a0610053e4ba7d5ffd1dd8cff7cd0928025d46594be87e11df3f904c50",
+      "tests\\test_integration_i2_braced_hold_3d.py": "ce4c720e878cbdb3498f6c9311fa7c36367a1db2953fb4d7cb28b40ccf06c9a7",
+      "tests\\test_integration_i2_motion_geometry_3d.py": "c59b6f2023bce1fc312302f7325857f7a0fb607a7c852aa1235d6fb916532152",
+      "tests\\test_integration_i2_supported_ascent_3d.py": "2e6ddb333c201397185b832b009250b18604a4b9b6160674b332bad8ebb3f532",
+      "tests\\test_integration_i2_supported_transition_3d.py": "4d7d521bb94544bbb1daf0003d6baf6fe211a87c1ed91674ac6dfe62eaceee11",
+      "tests\\test_measurement_campaign.py": "221048d6d6adb8b1a846c299c50f3c0e864d1e041cbe0d85d18f780834620cca",
+      "tests\\test_measurement_record.py": "4572712d6c2f689cefb8a633cb62b7dfb645b623486a6f411ab7c87b87bd720b",
+      "tests\\test_plot_r13_monolithic_comparison.py": "8239a052b1c4477ede5d1aa3ebc4fdbe7942d1896bdc2d0150e7661c7f83d906",
+      "tests\\test_probe_r13_monolithic_coulomb.py": "c6c9104af086b4179157db4184d859fe3bf1e8055887ecfa38f4e4581832c051",
+      "tests\\test_r01_passive_world.py": "42403b05a0b3b71bc0429f988bab269fb56863aad4adc8fc76384eb48243f1bd",
+      "tests\\test_r02_finite_guide.py": "c7842db7dd07bff622f660b521f5991484ff2207dd3e4317e74822d19f3863f1",
+      "tests\\test_r03_friction.py": "36d90562209bb436fbfde85914a98330f67b844fd9a86c42f0923f4f6b88d4f9",
+      "tests\\test_r04_termination.py": "b0e1ea083fd5a340b3f1bdd69903d6265157d517c540869baa1f68d76e177ebc",
+      "tests\\test_r05_reel.py": "6d4291f77613c7dc1c5df54a12980f4458116a2c5097dfa4fa3a168511344849",
+      "tests\\test_r05_routing.py": "ce623e6d6c85f1fee072aeccb34f61f2e6fd16436e767e166f1d7a66a49927de",
+      "tests\\test_r06_drive.py": "40f8b9204ca097b2c532bcab1465b30f87f270573f64151794dd7eb4a9d9bcdd",
+      "tests\\test_r07_motor_gear.py": "45147a7f303ba3ba513c4132e7b72ef0d0f45f43b70279b39a1230ff97863439",
+      "tests\\test_r08_circuit.py": "b3f3645073edc54281e5a66982fb31154344b1d51bf0c7a7f6365d85f8723767",
+      "tests\\test_r08_geared_circuit.py": "5ab0665e34521f234d2249a38d76defa958ff06c4bb9fadf9bcb25388e96462f",
+      "tests\\test_r09_slack_cable.py": "ced9a2e0df28123302e7035d28ce9af08c9685f25389d4c56b4cebb9bccd72bb",
+      "tests\\test_r10_planar_cable.py": "f96997cf0626035be07725463916766baa4f6b21fdb22c6266bcf4a346b07da1",
+      "tests\\test_r11_spatial_cable.py": "e07b53faac2de085c33a7e06210734907c0971b97a95456f1ad325f5bd7ab32c",
+      "tests\\test_r12_contact_events.py": "5ac79e3bf4e9a2dbb04e684e8b433a8f8c6d97bb0a2dd5c643c2393f70fc4a00",
+      "tests\\test_r12_guide_quadrature.py": "06b54f3061a42aca9b75ef2e80d7c84e4c4aa033d5a0537ccf8c3bab64e6b8ab",
+      "tests\\test_r12_linear_block.py": "6f3db48ecc0881ec3337a151f46a48d80aa75df1b551da4629fb73f8e400cf9b",
+      "tests\\test_r12_subcycling.py": "3909bc7bf2fcdae78cd9951c11a8f7d68549b6bf5be1cd6e4286714d57433f0a",
+      "tests\\test_r1301_retained_failure.py": "e719ae9ff1457e7089e18a8efb853de5e39c5186c519b051b7dfadee21db62bd",
+      "tests\\test_r1302_capacity_boundary.py": "171ff330326b06fc2fd0bb29c2f751df3bc31e638c35246abe18d21ee3c39856",
+      "tests\\test_r1303_cable_field_audit.py": "70a56cd52cb0daf0401a0392b196b7a06f7de9f0ece78cde8450cae0bd859951",
+      "tests\\test_r1303_field_audit_cli.py": "ebfa116e96ac9d5e0c8b8007e711db1769eb11bb28dc7fdcfe59305a8cc406c7",
+      "tests\\test_r1303_fixture_union.py": "cba7ded22e8779f395e7e35b7c0da19875a18d47aa83f4a26139591aaa7b0679",
+      "tests\\test_r1303_radau_audit.py": "efee66b9c401208f99b55059510ddb89a3eebf0fc422a773f5166af1d94be0f8",
+      "tests\\test_r1303_resolution_scales.py": "ac7117e8d5206087e00c47bc836a8be0c503822afac7fbd7c8703923282344c1",
+      "tests\\test_r1303_select_window.py": "ab6b6aeb9f3dfc232607eb0443db3d880e13b4e1b6fe4ed03b41fef99667c6c3",
+      "tests\\test_r1304_elastic_reference.py": "3cc835316b8924177baf493a22cc7fb83b08d47be853e563d32e94e291869265",
+      "tests\\test_r1304_exact_dry_rotor.py": "c6df39d0d787a185e7f77126544fbd953e3634bfd5be163ba9cf5322bcfe8b4b",
+      "tests\\test_r1304_radau_pair.py": "002135385617c586764c4c1eb4c1b853233fbcbba40decac6c5c80f17fab3c1c",
+      "tests\\test_r13_adaptive_trial.py": "b8b134cef5fe9a2ec02fcf54a9d8f836c018db2ee94687d4bdaaa3bc876e6296",
+      "tests\\test_r13_ale_lagrange.py": "52eced268662ca37a140699e11fc74b39becbdbf257659907d2427256f669767",
+      "tests\\test_r13_arc_cache.py": "908e61803e05ebb17adc1004421c4abdbb53c5071f1d7fe17fba5ed212e88e5d",
+      "tests\\test_r13_arc_material.py": "47a642c987870391506b22a3e81e015314e0d731eb9c6154e3fc1520154bde7c",
+      "tests\\test_r13_articulated_hybrid.py": "0ebed09097abd11dde4aedd3a081734bb14ac03b0b384eaa4a9997e00247e295",
+      "tests\\test_r13_articulated_material.py": "376fa9c379314b2eb15cb6442ed095f3936a72db7a2187e7ac6fc5d6c3e48fe3",
+      "tests\\test_r13_battery_roundoff.py": "49ba7155dda522e41a19d57c0674636e7228e18cf466ec5179bb2d66c5f82215",
+      "tests\\test_r13_body_cable.py": "f7483f213f5182b06cb656491c4d538aa72ca57828130fae31acf2d4b791ee89",
+      "tests\\test_r13_bordered_radau.py": "498bd01aab01e54cbf2fff5919e6bf0b2b006de78e253173c87d1d77b833ef9f",
+      "tests\\test_r13_capstan_helix.py": "0c13f9ecbe4b38e8639410e8020ebed49e912cf17de9e228ae46f831de86764d",
+      "tests\\test_r13_clutch_adaptive_reference.py": "aae8a706cda4cb7588b436f993b1cc71191010447313f480fc88f7a9c1375e44",
+      "tests\\test_r13_common_assembly.py": "ef60bc6d1b8c1e0181c55aa8292247c9a313ce9630b441f8c3d4cbc435ecd1fb",
+      "tests\\test_r13_compiled_chain.py": "3ebdbba4f01ac0a7d83cfbab52f2c5a4cd0201e0d5b26b8ea03099a6781c39e8",
+      "tests\\test_r13_compiled_hermite.py": "f3a38a46d455038767249d7d74dec1c901d22734ae678a2c570ab5f5265dcee9",
+      "tests\\test_r13_contact_diagnostic.py": "6c75ff555ab4a6d169705cc5b55d881558fa446a98ea9e5b972bb7acded38a39",
+      "tests\\test_r13_contact_kinematics.py": "12bafbd5178dfe707916428088dbc1fb70ddd697330ef618ea273ef21b4a636b",
+      "tests\\test_r13_contact_mobility.py": "7fe724ded8c672ac7a0ddf2a034efd5589d0174c5892b509af5ade25bbe91aea",
+      "tests\\test_r13_continuous_rotor_contact.py": "645bf865f00b8748cb0b94b8d9423bf78d7d8b5f5a20850d85eecbb7f12b0b7a",
+      "tests\\test_r13_contracted_inertia.py": "240e202a6c88038742562569856b2939342904d3596787d0d04608aa3b559807",
+      "tests\\test_r13_coulomb_events.py": "27ca82f5bcb05297692440bf65f6a1fbfd9e24100b5cc277bce612ff633f304b",
+      "tests\\test_r13_coulomb_modes.py": "cec2c78d428b96668505696dc825059af84503979e5d21dae0a6544c1a1a35fc",
+      "tests\\test_r13_coulomb_traction.py": "6bc6937865964f95b5ede75ac3cabeeb872b989e1fc8fe16ac951a041c084265",
+      "tests\\test_r13_discrete_gradient_contact.py": "b604dbdaf883ab9aaccbac3d24af76e3288506f15d58357890b0ed0e6572797f",
+      "tests\\test_r13_distributed_chain.py": "1813cfb69562bfb18f9fcf8f18b8a4e7e9b28ce0aa9c1fa1c4fdb3babb05b068",
+      "tests\\test_r13_drive_world.py": "b9b198085662a3ff4633b17c9303beacf67b401b20e9e52bf66252b1cfd59856",
+      "tests\\test_r13_dry_links.py": "10bc6fa62d6028e2f593a835f2741c39c2c609ca616688995722905aa05576ba",
+      "tests\\test_r13_electrical_port.py": "2482a906d8af23115b508ac4574c6440a1b4a417a8ae85fb7ac3bacd6e0c2709",
+      "tests\\test_r13_equilibrated_load.py": "3c6c9577b58b973890b4eab177ff857d8f2cc8989dc37af54bd40f1277e8a1ce",
+      "tests\\test_r13_finite_inventory.py": "ab3a194569c0367db282b03e2216b42e9f4304f6d05fc4f68812ce3bc6f50353",
+      "tests\\test_r13_fixed_material_schema.py": "98a3d2db8e79f2ea73380d46b46ffff95b36896c6cf8fff7ae7b1add2bc3a85a",
+      "tests\\test_r13_full_newton_radau.py": "33bb57a726d8b03a546712d7bdb48e488ab260005d1032231c04a425171f23c4",
+      "tests\\test_r13_hermite_span.py": "058d38c26f0ab6a1e367e0b16f28f395da7ca1b3af3f2b30a73fd9741c44a580",
+      "tests\\test_r13_hybrid_restart.py": "77c14847f6a93f70f43252fe508155beebe2dcbcfacf831d8c1bfe6ce995fc8a",
+      "tests\\test_r13_hybrid_traction.py": "2879762e8c11dfe93918724b06bcd5c1d5c1013d62acc245317da8676a8d91de",
+      "tests\\test_r13_implicit_contact_experiment.py": "003fbdbae1cd1a610c7bee5b4e139d1ba3537d32bd88916c7e8d379c821b63e6",
+      "tests\\test_r13_incremental_discrete_gradient.py": "87008e94863bb7f3fc252baa262d2f2752b6ff237efe9e90b2751efa900420ef",
+      "tests\\test_r13_integral_fast_path.py": "4c00ed7c08b4bdc7ee56a6d4c122020a5ca65ddae78c1f58d049c1391a4e47fe",
+      "tests\\test_r13_inventory_contact.py": "d2fe5a623579b0c8039e4b42013f2561e35108e7a0477e80a304b07c2361b025",
+      "tests\\test_r13_inventory_impact.py": "0387789205b733890c259563ab89b5a99353aaa04c91f8e05992203b4c6a917f",
+      "tests\\test_r13_lazy_modes.py": "9502f58cf2a44f97e55c43616d45e77673345e885b65a435d5bac96e0d971cbc",
+      "tests\\test_r13_limiter_trip.py": "05ac757ffb07b517995b07f21c5aed3a0783ad9579c9c6b160d497e94411196b",
+      "tests\\test_r13_material_limiter.py": "bb3f1dde0b1f61327e39d6fd3ccb0dc3c12a0a4d5c436fa12fee3ab159bd562f",
+      "tests\\test_r13_material_thermal.py": "a51fb459fea5a068ee4a3f58bb0feabaa8c8894a071b6ff732d911f398c80373",
+      "tests\\test_r13_monolithic_coulomb.py": "3ccc0baaddf86e31ce0b4b2af91886ccd9c858ba600f3ec40d1c1ecef16f0bae",
+      "tests\\test_r13_monolithic_jacobian.py": "764fe93632ea71b29ab9317dd319d2313ecaf09e7c10332f6a4169f8047ec13a",
+      "tests\\test_r13_mount_offset.py": "d589ce048b52f6b874ef0e1842e98df9afc9211e4622de5ca04b75a5f9976794",
+      "tests\\test_r13_newton_failure.py": "12da213aada4a505ab93845e4dd7e8ec4b0c6715a8a9daf66a73f56aea5b6972",
+      "tests\\test_r13_penalty_contact.py": "e78c891c8b02c40ee9dbcb73e402edfa19a2a15e673bca0ba423af6b1a590edf",
+      "tests\\test_r13_positive_clutch_reference.py": "1962826e7d8c23f8a2eeb64ebe10961e9cedf89315e166416a9470470e8075b2",
+      "tests\\test_r13_power_topology.py": "065df8723454ddbe2eb021c30931c60d0fd8bb0b4541723d8874e721780a401b",
+      "tests\\test_r13_powered_material.py": "081878d780186d24ca5ee20f55f0eeee5cde195adf879c65e869da752768bf2e",
+      "tests\\test_r13_prepared_fixture_cli.py": "9155b569d9e234777de7c70a5517e87d9da0edb684f815197e268e959d394aa4",
+      "tests\\test_r13_proximal_rotor_step.py": "0457e2fa7cc73221a049bb3790741ae8a2358708ccf445c21c2f1cb09d0824f6",
+      "tests\\test_r13_radau_audit.py": "291a1af5a6b8bf7714515d35ec90a86d82189b2079d0170260c6c6a1d3a22f3e",
+      "tests\\test_r13_radau_cli.py": "986e32ad5ad7fb3f5cec97318a858b60a3bccba5a1186d5f3ee354a5d1b63df7",
+      "tests\\test_r13_radau_sparse.py": "49acdd4907bcca4db8edf98082381589c09ad5e19864479e5ff71979dc87d333",
+      "tests\\test_r13_radau_tolerances.py": "ee4f20778b40d34e51352505bbca46752417670eeb5fde9e3dec625cf9721e2b",
+      "tests\\test_r13_reference_solver.py": "66f0c938cfbc8847444adbfc776d6a49d4955f8510b6b025db56e5f2647e60c8",
+      "tests\\test_r13_reporting.py": "93e8ba8fea5990fb123450869473477f6d08bfdbebeb8aac0d4a877eb79310af",
+      "tests\\test_r13_rotating_contact_experiment.py": "9ef9606b165c348498d6409b890bbb649b105be6a89095c95830353bc319dea2",
+      "tests\\test_r13_rotor_carrier.py": "6f24d1696d302d7cc5cf786f64024ba3e950945d6a36fa081737c5fec17a9e42",
+      "tests\\test_r13_rotor_evidence_audit.py": "735ad53e14441739f923e7ccd7706c91ddd045fae13b63916d72698dc8d6b6ee",
+      "tests\\test_r13_semismooth_friction.py": "0510d26f53671105737636814ca3dc09b2e05791a0bef8d0a725bccaac218cde",
+      "tests\\test_r13_sliding_traction.py": "b3e9c8e80abc1f0cce052076c70adf40f46a1f0d84afb626b4c04736fb7a0bcc",
+      "tests\\test_r13_spatial_ale.py": "32c8fa2d5c914215441b206f72491160e852549984929dd7c87fe5c72ad433eb",
+      "tests\\test_r13_static_traction.py": "3e39684181db2a520fcf4437cab20dafb105ca56c8570a4421f24e43c9c32f83",
+      "tests\\test_r13_storage_arc.py": "e15159ac4895280bdc6677d22915876544120405e2ce2c3429e927fd9e4ea9c9",
+      "tests\\test_r13_storage_chain.py": "459e327ef45571ac9c104d1b54c1ac6174fb63948985ca978f9e105b4ff26611",
+      "tests\\test_r13_support_boundary.py": "c1952170770376aaff1a3718a51375c788cac7228002a67b09407c7b9f2256c4",
+      "tests\\test_r13_switched_material.py": "08c5638409da1e4304481fe110794b19d01a0da1d6b1cd1dd41f7e051e7f203a",
+      "tests\\test_r13_tail_force_boundary.py": "230bb6cb86450ab93d4e83cd51b7bc8ef88c6323b61714d87651c84aba55f4c2",
+      "tests\\test_r13_taut_quadrature.py": "d1e66914b14b2a14087bd652f40615f8fc85eabbe3f587daed80cda7baf82e35",
+      "tests\\test_r13_translating_carrier.py": "194c15e95273cf9baff13c8ae16c4a227d33b3182d944932db67c681c4c7cb8f",
+      "tests\\test_r13_translating_jacobian.py": "09d18dd34672f746ff5133e1a6dac6404dba62a98601e0fc6e034f37472c2e42",
+      "tests\\test_r13_world_hybrid.py": "ed65b754d4157e613b49653ae75a2a5655d9fc2b791d42d696b4c56d8f239042",
+      "tests\\test_r13_world_orientation.py": "1f807f63c801a7099d6c60069dfc9d1bde4f3a20aaaa439307a2132014a9534b",
+      "tests\\test_r13_wound_geometry.py": "1c295916f501991751a897d3832324e3cd4581dac7ca1a8e3ca82958c36e8f73",
+      "tests\\test_r14_drive_port.py": "a17858918f7d2d17ca7182683979635ee7d1e0254eb1355652924d164924b489",
+      "tests\\test_r14_electrical_transfer.py": "4bc54af9663225d7dd3a782d307ab14e153abca0a112b53b08ae7ac3a88a3067",
+      "tests\\test_r14_output_brake.py": "11a6181ad8e84b81ad689127618b9a99c493847cc1005700661d9f812e0f7103",
+      "tests\\test_r14_transfer_1d.py": "ba7d37e4db8421634e40e326f42345e4f288a4f93775c8f8a9e5586c654bb88e",
+      "tests\\test_r14_transfer_audit.py": "8dab33365fee3557382be8b0d6548dd6106c52d0d19546929c38ebb00e33ab18",
+      "tests\\test_r14_winding_transfer.py": "4e7b008331391cfe441dcf7db27b4296deaa1f75ecc7be0025624c24534a2afd",
+      "tests\\test_r24_control.py": "97066accae261c00060f2fb78d6a866f48d3afa845fb7fbe2c1b72a7592a8252",
+      "tests\\test_r30_winding_inputs.py": "217ecb0aefe9c734dd83efb2b090bbde724e37cd9bcca3237d3fc46e54d0ea94",
+      "tests\\test_r33_analysis.py": "e77eaa56abbf246c1925cb260eae47fc177026a1f52961fae671f50ac1766f9e",
+      "tests\\test_r38_explorer.py": "8449482de17f24baf0ecff1b57d2bcdb5daff5f6f8d60fa27fb6fef908bcfa3a",
+      "tests\\test_stage01.py": "da02aaea9fa121330e6fc944dfd26d2b45b04e72f2c58d79a0b6472dc2bd53b1",
+      "tests\\test_stage02.py": "e307ecf23e91784fe3c19fc6c538ea7b49dfd0875c8abbdfe8e6ad0220a5d331",
+      "tests\\test_stage03.py": "5746be1f1453880703c6539a5b28adf4f044228b1b98a2da0e8ff10fc1e6051a",
+      "tests\\test_stage04_architecture.py": "f6bf61248cf7e56bbb621a65648e9376d7b37fa38cc93bc7b0ad996979a07dc0",
+      "tests\\test_stage04_dynamics.py": "c9a784805b15d45ba576142cd7b2e27aeeb70d25edbf37fe92d9c7f0ec72f75e",
+      "tests\\test_stage04_sizing.py": "fc4a25e0a240b03c9c7b0507ffc982cb9661a71eaf0958ba62b89b2feb58af54",
+      "tests\\test_stage05_control.py": "ad3085004488c92944b5d3241a9338df7d6250c9b5397940756eef20c08c9c93",
+      "tests\\test_stage06_two_cable_2d.py": "3231f0cb53fa18c8a3d99913520c69a7157c7c64d5c6b7b8b9f9e19060f924c7",
+      "tests\\test_stage07_articulated_body_2d.py": "b6674a66d38061801a1d4665a05649c2727c8a5600fbfc8b1d34b321283addc1",
+      "tests\\test_stage08a_multibody_3d.py": "f422ac30cf57a4be01511903acc379595cc81fc79516f3ea199a7a0633bcd126",
+      "tests\\test_stage08b_coupled_dual_winch_3d.py": "889b16c020e919d21d109f95e6e0b605db76552264158b645f90046c5d4d20c6",
+      "tests\\test_stage09a_harness_geometry_3d.py": "3fe0426edba819924b3a418d8890a1be2b470d2c0b619fa59c5cf7315ea004f5",
+      "tests\\test_stage09b0_strap_contact_benchmarks.py": "e70d6a0d5cf8777c6ffc4a5d9090505f04f6c9f29e5ad12737ce00ef562db6f6",
+      "tests\\test_stage09b1_routed_static_harness_3d.py": "82639dd13e41d9f0a2fc934732c66b72d9637574160819cc37c0849a428045bd",
+      "tests\\test_stage09b2_static_yoke_hardware_3d.py": "849376d9988ed0200cc7b05e46411acf3858b82d7454b3a299ed75dadf56a8b8",
+      "tests\\test_stage09b3_changed_geometry_motion_3d.py": "650cc596ee91e7cb7cf2156b68286764f814631a410504fbd74108b7e37a860e",
+      "tests\\test_stage10a_flexible_cable_benchmarks.py": "05b038175a78cab969623709e2821edb35a55abbfef228dcf0340ebadbfedf8f",
+      "tests\\test_stage10b_guides_terminations_capstan_storage.py": "7a633b0f386de1545fa2fb8b65e725338f4b2fccc723e8902847b125a0bab781",
+      "tests\\test_stage11a_environment_structure_contacts.py": "1a44b933687125fd767c9a54ff4f8be2cb6497e8e20372208d52ddcbdc00dfb9",
+      "tests\\test_stage11b_sensing_fault_supervision.py": "5d3f62942770b0b98063353d439eaa9b3e2814a2cb36468838dc667998448f8c",
+      "tests\\test_stage12a2_energy_ports.py": "11f8046694220dfacde9afc5f87b39bcf78c568572bb352aa330f2c1fd13e52f",
+      "tests\\test_stage12a3_ale_cable.py": "2f6fd07ed0a76eab7d354206aa4dcc0d6a3d4972eaf1956fcfe001086b3cd3ee",
+      "tests\\test_stage12a3_dynamic_cable.py": "34ce5010141d538a00b00216694f8938c4bc7c468db87f5dbb65f7f319d7d176",
+      "tests\\test_stage12a3_endpoint_ports.py": "e23434a04cd833ee3b2c5d518c7ef37da7c0bc31f5fe66e9415b0dbd3bd2f795",
+      "tests\\test_stage12a3_guide_boundary.py": "06b971f9c6ff43b87b7ba7903ff72ef5099289803a243b6768785b1eaad10ab2",
+      "tests\\test_stage12a3_joined_cable.py": "dc39d06729529b3b108c64776b7e290d0736702fafabc437acb39496926bf212",
+      "tests\\test_stage12a3_storage.py": "edd74f5131767a183b773bd1806eaa7c0097684b0460afeb1601e5b118a6360a",
+      "tests\\test_stage12a3_transport.py": "beb1214ff0d5837fa35a8a505b4d9a27a48d459e48125ddc4b7e4e4b241dd043",
+      "tests\\test_stage12a_shared_timeline.py": "d2418cb60f50297a322b2b6071dfb3ba00061a42db0b529f86bb24efdf2f4b89",
+      "tests\\test_stage_a6_detailed_attachment_uncertainty.py": "1603ddd812e84a481a41b1349bd7e603aa135d0325fca19b9052e6b18ca4e2de",
+      "tests\\test_supported_environment.py": "7a5f0fa859cf7bfca7191e73d78ff15e6aacdc324d9f3e07d6f6069339be99dd"
+    },
+    "work": {
+      "work\\check_r09_closed_reel_prototype.py": "08a33a2b237b1156fd8dc81ff9ef309484cb5b924617bab3fed89439a4727345",
+      "work\\plot_r14_closed_environment.py": "5a2ee91f26796a1e7e3f5b31ad45edc6b02b6479d42f71f41543af4a6e6b8a65",
+      "work\\probe_r09_divergence.py": "2edfbed4afb7dca2b7b0e8ab17aae98e262507737f452437345e0863fb20a751",
+      "work\\probe_r14_environment_energy.py": "6f72902c2f7c32115d114c31f00ae11ec2d9bdd66dbda93248a85c96dfd31e80",
+      "work\\r09_closed_reel_independent.py": "572c82fdfa72caba4d5a2ff437fb4723c23a7fd78a540f7229bb04a4ddd30113",
+      "work\\r09_closed_reel_prototype.py": "0b82d7ffd7cef8c9f1eeb6cd0f5b7163c9998dcbf55eb1a4d50df54d9ec5272b",
+      "work\\r09_compiled.py": "6a70544db7bdc76bd5ff4c39a4fcb9ee6ed8691e19b22922405c418e5cd6b3f6",
+      "work\\r09_massless_launch.py": "e11061230f93c35d5bb091ffa7c55522643b85dec62118391391bb01b61e3205",
+      "work\\r09_moving_carrier.py": "f461c3cd72cff4629881a58e84104712dfca0d0052e3037d436756da759a8cef",
+      "work\\r11_fixed_contact_fixture.py": "811decb28b382d8cb68d4923ed602d1f43265af358578df92a95606bccc23399",
+      "work\\r11_self_contact.py": "596cf22231e57981a5a555a7581c6ddca32e65cc90bae3aa17a422cdf361cbf6",
+      "work\\r14_closed_environment.py": "7856ab2cc563196d8055d3ad34773572f411a0a78bb597386901a5d919254ea1",
+      "work\\r14_closed_material_drive.py": "874703a9ffdf442a0d4b43a55a8aaece16a4cfcbb0fd73ff959e0b41590661cb",
+      "work\\report_r09_refinement.py": "f624a974a051ca6e15b9f8cd907e24a26f43d3272d573c44075eba10800a9672",
+      "work\\report_r14_electrical.py": "6e18f87ae3de35b0d36c7a6d263cb90c05d42f985860fd75cf538d8b1108bb34",
+      "work\\run_material_experiment_tests.py": "6518692db41c54504d9c1f875a022d7b6e6fbd295824d117dc29634ec1901f44",
+      "work\\run_r09_closed_launch.py": "fedc5ea140c55380402edb1c738cbd3de13d36cb0aee513245bcb99eedd9aade",
+      "work\\run_r09_compiled_campaign.py": "9f06fbb80db583341e9b31b5e80615772dc74629db3aabfb4faac32f85bd79ea",
+      "work\\run_r11_fixed_contact.py": "2b127f32747a5b4466688b401e3bbf20eef21719b6710d4c1f2f3c117af354e4",
+      "work\\run_r14_closed_environment.py": "7df5db1262d1dc86bdfda07600a26bd8cffca2ab888a3e3c5adb824dcb4c5441",
+      "work\\test_r09_closed_reel_independent.py": "bd73323504c160de4c4eaca7a160b5f54117a11dadf042c8241a480e2e12aa8a",
+      "work\\test_r09_compiled.py": "a88a9a2599aa423e45446ba16c4896368384c2fe69753b91b6dba3604162b47c",
+      "work\\test_r09_moving_carrier.py": "ff3dc6ab4aed69cbceccb16b70e9c5d01135827a784d0111f6d3cb2073e5aded",
+      "work\\test_r11_fixed_contact_fixture.py": "884475dc9218be126661b02c35fb898161d21bf99c23e6323e01c4d76390c3a9",
+      "work\\test_r11_self_contact.py": "dd6ee6acba7e3fc0d9870ca9fd9610cf5ff5e92d66b1007e3b32c5ea10ea8ebf",
+      "work\\test_r14_closed_environment.py": "d03a9c62b204512d9f1879e98b4c08f152beeb2c0d2e3e4fe30f675e41347f1a",
+      "work\\test_r14_closed_material_brake.py": "e41f663689cdf7a57a4f33f3ff7a910f7087b345c8ee71b0739236bb11f50a01",
+      "work\\test_r14_closed_material_drive.py": "7175c1cb12e55108f4763fd689253ea3446a01f453c6b7eeef88339453539027",
+      "work\\verify_r14_port_extraction.py": "9d8ecbce69ca78deeccde4a7a8c745eab5af2afd100e0259a64ed4cdc1d64d20"
+    }
+  },
+  "rows": [
+    {
+      "dt": 2e-05,
+      "maximum_energy_error": 1.540682208547861e-11,
+      "maximum_momentum_error": 2.6020852333522562e-18,
+      "maximum_angular_momentum_error": 1.5879553464760573e-18,
+      "heat": 0.00010129941764903995,
+      "positions": [
+        [
+          7.423514762826447e-07,
+          -0.0029062766388225714,
+          0.0
+        ],
+        [
+          0.25000084016375285,
+          -0.0029064888275463297,
+          0.0
+        ],
+        [
+          0.5000010108986527,
+          -0.0028978794959402406,
+          0.0
+        ],
+        [
+          0.7500011046845804,
+          -0.0031655256695075377,
+          0.0
+        ],
+        [
+          0.9999966730772759,
+          -0.0016306736656709442,
+          0.0
+        ],
+        [
+          0.9999966730772759,
+          0.005630673665670945,
+          0.0
+        ],
+        [
+          0.7500011046845804,
+          0.007165525669507585,
+          0.0
+        ],
+        [
+          0.5000010108986527,
+          0.006897879495940257,
+          0.0
+        ],
+        [
+          0.25000084016375285,
+          0.006906488827546327,
+          0.0
+        ],
+        [
+          7.423514762824332e-07,
+          0.006906276638822659,
+          0.0
+        ]
+      ],
+      "velocities": [
+        [
+          7.824065451542308e-05,
+          -0.0660092437312425,
+          0.0
+        ],
+        [
+          6.0970185183086267e-05,
+          -0.06601463416964104,
+          0.0
+        ],
+        [
+          3.735932221897788e-05,
+          -0.0657995609199382,
+          0.0
+        ],
+        [
+          3.173027242011071e-05,
+          -0.0724973944604061,
+          0.0
+        ],
+        [
+          -0.00016918010707985977,
+          -0.04032351717643426,
+          0.0
+        ],
+        [
+          -0.00016918010707992823,
+          0.04032351717643426,
+          0.0
+        ],
+        [
+          3.173027242015987e-05,
+          0.07249739446040607,
+          0.0
+        ],
+        [
+          3.735932221897353e-05,
+          0.0657995609199382,
+          0.0
+        ],
+        [
+          6.0970185183030166e-05,
+          0.06601463416964104,
+          0.0
+        ],
+        [
+          7.824065451547652e-05,
+          0.0660092437312425,
+          0.0
+        ]
+      ],
+      "frames": [
+        {
+          "time": 2e-05,
+          "heat": 3.168899377819637e-08,
+          "energy_error": -2.168404344971009e-19,
+          "positions": [
+            [
+              0.0,
+              3.9791974541226664e-07,
+              0.0
+            ],
+            [
+              0.25,
+              3.9791974541226664e-07,
+              0.0
+            ],
+            [
+              0.5,
+              3.9791974541265183e-07,
+              0.0
+            ],
+            [
+              0.75,
+              3.979197221857893e-07,
+              0.0
+            ],
+            [
+              1.0,
+              3.989598262504478e-07,
+              0.0
+            ],
+            [
+              1.0,
+              0.00399960104017375,
+              0.0
+            ],
+            [
+              0.75,
+              0.0039996020802778144,
+              0.0
+            ],
+            [
+              0.5,
+              0.003999602080254587,
+              0.0
+            ],
+            [
+              0.25,
+              0.003999602080254588,
+              0.0
+            ],
+            [
+              0.0,
+              0.003999602080254588,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.002020000000000004,
+          "heat": 1.107698041469407e-06,
+          "energy_error": -2.6020852139652106e-18,
+          "positions": [
+            [
+              -7.641744203644236e-22,
+              1.9064616826633264e-05,
+              0.0
+            ],
+            [
+              0.25,
+              1.9064616702517174e-05,
+              0.0
+            ],
+            [
+              0.5,
+              1.9064693840294957e-05,
+              0.0
+            ],
+            [
+              0.7500000000004908,
+              1.9029067980348933e-05,
+              0.0
+            ],
+            [
+              0.9999999999995085,
+              2.9660664741885486e-05,
+              0.0
+            ],
+            [
+              0.9999999999995085,
+              0.003970339335258117,
+              0.0
+            ],
+            [
+              0.7500000000004908,
+              0.003980970932019656,
+              0.0
+            ],
+            [
+              0.5,
+              0.003980935306159704,
+              0.0
+            ],
+            [
+              0.25,
+              0.003980935383297487,
+              0.0
+            ],
+            [
+              7.641744203623876e-22,
+              0.0039809353831733695,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.004020000000000009,
+          "heat": 2.1799513545561735e-06,
+          "energy_error": 1.1926223897340549e-18,
+          "positions": [
+            [
+              -1.743749208487226e-21,
+              -3.435606166072149e-06,
+              0.0
+            ],
+            [
+              0.25,
+              -3.435613292893516e-06,
+              0.0
+            ],
+            [
+              0.5000000000001394,
+              -3.4336915793765e-06,
+              0.0
+            ],
+            [
+              0.7500000000298563,
+              -3.801338830906857e-06,
+              0.0
+            ],
+            [
+              0.9999999999700031,
+              3.7737086397146674e-05,
+              0.0
+            ],
+            [
+              0.9999999999700031,
+              0.003962262913602857,
+              0.0
+            ],
+            [
+              0.7500000000298563,
+              0.004003801338830916,
+              0.0
+            ],
+            [
+              0.5000000000001394,
+              0.0040034336915793734,
+              0.0
+            ],
+            [
+              0.25,
+              0.004003435613292896,
+              0.0
+            ],
+            [
+              1.7437491860274547e-21,
+              0.004003435606166074,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.006020000000000014,
+          "heat": 8.639984128134347e-06,
+          "energy_error": 1.2793585635328952e-17,
+          "positions": [
+            [
+              1.5869838659678475e-16,
+              -6.37358094266558e-05,
+              0.0
+            ],
+            [
+              0.2500000000000219,
+              -6.373589654454323e-05,
+              0.0
+            ],
+            [
+              0.5000000000034301,
+              -6.372209563328875e-05,
+              0.0
+            ],
+            [
+              0.7500000003218525,
+              -6.522234276286565e-05,
+              0.0
+            ],
+            [
+              0.9999999996746955,
+              2.5260467804390513e-05,
+              0.0
+            ],
+            [
+              0.9999999996746955,
+              0.0039747395321956145,
+              0.0
+            ],
+            [
+              0.7500000003218525,
+              0.004065222342762878,
+              0.0
+            ],
+            [
+              0.5000000000034301,
+              0.004063722095633284,
+              0.0
+            ],
+            [
+              0.2500000000000219,
+              0.004063735896544548,
+              0.0
+            ],
+            [
+              1.587038956318908e-16,
+              0.004063735809426658,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.00802000000000001,
+          "heat": 2.3696696691783438e-05,
+          "energy_error": 3.838075690598686e-17,
+          "positions": [
+            [
+              5.850086676661086e-15,
+              -0.00015565646032841322,
+              0.0
+            ],
+            [
+              0.25000000000037786,
+              -0.00015565700549582945,
+              0.0
+            ],
+            [
+              0.5000000000324777,
+              -0.00015559921252003567,
+              0.0
+            ],
+            [
+              0.7500000016791843,
+              -0.00015969594713889084,
+              0.0
+            ],
+            [
+              0.9999999982879564,
+              -6.123149969449015e-06,
+              0.0
+            ],
+            [
+              0.9999999982879564,
+              0.004006123149969454,
+              0.0
+            ],
+            [
+              0.7500000016791843,
+              0.004159695947138905,
+              0.0
+            ],
+            [
+              0.5000000000324777,
+              0.004155599212520029,
+              0.0
+            ],
+            [
+              0.25000000000037786,
+              0.004155657005495834,
+              0.0
+            ],
+            [
+              5.85007380789636e-15,
+              0.004155656460328409,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.010019999999999928,
+          "heat": 4.7626361825436306e-05,
+          "energy_error": 7.19910242530375e-17,
+          "positions": [
+            [
+              8.260076436288152e-14,
+              -0.0002707970863841076,
+              0.0
+            ],
+            [
+              0.25000000000333356,
+              -0.0002707994112147687,
+              0.0
+            ],
+            [
+              0.5000000001808675,
+              -0.0002706218259348342,
+              0.0
+            ],
+            [
+              0.7500000058151683,
+              -0.00027950244604215324,
+              0.0
+            ],
+            [
+              0.999999994000589,
+              -5.389963649632217e-05,
+              0.0
+            ],
+            [
+              0.999999994000589,
+              0.004053899636496328,
+              0.0
+            ],
+            [
+              0.7500000058151683,
+              0.0042795024460421695,
+              0.0
+            ],
+            [
+              0.5000000001808675,
+              0.004270621825934829,
+              0.0
+            ],
+            [
+              0.25000000000333356,
+              0.004270799411214775,
+              0.0
+            ],
+            [
+              8.260071917480976e-14,
+              0.004270797086384105,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.012019999999999847,
+          "heat": 7.792863320138396e-05,
+          "energy_error": 1.115644035487584e-16,
+          "positions": [
+            [
+              6.973575885974903e-13,
+              -0.000399277715407404,
+              0.0
+            ],
+            [
+              0.2500000000192969,
+              -0.00039928542125945775,
+              0.0
+            ],
+            [
+              0.5000000007148944,
+              -0.00039884040666120875,
+              0.0
+            ],
+            [
+              0.7500000153819725,
+              -0.0004153623248862184,
+              0.0
+            ],
+            [
+              0.9999999838834877,
+              -0.00011487848060619173,
+              0.0
+            ],
+            [
+              0.9999999838834877,
+              0.0041148784806062004,
+              0.0
+            ],
+            [
+              0.7500000153819725,
+              0.004415362324886238,
+              0.0
+            ],
+            [
+              0.5000000007148944,
+              0.004398840406661203,
+              0.0
+            ],
+            [
+              0.2500000000192969,
+              0.004399285421259464,
+              0.0
+            ],
+            [
+              6.973574960974451e-13,
+              0.0043992777154074035,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.014019999999999765,
+          "heat": 9.596625248814805e-05,
+          "energy_error": 1.784934721728304e-12,
+          "positions": [
+            [
+              4.147413925252808e-12,
+              -0.0005312640507692536,
+              0.0
+            ],
+            [
+              0.25000000008318823,
+              -0.0005312822276351728,
+              0.0
+            ],
+            [
+              0.5000000022168156,
+              -0.0005304133894319021,
+              0.0
+            ],
+            [
+              0.7500000334708847,
+              -0.0005578241037310567,
+              0.0
+            ],
+            [
+              0.9999999642270374,
+              -0.00018542325976469363,
+              0.0
+            ],
+            [
+              0.9999999642270374,
+              0.004185423259764701,
+              0.0
+            ],
+            [
+              0.7500000334708847,
+              0.004557824103731082,
+              0.0
+            ],
+            [
+              0.5000000022168156,
+              0.0045304133894318995,
+              0.0
+            ],
+            [
+              0.25000000008318823,
+              0.00453128222763518,
+              0.0
+            ],
+            [
+              4.147413793833923e-12,
+              0.0045312640507692795,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.016019999999999684,
+          "heat": 9.881980938420784e-05,
+          "energy_error": -7.213681583496945e-12,
+          "positions": [
+            [
+              1.904386732563401e-11,
+              -0.0006632825381309461,
+              0.0
+            ],
+            [
+              0.2500000002878326,
+              -0.0006633115008333763,
+              0.0
+            ],
+            [
+              0.5000000057218615,
+              -0.0006620123315352473,
+              0.0
+            ],
+            [
+              0.7500000626703803,
+              -0.0007021637565257298,
+              0.0
+            ],
+            [
+              0.9999999313104049,
+              -0.0002618851520895942,
+              0.0
+            ],
+            [
+              0.9999999313104049,
+              0.004261885152089606,
+              0.0
+            ],
+            [
+              0.7500000626703803,
+              0.004702163756525757,
+              0.0
+            ],
+            [
+              0.5000000057218615,
+              0.004662012331535246,
+              0.0
+            ],
+            [
+              0.2500000002878326,
+              0.004663311500833384,
+              0.0
+            ],
+            [
+              1.9043867189757148e-11,
+              0.0046632825381310045,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.018019999999999602,
+          "heat": 0.00010054322900046134,
+          "energy_error": -3.895253477409488e-12,
+          "positions": [
+            [
+              7.155883731177653e-11,
+              -0.0007953010254926397,
+              0.0
+            ],
+            [
+              0.25000000083862706,
+              -0.0007953407740295934,
+              0.0
+            ],
+            [
+              0.500000012765035,
+              -0.0007936112742862351,
+              0.0
+            ],
+            [
+              0.7500001042898947,
+              -0.000847058680143723,
+              0.0
+            ],
+            [
+              0.9999998820706645,
+              -0.0003412976611622594,
+              0.0
+            ],
+            [
+              0.9999998820706645,
+              0.004341297661162271,
+              0.0
+            ],
+            [
+              0.7500001042898947,
+              0.0048470586801437525,
+              0.0
+            ],
+            [
+              0.500000012765035,
+              0.004793611274286232,
+              0.0
+            ],
+            [
+              0.25000000083862706,
+              0.0047953407740296,
+              0.0
+            ],
+            [
+              7.155883718802104e-11,
+              0.0047953010254927295,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02001999999999952,
+          "heat": 0.0001011696567614538,
+          "energy_error": -3.8952531521488365e-12,
+          "positions": [
+            [
+              2.2889947535080936e-10,
+              -0.0009273195128543513,
+              0.0
+            ],
+            [
+              0.25000000212597673,
+              -0.0009273700472201832,
+              0.0
+            ],
+            [
+              0.5000000252825381,
+              -0.0009252102184054477,
+              0.0
+            ],
+            [
+              0.7500001580810439,
+              -0.000992042855412354,
+              0.0
+            ],
+            [
+              0.9999998143959923,
+              -0.0004217840374218151,
+              0.0
+            ],
+            [
+              0.9999998143959923,
+              0.004421784037421824,
+              0.0
+            ],
+            [
+              0.7500001580810439,
+              0.004992042855412386,
+              0.0
+            ],
+            [
+              0.5000000252825381,
+              0.004925210218405443,
+              0.0
+            ],
+            [
+              0.25000000212597673,
+              0.004927370047220192,
+              0.0
+            ],
+            [
+              2.2889947527138642e-10,
+              0.0049273195128544545,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02201999999999944,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151145785961542e-12,
+          "positions": [
+            [
+              6.410609667130229e-10,
+              -0.001059338000216116,
+              0.0
+            ],
+            [
+              0.25000000480166096,
+              -0.0010593993203973915,
+              0.0
+            ],
+            [
+              0.500000045374633,
+              -0.0010568091649948718,
+              0.0
+            ],
+            [
+              0.7500002223377215,
+              -0.0011370388837502342,
+              0.0
+            ],
+            [
+              0.999999727165454,
+              -0.0005024300028204984,
+              0.0
+            ],
+            [
+              0.999999727165454,
+              0.004502430002820511,
+              0.0
+            ],
+            [
+              0.7500002223377215,
+              0.00513703888375027,
+              0.0
+            ],
+            [
+              0.500000045374633,
+              0.005056809164994873,
+              0.0
+            ],
+            [
+              0.25000000480166096,
+              0.005059399320397397,
+              0.0
+            ],
+            [
+              6.410609667061173e-10,
+              0.005059338000216216,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.024019999999999358,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.1511456775413245e-12,
+          "positions": [
+            [
+              1.6050073156122668e-09,
+              -0.0011913564875780185,
+              0.0
+            ],
+            [
+              0.2500000098373402,
+              -0.0011914285935468378,
+              0.0
+            ],
+            [
+              0.5000000749743689,
+              -0.0011884081155365308,
+              0.0
+            ],
+            [
+              0.7500002942505942,
+              -0.0012820348579092027,
+              0.0
+            ],
+            [
+              0.999999620135193,
+              -0.0005830760184735543,
+              0.0
+            ],
+            [
+              0.999999620135193,
+              0.004583076018473565,
+              0.0
+            ],
+            [
+              0.7500002942505942,
+              0.005282034857909239,
+              0.0
+            ],
+            [
+              0.5000000749743689,
+              0.005188408115536532,
+              0.0
+            ],
+            [
+              0.2500000098373402,
+              0.00519142859354684,
+              0.0
+            ],
+            [
+              1.6050073156874714e-09,
+              0.005191356487578115,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.026019999999999276,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.1511456775413245e-12,
+          "positions": [
+            [
+              3.6503030029658563e-09,
+              -0.0013233749749402375,
+              0.0
+            ],
+            [
+              0.25000001854124154,
+              -0.001323457866644755,
+              0.0
+            ],
+            [
+              0.500000115488889,
+              -0.0013200070718188863,
+              0.0
+            ],
+            [
+              0.7500003703923667,
+              -0.001427030772302958,
+              0.0
+            ],
+            [
+              0.9999994937523515,
+              -0.0006637220882024974,
+              0.0
+            ],
+            [
+              0.9999994937523515,
+              0.004663722088202511,
+              0.0
+            ],
+            [
+              0.7500003703923667,
+              0.005427030772302994,
+              0.0
+            ],
+            [
+              0.500000115488889,
+              0.005320007071818883,
+              0.0
+            ],
+            [
+              0.25000001854124154,
+              0.005323457866644754,
+              0.0
+            ],
+            [
+              3.65030300310221e-09,
+              0.005323374974940335,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.028019999999999195,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.15114546070089e-12,
+          "positions": [
+            [
+              7.637258242447746e-09,
+              -0.0014553934623031083,
+              0.0
+            ],
+            [
+              0.2500000325139801,
+              -0.0014554871396555756,
+              0.0
+            ],
+            [
+              0.5000001674897536,
+              -0.0014516060357971838,
+              0.0
+            ],
+            [
+              0.7500004472671707,
+              -0.0015720266227717133,
+              0.0
+            ],
+            [
+              0.9999993489104663,
+              -0.0007443682142472714,
+              0.0
+            ],
+            [
+              0.9999993489104663,
+              0.004744368214247287,
+              0.0
+            ],
+            [
+              0.7500004472671707,
+              0.005572026622771749,
+              0.0
+            ],
+            [
+              0.5000001674897536,
+              0.005451606035797187,
+              0.0
+            ],
+            [
+              0.2500000325139801,
+              0.005455487139655578,
+              0.0
+            ],
+            [
+              7.63725824264359e-09,
+              0.0054553934623032055,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.030019999999999113,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151145135440238e-12,
+          "positions": [
+            [
+              1.4849481661734285e-08,
+              -0.0015874119496671986,
+              0.0
+            ],
+            [
+              0.25000005353599664,
+              -0.0015875164125305748,
+              0.0
+            ],
+            [
+              0.5000002305228045,
+              -0.0015832050094111716,
+              0.0
+            ],
+            [
+              0.7500005218435452,
+              -0.0017170224061946202,
+              0.0
+            ],
+            [
+              0.9999991866729125,
+              -0.000825014397837413,
+              0.0
+            ],
+            [
+              0.9999991866729125,
+              0.004825014397837429,
+              0.0
+            ],
+            [
+              0.7500005218435452,
+              0.005717022406194656,
+              0.0
+            ],
+            [
+              0.5000002305228045,
+              0.005583205009411176,
+              0.0
+            ],
+            [
+              0.25000005353599664,
+              0.005587516412530579,
+              0.0
+            ],
+            [
+              1.4849481661971156e-08,
+              0.005587411949667296,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.032019999999999035,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151145135440238e-12,
+          "positions": [
+            [
+              2.70549515228196e-08,
+              -0.0017194304370333905,
+              0.0
+            ],
+            [
+              0.2500000833948227,
+              -0.0017195456852082864,
+              0.0
+            ],
+            [
+              0.500000303087793,
+              -0.0017148039943966611,
+              0.0
+            ],
+            [
+              0.7500005919754147,
+              -0.0018620181198886953,
+              0.0
+            ],
+            [
+              0.9999990080144944,
+              -0.0009056606399811219,
+              0.0
+            ],
+            [
+              0.9999990080144944,
+              0.004905660639981135,
+              0.0
+            ],
+            [
+              0.7500005919754147,
+              0.005862018119888733,
+              0.0
+            ],
+            [
+              0.500000303087793,
+              0.005714803994396665,
+              0.0
+            ],
+            [
+              0.2500000833948227,
+              0.00571954568520829,
+              0.0
+            ],
+            [
+              2.7054951523016717e-08,
+              0.005719430437033483,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.034019999999998954,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151145135440238e-12,
+          "positions": [
+            [
+              4.65062571962954e-08,
+              -0.0018514489244029395,
+              0.0
+            ],
+            [
+              0.25000012367656155,
+              -0.0018515749576171554,
+              0.0
+            ],
+            [
+              0.5000003828058279,
+              -0.0018464029921317778,
+              0.0
+            ],
+            [
+              0.7500006566404296,
+              -0.0020070137609397303,
+              0.0
+            ],
+            [
+              0.9999988136240523,
+              -0.0009863069422854063,
+              0.0
+            ],
+            [
+              0.9999988136240523,
+              0.004986306942285417,
+              0.0
+            ],
+            [
+              0.7500006566404296,
+              0.0060070137609397715,
+              0.0
+            ],
+            [
+              0.5000003828058279,
+              0.005846402992131783,
+              0.0
+            ],
+            [
+              0.25000012367656155,
+              0.005851574957617155,
+              0.0
+            ],
+            [
+              4.650625719641937e-08,
+              0.005851448924403034,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03601999999999887,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144918599804e-12,
+          "positions": [
+            [
+              7.585396818754796e-08,
+              -0.0019834674117774984,
+              0.0
+            ],
+            [
+              0.2500001755583697,
+              -0.001983604229680507,
+              0.0
+            ],
+            [
+              0.5000004667553437,
+              -0.0019780020035530675,
+              0.0
+            ],
+            [
+              0.7500007159636357,
+              -0.002152009325620299,
+              0.0
+            ],
+            [
+              0.9999986037956669,
+              -0.0010669533076169966,
+              0.0
+            ],
+            [
+              0.9999986037956669,
+              0.005066953307617005,
+              0.0
+            ],
+            [
+              0.7500007159636357,
+              0.00615200932562034,
+              0.0
+            ],
+            [
+              0.5000004667553437,
+              0.005978002003553072,
+              0.0
+            ],
+            [
+              0.2500001755583697,
+              0.005983604229680503,
+              0.0
+            ],
+            [
+              7.585396818756571e-08,
+              0.005983467411777592,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03801999999999879,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144593339152e-12,
+          "positions": [
+            [
+              1.1795826947468396e-07,
+              -0.0021154858991590587,
+              0.0
+            ],
+            [
+              0.25000023964363377,
+              -0.002115633501323468,
+              0.0
+            ],
+            [
+              0.5000005519226902,
+              -0.0021096010291617594,
+              0.0
+            ],
+            [
+              0.7500007710376126,
+              -0.0022970048090249547,
+              0.0
+            ],
+            [
+              0.9999983784169297,
+              -0.001147599740453987,
+              0.0
+            ],
+            [
+              0.9999983784169297,
+              0.005147599740453995,
+              0.0
+            ],
+            [
+              0.7500007710376126,
+              0.006297004809024994,
+              0.0
+            ],
+            [
+              0.5000005519226902,
+              0.0061096010291617694,
+              0.0
+            ],
+            [
+              0.25000023964363377,
+              0.006115633501323465,
+              0.0
+            ],
+            [
+              1.1795826947459562e-07,
+              0.006115485899159148,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04001999999999871,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144701759369e-12,
+          "positions": [
+            [
+              1.7560224345760364e-07,
+              -0.0022475043865498143,
+              0.0
+            ],
+            [
+              0.2500003158769208,
+              -0.002247662772480952,
+              0.0
+            ],
+            [
+              0.5000006356889192,
+              -0.0022412000691197317,
+              0.0
+            ],
+            [
+              0.7500008235891742,
+              -0.0024420002050001915,
+              0.0
+            ],
+            [
+              0.999998137043865,
+              -0.001228246246851999,
+              0.0
+            ],
+            [
+              0.999998137043865,
+              0.005228246246852009,
+              0.0
+            ],
+            [
+              0.7500008235891742,
+              0.006442000205000229,
+              0.0
+            ],
+            [
+              0.5000006356889192,
+              0.006241200069119741,
+              0.0
+            ],
+            [
+              0.2500003158769208,
+              0.006247662772480947,
+              0.0
+            ],
+            [
+              1.7560224345742036e-07,
+              0.006247504386549903,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04201999999999863,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144484918935e-12,
+          "positions": [
+            [
+              2.511325868755058e-07,
+              -0.002379522873951914,
+              0.0
+            ],
+            [
+              0.25000040356180303,
+              -0.0023796920431055353,
+              0.0
+            ],
+            [
+              0.5000007162651783,
+              -0.0023727991234127038,
+              0.0
+            ],
+            [
+              0.7500008755698001,
+              -0.0025869955063796235,
+              0.0
+            ],
+            [
+              0.9999978790369264,
+              -0.0013088928340380412,
+              0.0
+            ],
+            [
+              0.9999978790369264,
+              0.00530889283403805,
+              0.0
+            ],
+            [
+              0.7500008755698001,
+              0.006586995506379658,
+              0.0
+            ],
+            [
+              0.5000007162651783,
+              0.006372799123412719,
+              0.0
+            ],
+            [
+              0.25000040356180303,
+              0.006379692043105528,
+              0.0
+            ],
+            [
+              2.511325868752398e-07,
+              0.006379522873952001,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.044019999999998546,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144484918935e-12,
+          "positions": [
+            [
+              3.460755466141908e-07,
+              -0.002511541361367158,
+              0.0
+            ],
+            [
+              0.250000501483952,
+              -0.002511721313173932,
+              0.0
+            ],
+            [
+              0.5000007929972392,
+              -0.002504398192040563,
+              0.0
+            ],
+            [
+              0.7500009287572331,
+              -0.0027319907054690544,
+              0.0
+            ],
+            [
+              0.9999976037238031,
+              -0.0013895395097288112,
+              0.0
+            ],
+            [
+              0.9999976037238031,
+              0.005389539509728816,
+              0.0
+            ],
+            [
+              0.7500009287572331,
+              0.006731990705469094,
+              0.0
+            ],
+            [
+              0.5000007929972392,
+              0.006504398192040578,
+              0.0
+            ],
+            [
+              0.250000501483952,
+              0.006511721313173928,
+              0.0
+            ],
+            [
+              3.4607554661387826e-07,
+              0.006511541361367244,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.046019999999998465,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144484918935e-12,
+          "positions": [
+            [
+              4.6079208083762767e-07,
+              -0.0026435598487966317,
+              0.0
+            ],
+            [
+              0.2500006081189215,
+              -0.0026437505826908884,
+              0.0
+            ],
+            [
+              0.5000008664834931,
+              -0.002635997275185546,
+              0.0
+            ],
+            [
+              0.7500009844478054,
+              -0.0028769857946769014,
+              0.0
+            ],
+            [
+              0.9999973105537405,
+              -0.0014701862813283673,
+              0.0
+            ],
+            [
+              0.9999973105537405,
+              0.005470186281328369,
+              0.0
+            ],
+            [
+              0.7500009844478054,
+              0.006876985794676938,
+              0.0
+            ],
+            [
+              0.5000008664834931,
+              0.00663599727518556,
+              0.0
+            ],
+            [
+              0.2500006081189215,
+              0.006643750582690887,
+              0.0
+            ],
+            [
+              4.6079208083730743e-07,
+              0.0066435598487967215,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04801999999999838,
+          "heat": 0.00010129941764903995,
+          "energy_error": -5.151144051238066e-12,
+          "positions": [
+            [
+              5.942417959906541e-07,
+              -0.0027755783362403857,
+              0.0
+            ],
+            [
+              0.25000072188419764,
+              -0.002775779851689778,
+              0.0
+            ],
+            [
+              0.5000009384852101,
+              -0.002767596373311323,
+              0.0
+            ],
+            [
+              0.7500010432954252,
+              -0.003021980767163301,
+              0.0
+            ],
+            [
+              0.9999969992142699,
+              -0.001550833155179505,
+              0.0
+            ],
+            [
+              0.9999969992142699,
+              0.005550833155179505,
+              0.0
+            ],
+            [
+              0.7500010432954252,
+              0.0070219807671633395,
+              0.0
+            ],
+            [
+              0.5000009384852101,
+              0.006767596373311339,
+              0.0
+            ],
+            [
+              0.25000072188419764,
+              0.0067757798516897725,
+              0.0
+            ],
+            [
+              5.942417959903636e-07,
+              0.006775578336240476,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "dt": 1e-05,
+      "maximum_energy_error": 2.4081776069800886e-12,
+      "maximum_momentum_error": 2.1684844145759955e-18,
+      "maximum_angular_momentum_error": 1.2451374785688762e-18,
+      "heat": 0.00010129943809157426,
+      "positions": [
+        [
+          7.423513262877703e-07,
+          -0.0029062765455324106,
+          0.0
+        ],
+        [
+          0.25000084016354085,
+          -0.002906488941377133,
+          0.0
+        ],
+        [
+          0.5000010108983083,
+          -0.002897879507440322,
+          0.0
+        ],
+        [
+          0.7500011046843509,
+          -0.0031655254648020755,
+          0.0
+        ],
+        [
+          0.9999966730781278,
+          -0.0016306736534356914,
+          0.0
+        ],
+        [
+          0.9999966730781278,
+          0.0056306736534356685,
+          0.0
+        ],
+        [
+          0.7500011046843509,
+          0.0071655254648020725,
+          0.0
+        ],
+        [
+          0.5000010108983084,
+          0.006897879507440281,
+          0.0
+        ],
+        [
+          0.2500008401635409,
+          0.006906488941377119,
+          0.0
+        ],
+        [
+          7.423513262968534e-07,
+          0.006906276545532542,
+          0.0
+        ]
+      ],
+      "velocities": [
+        [
+          7.824063216932162e-05,
+          -0.06600924124239052,
+          0.0
+        ],
+        [
+          6.097016357634039e-05,
+          -0.06601463721026847,
+          0.0
+        ],
+        [
+          3.7359304496205166e-05,
+          -0.06579956123235335,
+          0.0
+        ],
+        [
+          3.173026985466878e-05,
+          -0.07249738894892405,
+          0.0
+        ],
+        [
+          -0.000169180054011838,
+          -0.04032351693891648,
+          0.0
+        ],
+        [
+          -0.00016918005401190641,
+          0.04032351693891648,
+          0.0
+        ],
+        [
+          3.173026986276319e-05,
+          0.07249738894892405,
+          0.0
+        ],
+        [
+          3.735930448296548e-05,
+          0.06579956123235334,
+          0.0
+        ],
+        [
+          6.0970163578756335e-05,
+          0.06601463721026847,
+          0.0
+        ],
+        [
+          7.824063217476983e-05,
+          0.06600924124239052,
+          0.0
+        ]
+      ],
+      "frames": [
+        {
+          "time": 1e-05,
+          "heat": 1.5922124191199793e-08,
+          "energy_error": -2.168404344971009e-19,
+          "positions": [
+            [
+              0.0,
+              1.9947996808826668e-07,
+              0.0
+            ],
+            [
+              0.25,
+              1.9947996808826668e-07,
+              0.0
+            ],
+            [
+              0.5,
+              1.9947996808829074e-07,
+              0.0
+            ],
+            [
+              0.75,
+              1.9947996519216744e-07,
+              0.0
+            ],
+            [
+              1.0,
+              1.997399782517641e-07,
+              0.0
+            ],
+            [
+              1.0,
+              0.0039998002600217485,
+              0.0
+            ],
+            [
+              0.75,
+              0.003999800520034808,
+              0.0
+            ],
+            [
+              0.5,
+              0.003999800520031912,
+              0.0
+            ],
+            [
+              0.25,
+              0.003999800520031912,
+              0.0
+            ],
+            [
+              0.0,
+              0.003999800520031912,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.001010000000000002,
+          "heat": 9.509675667681266e-07,
+          "energy_error": 0.0,
+          "positions": [
+            [
+              -2.0871304473792975e-22,
+              1.487168574452653e-05,
+              0.0
+            ],
+            [
+              0.25,
+              1.487168574187252e-05,
+              0.0
+            ],
+            [
+              0.5,
+              1.487168933065926e-05,
+              0.0
+            ],
+            [
+              0.7500000000000073,
+              1.4867966377241172e-05,
+              0.0
+            ],
+            [
+              0.9999999999999927,
+              1.752837873848108e-05,
+              0.0
+            ],
+            [
+              0.9999999999999927,
+              0.003982471621261521,
+              0.0
+            ],
+            [
+              0.7500000000000073,
+              0.003985132033622758,
+              0.0
+            ],
+            [
+              0.5,
+              0.003985128310669339,
+              0.0
+            ],
+            [
+              0.25,
+              0.0039851283142581274,
+              0.0
+            ],
+            [
+              2.0871304473792951e-22,
+              0.00398512831425548,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.0020100000000000044,
+          "heat": 1.1074028161496737e-06,
+          "energy_error": -1.0842021724855044e-19,
+          "positions": [
+            [
+              -7.084824340339229e-22,
+              1.9075200393876385e-05,
+              0.0
+            ],
+            [
+              0.25,
+              1.907520027322203e-05,
+              0.0
+            ],
+            [
+              0.5,
+              1.9075275692530992e-05,
+              0.0
+            ],
+            [
+              0.7500000000004761,
+              1.9040232537360692e-05,
+              0.0
+            ],
+            [
+              0.9999999999995234,
+              2.9567130672105372e-05,
+              0.0
+            ],
+            [
+              0.9999999999995234,
+              0.0039704328693278956,
+              0.0
+            ],
+            [
+              0.7500000000004761,
+              0.003980959767462636,
+              0.0
+            ],
+            [
+              0.5,
+              0.003980924724307468,
+              0.0
+            ],
+            [
+              0.25,
+              0.003980924799726779,
+              0.0
+            ],
+            [
+              7.084824340320143e-22,
+              0.003980924799606131,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.003010000000000007,
+          "heat": 1.266660663574138e-06,
+          "energy_error": 1.0842021724855044e-18,
+          "positions": [
+            [
+              -1.1061438774460249e-21,
+              1.2934221358440211e-05,
+              0.0
+            ],
+            [
+              0.25,
+              1.2934220101391725e-05,
+              0.0
+            ],
+            [
+              0.5000000000000129,
+              1.2934706264328976e-05,
+              0.0
+            ],
+            [
+              0.7500000000053338,
+              1.2798441341480065e-05,
+              0.0
+            ],
+            [
+              0.9999999999946528,
+              3.6292105535900024e-05,
+              0.0
+            ],
+            [
+              0.9999999999946528,
+              0.0039637078944641,
+              0.0
+            ],
+            [
+              0.7500000000053338,
+              0.003987201558658511,
+              0.0
+            ],
+            [
+              0.5000000000000129,
+              0.003987065293735671,
+              0.0
+            ],
+            [
+              0.25,
+              0.00398706577989861,
+              0.0
+            ],
+            [
+              1.1061438770203424e-21,
+              0.003987065778641568,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.004010000000000005,
+          "heat": 2.164971625670145e-06,
+          "energy_error": 1.4094628242311558e-18,
+          "positions": [
+            [
+              -1.4383611219181596e-21,
+              -3.225019634508841e-06,
+              0.0
+            ],
+            [
+              0.25,
+              -3.225026654214419e-06,
+              0.0
+            ],
+            [
+              0.500000000000136,
+              -3.223127809917092e-06,
+              0.0
+            ],
+            [
+              0.7500000000294184,
+              -3.587624480989411e-06,
+              0.0
+            ],
+            [
+              0.9999999999704451,
+              3.7748797995651205e-05,
+              0.0
+            ],
+            [
+              0.9999999999704451,
+              0.003962251202004349,
+              0.0
+            ],
+            [
+              0.7500000000294184,
+              0.004003587624480984,
+              0.0
+            ],
+            [
+              0.500000000000136,
+              0.004003223127809911,
+              0.0
+            ],
+            [
+              0.25,
+              0.004003225026654216,
+              0.0
+            ],
+            [
+              1.4383611002186567e-21,
+              0.004003225019634519,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.005009999999999964,
+          "heat": 4.4401436601865264e-06,
+          "energy_error": 3.469446951953614e-18,
+          "positions": [
+            [
+              3.635715957721989e-18,
+              -2.8884706126284794e-05,
+              0.0
+            ],
+            [
+              0.2500000000000028,
+              -2.8884733701586208e-05,
+              0.0
+            ],
+            [
+              0.5000000000008017,
+              -2.8879144770841967e-05,
+              0.0
+            ],
+            [
+              0.7500000001097223,
+              -2.9668725757202055e-05,
+              0.0
+            ],
+            [
+              0.9999999998894719,
+              3.404982053606634e-05,
+              0.0
+            ],
+            [
+              0.9999999998894719,
+              0.003965950179463932,
+              0.0
+            ],
+            [
+              0.7500000001097223,
+              0.004029668725757196,
+              0.0
+            ],
+            [
+              0.5000000000008017,
+              0.004028879144770835,
+              0.0
+            ],
+            [
+              0.2500000000000028,
+              0.004028884733701586,
+              0.0
+            ],
+            [
+              3.6393534775615415e-18,
+              0.004028884706126291,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.006009999999999923,
+          "heat": 8.587805221007125e-06,
+          "energy_error": 5.421010862427522e-18,
+          "positions": [
+            [
+              1.3084694441143722e-16,
+              -6.334946680004577e-05,
+              0.0
+            ],
+            [
+              0.2500000000000209,
+              -6.334955300800443e-05,
+              0.0
+            ],
+            [
+              0.500000000003384,
+              -6.33358652569016e-05,
+              0.0
+            ],
+            [
+              0.7500000003187489,
+              -6.482740387677546e-05,
+              0.0
+            ],
+            [
+              0.9999999996778461,
+              2.5371643109380136e-05,
+              0.0
+            ],
+            [
+              0.9999999996778461,
+              0.003974628356890617,
+              0.0
+            ],
+            [
+              0.7500000003187489,
+              0.004064827403876767,
+              0.0
+            ],
+            [
+              0.500000000003384,
+              0.0040633358652568926,
+              0.0
+            ],
+            [
+              0.2500000000000209,
+              0.004063349553008003,
+              0.0
+            ],
+            [
+              1.3085234004747083e-16,
+              0.004063349466800052,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.007009999999999883,
+          "heat": 1.4930043060936062e-05,
+          "energy_error": 6.288372600415926e-18,
+          "positions": [
+            [
+              1.0734622159286915e-15,
+              -0.00010576363736722737,
+              0.0
+            ],
+            [
+              0.2500000000000995,
+              -0.00010576386671610563,
+              0.0
+            ],
+            [
+              0.500000000011352,
+              -0.00010573443088815609,
+              0.0
+            ],
+            [
+              0.7500000007777461,
+              -0.00010829203131233318,
+              0.0
+            ],
+            [
+              0.9999999992108021,
+              1.1950414788378635e-05,
+              0.0
+            ],
+            [
+              0.9999999992108021,
+              0.003988049585211617,
+              0.0
+            ],
+            [
+              0.7500000007777461,
+              0.0041082920313123255,
+              0.0
+            ],
+            [
+              0.500000000011352,
+              0.004105734430888145,
+              0.0
+            ],
+            [
+              0.2500000000000995,
+              0.004105763866716105,
+              0.0
+            ],
+            [
+              1.0734728581833018e-15,
+              0.004105763637367231,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.008009999999999842,
+          "heat": 2.3598317281776163e-05,
+          "energy_error": 8.890457814381136e-18,
+          "positions": [
+            [
+              5.6499372720979615e-15,
+              -0.000155131349138257,
+              0.0
+            ],
+            [
+              0.2500000000003727,
+              -0.0001551318899257152,
+              0.0
+            ],
+            [
+              0.5000000000321634,
+              -0.0001550744582545654,
+              0.0
+            ],
+            [
+              0.7500000016673383,
+              -0.00015915336955852952,
+              0.0
+            ],
+            [
+              0.9999999983001228,
+              -5.923043329759898e-06,
+              0.0
+            ],
+            [
+              0.9999999983001228,
+              0.004005923043329751,
+              0.0
+            ],
+            [
+              0.7500000016673383,
+              0.004159153369558518,
+              0.0
+            ],
+            [
+              0.5000000000321634,
+              0.004155074458254551,
+              0.0
+            ],
+            [
+              0.2500000000003727,
+              0.004155131889925717,
+              0.0
+            ],
+            [
+              5.649951929679943e-15,
+              0.00415513134913826,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.009009999999999801,
+          "heat": 3.453138554426345e-05,
+          "energy_error": 1.0516761073109393e-17,
+          "positions": [
+            [
+              2.3319823647098684e-14,
+              -0.00021033899106398543,
+              0.0
+            ],
+            [
+              0.25000000000118316,
+              -0.00021034015172572226,
+              0.0
+            ],
+            [
+              0.5000000000800162,
+              -0.00021023629066815693,
+              0.0
+            ],
+            [
+              0.7500000032330421,
+              -0.00021638328885239839,
+              0.0
+            ],
+            [
+              0.9999999966857457,
+              -2.7908972584312065e-05,
+              0.0
+            ],
+            [
+              0.9999999966857457,
+              0.004027908972584299,
+              0.0
+            ],
+            [
+              0.7500000032330421,
+              0.004216383288852389,
+              0.0
+            ],
+            [
+              0.5000000000800162,
+              0.004210236290668144,
+              0.0
+            ],
+            [
+              0.25000000000118316,
+              0.004210340151725721,
+              0.0
+            ],
+            [
+              2.3319839682581868e-14,
+              0.004210338991063985,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.01000999999999976,
+          "heat": 4.748780703952045e-05,
+          "energy_error": 1.1926223897340549e-17,
+          "positions": [
+            [
+              8.138446766023712e-14,
+              -0.0002701795540540804,
+              0.0
+            ],
+            [
+              0.250000000003301,
+              -0.00027018186371228326,
+              0.0
+            ],
+            [
+              0.5000000001794921,
+              -0.00027000517188127844,
+              0.0
+            ],
+            [
+              0.7500000057835045,
+              -0.00027885527154993434,
+              0.0
+            ],
+            [
+              0.99999999403366,
+              -5.3625027073716745e-05,
+              0.0
+            ],
+            [
+              0.99999999403366,
+              0.004053625027073701,
+              0.0
+            ],
+            [
+              0.7500000057835045,
+              0.004278855271549926,
+              0.0
+            ],
+            [
+              0.5000000001794921,
+              0.004270005171881264,
+              0.0
+            ],
+            [
+              0.250000000003301,
+              0.004270181863712281,
+              0.0
+            ],
+            [
+              8.138447702571541e-14,
+              0.004270179554054082,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.01100999999999972,
+          "heat": 6.207151304066686e-05,
+          "energy_error": 1.3227266504323154e-17,
+          "positions": [
+            [
+              2.4969681280398576e-13,
+              -0.0003333783388590546,
+              0.0
+            ],
+            [
+              0.25000000000829997,
+              -0.0003333826574911381,
+              0.0
+            ],
+            [
+              0.5000000003699591,
+              -0.0003330968376906275,
+              0.0
+            ],
+            [
+              0.7500000096798664,
+              -0.0003453662960574255,
+              0.0
+            ],
+            [
+              0.9999999899417484,
+              -8.265312037592389e-05,
+              0.0
+            ],
+            [
+              0.9999999899417484,
+              0.004082653120375906,
+              0.0
+            ],
+            [
+              0.7500000096798664,
+              0.004345366296057417,
+              0.0
+            ],
+            [
+              0.5000000003699591,
+              0.004333096837690613,
+              0.0
+            ],
+            [
+              0.25000000000829997,
+              0.004333382657491134,
+              0.0
+            ],
+            [
+              2.496968098647631e-13,
+              0.004333378338859057,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.012009999999999679,
+          "heat": 7.776800356676826e-05,
+          "energy_error": 1.441988889405721e-17,
+          "positions": [
+            [
+              6.902057065434176e-13,
+              -0.00039861949208227826,
+              0.0
+            ],
+            [
+              0.2500000000191429,
+              -0.0003986271556776499,
+              0.0
+            ],
+            [
+              0.5000000007104706,
+              -0.00039818400329599265,
+              0.0
+            ],
+            [
+              0.7500000153154781,
+              -0.00041465968106312284,
+              0.0
+            ],
+            [
+              0.999999983954561,
+              -0.00011454664349321413,
+              0.0
+            ],
+            [
+              0.999999983954561,
+              0.004114546643493196,
+              0.0
+            ],
+            [
+              0.7500000153154781,
+              0.004414659681063113,
+              0.0
+            ],
+            [
+              0.5000000007104706,
+              0.004398184003295978,
+              0.0
+            ],
+            [
+              0.2500000000191429,
+              0.004398627155677645,
+              0.0
+            ],
+            [
+              6.902056922126492e-13,
+              0.004398619492082278,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.013009999999999638,
+          "heat": 9.203644230833916e-05,
+          "energy_error": 1.6696713456276768e-17,
+          "positions": [
+            [
+              1.7486279769525124e-12,
+              -0.00046459471342546354,
+              0.0
+            ],
+            [
+              0.25000000004104,
+              -0.00046460744602640496,
+              0.0
+            ],
+            [
+              0.5000000012847144,
+              -0.00046395592372116423,
+              0.0
+            ],
+            [
+              0.7500000230862092,
+              -0.0004854902176402115,
+              0.0
+            ],
+            [
+              0.999999975587159,
+              -0.00014883814365409043,
+              0.0
+            ],
+            [
+              0.999999975587159,
+              0.0041488381436540775,
+              0.0
+            ],
+            [
+              0.7500000230862092,
+              0.0044854902176402036,
+              0.0
+            ],
+            [
+              0.5000000012847144,
+              0.004463955923721153,
+              0.0
+            ],
+            [
+              0.25000000004104,
+              0.0044646074460263935,
+              0.0
+            ],
+            [
+              1.7486279513354878e-12,
+              0.004464594713425473,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.014009999999999597,
+          "heat": 9.594398620094176e-05,
+          "energy_error": -1.4258586715845678e-12,
+          "positions": [
+            [
+              4.112839897487996e-12,
+              -0.0005306039546174098,
+              0.0
+            ],
+            [
+              0.2500000000826307,
+              -0.0005306220856664338,
+              0.0
+            ],
+            [
+              0.500000002205398,
+              -0.0005297553949766221,
+              0.0
+            ],
+            [
+              0.7500000333545128,
+              -0.0005571053254942227,
+              0.0
+            ],
+            [
+              0.9999999643553987,
+              -0.0001850530045268556,
+              0.0
+            ],
+            [
+              0.9999999643553987,
+              0.0041850530045268435,
+              0.0
+            ],
+            [
+              0.7500000333545128,
+              0.0045571053254942154,
+              0.0
+            ],
+            [
+              0.500000002205398,
+              0.004529755394976607,
+              0.0
+            ],
+            [
+              0.2500000000826307,
+              0.004530622085666425,
+              0.0
+            ],
+            [
+              4.112839860582991e-12,
+              0.004530603954617441,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.015009999999999557,
+          "heat": 9.770137441509544e-05,
+          "energy_error": -1.425859647366523e-12,
+          "positions": [
+            [
+              9.070747558250751e-12,
+              -0.0005966131958093561,
+              0.0
+            ],
+            [
+              0.2500000001575219,
+              -0.0005966367253063397,
+              0.0
+            ],
+            [
+              0.5000000036171436,
+              -0.0005955548662905024,
+              0.0
+            ],
+            [
+              0.7500000464189062,
+              -0.0006291467062759539,
+              0.0
+            ],
+            [
+              0.9999999498018897,
+              -0.0002227313082173557,
+              0.0
+            ],
+            [
+              0.9999999498018897,
+              0.004222731308217344,
+              0.0
+            ],
+            [
+              0.7500000464189062,
+              0.0046291467062759455,
+              0.0
+            ],
+            [
+              0.5000000036171436,
+              0.004595554866290489,
+              0.0
+            ],
+            [
+              0.2500000001575219,
+              0.004596636725306333,
+              0.0
+            ],
+            [
+              9.07074751005777e-12,
+              0.004596613195809409,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.016009999999999518,
+          "heat": 9.880863794380764e-05,
+          "energy_error": 2.5630029782536257e-13,
+          "positions": [
+            [
+              1.890850066484372e-11,
+              -0.0006626224370013024,
+              0.0
+            ],
+            [
+              0.25000000028618224,
+              -0.0006626513649459988,
+              0.0
+            ],
+            [
+              0.5000000056970108,
+              -0.0006613543377029481,
+              0.0
+            ],
+            [
+              0.7500000624939386,
+              -0.0007014399362163121,
+              0.0
+            ],
+            [
+              0.99999993151341,
+              -0.0002614932613561479,
+              0.0
+            ],
+            [
+              0.99999993151341,
+              0.004261493261356135,
+              0.0
+            ],
+            [
+              0.7500000624939386,
+              0.004701439936216301,
+              0.0
+            ],
+            [
+              0.5000000056970108,
+              0.004661354337702931,
+              0.0
+            ],
+            [
+              0.25000000028618224,
+              0.004662651364945993,
+              0.0
+            ],
+            [
+              1.8908500608708237e-11,
+              0.004662622437001377,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.017009999999999477,
+          "heat": 9.992980794508225e-05,
+          "energy_error": 2.5630029782536257e-13,
+          "positions": [
+            [
+              3.7496673710033464e-11,
+              -0.0007286316781932487,
+              0.0
+            ],
+            [
+              0.2500000004981505,
+              -0.0007286660045851968,
+              0.0
+            ],
+            [
+              0.500000008652638,
+              -0.0007271538092715132,
+              0.0
+            ],
+            [
+              0.7500000816983537,
+              -0.0007738662996908703,
+              0.0
+            ],
+            [
+              0.9999999091321059,
+              -0.0003009827422642686,
+              0.0
+            ],
+            [
+              0.9999999091321059,
+              0.004300982742264251,
+              0.0
+            ],
+            [
+              0.7500000816983537,
+              0.004773866299690858,
+              0.0
+            ],
+            [
+              0.500000008652638,
+              0.004727153809271493,
+              0.0
+            ],
+            [
+              0.2500000004981505,
+              0.004728666004585192,
+              0.0
+            ],
+            [
+              3.74966736506628e-11,
+              0.004728631678193345,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.018009999999999436,
+          "heat": 0.0001005401343871979,
+          "energy_error": 1.415651883912572e-12,
+          "positions": [
+            [
+              7.11159392975363e-11,
+              -0.000794640919385195,
+              0.0
+            ],
+            [
+              0.2500000008344616,
+              -0.0007946806442235895,
+              0.0
+            ],
+            [
+              0.5000000127179338,
+              -0.000792953281074192,
+              0.0
+            ],
+            [
+              0.7500001040506612,
+              -0.00084633385952722,
+              0.0
+            ],
+            [
+              0.9999998823613814,
+              -0.0003408969508654408,
+              0.0
+            ],
+            [
+              0.9999998823613814,
+              0.004340896950865423,
+              0.0
+            ],
+            [
+              0.7500001040506612,
+              0.00484633385952721,
+              0.0
+            ],
+            [
+              0.5000000127179338,
+              0.004792953281074174,
+              0.0
+            ],
+            [
+              0.2500000008344616,
+              0.004794680644223585,
+              0.0
+            ],
+            [
+              7.111593923872003e-11,
+              0.004794640919385313,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.019009999999999395,
+          "heat": 0.00010085312666887669,
+          "energy_error": 1.4156515586519203e-12,
+          "positions": [
+            [
+              1.2957297051332522e-10,
+              -0.0008606501605771465,
+              0.0
+            ],
+            [
+              0.25000000135016376,
+              -0.0008606952838606444,
+              0.0
+            ],
+            [
+              0.5000000181464497,
+              -0.0008587527532117179,
+              0.0
+            ],
+            [
+              0.7500001294704978,
+              -0.0009188211331078866,
+              0.0
+            ],
+            [
+              0.9999998509680983,
+              -0.00038107559237468097,
+              0.0
+            ],
+            [
+              0.9999998509680983,
+              0.004381075592374664,
+              0.0
+            ],
+            [
+              0.7500001294704978,
+              0.004918821133107879,
+              0.0
+            ],
+            [
+              0.5000000181464497,
+              0.004858752753211702,
+              0.0
+            ],
+            [
+              0.25000000135016376,
+              0.004860695283860638,
+              0.0
+            ],
+            [
+              1.2957297045506343e-10,
+              0.004860650160577281,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.020009999999999355,
+          "heat": 0.00010116680063606427,
+          "energy_error": 1.4156519923327893e-12,
+          "positions": [
+            [
+              2.2765082660267137e-10,
+              -0.0009266594017691051,
+              0.0
+            ],
+            [
+              0.2500000021167542,
+              -0.000926709923495579,
+              0.0
+            ],
+            [
+              0.5000000252028493,
+              -0.0009245522258091353,
+              0.0
+            ],
+            [
+              0.7500001577840926,
+              -0.0009913178357362938,
+              0.0
+            ],
+            [
+              0.999999814782474,
+              -0.0004213808025956516,
+              0.0
+            ],
+            [
+              0.999999814782474,
+              0.004421380802595634,
+              0.0
+            ],
+            [
+              0.7500001577840926,
+              0.004991317835736288,
+              0.0
+            ],
+            [
+              0.5000000252028493,
+              0.004924552225809118,
+              0.0
+            ],
+            [
+              0.2500000021167542,
+              0.004926709923495575,
+              0.0
+            ],
+            [
+              2.2765082654496379e-10,
+              0.004926659401769249,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.021009999999999314,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903996427787172e-12,
+          "positions": [
+            [
+              3.8692477334346605e-10,
+              -0.0009926686429610756,
+              0.0
+            ],
+            [
+              0.2500000032243457,
+              -0.0009927245631272841,
+              0.0
+            ],
+            [
+              0.5000000341528292,
+              -0.0009903516990163981,
+              0.0
+            ],
+            [
+              0.7500001887344104,
+              -0.0010638158508791981,
+              0.0
+            ],
+            [
+              0.9999997736949476,
+              -0.0004617037789694512,
+              0.0
+            ],
+            [
+              0.9999997736949476,
+              0.004461703778969434,
+              0.0
+            ],
+            [
+              0.7500001887344104,
+              0.00506381585087919,
+              0.0
+            ],
+            [
+              0.5000000341528292,
+              0.004990351699016382,
+              0.0
+            ],
+            [
+              0.2500000032243457,
+              0.004992724563127279,
+              0.0
+            ],
+            [
+              3.8692477328631283e-10,
+              0.004992668642961217,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.022009999999999273,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903998596191517e-12,
+          "positions": [
+            [
+              6.379541829687048e-10,
+              -0.0010586778841530692,
+              0.0
+            ],
+            [
+              0.25000000478336215,
+              -0.00105873920275424,
+              0.0
+            ],
+            [
+              0.5000000452519705,
+              -0.0010561511730078044,
+              0.0
+            ],
+            [
+              0.750000221994692,
+              -0.0011363138533047631,
+              0.0
+            ],
+            [
+              0.999999727650993,
+              -0.000502026767281186,
+              0.0
+            ],
+            [
+              0.999999727650993,
+              0.004502026767281168,
+              0.0
+            ],
+            [
+              0.750000221994692,
+              0.005136313853304755,
+              0.0
+            ],
+            [
+              0.5000000452519705,
+              0.005056151173007785,
+              0.0
+            ],
+            [
+              0.25000000478336215,
+              0.005058739202754235,
+              0.0
+            ],
+            [
+              6.379541829147111e-10,
+              0.005058677884153185,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.023009999999999232,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              1.0228341589605793e-09,
+              -0.0011246871253450938,
+              0.0
+            ],
+            [
+              0.25000000692556923,
+              -0.0011247538423744255,
+              0.0
+            ],
+            [
+              0.5000000587341467,
+              -0.0011219506479802706,
+              0.0
+            ],
+            [
+              0.7500002571828871,
+              -0.0012088118421694411,
+              0.0
+            ],
+            [
+              0.9999996766459752,
+              -0.0005423497681795023,
+              0.0
+            ],
+            [
+              0.9999996766459752,
+              0.004542349768179486,
+              0.0
+            ],
+            [
+              0.7500002571828871,
+              0.005208811842169436,
+              0.0
+            ],
+            [
+              0.5000000587341467,
+              0.005121950647980249,
+              0.0
+            ],
+            [
+              0.25000000692556923,
+              0.005124753842374424,
+              0.0
+            ],
+            [
+              1.0228341589101006e-09,
+              0.005124687125345226,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02400999999999919,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              1.5980578646357134e-09,
+              -0.0011906963665371697,
+              0.0
+            ],
+            [
+              0.25000000980426085,
+              -0.0011907684819852317,
+              0.0
+            ],
+            [
+              0.5000000748000825,
+              -0.00118775012415044,
+              0.0
+            ],
+            [
+              0.750000293877506,
+              -0.0012813098167261223,
+              0.0
+            ],
+            [
+              0.9999996207191173,
+              -0.0005826727821974639,
+              0.0
+            ],
+            [
+              0.9999996207191173,
+              0.0045826727821974495,
+              0.0
+            ],
+            [
+              0.750000293877506,
+              0.005281309816726121,
+              0.0
+            ],
+            [
+              0.5000000748000825,
+              0.005187750124150419,
+              0.0
+            ],
+            [
+              0.25000000980426085,
+              0.005190768481985229,
+              0.0
+            ],
+            [
+              1.5980578645887496e-09,
+              0.005190696366537293,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02500999999999915,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904002933000207e-12,
+          "positions": [
+            [
+              2.437603787790125e-09,
+              -0.001256705607729323,
+              0.0
+            ],
+            [
+              0.25000001359346125,
+              -0.0012567831215833792,
+              0.0
+            ],
+            [
+              0.5000000936066947,
+              -0.0012535496017507027,
+              0.0
+            ],
+            [
+              0.7500003316348761,
+              -0.0013538077763246051,
+              0.0
+            ],
+            [
+              0.9999995599461615,
+              -0.0006229958097561535,
+              0.0
+            ],
+            [
+              0.9999995599461615,
+              0.00462299580975614,
+              0.0
+            ],
+            [
+              0.7500003316348761,
+              0.005353807776324604,
+              0.0
+            ],
+            [
+              0.5000000936066947,
+              0.005253549601750678,
+              0.0
+            ],
+            [
+              0.25000001359346125,
+              0.005256783121583376,
+              0.0
+            ],
+            [
+              2.437603787750613e-09,
+              0.005256705607729449,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02600999999999911,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904002933000207e-12,
+          "positions": [
+            [
+              3.6361236795560947e-09,
+              -0.0013227148489215871,
+              0.0
+            ],
+            [
+              0.2500000184860479,
+              -0.0013227977611648416,
+              0.0
+            ],
+            [
+              0.5000001152577996,
+              -0.001319349081024271,
+              0.0
+            ],
+            [
+              0.7500003700069912,
+              -0.0014263057204064772,
+              0.0
+            ],
+            [
+              0.9999994944310944,
+              -0.0006633188511747773,
+              0.0
+            ],
+            [
+              0.9999994944310944,
+              0.004663318851174766,
+              0.0
+            ],
+            [
+              0.7500003700069912,
+              0.005426305720406472,
+              0.0
+            ],
+            [
+              0.5000001152577996,
+              0.005319349081024247,
+              0.0
+            ],
+            [
+              0.2500000184860479,
+              0.00532279776116484,
+              0.0
+            ],
+            [
+              3.6361236795312602e-09,
+              0.005322714848921714,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02700999999999907,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904001848798035e-12,
+          "positions": [
+            [
+              5.312069421168917e-09,
+              -0.0013887240901140098,
+              0.0
+            ],
+            [
+              0.25000002469075666,
+              -0.001388812400724791,
+              0.0
+            ],
+            [
+              0.5000001397967496,
+              -0.0013851485622195625,
+              0.0
+            ],
+            [
+              0.7500004085591033,
+              -0.001498803648494845,
+              0.0
+            ],
+            [
+              0.9999994242973503,
+              -0.0007036419066866155,
+              0.0
+            ],
+            [
+              0.9999994242973503,
+              0.004703641906686601,
+              0.0
+            ],
+            [
+              0.7500004085591033,
+              0.005498803648494844,
+              0.0
+            ],
+            [
+              0.5000001397967496,
+              0.005385148562219536,
+              0.0
+            ],
+            [
+              0.25000002469075666,
+              0.00538881240072479,
+              0.0
+            ],
+            [
+              5.312069421159448e-09,
+              0.005388724090114135,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.02800999999999903,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.790399968039369e-12,
+          "positions": [
+            [
+              7.610563527188731e-09,
+              -0.0014547333313066537,
+              0.0
+            ],
+            [
+              0.2500000324280992,
+              -0.0014548270402575622,
+              0.0
+            ],
+            [
+              0.5000001672014586,
+              -0.0014509480455841388,
+              0.0
+            ],
+            [
+              0.7500004468862412,
+              -0.0015713015601796427,
+              0.0
+            ],
+            [
+              0.9999993496789135,
+              -0.0007439649764598041,
+              0.0
+            ],
+            [
+              0.9999993496789135,
+              0.004743964976459793,
+              0.0
+            ],
+            [
+              0.7500004468862412,
+              0.0055713015601796465,
+              0.0
+            ],
+            [
+              0.5000001672014586,
+              0.005450948045584114,
+              0.0
+            ],
+            [
+              0.2500000324280992,
+              0.005454827040257563,
+              0.0
+            ],
+            [
+              7.610563527194619e-09,
+              0.0054547333313067796,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.029009999999998988,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              1.0705791638302034e-08,
+              -0.0015207425724995964,
+              0.0
+            ],
+            [
+              0.2500000419252898,
+              -0.00152084167975665,
+              0.0
+            ],
+            [
+              0.5000001973821763,
+              -0.0015167475313585428,
+              0.0
+            ],
+            [
+              0.7500004846279047,
+              -0.0016437994550994484,
+              0.0
+            ],
+            [
+              0.9999992707117282,
+              -0.0007842880606216914,
+              0.0
+            ],
+            [
+              0.9999992707117282,
+              0.004784288060621677,
+              0.0
+            ],
+            [
+              0.7500004846279047,
+              0.0056437994550994535,
+              0.0
+            ],
+            [
+              0.5000001973821763,
+              0.005516747531358519,
+              0.0
+            ],
+            [
+              0.2500000419252898,
+              0.005520841679756651,
+              0.0
+            ],
+            [
+              1.0705791638323274e-08,
+              0.005520742572499723,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.030009999999998947,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.790400401720238e-12,
+          "positions": [
+            [
+              1.4802679160302566e-08,
+              -0.0015867518136929374,
+              0.0
+            ],
+            [
+              0.250000053410343,
+              -0.001586856319214736,
+              0.0
+            ],
+            [
+              0.5000002301822342,
+              -0.001582547019770349,
+              0.0
+            ],
+            [
+              0.7500005214802982,
+              -0.0017162973329209606,
+              0.0
+            ],
+            [
+              0.99999918752578,
+              -0.0008246111592852737,
+              0.0
+            ],
+            [
+              0.99999918752578,
+              0.004824611159285256,
+              0.0
+            ],
+            [
+              0.7500005214802982,
+              0.005716297332920966,
+              0.0
+            ],
+            [
+              0.5000002301822342,
+              0.005582547019770322,
+              0.0
+            ],
+            [
+              0.250000053410343,
+              0.005586856319214737,
+              0.0
+            ],
+            [
+              1.4802679160339172e-08,
+              0.005586751813693063,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.031009999999998906,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904001848798035e-12,
+          "positions": [
+            [
+              2.0137610806468966e-08,
+              -0.0016527610548867971,
+              0.0
+            ],
+            [
+              0.2500000671055746,
+              -0.001652870958623746,
+              0.0
+            ],
+            [
+              0.5000002653818401,
+              -0.0016483465110287742,
+              0.0
+            ],
+            [
+              0.7500005572055953,
+              -0.0017887951933173777,
+              0.0
+            ],
+            [
+              0.9999991002381784,
+              -0.0008649342725761504,
+              0.0
+            ],
+            [
+              0.9999991002381784,
+              0.0048649342725761305,
+              0.0
+            ],
+            [
+              0.7500005572055953,
+              0.005788795193317385,
+              0.0
+            ],
+            [
+              0.5000002653818401,
+              0.005648346511028744,
+              0.0
+            ],
+            [
+              0.2500000671055746,
+              0.005652870958623744,
+              0.0
+            ],
+            [
+              2.0137610806520933e-08,
+              0.005652761054886924,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03200999999999913,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904002933000207e-12,
+          "positions": [
+            [
+              2.697796336138753e-08,
+              -0.0017187702960813193,
+              0.0
+            ],
+            [
+              0.25000008322077744,
+              -0.0017188855979749567,
+              0.0
+            ],
+            [
+              0.5000003027048452,
+              -0.001714146005320157,
+              0.0
+            ],
+            [
+              0.7500005916378943,
+              -0.0018612930359469368,
+              0.0
+            ],
+            [
+              0.9999990089474949,
+              -0.0009052574006583937,
+              0.0
+            ],
+            [
+              0.9999990089474949,
+              0.004905257400658375,
+              0.0
+            ],
+            [
+              0.7500005916378943,
+              0.005861293035946943,
+              0.0
+            ],
+            [
+              0.5000003027048452,
+              0.005714146005320124,
+              0.0
+            ],
+            [
+              0.25000008322077744,
+              0.005718885597974952,
+              0.0
+            ],
+            [
+              2.6977963361454862e-08,
+              0.0057187702960814464,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.033009999999999436,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              3.562024969101249e-08,
+              -0.0017847795372766737,
+              0.0
+            ],
+            [
+              0.2500001019463983,
+              -0.001784900237259133,
+              0.0
+            ],
+            [
+              0.5000003418282497,
+              -0.0017799455028045669,
+              0.0
+            ],
+            [
+              0.750000624685682,
+              -0.001933790860432902,
+              0.0
+            ],
+            [
+              0.9999989137295386,
+              -0.000945580543757823,
+              0.0
+            ],
+            [
+              0.9999989137295386,
+              0.004945580543757805,
+              0.0
+            ],
+            [
+              0.750000624685682,
+              0.00593379086043291,
+              0.0
+            ],
+            [
+              0.5000003418282497,
+              0.005779945502804532,
+              0.0
+            ],
+            [
+              0.2500001019463983,
+              0.005784900237259129,
+              0.0
+            ],
+            [
+              3.562024969109521e-08,
+              0.005784779537276802,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03400999999999974,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904002933000207e-12,
+          "positions": [
+            [
+              4.6386716327365475e-08,
+              -0.001850788778473055,
+              0.0
+            ],
+            [
+              0.2500001234470472,
+              -0.0018509148764667032,
+              0.0
+            ],
+            [
+              0.5000003823940822,
+              -0.0018457450036137564,
+              0.0
+            ],
+            [
+              0.7500006563308236,
+              -0.0020062886663461013,
+              0.0
+            ],
+            [
+              0.9999988146346824,
+              -0.0009859037021813298,
+              0.0
+            ],
+            [
+              0.9999988146346824,
+              0.00498590370218131,
+              0.0
+            ],
+            [
+              0.7500006563308236,
+              0.006006288666346116,
+              0.0
+            ],
+            [
+              0.5000003823940822,
+              0.005845745003613725,
+              0.0
+            ],
+            [
+              0.2500001234470472,
+              0.005850914876466702,
+              0.0
+            ],
+            [
+              4.638671632746352e-08,
+              0.005850788778473184,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03501000000000005,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904001848798035e-12,
+          "positions": [
+            [
+              5.962029700715068e-08,
+              -0.0019167980196706823,
+              0.0
+            ],
+            [
+              0.25000014785568514,
+              -0.0019169295155879638,
+              0.0
+            ],
+            [
+              0.5000004240231452,
+              -0.0019115445078505859,
+              0.0
+            ],
+            [
+              0.7500006866242516,
+              -0.00207878645319103,
+              0.0
+            ],
+            [
+              0.9999987116867629,
+              -0.0010262268763311573,
+              0.0
+            ],
+            [
+              0.9999987116867629,
+              0.005026226876331142,
+              0.0
+            ],
+            [
+              0.7500006866242516,
+              0.006078786453191044,
+              0.0
+            ],
+            [
+              0.5000004240231452,
+              0.0059115445078505545,
+              0.0
+            ],
+            [
+              0.25000014785568514,
+              0.005916929515587963,
+              0.0
+            ],
+            [
+              5.962029700726408e-08,
+              0.005916798019670812,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.036010000000000354,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              7.567789860218277e-08,
+              -0.001982807260869795,
+              0.0
+            ],
+            [
+              0.25000017526881474,
+              -0.0019829441546133117,
+              0.0
+            ],
+            [
+              0.5000004663300386,
+              -0.0019773440155899605,
+              0.0
+            ],
+            [
+              0.7500007156786875,
+              -0.0021512842203962332,
+              0.0
+            ],
+            [
+              0.9999986048835029,
+              -0.0010665500667133314,
+              0.0
+            ],
+            [
+              0.9999986048835029,
+              0.005066550066713316,
+              0.0
+            ],
+            [
+              0.7500007156786875,
+              0.006151284220396248,
+              0.0
+            ],
+            [
+              0.5000004663300386,
+              0.005977344015589929,
+              0.0
+            ],
+            [
+              0.25000017526881474,
+              0.005982944154613313,
+              0.0
+            ],
+            [
+              7.567789860230925e-08,
+              0.005982807260869925,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03701000000000066,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903996427787172e-12,
+          "positions": [
+            [
+              9.492208095475728e-08,
+              -0.0020488165020706543,
+              0.0
+            ],
+            [
+              0.2500002057429543,
+              -0.0020489587935334963,
+              0.0
+            ],
+            [
+              0.5000005089387768,
+              -0.0020431435268812473,
+              0.0
+            ],
+            [
+              0.7500007436588821,
+              -0.0022237819673095213,
+              0.0
+            ],
+            [
+              0.9999984941983387,
+              -0.0011068732739397977,
+              0.0
+            ],
+            [
+              0.9999984941983387,
+              0.005106873273939781,
+              0.0
+            ],
+            [
+              0.7500007436588821,
+              0.0062237819673095374,
+              0.0
+            ],
+            [
+              0.5000005089387768,
+              0.0060431435268812166,
+              0.0
+            ],
+            [
+              0.2500002057429543,
+              0.0060489587935334994,
+              0.0
+            ],
+            [
+              9.492208095489021e-08,
+              0.0060488165020707845,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03801000000000097,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903996427787172e-12,
+          "positions": [
+            [
+              1.1771128425517545e-07,
+              -0.002114825743273535,
+              0.0
+            ],
+            [
+              0.2500002392926268,
+              -0.002114973432339878,
+              0.0
+            ],
+            [
+              0.5000005514983055,
+              -0.0021089430417520075,
+              0.0
+            ],
+            [
+              0.750000770769959,
+              -0.002296279693198205,
+              0.0
+            ],
+            [
+              0.9999983795834588,
+              -0.0011471964987241864,
+              0.0
+            ],
+            [
+              0.9999983795834588,
+              0.005147196498724172,
+              0.0
+            ],
+            [
+              0.750000770769959,
+              0.006296279693198226,
+              0.0
+            ],
+            [
+              0.5000005514983055,
+              0.006108943041751976,
+              0.0
+            ],
+            [
+              0.2500002392926268,
+              0.006114973432339878,
+              0.0
+            ],
+            [
+              1.177112842553132e-07,
+              0.006114825743273666,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.03901000000000127,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903996427787172e-12,
+          "positions": [
+            [
+              1.4438885210111175e-07,
+              -0.002180834984478712,
+              0.0
+            ],
+            [
+              0.250000275890021,
+              -0.002180988071024682,
+              0.0
+            ],
+            [
+              0.5000005936971896,
+              -0.002174742560212855,
+              0.0
+            ],
+            [
+              0.7500007972445272,
+              -0.002368777397254314,
+              0.0
+            ],
+            [
+              0.9999982609738292,
+              -0.0011875197418714984,
+              0.0
+            ],
+            [
+              0.9999982609738292,
+              0.005187519741871481,
+              0.0
+            ],
+            [
+              0.7500007972445272,
+              0.006368777397254325,
+              0.0
+            ],
+            [
+              0.5000005936971895,
+              0.006174742560212815,
+              0.0
+            ],
+            [
+              0.250000275890021,
+              0.006180988071024678,
+              0.0
+            ],
+            [
+              1.4438885210124016e-07,
+              0.006180834984478842,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04001000000000158,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903998596191517e-12,
+          "positions": [
+            [
+              1.752711899006723e-07,
+              -0.0022468442256864648,
+              0.0
+            ],
+            [
+              0.250000315466389,
+              -0.0022470027095812467,
+              0.0
+            ],
+            [
+              0.5000006352768042,
+              -0.0022405420822631072,
+              0.0
+            ],
+            [
+              0.750000823329273,
+              -0.0024412750786044217,
+              0.0
+            ],
+            [
+              0.9999981382919318,
+              -0.0012278430042623563,
+              0.0
+            ],
+            [
+              0.9999981382919318,
+              0.0052278430042623355,
+              0.0
+            ],
+            [
+              0.750000823329273,
+              0.006441275078604433,
+              0.0
+            ],
+            [
+              0.500000635276804,
+              0.006240542082263066,
+              0.0
+            ],
+            [
+              0.250000315466389,
+              0.006247002709581239,
+              0.0
+            ],
+            [
+              1.7527118990078378e-07,
+              0.006246844225686595,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.041010000000001885,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7903996427787172e-12,
+          "positions": [
+            [
+              2.1063548111543302e-07,
+              -0.0023128534668970593,
+              0.0
+            ],
+            [
+              0.2500003579151607,
+              -0.0023130173480042466,
+              0.0
+            ],
+            [
+              0.5000006760424144,
+              -0.0023063416078969033,
+              0.0
+            ],
+            [
+              0.7500008492717481,
+              -0.0025137727363235872,
+              0.0
+            ],
+            [
+              0.9999980114529283,
+              -0.0012681662868327564,
+              0.0
+            ],
+            [
+              0.9999980114529283,
+              0.005268166286832738,
+              0.0
+            ],
+            [
+              0.7500008492717481,
+              0.00651377273632359,
+              0.0
+            ],
+            [
+              0.5000006760424143,
+              0.006306341607896865,
+              0.0
+            ],
+            [
+              0.2500003579151607,
+              0.006313017348004237,
+              0.0
+            ],
+            [
+              2.106354811155243e-07,
+              0.0063128534668971895,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04201000000000219,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              2.5070745243211944e-07,
+              -0.0023788627081107404,
+              0.0
+            ],
+            [
+              0.25000040309665555,
+              -0.0023790319862898846,
+              0.0
+            ],
+            [
+              0.5000007158716335,
+              -0.0023721411371093928,
+              0.0
+            ],
+            [
+              0.7500008753080225,
+              -0.002586270369452521,
+              0.0
+            ],
+            [
+              0.9999978803699545,
+              -0.0013084895905505153,
+              0.0
+            ],
+            [
+              0.9999978803699545,
+              0.005308489590550495,
+              0.0
+            ],
+            [
+              0.7500008753080225,
+              0.006586270369452525,
+              0.0
+            ],
+            [
+              0.5000007158716335,
+              0.006372141137109347,
+              0.0
+            ],
+            [
+              0.25000040309665555,
+              0.006379031986289876,
+              0.0
+            ],
+            [
+              2.507074524321872e-07,
+              0.006378862708110869,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.0430100000000025,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904005101404552e-12,
+          "positions": [
+            [
+              2.956497281669617e-07,
+              -0.00244487194932772,
+              0.0
+            ],
+            [
+              0.2500004508441814,
+              -0.00244504662443604,
+              0.0
+            ],
+            [
+              0.5000007547198563,
+              -0.002437940669902538,
+              0.0
+            ],
+            [
+              0.7500009016518258,
+              -0.0026587679770171467,
+              0.0
+            ],
+            [
+              0.9999977449592646,
+              -0.0013488129163897577,
+              0.0
+            ],
+            [
+              0.9999977449592646,
+              0.005348812916389738,
+              0.0
+            ],
+            [
+              0.7500009016518258,
+              0.00665876797701715,
+              0.0
+            ],
+            [
+              0.5000007547198564,
+              0.0064379406699024855,
+              0.0
+            ],
+            [
+              0.2500004508441814,
+              0.006445046624436034,
+              0.0
+            ],
+            [
+              2.9564972816700334e-07,
+              0.0064448719493278486,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.044010000000002804,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.790400835401107e-12,
+          "positions": [
+            [
+              3.4555133942123865e-07,
+              -0.0025108811905481653,
+              0.0
+            ],
+            [
+              0.2500005009712271,
+              -0.0025110612624423697,
+              0.0
+            ],
+            [
+              0.500000792622432,
+              -0.002503740206290216,
+              0.0
+            ],
+            [
+              0.7500009284856892,
+              -0.0027312655580494505,
+              0.0
+            ],
+            [
+              0.999997605144975,
+              -0.001389136265304879,
+              0.0
+            ],
+            [
+              0.999997605144975,
+              0.005389136265304856,
+              0.0
+            ],
+            [
+              0.7500009284856892,
+              0.0067312655580494506,
+              0.0
+            ],
+            [
+              0.5000007926224321,
+              0.006503740206290169,
+              0.0
+            ],
+            [
+              0.2500005009712271,
+              0.006511061262442362,
+              0.0
+            ],
+            [
+              3.455513394212511e-07,
+              0.006510881190548294,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04501000000000311,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904009438213242e-12,
+          "positions": [
+            [
+              4.004189513741682e-07,
+              -0.0025768904317721875,
+              0.0
+            ],
+            [
+              0.2500005532793847,
+              -0.0025770759003103604,
+              0.0
+            ],
+            [
+              0.5000008296934758,
+              -0.002569539746302181,
+              0.0
+            ],
+            [
+              0.7500009559544729,
+              -0.0028037631116086246,
+              0.0
+            ],
+            [
+              0.999997460863183,
+              -0.0014294596382053992,
+              0.0
+            ],
+            [
+              0.999997460863183,
+              0.0054294596382053785,
+              0.0
+            ],
+            [
+              0.7500009559544729,
+              0.006803763111608625,
+              0.0
+            ],
+            [
+              0.5000008296934759,
+              0.006569539746302133,
+              0.0
+            ],
+            [
+              0.2500005532793847,
+              0.006577075900310352,
+              0.0
+            ],
+            [
+              4.0041895137415175e-07,
+              0.006576890431772315,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.046010000000003416,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904005101404552e-12,
+          "positions": [
+            [
+              4.601703404527412e-07,
+              -0.0026428996729998314,
+              0.0
+            ],
+            [
+              0.2500006075665965,
+              -0.0026430905380433116,
+              0.0
+            ],
+            [
+              0.5000008661213777,
+              -0.002635339289986582,
+              0.0
+            ],
+            [
+              0.7500009841615489,
+              -0.0028762606368014612,
+              0.0
+            ],
+            [
+              0.9999973120652987,
+              -0.0014697830359330468,
+              0.0
+            ],
+            [
+              0.9999973120652987,
+              0.0054697830359330245,
+              0.0
+            ],
+            [
+              0.7500009841615489,
+              0.00687626063680146,
+              0.0
+            ],
+            [
+              0.5000008661213778,
+              0.006635339289986537,
+              0.0
+            ],
+            [
+              0.2500006075665965,
+              0.006643090538043299,
+              0.0
+            ],
+            [
+              4.601703404526957e-07,
+              0.006642899672999959,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04701000000000372,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.790400401720238e-12,
+          "positions": [
+            [
+              5.246305915538013e-07,
+              -0.00270890891423107,
+              0.0
+            ],
+            [
+              0.25000066363528084,
+              -0.0027091051756462725,
+              0.0
+            ],
+            [
+              0.5000009021612227,
+              -0.0027011388374108356,
+              0.0
+            ],
+            [
+              0.750001013167719,
+              -0.002948758132801117,
+              0.0
+            ],
+            [
+              0.9999971587204735,
+              -0.0015101064592422154,
+              0.0
+            ],
+            [
+              0.9999971587204735,
+              0.00551010645924219,
+              0.0
+            ],
+            [
+              0.750001013167719,
+              0.006948758132801113,
+              0.0
+            ],
+            [
+              0.5000009021612228,
+              0.00670113883741079,
+              0.0
+            ],
+            [
+              0.2500006636352809,
+              0.0067091051756462605,
+              0.0
+            ],
+            [
+              5.246305915537966e-07,
+              0.006708908914231199,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.04801000000000403,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904000764595862e-12,
+          "positions": [
+            [
+              5.935313948771619e-07,
+              -0.0027749181554657942,
+              0.0
+            ],
+            [
+              0.25000072129990364,
+              -0.0027751198131259337,
+              0.0
+            ],
+            [
+              0.5000009381244829,
+              -0.0027669383886606675,
+              0.0
+            ],
+            [
+              0.750001042992844,
+              -0.0030212555988634454,
+              0.0
+            ],
+            [
+              0.9999970008170637,
+              -0.0015504299087846897,
+              0.0
+            ],
+            [
+              0.9999970008170637,
+              0.0055504299087846655,
+              0.0
+            ],
+            [
+              0.750001042992844,
+              0.007021255598863441,
+              0.0
+            ],
+            [
+              0.500000938124483,
+              0.006766938388660624,
+              0.0
+            ],
+            [
+              0.2500007212999037,
+              0.006775119813125925,
+              0.0
+            ],
+            [
+              5.935313948785096e-07,
+              0.006774918155465924,
+              0.0
+            ]
+          ]
+        },
+        {
+          "time": 0.049010000000004335,
+          "heat": 0.00010129943809157426,
+          "energy_error": 1.7904002933000207e-12,
+          "positions": [
+            [
+              6.665137053086411e-07,
+              -0.002840927396703808,
+              0.0
+            ],
+            [
+              0.250000780393574,
+              -0.00284113445049045,
+              0.0
+            ],
+            [
+              0.5000009743664454,
+              -0.0028327379438373027,
+              0.0
+            ],
+            [
+              0.7500010736199785,
+              -0.003093753034340377,
+              0.0
+            ],
+            [
+              0.9999968383631418,
+              -0.0015907533850992538,
+              0.0
+            ],
+            [
+              0.9999968383631418,
+              0.005590753385099229,
+              0.0
+            ],
+            [
+              0.7500010736199785,
+              0.007093753034340375,
+              0.0
+            ],
+            [
+              0.5000009743664455,
+              0.0068327379438372585,
+              0.0
+            ],
+            [
+              0.25000078039357404,
+              0.006841134450490438,
+              0.0
+            ],
+            [
+              6.66513705313077e-07,
+              0.006840927396703939,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "differences": {
+    "position": 2.0470551208989773e-10,
+    "velocity": 5.5114820485258065e-09
+  },
+  "wall_seconds": 43.496164400014095,
+  "scope": "Fixed material contact fixture only; no ALE join"
+}
