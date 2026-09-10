@@ -29,15 +29,17 @@ class State:
     isolated: bool = False
     mode: str = 'free'
     environment_heat: float = 0.
+    clutch_heat: float = 0.
+    brake_heat: float = 0.
 
 
 def initial(m,mode='free',**kwargs):
-    q,v=body.initial(m.mechanical,**kwargs);s=State(tuple(q),tuple(v),(0.,50.,50.)+(0.,)*7,mode=mode);validate(m,s);return s
+    q,v=body.initial(m.mechanical,**kwargs);s=State(tuple(map(float,q)),tuple(map(float,v)),(0.,50.,50.)+(0.,)*7,mode=mode);validate(m,s);return s
 
 
 def local(m,s):
     n=m.mechanical.mechanical.size
-    return d.State(s.q[:n],s.v[:n],s.circuit,s.time,s.bms_open,s.isolated,s.mode,environment_heat=s.environment_heat)
+    return d.State(s.q[:n],s.v[:n],s.circuit,s.time,s.bms_open,s.isolated,s.mode,s.clutch_heat,s.brake_heat,s.environment_heat)
 
 
 def validate(m,s):
@@ -52,7 +54,14 @@ def accounted(m,s):
     return cable+person['energy']+body.straps(m.mechanical,q,v)[2]
 
 
-def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.):
+class FreeCoordinates:
+    def __init__(self,m,q,v):self.model=m;self.q=np.asarray(q);self.v=np.asarray(v)
+    def expand(self,q):return q
+    def mapping(self,q):return np.eye(self.model.size)
+    def response(self,q,v,force,backend):return body.w.evaluate(self.model,q,v,force)['acceleration'],{}
+
+
+def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.,friction=None,_event_probe=False):
     validate(m,s);isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool or not np.isfinite(request):raise ValueError('Finite request and explicit isolation')
     for value in (clutch_capacity,brake_capacity):
@@ -61,20 +70,25 @@ def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.)
     if type(dt) not in (int,float) or not np.isfinite(dt) or not 0<dt<=m.electrical.transfer.dt:raise ValueError('Bounded timestep')
     if dt>.05*s.q[6]/mm.cells/(np.sqrt(mm.ea/mm.density)+abs(s.v[6])):raise ValueError('Unresolved cable step')
     dm=d.Model(mm,m.electrical);ls=local(m,s);old=tuple(map(float,d.legacy(dm,ls)));port,opened=d.electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open)
-    locked=ports.Sticking(mm,np.asarray(s.q[:nc]),np.asarray(s.v[:nc]),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
+    locked=FreeCoordinates(mm,s.q[:nc],s.v[:nc]) if s.mode=='free' else ports.Sticking(mm,np.asarray(s.q[:nc]),np.asarray(s.v[:nc]),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
     nr=len(locked.q);size=nr+nb
     def rhs(y):
         z=y[:size];u=y[size:2*size];circuit=y[2*size:2*size+10]
         cq=locked.expand(z[:nr]);cv=locked.mapping(z[:nr])@u[:nr];q=np.concatenate((cq,z[nr:]));v=np.concatenate((cv,u[nr:]))
         radius=float(ports.radius(mm,cq[6]));legacy=d.legacy(dm,ls,cq,cv,circuit);output,de=port(legacy,float(cv[-1]*radius),radius,float(request));gear=m.electrical.gear;c=gear.circuit
         mesh=gear.mesh_stiffness*legacy[2]+gear.mesh_damping*(cv[-2]/gear.ratio-cv[-1]);sf,heat,_,_=body.straps(m.mechanical,q,v)
+        losses=(0.,0.)
+        if friction is not None:
+            extra,losses=friction(q,v)
+            if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(losses)!=2 or not np.all(np.isfinite(losses)) or min(losses)<0:raise ValueError('Passive complete friction force/heat required')
+            sf+=extra
         f=sf[:nc].copy();f[-2]+=c.kt*circuit[0]-mesh/gear.ratio-c.viscous*cv[-2];f[-1]+=output*radius
         acc,reactions=locked.response(z[:nr],u[:nr],f,'reference')
         for kind,value in reactions.items():
-            if abs(value)>(clutch_capacity if kind=='clutch' else brake_capacity)+1e-10:raise d.CapacityTransition(kind)
+            if not _event_probe and abs(value)>(clutch_capacity if kind=='clutch' else brake_capacity)+1e-10:raise d.CapacityTransition(kind)
         person=body.b.evaluate(m.mechanical.person,q[nc:],v[nc:],sf[nc:]);dc=np.array((de[0],de[3],de[4],*de[5:12]))
-        return np.concatenate((u,acc,person['acceleration'],dc,(heat+person['heat_rate'],)))
-    y=np.concatenate((locked.q,s.q[nc:],locked.v,s.v[nc:],s.circuit,(s.environment_heat,)))
+        return np.concatenate((u,acc,person['acceleration'],dc,(heat+person['heat_rate'],*losses)))
+    y=np.concatenate((locked.q,s.q[nc:],locked.v,s.v[nc:],s.circuit,(s.environment_heat,s.clutch_heat,s.brake_heat)))
     a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);f=rhs(y+dt*c);end=y+dt*(a+2*b+2*c+f)/6
     q=np.concatenate((locked.expand(end[:nr]),end[nr:size]));v=np.concatenate((locked.mapping(end[:nr])@end[size:size+nr],end[size+nr:2*size]))
-    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,end[2*size:2*size+10])),s.time+dt,opened,isolated,s.mode,float(end[-1]));validate(m,result);return result
+    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,end[2*size:2*size+10])),s.time+dt,opened,isolated,s.mode,*map(float,end[-3:]));validate(m,result);return result

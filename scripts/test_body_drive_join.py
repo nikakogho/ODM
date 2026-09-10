@@ -6,6 +6,12 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 class DriveBodyTests(unittest.TestCase):
+    def test_every_static_or_free_mode_advances_and_accounts_energy(self):
+        m=self.model()
+        for mode in ('free','clutch','brake','both'):
+            s=a.initial(m,mode=mode,stretch=1.001);energy=a.accounted(m,s);end=a.step(m,s,1e-5)
+            self.assertEqual(end.mode,mode);self.assertLess(abs(a.accounted(m,end)-energy),1e-7)
+
     def model(self):return a.Model(fixture.JoinedTests().model(),a.d.electrical.from_inputs(reference()))
 
     def test_actual_current_and_reciprocal_body_transfer_conserve_energy(self):

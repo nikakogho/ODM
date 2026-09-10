@@ -19,3 +19,18 @@ and nonfinite rejection, and incomplete/source-mismatched run rejection.
 
 This is a new spatial diagnostic, not a replacement for the existing temporal
 limits or an assertion that two/four elements are adequate.
+
+## Result: failed, retained
+
+Fresh same-source runs completed: two elements in 224.66 wall seconds and four
+in 584.79 seconds. Maximum energy errors were 1.09e-7 and 2.31e-8 J. Nevertheless
+the comparison fails: cable position 0.06912 m, material velocity 6.2924 m/s,
+tension 33.36 N and capture time 0.0013966 s. Shared non-cable coordinates/rates
+also fail (these maxima include drive angles, not just person displacement).
+See `work/r25-adaptive-reduced-mesh-comparison-v1/summary.json`.
+
+The undamped two/four-element cable is not spatially resolved. The result does
+not by itself identify whether a particular omitted physical mechanism is the
+cause. Future constitutive/contact additions must be declared changes of the
+physical model and independently verified, not presented as numerical fixes
+to this undamped case. Higher-resolution runtime remains an engineering issue.
