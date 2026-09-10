@@ -4,6 +4,7 @@ Kept outside regression sources while the preceding source-frozen checkpoint
 runs. This is an experiment, not an integrated-world implementation.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import numpy as np
 from simulation.src.odm_sim import r10_planar_cable as cable
 from simulation.src.odm_sim import r14_transfer_1d as reel
@@ -23,8 +24,10 @@ class Model:
     packing: float = .8
     viscosity: float = 0.
 
+    @lru_cache(maxsize=32)
     def cable(self):return cable.Model(dimension=3,cells=self.cells,ea=self.ea,rho=self.density,
                                       viscosity=self.viscosity,gravity=(0.,0.,0.),contact_damping=0.)
+    @lru_cache(maxsize=32)
     def winding(self):return reel.Parameters(output_inertia=self.hardware_inertia,available_length=self.total_length,
                                              radius=self.core_radius,winding_width=self.width,winding_diameter=self.diameter,
                                              winding_packing=self.packing,winding_density=self.density)
@@ -47,7 +50,10 @@ def evaluate(m,y,drive_force=0.,hook_force=(0.,0.,0.)):
     acceleration=row['acceleration'].copy();position_rate=row['position_rate'].copy()
     r,j,rp=reel.geometry(m.winding(),length);mass=j/r**2;m0=m.density*h/2
     force0=m0*acceleration[0]
-    bias=u/h*(v[1]-u*g)
+    # Different upwind donors are used on payout and retrieval. Differentiate
+    # the actual first node position and changing cell width, not a payout-only
+    # simplification of that derivative.
+    bias=u*(position_rate[1]/h-g*u/(n*h))
     strain=max(0.,np.linalg.norm(g)-1.)
     # Reynolds energy transport at the free cut minus stored material export.
     material_term=.5*m.ea*strain**2+.5*m.density*u*u*(g@g-1.)

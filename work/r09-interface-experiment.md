@@ -43,3 +43,43 @@ refinement and runtime budgets, no projection/recreated states, finite
 inventory guards, then join actual electrical/gear/clutch/brake states.
 The closed spatial rope dynamics must still feed back onto a moving body and
 harness before R13/R14/R25 can be closed.
+
+## Subsequent correction and scope audit
+
+The retained payout-only formula gives an independently measured 0.0024 m/s²
+outlet-acceleration error in a perturbed retrieval fixture, versus below
+1e-10 m/s² on payout. The corrected expression differentiates the actual ALE
+node position rate and cell width. Both donor branches now pass the same
+2e-8 m/s² independent finite-difference check. Six experiment tests cover
+that derivative, eliminated constraint coordinates, straight transport energy,
+fixed total rope/hook mass, spatial rotational covariance and domain guards.
+An exact-equality test initially differed by one floating-point unit because
+its multiplication/division order differed; its expression was parenthesized
+to test the intended identical reconstruction, not given a looser physics gate.
+
+The outlet remains an **ideal conservative material transition**. Wound rope
+is represented as unstrained annular storage, while the first free element can
+be strained. The energy-derived material force is therefore a constitutive
+boundary assumption, not proof of an actual finite elastic feed/contact zone.
+Passing a total energy check does not independently qualify that transition's
+momentum distribution, local stress or dissipation. A physical outlet may have
+stored preload, a resolved stretching region, slip and local heat. These must
+be bounded with stiffness/transition sensitivity or resolved where they change
+a design decision. Do not call this an experimentally validated reel contact.
+
+The launch experiment uses provisional EA=6000 N, replacing the older constant
+2000 N/m spring with EA/L. A matched massless comparator uses that same EA/L
+potential and its full derivative with respect to paid length. This avoids
+misattributing a constitutive-law change to distributed rope mass. In
+particular, comparing the approximately 322 N new peak directly with the old
+257 N peak would not isolate the effect of rope mass.
+
+The first launch sweeps use 2/4/8/16 cells and a further 32-cell run. Their
+10/20 microsecond **caps** do not halve every timestep: the same Courant bound
+controls the initial launch transient. Identical peaks in those paired runs
+must not be presented as independent timestep convergence. A subsequent run
+must halve the Courant fraction too. These cap-only runs remain exploratory.
+All cases finish within the 10-minute per-case investigation budget (32 cells:
+about 199 s on the current host). Maximum energy discrepancy is 0.00535 J,
+but its nonmonotonic mesh trend requires the genuine timestep refinement;
+it is never relabeled as physical damping.
