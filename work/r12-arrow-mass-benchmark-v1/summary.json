@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "cells": 2,
+      "size": 21,
+      "microseconds": {
+        "dense": 6.8,
+        "arrow_kernel": 6.035,
+        "arrow_checked": 63.14
+      }
+    },
+    {
+      "cells": 8,
+      "size": 39,
+      "microseconds": {
+        "dense": 11.905000000000001,
+        "arrow_kernel": 9.235,
+        "arrow_checked": 76.305
+      }
+    },
+    {
+      "cells": 32,
+      "size": 111,
+      "microseconds": {
+        "dense": 4823.805,
+        "arrow_kernel": 24.175,
+        "arrow_checked": 182.54
+      }
+    },
+    {
+      "cells": 64,
+      "size": 207,
+      "microseconds": {
+        "dense": 15750.145,
+        "arrow_kernel": 39.725,
+        "arrow_checked": 454.62
+      }
+    }
+  ],
+  "sources": {
+    "scripts\\benchmark_arrow_mass.py": "8ea645ee4f1200bca39409fb90791d45e9c077971aa1b73eacc4ab2e7b7792e9",
+    "scripts\\arrow_mass_solve.py": "d7d594f16119aad697a258580b255cc6482a6aecada1120e21613d08fb099bcc",
+    "experiments\\variational_winding.py": "c1f1c4bd516b04edbe3808188e3574c54abf0ff3cc66bac24787db97112d7cc0"
+  },
+  "scope": "Warm mass solve only; excludes mass assembly, mechanical derivatives, mode/event logic, JIT and integration"
+}

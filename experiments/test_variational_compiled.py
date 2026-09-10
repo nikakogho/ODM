@@ -6,6 +6,14 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 class CompiledTests(unittest.TestCase):
+    def test_large_mesh_structured_constraint_solve_matches_dense_projection(self):
+        m=w.Model(cells=8,dry_mass=40.,person_mass=120.);q,v=w.initial(m,stretch=1.002);q[3:6]=(.1,-.1,.2)
+        for clutch,brake in ((True,False),(False,True),(True,True)):
+            locked=ports.Sticking(m,q,v,clutch=clutch,brake=brake);u=np.random.default_rng(44).normal(0,.01,locked.size);force=np.random.default_rng(55).normal(0,.1,m.size)
+            expected,reactions=locked.response(locked.q,u,force,'reference');actual,loads=locked.response(locked.q,u,force,'compiled')
+            np.testing.assert_allclose(actual,expected,rtol=1e-9,atol=1e-7)
+            for kind in reactions:self.assertAlmostEqual(loads[kind],reactions[kind],delta=1e-8)
+
     def test_static_projection_matches_reduced_variational_oracle(self):
         m=w.Model(lower_mass=80.,dry_mass=80.);q,v=w.initial(m,stretch=1.002)
         for clutch,brake in ((True,False),(False,True),(True,True)):
@@ -26,7 +34,7 @@ class CompiledTests(unittest.TestCase):
         np.testing.assert_allclose(a.circuit,b.circuit,rtol=0.,atol=1e-10)
     def test_seeded_mass_force_and_energy_equivalence(self):
         rng=np.random.default_rng(619)
-        for cells,lower in ((2,0.),(2,80.),(4,80.)):
+        for cells,lower in ((2,0.),(2,80.),(4,80.),(8,0.),(16,80.)):
             m=w.Model(cells=cells,dry_mass=80. if lower else 160.,lower_mass=lower,joint_stiffness=10. if lower else 0.,gravity=(.1,-9.81,.2))
             for _ in range(3):
                 q,v=w.initial(m,stretch=1.002);q[3:6]=rng.normal(0,.03,3);v[:]=rng.normal(0,.1,m.size)

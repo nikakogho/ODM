@@ -12,14 +12,14 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 def sources():
-    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py'),Path('scripts/variational_dissipation.py'),Path('scripts/cable_bending.py'),Path('scripts/cable_self_contact.py'),Path('work/r11_self_contact.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py'),Path('scripts/variational_dissipation.py'),Path('scripts/cable_bending.py'),Path('scripts/cable_self_contact.py'),Path('scripts/arrow_mass_solve.py'),Path('work/r11_self_contact.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=1.);p.add_argument('--dt-scale',type=float,default=1.);p.add_argument('--cells',type=int,default=2);p.add_argument('--adaptive',action='store_true');p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--strain-viscosity',type=float,default=0.);p.add_argument('--air-density',type=float,default=0.);p.add_argument('--bending-rigidity',type=float,default=0.);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=1.);p.add_argument('--dt-scale',type=float,default=1.);p.add_argument('--cells',type=int,default=2);p.add_argument('--adaptive',action='store_true');p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--strain-viscosity',type=float,default=0.);p.add_argument('--air-density',type=float,default=0.);p.add_argument('--bending-rigidity',type=float,default=0.);p.add_argument('--budget-seconds',type=float,default=600.);a=p.parse_args()
     if a.output.exists():p.error('Refusing overwrite')
-    if not 0<a.duration<=4 or not 0<a.dt_scale<=1:p.error('Bounded inputs')
+    if not 0<a.duration<=4 or not 0<a.dt_scale<=1 or not 0<a.budget_seconds<=3600:p.error('Bounded inputs and runtime budget')
     a.output.mkdir(parents=True);manifest=sources();start=time.perf_counter()
     tolerances=adaptive_trial.Tolerances(absolute=a.tolerance,relative=a.tolerance);adaptive_statistics=dict(calls=0,rejected=0,accepted=0,smallest_step=1.)
     m=d.Model(w.Model(cells=a.cells,ea=6000.,dry_mass=40.,person_mass=120.,person_position=(-.15,-.2,.05),outlet=(0.,.2,.1)),d.electrical.from_inputs(reference()),'compiled')
@@ -38,7 +38,7 @@ def main():
     save_frame()
     try:
         while state.hybrid.drive.time<a.duration-1e-12:
-            if time.perf_counter()-start>600:raise RuntimeError('600 second lifecycle investigation budget exceeded')
+            if time.perf_counter()-start>a.budget_seconds:raise RuntimeError('Declared lifecycle investigation budget exceeded')
             q,v,tensions=observe();now=state.hybrid.drive.time;hook,hookv=c.hook(m,state);radius=float(ports.radius(m.mechanical,q[6]))
             capture=next((row['time'] for row in state.events if row['kind']=='capture'),None)
             clock=supervisor.update(clock_params,clock,time=now,capture_time=capture,tension=float(tensions[0]),payout_speed=float(v[6]),hook_speed=float(np.linalg.norm(hookv)),gear_line_speed=float(v[-1]*radius),remaining_distance=float((np.array(receiver.center)-hook)@receiver.normal),radius=radius)
@@ -55,10 +55,11 @@ def main():
             if state.hybrid.drive.time>=next_frame:save_frame();next_frame+=.005
             if step%1000==0:print(dict(step=step,time=state.hybrid.drive.time,captured=state.anchor is not None,tension=float(tensions[0]),payout=q[6],elapsed=time.perf_counter()-start),flush=True)
         save_frame();report=dict(completed_horizon=True,source_unchanged=manifest==sources(),max_energy_error=max_energy,events=state.events,controller=asdict(control),steps=step,elapsed=time.perf_counter()-start,source_manifest=manifest,model=asdict(m),environment=asdict(base),receiver=asdict(receiver),final_state=asdict(state),controller_parameters=asdict(params),energy_reference=energy,scope='2-body supported-person fixture, soft EA6000N cable, ideal receiver, no gravity or anatomical harness contact; not full duty')
-        report.update(supervisor=asdict(clock),controller_period=clock_params.period,dt_scale=a.dt_scale,adaptive=a.adaptive,adaptive_tolerances=asdict(tolerances),adaptive_statistics=adaptive_statistics)
+        report.update(supervisor=asdict(clock),controller_period=clock_params.period,dt_scale=a.dt_scale,adaptive=a.adaptive,adaptive_tolerances=asdict(tolerances),adaptive_statistics=adaptive_statistics,budget_seconds=a.budget_seconds)
         (a.output/'summary.json').write_text(json.dumps(report,indent=2));(a.output/'frames.json').write_text(json.dumps(frames));print({k:report[k] for k in ('completed_horizon','source_unchanged','max_energy_error','events','controller','steps','elapsed')})
     except Exception as error:
         failure=dict(completed_horizon=False,error=repr(error),time=state.hybrid.drive.time,steps=step,max_energy_error=max_energy,events=state.events,source_manifest=manifest,source_unchanged=manifest==sources(),final_state=asdict(state),model=asdict(m),environment=asdict(base),receiver=asdict(receiver),controller_parameters=asdict(params),controller=asdict(control),supervisor=asdict(clock),controller_period=clock_params.period,dt_scale=a.dt_scale,adaptive=a.adaptive,adaptive_tolerances=asdict(tolerances),adaptive_statistics=adaptive_statistics,energy_reference=energy)
+        failure['budget_seconds']=a.budget_seconds
         (a.output/'failure.json').write_text(json.dumps(failure,indent=2));(a.output/'frames.json').write_text(json.dumps(frames));raise
 
 

@@ -4,6 +4,7 @@ import numpy as np
 from numba import njit
 from numba.extending import register_jitable
 from . import variational_winding as reference
+from scripts.arrow_mass_solve import kernel as arrow_solve
 
 Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size',))
 
@@ -66,5 +67,6 @@ def evaluate_raw(model,q,v,force):
         start=7+3*i;grad[:3]-=grad[start:start+3];du[:3]-=du[start:start+3]
     z=q.astype(np.complex128)+1j*eps*vc
     mdot_v=(reference.mass(model,z)@vc).imag/eps
-    acceleration=np.linalg.solve(matrix,force-du+grad-mdot_v)
+    rhs=force-du+grad-mdot_v
+    acceleration=arrow_solve(matrix,rhs.reshape((model.size,1)),model.cells)[:,0] if model.cells>=8 else np.linalg.solve(matrix,rhs)
     return acceleration,matrix

@@ -1,0 +1,36 @@
+# R12 stiffness/runtime screen and exact mass-solve candidate
+
+An independently differentiated analytical tangent-stiffness screen confirms
+the computational problem: at the provisional EA=2.5 MN, 32 elements and
+0.3 m deployed line, the present mechanical step rule gives 2.90e-8 s, or
+34.4 million steps per simulated second at that fixed length. This is not a
+measured cable specification or a total launch runtime estimate. The held-
+chassis taut linearization has an RK4 stability bound about 20 times larger,
+but stability does not establish nonlinear/event accuracy and no timestep
+guard is relaxed on that basis. Three analytical spectrum tests pass.
+
+The free-node cable mass block is an isotropic tridiagonal consistent-mass
+matrix coupled to a small set of body/drum coordinates. An exact Schur solve
+therefore replaces a large dense solve with tridiagonal elimination and a
+small dense solve, without changing any physical DOF. Two tests exercise 60
+mesh/length/body configurations plus multiple RHS and invalid structure.
+
+Warm mass-solve-only timings in `work/r12-arrow-mass-benchmark-v1` show the
+candidate kernel at 24.2 us versus 4824 us dense for 32 cells, and 39.7 us
+versus 15750 us for 64 cells on this host. The checked Python wrapper is slower
+than the kernel and is separately reported. These timings exclude assembly,
+derivatives, events, integration and JIT: they are not a lifecycle speedup.
+The next join must verify full acceleration and constrained reaction parity.
+
+The structured solve is now joined for meshes of at least eight cells,
+including static constraint reactions and hybrid port mobility. Full reference
+acceleration, dense constrained projection and reaction comparisons pass;
+the source-frozen regression passes 162 tests in 76.69 seconds
+(`work/r12-arrow-joined-regression-v1`). No physical or timestep limits change.
+
+Crucially, the full acceleration benchmark does NOT reproduce the kernel-only
+speedup: 32 cells improve only from 3495 to 3339 us, and 64 cells from 23288 to
+22825 us. The assembly/directional-derivative path dominates. The next target
+is local sparse mass assembly, with separate dense-matrix, kinetic-integral
+and complex directional-derivative checks. Do not extrapolate the kernel
+timings into a claimed whole-system acceleration.

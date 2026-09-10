@@ -88,7 +88,12 @@ class Sticking:
         bias=np.zeros(self.m.size)
         if self.clutch and not self.brake:
             r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing);bias[-1]=alpha/(2*r**3)*v[6]**2
-        acceleration=np.linalg.solve(p.T@matrix@p,p.T@matrix@(free-bias))
+        if backend=='compiled' and self.m.cells>=8:
+            from scripts.arrow_mass_solve import kernel as arrow_solve
+            columns=np.column_stack([incidence(self.m,q,k) for k in self.kinds]);response=arrow_solve(matrix,columns,self.m.cells)
+            loads=np.linalg.solve(columns.T@response,columns.T@(bias-free))
+            acceleration=(free+response@loads)[self.active]
+        else:acceleration=np.linalg.solve(p.T@matrix@p,p.T@matrix@(free-bias))
         residual=matrix@(p@acceleration+bias-free)
         g=np.array([incidence(self.m,q,k) for k in self.kinds]);reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
         if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Projected reaction residual')

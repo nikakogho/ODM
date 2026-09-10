@@ -4,6 +4,7 @@ import numpy as np
 from . import variational_electrical as drive,variational_ports as ports,variational_winding as mechanical
 from simulation.src.odm_sim import r13_coulomb_modes as modes
 from simulation.src.odm_sim.stage12a2_energy_ports import finite
+from scripts.arrow_mass_solve import kernel as arrow_solve
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,8 @@ def system(m,s,environment=None):
     # Only two scalar friction ports act on this large mechanical system.
     # Their exact Schur mobility avoids full inverse/eigenvalue/least-squares
     # work at every mode check; the constrained drive still solves full motion.
-    mobility=incidence.T@np.linalg.solve(mass,incidence)
+    response=arrow_solve(mass,incidence,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(mass,incidence)
+    mobility=incidence.T@response
     return mass,mobility,incidence,acc,target
 
 
@@ -82,7 +84,7 @@ def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None
 def project(m,s,indices):
     if not indices:return s
     q=np.asarray(s.drive.q);v=np.asarray(s.drive.v);matrix=mechanical.mass(m.mechanical,q);before=float(.5*v@matrix@v)
-    g=np.column_stack([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices]);response=np.linalg.solve(matrix,g)
+    g=np.column_stack([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices]);response=arrow_solve(matrix,g,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(matrix,g)
     v=v-response@np.linalg.solve(g.T@response,g.T@v);work=float(.5*v@matrix@v-before)
     return replace(s,drive=replace(s.drive,v=tuple(map(float,v))),projection_work=s.projection_work+work)
 
