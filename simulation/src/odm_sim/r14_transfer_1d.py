@@ -37,6 +37,14 @@ class Parameters:
     drive_force_limit: float = 250.
     drive_speed_damping: float = 200.
     dt: float = .0001
+    # Zero width retains the historical constant-radius benchmark. Positive
+    # width selects annular wound storage: radius is the core radius and
+    # output_inertia includes all permanently rotating hardware, excluding rope.
+    winding_width: float = 0.
+    winding_diameter: float = .005
+    winding_packing: float = .8
+    winding_density: float = .015
+    winding_flange: float = .08
 
     def __post_init__(self):
         for k,v in asdict(self).items():
@@ -44,9 +52,14 @@ class Parameters:
         for k in ('projectile_mass','radius','output_inertia','drive_output_referred_inertia','cable_stiffness','launch_stroke','initial_length','available_length','receiver_position','receiver_stiffness','receiver_travel_limit','drag_speed_scale','engagement_ramp','dt'):
             finite(getattr(self,k),k,positive=True)
         if not self.initial_length+self.launch_stroke<self.receiver_position<self.available_length: raise ValueError('Invalid launch/receiver/inventory geometry')
+        if self.winding_width:
+            for k in ('winding_diameter','winding_packing','winding_density','winding_flange'):
+                finite(getattr(self,k),k,positive=True)
+            if self.winding_packing>1 or geometry(self,0.)[0]>=self.winding_flange:
+                raise ValueError('Wound inventory exceeds packing/flange domain')
         # Explicit solver bound is conservative for the uncoupled axial modes;
         # actual refinement still required at capture and friction transitions.
-        mass=self.output_inertia/self.radius**2
+        mass=self.output_inertia/geometry(self,0.)[0]**2
         omega=math.sqrt(self.cable_stiffness*(1/self.projectile_mass+1/mass)+self.receiver_stiffness/self.projectile_mass)
         if self.dt*omega>.05: raise ValueError('Timestep outside transfer benchmark bound')
 
@@ -67,17 +80,30 @@ class State:
     tail_heat: float = 0.
     clutch_heat: float = 0.
     maximum_energy_residual: float = 0.
+    transported_energy: float = 0.
+
+
+def geometry(p,paid):
+    """Radius, physical rotating inertia, and dr/d(paid length)."""
+    if not p.winding_width: return p.radius,p.output_inertia,0.
+    stored=p.available_length-paid
+    if not 0<=stored<=p.available_length: raise ValueError('Wound inventory outside domain')
+    alpha=p.winding_diameter**2/(4*p.winding_width*p.winding_packing)
+    r=math.sqrt(p.radius**2+alpha*stored)
+    inertia=p.output_inertia+p.winding_density*(p.radius**2*stored+.5*alpha*stored**2)
+    return r,inertia,-alpha/(2*r)
 
 
 def initial(p): return State(0,p.initial_length,0.,p.initial_length,0.,0.)
 
 
 def energy(p,s):
+    radius,inertia,_=geometry(p,s.paid)
     extension=max(0.,s.x-s.paid)
     receiver=s.x-p.receiver_position if s.captured else max(0.,s.x-p.receiver_position)
     spring=max(0.,p.launch_stroke-(s.x-p.initial_length))
-    return (.5*p.projectile_mass*s.v**2+.5*p.output_inertia*(s.u/p.radius)**2
-            +.5*p.drive_output_referred_inertia*(s.drive_u/p.radius)**2
+    return (.5*p.projectile_mass*s.v**2+.5*inertia*(s.u/radius)**2
+            +.5*p.drive_output_referred_inertia*(s.drive_u/radius)**2
             +.5*p.cable_stiffness*extension**2+.5*p.receiver_stiffness*receiver**2
             +.5*p.launch_peak_force/p.launch_stroke*spring**2)
 
@@ -120,24 +146,27 @@ def validate(p,s):
 def step(p,s):
     validate(p,s)
     fraction,_,_=control(p,s); capacity=p.clutch_capacity_nm*fraction
-    def coupling(vd,vo):
-        row=couple(p.drive_output_referred_inertia,p.output_inertia,vd/p.radius,vo/p.radius,0.,0.,capacity,capacity,p.dt/2)
-        return row['w1']*p.radius,row['w2']*p.radius,row['heat']
-    vd,vo,q1=coupling(s.drive_u,s.u)
-    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat)
+    def coupling(vd,vo,paid):
+        radius,inertia,_=geometry(p,paid)
+        row=couple(p.drive_output_referred_inertia,inertia,vd/radius,vo/radius,0.,0.,capacity,capacity,p.dt/2)
+        return row['w1']*radius,row['w2']*radius,row['heat']
+    vd,vo,q1=coupling(s.drive_u,s.u,s.paid)
+    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat,s.transported_energy)
     class Unlock(Exception): pass
     def rhs(z,locked):
         x,v,paid,u,du,*_=z
         tension,receiver,launch,drag,force,ch,rh=loads(p,s,x,v,paid,u,du)
-        output_acc=(tension-drag)*p.radius**2/p.output_inertia
-        drive_acc=force*p.radius**2/p.drive_output_referred_inertia
+        radius,inertia,dr_dpaid=geometry(p,paid)
+        radius_rate=dr_dpaid*u
+        output_acc=(tension-drag)*radius**2/inertia+radius_rate*u/radius
+        drive_acc=force*radius**2/p.drive_output_referred_inertia+radius_rate*du/radius
         if locked:
-            common_acc=(tension-drag+force)*p.radius**2/(p.output_inertia+p.drive_output_referred_inertia)
-            transmitted=(p.output_inertia/p.radius**2*common_acc-(tension-drag))*p.radius
+            common_acc=(tension-drag+force)*radius**2/(inertia+p.drive_output_referred_inertia)+radius_rate*u/radius
+            transmitted=(inertia/radius**2*(common_acc-radius_rate*u/radius)-(tension-drag))*radius
             if abs(transmitted)>capacity: raise Unlock()
             output_acc=drive_acc=common_acc
         return (v,(launch-tension-receiver)/p.projectile_mass,u,output_acc,drive_acc,
-                force*du,ch,rh,drag*u)
+                force*du,ch,rh,drag*u,.5*p.winding_density*u**3 if p.winding_width else 0.)
     def shifted(k,f): return tuple(a+p.dt*f*b for a,b in zip(y,k))
     def integrate(locked):
         k1=rhs(y,locked); k2=rhs(shifted(k1,.5),locked); k3=rhs(shifted(k2,.5),locked); k4=rhs(shifted(k3,1.),locked)
@@ -146,14 +175,14 @@ def step(p,s):
     # Unresolved slip/lock switching remains exposed by timestep refinement.
     try: z=integrate(vd==vo and capacity>0.)
     except Unlock: z=integrate(False)
-    vd,vo,q2=coupling(z[4],z[3])
+    vd,vo,q2=coupling(z[4],z[3],z[2])
     # One-way ideal latch at the receiver. At first crossing both pre/post
     # potential laws coincide; no position, velocity or stored energy resets.
     captured=s.captured or z[0]>=p.receiver_position
     tick=s.tick+1
     result=State(tick,z[0],z[1],z[2],vo,vd,captured,tick if captured and not s.captured else s.capture_tick,
-                 *z[5:],s.clutch_heat+q1+q2,s.maximum_energy_residual)
-    residual=energy(p,result)+result.cable_heat+result.receiver_heat+result.tail_heat+result.clutch_heat-result.drive_work-energy(p,initial(p))
+                 *z[5:9],s.clutch_heat+q1+q2,s.maximum_energy_residual,z[9])
+    residual=energy(p,result)+result.cable_heat+result.receiver_heat+result.tail_heat+result.clutch_heat+result.transported_energy-result.drive_work-energy(p,initial(p))
     if not all(math.isfinite(v) for v in (residual,result.x,result.paid)): raise ValueError('Nonfinite transfer result')
     if not 0<result.paid<p.available_length: raise ValueError('Inventory limit: end-stop dynamics not modeled')
     if captured and abs(result.x-p.receiver_position)>p.receiver_travel_limit: raise ValueError('Receiver travel domain exceeded')

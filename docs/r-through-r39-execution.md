@@ -42,6 +42,7 @@ open. All unbought parts and harness/routing positions remain candidates.
 |---|---|---|
 | R24 initial repair | Verified for bounded supported cases; final R24 open | 4a53f3a implementation, 1,296-test regression, five motion cases, refinement and fault counterexamples; see r24-initial-control-repair.md |
 | R05 routing screen | Analytical substep verified; parent open | 4f87a48; physical rotor graph exposes launch-inertia and static-tail incompatibilities; see r05-launch-routing-reconciliation.md |
+| R05/R14 winding candidate | Variable-radius control-volume substep verified; parents open | Geometry, rotating rope inertia and signed material-energy port; two refined transfer cases and exact legacy-off final-state parity; see r05-winding-alternative.md |
 | R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope; routing screen is not dynamic integration |
 | R07/R08 shared state | Fixed-housing electrical/gear substep verified; parents open | One motor rotor and shared midpoint power balance; retained roundoff failure and unchanged-gate repair; see r08-shared-electrical-gear.md |
 | R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
@@ -62,8 +63,9 @@ Resolve the actual payout/storage/load path before joining the launcher to the
 supported body. The current lightweight launch assumption and supported capstan
 assembly cannot be connected by replacing inertia or tail load at capture.
 The continuous 1D benchmark establishes a state/energy-accounting reference,
-not a physical solution to that architecture mismatch. Candidate winding-drum
-and independently braked output architectures must be evaluated explicitly.
+not a physical solution to that architecture mismatch. The winding-drum
+control-volume candidate now passes its bounded transfer tests; its independent
+output brake and external moving-rope port still need to be joined.
 Then join electrical and housing reactions, distributed cable effects, capture,
 body and harness with feedback. The remaining computer work is substantial;
 R34's missing real measurements are not the cause of those implementation gaps.
