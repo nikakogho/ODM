@@ -17,6 +17,7 @@ suite=unittest.defaultTestLoader.loadTestsFromNames(['experiments.test_variation
 suite.addTests(unittest.defaultTestLoader.loadTestsFromName('experiments.test_variational_compiled'))
 suite.addTests(unittest.defaultTestLoader.loadTestsFromName('experiments.test_variational_hybrid'))
 suite.addTests(unittest.defaultTestLoader.loadTestsFromName('experiments.test_variational_environment'))
+suite.addTests(unittest.defaultTestLoader.loadTestsFromName('experiments.test_variational_harness'))
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),sources_unchanged=before==sources(),source_manifest=before)
 report['passed']=result.wasSuccessful() and report['sources_unchanged']

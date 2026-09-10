@@ -12,7 +12,7 @@ def parameters(model):
     return Parameters(*(int(getattr(model,k)) if k in ('cells','size') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 
 
-for name in ('skew','rotation','kinematics','lower_kinematics','mass','potential','kinetic'):
+for name in ('skew','rotation','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
     register_jitable(getattr(reference,name))
 
 
@@ -33,10 +33,13 @@ def evaluate_raw(model,q,v,force):
     grad=np.zeros(model.size);du=np.zeros(model.size)
     # Only rotation and material length need complex differentiation. Free
     # position gradients are local element expressions; angle phases are cyclic.
-    indices=np.empty(7 if model.lower_mass else 4,dtype=np.int64)
+    count=7 if model.lower_mass else 4
+    indices=np.empty(count+(3 if model.person_mass else 0),dtype=np.int64)
     for i in range(4):indices[i]=3+i
     if model.lower_mass:
         for i in range(3):indices[4+i]=7+3*model.cells+i
+    if model.person_mass:
+        for i in range(3):indices[count+i]=model.size-5+i
     for i in indices:
         z=q.astype(np.complex128);z[i]+=1j*eps
         grad[i]=reference.kinetic(model,z,vc).imag/eps
@@ -58,6 +61,7 @@ def evaluate_raw(model,q,v,force):
         point=end;velocity=end_velocity
     du[7+3*(model.cells-1):10+3*(model.cells-1)]-=model.hook_mass*gravity
     du[:3]=-(model.dry_mass+model.lower_mass+model.hook_mass+model.density*model.total_length)*gravity
+    if model.person_mass:du[model.size-8:model.size-5]=-model.person_mass*gravity
     for i in range(model.cells):
         start=7+3*i;grad[:3]-=grad[start:start+3];du[:3]-=du[start:start+3]
     z=q.astype(np.complex128)+1j*eps*vc

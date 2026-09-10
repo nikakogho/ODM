@@ -1,0 +1,411 @@
+{
+  "passed": true,
+  "scope": "free two-body strap fixture; no gravity, capture, anatomical contact or ascent",
+  "steps": 2000,
+  "dt": 0.0001,
+  "duration": 0.2,
+  "max_energy_error": 4.236353561282158e-07,
+  "projection_work": 0.0,
+  "errors": {
+    "momentum": 3.9558024282453086e-14,
+    "angular_momentum": 1.7961584029466647e-13
+  },
+  "elapsed": 43.66333430004306,
+  "source_manifest": {
+    "experiments\\benchmark_variational_compiled.py": "8bbfaca12b0e1756c4136251cc25a6c4b970d2cef3eef9fcc242b8bd6393fbee",
+    "experiments\\run_harness_fixture.py": "42ba21c07e2bbc72de160bba9c0b861bad84c058ad442795323a96e047fcf687",
+    "experiments\\run_variational_checks.py": "7332550359dd172a739c9a51485622ebecf4a5b46d1046729a8102eae93e2c64",
+    "experiments\\run_variational_tests.py": "de35ae441446ad95bffe0ada20d72182287c4651bebc5bc859d52e5d77a30383",
+    "experiments\\test_variational_articulation.py": "4d35bfeae5e6671be30e3201b674e8738ed7e02382f27ed168fd3d06efcb7867",
+    "experiments\\test_variational_compiled.py": "ba78660373b56bd91a75ab7b44fb25b2642233d13cfdc8d0d1b25849b0278084",
+    "experiments\\test_variational_electrical.py": "e5807da56df9498c8f7718203d376fdb34d747a558d83d8a61f3cae528dbada1",
+    "experiments\\test_variational_environment.py": "9a68229f7d57a72230dba969caf788fa7fb6175f7ae6d92413f1e816f9b457de",
+    "experiments\\test_variational_harness.py": "4c0b5dc62867f9b0f2f60a8ed2d5b81be48b65337b829695c12edc0132091227",
+    "experiments\\test_variational_hybrid.py": "c671260c90639bbdb696b35696065c1ca6f27fa6412250ccbbea1942b6ef8883",
+    "experiments\\test_variational_midpoint.py": "3525bd6dc6583fc0e4738fd8b77535754b39859bca87366d03d30aeb6b810d8e",
+    "experiments\\test_variational_ports.py": "4986ec39d26cdb78d0dbdb43906756586d9885237e2c8e0157ab18b48519646f",
+    "experiments\\test_variational_winding.py": "e2e0f5f4a11da3c23f2abc455f030a1e5d710161702c35a38cfcbef48c1db8a6",
+    "experiments\\variational_compiled.py": "cbbcb634a7f11c1324529140ff77bce3da5d2c73950ff495483645e6788637f8",
+    "experiments\\variational_electrical.py": "c5fbeec3786b364dac0ce826a63bb03ca64f3d7e0152944285c9d2340c31ae4a",
+    "experiments\\variational_environment.py": "b6e0d14041c0080b324d82a9ef4b884abf96caaba6c5491b2dc2e8b862db48ce",
+    "experiments\\variational_hybrid.py": "3cc83d4ed7138e329b3673870f1d7800a4448f0a5ae5c056c9acf74eb5546efe",
+    "experiments\\variational_midpoint.py": "b9793c5e7bf254999031a6f9b4110f06fb518727496b849e370d9af936e2b43c",
+    "experiments\\variational_ports.py": "d42168daa7b994353c10d23077c2463d04c1254346b420fa1c8ad094eb7e9930",
+    "experiments\\variational_winding.py": "c1f1c4bd516b04edbe3808188e3574c54abf0ff3cc66bac24787db97112d7cc0"
+  },
+  "model": {
+    "mechanical": {
+      "cells": 2,
+      "ea": 100.0,
+      "density": 0.015,
+      "hook_mass": 0.45,
+      "dry_mass": 40.0,
+      "dry_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "total_length": 25.0,
+      "core_radius": 0.03,
+      "width": 0.08,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.0006,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.0088,
+      "drum_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlet": [
+        0.0,
+        0.2,
+        0.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 120.0,
+      "person_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "person_position": [
+        0.05,
+        -0.3,
+        0.15
+      ]
+    },
+    "electrical": {
+      "transfer": {
+        "projectile_mass": 0.45,
+        "radius": 0.03,
+        "output_inertia": 0.0006,
+        "drive_output_referred_inertia": 0.0088,
+        "cable_stiffness": 2000.0,
+        "cable_damping": 2.0,
+        "launch_peak_force": 350.0,
+        "launch_stroke": 0.45,
+        "initial_length": 0.1,
+        "available_length": 25.0,
+        "receiver_position": 3.0,
+        "receiver_stiffness": 4000.0,
+        "receiver_damping": 20.0,
+        "receiver_travel_limit": 0.3,
+        "launch_tail_force": 0.5,
+        "retrieval_tail_force": 0.5,
+        "drag_speed_scale": 0.02,
+        "clutch_capacity_nm": 10.0,
+        "engagement_delay": 0.05,
+        "engagement_ramp": 0.1,
+        "target_tension": 100.0,
+        "drive_force_limit": 250.0,
+        "drive_speed_damping": 200.0,
+        "dt": 0.0001,
+        "winding_width": 0.08,
+        "winding_diameter": 0.005,
+        "winding_packing": 0.8,
+        "winding_density": 0.015,
+        "winding_flange": 0.08,
+        "output_brake_capacity": 10.0,
+        "output_brake_start": 1000000000.0,
+        "output_brake_ramp": 0.03,
+        "drive_off_time": 1000000000.0,
+        "clutch_open_time": 1000000000.0,
+        "automatic_hold_brake": true,
+        "hold_settle_time": 0.1,
+        "hold_speed_limit": 0.01,
+        "hold_tension_tolerance": 2.0
+      },
+      "gear": {
+        "circuit": {
+          "inductance": 0.001,
+          "motor_resistance": 0.15,
+          "esc_resistance": 0.01,
+          "inertia": 0.0002,
+          "viscous": 0.0001,
+          "bus_capacity": 0.01,
+          "battery_capacity_ah": 9.0,
+          "empty_voltage": 42.0,
+          "full_voltage": 58.8,
+          "battery_resistance": 0.1,
+          "discharge_limit": 90.0,
+          "charge_limit": 9.0,
+          "dump_resistance": 2.0,
+          "dump_voltage": 59.0,
+          "maximum_bus_voltage": 80.0,
+          "snubber_resistance": 2.0
+        },
+        "ratio": 16.0,
+        "output_inertia": 0.0088,
+        "mesh_stiffness": 100.0,
+        "mesh_damping": 0.1,
+        "output_viscous": 0.0001
+      },
+      "current_limit": 60.0,
+      "current_gain": 0.5
+    },
+    "numerical_backend": "compiled"
+  },
+  "environment": {
+    "mechanical": {
+      "cells": 2,
+      "ea": 100.0,
+      "density": 0.015,
+      "hook_mass": 0.45,
+      "dry_mass": 40.0,
+      "dry_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "total_length": 25.0,
+      "core_radius": 0.03,
+      "width": 0.08,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.0006,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.0088,
+      "drum_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlet": [
+        0.0,
+        0.2,
+        0.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 120.0,
+      "person_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "person_position": [
+        0.05,
+        -0.3,
+        0.15
+      ]
+    },
+    "springs": [
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            -0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            -0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25,
+        "stiffness": 1000.0,
+        "damping": 10.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25,
+        "stiffness": 1000.0,
+        "damping": 10.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            -0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            -0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25,
+        "stiffness": 1000.0,
+        "damping": 10.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25,
+        "stiffness": 1000.0,
+        "damping": 10.0,
+        "mode": "tension"
+      }
+    ]
+  },
+  "final_state": {
+    "drive": {
+      "q": [
+        0.015877544395917643,
+        -0.09526226485911964,
+        0.047631132464113816,
+        -4.237778763676879e-06,
+        -1.0949059280207032e-07,
+        2.819982625087365e-07,
+        1.0,
+        0.49939578074624136,
+        0.22261505480545268,
+        0.08869262369325641,
+        0.999913626371059,
+        0.1999394811661636,
+        0.10003025901228349,
+        0.04465972076100411,
+        -0.267958332590597,
+        0.1339791662956351,
+        -6.353996347039536e-08,
+        4.048126413449796e-09,
+        3.4037755252545356e-08,
+        4.299418185306459e-07,
+        0.0
+      ],
+      "v": [
+        0.10376636451261831,
+        -0.6221878249990667,
+        0.3110939129676683,
+        -4.261029455915913e-05,
+        1.595343385999569e-05,
+        -4.825083461626151e-05,
+        0.0,
+        0.005358779797592815,
+        0.008545832638798033,
+        -0.0042722814212782425,
+        -0.0062333827073611,
+        0.00024075544837629182,
+        -0.0001203777412541962,
+        -0.034880095260099254,
+        0.20928050390664837,
+        -0.10464025195066823,
+        -5.838929133950787e-07,
+        3.9463619821937084e-08,
+        3.1899630146388624e-07,
+        4.5109294700992475e-05,
+        0.0
+      ],
+      "circuit": [
+        -4.1139553115507576e-23,
+        50.0,
+        50.0,
+        1.2595820334717335e-15,
+        1.0822518099035275e-49,
+        0.0,
+        0.0,
+        0.0,
+        4.920242318248959e-15,
+        0.0
+      ],
+      "time": 0.1999999999999943,
+      "bms_open": false,
+      "isolated": false,
+      "mode": "both",
+      "clutch_heat": 0.0,
+      "brake_heat": 0.0,
+      "environment_heat": 2.5424101119497013
+    },
+    "modes": [
+      0,
+      0
+    ],
+    "projection_work": 0.0,
+    "events": []
+  }
+}

@@ -1,0 +1,96 @@
+"""Strict, source-bound JSON continuation contract for the rotating experiment."""
+from dataclasses import asdict,fields,is_dataclass
+import hashlib,json,platform
+from pathlib import Path
+import numpy as np
+import scipy,numba
+from experiments import variational_winding as w,variational_electrical as d,variational_hybrid as h,variational_environment as e
+from simulation.src.odm_sim.r30_winding_inputs import reference
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)
+def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
+
+
+def sources():
+    paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'simulation/src/odm_sim').glob('*.py'))+[Path(__file__).resolve()]
+    return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+
+
+def runtime():return dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,numba=numba.__version__)
+
+
+def restore(template,data):
+    if is_dataclass(template):
+        expected={f.name for f in fields(template)}
+        if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact dataclass fields required')
+        return type(template)(**{k:restore(getattr(template,k),data[k]) for k in expected})
+    if isinstance(template,tuple):
+        if not isinstance(data,list) or len(data)!=len(template):raise ValueError('Exact tuple dimensions required')
+        return tuple(restore(t,v) for t,v in zip(template,data))
+    if type(template) is bool:
+        if type(data) is not bool:raise ValueError('Boolean required')
+    elif type(template) in (int,float):
+        if type(data) not in (int,float) or not np.isfinite(data) or (type(template) is int and type(data) is not int):raise ValueError('Finite correctly typed number required')
+    elif type(data) is not type(template):raise ValueError('Exact field type required')
+    return data
+
+
+def commands(rows):
+    if not isinstance(rows,list) or not rows:raise ValueError('Complete command schedule required')
+    previous=-1.
+    for row in rows:
+        if not isinstance(row,dict) or set(row)!={'time','request','clutch_capacity','brake_capacity','isolated'}:raise ValueError('Exact command fields required')
+        for k in ('time','request','clutch_capacity','brake_capacity'):
+            if type(row[k]) not in (int,float) or not np.isfinite(row[k]):raise ValueError('Finite command required')
+        if row['time']<=previous or row['time']<0 or min(row['clutch_capacity'],row['brake_capacity'])<0 or type(row['isolated']) is not bool:raise ValueError('Ordered physical command schedule required')
+        previous=row['time']
+    if rows[0]['time']!=0:raise ValueError('Initial command at zero required')
+    return rows
+
+
+def pack(model,environment,state,schedule,*,dt,energy_reference):
+    d.validate(model,state.drive);commands(schedule)
+    if environment.mechanical!=model.mechanical:raise ValueError('Shared mechanical parameter ownership required')
+    if not np.isfinite(dt) or not 0<dt<=model.electrical.transfer.dt:raise ValueError('Bounded dt required')
+    payload=dict(schema='variational-restart-v1',parameter_status='provisional-not-measured',model=asdict(model),springs=[asdict(s) for s in environment.springs],state=asdict(state),schedule=schedule,dt=dt,energy_reference=energy_reference,sources=sources(),runtime=runtime())
+    return dict(payload=payload,sha256=digest(payload))
+
+
+def unique(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('Duplicate JSON key')
+        result[key]=value
+    return result
+
+
+def unpack(text):
+    envelope=json.loads(text,object_pairs_hook=unique,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Nonfinite JSON')))
+    if not isinstance(envelope,dict) or set(envelope)!={'payload','sha256'} or digest(envelope['payload'])!=envelope['sha256']:raise ValueError('Restart integrity mismatch')
+    p=envelope['payload'];expected={'schema','parameter_status','model','springs','state','schedule','dt','energy_reference','sources','runtime'}
+    if set(p)!=expected or p['schema']!='variational-restart-v1' or p['parameter_status']!='provisional-not-measured':raise ValueError('Unsupported restart schema or provenance')
+    if p['sources']!=sources() or p['runtime']!=runtime():raise ValueError('Source/runtime mismatch')
+    model=restore(d.Model(w.Model(),d.electrical.from_inputs(reference())),p['model'])
+    springs=tuple(restore(e.Spring(e.Point('upper'),e.Point('hook'),0.,0.),row) for row in p['springs']);environment=e.Environment(model.mechanical,springs)
+    raw=p['state']
+    if set(raw)!={'drive','modes','projection_work','events'}:raise ValueError('Complete hybrid state required')
+    drive=restore(d.initial(model),raw['drive']);d.validate(model,drive)
+    modes=raw['modes']
+    if modes is not None and (not isinstance(modes,list) or len(modes)!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in modes)):raise ValueError('Invalid hybrid modes')
+    if type(raw['projection_work']) not in (int,float) or not np.isfinite(raw['projection_work']):raise ValueError('Projection ledger required')
+    if not isinstance(raw['events'],list):raise ValueError('Event history required')
+    events=[];previous=-1.
+    for event in raw['events']:
+        required={'time','bracket_end','reason','before','after'}
+        if not isinstance(event,dict) or not required<=set(event) or set(event)-required-{'bracket_start'}:raise ValueError('Exact event record required')
+        if event['reason'] not in ('interval_reselection','capacity','zero_slip'):raise ValueError('Known event reason')
+        if not previous<=event['time']<=drive.time or event['bracket_end']<event['time']:raise ValueError('Event ordering')
+        event={**event,'before':tuple(event['before']),'after':tuple(event['after'])};events.append(event);previous=event['time']
+    state=h.State(drive,None if modes is None else tuple(modes),raw['projection_work'],tuple(events))
+    commands(p['schedule'])
+    if type(p['dt']) not in (float,int) or not 0<p['dt']<=model.electrical.transfer.dt:raise ValueError('Bounded dt')
+    if type(p['energy_reference']) not in (float,int) or not np.isfinite(p['energy_reference']):raise ValueError('Persistent finite energy reference')
+    return model,environment,state,p['schedule'],p['dt'],p['energy_reference']

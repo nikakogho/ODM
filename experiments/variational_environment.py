@@ -14,7 +14,7 @@ class Point:
     position: tuple = (0.,0.,0.)
 
     def __post_init__(self):
-        if self.body not in ('upper','lower','hook','world'):raise ValueError('Known attachment body required')
+        if self.body not in ('upper','lower','person','hook','world'):raise ValueError('Known attachment body required')
         if not isinstance(self.position,tuple) or len(self.position)!=3 or not np.all(np.isfinite(self.position)):raise ValueError('Finite attachment coordinates required')
         if self.body=='hook' and self.position!=(0.,0.,0.):raise ValueError('Point projectile has no local offset')
 
@@ -24,6 +24,9 @@ def point(m,q,p):
     if p.body=='world':return np.asarray(p.position),np.zeros((3,m.size))
     if p.body=='hook':return points[-1],maps[-1]
     if p.body=='upper':center=q[:3];velocity=origin
+    elif p.body=='person':
+        if not m.person_mass:raise ValueError('Person attachment requires separate person body')
+        r,omega,center,velocity=w.person_kinematics(m,q)
     else:
         if not m.lower_mass:raise ValueError('Lower attachment requires lower body')
         r,omega,center,velocity=w.lower_kinematics(m,q,r,omega,origin)

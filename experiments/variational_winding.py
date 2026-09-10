@@ -34,6 +34,9 @@ class Model:
     upper_joint: tuple = (0.,-.4,0.)
     lower_joint: tuple = (0.,.4,0.)
     joint_stiffness: float = 0.
+    person_mass: float = 0.
+    person_inertia: tuple = (10.,15.,10.)
+    person_position: tuple = (0.,-.3,.15)
 
     def __post_init__(self):
         if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
@@ -41,13 +44,13 @@ class Model:
             if k=='cells':continue
             if isinstance(v,tuple):
                 if len(v)!=3 or not np.all(np.isfinite(v)):raise ValueError('Spatial model input')
-            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness') else v<=0):raise ValueError('Finite model input in physical domain required')
+            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass') else v<=0):raise ValueError('Finite model input in physical domain required')
         if min(self.dry_inertia)<=0 or self.packing>1 or abs(np.linalg.norm(self.axis)-1)>1e-12:raise ValueError('Inertia, packing or axis')
-        for inertia in (self.dry_inertia,self.lower_inertia):
+        for inertia in (self.dry_inertia,self.lower_inertia,self.person_inertia):
             if min(inertia)<=0 or 2*max(inertia)>sum(inertia):raise ValueError('Physical principal inertia required')
 
     @property
-    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)
+    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)
 
 
 def skew(v):
@@ -74,6 +77,7 @@ def validate(m,q,v=None):
     if np.shape(q)!=(m.size,) or not np.all(np.isfinite(q)) or not 0<q[6]<m.total_length:raise ValueError('Full finite state and inventory required')
     if np.linalg.norm(q[3:6])>=np.pi:raise ValueError('Reference rotation-vector chart exceeded')
     if m.lower_mass and np.linalg.norm(q[7+3*m.cells:10+3*m.cells])>=np.pi:raise ValueError('Lower rotation chart exceeded')
+    if m.person_mass and np.linalg.norm(q[m.size-5:m.size-2])>=np.pi:raise ValueError('Person rotation chart exceeded')
     if v is not None and (np.shape(v)!=(m.size,) or not np.all(np.isfinite(v))):raise ValueError('Full generalized velocity required')
 
 
@@ -98,6 +102,9 @@ def mass(m,q):
     axis=r@np.asarray(m.axis,dtype=q.dtype);center=origin-skew(r@np.asarray(m.drum_center,dtype=q.dtype))@omega
     inertia=r@np.diag(np.asarray(m.dry_inertia,dtype=q.dtype))@r.T+transverse*(np.eye(3)-np.outer(axis,axis))
     result=m.dry_mass*origin.T@origin+rope_mass*center.T@center+omega.T@inertia@omega
+    if m.person_mass:
+        pr,po,pc,pv=person_kinematics(m,q)
+        result+=m.person_mass*pv.T@pv+po.T@(pr@np.diag(np.asarray(m.person_inertia,dtype=q.dtype))@pr.T)@po
     if m.lower_mass:
         lower_r,lower_omega,lower_center,lower_velocity=lower_kinematics(m,q,r,omega,origin)
         result+=m.lower_mass*lower_velocity.T@lower_velocity+lower_omega.T@(lower_r@np.diag(np.asarray(m.lower_inertia,dtype=q.dtype))@lower_r.T)@lower_omega
@@ -124,6 +131,7 @@ def potential(m,q):
         stretch=np.sqrt(edge@edge)/h
         if stretch.real>1:value+=.5*m.ea*h*(stretch-1)**2
     moment=m.dry_mass*q[:3]+m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center,dtype=q.dtype))+m.hook_mass*points[-1]
+    if m.person_mass:moment+=m.person_mass*q[m.size-8:m.size-5]
     moment+=m.density*h*np.sum((points[:-1]+points[1:])/2,axis=0)
     if m.lower_mass:
         index=7+3*m.cells;lower_r,_=rotation(q[index:index+3])
@@ -141,6 +149,9 @@ def kinetic(m,q,v):
     jr=m.density*(m.core_radius**2*stored+.5*alpha*stored**2)
     local_omega=r.T@omega
     value=.5*m.dry_mass*(v[:3]@v[:3])+.5*np.sum(np.asarray(m.dry_inertia,dtype=q.dtype)*local_omega**2)
+    if m.person_mass:
+        index=m.size-8;pr,pj=rotation(q[index+3:index+6]);pomega=pr.T@pj@v[index+3:index+6]
+        value+=.5*m.person_mass*(v[index:index+3]@v[index:index+3])+.5*np.sum(np.asarray(m.person_inertia,dtype=q.dtype)*pomega**2)
     center_v=v[:3]+np.cross(omega,r@np.asarray(m.drum_center,dtype=q.dtype))
     value+=.5*mr*(center_v@center_v)+.5*(jr/2+mr*m.width**2/12)*((omega@omega)-(omega@axis)**2)
     value+=.5*(m.drum_axial_inertia+jr)*(omega@axis+v[6]/radius)**2
@@ -159,6 +170,12 @@ def kinetic(m,q,v):
         point=end;velocity=end_v
     value+=.5*m.hook_mass*(velocity@velocity)
     return value
+
+
+def person_kinematics(m,q):
+    index=m.size-8;r,j=rotation(q[index+3:index+6]);omega=np.zeros((3,m.size),dtype=q.dtype);omega[:,index+3:index+6]=j
+    velocity=np.zeros_like(omega);velocity[:,index:index+3]=np.eye(3)
+    return r,omega,q[index:index+3],velocity
 
 
 def lower_kinematics(m,q,r,omega,origin):
@@ -187,17 +204,21 @@ def evaluate(m,q,v,force=None):
     acceleration=np.linalg.solve(matrix,f-du+grad-mdot@v)
     canonical=matrix@v;_,j=rotation(q[3:6])
     momentum=canonical[:3].copy();angular=np.cross(q[:3],canonical[:3])+np.linalg.solve(j.T,canonical[3:6])
+    if m.person_mass:
+        index=m.size-8;_,pj=rotation(q[index+3:index+6]);momentum+=canonical[index:index+3]
+        angular+=np.cross(q[index:index+3],canonical[index:index+3])+np.linalg.solve(pj.T,canonical[index+3:index+6])
     if m.lower_mass:
         index=7+3*m.cells;_,lower_j=rotation(q[index:index+3]);angular+=np.linalg.solve(lower_j.T,canonical[index:index+3])
     for i in range(m.cells):
         start=7+3*i;momentum+=canonical[start:start+3];angular+=np.cross(q[start:start+3],canonical[start:start+3])
     return dict(acceleration=acceleration,mass=matrix,energy=float(.5*v@matrix@v+potential(m,q)),
-                momentum=momentum,angular_momentum=angular,total_mass=m.dry_mass+m.lower_mass+m.hook_mass+m.density*m.total_length,
+                momentum=momentum,angular_momentum=angular,total_mass=m.dry_mass+m.lower_mass+m.person_mass+m.hook_mass+m.density*m.total_length,
                 energy_rate=float(v@matrix@acceleration+.5*v@mdot@v+du@v),power=float(f@v))
 
 
 def initial(m,length=1.,stretch=1.):
     q=np.zeros(m.size);q[6]=length
+    if m.person_mass:q[m.size-8:m.size-5]=m.person_position
     for i in range(m.cells):q[7+3*i:10+3*i]=np.asarray(m.outlet)+(length*stretch*(i+1)/m.cells,0.,0.)
     return q,np.zeros(m.size)
 
