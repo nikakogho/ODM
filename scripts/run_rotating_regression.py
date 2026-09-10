@@ -5,7 +5,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 
 def sources():
-    paths=list(Path('experiments').glob('*.py'))+list(Path('scripts').glob('*rotating*.py'))+list(Path('scripts').glob('*variational*.py'))+list(Path('scripts').glob('*adaptive*.py'))+list(Path('scripts').glob('*reduced_coulomb*.py'))+list(Path('scripts').glob('*twin_winding*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    paths=list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))+[Path('work/material_runtime/controller.py')]
+    for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py'):
+        paths+=list(Path('scripts').glob(pattern))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -15,6 +17,8 @@ a.output.mkdir(parents=True);manifest=sources();started=time.perf_counter()
 names=['experiments.'+path.stem for path in sorted(Path('experiments').glob('test_variational_*.py'))]
 names+=['scripts.test_variational_restart','scripts.test_variational_dissipation','scripts.test_rotating_resume','scripts.test_adaptive_trial','scripts.test_rotating_extremes','scripts.test_reduced_coulomb']
 names+=['scripts.test_twin_winding']
+names+=['scripts.test_two_drive_circuit','scripts.test_twin_static_ports','scripts.test_articulated_body']
+names+=['scripts.test_rotation_charts']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

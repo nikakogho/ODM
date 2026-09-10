@@ -72,6 +72,16 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 ## Next unresolved engineering dependency
 
+Latest additional evidence (2026-09-10): the error-controlled rotating fixture
+passes a 1-second tolerance comparison at unchanged physical parameters;
+the baseline 3-second continuation remains without quiet hold. See
+`r12-error-controlled-rotating.md` and `r12-continuation-budget-review.md`.
+The shared twin electrical/static-port and articulated component regression
+passes 103 tests with unchanged sources in
+`work/r26-shared-drive-regression-v2`. The articulated-person/winding strap
+join adds five focused tests, documented in `r20-articulated-winding-join.md`.
+These are bounded integration substeps, not closure of R12/R19/R20/R25/R26.
+
 The original capstan/low-drag-store architecture has not been dynamically
 sealed. The alternative winding-drum route now has a common rotating mass,
 actual-current drive, hybrid brake/clutch events, an independent person body,

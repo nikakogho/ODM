@@ -10,4 +10,8 @@ def system(matrix,incidence,velocity,acceleration,target):
 
 def choose(matrix,incidence,velocity,acceleration,target,caps,known_zero=(),exclude=()):
     mobility,relative,free=system(matrix,incidence,velocity,acceleration,target)
-    return modes.choose(mobility,relative,free,np.eye(2),np.ones(2),np.zeros((2,2)),caps,caps,np.zeros(2),known_zero=known_zero,exclude=exclude)
+    # Preserve the original generalized-coordinate roundoff scale. Recomputing
+    # it from already-cancelled relative velocities would create false slip.
+    tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)
+    relative=np.where(abs(relative)<=tolerance,0.,relative);count=incidence.shape[1]
+    return modes.choose(mobility,relative,free,np.eye(count),np.ones(count),np.zeros((count,count)),caps,caps,np.zeros(count),known_zero=known_zero,exclude=exclude)
