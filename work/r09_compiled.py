@@ -27,29 +27,32 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
     energy=0.;loss=0.;peak=0.;momentum=np.zeros(3)
     for k in range(n+1):
         masses[k]=rho*h*weights[k]
-        force[k]=masses[k]*a[10:13]
+        for j in range(3):force[k,j]=masses[k]*a[10+j]
         energy+=masses[k]*(.5*np.dot(v[k],v[k])-np.dot(p[k],a[10:13]))
-        momentum+=masses[k]*v[k]
+        for j in range(3):momentum[j]+=masses[k]*v[k,j]
     for k in range(n):
         edges[k]=p[k+1]-p[k];distance=np.sqrt(np.sum(edges[k]*edges[k]))
         if distance<=1e-12:raise ValueError('Collapsed cable element')
         unit[k]=edges[k]/distance;gradient[k]=edges[k]/h
         strain=max(0.,distance/h-1.);elastic=ea*strain;rate=np.sum((v[k+1]-v[k])*unit[k])
         tension=max(0.,elastic+a[8]*rate/h) if strain>0 else 0.
-        force[k]+=tension*unit[k];force[k+1]-=tension*unit[k]
+        for j in range(3):
+            force[k,j]+=tension*unit[k,j];force[k+1,j]-=tension*unit[k,j]
         loss+=(tension-elastic)*rate;energy+=.5*h*ea*strain*strain;peak=max(peak,tension)
     force[n]+=hook_force+mh*a[10:13]
     speeds=np.linspace(-u,0.,n+1)
     flow=np.zeros((n+2,3));flow[0]=rho*speeds[0]*v[0]
     for k in range(1,n+1):
         speed=(speeds[k-1]+speeds[k])/2
-        flow[k]=rho*speed*(v[k] if speed>=0 else v[k-1])
+        donor=k if speed>=0 else k-1
+        for j in range(3):flow[k,j]=rho*speed*v[donor,j]
     acceleration=np.empty((n+1,3));position_rate=np.empty((n+1,3))
     for k in range(n+1):
         speed=speeds[k]
-        acceleration[k]=(force[k]+(flow[k+1]-flow[k])-rho*u/n*weights[k]*v[k])/masses[k]
         index=0 if k==0 else n-1 if k==n else k if speed>=0 else k-1
-        position_rate[k]=v[k]+speed*gradient[index]
+        for j in range(3):
+            acceleration[k,j]=(force[k,j]+(flow[k+1,j]-flow[k,j])-rho*u/n*weights[k]*v[k,j])/masses[k]
+            position_rate[k,j]=v[k,j]+speed*gradient[index,j]
     stored=a[5]-length;r=np.sqrt(a[6]**2+a[7]*stored);rp=-a[7]/(2*r)
     inertia=a[4]+rho*(a[6]**2*stored+.5*a[7]*stored**2);rotor_mass=inertia/r**2
     carrier_mass=a[9]+rho*stored;m0=masses[0]

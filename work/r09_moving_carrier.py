@@ -33,7 +33,9 @@ def evaluate(m,y,drive_force=0.,hook_force=(0.,0.,0.),body_force=(0.,0.,0.)):
     n=m.cells;size=3*n;body=y[:3];velocity=y[3:6];length,u=map(float,y[6:8]);h=length/n
     p=np.vstack((body,y[8:8+size].reshape(-1,3)));g=(p[1]-p[0])/h
     v=np.vstack((velocity+u*g,y[8+size:8+2*size].reshape(-1,3)))
-    state=cable.State(m.total_length-length,m.total_length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
+    # Local material-coordinate origin in this instantaneous constitutive
+    # evaluation; outer paid length remains the sole inventory coordinate.
+    state=cable.State(0.,length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
     gravity=np.asarray(m.gravity);fh=np.asarray(hook_force)+m.hook_mass*gravity
     row=cable.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),fh))
     acceleration=row['acceleration'].copy();position_rate=row['position_rate'];m0=m.density*h/2

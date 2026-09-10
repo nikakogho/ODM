@@ -9,7 +9,7 @@ from . import r09_moving_carrier as moving
 class CompiledMaterialTests(unittest.TestCase):
     def test_seeded_reference_derivatives_energy_momentum_and_mobility(self):
         random=np.random.default_rng(419)
-        for cells in (2,4,8):
+        for cells in (2,4,8,16,64,128):
             for _ in range(12):
                 m=moving.Model(cells=cells,gravity=(0.,0.,-9.80665),viscosity=.01,dry_carrier_mass=30.+100*random.random())
                 y=moving.initial(m,length=1.,stretch=1.02,speed=float(random.uniform(-.5,.5)),velocity=tuple(random.normal(size=3)))
@@ -42,6 +42,13 @@ class CompiledMaterialTests(unittest.TestCase):
         with self.assertRaises(ValueError):fast.evaluate_raw(a,bad,zero,zero,0.,True)
         bad=y.copy();bad[8:11]=bad[:3]
         with self.assertRaises(ValueError):fast.evaluate_raw(a,bad,zero,zero,0.,True)
+
+    def test_one_owned_length_avoids_material_coordinate_cancellation(self):
+        for length in (.1,7.71):
+            m=fixed.Model(cells=16,ea=6000.);y=fixed.initial(m,length=length,stretch=1.01,speed=.1)
+            derivative=fixed.evaluate(m,y)[0]
+            compiled=fast.evaluate_raw(fast.parameters(m),np.concatenate((np.zeros(6),y)),np.zeros(3),np.zeros(3),0.,False)[0][6:]
+            np.testing.assert_array_equal(compiled,derivative)
 
 
 if __name__=='__main__':unittest.main()

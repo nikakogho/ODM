@@ -47,7 +47,8 @@ open. All unbought parts and harness/routing positions remain candidates.
 | R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope; routing screen is not dynamic integration |
 | R07/R08 shared state | Fixed-housing electrical/gear substep verified; parents open | One motor rotor and shared midpoint power balance; retained roundoff failure and unchanged-gate repair; see r08-shared-electrical-gear.md |
 | R07/R08/R14 actual-current transfer | Fixed-fixture common-stage substep verified; parents open | Current/mesh torque actually drives the winding benchmark; independent matrix exponential, exact restart, refined four-case isolation campaign and 1,407-test source-frozen regression; see r14-electrical-winding-join.md |
-| R09 material-interface experiment | Unpromoted; parent open | 8bbabb7 preserves smooth payout evidence and retrieval-bias counterexample requirement; work/r09-interface-experiment.md; no enabled closed-cable world claim |
+| R09 material-interface experiment | Unpromoted; parent open | 8bbabb7 / 083d68e / 6be4309: retained retrieval correction, translating-carrier mass/momentum tests and actual-current/clutch experiment; 13 focused tests; work/r09-interface-experiment.md; no enabled closed-cable world claim |
+| R12 material runtime investigation | Fixed-outlet substep verified; parent open | db9bd15 / 78c8002 failures retained; local-coordinate repair gives exact complete-state backend agreement and 64/128-cell refinement within frozen limits; see r09-closed-material-and-runtime.md |
 | R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
 | R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |

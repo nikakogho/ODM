@@ -45,7 +45,10 @@ def evaluate(m,y,drive_force=0.,hook_force=(0.,0.,0.)):
     h=length/n;g=(p[1]-p[0])/h
     if np.linalg.norm(p[0])>1e-9 or np.linalg.norm(v[0]-u*g)>1e-7:
         raise ValueError('outlet kinematic constraint not satisfied')
-    state=cable.State(m.total_length-length,m.total_length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
+    # Instantaneous homogeneous-span evaluator: use a local material origin.
+    # The outer state owns global inventory; subtracting total-(total-length)
+    # here would give its mass/gradient a different rounded length.
+    state=cable.State(0.,length,tuple(map(tuple,p)),tuple(map(tuple,v)),impulse=(0.,0.,0.))
     row=cable.evaluate(m.cable(),state,-u,0.,((0.,0.,0.),hook_force))
     acceleration=row['acceleration'].copy();position_rate=row['position_rate'].copy()
     r,j,rp=reel.geometry(m.winding(),length);mass=j/r**2;m0=m.density*h/2

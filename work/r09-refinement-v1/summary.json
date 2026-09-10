@@ -1,0 +1,36 @@
+{
+  "comparisons": [
+    {
+      "name": "128-cell timestep",
+      "absolute_differences": {
+        "paid_m": 4.661483401946498e-06,
+        "hook_m": 5.634290927147845e-06,
+        "payout_m_s": 0.00021037245709720764,
+        "hook_m_s": 0.00019344785219566063,
+        "peak_n": 2.9983993954374455e-08
+      },
+      "passed": true
+    },
+    {
+      "name": "64-to-128-cell mesh",
+      "absolute_differences": {
+        "paid_m": 3.4603541683608796e-05,
+        "hook_m": 4.030884018124681e-05,
+        "payout_m_s": 0.004139752628759652,
+        "hook_m_s": 0.006734879641555835,
+        "peak_n": 0.004732431176250884
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "inputs": {
+    "work\\r09-compiled-local-reference-pass-v1.json": "5acd72ff6dc749212c40c189479952bba65920a659835278da87635cc2088666",
+    "work\\r09-compiled-64-coarse-v1.json": "7dbac116bdf169bab1eb0927019f0af574c851649f242f9aae92abc944fef7ec",
+    "work\\r09-compiled-64-fine-v1.json": "2e565bfdcd72624174d7e72f45619569dd91041b105cb3548f8cf55250e735cf",
+    "work\\r09-compiled-128-coarse-v1.json": "018e3f333185ded260ba9344845131627f62ae77d0b507d6b2f2ca2087a050dd",
+    "work\\r09-compiled-128-fine-v1.json": "cfef161bd7c9caede9831889df361bbd35b4a4b2808bc72173561ad8af8b2cbd"
+  },
+  "hardware_predictive": false,
+  "scope": "0.6 s fixed-outlet launch; no capture, moving-body or full-system qualification"
+}
