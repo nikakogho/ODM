@@ -50,6 +50,7 @@ open. All unbought parts and harness/routing positions remain candidates.
 | R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |
 | R30/R32 | Open | E02 schema and earlier screens are partial inputs; no whole-design optimization acceptance |
+| R30 winding/drive inputs | Shared parameter-mapping substep verified; parent open | Explicit JSON, derived reflected inertia, motor/drum geometric bounds, consistent standalone model constructors; see r30-winding-input-contract.md |
 | R31 bought-component audit | Source-boundary substep documented; parent open | fce4ca8; motor shaft variants and transient ratings are not manufacturing inputs; see r31-bought-component-boundaries.md |
 | R33 analysis tools | Enabling substep verified; final protocol open | 8797177 and 2a3ca57; uncertainty-aware comparison, identifiability, forged metadata rejection; see r33-validation-protocol-draft.md |
 | R34–R36 | External evidence gates open | No invented physical data |
