@@ -1,6 +1,8 @@
 # ODM Gear Project
 
-Current execution plan: [engineering-model reset, E01–E07](engineering-model-reset.md).
+Current execution plan: [remaining R programme](r-through-r39-execution.md).
+The [engineering-model reset, E01–E07](engineering-model-reset.md) is retained
+as reduced-model evidence, not completion of the full distributed 3D programme.
 The detailed capstan research is parked, not qualified. Historical stage
 records below remain valid only within their stated model boundaries.
 

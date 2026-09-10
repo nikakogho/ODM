@@ -12,7 +12,7 @@ parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,requir
 if a.output.exists():parser.error('Refusing overwrite')
 def sources():return dict(repository=manifest(),experiments={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('work').glob('*.py')})
 before=sources();a.output.mkdir(parents=True)
-suite=unittest.defaultTestLoader.loadTestsFromNames(['work.test_r09_closed_reel_independent','work.test_r09_moving_carrier','work.test_r14_closed_material_drive','work.test_r09_compiled','work.test_r14_closed_material_brake'])
+suite=unittest.defaultTestLoader.loadTestsFromNames(['work.test_r09_closed_reel_independent','work.test_r09_moving_carrier','work.test_r14_closed_material_drive','work.test_r09_compiled','work.test_r14_closed_material_brake','work.test_r14_closed_environment'])
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),
             sources_unchanged=before==sources(),source_manifest=before,promoted=False)

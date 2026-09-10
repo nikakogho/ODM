@@ -37,6 +37,7 @@ class State:
     bms_open: bool = False
     brake_heat: float = 0.
     brake_housing_impulse: float = 0.
+    environment_heat: float = 0.
 
 
 @lru_cache(maxsize=32)
@@ -64,7 +65,7 @@ def validate(m,s):
     if not isinstance(s.electrical,tuple) or len(s.electrical)!=13 or type(s.bms_open) is not bool:
         raise ValueError('Complete electrical state and boolean latch required')
     for value in (*s.mechanical,*s.electrical,s.gear_omega,s.brake_housing_impulse):finite(value,'joined state')
-    for value in (s.time,s.clutch_heat,s.brake_heat,s.mechanical[-2],*s.electrical[5:12]):finite(value,'time or heat',nonnegative=True)
+    for value in (s.time,s.clutch_heat,s.brake_heat,s.environment_heat,s.mechanical[-2],*s.electrical[5:12]):finite(value,'time or heat',nonnegative=True)
     if not 0<s.mechanical[6]<m.mechanical.total_length:raise ValueError('Material inventory outside domain')
 
 
@@ -102,7 +103,7 @@ def ground(m,y,omega,capacity,brake,dt,linked=None):
     return z,w,result['brake_work_j'],impulse
 
 
-def step(m,s,dt,*,capacity=0.,brake=0.,request=0.,isolated=False,hook_force=(0.,0.,0.),body_force=(0.,0.,0.)):
+def step(m,s,dt,*,capacity=0.,brake=0.,request=0.,isolated=False,hook_force=(0.,0.,0.),body_force=(0.,0.,0.),environment=None):
     validate(m,s);finite(dt,'step',positive=True);finite(request,'force request')
     for force in (hook_force,body_force):
         if len(force)!=3:raise ValueError('Spatial force required')
@@ -115,10 +116,17 @@ def step(m,s,dt,*,capacity=0.,brake=0.,request=0.,isolated=False,hook_force=(0.,
     port,opened=electrical.electrical_port(m.driver,s.electrical,isolated=isolated,bms_open=s.bms_open)
     y,w,bq1,bi1=ground(m,y,s.gear_omega,capacity,brake,dt/2)
     y,w,q1,locked=clutch(m,y,w,capacity,dt/2)
-    z=np.concatenate((y,[w],s.electrical,[s.brake_housing_impulse]));jg=m.driver.gear.output_inertia
+    z=np.concatenate((y,[w],s.electrical,[s.brake_housing_impulse,s.environment_heat]));jg=m.driver.gear.output_inertia
     class Unlock(Exception):pass
-    def rhs(z,locked):
-        y=z[:n];w=z[n];e=tuple(z[n+1:n+14]);d,row=material(m,y,hook_force=hook_force,body_force=body_force)
+    def rhs(z,locked,time):
+        y=z[:n];w=z[n];e=tuple(z[n+1:n+14]);loss=0.
+        fh,fb=hook_force,body_force
+        if environment is not None:
+            fh,fb,loss=environment(time,y.copy())
+            if len(fh)!=3 or len(fb)!=3:raise ValueError('Environment spatial forces required')
+            for value in (*fh,*fb):finite(float(value),'environment force')
+            finite(float(loss),'environment loss',nonnegative=True)
+        d,row=material(m,y,hook_force=fh,body_force=fb)
         r=row['radius'];rp=row['radius_derivative'];actual,de=port(e,w*r,r,request)
         torque=actual*r;dw=torque/jg;response=row['response'];brake_torque=0.;transmitted=0.
         required=-d[7]*r/response[3]
@@ -136,9 +144,9 @@ def step(m,s,dt,*,capacity=0.,brake=0.,request=0.,isolated=False,hook_force=(0.,
             if abs(transmitted)>capacity:raise Unlock()
             d[3:6]+=response[:3]*transmitted/r;d[7]+=response[3]*transmitted/r
             dw-=transmitted/jg
-        return np.concatenate((d,[dw],de,[-brake_torque]))
+        return np.concatenate((d,[dw],de,[-brake_torque,loss]))
     def integrate(locked):
-        a=rhs(z,locked);b=rhs(z+dt*a/2,locked);c=rhs(z+dt*b/2,locked);d=rhs(z+dt*c,locked)
+        a=rhs(z,locked,s.time);b=rhs(z+dt*a/2,locked,s.time+dt/2);c=rhs(z+dt*b/2,locked,s.time+dt/2);d=rhs(z+dt*c,locked,s.time+dt)
         return z+dt*(a+2*b+2*c+d)/6
     r=material(m,y)[1]['radius']
     try:result=integrate(capacity>0. and locked)
@@ -146,5 +154,5 @@ def step(m,s,dt,*,capacity=0.,brake=0.,request=0.,isolated=False,hook_force=(0.,
     y,w,q2,linked=clutch(m,result[:n],float(result[n]),capacity,dt/2)
     y,w,bq2,bi2=ground(m,y,w,capacity,brake,dt/2,linked)
     final=State(tuple(map(float,y)),tuple(map(float,result[n+1:n+14])),float(w),s.time+dt,s.clutch_heat+q1+q2,opened,
-                s.brake_heat+bq1+bq2,float(result[-1])+bi1+bi2)
+                s.brake_heat+bq1+bq2,float(result[-2])+bi1+bi2,float(result[-1]))
     validate(m,final);return final
