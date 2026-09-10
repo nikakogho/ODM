@@ -37,6 +37,28 @@ real anthropometry, mesh convergence or physical validation. Each case has a
 adaptive tolerances and a source-bound restart on success. Campaign results
 must be recorded separately; launching a runner is not a passing result.
 
+## Continuous short campaign result
+
+The capture, miss, immediate weak-receiver failure and electrical-isolation
+cases all complete with unchanged sources. The greatest energy discrepancy
+across these cases is 8.15e-9 J. Capture occurs at 4.273901 ms. The deliberately
+weak 0.5 N receiver fails immediately because engagement damping alone produces
+about 1.86 N; this is a retained adverse outcome, not a successful attachment.
+The powered and isolated cases produce different actual currents.
+
+The 100/50 us outer-step comparison passes fixed q/v/circuit/event bounds
+1e-6/1e-5/1e-5/1e-7 respectively; its largest velocity discrepancy is 1.30e-11.
+Both use the same inner adaptive tolerance, so this tests outer-step/event and
+command consistency, not independent solver or spatial convergence. Two
+assessment tests reject incomplete/source-mismatched cases and deliberately
+failed numerical/event gates. Evidence and the inspected state-derived figure:
+`work/r25-articulated-launch-assessment-v1`. Exact end-state restart checks pass
+for every case. The source-bound raw cases retain complete geometry and states.
+
+The body moves only slightly in 40 ms; nearly overlapping strap curves are
+expected and do not demonstrate useful lifting performance. There is no quiet
+hold/full-retrieval claim here.
+
 R19/R20/R25 remain open. Full-load/full-stiffness/long-travel behavior, anatomical
 joint/strap contact fidelity, operational control, twin integration and empirical
 validation are not replaced by these enabling checks.
