@@ -51,13 +51,16 @@ class Model:
 
 
 def skew(v):
+    v=np.asarray(v)*1.
     x,y,z=v
-    return np.array(((0.,-z,y),(z,0.,-x),(-y,x,0.)),dtype=np.result_type(v,float))
+    result=np.zeros((3,3),dtype=v.dtype)
+    result[0,1]=-z;result[0,2]=y;result[1,0]=z;result[1,2]=-x;result[2,0]=-y;result[2,1]=x
+    return result
 
 
 def rotation(v):
     """Rotation and spatial angular-velocity Jacobian, analytic for complex step."""
-    v=np.asarray(v);k=skew(v);t2=v@v
+    v=np.asarray(v)*1.;k=skew(v);t2=v@v
     if abs(t2)<1e-8:
         sinc=1-t2/6+t2*t2/120-t2**3/5040
         cosc=.5-t2/24+t2*t2/720-t2**3/40320
@@ -75,30 +78,32 @@ def validate(m,q,v=None):
 
 
 def kinematics(m,q):
-    dtype=np.result_type(q,float);r,j=rotation(q[3:6]);omega=np.zeros((3,m.size),dtype=dtype);omega[:,3:6]=j
+    q=np.asarray(q)*1.;r,j=rotation(q[3:6]);omega=np.zeros((3,m.size),dtype=q.dtype);omega[:,3:6]=j
     origin=np.zeros_like(omega);origin[:,:3]=np.eye(3)
-    outlet=q[:3]+r@np.asarray(m.outlet)
-    endpoint=origin-skew(r@np.asarray(m.outlet))@omega
-    points=[outlet];maps=[endpoint]
+    outlet=q[:3]+r@np.asarray(m.outlet,dtype=q.dtype)
+    endpoint=origin-skew(r@np.asarray(m.outlet,dtype=q.dtype))@omega
+    points=np.zeros((m.cells+1,3),dtype=q.dtype);maps=np.zeros((m.cells+1,3,m.size),dtype=q.dtype)
+    points[0]=outlet;maps[0]=endpoint
     for i in range(m.cells):
-        start=7+3*i;points.append(q[start:start+3]);h=np.zeros_like(omega);h[:,start:start+3]=np.eye(3);maps.append(h)
-    return r,omega,origin,np.array(points),maps
+        start=7+3*i;points[i+1]=q[start:start+3];maps[i+1,:,start:start+3]=np.eye(3)
+    return r,omega,origin,points,maps
 
 
 def mass(m,q):
-    q=np.asarray(q);r,omega,origin,points,maps=kinematics(m,q)
+    q=np.asarray(q)*1.;r,omega,origin,points,maps=kinematics(m,q)
     length=q[6];stored=m.total_length-length;rope_mass=m.density*stored
     alpha=m.diameter**2/(4*m.width*m.packing);radius=np.sqrt(m.core_radius**2+alpha*stored)
     rope_axial=m.density*(m.core_radius**2*stored+.5*alpha*stored**2)
     transverse=rope_axial/2+rope_mass*m.width**2/12
-    axis=r@np.asarray(m.axis);center=origin-skew(r@np.asarray(m.drum_center))@omega
-    inertia=r@np.diag(m.dry_inertia)@r.T+transverse*(np.eye(3)-np.outer(axis,axis))
+    axis=r@np.asarray(m.axis,dtype=q.dtype);center=origin-skew(r@np.asarray(m.drum_center,dtype=q.dtype))@omega
+    inertia=r@np.diag(np.asarray(m.dry_inertia,dtype=q.dtype))@r.T+transverse*(np.eye(3)-np.outer(axis,axis))
     result=m.dry_mass*origin.T@origin+rope_mass*center.T@center+omega.T@inertia@omega
     if m.lower_mass:
         lower_r,lower_omega,lower_center,lower_velocity=lower_kinematics(m,q,r,omega,origin)
-        result+=m.lower_mass*lower_velocity.T@lower_velocity+lower_omega.T@(lower_r@np.diag(m.lower_inertia)@lower_r.T)@lower_omega
-    for inertia,index,scale in ((m.drum_axial_inertia+rope_axial,6,1/radius),(m.motor_axial_inertia,m.size-2,1.),(m.gear_axial_inertia,m.size-1,1.)):
-        port=axis@omega;port[index]+=scale;result+=inertia*np.outer(port,port)
+        result+=m.lower_mass*lower_velocity.T@lower_velocity+lower_omega.T@(lower_r@np.diag(np.asarray(m.lower_inertia,dtype=q.dtype))@lower_r.T)@lower_omega
+    port=axis@omega;port[6]+=1/radius;result+=(m.drum_axial_inertia+rope_axial)*np.outer(port,port)
+    port=axis@omega;port[m.size-2]+=1.;result+=m.motor_axial_inertia*np.outer(port,port)
+    port=axis@omega;port[m.size-1]+=1.;result+=m.gear_axial_inertia*np.outer(port,port)
     h=length/m.cells
     for i in range(m.cells):
         gradient=(points[i+1]-points[i])/h
@@ -110,25 +115,56 @@ def mass(m,q):
 
 
 def potential(m,q):
-    q=np.asarray(q);r,_,_,points,_=kinematics(m,q);h=q[6]/m.cells
+    q=np.asarray(q)*1.;r,_=rotation(q[3:6]);h=q[6]/m.cells
+    points=np.zeros((m.cells+1,3),dtype=q.dtype);points[0]=q[:3]+r@np.asarray(m.outlet,dtype=q.dtype)
+    for i in range(m.cells):points[i+1]=q[7+3*i:10+3*i]
     value=0.*q[6]
-    for edge in np.diff(points,axis=0):
+    for i in range(m.cells):
+        edge=points[i+1]-points[i]
         stretch=np.sqrt(edge@edge)/h
         if stretch.real>1:value+=.5*m.ea*h*(stretch-1)**2
-    moment=m.dry_mass*q[:3]+m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center))+m.hook_mass*points[-1]
+    moment=m.dry_mass*q[:3]+m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center,dtype=q.dtype))+m.hook_mass*points[-1]
     moment+=m.density*h*np.sum((points[:-1]+points[1:])/2,axis=0)
     if m.lower_mass:
-        _,omega,origin,_,_=kinematics(m,q)
-        lower_r,_,lower_center,_=lower_kinematics(m,q,r,omega,origin)
+        index=7+3*m.cells;lower_r,_=rotation(q[index:index+3])
+        lower_center=q[:3]+r@np.asarray(m.upper_joint,dtype=q.dtype)-lower_r@np.asarray(m.lower_joint,dtype=q.dtype)
         moment+=m.lower_mass*lower_center
         value+=.5*m.joint_stiffness*(3-np.trace(r.T@lower_r))
-    return value-np.asarray(m.gravity)@moment
+    return value-np.asarray(m.gravity,dtype=q.dtype)@moment
+
+
+def kinetic(m,q,v):
+    """Linear-cost physical kinetic integral; independent of assembled matrix."""
+    q=np.asarray(q)*1.;v=np.asarray(v,dtype=q.dtype);r,j=rotation(q[3:6]);omega=j@v[3:6]
+    axis=r@np.asarray(m.axis,dtype=q.dtype);stored=m.total_length-q[6];mr=m.density*stored
+    alpha=m.diameter**2/(4*m.width*m.packing);radius=np.sqrt(m.core_radius**2+alpha*stored)
+    jr=m.density*(m.core_radius**2*stored+.5*alpha*stored**2)
+    local_omega=r.T@omega
+    value=.5*m.dry_mass*(v[:3]@v[:3])+.5*np.sum(np.asarray(m.dry_inertia,dtype=q.dtype)*local_omega**2)
+    center_v=v[:3]+np.cross(omega,r@np.asarray(m.drum_center,dtype=q.dtype))
+    value+=.5*mr*(center_v@center_v)+.5*(jr/2+mr*m.width**2/12)*((omega@omega)-(omega@axis)**2)
+    value+=.5*(m.drum_axial_inertia+jr)*(omega@axis+v[6]/radius)**2
+    value+=.5*m.motor_axial_inertia*(omega@axis+v[-2])**2+.5*m.gear_axial_inertia*(omega@axis+v[-1])**2
+    if m.lower_mass:
+        index=7+3*m.cells;lr,lj=rotation(q[index:index+3]);lo=lj@v[index:index+3]
+        lv=v[:3]+np.cross(omega,r@np.asarray(m.upper_joint,dtype=q.dtype))-np.cross(lo,lr@np.asarray(m.lower_joint,dtype=q.dtype))
+        local=lr.T@lo;value+=.5*m.lower_mass*(lv@lv)+.5*np.sum(np.asarray(m.lower_inertia,dtype=q.dtype)*local**2)
+    point=q[:3]+r@np.asarray(m.outlet,dtype=q.dtype)
+    velocity=v[:3]+np.cross(omega,r@np.asarray(m.outlet,dtype=q.dtype));h=q[6]/m.cells
+    for i in range(m.cells):
+        end=q[7+3*i:10+3*i];end_v=v[7+3*i:10+3*i];gradient=(end-point)/h
+        for z in (.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)):
+            material=(1-z)*velocity+z*end_v+(1-(i+z)/m.cells)*v[6]*gradient
+            value+=.25*m.density*h*(material@material)
+        point=end;velocity=end_v
+    value+=.5*m.hook_mass*(velocity@velocity)
+    return value
 
 
 def lower_kinematics(m,q,r,omega,origin):
     index=7+3*m.cells;lower_r,lower_j=rotation(q[index:index+3])
     lower_omega=np.zeros_like(omega);lower_omega[:,index:index+3]=lower_j
-    upper_arm=r@np.asarray(m.upper_joint);lower_arm=lower_r@np.asarray(m.lower_joint)
+    upper_arm=r@np.asarray(m.upper_joint,dtype=q.dtype);lower_arm=lower_r@np.asarray(m.lower_joint,dtype=q.dtype)
     center=q[:3]+upper_arm-lower_arm
     velocity=origin-skew(upper_arm)@omega+skew(lower_arm)@lower_omega
     return lower_r,lower_omega,center,velocity

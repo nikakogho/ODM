@@ -75,6 +75,25 @@ class Sticking:
         if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Sticking reaction residual')
         return dict(zip(self.kinds,map(float,reaction)))
 
+    def response(self,z,u,force=None,backend='reference'):
+        """Equivalent constrained projection; old reduced derivatives remain an oracle."""
+        q=self.expand(z);p=self.mapping(z);v=p@u
+        if backend=='compiled':
+            from . import variational_compiled as compiled
+            w.validate(self.m,q,v);f=np.zeros(self.m.size) if force is None else np.asarray(force,dtype=float)
+            free,matrix=compiled.evaluate_raw(compiled.parameters(self.m),q,v,f)
+        elif backend=='reference':
+            row=w.evaluate(self.m,q,v,force);free=row['acceleration'];matrix=row['mass']
+        else:raise ValueError('Known numerical backend required')
+        bias=np.zeros(self.m.size)
+        if self.clutch and not self.brake:
+            r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing);bias[-1]=alpha/(2*r**3)*v[6]**2
+        acceleration=np.linalg.solve(p.T@matrix@p,p.T@matrix@(free-bias))
+        residual=matrix@(p@acceleration+bias-free)
+        g=np.array([incidence(self.m,q,k) for k in self.kinds]);reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
+        if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Projected reaction residual')
+        return acceleration,dict(zip(self.kinds,map(float,reaction)))
+
     def step(self,z,u,dt,force=None):
         if type(dt) not in (int,float) or not np.isfinite(dt) or dt<=0:raise ValueError('Positive timestep')
         def rhs(y):return np.concatenate((y[self.size:],self.evaluate(y[:self.size],y[self.size:],force)))

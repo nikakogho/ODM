@@ -6,6 +6,7 @@ a rotor. Rotor coordinates and housing response belong to the common mass.
 """
 from dataclasses import dataclass
 import numpy as np
+from scipy.optimize import root
 from . import variational_winding as w,variational_ports as ports
 from simulation.src.odm_sim import r14_electrical_transfer as electrical
 from simulation.src.odm_sim.stage12a2_energy_ports import finite
@@ -15,8 +16,10 @@ from simulation.src.odm_sim.stage12a2_energy_ports import finite
 class Model:
     mechanical: w.Model
     electrical: electrical.Model
+    numerical_backend: str = 'reference'
 
     def __post_init__(self):
+        if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
             raise ValueError('Single physical motor and gear rotor inertias must match')
 
@@ -61,13 +64,15 @@ def accounted(m,s):
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:]))
 
 
-def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None):
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4'):
     validate(m,s);finite(dt,'dt',positive=True);finite(request,'request')
     finite(clutch_capacity,'clutch capacity',nonnegative=True);finite(brake_capacity,'brake capacity',nonnegative=True)
     isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool:raise ValueError('Isolation boolean required')
+    if method not in ('rk4','midpoint'):raise ValueError('Known integration method required')
     h=s.q[6]/m.mechanical.cells
-    if dt>min(m.electrical.transfer.dt,.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6]))):raise ValueError('Unresolved joined explicit step')
+    if dt>m.electrical.transfer.dt:raise ValueError('Electrical step cap exceeded')
+    if method=='rk4' and dt>.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6])):raise ValueError('Unresolved joined explicit step')
     old=tuple(map(float,legacy(m,s)))
     port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open)
     locked=None
@@ -80,19 +85,30 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
         output,de=port(e,float(v[-1]*r),r,request);g=m.electrical.gear;c=g.circuit
         mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
         f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
-        if locked is None:acc=w.evaluate(m.mechanical,q,v,f)['acceleration']
+        if locked is None:
+            if m.numerical_backend=='reference':acc=w.evaluate(m.mechanical,q,v,f)['acceleration']
+            else:
+                from . import variational_compiled as compiled
+                acc=compiled.evaluate_raw(compiled.parameters(m.mechanical),q,v,f)[0]
         else:
-            reactions=locked.reactions(zz,uu,f)
+            acc,reactions=locked.response(zz,uu,f,m.numerical_backend)
             for kind,value in reactions.items():
                 limit=clutch_capacity if kind=='clutch' else brake_capacity
                 if abs(value)>limit+1e-10:raise ValueError('Static '+kind+' capacity exceeded; slip-mode join required')
-            acc=locked.evaluate(zz,uu,f)
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
         return np.concatenate((uu,acc,dc))
-    y=np.concatenate((z,u,s.circuit));a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c)
-    final=y+dt*(a+2*b+2*c+d)/6;z=final[:n];u=final[n:2*n]
+    y=np.concatenate((z,u,s.circuit))
+    if method=='rk4':
+        a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c);final=y+dt*(a+2*b+2*c+d)/6
+    else:
+        def residual(change):return change-dt*rhs(y+change/2)
+        solution=root(residual,np.zeros_like(y),method='hybr',options=dict(xtol=1e-10,maxfev=400))
+        error=float(np.max(np.abs(residual(solution.x))))
+        if not solution.success or error>2e-9:raise RuntimeError(f'Joined implicit solve rejected: {solution.message}; residual={error}')
+        final=y+solution.x
+    z=final[:n];u=final[n:2*n]
     q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
     result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:])),s.time+dt,opened,isolated,s.mode)
     validate(m,result);return result

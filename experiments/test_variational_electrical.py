@@ -34,5 +34,17 @@ class ElectricalTests(unittest.TestCase):
         s=j.initial(m,mode='both',stretch=1.01)
         with self.assertRaises(ValueError):j.step(m,s,1e-5,brake_capacity=.001)
 
+    def test_stiff_implicit_join_matches_resolved_explicit(self):
+        m=replace(self.model(True),mechanical=replace(self.model(True).mechanical,ea=2500000.),numerical_backend='compiled')
+        initial=j.initial(m,mode='clutch',stretch=1+20/m.mechanical.ea);a=initial;b=initial
+        for _ in range(100):a=j.step(m,a,5e-7,request=-20.)
+        for _ in range(5):b=j.step(m,b,1e-5,request=-20.,method='midpoint')
+        np.testing.assert_allclose(a.q,b.q,rtol=0.,atol=2e-7)
+        np.testing.assert_allclose(a.v,b.v,rtol=0.,atol=1e-3)
+        np.testing.assert_allclose(a.circuit,b.circuit,rtol=0.,atol=1e-3)
+        self.assertLess(abs(j.accounted(m,b)-j.accounted(m,initial)),1e-6)
+        before=w.evaluate(m.mechanical,initial.q,initial.v);after=w.evaluate(m.mechanical,b.q,b.v)
+        for key in ('momentum','angular_momentum'):np.testing.assert_allclose(after[key],before[key],atol=1e-7)
+
 
 if __name__=='__main__':unittest.main()
