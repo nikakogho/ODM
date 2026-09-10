@@ -149,3 +149,22 @@ yet an established explanation. The next diagnostic compares on a shared
 timestep sequence and includes an independently perturbed reference run.
 Reference execution remains available; no damping parameter or tolerance is
 being changed to force backend acceptance.
+
+The shared-clock probe confirms substantial sensitivity in the readable
+reference itself: a one-ULP initial paid-length change produces a 0.211
+maximum complete-state difference by 0.6 s. The backend/reference difference
+on that same clock is 0.158. This establishes sensitivity of this discrete
+undamped benchmark, not a claim that every real rope has the same behavior.
+Matching several arithmetic associations in backend version 2 still fails
+the unchanged complete-state gate (0.147/0.326 at 16/32 cells).
+
+One concrete remaining source is identified: the reference constructs the
+free interval as `total - (total - paid)`, while its reel and outlet use
+`paid` directly. For short spans this subtractive cancellation makes the
+same supposedly owned length differ by a few floating-point units between
+interfaces. The homogeneous cable evaluator depends on interval length,
+not the arbitrary absolute material-coordinate origin. A local material
+coordinate origin can therefore expose exactly the owned paid length,
+without changing force laws, damping, flux velocities or acceptance gates.
+This proposed numerical-coordinate repair must get fresh reference and
+backend runs; old full-state failures remain retained.

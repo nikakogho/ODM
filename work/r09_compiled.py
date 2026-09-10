@@ -31,22 +31,23 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
         energy+=masses[k]*(.5*np.dot(v[k],v[k])-np.dot(p[k],a[10:13]))
         momentum+=masses[k]*v[k]
     for k in range(n):
-        edges[k]=p[k+1]-p[k];distance=np.sqrt(np.dot(edges[k],edges[k]))
+        edges[k]=p[k+1]-p[k];distance=np.sqrt(np.sum(edges[k]*edges[k]))
         if distance<=1e-12:raise ValueError('Collapsed cable element')
         unit[k]=edges[k]/distance;gradient[k]=edges[k]/h
-        strain=max(0.,distance/h-1.);elastic=ea*strain;rate=np.dot(v[k+1]-v[k],unit[k])
+        strain=max(0.,distance/h-1.);elastic=ea*strain;rate=np.sum((v[k+1]-v[k])*unit[k])
         tension=max(0.,elastic+a[8]*rate/h) if strain>0 else 0.
         force[k]+=tension*unit[k];force[k+1]-=tension*unit[k]
         loss+=(tension-elastic)*rate;energy+=.5*h*ea*strain*strain;peak=max(peak,tension)
     force[n]+=hook_force+mh*a[10:13]
-    flow=np.zeros((n+2,3));flow[0]=-rho*u*v[0]
+    speeds=np.linspace(-u,0.,n+1)
+    flow=np.zeros((n+2,3));flow[0]=rho*speeds[0]*v[0]
     for k in range(1,n+1):
-        speed=-u*(1-(k-.5)/n)
+        speed=(speeds[k-1]+speeds[k])/2
         flow[k]=rho*speed*(v[k] if speed>=0 else v[k-1])
     acceleration=np.empty((n+1,3));position_rate=np.empty((n+1,3))
     for k in range(n+1):
-        speed=-u*(1-k/n)
-        acceleration[k]=(force[k]+flow[k+1]-flow[k]-rho*u/n*weights[k]*v[k])/masses[k]
+        speed=speeds[k]
+        acceleration[k]=(force[k]+(flow[k+1]-flow[k])-rho*u/n*weights[k]*v[k])/masses[k]
         index=0 if k==0 else n-1 if k==n else k if speed>=0 else k-1
         position_rate[k]=v[k]+speed*gradient[index]
     stored=a[5]-length;r=np.sqrt(a[6]**2+a[7]*stored);rp=-a[7]/(2*r)
@@ -55,7 +56,7 @@ def evaluate_raw(a,y,hook_force,body_force,drive_force,moving):
     bias=u*((position_rate[1]-y[3:6])/h-g*u/(n*h));force0=m0*acceleration[0]
     strain=max(0.,np.sqrt(np.dot(g,g))-1.)
     material_term=.5*ea*strain**2+.5*rho*u*u*(np.dot(g,g)-1.)
-    reel_rhs=drive_force+np.dot(force0,g)-m0*np.dot(bias,g)-material_term+rotor_mass*rp/r*u*u
+    reel_rhs=drive_force+np.dot(force0,g)-np.dot(m0*bias,g)-material_term+rotor_mass*rp/r*u*u
     response=np.zeros(4)
     if moving:
         body_rhs=body_force+carrier_mass*a[10:13]+force0-m0*bias-rho*u*u*g
