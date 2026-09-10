@@ -8,7 +8,7 @@ import hashlib
 import json
 import math
 from .r03_friction import couple
-from .stage12a2_energy_ports import finite
+from .stage12a2_energy_ports import finite, rotor_step
 
 
 @dataclass(frozen=True)
@@ -45,12 +45,24 @@ class Parameters:
     winding_packing: float = .8
     winding_density: float = .015
     winding_flange: float = .08
+    output_brake_capacity: float = 0.
+    output_brake_start: float = 1e9
+    output_brake_ramp: float = .03
+    drive_off_time: float = 1e9
+    clutch_open_time: float = 1e9
+    automatic_hold_brake: bool = False
+    hold_settle_time: float = .1
+    hold_speed_limit: float = .01
+    hold_tension_tolerance: float = 2.
 
     def __post_init__(self):
         for k,v in asdict(self).items():
-            finite(v,k,nonnegative=True)
+            if k!='automatic_hold_brake': finite(v,k,nonnegative=True)
+        if type(self.automatic_hold_brake) is not bool: raise ValueError('Automatic hold flag must be boolean')
         for k in ('projectile_mass','radius','output_inertia','drive_output_referred_inertia','cable_stiffness','launch_stroke','initial_length','available_length','receiver_position','receiver_stiffness','receiver_travel_limit','drag_speed_scale','engagement_ramp','dt'):
             finite(getattr(self,k),k,positive=True)
+        finite(self.output_brake_ramp,'output brake ramp',positive=True)
+        for k in ('hold_settle_time','hold_speed_limit','hold_tension_tolerance'): finite(getattr(self,k),k,positive=True)
         if not self.initial_length+self.launch_stroke<self.receiver_position<self.available_length: raise ValueError('Invalid launch/receiver/inventory geometry')
         if self.winding_width:
             for k in ('winding_diameter','winding_packing','winding_density','winding_flange'):
@@ -81,6 +93,10 @@ class State:
     clutch_heat: float = 0.
     maximum_energy_residual: float = 0.
     transported_energy: float = 0.
+    brake_heat: float = 0.
+    brake_housing_impulse: float = 0.
+    hold_candidate_tick: int = -1
+    hold_brake_tick: int = -1
 
 
 def geometry(p,paid):
@@ -116,6 +132,7 @@ def control(p,s):
     # Tail always resists velocity. At stationary loaded hold its tanh model
     # contributes zero: it is not asserted to create static tail preload.
     force=max(-p.drive_force_limit,min(p.drive_force_limit,-p.target_tension-p.drive_speed_damping*s.drive_u))*fraction
+    if s.tick*p.dt>=p.drive_off_time: force=0.
     return fraction,tail,force
 
 
@@ -135,9 +152,13 @@ def loads(p,s,x,v,paid,u,drive_u):
 def validate(p,s):
     if not isinstance(s,State) or type(s.tick) is not int or s.tick<0 or type(s.captured) is not bool: raise ValueError('Invalid transfer state')
     for k,v in asdict(s).items():
-        if k not in ('captured','tick','capture_tick'): finite(v,k)
+        if k not in ('captured','tick','capture_tick','hold_candidate_tick','hold_brake_tick'): finite(v,k)
     if type(s.capture_tick) is not int or (not s.captured and s.capture_tick!=-1) or (s.captured and not 0<=s.capture_tick<=s.tick): raise ValueError('Invalid capture event state')
-    for k in ('cable_heat','receiver_heat','tail_heat','clutch_heat','maximum_energy_residual'):
+    for key in ('hold_candidate_tick','hold_brake_tick'):
+        value=getattr(s,key)
+        if type(value) is not int or not -1<=value<=s.tick or (value>=0 and not s.captured): raise ValueError('Invalid hold event state')
+    if not p.automatic_hold_brake and (s.hold_candidate_tick!=-1 or s.hold_brake_tick!=-1): raise ValueError('Cannot discard active hold controller state')
+    for k in ('cable_heat','receiver_heat','tail_heat','clutch_heat','brake_heat','maximum_energy_residual'):
         finite(getattr(s,k),k,nonnegative=True)
     if not 0<s.paid<p.available_length: raise ValueError('Inventory limit: end-stop dynamics not modeled')
     if s.captured and abs(s.x-p.receiver_position)>p.receiver_travel_limit: raise ValueError('Receiver travel domain exceeded')
@@ -145,13 +166,35 @@ def validate(p,s):
 
 def step(p,s):
     validate(p,s)
+    if p.automatic_hold_brake and s.hold_brake_tick<0:
+        tension=loads(p,s,s.x,s.v,s.paid,s.u,s.drive_u)[0]
+        quiet=(s.captured and s.tick*p.dt<min(p.drive_off_time,p.clutch_open_time)
+               and max(abs(s.u),abs(s.drive_u))<p.hold_speed_limit
+               and abs(tension-p.target_tension)<p.hold_tension_tolerance)
+        candidate=(s.hold_candidate_tick if s.hold_candidate_tick>=0 else s.tick) if quiet else -1
+        latched=s.tick if candidate>=0 and s.tick-candidate>=math.ceil(p.hold_settle_time/p.dt) else -1
+        s=replace(s,hold_candidate_tick=candidate,hold_brake_tick=latched)
     fraction,_,_=control(p,s); capacity=p.clutch_capacity_nm*fraction
+    if s.tick*p.dt>=p.clutch_open_time: capacity=0.
+    brake_start=min(p.output_brake_start,s.hold_brake_tick*p.dt) if s.hold_brake_tick>=0 else p.output_brake_start
+    brake=p.output_brake_capacity*max(0.,min(1.,(s.tick*p.dt-brake_start)/p.output_brake_ramp))
+    def ground(vd,u,paid):
+        if not brake: return vd,u,0.,0.
+        radius,inertia,_=geometry(p,paid)
+        # A locked clutch transmits the drum brake to both inertias. Braking
+        # only the drum then re-coupling creates O(dt) creep and false slip heat.
+        locked=capacity>0. and vd==u and brake*p.drive_output_referred_inertia/(inertia+p.drive_output_referred_inertia)<=capacity
+        if locked: inertia+=p.drive_output_referred_inertia
+        row=rotor_step(inertia,u/radius,0.,0.,brake,p.dt/2)
+        new=row['omega_rad_per_s']*radius
+        return new if locked else vd,new,row['brake_work_j'],-inertia*(new-u)/radius
     def coupling(vd,vo,paid):
         radius,inertia,_=geometry(p,paid)
         row=couple(p.drive_output_referred_inertia,inertia,vd/radius,vo/radius,0.,0.,capacity,capacity,p.dt/2)
         return row['w1']*radius,row['w2']*radius,row['heat']
-    vd,vo,q1=coupling(s.drive_u,s.u,s.paid)
-    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat,s.transported_energy)
+    vd,vo,bq1,bi1=ground(s.drive_u,s.u,s.paid)
+    vd,vo,q1=coupling(vd,vo,s.paid)
+    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat,s.transported_energy,s.brake_housing_impulse)
     class Unlock(Exception): pass
     def rhs(z,locked):
         x,v,paid,u,du,*_=z
@@ -160,13 +203,18 @@ def step(p,s):
         radius_rate=dr_dpaid*u
         output_acc=(tension-drag)*radius**2/inertia+radius_rate*u/radius
         drive_acc=force*radius**2/p.drive_output_referred_inertia+radius_rate*du/radius
+        static_brake_torque=0.
         if locked:
             common_acc=(tension-drag+force)*radius**2/(inertia+p.drive_output_referred_inertia)+radius_rate*u/radius
-            transmitted=(inertia/radius**2*(common_acc-radius_rate*u/radius)-(tension-drag))*radius
+            if u==0. and du==0. and abs((tension-drag+force)*radius)<=brake:
+                common_acc=0.;static_brake_torque=(tension-drag+force)*radius
+            transmitted=(inertia/radius**2*(common_acc-radius_rate*u/radius)-(tension-drag))*radius+static_brake_torque
             if abs(transmitted)>capacity: raise Unlock()
             output_acc=drive_acc=common_acc
+        elif u==0. and abs((tension-drag)*radius)<=brake:
+            output_acc=0.;static_brake_torque=(tension-drag)*radius
         return (v,(launch-tension-receiver)/p.projectile_mass,u,output_acc,drive_acc,
-                force*du,ch,rh,drag*u,.5*p.winding_density*u**3 if p.winding_width else 0.)
+                force*du,ch,rh,drag*u,.5*p.winding_density*u**3 if p.winding_width else 0.,static_brake_torque)
     def shifted(k,f): return tuple(a+p.dt*f*b for a,b in zip(y,k))
     def integrate(locked):
         k1=rhs(y,locked); k2=rhs(shifted(k1,.5),locked); k3=rhs(shifted(k2,.5),locked); k4=rhs(shifted(k3,1.),locked)
@@ -176,13 +224,15 @@ def step(p,s):
     try: z=integrate(vd==vo and capacity>0.)
     except Unlock: z=integrate(False)
     vd,vo,q2=coupling(z[4],z[3],z[2])
+    vd,vo,bq2,bi2=ground(vd,vo,z[2])
     # One-way ideal latch at the receiver. At first crossing both pre/post
     # potential laws coincide; no position, velocity or stored energy resets.
     captured=s.captured or z[0]>=p.receiver_position
     tick=s.tick+1
     result=State(tick,z[0],z[1],z[2],vo,vd,captured,tick if captured and not s.captured else s.capture_tick,
-                 *z[5:9],s.clutch_heat+q1+q2,s.maximum_energy_residual,z[9])
-    residual=energy(p,result)+result.cable_heat+result.receiver_heat+result.tail_heat+result.clutch_heat+result.transported_energy-result.drive_work-energy(p,initial(p))
+                 *z[5:9],s.clutch_heat+q1+q2,s.maximum_energy_residual,z[9],s.brake_heat+bq1+bq2,z[10]+bi1+bi2,
+                 s.hold_candidate_tick,s.hold_brake_tick)
+    residual=energy(p,result)+result.cable_heat+result.receiver_heat+result.tail_heat+result.clutch_heat+result.brake_heat+result.transported_energy-result.drive_work-energy(p,initial(p))
     if not all(math.isfinite(v) for v in (residual,result.x,result.paid)): raise ValueError('Nonfinite transfer result')
     if not 0<result.paid<p.available_length: raise ValueError('Inventory limit: end-stop dynamics not modeled')
     if captured and abs(result.x-p.receiver_position)>p.receiver_travel_limit: raise ValueError('Receiver travel domain exceeded')
