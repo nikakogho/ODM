@@ -20,13 +20,17 @@ class Point:
 
 
 def point(m,q,p):
-    q=np.asarray(q);r,omega,origin,points,maps=w.kinematics(m,q)
+    q=np.asarray(q)
     if p.body=='world':return np.asarray(p.position),np.zeros((3,m.size))
-    if p.body=='hook':return points[-1],maps[-1]
-    if p.body=='upper':center=q[:3];velocity=origin
-    elif p.body=='person':
+    if p.body=='hook':
+        index=7+3*(m.cells-1);mapping=np.zeros((3,m.size));mapping[:,index:index+3]=np.eye(3)
+        return q[index:index+3],mapping
+    if p.body=='person':
         if not m.person_mass:raise ValueError('Person attachment requires separate person body')
-        r,omega,center,velocity=w.person_kinematics(m,q)
+        r,omega,center,velocity=w.person_kinematics(m,q);arm=r@np.asarray(p.position)
+        return center+arm,velocity-w.skew(arm)@omega
+    r,j=w.rotation(q[3:6]);omega=np.zeros((3,m.size));omega[:,3:6]=j;origin=np.zeros_like(omega);origin[:,:3]=np.eye(3)
+    if p.body=='upper':center=q[:3];velocity=origin
     else:
         if not m.lower_mass:raise ValueError('Lower attachment requires lower body')
         r,omega,center,velocity=w.lower_kinematics(m,q,r,omega,origin)

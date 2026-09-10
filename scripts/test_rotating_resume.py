@@ -20,6 +20,15 @@ class ResumeTests(unittest.TestCase):
             a=c.step(m,base,r,s,1e-5,clutch_capacity=10.,request=-100.)
             b=c.step(loaded[1],loaded[2],loaded[3],loaded[4],1e-5,clutch_capacity=10.,request=-100.)
             self.assertEqual(a,b)
+            for fault in ('mechanical_copy','orphan_failure','clock','extra_state','fracture_boolean'):
+                bad=json.loads(json.dumps(report))
+                if fault=='mechanical_copy':bad['environment']['mechanical']['dry_mass']=1.
+                elif fault=='orphan_failure':bad['final_state']['failed']=True
+                elif fault=='clock':bad['supervisor']['next_tick']=100
+                elif fault=='extra_state':bad['final_state']['invented']=1
+                else:bad['final_state']['fracture_heat']=True
+                path.write_text(json.dumps(bad))
+                with self.subTest(fault=fault),self.assertRaises(ValueError):load(path)
 
 
 if __name__=='__main__':unittest.main()
