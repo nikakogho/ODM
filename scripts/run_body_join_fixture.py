@@ -9,7 +9,7 @@ from experiments import variational_winding as w
 
 
 def sources():
-    paths=[Path(__file__),Path(j.__file__),Path(b.__file__),Path(w.__file__),Path(j.e.__file__)]
+    paths=[Path(__file__),Path(j.__file__),Path(b.__file__),Path(w.__file__),Path(j.e.__file__),Path(j.contact.__file__),Path(j.e.dissipation.__file__),Path(j.e.bending.__file__),Path(j.e.self_contact.__file__),Path(j.e.self_contact.contact.__file__)]
     return {str(p.resolve().relative_to(Path.cwd())):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 

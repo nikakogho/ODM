@@ -39,6 +39,14 @@ jump test against its exact integral. This is a numerical budget repair, not
 a smoother replacement law. Full sensitivity cases are rerun from initial
 states under the new source manifest; the earlier failures remain retained.
 
+Both fresh one-second cases complete: viscosity 1 Ns captures at 0.419920 s
+with maximum energy error 5.06e-8 J; viscosity 6 Ns captures at 0.414832 s with
+maximum energy error 1.14e-7 J. Neither has quiet hold at one second. These
+substantially different capture times from the undamped baseline demonstrate
+physical-parameter sensitivity; they are not evidence for choosing either
+unmeasured coefficient. The 6 Ns case proceeds to tighter-tolerance and
+four-element checks before any spatially resolved claim.
+
 ## Conservative self-contact adapter
 
 `scripts/cable_self_contact.py` maps the existing finite-thickness contact

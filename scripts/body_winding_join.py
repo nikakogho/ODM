@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 from experiments import variational_winding as w,variational_environment as e
 from scripts import articulated_body as b
+from scripts import body_surface_contact as contact
 
 
 @dataclass(frozen=True)
@@ -31,12 +32,18 @@ class Model:
     mechanical: w.Model
     person: b.Model
     straps: tuple = ()
+    contacts: tuple = ()
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model) or not isinstance(self.person,b.Model):raise ValueError('Explicit chassis/cable and person models')
         if self.mechanical.person_mass or self.mechanical.lower_mass:raise ValueError('Do not count the articulated person twice')
         if self.mechanical.gravity!=self.person.gravity:raise ValueError('One shared gravity field')
         if not isinstance(self.straps,tuple) or any(not isinstance(s,Strap) or s.segment>=len(self.person.segments) for s in self.straps):raise ValueError('Valid explicit strap collection')
+        if not isinstance(self.contacts,tuple) or any(not isinstance(s,contact.Contact) or s.segment>=len(self.person.segments) for s in self.contacts):raise ValueError('Valid explicit contact collection')
+        shapes={}
+        for item in self.contacts:
+            if item.segment in shapes and shapes[item.segment]!=item.radii:raise ValueError('One consistent ellipsoid per segment')
+            shapes[item.segment]=item.radii
 
     @property
     def size(self):return self.mechanical.size+self.person.size
@@ -66,16 +73,23 @@ def straps(m,q,v):
     return force,float(heat),float(potential),tuple(loads)
 
 
+def environment(m,q,v):
+    n=m.mechanical.size;force,heat,u,loads=straps(m,q,v);rows=[]
+    for item in m.contacts:
+        row=contact.evaluate(m.person,np.asarray(q[n:]),np.asarray(v[n:]),item);force[n:]+=row['force'];heat+=row['heat'];u+=row['potential'];rows.append(row)
+    return force,heat,u,loads,rows
+
+
 def evaluate(m,q,v,force=None):
     q=np.asarray(q,dtype=float);v=np.asarray(v,dtype=float);validate(m,q,v);n=m.mechanical.size
     external=np.zeros(m.size) if force is None else np.asarray(force,dtype=float)
     if external.shape!=(m.size,) or not np.all(np.isfinite(external)):raise ValueError('Complete finite external force')
-    sf,heat,u,loads=straps(m,q,v);applied=sf+external
+    sf,heat,u,loads,contacts=environment(m,q,v);applied=sf+external
     cable=w.evaluate(m.mechanical,q[:n],v[:n]);person=b.evaluate(m.person,q[n:],v[n:],applied[n:])
     acc=np.concatenate((cable['acceleration']+np.linalg.solve(cable['mass'],applied[:n]),person['acceleration']))
     matrix=np.zeros((m.size,m.size));matrix[:n,:n]=cable['mass'];matrix[n:,n:]=person['mass']
     return dict(acceleration=acc,mass=matrix,energy=cable['energy']+person['energy']+u,
-                heat_rate=heat+person['heat_rate'],strap_loads=loads,
+                heat_rate=heat+person['heat_rate'],strap_loads=loads,contacts=contacts,
                 momentum=cable['momentum']+person['momentum'],angular_momentum=cable['angular_momentum']+person['angular_momentum'])
 
 
