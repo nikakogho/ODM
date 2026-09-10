@@ -1,8 +1,9 @@
 # Remaining checkpoints: stable stopping-point IDs
 
-**Active plan revision (2026-09-09):** use E01–E07 in
-[engineering-model-reset.md](engineering-model-reset.md). The R list below
-remains a traceable backlog; the detailed capstan gate is parked, not passed.
+**Active execution (2026-09-10):** the reduced E01–E07 work is retained at its
+documented boundaries. Continue the R programme using
+[r-through-r39-execution.md](r-through-r39-execution.md), including that ledger's
+open integration work. The detailed capstan gate remains parked, not passed.
 
 Baseline: 2026-09-08, after commit `a6f7191` (stationary guide benchmarks).
 **No R checkpoint below is being declared complete by publishing this plan.**

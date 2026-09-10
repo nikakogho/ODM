@@ -46,6 +46,8 @@ open. All unbought parts and harness/routing positions remain candidates.
 | R06/R14 output brake | Fixed-fixture brake/automatic hold substep verified; parents open | Static 1600 N reaction fixture; continuous 100 N fault cases; retained timing/creep failures and separate repairs; 1,387-test full regression; see r06-output-brake-transfer.md |
 | R01–R13 residual joined mechanics | Open | Historical passes retain only their original scope; routing screen is not dynamic integration |
 | R07/R08 shared state | Fixed-housing electrical/gear substep verified; parents open | One motor rotor and shared midpoint power balance; retained roundoff failure and unchanged-gate repair; see r08-shared-electrical-gear.md |
+| R07/R08/R14 actual-current transfer | Fixed-fixture common-stage substep verified; parents open | Current/mesh torque actually drives the winding benchmark; independent matrix exponential, exact restart, refined four-case isolation campaign and 1,407-test source-frozen regression; see r14-electrical-winding-join.md |
+| R09 material-interface experiment | Unpromoted; parent open | 8bbabb7 preserves smooth payout evidence and retrieval-bias counterexample requirement; work/r09-interface-experiment.md; no enabled closed-cable world claim |
 | R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
 | R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R24 final; R25–R29 | Open | Await complete model |

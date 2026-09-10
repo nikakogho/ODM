@@ -165,6 +165,22 @@ def validate(p,s):
 
 
 def step(p,s):
+    return _step(p,s,None,())
+
+
+def driven_step(p,s,extra,port):
+    """Common RK stages for an owned drive subsystem, with no second rotor.
+
+    port(extra_state, output_line_speed, radius, requested_force) returns
+    actual output force and extra derivatives. Switching is frozen by its
+    owner for this step. The caller owns extra state/snapshot/energy auditing.
+    """
+    if not callable(port) or not extra: raise ValueError('Owned drive port/state required')
+    for value in extra: finite(value,'drive subsystem state')
+    return _step(p,s,port,tuple(extra))
+
+
+def _step(p,s,driver,extra):
     validate(p,s)
     if p.automatic_hold_brake and s.hold_brake_tick<0:
         tension=loads(p,s,s.x,s.v,s.paid,s.u,s.drive_u)[0]
@@ -194,12 +210,17 @@ def step(p,s):
         return row['w1']*radius,row['w2']*radius,row['heat']
     vd,vo,bq1,bi1=ground(s.drive_u,s.u,s.paid)
     vd,vo,q1=coupling(vd,vo,s.paid)
-    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat,s.transported_energy,s.brake_housing_impulse)
+    y=(s.x,s.v,s.paid,vo,vd,s.drive_work,s.cable_heat,s.receiver_heat,s.tail_heat,s.transported_energy,s.brake_housing_impulse)+extra
     class Unlock(Exception): pass
     def rhs(z,locked):
         x,v,paid,u,du,*_=z
         tension,receiver,launch,drag,force,ch,rh=loads(p,s,x,v,paid,u,du)
         radius,inertia,dr_dpaid=geometry(p,paid)
+        extra_rates=()
+        if driver is not None:
+            force,extra_rates=driver(z[11:],du,radius,force)
+            if len(extra_rates)!=len(extra):raise ValueError('Drive derivative count mismatch')
+            for value in (force,*extra_rates):finite(value,'drive port derivative')
         radius_rate=dr_dpaid*u
         output_acc=(tension-drag)*radius**2/inertia+radius_rate*u/radius
         drive_acc=force*radius**2/p.drive_output_referred_inertia+radius_rate*du/radius
@@ -214,7 +235,7 @@ def step(p,s):
         elif u==0. and abs((tension-drag)*radius)<=brake:
             output_acc=0.;static_brake_torque=(tension-drag)*radius
         return (v,(launch-tension-receiver)/p.projectile_mass,u,output_acc,drive_acc,
-                force*du,ch,rh,drag*u,.5*p.winding_density*u**3 if p.winding_width else 0.,static_brake_torque)
+                force*du,ch,rh,drag*u,.5*p.winding_density*u**3 if p.winding_width else 0.,static_brake_torque)+tuple(extra_rates)
     def shifted(k,f): return tuple(a+p.dt*f*b for a,b in zip(y,k))
     def integrate(locked):
         k1=rhs(y,locked); k2=rhs(shifted(k1,.5),locked); k3=rhs(shifted(k2,.5),locked); k4=rhs(shifted(k3,1.),locked)
@@ -236,7 +257,8 @@ def step(p,s):
     if not all(math.isfinite(v) for v in (residual,result.x,result.paid)): raise ValueError('Nonfinite transfer result')
     if not 0<result.paid<p.available_length: raise ValueError('Inventory limit: end-stop dynamics not modeled')
     if captured and abs(result.x-p.receiver_position)>p.receiver_travel_limit: raise ValueError('Receiver travel domain exceeded')
-    return replace(result,maximum_energy_residual=max(s.maximum_energy_residual,abs(residual)))
+    result=replace(result,maximum_energy_residual=max(s.maximum_energy_residual,abs(residual)))
+    return (result,tuple(z[11:])) if driver is not None else result
 
 
 def snapshot(p,s):
