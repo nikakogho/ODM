@@ -47,6 +47,17 @@ physical-parameter sensitivity; they are not evidence for choosing either
 unmeasured coefficient. The 6 Ns case proceeds to tighter-tolerance and
 four-element checks before any spatially resolved claim.
 
+The 6 Ns tolerance comparison passes: final coordinate difference 1.78e-6,
+rate difference 7.29e-8 and capture-time difference 2.56e-9 s. Its two/four-cell
+spatial comparison still FAILS, despite much smaller cable errors (0.318 mm,
+0.0162 m/s, 0.385 N and 56.5 us capture difference). The shared body/drive
+coordinate maximum is 0.0788, exceeding the unchanged 0.001 limit; all
+coordinates, including drive phases, remain in that gate. This is not a mesh
+pass. The exact-state 1-to-3-second continuation completes in 353.83 wall
+seconds, maximum energy error 1.45e-7 J, still without quiet hold. A 900-second
+cap was reserved for this bounded continuation using the earlier 864.70-second
+tight undamped continuation as an upper-cost reference; it was not needed.
+
 ## Conservative self-contact adapter
 
 `scripts/cable_self_contact.py` maps the existing finite-thickness contact

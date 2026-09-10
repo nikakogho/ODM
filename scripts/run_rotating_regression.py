@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 def sources():
     paths=list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))+[Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
-    for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py','*body_winding_join*.py','*body_join_fixture*.py','*body_drive_join*.py','*body_hybrid*.py','*cable_mesh_compare*.py','*cable_bending*.py','*constitutive_environment*.py','*cable_self_contact*.py','*body_surface_contact*.py'):
+    for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py','*body_winding_join*.py','*body_join_fixture*.py','*body_drive_join*.py','*body_hybrid*.py','*cable_mesh_compare*.py','*cable_bending*.py','*constitutive_environment*.py','*cable_self_contact*.py','*body_surface_contact*.py','*spherical_strap_route*.py','*routed_body_strap*.py'):
         paths+=list(Path('scripts').glob(pattern))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
@@ -25,6 +25,7 @@ names+=['scripts.test_body_hybrid_join','scripts.test_body_hybrid_restart','scri
 names+=['scripts.test_cable_bending','scripts.test_constitutive_environment']
 names+=['scripts.test_cable_self_contact']
 names+=['scripts.test_body_surface_contact']
+names+=['scripts.test_spherical_strap_route','scripts.test_routed_body_strap']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

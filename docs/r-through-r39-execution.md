@@ -72,6 +72,18 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 ## Next unresolved engineering dependency
 
+2026-09-11 additions: the articulated actual-current branch now has hybrid
+friction, complete source-bound restart, ellipsoid/plane contact and an ideal
+frictionless routed-strap subcase (156-test experimental regression). The
+rigid-person lifecycle has explicit optional cable bending/dissipation and
+conservative self-contact ports. Undamped and 6 Ns two/four-cell comparisons
+remain failed; the 6 Ns tighter-tolerance check passes, but its 3-second run
+still has no quiet hold. See `r11-constitutive-join.md`,
+`r19-articulated-hybrid-join.md`, `r17-articulated-surface-contact.md`,
+`r20-frictionless-routed-strap.md` and `r12-stiff-runtime-screen.md`.
+No parent R gate is closed by these substeps; measurements are not yet the
+only remaining dependency.
+
 Latest additional evidence (2026-09-10): the error-controlled rotating fixture
 passes a 1-second tolerance comparison at unchanged physical parameters;
 the baseline 3-second continuation remains without quiet hold. See

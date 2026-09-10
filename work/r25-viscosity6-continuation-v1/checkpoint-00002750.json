@@ -1,0 +1,814 @@
+{
+  "completed_horizon": false,
+  "source_unchanged": true,
+  "max_energy_error": 1.1373776942491531e-07,
+  "events": [
+    {
+      "time": 0.41483230271422206,
+      "bracket_start": 0.41483230262313153,
+      "bracket_end": 0.41483230271422206,
+      "kind": "capture",
+      "radial_error": 1.2445203964755383e-05
+    }
+  ],
+  "controller": {
+    "quiet_since": null,
+    "hold_time": null,
+    "arrest_release_time": 0.615
+  },
+  "steps": 2750,
+  "elapsed": 70.1906377999112,
+  "source_manifest": {
+    "experiments\\benchmark_variational_compiled.py": "8bbfaca12b0e1756c4136251cc25a6c4b970d2cef3eef9fcc242b8bd6393fbee",
+    "experiments\\run_harness_fixture.py": "42ba21c07e2bbc72de160bba9c0b861bad84c058ad442795323a96e047fcf687",
+    "experiments\\run_rotating_lifecycle.py": "849ccb61c8a94407f544fddf90ac3cfdfd40796b57de83da40b5f6e6ed45c474",
+    "experiments\\run_variational_checks.py": "7332550359dd172a739c9a51485622ebecf4a5b46d1046729a8102eae93e2c64",
+    "experiments\\run_variational_tests.py": "777164f9ecc34ffef5335ae3e0b1a85fcd34f3c53a7ed07466b8303e84e6f384",
+    "experiments\\test_variational_articulation.py": "4d35bfeae5e6671be30e3201b674e8738ed7e02382f27ed168fd3d06efcb7867",
+    "experiments\\test_variational_capture.py": "05354b4c796974797da7418d47b3a4e83286a7a401193038b632ab5911b355a9",
+    "experiments\\test_variational_compiled.py": "ba78660373b56bd91a75ab7b44fb25b2642233d13cfdc8d0d1b25849b0278084",
+    "experiments\\test_variational_electrical.py": "e5807da56df9498c8f7718203d376fdb34d747a558d83d8a61f3cae528dbada1",
+    "experiments\\test_variational_environment.py": "9a68229f7d57a72230dba969caf788fa7fb6175f7ae6d92413f1e816f9b457de",
+    "experiments\\test_variational_harness.py": "4c0b5dc62867f9b0f2f60a8ed2d5b81be48b65337b829695c12edc0132091227",
+    "experiments\\test_variational_hybrid.py": "7287026c84dfe5c90ac3db71d16dd7676ad30483b94313ef0ef7697483bda002",
+    "experiments\\test_variational_midpoint.py": "3525bd6dc6583fc0e4738fd8b77535754b39859bca87366d03d30aeb6b810d8e",
+    "experiments\\test_variational_ports.py": "4986ec39d26cdb78d0dbdb43906756586d9885237e2c8e0157ab18b48519646f",
+    "experiments\\test_variational_supervisor.py": "604c8af83f44751edb53738fa748cee66d03734f776162c0a7a5ba7a898f137c",
+    "experiments\\test_variational_winding.py": "e2e0f5f4a11da3c23f2abc455f030a1e5d710161702c35a38cfcbef48c1db8a6",
+    "experiments\\variational_capture.py": "a34a00b37ec4e2945919be5e9d9e334d4ce7edc6678c68120bec9888e1940a55",
+    "experiments\\variational_compiled.py": "cbbcb634a7f11c1324529140ff77bce3da5d2c73950ff495483645e6788637f8",
+    "experiments\\variational_electrical.py": "c5fbeec3786b364dac0ce826a63bb03ca64f3d7e0152944285c9d2340c31ae4a",
+    "experiments\\variational_environment.py": "91986f5a43e26485c3aa46ff1d482f20d862a0f6ea28ab3c88f2bf5d6b0c6a54",
+    "experiments\\variational_hybrid.py": "15ee5d868b3352d98245d0bb89de3f260173502137620a0b2214cf7a29354a08",
+    "experiments\\variational_midpoint.py": "b9793c5e7bf254999031a6f9b4110f06fb518727496b849e370d9af936e2b43c",
+    "experiments\\variational_ports.py": "d42168daa7b994353c10d23077c2463d04c1254346b420fa1c8ad094eb7e9930",
+    "experiments\\variational_supervisor.py": "b640df6485578e261006192eac9312cc4d9af280369467e8e5e1685571a25463",
+    "experiments\\variational_winding.py": "c1f1c4bd516b04edbe3808188e3574c54abf0ff3cc66bac24787db97112d7cc0",
+    "work\\material_runtime\\controller.py": "2b15ea891626b86f6e94d8edf2749fc2b0c959cd5e3ee82d4f61c3c7587c5637",
+    "scripts\\adaptive_trial.py": "c894ecba3e2647eeb51b83a6fd5e5c213c8f5e651abb939d7e9b2ba515651320",
+    "scripts\\variational_dissipation.py": "37de2121200fd48d14ee88e0324a9f53aaa87f1d746b011cb709499c999e6498",
+    "scripts\\cable_bending.py": "1cdd78f7898bf7d7797618ca25a11694a77e780ac2997d4353259bf86c323f02",
+    "scripts\\cable_self_contact.py": "d727a2e84ba0a509155f9935c2d74757ea215addbc4f78327e620b5f1c66a9a6",
+    "work\\r11_self_contact.py": "83b8ae2de7c232670ccbc739f4c1d860359b21c524f4a82d679d45cea83ea0d7",
+    "simulation\\src\\odm_sim\\anchor_a1_launch.py": "b7ea13bdce54efa0f843c615342e7be9684615ca71dee13ad81971592a67955b",
+    "simulation\\src\\odm_sim\\anchor_a2_trajectory.py": "106926656a72762830cda726a746d202d8a2db1d9a476e74d03ea01265887b39",
+    "simulation\\src\\odm_sim\\anchor_a3_contact.py": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+    "simulation\\src\\odm_sim\\anchor_a4_control.py": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+    "simulation\\src\\odm_sim\\anchor_a5b_continuous_capture_3d.py": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+    "simulation\\src\\odm_sim\\anchor_a5_dual_projectile_3d.py": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+    "simulation\\src\\odm_sim\\cable_component.py": "1bdf318cfd394549a3f6ebeb7c5637f7d87a7589d8deddfcf4b41e311192d082",
+    "simulation\\src\\odm_sim\\e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "simulation\\src\\odm_sim\\e03_architecture.py": "4fc8def76c6b7e0b54b9cbe329eacec8a6598616aca89d264a8ab925171f2a32",
+    "simulation\\src\\odm_sim\\e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation\\src\\odm_sim\\integration_i1.py": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+    "simulation\\src\\odm_sim\\integration_i2_braced_hold_3d.py": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+    "simulation\\src\\odm_sim\\integration_i2_motion_geometry_3d.py": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869",
+    "simulation\\src\\odm_sim\\integration_i2_supported_ascent_3d.py": "46dcb52660d9800f3ca4b9d75032778a8dee5bf53b5823c7475b56ea9f7804c3",
+    "simulation\\src\\odm_sim\\integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "simulation\\src\\odm_sim\\measurement_record.py": "f71ca8d572ac80f1baf4e31098e581760f5617948fb041c4f1e59eb7b0c77d17",
+    "simulation\\src\\odm_sim\\r01_passive_world.py": "cc6a4694124f906d17be52be4c4761e5cd5ae5a3943ceedb567a7b6be3473c74",
+    "simulation\\src\\odm_sim\\r02_finite_guide.py": "05f50ba463612dc0bf7e4729f02c11ee1d64591170d99c368e632bd03141bef0",
+    "simulation\\src\\odm_sim\\r03_friction.py": "789a84912f08e58fcc20e3518fb01c120dbbd7293862faf28e7d9406ca92fb7f",
+    "simulation\\src\\odm_sim\\r04_termination.py": "f70996093e7984fa07df76d87c53dc155c98909f0a9bad2547cc2cc1f0b441d1",
+    "simulation\\src\\odm_sim\\r05_reel.py": "3433470a61ec2f9bcd41d000b603eb3ae97cdbf367f0cc6e0ce9764e49e2fe35",
+    "simulation\\src\\odm_sim\\r05_routing.py": "88a811ca38531257a0643acbb5c486c5947f5f547511d959ce3218ec9ac41c36",
+    "simulation\\src\\odm_sim\\r06_drive.py": "2e0cd13050480de3073ed7255b32e4339801ee0d94be10058be27065c4d42af1",
+    "simulation\\src\\odm_sim\\r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+    "simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "simulation\\src\\odm_sim\\r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+    "simulation\\src\\odm_sim\\r09_slack_cable.py": "d775b526538f39b7fa7c16bed11616e583dcc1aff336a9be79e5396eea80ab12",
+    "simulation\\src\\odm_sim\\r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146",
+    "simulation\\src\\odm_sim\\r11_spatial_cable.py": "d713fd9cfac811ba3a158c30fa15b90b9d1324c168994fce2da1ce1098006121",
+    "simulation\\src\\odm_sim\\r11_torsion.py": "3cb16d187b3841c680fa4c9d7f520545fb107c0ed2dde023fa34bd2ec45a9cd4",
+    "simulation\\src\\odm_sim\\r12_contact_events.py": "36a716ea0e31bd791a8bc013084d08dc14d6f51611e15982e9371a2dbcbc2201",
+    "simulation\\src\\odm_sim\\r12_linear_block.py": "0a943f45d7bcd545eefc0bfb7b5cc58509a4985843b3ca2d57d455fdd1f0454c",
+    "simulation\\src\\odm_sim\\r12_subcycling.py": "d73fa14ddb2adda72a939196ca65f4213c294ed8b4a2cf60b30746364ff99d16",
+    "simulation\\src\\odm_sim\\r13_adaptive_trial.py": "62af8a2dd4c34df603ffdc3d6a4fefef86fc8cce37bcdb0eb89581b12f64cc32",
+    "simulation\\src\\odm_sim\\r13_ale_lagrange.py": "e0032dfda8f371aee7964e9934a80092e04710e352a1bfc9752016c1d743edca",
+    "simulation\\src\\odm_sim\\r13_arc_material.py": "3b7597f8d079c9e65ae1ae60328d6e17494172ce1c00d9108a44e469e66dd817",
+    "simulation\\src\\odm_sim\\r13_articulated_hybrid.py": "802e267bf87b8be3ebe58792454dd3648ee5d502b46893f60beb4cc6dd9361a7",
+    "simulation\\src\\odm_sim\\r13_articulated_material.py": "720feb442276f9c14281953e10326384ae7b39e27f33c95a66edf329f7ff96ed",
+    "simulation\\src\\odm_sim\\r13_body_cable.py": "6aa437c6573e67660b8b0332cc0b1251a255f38ab37913bfce851bb8a1a32163",
+    "simulation\\src\\odm_sim\\r13_capstan_helix.py": "1e231086f352f60c3f56ecce6730f94612153751b84dfc91dfe3db428c119f53",
+    "simulation\\src\\odm_sim\\r13_common_assembly.py": "24ce5b35348017e56ca0cd8d5e49e45bc1e0387c2c8fda43ad028fd4a0aa4b1f",
+    "simulation\\src\\odm_sim\\r13_compiled_hermite.py": "7f920e1ab0dab7c233fd575e9d63697a83a53925d5068c99f1a9a04ca26d5367",
+    "simulation\\src\\odm_sim\\r13_contact_mobility.py": "e4b9ae8a79751a15dfe32fb909a4a4a911766438b629bd8c159b56731e211380",
+    "simulation\\src\\odm_sim\\r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab",
+    "simulation\\src\\odm_sim\\r13_coulomb_traction.py": "57bbbed33996f3de521cc6ef1a9a1548e4ea69113fcd1d355c5ce7f24bd02b35",
+    "simulation\\src\\odm_sim\\r13_drive_world.py": "e1552ee8b0a0140d7e15de7f8a6c18ea5344b6f340d679d7814b7c18590ceb89",
+    "simulation\\src\\odm_sim\\r13_electrical_port.py": "06a95061f585e8bfea1e6e3da7580ca4272d2490a1d37bab8302a0c606e25265",
+    "simulation\\src\\odm_sim\\r13_finite_inventory.py": "a88d169364301272eb107e97305fdb34eff2244413a13eb4e7166fb5d4977324",
+    "simulation\\src\\odm_sim\\r13_fixed_material_engine.py": "c24abccc5ebbd2eac6dddea1f8fb3bff767408522a5d49cfbc2601a7a7e2e7f4",
+    "simulation\\src\\odm_sim\\r13_hermite_span.py": "87319af44c02fa7ef1231b00cfe9a7653ff0927ebba210412c4a9400a523873b",
+    "simulation\\src\\odm_sim\\r13_hybrid_restart.py": "84d1f397f2a48386d93b1ee7c2699bc1e1576cd284434a05b632bf465d43a7e1",
+    "simulation\\src\\odm_sim\\r13_hybrid_traction.py": "10f86ce23cf7dfdcb8fb09306d99e8496e9d670c35018bfb5b764eca538742bd",
+    "simulation\\src\\odm_sim\\r13_inventory_contact.py": "e1650dc4e55d6999db080fec4c0e7128f6dd306b525b07e5fea0ed454525f572",
+    "simulation\\src\\odm_sim\\r13_inventory_impact.py": "f6a5c0112e1443f5065b41cd6d911969a088941bd7ce20f4911fe64ee58d1a31",
+    "simulation\\src\\odm_sim\\r13_inventory_limits.py": "b235cbe477dba1ebf2f6e3a7f6b3cd033e7421e5f3d6fe595ac2f06e7bc32d8c",
+    "simulation\\src\\odm_sim\\r13_penalty_contact.py": "d7e3a279ba48f48184f049eb66253a3b44b2423e631e4cf8bd98f95a4ab916fa",
+    "simulation\\src\\odm_sim\\r13_positive_clutch_reference.py": "590959ec6b6f4d990c24000cd16a730b571be9e1a3747fd9255c0cabfe751f32",
+    "simulation\\src\\odm_sim\\r13_powered_material.py": "136f46fdbd2a828b8551cb1dc620925328e609cf6ba148c93662f84a9301aa26",
+    "simulation\\src\\odm_sim\\r13_power_topology.py": "c28e62c22c5e6daa661b88ee1cb044cef2f6d4d364e864280a69872d439981a4",
+    "simulation\\src\\odm_sim\\r13_reference_solver.py": "aa2ac4aee6813c34da15c80cd9f117fd9eb8edeb358966d7a5809ab738f3bb69",
+    "simulation\\src\\odm_sim\\r13_reporting.py": "bf50920a43ced4f6a0f779390611bada9d17b48bf0007c7a6a16038d1f867bd0",
+    "simulation\\src\\odm_sim\\r13_rotor_carrier.py": "e1a7100e01effed08b5369e167a77de224e8d344f1626c260b66ca03a2427152",
+    "simulation\\src\\odm_sim\\r13_sliding_traction.py": "f3e1f28ab4ec6e96ae42d41a22fe01a235b1fd580e3b659ee35caa51397658a3",
+    "simulation\\src\\odm_sim\\r13_spatial_ale.py": "a7cd12aa517af84eb789c194b0ebb131c59bf5d06873f106daaad6ee0865c21f",
+    "simulation\\src\\odm_sim\\r13_static_traction.py": "01ea912e7fbba93b89e41f2848a3907c6fccd38d910372d99c68e44fbb89f2c1",
+    "simulation\\src\\odm_sim\\r13_storage_chain.py": "df5b773bd6ef9ebc844bcad45648cb28a8f48003a359c55af0a2ab4bffb9cdd5",
+    "simulation\\src\\odm_sim\\r13_support_boundary.py": "00881960c214e92081bcc18c27fed6f5a163f21cfdea13081e0f47c86cdeb4cd",
+    "simulation\\src\\odm_sim\\r13_switched_material.py": "0fc44c93cec20f50b2aedca9d5b66e918e660475f2e05685e9b07daca542b8f1",
+    "simulation\\src\\odm_sim\\r13_taut_quadrature.py": "c690dc3af60632981d69e738bdeaaaed67115d56e01080eb32cfed3558a2d316",
+    "simulation\\src\\odm_sim\\r13_world_hybrid.py": "651a99aeb473023625fdbdf623500192fcb21ea3bdb82c7971cd70dac4b8d15b",
+    "simulation\\src\\odm_sim\\r13_world_orientation.py": "4b21c5397f461f64a105bcf28d54f1b78e75d65f3db5e51205bd5d255ae6e590",
+    "simulation\\src\\odm_sim\\r13_wound_geometry.py": "7af81cfca3f5a4562cea81c326090e8bdfe5a7eefdc6de3091bb3982f5603e0b",
+    "simulation\\src\\odm_sim\\r14_electrical_transfer.py": "d53239f38f6b865dd9cf953e535371a521782ca8df7a123a6c7fb1717fc5e160",
+    "simulation\\src\\odm_sim\\r14_transfer_1d.py": "da94be3795d28c953a9e34961622cfe4fccdb45368bbcfcbd67b56c4fe8d01fd",
+    "simulation\\src\\odm_sim\\r24_control.py": "af441fa3531291c07338742ff38feb43b6d5b6ed5a29391cea23e3a88a205624",
+    "simulation\\src\\odm_sim\\r30_winding_inputs.py": "6eafb5756e67b73ed5948b47a07e5775ffa7ae5ab150ccd4513c4b5481878ac7",
+    "simulation\\src\\odm_sim\\r33_analysis.py": "a195ecf089bb6f5af317def7294b0ce59068c2ce5efd3cca0f896de1b68d16d0",
+    "simulation\\src\\odm_sim\\r38_explorer.py": "570c93511b72f29479ea295b7d4bf19d6920a5fbd223a1080c46a1c9566e6a65",
+    "simulation\\src\\odm_sim\\stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+    "simulation\\src\\odm_sim\\stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+    "simulation\\src\\odm_sim\\stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7",
+    "simulation\\src\\odm_sim\\stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+    "simulation\\src\\odm_sim\\stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb",
+    "simulation\\src\\odm_sim\\stage04_architecture.py": "30596ad6a3b11998b18a9d6a6416d2dfaef596ce599a5312d1c01511b9d70deb",
+    "simulation\\src\\odm_sim\\stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+    "simulation\\src\\odm_sim\\stage04_sizing.py": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+    "simulation\\src\\odm_sim\\stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+    "simulation\\src\\odm_sim\\stage06_two_cable_2d.py": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+    "simulation\\src\\odm_sim\\stage07_articulated_body_2d.py": "63ccfd2e5c5215a12055f555fa1ea9fddd07501727d5a766c7397a91ec43de2b",
+    "simulation\\src\\odm_sim\\stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation\\src\\odm_sim\\stage08b_coupled_dual_winch_3d.py": "b12064555c982247780d21d8cf00a4008780119a5d89ea44c50cf59ab13cd943",
+    "simulation\\src\\odm_sim\\stage09a_harness_geometry_3d.py": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105",
+    "simulation\\src\\odm_sim\\stage09b0_strap_contact_benchmarks.py": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+    "simulation\\src\\odm_sim\\stage09b1_routed_static_harness_3d.py": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+    "simulation\\src\\odm_sim\\stage09b2_static_yoke_hardware_3d.py": "750d14443dacc24f348dbdba1e16364c52463d4d64f0cc77d4b7bf616c2a4154",
+    "simulation\\src\\odm_sim\\stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation\\src\\odm_sim\\stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "simulation\\src\\odm_sim\\stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "simulation\\src\\odm_sim\\stage11a_environment_structure_contacts.py": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+    "simulation\\src\\odm_sim\\stage11b_sensing_fault_supervision.py": "5b8ffd3798b253783cff47b0ae633ba166f2d203332a423deab0d88d40d7c010",
+    "simulation\\src\\odm_sim\\stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation\\src\\odm_sim\\stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation\\src\\odm_sim\\stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+    "simulation\\src\\odm_sim\\stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+    "simulation\\src\\odm_sim\\stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "simulation\\src\\odm_sim\\stage12a3_guide_boundary.py": "48af554d0a44c6f28712f07b0f13a87b8fc5f25fcf3c520c1e7f5095d48ab7ce",
+    "simulation\\src\\odm_sim\\stage12a3_joined_cable.py": "9271156fa181899408c16ea0dc14276935964914746ae1f91e8199ae92b93cfa",
+    "simulation\\src\\odm_sim\\stage12a3_storage.py": "646f83ad28bc7689a9570c804919b25631dbe093b63962f3bb9d76ca84d61ade",
+    "simulation\\src\\odm_sim\\stage12a3_transport.py": "7b82bc26ad2c21c5ef4f7a2c6ce77e0bfbc079b339c4c11a0ea71d718eccd3a2",
+    "simulation\\src\\odm_sim\\stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation\\src\\odm_sim\\stage12a_supported_kernel.py": "b24f955c0001dbdbbedd32c9dd266b8264413abf50b1352c8156deba1dbb1b77",
+    "simulation\\src\\odm_sim\\stage_a6_detailed_attachment_uncertainty.py": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+    "simulation\\src\\odm_sim\\svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44",
+    "simulation\\src\\odm_sim\\__init__.py": "bf8a159a5e88dad5ededbaaebfd458861bbe4c628506a28691f6baccf3e79100"
+  },
+  "model": {
+    "mechanical": {
+      "cells": 2,
+      "ea": 6000.0,
+      "density": 0.015,
+      "hook_mass": 0.45,
+      "dry_mass": 40.0,
+      "dry_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "total_length": 25.0,
+      "core_radius": 0.03,
+      "width": 0.08,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.0006,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.0088,
+      "drum_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlet": [
+        0.0,
+        0.2,
+        0.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 120.0,
+      "person_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "person_position": [
+        -0.15,
+        -0.2,
+        0.05
+      ]
+    },
+    "electrical": {
+      "transfer": {
+        "projectile_mass": 0.45,
+        "radius": 0.03,
+        "output_inertia": 0.0006,
+        "drive_output_referred_inertia": 0.0088,
+        "cable_stiffness": 2000.0,
+        "cable_damping": 2.0,
+        "launch_peak_force": 350.0,
+        "launch_stroke": 0.45,
+        "initial_length": 0.1,
+        "available_length": 25.0,
+        "receiver_position": 3.0,
+        "receiver_stiffness": 4000.0,
+        "receiver_damping": 20.0,
+        "receiver_travel_limit": 0.3,
+        "launch_tail_force": 0.5,
+        "retrieval_tail_force": 0.5,
+        "drag_speed_scale": 0.02,
+        "clutch_capacity_nm": 10.0,
+        "engagement_delay": 0.05,
+        "engagement_ramp": 0.1,
+        "target_tension": 100.0,
+        "drive_force_limit": 250.0,
+        "drive_speed_damping": 200.0,
+        "dt": 0.0001,
+        "winding_width": 0.08,
+        "winding_diameter": 0.005,
+        "winding_packing": 0.8,
+        "winding_density": 0.015,
+        "winding_flange": 0.08,
+        "output_brake_capacity": 10.0,
+        "output_brake_start": 1000000000.0,
+        "output_brake_ramp": 0.03,
+        "drive_off_time": 1000000000.0,
+        "clutch_open_time": 1000000000.0,
+        "automatic_hold_brake": true,
+        "hold_settle_time": 0.1,
+        "hold_speed_limit": 0.01,
+        "hold_tension_tolerance": 2.0
+      },
+      "gear": {
+        "circuit": {
+          "inductance": 0.001,
+          "motor_resistance": 0.15,
+          "esc_resistance": 0.01,
+          "inertia": 0.0002,
+          "viscous": 0.0001,
+          "bus_capacity": 0.01,
+          "battery_capacity_ah": 9.0,
+          "empty_voltage": 42.0,
+          "full_voltage": 58.8,
+          "battery_resistance": 0.1,
+          "discharge_limit": 90.0,
+          "charge_limit": 9.0,
+          "dump_resistance": 2.0,
+          "dump_voltage": 59.0,
+          "maximum_bus_voltage": 80.0,
+          "snubber_resistance": 2.0
+        },
+        "ratio": 16.0,
+        "output_inertia": 0.0088,
+        "mesh_stiffness": 100.0,
+        "mesh_damping": 0.1,
+        "output_viscous": 0.0001
+      },
+      "current_limit": 60.0,
+      "current_gain": 0.5
+    },
+    "numerical_backend": "compiled"
+  },
+  "environment": {
+    "mechanical": {
+      "cells": 2,
+      "ea": 6000.0,
+      "density": 0.015,
+      "hook_mass": 0.45,
+      "dry_mass": 40.0,
+      "dry_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "total_length": 25.0,
+      "core_radius": 0.03,
+      "width": 0.08,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.0006,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.0088,
+      "drum_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlet": [
+        0.0,
+        0.2,
+        0.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 120.0,
+      "person_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "person_position": [
+        -0.15,
+        -0.2,
+        0.05
+      ]
+    },
+    "springs": [
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            -0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            -0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25495097567963926,
+        "stiffness": 10000.0,
+        "damping": 100.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.15,
+            0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25495097567963926,
+        "stiffness": 10000.0,
+        "damping": 100.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            -0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            -0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25495097567963926,
+        "stiffness": 10000.0,
+        "damping": 100.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.15,
+            -0.2,
+            0.0
+          ]
+        },
+        "rest": 0.25495097567963926,
+        "stiffness": 10000.0,
+        "damping": 100.0,
+        "mode": "tension"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rest": 0.2,
+        "stiffness": 100000.0,
+        "damping": 100.0,
+        "mode": "compression"
+      },
+      {
+        "a": {
+          "body": "world",
+          "position": [
+            -0.15,
+            -0.2,
+            0.05
+          ]
+        },
+        "b": {
+          "body": "person",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rest": 0.0,
+        "stiffness": 10000.0,
+        "damping": 100.0,
+        "mode": "both"
+      },
+      {
+        "a": {
+          "body": "upper",
+          "position": [
+            0.0,
+            0.2,
+            0.1
+          ]
+        },
+        "b": {
+          "body": "hook",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rest": 0.6,
+        "stiffness": 1000.0,
+        "damping": 0.0,
+        "mode": "compression"
+      }
+    ],
+    "dissipation": {
+      "air_density": 0.0,
+      "transverse_cd": 1.2,
+      "axial_cd": 0.01,
+      "hook_cd_area": 0.001,
+      "strain_viscosity": 6.0
+    },
+    "bending": {
+      "rigidity": 0.0
+    },
+    "self_contact": {
+      "enabled": false,
+      "stiffness": 100000.0,
+      "order": 8
+    }
+  },
+  "receiver": {
+    "center": [
+      3.0,
+      0.2,
+      0.1
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "aperture": 0.05,
+    "stiffness": 10000.0,
+    "damping": 100.0,
+    "capacity": 5000.0
+  },
+  "final_state": {
+    "hybrid": {
+      "drive": {
+        "q": [
+          0.084475696834301,
+          -0.07842023753866434,
+          0.01909848067426499,
+          0.007691280381715987,
+          0.04502996484801004,
+          -0.07020415432816406,
+          2.8767486968147566,
+          1.549722918137257,
+          0.1594852320190579,
+          0.11025870394450968,
+          2.9964118532244024,
+          0.19989277233407038,
+          0.10001866143800224,
+          -0.1426624871010715,
+          -0.19358030857548505,
+          0.048493337333412476,
+          -0.008830198615983217,
+          -0.0032926567043971753,
+          -0.05845518762378178,
+          -45.985120887485095,
+          -2.8558317187161864
+        ],
+        "v": [
+          0.18760911265888622,
+          -0.3768969390291191,
+          0.0896103518912312,
+          0.042159780371658004,
+          0.17533700897711632,
+          -0.11894212163081712,
+          -0.2934233931027448,
+          0.10661135427231049,
+          -0.17781373246289645,
+          0.04464487321877279,
+          -0.01538212469122955,
+          -0.0009244470731253669,
+          0.00023399060588198307,
+          0.005880239852028829,
+          -0.026710048062333368,
+          0.007343210679131795,
+          -0.05037391602374248,
+          -0.013222471857354824,
+          -0.36852179189664985,
+          -91.15796327505998,
+          -5.303962010138886
+        ],
+        "circuit": [
+          -2.0651792267398283,
+          49.97302613832432,
+          49.99991359790809,
+          1.0007329795813893,
+          0.043572240687596034,
+          0.004469877009402308,
+          0.0,
+          0.0,
+          0.017986060873316476,
+          0.001360404608066379
+        ],
+        "time": 1.25,
+        "bms_open": false,
+        "isolated": false,
+        "mode": "clutch",
+        "clutch_heat": 1.0397909587859549e-08,
+        "brake_heat": 43.48007761281921,
+        "environment_heat": 2.020019053221638
+      },
+      "modes": [
+        0,
+        2
+      ],
+      "projection_work": -1.3444106938820255e-17,
+      "events": [
+        {
+          "time": 0.112,
+          "bracket_end": 0.112,
+          "reason": "interval_reselection",
+          "before": [
+            2,
+            2
+          ],
+          "after": [
+            2,
+            1
+          ]
+        },
+        {
+          "time": 0.41500000000000004,
+          "bracket_end": 0.41500000000000004,
+          "reason": "interval_reselection",
+          "before": [
+            2,
+            1
+          ],
+          "after": [
+            2,
+            2
+          ]
+        },
+        {
+          "time": 0.42,
+          "bracket_end": 0.42,
+          "reason": "interval_reselection",
+          "before": [
+            2,
+            2
+          ],
+          "after": [
+            2,
+            1
+          ]
+        },
+        {
+          "time": 0.42601531592394887,
+          "bracket_start": 0.42601531592394887,
+          "bracket_end": 0.4260153160154571,
+          "reason": "zero_slip",
+          "before": [
+            2,
+            1
+          ],
+          "after": [
+            2,
+            0
+          ]
+        },
+        {
+          "time": 0.465,
+          "bracket_end": 0.465,
+          "reason": "interval_reselection",
+          "before": [
+            2,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ]
+        },
+        {
+          "time": 0.4660049140419552,
+          "bracket_start": 0.4660049140419552,
+          "bracket_end": 0.46600491413346434,
+          "reason": "zero_slip",
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "time": 0.615,
+          "bracket_end": 0.615,
+          "reason": "interval_reselection",
+          "before": [
+            0,
+            0
+          ],
+          "after": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "anchor": [
+      3.0000000001338702,
+      0.19998894672943462,
+      0.09999428088192702
+    ],
+    "crossed": true,
+    "failed": false,
+    "fracture_heat": 0.0,
+    "events": [
+      {
+        "time": 0.41483230271422206,
+        "bracket_start": 0.41483230262313153,
+        "bracket_end": 0.41483230271422206,
+        "kind": "capture",
+        "radial_error": 1.2445203964755383e-05
+      }
+    ]
+  },
+  "controller_parameters": {
+    "engagement_delay": 0.05,
+    "clutch_capacity": 10.0,
+    "clutch_ramp_rate": 100.0,
+    "target_tension": 100.0,
+    "speed_gain": 200.0,
+    "force_limit": 250.0,
+    "arrest_enabled": true,
+    "arrest_delay": 0.005,
+    "arrest_ramp": 0.005,
+    "arrest_capacity": 10.0,
+    "earliest_release": 0.2,
+    "synchronization_speed": 0.01,
+    "hold_capacity": 10.0,
+    "hold_ramp": 0.03,
+    "hold_duration": 0.1,
+    "hold_speed": 0.01,
+    "hold_tension_tolerance": 2.0,
+    "approach_enabled": true,
+    "approach_terminal_speed": 0.5,
+    "approach_deceleration": 30.0,
+    "approach_force_gain": 200.0,
+    "approach_brake_capacity": 10.0
+  },
+  "energy_reference": 709771.7857142858,
+  "scope": "2-body supported-person fixture, soft EA6000N cable, ideal receiver, no gravity or anatomical harness contact; not full duty",
+  "supervisor": {
+    "feedback": {
+      "quiet_since": null,
+      "hold_time": null,
+      "arrest_release_time": 0.615
+    },
+    "next_tick": 1250,
+    "held": [
+      10.0,
+      -41.07142141670076,
+      0.0
+    ]
+  },
+  "controller_period": 0.001,
+  "dt_scale": 1.0,
+  "adaptive": true,
+  "adaptive_tolerances": {
+    "absolute": 1e-08,
+    "relative": 1e-08,
+    "minimum_step": 1e-14,
+    "maximum_depth": 32,
+    "maximum_calls": 512
+  },
+  "adaptive_statistics": {
+    "calls": 8290,
+    "rejected": 8,
+    "accepted": 2758,
+    "smallest_step": 1.5526699671244634e-07
+  },
+  "status": "checkpoint",
+  "continuation_start": 1.0,
+  "parent_sha256": "89efd29be5002e5172fd2303de6057f2031e47acbf5ffce0a57d0bfccb428374",
+  "runner_sha256": "5c7dc9a13aaf930b20807eeb8384bfc2fb90dcb55b3d2ccb4e1b8b2991cfc762",
+  "budget_seconds": 900.0,
+  "content_sha256": "0bc17b4134ddac2f30fa088eb75369415ca2461e585ca89485d5b3c179297e01"
+}

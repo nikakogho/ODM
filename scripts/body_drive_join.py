@@ -76,7 +76,7 @@ def step(m,s,dt,request=0.,isolated=None,clutch_capacity=10.,brake_capacity=10.,
         z=y[:size];u=y[size:2*size];circuit=y[2*size:2*size+10]
         cq=locked.expand(z[:nr]);cv=locked.mapping(z[:nr])@u[:nr];q=np.concatenate((cq,z[nr:]));v=np.concatenate((cv,u[nr:]))
         radius=float(ports.radius(mm,cq[6]));legacy=d.legacy(dm,ls,cq,cv,circuit);output,de=port(legacy,float(cv[-1]*radius),radius,float(request));gear=m.electrical.gear;c=gear.circuit
-        mesh=gear.mesh_stiffness*legacy[2]+gear.mesh_damping*(cv[-2]/gear.ratio-cv[-1]);sf,heat,_,_,_=body.environment(m.mechanical,q,v)
+        mesh=gear.mesh_stiffness*legacy[2]+gear.mesh_damping*(cv[-2]/gear.ratio-cv[-1]);sf,heat,*_=body.environment(m.mechanical,q,v)
         losses=(0.,0.)
         if friction is not None:
             extra,losses=friction(q,v)

@@ -8,6 +8,7 @@ import numpy as np
 from experiments import variational_winding as w,variational_environment as e
 from scripts import articulated_body as b
 from scripts import body_surface_contact as contact
+from scripts import spherical_strap_route as routing
 
 
 @dataclass(frozen=True)
@@ -28,11 +29,25 @@ class Strap:
 
 
 @dataclass(frozen=True)
+class RoutedStrap(Strap):
+    wrapping_segment: int = 0
+    radius: float = .2
+    width: float = .05
+
+    def __post_init__(self):
+        super().__post_init__()
+        if type(self.wrapping_segment) is not int or self.wrapping_segment<0:raise ValueError('Explicit routing segment')
+        for value in (self.radius,self.width):
+            if type(value) not in (int,float) or not np.isfinite(value) or value<=0:raise ValueError('Positive radius and strap width')
+
+
+@dataclass(frozen=True)
 class Model:
     mechanical: w.Model
     person: b.Model
     straps: tuple = ()
     contacts: tuple = ()
+    routed_straps: tuple = ()
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model) or not isinstance(self.person,b.Model):raise ValueError('Explicit chassis/cable and person models')
@@ -44,6 +59,11 @@ class Model:
         for item in self.contacts:
             if item.segment in shapes and shapes[item.segment]!=item.radii:raise ValueError('One consistent ellipsoid per segment')
             shapes[item.segment]=item.radii
+        if not isinstance(self.routed_straps,tuple) or any(not isinstance(s,RoutedStrap) or max(s.segment,s.wrapping_segment)>=len(self.person.segments) for s in self.routed_straps):raise ValueError('Valid explicit routed strap collection')
+        for strap in self.routed_straps:
+            expected=(strap.radius,)*3
+            if strap.wrapping_segment in shapes and shapes[strap.wrapping_segment]!=expected:raise ValueError('Routing sphere and contact shape disagree')
+            shapes[strap.wrapping_segment]=expected
 
     @property
     def size(self):return self.mechanical.size+self.person.size
@@ -74,22 +94,29 @@ def straps(m,q,v):
 
 
 def environment(m,q,v):
-    n=m.mechanical.size;force,heat,u,loads=straps(m,q,v);rows=[]
+    n=m.mechanical.size;force,heat,u,loads=straps(m,q,v);rows=[];routes=[]
     for item in m.contacts:
         row=contact.evaluate(m.person,np.asarray(q[n:]),np.asarray(v[n:]),item);force[n:]+=row['force'];heat+=row['heat'];u+=row['potential'];rows.append(row)
-    return force,heat,u,loads,rows
+    for strap in m.routed_straps:
+        a,ja=e.point(m.mechanical,q[:n],e.Point('upper',strap.chassis_point));end,jb=b.point(m.person,q[n:],strap.segment,strap.body_point)
+        _,_,center,jc=b.frames(m.person,q[n:])[strap.wrapping_segment];path=routing.route(a,end,center,strap.radius)
+        gradient=np.concatenate((path['gradient_a']@ja,path['gradient_b']@jb+path['gradient_center']@jc));rate=float(gradient@v);extension=max(0.,path['length']-strap.rest);elastic=strap.stiffness*extension
+        tension=max(0.,elastic+strap.damping*rate) if extension>0 else 0.;force-=gradient*tension
+        heat+=(tension-elastic)*rate if extension>0 else 0.;u+=.5*strap.stiffness*extension**2
+        routes.append(dict(length=path['length'],load=tension,contact_angle=path['contact_angle'],pressure_pa=tension/(strap.radius*strap.width) if path['contact_angle']>0 else 0.,tangent_a=path['tangent_a'],tangent_b=path['tangent_b']))
+    return force,heat,u,loads,rows,routes
 
 
 def evaluate(m,q,v,force=None):
     q=np.asarray(q,dtype=float);v=np.asarray(v,dtype=float);validate(m,q,v);n=m.mechanical.size
     external=np.zeros(m.size) if force is None else np.asarray(force,dtype=float)
     if external.shape!=(m.size,) or not np.all(np.isfinite(external)):raise ValueError('Complete finite external force')
-    sf,heat,u,loads,contacts=environment(m,q,v);applied=sf+external
+    sf,heat,u,loads,contacts,routes=environment(m,q,v);applied=sf+external
     cable=w.evaluate(m.mechanical,q[:n],v[:n]);person=b.evaluate(m.person,q[n:],v[n:],applied[n:])
     acc=np.concatenate((cable['acceleration']+np.linalg.solve(cable['mass'],applied[:n]),person['acceleration']))
     matrix=np.zeros((m.size,m.size));matrix[:n,:n]=cable['mass'];matrix[n:,n:]=person['mass']
     return dict(acceleration=acc,mass=matrix,energy=cable['energy']+person['energy']+u,
-                heat_rate=heat+person['heat_rate'],strap_loads=loads,contacts=contacts,
+                heat_rate=heat+person['heat_rate'],strap_loads=loads,contacts=contacts,routed_straps=routes,
                 momentum=cable['momentum']+person['momentum'],angular_momentum=cable['angular_momentum']+person['angular_momentum'])
 
 
