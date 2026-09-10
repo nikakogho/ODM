@@ -4,15 +4,15 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from experiments import variational_compiled as c,variational_winding as w
-from scripts import arrow_mass_solve
+from scripts import arrow_mass_solve,sparse_winding_mass
 
 p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
 if args.output.exists():p.error('Refusing overwrite')
 source=inspect.getsource(c.evaluate_raw.py_func);old='acceleration=arrow_solve(matrix,rhs.reshape((model.size,1)),model.cells)[:,0] if model.cells>=8 else np.linalg.solve(matrix,rhs)'
 if source.count(old)!=1:raise RuntimeError('Dense-oracle construction no longer matches source')
 # Same assembled equations/derivatives, independently dense final linear solve.
-namespace=dict(vars(c));exec(compile(source.replace(old,'acceleration=np.linalg.solve(matrix,rhs)'),'<dense-acceleration-oracle>','exec'),namespace);dense=namespace['evaluate_raw']
-rows=[];cold={};manifest={str(Path(path).resolve().relative_to(Path.cwd())):hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in (__file__,c.__file__,w.__file__,arrow_mass_solve.__file__)}
+namespace=dict(vars(c));dense_source=source.replace(old,'acceleration=np.linalg.solve(matrix,rhs)').replace('sparse_mass(model,','reference.mass(model,');exec(compile(dense_source,'<dense-acceleration-oracle>','exec'),namespace);dense=namespace['evaluate_raw']
+rows=[];cold={};manifest={str(Path(path).resolve().relative_to(Path.cwd())):hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in (__file__,c.__file__,w.__file__,arrow_mass_solve.__file__,sparse_winding_mass.__file__)}
 for cells in (8,16,32,64):
     m=w.Model(cells=cells,dry_mass=40.,person_mass=120.);q,v=w.initial(m,stretch=1.001);q[3:6]=(.1,-.1,.2);v[:]=np.random.default_rng(cells).normal(0,.01,m.size);force=np.zeros(m.size);force[-2]=.1;params=c.parameters(m);timings={}
     for name,function in (('dense',dense),('structured',c.evaluate_raw)):

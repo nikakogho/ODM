@@ -5,6 +5,7 @@ from numba import njit
 from numba.extending import register_jitable
 from . import variational_winding as reference
 from scripts.arrow_mass_solve import kernel as arrow_solve
+from scripts.sparse_winding_mass import mass as sparse_mass
 
 Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size',))
 
@@ -18,7 +19,7 @@ for name in ('skew','rotation','kinematics','lower_kinematics','person_kinematic
 
 
 @njit(cache=False)
-def mass(model,q):return reference.mass(model,q)
+def mass(model,q):return sparse_mass(model,q)
 
 
 @njit(cache=False)
@@ -30,7 +31,7 @@ def evaluate_raw(model,q,v,force):
     # Imported formula changes must never reuse a stale on-disk wrapper cache.
     # Derive the scalar kinetic integral and one directional matrix, avoiding
     # an O(n^3)-storage mass-derivative tensor.
-    matrix=reference.mass(model,q);vc=v.astype(np.complex128);eps=1e-25
+    matrix=sparse_mass(model,q);vc=v.astype(np.complex128);eps=1e-25
     grad=np.zeros(model.size);du=np.zeros(model.size)
     # Only rotation and material length need complex differentiation. Free
     # position gradients are local element expressions; angle phases are cyclic.
@@ -66,7 +67,7 @@ def evaluate_raw(model,q,v,force):
     for i in range(model.cells):
         start=7+3*i;grad[:3]-=grad[start:start+3];du[:3]-=du[start:start+3]
     z=q.astype(np.complex128)+1j*eps*vc
-    mdot_v=(reference.mass(model,z)@vc).imag/eps
+    mdot_v=(sparse_mass(model,z)@vc).imag/eps
     rhs=force-du+grad-mdot_v
     acceleration=arrow_solve(matrix,rhs.reshape((model.size,1)),model.cells)[:,0] if model.cells>=8 else np.linalg.solve(matrix,rhs)
     return acceleration,matrix

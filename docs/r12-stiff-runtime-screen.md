@@ -34,3 +34,30 @@ speedup: 32 cells improve only from 3495 to 3339 us, and 64 cells from 23288 to
 is local sparse mass assembly, with separate dense-matrix, kinetic-integral
 and complex directional-derivative checks. Do not extrapolate the kernel
 timings into a claimed whole-system acceleration.
+
+## Local assembly join (2026-09-11)
+
+Local element assembly now replaces dense per-element products for both the
+mass matrix and its complex directional derivative. Independent dense matrix,
+kinetic energy and derivative checks cover 1–64 cells, short/long payout and
+optional bodies. The source-frozen regression passes **164 tests** with no
+failures, errors or skips in 70.19 seconds (`work/r12-sparse-joined-regression-v1`).
+
+The full mechanical acceleration benchmark now measures:
+
+| Cells | Original dense (us) | Local assembly + structured solve (us) |
+|---|---:|---:|
+| 8 | 247.7 | 129.1 |
+| 16 | 732.8 | 188.1 |
+| 32 | 3475.1 | 438.5 |
+| 64 | 26762.9 | 785.1 |
+
+Maximum absolute acceleration disagreement is 1.40e-9 across these cases.
+Cold first calls take 34.12 seconds dense and 17.55 seconds optimized.
+Evidence: `work/r12-sparse-acceleration-benchmark-v1/summary.json`.
+These are not full lifecycle timings. No constitutive parameter or accuracy
+tolerance changed. Fresh four/eight-cell lifecycle runs are required because
+the source-bound comparison correctly rejects mixing old and new sources.
+The eight-cell run has a bounded 1200-second budget: the prior four-cell run
+took 490 seconds and eight cells require approximately twice the CFL steps.
+This budget permits a diagnostic refinement run, not relaxation of its gates.
