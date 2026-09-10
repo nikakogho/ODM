@@ -83,3 +83,49 @@ All cases finish within the 10-minute per-case investigation budget (32 cells:
 about 199 s on the current host). Maximum energy discrepancy is 0.00535 J,
 but its nonmonotonic mesh trend requires the genuine timestep refinement;
 it is never relabeled as physical damping.
+
+## Translating carrier and actual-driver experiments
+
+The carrier now translates in three dimensions, with orientation constrained.
+Its instantaneous carried mass includes the wound rope and decreases as the
+free cable gains that same mass. The carrier momentum equation includes the
+material flux reaction `-rho*u²*g`; omitting it breaks momentum conservation
+and changes results when the entire initial system is given a velocity boost.
+The carrier acceleration and reel acceleration are solved in one 4-by-4
+symmetric mass system, with the outlet half-cell's cross-coupling retained.
+
+Tests check both transport directions, a Galilean velocity boost, uniform
+free fall and the correct total-weight impulse. A further experiment joins
+the real-current driver through a separate gear output rotor and finite
+clutch. Its clutch impulse uses the **coupled material/carrier mobility**,
+not the bare drum inertia. Thus a clutch impulse changes carrier velocity
+as well as drum speed while preserving total linear momentum. Motor inertia
+is again owned only once. Open-clutch current changes leave rope motion
+unchanged; locked common-stage energy/momentum and a 0.5 s static-load test
+pass without artificial slip creep. An explicit friction-event lock result
+is used rather than comparing a multiply/divide round-trip angular speed.
+
+These remain unpromoted experiments. They do not yet include the output brake,
+capture lifecycle, rotations, articulated body, harness, collision or a full
+end-to-end acceptance campaign. Orientation constraints mean no claim of free
+angular-momentum conservation. All prototype inputs are provisional.
+
+## Genuine launch refinement and next runtime gate
+
+The further 16/32-cell run halves both the timestep cap and Courant fraction.
+At 32 cells the 0.6 s launch costs about 377 s, with maximum energy discrepancy
+0.00533 J. Tension peaks barely change under this genuine temporal refinement,
+but the 32-cell final payout speed changes by approximately 0.0108 m/s.
+The 16-to-32-cell refined hook-speed difference is approximately 0.0106 m/s.
+Small final-position differences therefore do not establish converged
+velocities or capture-phase behavior. No full launch qualification is asserted.
+
+A straightforward 64-cell / further refined reference risks exceeding the
+10-minute per-case budget. The next R12 enabling action is a compiled version
+of the **same declared equations**, checked against the independent readable
+reference on derivative, energy, momentum, switching and whole trajectories.
+This cost/benefit decision is recorded before extending the campaign. It is
+not permission to change damping or widen an acceptance threshold. Before
+promotion, require 2 mm endpoint/paid-length, 2 N peak-tension and 0.01 m/s
+endpoint/payout-speed refinement gates, with numerical energy discrepancy
+below 0.01 J; retain failures and refine until those gates are genuinely met.
