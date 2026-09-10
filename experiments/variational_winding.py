@@ -29,6 +29,11 @@ class Model:
     outlet: tuple = (.04,0.,0.)
     axis: tuple = (0.,0.,1.)
     gravity: tuple = (0.,0.,0.)
+    lower_mass: float = 0.
+    lower_inertia: tuple = (5.,5.,5.)
+    upper_joint: tuple = (0.,-.4,0.)
+    lower_joint: tuple = (0.,.4,0.)
+    joint_stiffness: float = 0.
 
     def __post_init__(self):
         if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
@@ -36,11 +41,13 @@ class Model:
             if k=='cells':continue
             if isinstance(v,tuple):
                 if len(v)!=3 or not np.all(np.isfinite(v)):raise ValueError('Spatial model input')
-            elif type(v) not in (int,float) or not np.isfinite(v) or v<=0:raise ValueError('Positive finite model input')
+            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness') else v<=0):raise ValueError('Finite model input in physical domain required')
         if min(self.dry_inertia)<=0 or self.packing>1 or abs(np.linalg.norm(self.axis)-1)>1e-12:raise ValueError('Inertia, packing or axis')
+        for inertia in (self.dry_inertia,self.lower_inertia):
+            if min(inertia)<=0 or 2*max(inertia)>sum(inertia):raise ValueError('Physical principal inertia required')
 
     @property
-    def size(self):return 9+3*self.cells
+    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)
 
 
 def skew(v):
@@ -63,6 +70,7 @@ def rotation(v):
 def validate(m,q,v=None):
     if np.shape(q)!=(m.size,) or not np.all(np.isfinite(q)) or not 0<q[6]<m.total_length:raise ValueError('Full finite state and inventory required')
     if np.linalg.norm(q[3:6])>=np.pi:raise ValueError('Reference rotation-vector chart exceeded')
+    if m.lower_mass and np.linalg.norm(q[7+3*m.cells:10+3*m.cells])>=np.pi:raise ValueError('Lower rotation chart exceeded')
     if v is not None and (np.shape(v)!=(m.size,) or not np.all(np.isfinite(v))):raise ValueError('Full generalized velocity required')
 
 
@@ -86,6 +94,9 @@ def mass(m,q):
     axis=r@np.asarray(m.axis);center=origin-skew(r@np.asarray(m.drum_center))@omega
     inertia=r@np.diag(m.dry_inertia)@r.T+transverse*(np.eye(3)-np.outer(axis,axis))
     result=m.dry_mass*origin.T@origin+rope_mass*center.T@center+omega.T@inertia@omega
+    if m.lower_mass:
+        lower_r,lower_omega,lower_center,lower_velocity=lower_kinematics(m,q,r,omega,origin)
+        result+=m.lower_mass*lower_velocity.T@lower_velocity+lower_omega.T@(lower_r@np.diag(m.lower_inertia)@lower_r.T)@lower_omega
     for inertia,index,scale in ((m.drum_axial_inertia+rope_axial,6,1/radius),(m.motor_axial_inertia,m.size-2,1.),(m.gear_axial_inertia,m.size-1,1.)):
         port=axis@omega;port[index]+=scale;result+=inertia*np.outer(port,port)
     h=length/m.cells
@@ -106,7 +117,21 @@ def potential(m,q):
         if stretch.real>1:value+=.5*m.ea*h*(stretch-1)**2
     moment=m.dry_mass*q[:3]+m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center))+m.hook_mass*points[-1]
     moment+=m.density*h*np.sum((points[:-1]+points[1:])/2,axis=0)
+    if m.lower_mass:
+        _,omega,origin,_,_=kinematics(m,q)
+        lower_r,_,lower_center,_=lower_kinematics(m,q,r,omega,origin)
+        moment+=m.lower_mass*lower_center
+        value+=.5*m.joint_stiffness*(3-np.trace(r.T@lower_r))
     return value-np.asarray(m.gravity)@moment
+
+
+def lower_kinematics(m,q,r,omega,origin):
+    index=7+3*m.cells;lower_r,lower_j=rotation(q[index:index+3])
+    lower_omega=np.zeros_like(omega);lower_omega[:,index:index+3]=lower_j
+    upper_arm=r@np.asarray(m.upper_joint);lower_arm=lower_r@np.asarray(m.lower_joint)
+    center=q[:3]+upper_arm-lower_arm
+    velocity=origin-skew(upper_arm)@omega+skew(lower_arm)@lower_omega
+    return lower_r,lower_omega,center,velocity
 
 
 def derivatives(m,q):
@@ -126,10 +151,12 @@ def evaluate(m,q,v,force=None):
     acceleration=np.linalg.solve(matrix,f-du+grad-mdot@v)
     canonical=matrix@v;_,j=rotation(q[3:6])
     momentum=canonical[:3].copy();angular=np.cross(q[:3],canonical[:3])+np.linalg.solve(j.T,canonical[3:6])
+    if m.lower_mass:
+        index=7+3*m.cells;_,lower_j=rotation(q[index:index+3]);angular+=np.linalg.solve(lower_j.T,canonical[index:index+3])
     for i in range(m.cells):
         start=7+3*i;momentum+=canonical[start:start+3];angular+=np.cross(q[start:start+3],canonical[start:start+3])
     return dict(acceleration=acceleration,mass=matrix,energy=float(.5*v@matrix@v+potential(m,q)),
-                momentum=momentum,angular_momentum=angular,total_mass=m.dry_mass+m.hook_mass+m.density*m.total_length,
+                momentum=momentum,angular_momentum=angular,total_mass=m.dry_mass+m.lower_mass+m.hook_mass+m.density*m.total_length,
                 energy_rate=float(v@matrix@acceleration+.5*v@mdot@v+du@v),power=float(f@v))
 
 

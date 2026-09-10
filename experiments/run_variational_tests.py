@@ -13,7 +13,7 @@ def sources():return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in
 parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);a=parser.parse_args()
 if a.output.exists():parser.error('Refusing overwrite')
 a.output.mkdir(parents=True);before=sources()
-suite=unittest.defaultTestLoader.loadTestsFromNames(['experiments.test_variational_winding','experiments.test_variational_midpoint'])
+suite=unittest.defaultTestLoader.loadTestsFromNames(['experiments.test_variational_winding','experiments.test_variational_midpoint','experiments.test_variational_ports','experiments.test_variational_articulation','experiments.test_variational_electrical'])
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),sources_unchanged=before==sources(),source_manifest=before)
 report['passed']=result.wasSuccessful() and report['sources_unchanged']

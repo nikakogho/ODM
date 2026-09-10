@@ -1,0 +1,83 @@
+"""Generalized internal friction impulses and exact sticking-coordinate maps."""
+import numpy as np
+from . import variational_winding as w
+
+
+def radius(m,length):
+    alpha=m.diameter**2/(4*m.width*m.packing)
+    return np.sqrt(m.core_radius**2+alpha*(m.total_length-length))
+
+
+def incidence(m,q,kind):
+    g=np.zeros(m.size);g[6]=1/radius(m,q[6])
+    if kind=='clutch':g=-g;g[-1]=1.
+    elif kind!='brake':raise ValueError('Known internal friction port required')
+    return g
+
+
+def impulse(m,q,v,kind,capacity,dt):
+    w.validate(m,q,v)
+    if type(capacity) not in (int,float) or not np.isfinite(capacity) or capacity<0 or type(dt) not in (int,float) or not np.isfinite(dt) or dt<=0:raise ValueError('Finite passive capacity and positive timestep')
+    if capacity==0:return np.asarray(v).copy(),0.,False
+    g=incidence(m,q,kind);response=np.linalg.solve(w.mass(m,q),g);relative=float(g@v);mobility=float(g@response)
+    amount=float(np.clip(-relative/mobility,-capacity*dt,capacity*dt))
+    newv=v+response*amount;heat=-amount*relative-.5*amount*amount*mobility
+    return newv,max(0.,heat),abs(amount)<capacity*dt
+
+
+class Sticking:
+    """Holonomic elimination avoids static friction creep and duplicate rotors."""
+    def __init__(self,m,q,v,*,clutch=False,brake=False):
+        w.validate(m,q,v)
+        if not clutch and not brake:raise ValueError('At least one sticking port required')
+        self.m=m;self.reference=np.array(q);self.clutch=clutch;self.brake=brake
+        self.kinds=tuple(k for k,on in (('clutch',clutch),('brake',brake)) if on)
+        for kind in self.kinds:
+            if abs(incidence(m,q,kind)@v)>1e-10:raise ValueError('Impulse synchronization required before sticking')
+        excluded=({m.size-1} if clutch else set())|({6} if brake else set())
+        self.active=np.array([i for i in range(m.size) if i not in excluded]);self.size=len(self.active)
+        self.q=np.array(q)[self.active];self.v=np.array(v)[self.active]
+
+    def expand(self,z):
+        q=self.reference.astype(np.result_type(z,float));q[self.active]=z
+        if self.clutch:
+            # Algebraic difference avoids subtracting nearly equal wound radii.
+            q[-1]=self.reference[-1]+2*(q[6]-self.reference[6])/(radius(self.m,self.reference[6])+radius(self.m,q[6]))
+        return q
+
+    def mapping(self,z):
+        q=self.expand(z);p=np.eye(self.m.size,dtype=np.result_type(z,float))[:,self.active]
+        if self.clutch and not self.brake:p[-1,np.flatnonzero(self.active==6)[0]]=1/radius(self.m,q[6])
+        return p
+
+    def mass(self,z):
+        p=self.mapping(z);return p.T@w.mass(self.m,self.expand(z))@p
+
+    def evaluate(self,z,u,force=None):
+        q=self.expand(z);p=self.mapping(z);v=p@u;w.validate(self.m,q,v)
+        f=np.zeros(self.m.size) if force is None else np.asarray(force)
+        matrix=self.mass(z);dm=np.empty((self.size,self.size,self.size));du=np.empty(self.size);eps=1e-25
+        for i in range(self.size):
+            zz=np.asarray(z,dtype=complex);zz[i]+=1j*eps
+            dm[:,:,i]=self.mass(zz).imag/eps;du[i]=w.potential(self.m,self.expand(zz)).imag/eps
+        mdot=np.einsum('ijk,k->ij',dm,u);grad=.5*np.einsum('i,ijk,j->k',u,dm,u)
+        acceleration=np.linalg.solve(matrix,p.T@f-du+grad-mdot@u)
+        return acceleration
+
+    def reactions(self,z,u,force=None):
+        q=self.expand(z);p=self.mapping(z);v=p@u;acc=p@self.evaluate(z,u,force)
+        if self.clutch and not self.brake:
+            r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing)
+            acc[-1]+=alpha/(2*r**3)*v[6]**2
+        full=w.evaluate(self.m,q,v,force);residual=full['mass']@(acc-full['acceleration'])
+        g=np.array([incidence(self.m,q,k) for k in self.kinds])
+        reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
+        if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Sticking reaction residual')
+        return dict(zip(self.kinds,map(float,reaction)))
+
+    def step(self,z,u,dt,force=None):
+        if type(dt) not in (int,float) or not np.isfinite(dt) or dt<=0:raise ValueError('Positive timestep')
+        def rhs(y):return np.concatenate((y[self.size:],self.evaluate(y[:self.size],y[self.size:],force)))
+        y=np.concatenate((z,u));a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c)
+        result=y+dt*(a+2*b+2*c+d)/6
+        return result[:self.size],result[self.size:]

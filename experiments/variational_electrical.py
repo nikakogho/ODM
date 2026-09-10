@@ -1,0 +1,98 @@
+"""Common-stage actual-current join to the rotating/articulated reference.
+
+Static modes reject excessive reactions; dynamic stick/slip switching is not
+implemented here. The old fixed-housing acceleration is never used to advance
+a rotor. Rotor coordinates and housing response belong to the common mass.
+"""
+from dataclasses import dataclass
+import numpy as np
+from . import variational_winding as w,variational_ports as ports
+from simulation.src.odm_sim import r14_electrical_transfer as electrical
+from simulation.src.odm_sim.stage12a2_energy_ports import finite
+
+
+@dataclass(frozen=True)
+class Model:
+    mechanical: w.Model
+    electrical: electrical.Model
+
+    def __post_init__(self):
+        if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
+            raise ValueError('Single physical motor and gear rotor inertias must match')
+
+
+@dataclass(frozen=True)
+class State:
+    q: tuple
+    v: tuple
+    # current, bus voltage, OCV, seven separate physical heat integrals
+    circuit: tuple
+    time: float = 0.
+    bms_open: bool = False
+    isolated: bool = False
+    mode: str = 'free'
+
+
+def legacy(m,s,q=None,v=None,circuit=None):
+    q=np.asarray(s.q) if q is None else q;v=np.asarray(s.v) if v is None else v
+    c=s.circuit if circuit is None else circuit
+    return (c[0],v[-2],q[-2]/m.electrical.gear.ratio-q[-1],c[1],c[2],*c[3:],0.)
+
+
+def initial(m,*,mode='free',**kwargs):
+    q,v=w.initial(m.mechanical,**kwargs)
+    result=State(tuple(map(float,q)),tuple(map(float,v)),(0.,50.,50.)+(0.,)*7,mode=mode)
+    validate(m,result);return result
+
+
+def validate(m,s):
+    if not isinstance(s,State) or s.mode not in ('free','clutch','brake','both'):raise ValueError('Explicit state/mode required')
+    if type(s.bms_open) is not bool or type(s.isolated) is not bool or not isinstance(s.circuit,tuple) or len(s.circuit)!=10:raise ValueError('Complete circuit and topology state required')
+    w.validate(m.mechanical,s.q,s.v);finite(s.time,'time',nonnegative=True)
+    for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
+    c=m.electrical.gear.circuit
+    if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
+
+
+def accounted(m,s):
+    q=np.asarray(s.q);v=np.asarray(s.v);i,bus,ocv=s.circuit[:3];c=m.electrical.gear.circuit
+    delta=q[-2]/m.electrical.gear.ratio-q[-1]
+    return float(.5*v@w.mass(m.mechanical,q)@v+w.potential(m.mechanical,q)+.5*m.electrical.gear.mesh_stiffness*delta**2
+                 +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:]))
+
+
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None):
+    validate(m,s);finite(dt,'dt',positive=True);finite(request,'request')
+    finite(clutch_capacity,'clutch capacity',nonnegative=True);finite(brake_capacity,'brake capacity',nonnegative=True)
+    isolated=s.isolated if isolated is None else isolated
+    if type(isolated) is not bool:raise ValueError('Isolation boolean required')
+    h=s.q[6]/m.mechanical.cells
+    if dt>min(m.electrical.transfer.dt,.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6]))):raise ValueError('Unresolved joined explicit step')
+    old=tuple(map(float,legacy(m,s)))
+    port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open)
+    locked=None
+    if s.mode!='free':locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
+    z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
+    def rhs(y):
+        zz=y[:n];uu=y[n:2*n];circuit=y[2*n:]
+        q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
+        r=float(ports.radius(m.mechanical,q[6]));e=legacy(m,s,q,v,circuit)
+        output,de=port(e,float(v[-1]*r),r,request);g=m.electrical.gear;c=g.circuit
+        mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
+        f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
+        if locked is None:acc=w.evaluate(m.mechanical,q,v,f)['acceleration']
+        else:
+            reactions=locked.reactions(zz,uu,f)
+            for kind,value in reactions.items():
+                limit=clutch_capacity if kind=='clutch' else brake_capacity
+                if abs(value)>limit+1e-10:raise ValueError('Static '+kind+' capacity exceeded; slip-mode join required')
+            acc=locked.evaluate(zz,uu,f)
+        # Mechanical omega and mesh phase derivatives in the legacy port are
+        # diagnostic only. The common generalized coordinates own both.
+        dc=np.array((de[0],de[3],de[4],*de[5:12]))
+        return np.concatenate((uu,acc,dc))
+    y=np.concatenate((z,u,s.circuit));a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c)
+    final=y+dt*(a+2*b+2*c+d)/6;z=final[:n];u=final[n:2*n]
+    q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
+    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:])),s.time+dt,opened,isolated,s.mode)
+    validate(m,result);return result

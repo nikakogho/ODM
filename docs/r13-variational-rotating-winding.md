@@ -70,3 +70,35 @@ idealized model is not evidence that all physical terms have been included.
 Next: stronger spatial/rotating transient checks and practical stiff runtime,
 then verified generalized clutch/brake/electrical ports and the articulated
 body/harness join. The parked detailed capstan solver is not being restarted.
+
+## Subsequent port and articulation substeps
+
+The reference now includes optional second-body mass, inertia, pose and joint
+offsets. Its center position is derived from the two joint arms, so the shared
+joint position and velocity coincide by construction rather than through a
+stabilizing fictitious force. An optional conservative relative-orientation
+spring is an ideal ball-joint model, not anatomical limits or a fitted human.
+The test configuration is 80 kg upper assembly plus 80 kg lower assembly;
+equipment is not yet separated from the upper assembly by compliant straps.
+
+Generalized clutch/brake impulses conserve both momenta and account for lost
+kinetic energy as heat. Static modes eliminate constrained coordinates,
+including the exact variable-radius gear/drum angle relation. Required static
+torques are calculated; excessive capacity demand is rejected. These are not
+yet automatic stick/slip lifecycle transitions.
+
+The actual-current join reuses the verified electrical force/heat callback but
+does **not** integrate its fixed-housing rotor acceleration or duplicate its
+mesh state. Motor/gear angles, relative speeds, rotor inertias and housing
+response belong to the generalized mechanical coordinates. Current, bus, OCV,
+seven heat integrals and electrical topology are independent circuit state.
+Isolation persists across calls. Common-stage tests cover energy, both momenta,
+articulated reaction, static no-creep and rejected insufficient capacity.
+
+All of this is still an experimental enabling model. Full capture, contact,
+slip switching, real-duty runtime and dynamic harness integration remain open.
+
+The combined experimental suite passes **25/25 tests**, zero failures/errors/
+skips, with unchanged sources in work/r13-variational-tests-v3. Earlier
+22-test evidence is retained separately. These counts are not additions to
+the production regression count until promotion is separately reviewed.
