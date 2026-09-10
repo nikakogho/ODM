@@ -56,7 +56,9 @@ def pack(model,environment,state,schedule,*,dt,energy_reference):
     if environment.mechanical!=model.mechanical:raise ValueError('Shared mechanical parameter ownership required')
     if not np.isfinite(dt) or not 0<dt<=model.electrical.transfer.dt:raise ValueError('Bounded dt required')
     payload=dict(schema='variational-restart-v1',parameter_status='provisional-not-measured',model=asdict(model),springs=[asdict(s) for s in environment.springs],state=asdict(state),schedule=schedule,dt=dt,energy_reference=energy_reference,sources=sources(),runtime=runtime())
-    return dict(payload=payload,sha256=digest(payload))
+    envelope=dict(payload=payload,sha256=digest(payload))
+    unpack(canonical(envelope))
+    return envelope
 
 
 def unique(pairs):
@@ -80,6 +82,10 @@ def unpack(text):
     drive=restore(d.initial(model),raw['drive']);d.validate(model,drive)
     modes=raw['modes']
     if modes is not None and (not isinstance(modes,list) or len(modes)!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in modes)):raise ValueError('Invalid hybrid modes')
+    if modes is not None:
+        static=[i for i,value in enumerate(modes) if value==0]
+        expected_mode='both' if len(static)==2 else 'clutch' if static==[0] else 'brake' if static==[1] else 'free'
+        if drive.mode!=expected_mode:raise ValueError('Mechanical and hybrid static modes disagree')
     if type(raw['projection_work']) not in (int,float) or not np.isfinite(raw['projection_work']):raise ValueError('Projection ledger required')
     if not isinstance(raw['events'],list):raise ValueError('Event history required')
     events=[];previous=-1.
@@ -87,6 +93,11 @@ def unpack(text):
         required={'time','bracket_end','reason','before','after'}
         if not isinstance(event,dict) or not required<=set(event) or set(event)-required-{'bracket_start'}:raise ValueError('Exact event record required')
         if event['reason'] not in ('interval_reselection','capacity','zero_slip'):raise ValueError('Known event reason')
+        for key in ('time','bracket_end','bracket_start'):
+            if key in event and (type(event[key]) not in (int,float) or not np.isfinite(event[key]) or event[key]<0):raise ValueError('Finite event times')
+        for key in ('before','after'):
+            if not isinstance(event[key],list) or len(event[key])!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in event[key]):raise ValueError('Exact event modes required')
+        if 'bracket_start' in event and not event['bracket_start']<=event['time']<=event['bracket_end']:raise ValueError('Event lies outside bracket')
         if not previous<=event['time']<=drive.time or event['bracket_end']<event['time']:raise ValueError('Event ordering')
         event={**event,'before':tuple(event['before']),'after':tuple(event['after'])};events.append(event);previous=event['time']
     state=h.State(drive,None if modes is None else tuple(modes),raw['projection_work'],tuple(events))

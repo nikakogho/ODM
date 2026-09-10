@@ -41,5 +41,14 @@ class RestartTests(unittest.TestCase):
             obj['sha256']=r.digest(obj['payload'])
             with self.assertRaises(ValueError):r.unpack(json.dumps(obj))
 
+    def test_forged_mode_and_event_consistency_rejected(self):
+        m,env,s,commands=self.fixture();base=r.pack(m,env,s,commands,dt=1e-5,energy_reference=0.)
+        for mutation in ('mode','event'):
+            obj=json.loads(json.dumps(base))
+            if mutation=='mode':obj['payload']['state']['drive']['mode']='free'
+            else:obj['payload']['state']['events']=[dict(time=False,bracket_end=0.,reason='zero_slip',before=[0,0],after=[0,0])]
+            obj['sha256']=r.digest(obj['payload'])
+            with self.assertRaises(ValueError):r.unpack(json.dumps(obj))
+
 
 if __name__=='__main__':unittest.main()

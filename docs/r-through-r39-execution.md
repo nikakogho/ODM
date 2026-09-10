@@ -72,14 +72,17 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 ## Next unresolved engineering dependency
 
-Resolve the actual payout/storage/load path before joining the launcher to the
-supported body. The current lightweight launch assumption and supported capstan
-assembly cannot be connected by replacing inertia or tail load at capture.
-The continuous 1D benchmark establishes a state/energy-accounting reference,
-not a physical solution to that architecture mismatch. The winding-drum
-control-volume candidate now passes its bounded transfer and independent drum
-brake tests. Its external moving-rope port, moving carrier and electrical
-drive still need a shared physical parameter/state contract and dynamic join.
-Then join electrical and housing reactions, distributed cable effects, capture,
-body and harness with feedback. The remaining computer work is substantial;
-R34's missing real measurements are not the cause of those implementation gaps.
+The original capstan/low-drag-store architecture has not been dynamically
+sealed. The alternative winding-drum route now has a common rotating mass,
+actual-current drive, hybrid brake/clutch events, an independent person body,
+editable preliminary straps and an ideal receiver event component. These are
+experiments, not promotion of a complete supported-body runtime.
+
+Immediate next work is the continuous rotating launch/capture/load-transfer
+fixture, with time/mesh comparisons and failure outcomes retained. Then close
+environment/contact and body/harness model omissions, stiff/full-load/long-travel
+runtime, complete lifecycle restart and command/fault feedback. Dual-line,
+whole-system campaigns, parameter/provenance and final viewer/release integration
+remain open. Do not substitute the passing 100 N / EA6000 N translating fixture
+or a 0.2 s free harness fixture for those gates. R34's missing real measurements
+are not the cause of these remaining software gaps.

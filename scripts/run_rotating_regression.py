@@ -1,0 +1,22 @@
+"""Source-frozen regression for the experimental rotating branch and contracts."""
+import argparse,hashlib,json,platform,time,sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+
+def sources():
+    paths=list(Path('experiments').glob('*.py'))+list(Path('scripts').glob('*rotating*.py'))+list(Path('scripts').glob('*variational*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
+
+
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+if a.output.exists():p.error('Refusing overwrite')
+a.output.mkdir(parents=True);manifest=sources();started=time.perf_counter()
+names=['experiments.'+path.stem for path in sorted(Path('experiments').glob('test_variational_*.py'))]
+names+=['scripts.test_variational_restart','scripts.test_variational_dissipation']
+suite=unittest.defaultTestLoader.loadTestsFromNames(names)
+with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
+report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
+report['passed']=result.wasSuccessful() and report['sources_unchanged'] and not result.skipped and not result.expectedFailures
+(a.output/'summary.json').write_text(json.dumps(report,indent=2));print({k:v for k,v in report.items() if k!='source_manifest'})
+raise SystemExit(0 if report['passed'] else 1)
