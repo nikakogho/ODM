@@ -55,6 +55,7 @@ open. All unbought parts and harness/routing positions remain candidates.
 | R14/R15 continuous transfer | 1D fixed-fixture substep verified; parents open | ce04984; retained coarse failure, corrected lock constraint, timestep refinement, and late-engagement deadline failure; see r14-continuous-transfer-1d.md |
 | R16–R23 integration | Open | No continuous deployment-to-loaded-body-motion claim |
 | R14/R17 capture arrest and air | Experimental components verified; continuous gate open | Short capture-arrest candidate avoids previous overrun; 8 s no-air run does not achieve quiet hold; midpoint drag counterexample retained and quadrature repaired; 64 focused tests; see r17-air-and-capture-arrest.md |
+| R14 pre-contact governor fixture | Bounded continuous 100 N fixture verified; parent open | 16/32-cell and half-step launch-to-hold lineages; retained contact and serialization failures; isolation and weak-brake counterexample; complete continuation schedules; see r14-runtime-and-approach-investigation.md |
 | R24 final; R25–R29 | Open | Await complete model |
 | R30/R32 | Open | E02 schema and earlier screens are partial inputs; no whole-design optimization acceptance |
 | R30 winding/drive inputs | Shared parameter-mapping substep verified; parent open | Explicit JSON, derived reflected inertia, motor/drum geometric bounds, consistent standalone model constructors; see r30-winding-input-contract.md |

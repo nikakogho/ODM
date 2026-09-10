@@ -67,8 +67,6 @@ not relaxed acceptance. The plotting frame now takes node positions, tension,
 payout and scalar coordinates from the same post-step state. Applied commands
 are explicitly the commands for the just-completed step.
 
-## Still open
-
 ## Pre-contact governor: short mesh check passed
 
 `work/r14-approach-governor-{16,32}-v1` both complete 0.6 s without a contact
@@ -96,3 +94,53 @@ spatial gravity/target geometry; finite receiver/keeper and mount behavior;
 rotating/articulated body and harness coupling; complete useful duty and
 fault campaigns. Software work remains; missing real measurements are not
 being presented as the reason to stop implementation.
+
+## Investigation budget review and next priority
+
+The cumulative capture/contact/control investigation has exceeded the default
+30-minute investigation budget across retained cases and repairs. Review:
+pre-contact speed control now removes the identified overrun in both tested
+meshes, and the short timestep comparison also passes. Continuing the bounded
+hold/time/mesh and negative-brake checks has direct decision value. Reopening
+the failed general hard-contact solver or doing indefinite drag tuning does
+not. Finish these bounded checks, checkpoint, then prioritize the stiffness
+and rotational/body integration gaps in r14-stiffness-and-full-duty-boundary.md.
+No numerical/physical acceptance limit is changed by this cost review.
+
+The new protocol wrapper preserves absolute electrical-isolation and weak-brake
+fault schedules across restarts. A NumPy scalar output-type failure was caught
+by the physical restart test; two in-flight continuations were intentionally
+aborted and retained, the native-float boundary was repaired, and the affected
+cases were restarted. Nine protocol/comparison/serialized-event tests now pass.
+Two actual CLI continuations (r14-isolation-protocol-resume-v2/v3) retain the
+4.1 s isolation schedule automatically, and hold payout at exactly zero speed.
+
+The weak-brake counterexample (r14-weak-brake-counterexample-v1) completes with
+an expected loss of load: following isolation and a 0.1 Nm brake cap at 4.1 s,
+the every-step post-hold tension range reaches 3.136 N and payout speed reaches
+0.305782 m/s. Energy discrepancy remains below 1.6e-8 J. This is a successful
+negative test, **not** acceptable system behavior or permission to omit a
+backup load path.
+
+## Continuous bounded fixture checkpoint
+
+All three nominal lineages reach 4 s through saved, non-reset continuations:
+
+| Lineage | Hold time | Post-brake tension range, every integration step |
+|---|---:|---:|
+| 16 cells | 2.157379716 s | Earlier runner: saved-frame evidence only |
+| 32 cells | 2.151664694 s | 99.3083–100.2134 N |
+| 16 cells, half timestep/CFL | 2.157183581 s | 99.3206–100.2991 N |
+
+Both refined runs have exactly zero payout speed after the hold brake ramp.
+The 16/32-cell final hook-position difference is 0.00912 mm and final tension
+difference 0.03581 N. Short capture, transfer and hold comparisons retain the
+original 0.05 J / 2 mm / 2 N / 0.1 ms applicable limits. See all four comparison
+files under work/r14-approach-governor-comparison-v1 (and the transfer check).
+
+This verifies a continuous **bounded 100 N, EA=6000 N supported fixture** and
+its tested numerical refinements. It does not close R14/R15 for the actual
+projectile/keeper, the 120 kg person, full travel, realistic stiff-cable duty,
+rotating body, harness, or imperfect approach-distance observations. The next
+work is the stiffness/rotational coupling, not relabeling this fixture as the
+complete machine.
