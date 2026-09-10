@@ -31,19 +31,26 @@ def system(m,s,environment=None):
     incidence=np.column_stack([ports.incidence(m.mechanical,q,kind) for kind in ('clutch','brake')])
     r=ports.radius(m.mechanical,q[6]);alpha=m.mechanical.diameter**2/(4*m.mechanical.width*m.mechanical.packing)
     target=alpha/(2*r**3)*v[6]**2*np.array((1.,-1.))
-    return mass,np.linalg.inv(mass),incidence,acc,target
+    # Only two scalar friction ports act on this large mechanical system.
+    # Their exact Schur mobility avoids full inverse/eigenvalue/least-squares
+    # work at every mode check; the constrained drive still solves full motion.
+    mobility=incidence.T@np.linalg.solve(mass,incidence)
+    return mass,mobility,incidence,acc,target
 
 
 def select(m,s,caps,known_zero=(),exclude=(),environment=None):
     mass,mobility,incidence,acc,target=system(m,s,environment)
-    row=modes.choose(mobility,np.asarray(s.v),acc,incidence,np.ones(2),np.zeros((2,m.mechanical.size)),caps,caps,target,
+    velocity=np.asarray(s.v);relative=incidence.T@velocity
+    tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)
+    relative=np.where(abs(relative)<=tolerance,0.,relative)
+    row=modes.choose(mobility,relative,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),caps,caps,np.zeros(2),
                      known_zero=known_zero,exclude=exclude)
     return row['modes']
 
 
 def fixed_check(m,s,caps,selected,environment=None):
     mass,mobility,incidence,acc,target=system(m,s,environment)
-    row=modes.fixed_mode(mobility,acc,incidence,np.ones(2),np.zeros((2,m.mechanical.size)),np.asarray(caps),np.asarray(caps),target,selected)
+    row=modes.fixed_mode(mobility,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),np.asarray(caps),np.asarray(caps),np.zeros(2),selected)
     if row is None:raise Transition('capacity')
     relative=incidence.T@np.asarray(s.v)
     tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(np.asarray(s.v)))),1e-30)

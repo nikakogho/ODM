@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 def sources():
     paths=list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))+[Path('work/material_runtime/controller.py')]
-    for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py'):
+    for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py','*body_winding_join*.py','*body_join_fixture*.py'):
         paths+=list(Path('scripts').glob(pattern))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
@@ -19,6 +19,7 @@ names+=['scripts.test_variational_restart','scripts.test_variational_dissipation
 names+=['scripts.test_twin_winding']
 names+=['scripts.test_two_drive_circuit','scripts.test_twin_static_ports','scripts.test_articulated_body']
 names+=['scripts.test_rotation_charts']
+names+=['scripts.test_body_winding_join']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

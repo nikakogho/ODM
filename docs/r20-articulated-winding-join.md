@@ -22,3 +22,10 @@ linear momentum and angular momentum checks. The dynamic horizon is only
 The model does not yet join the actual-current circuit or lifecycle, nor
 does it include tissue contact, strap sliding, joint limits or measured
 body parameters. R19/R20 remain open.
+
+A separate 0.05-second force-transfer fixture now completes at 100 and 50 us
+steps (`work/r20-articulated-transfer-v1` and `...-half-v1`). Both preserve
+accounted energy within 4.0e-14 J and spatial momenta within 3.6e-15 in their
+respective units. This deliberately soft, zero-gravity fixture demonstrates
+motion and reciprocal load transfer, not realistic cable stiffness or a
+loaded harness. It must not replace the operational campaign.

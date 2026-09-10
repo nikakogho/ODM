@@ -5,6 +5,17 @@ from scripts import adaptive_trial as a
 
 
 class AdaptiveTests(unittest.TestCase):
+    def test_capture_and_miss_are_different_topologies_even_at_identical_coordinates(self):
+        from experiments.test_variational_capture import CaptureTests
+        _,_,_,state=CaptureTests().fixture()
+        missed=replace(state,crossed=True,anchor=None)
+        captured=replace(missed,anchor=(0.,0.,0.))
+        self.assertEqual(a.lifecycle_vector(missed),a.lifecycle_vector(captured))
+        self.assertNotEqual(a.lifecycle_topology(missed),a.lifecycle_topology(captured))
+        def advance(s,dt):return captured if dt>.075 else missed
+        with self.assertRaises(RuntimeError):
+            a.step(advance,state,.1,a.lifecycle_vector,topology=a.lifecycle_topology,tolerances=a.Tolerances(maximum_calls=3))
+
     def test_smooth_reference_accuracy_and_rejections(self):
         def rk4(x,dt):
             f=lambda x:2*x;k1=f(x);k2=f(x+dt*k1/2);k3=f(x+dt*k2/2);k4=f(x+dt*k3)

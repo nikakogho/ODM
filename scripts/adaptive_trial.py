@@ -49,7 +49,7 @@ def lifecycle_vector(state):
     return (*s.q,*s.v,*s.circuit,s.clutch_heat,s.brake_heat,s.environment_heat,state.hybrid.projection_work,state.fracture_heat)
 
 
-def lifecycle_topology(state):return state.crossed,state.failed,state.hybrid.modes
+def lifecycle_topology(state):return state.crossed,state.failed,state.anchor is not None,state.hybrid.modes
 
 
 def lifecycle_step(advance,state,dt,*,tolerances=Tolerances()):

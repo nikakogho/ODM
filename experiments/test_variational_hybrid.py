@@ -6,6 +6,20 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 class HybridTests(unittest.TestCase):
+    def test_joined_reduced_selection_matches_full_coordinate_oracle(self):
+        from . import variational_ports as ports
+        from simulation.src.odm_sim import r13_coulomb_modes as modes
+        rng=np.random.default_rng(70)
+        for cells in (1,8,32):
+            m=replace(self.model(),mechanical=replace(self.model().mechanical,cells=cells));s=d.initial(m)
+            for moving in (False,True):
+                v=np.zeros(m.mechanical.size) if not moving else rng.normal(0,.01,m.mechanical.size)
+                state=replace(s,v=tuple(v));mass,_,incidence,acc,target=h.system(m,state)
+                for caps in ((0.,0.),(.1,10.),(10.,.1),(10.,10.)):
+                    full=modes.choose(np.linalg.inv(mass),v,acc,incidence,np.ones(2),np.zeros((2,m.mechanical.size)),caps,caps,target)
+                    self.assertEqual(h.select(m,state,caps),full['modes'])
+                    h.fixed_check(m,state,caps,full['modes'])
+
     def model(self):return d.Model(w.Model(ea=100.,dry_mass=80.,lower_mass=80.,outlet=(0.,.2,.1)),d.electrical.from_inputs(reference()))
 
     def test_clutch_synchronization_event_accounts_heat_and_momenta(self):
