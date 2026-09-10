@@ -1,0 +1,82 @@
+"""Editable point attachments and passive spring/damper force ports.
+
+Launcher compression, ideal receiver compliance and restraint fixtures share
+the same virtual-work mapping. This is not a latch/contact model.
+"""
+from dataclasses import dataclass
+import numpy as np
+from . import variational_winding as w
+
+
+@dataclass(frozen=True)
+class Point:
+    body: str
+    position: tuple = (0.,0.,0.)
+
+    def __post_init__(self):
+        if self.body not in ('upper','lower','hook','world'):raise ValueError('Known attachment body required')
+        if not isinstance(self.position,tuple) or len(self.position)!=3 or not np.all(np.isfinite(self.position)):raise ValueError('Finite attachment coordinates required')
+        if self.body=='hook' and self.position!=(0.,0.,0.):raise ValueError('Point projectile has no local offset')
+
+
+def point(m,q,p):
+    q=np.asarray(q);r,omega,origin,points,maps=w.kinematics(m,q)
+    if p.body=='world':return np.asarray(p.position),np.zeros((3,m.size))
+    if p.body=='hook':return points[-1],maps[-1]
+    if p.body=='upper':center=q[:3];velocity=origin
+    else:
+        if not m.lower_mass:raise ValueError('Lower attachment requires lower body')
+        r,omega,center,velocity=w.lower_kinematics(m,q,r,omega,origin)
+    arm=r@np.asarray(p.position)
+    return center+arm,velocity-w.skew(arm)@omega
+
+
+@dataclass(frozen=True)
+class Spring:
+    a: Point
+    b: Point
+    rest: float
+    stiffness: float
+    damping: float = 0.
+    mode: str = 'both'
+
+    def __post_init__(self):
+        if not isinstance(self.a,Point) or not isinstance(self.b,Point):raise ValueError('Explicit spring endpoints')
+        if self.mode not in ('both','tension','compression'):raise ValueError('Known spring mode')
+        for value in (self.rest,self.stiffness,self.damping):
+            if type(value) not in (float,int) or not np.isfinite(value) or value<0:raise ValueError('Nonnegative finite spring input')
+
+    def evaluate(self,m,q,v):
+        a,ja=point(m,q,self.a);b,jb=point(m,q,self.b);delta=b-a;distance=float(np.linalg.norm(delta))
+        if distance<1e-12:
+            if self.rest or self.damping:raise ValueError('Coincident axial spring endpoints have undefined direction')
+            return np.zeros(m.size),0.,0.
+        normal=delta/distance;extension=distance-self.rest;rate=float(normal@(jb-ja)@v)
+        active=self.mode=='both' or (extension>0 if self.mode=='tension' else extension<0)
+        if not active:return np.zeros(m.size),0.,0.
+        elastic=self.stiffness*extension;load=elastic+self.damping*rate
+        if self.mode=='tension':load=max(0.,load)
+        if self.mode=='compression':load=min(0.,load)
+        force=-(jb-ja).T@(load*normal)
+        heat=(load-elastic)*rate
+        return force,float(heat),float(.5*self.stiffness*extension**2)
+
+
+@dataclass(frozen=True)
+class Environment:
+    mechanical: w.Model
+    springs: tuple = ()
+
+    def __post_init__(self):
+        if not isinstance(self.springs,tuple) or not all(isinstance(s,Spring) for s in self.springs):raise ValueError('Explicit spring collection')
+
+    def evaluate(self,q,v):
+        force=np.zeros(self.mechanical.size);heat=0.;potential=0.
+        for spring in self.springs:
+            f,h,u=spring.evaluate(self.mechanical,q,v);force+=f;heat+=h;potential+=u
+        return force,heat,potential
+
+    def __call__(self,q,v):
+        force,heat,_=self.evaluate(q,v);return force,heat
+
+    def potential(self,q):return self.evaluate(q,np.zeros(self.mechanical.size))[2]

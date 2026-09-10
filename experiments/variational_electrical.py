@@ -36,6 +36,7 @@ class State:
     mode: str = 'free'
     clutch_heat: float = 0.
     brake_heat: float = 0.
+    environment_heat: float = 0.
 
 
 class CapacityTransition(ValueError):
@@ -61,6 +62,7 @@ def validate(m,s):
     if type(s.bms_open) is not bool or type(s.isolated) is not bool or not isinstance(s.circuit,tuple) or len(s.circuit)!=10:raise ValueError('Complete circuit and topology state required')
     w.validate(m.mechanical,s.q,s.v);finite(s.time,'time',nonnegative=True)
     finite(s.clutch_heat,'clutch heat',nonnegative=True);finite(s.brake_heat,'brake heat',nonnegative=True)
+    finite(s.environment_heat,'environment heat',nonnegative=True)
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
     if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
@@ -70,10 +72,10 @@ def accounted(m,s):
     q=np.asarray(s.q);v=np.asarray(s.v);i,bus,ocv=s.circuit[:3];c=m.electrical.gear.circuit
     delta=q[-2]/m.electrical.gear.ratio-q[-1]
     return float(.5*v@w.mass(m.mechanical,q)@v+w.potential(m.mechanical,q)+.5*m.electrical.gear.mesh_stiffness*delta**2
-                 +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat)
+                 +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat)
 
 
-def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,_event_probe=False):
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,environment=None,_event_probe=False):
     validate(m,s);finite(dt,'dt',positive=True);finite(request,'request')
     finite(clutch_capacity,'clutch capacity',nonnegative=True);finite(brake_capacity,'brake capacity',nonnegative=True)
     isolated=s.isolated if isolated is None else isolated
@@ -95,6 +97,12 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
         mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
         f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
         heat=(0.,0.)
+        environment_heat=0.
+        if environment is not None:
+            extra,environment_heat=environment(q,v)
+            if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)):raise ValueError('Environment force dimensions')
+            finite(float(environment_heat),'environment heat rate',nonnegative=True)
+            f+=extra
         if friction is not None:
             extra,heat=friction(q,v)
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(heat)!=2:raise ValueError('Friction force/heat dimensions')
@@ -113,8 +121,8 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
-        return np.concatenate((uu,acc,dc,heat))
-    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat)))
+        return np.concatenate((uu,acc,dc,heat,(environment_heat,)))
+    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat)))
     if method=='rk4':
         a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c);final=y+dt*(a+2*b+2*c+d)/6
     else:
@@ -125,5 +133,5 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
         final=y+solution.x
     z=final[:n];u=final[n:2*n]
     q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
-    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),s.time+dt,opened,isolated,s.mode,float(final[-2]),float(final[-1]))
+    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),s.time+dt,opened,isolated,s.mode,float(final[-3]),float(final[-2]),float(final[-1]))
     validate(m,result);return result
