@@ -72,6 +72,14 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 ## Next unresolved engineering dependency
 
+Latest 2026-09-11 checkpoint: local mass assembly and structured solution pass
+164 experimental tests and now improve full mechanical acceleration (not a
+claimed lifecycle speedup). The articulated branch additionally joins cable
+environment and ideal receiver events with complete source-bound restart;
+174 experimental tests pass. See `r25-articulated-receiver-join.md` and
+`r12-stiff-runtime-screen.md`. Continuous campaign outcomes remain separate
+from these component checks; no parent gate is closed.
+
 2026-09-11 additions: the articulated actual-current branch now has hybrid
 friction, complete source-bound restart, ellipsoid/plane contact and an ideal
 frictionless routed-strap subcase (156-test experimental regression). The

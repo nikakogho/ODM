@@ -48,11 +48,13 @@ class Model:
     straps: tuple = ()
     contacts: tuple = ()
     routed_straps: tuple = ()
+    cable_environment: e.Environment | None = None
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model) or not isinstance(self.person,b.Model):raise ValueError('Explicit chassis/cable and person models')
         if self.mechanical.person_mass or self.mechanical.lower_mass:raise ValueError('Do not count the articulated person twice')
         if self.mechanical.gravity!=self.person.gravity:raise ValueError('One shared gravity field')
+        if self.cable_environment is not None and (not isinstance(self.cable_environment,e.Environment) or self.cable_environment.mechanical!=self.mechanical):raise ValueError('Cable environment must own the same mechanical model')
         if not isinstance(self.straps,tuple) or any(not isinstance(s,Strap) or s.segment>=len(self.person.segments) for s in self.straps):raise ValueError('Valid explicit strap collection')
         if not isinstance(self.contacts,tuple) or any(not isinstance(s,contact.Contact) or s.segment>=len(self.person.segments) for s in self.contacts):raise ValueError('Valid explicit contact collection')
         shapes={}
@@ -95,6 +97,8 @@ def straps(m,q,v):
 
 def environment(m,q,v):
     n=m.mechanical.size;force,heat,u,loads=straps(m,q,v);rows=[];routes=[]
+    if m.cable_environment is not None:
+        extra,dissipated,stored=m.cable_environment.evaluate(q[:n],v[:n]);force[:n]+=extra;heat+=dissipated;u+=stored
     for item in m.contacts:
         row=contact.evaluate(m.person,np.asarray(q[n:]),np.asarray(v[n:]),item);force[n:]+=row['force'];heat+=row['heat'];u+=row['potential'];rows.append(row)
     for strap in m.routed_straps:
