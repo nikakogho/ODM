@@ -13,7 +13,7 @@ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a
 if a.output.exists():p.error('Refusing overwrite')
 a.output.mkdir(parents=True);manifest=sources();started=time.perf_counter()
 names=['experiments.'+path.stem for path in sorted(Path('experiments').glob('test_variational_*.py'))]
-names+=['scripts.test_variational_restart','scripts.test_variational_dissipation']
+names+=['scripts.test_variational_restart','scripts.test_variational_dissipation','scripts.test_rotating_resume']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
