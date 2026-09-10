@@ -5,6 +5,17 @@ from scripts import adaptive_trial as a
 
 
 class AdaptiveTests(unittest.TestCase):
+    def test_finite_acceleration_jump_resolves_without_relaxing_error(self):
+        crossing=1.23456789e-5;acceleration=10000.;duration=.0001
+        def advance(state,dt):
+            time,velocity=state
+            values=[acceleration if time+offset>=crossing else 0. for offset in (0.,dt/2,dt/2,dt)]
+            return np.array((time+dt,velocity+dt*(values[0]+2*values[1]+2*values[2]+values[3])/6))
+        with self.assertRaises(RuntimeError):a.step(advance,np.zeros(2),duration,lambda x:x,tolerances=a.Tolerances(minimum_step=1e-10,maximum_depth=16))
+        end,statistics=a.step(advance,np.zeros(2),duration,lambda x:x)
+        self.assertLess(abs(end[1]-acceleration*(duration-crossing)),3e-8)
+        self.assertLessEqual(statistics['largest_accepted_error'],1.);self.assertLess(statistics['calls'],512)
+
     def test_capture_and_miss_are_different_topologies_even_at_identical_coordinates(self):
         from experiments.test_variational_capture import CaptureTests
         _,_,_,state=CaptureTests().fixture()

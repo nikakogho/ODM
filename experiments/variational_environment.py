@@ -6,7 +6,7 @@ the same virtual-work mapping. This is not a latch/contact model.
 from dataclasses import dataclass
 import numpy as np
 from . import variational_winding as w
-from scripts import variational_dissipation as dissipation,cable_bending as bending
+from scripts import variational_dissipation as dissipation,cable_bending as bending,cable_self_contact as self_contact
 
 
 @dataclass(frozen=True)
@@ -79,10 +79,12 @@ class Environment:
     springs: tuple = ()
     dissipation: dissipation.Parameters = dissipation.Parameters(air_density=0.)
     bending: bending.Parameters = bending.Parameters()
+    self_contact: self_contact.Parameters = self_contact.Parameters()
 
     def __post_init__(self):
         if not isinstance(self.springs,tuple) or not all(isinstance(s,Spring) for s in self.springs):raise ValueError('Explicit spring collection')
         if not isinstance(self.dissipation,dissipation.Parameters) or not isinstance(self.bending,bending.Parameters):raise ValueError('Explicit constitutive parameter types')
+        if not isinstance(self.self_contact,self_contact.Parameters):raise ValueError('Explicit self-contact parameters')
 
     def evaluate(self,q,v):
         force=np.zeros(self.mechanical.size);heat=0.;potential=0.
@@ -90,10 +92,11 @@ class Environment:
             f,h,u=spring.evaluate(self.mechanical,q,v);force+=f;heat+=h;potential+=u
         extra,air,strain=dissipation.evaluate(self.mechanical,q,v,self.dissipation);force+=extra;heat+=air+strain
         extra,stored=bending.evaluate(self.mechanical,q,self.bending);force+=extra;potential+=stored
+        extra,stored,_=self_contact.evaluate(self.mechanical,q,self.self_contact);force+=extra;potential+=stored
         return force,heat,potential
 
     def __call__(self,q,v):
         force,heat,_=self.evaluate(q,v);return force,heat
 
     def potential(self,q):
-        return sum(s.evaluate(self.mechanical,q,np.zeros(self.mechanical.size))[2] for s in self.springs)+bending.evaluate(self.mechanical,q,self.bending)[1]
+        return sum(s.evaluate(self.mechanical,q,np.zeros(self.mechanical.size))[2] for s in self.springs)+bending.evaluate(self.mechanical,q,self.bending)[1]+self_contact.evaluate(self.mechanical,q,self.self_contact)[1]

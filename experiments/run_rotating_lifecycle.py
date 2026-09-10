@@ -12,7 +12,7 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 
 def sources():
-    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py'),Path('scripts/variational_dissipation.py'),Path('scripts/cable_bending.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    paths=list(Path('experiments').glob('*.py'))+[Path('work/material_runtime/controller.py'),Path('scripts/adaptive_trial.py'),Path('scripts/variational_dissipation.py'),Path('scripts/cable_bending.py'),Path('scripts/cable_self_contact.py'),Path('work/r11_self_contact.py')]+list(Path('simulation/src/odm_sim').rglob('*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 

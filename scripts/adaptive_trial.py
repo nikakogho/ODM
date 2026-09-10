@@ -7,8 +7,8 @@ import numpy as np
 class Tolerances:
     absolute: float = 1e-8
     relative: float = 1e-8
-    minimum_step: float = 1e-10
-    maximum_depth: int = 16
+    minimum_step: float = 1e-14
+    maximum_depth: int = 32
     maximum_calls: int = 512
 
     def __post_init__(self):

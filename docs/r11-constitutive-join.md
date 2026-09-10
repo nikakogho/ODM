@@ -31,6 +31,14 @@ A bounded diagnostic tests a smaller refinement floor and greater depth while
 retaining the identical physical law, absolute/relative error limits and
 maximum call budget. Its outcome must be reported separately before promotion.
 
+That one-interval diagnostic succeeds with 98 calls, versus the existing cap
+of 512. It uses depth 32 and a 1e-14 s minimum refinement interval; the 1e-8
+absolute/relative error tolerances are unchanged. These subdivision-budget
+settings are now the default, backed by an independent finite acceleration-
+jump test against its exact integral. This is a numerical budget repair, not
+a smoother replacement law. Full sensitivity cases are rerun from initial
+states under the new source manifest; the earlier failures remain retained.
+
 ## Conservative self-contact adapter
 
 `scripts/cable_self_contact.py` maps the existing finite-thickness contact
@@ -41,3 +49,10 @@ yet enabled in the lifecycle. Contact damping/tangential friction are not
 claimed, and the inherited nearest-feature, local-exclusion and exact-overlap
 limitations remain. The old material-velocity transport correction must not
 be copied into the new mesh-coordinate state and counted twice.
+
+The conservative self-contact adapter is now also available in the environment
+and receiver path, with short active-contact energy/momentum/refinement and
+restart tests. Schema v3 records its enable flag, stiffness and quadrature.
+The source-frozen regression passes 141 tests in 72.49 seconds
+(`work/r11-contact-joined-regression-v1`). This does not remove the contact
+model's stated limitations or establish a full spatially converged lifecycle.
