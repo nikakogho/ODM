@@ -129,3 +129,23 @@ not permission to change damping or widen an acceptance threshold. Before
 promotion, require 2 mm endpoint/paid-length, 2 N peak-tension and 0.01 m/s
 endpoint/payout-speed refinement gates, with numerical energy discrepancy
 below 0.01 J; retain failures and refine until those gates are genuinely met.
+
+## Compiled-backend failure retained
+
+The first compiled attempt passes 36 seeded instantaneous derivative/energy/
+momentum/mobility comparisons, short bidirectional trajectories and inventory/
+collapse guards. But its full 0.6 s 16/32-cell trajectories fail the declared
+1e-6 complete-state / 1e-5 N peak comparison gate. Maximum full-state differences
+are 0.280 and 0.331, concentrated in internal rope velocities, despite peak
+tension differences below 3e-10 N. It is **not enabled or accepted**.
+
+At 16 cells, endpoint-speed difference is about 0.00624 m/s and paid-speed
+difference about 0.000424 m/s; at 32 cells they are about 0.000376 and
+0.00335 m/s. Those smaller output differences do not erase the failed full-state
+gate. Evaluation of the compiled derivative at the actual retained final
+reference states differs by less than 8e-10 in any component. Arithmetic-order
+sensitivity in this zero-viscosity tension-only case is a hypothesis, not
+yet an established explanation. The next diagnostic compares on a shared
+timestep sequence and includes an independently perturbed reference run.
+Reference execution remains available; no damping parameter or tolerance is
+being changed to force backend acceptance.
