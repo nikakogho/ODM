@@ -1,0 +1,76 @@
+# Runtime contracts and failed capture refinement
+
+## Negative result that changes the next step
+
+The 32-cell air-on capture-arrest run
+`work/r17-air-capture-32-v1/failure.json` fails the unchanged half-diameter
+contact domain at **0.271690804 s**, after capture at **0.239907488 s**.
+Deployed length was about 3.377 m at the last saved frame, although the
+receiver plane is only 3 m from the carrier's initial origin. Post-capture
+drum arrest does not yet provide a mesh-robust transfer. The earlier coarse
+short results cannot qualify it.
+
+The 16-cell, 8 s air-on attempt hit the existing ten-minute computation cap;
+its partial state and frames are retained in
+`work/r17-air-capture-long-v2/failure.json`. It has no completion/pass claim.
+The original midpoint-air attempt was separately aborted for a demonstrated
+zero-drag alternating-node mode. These are three different failure reasons.
+
+The timed-out run reached 6.309079 s after 586,000 steps. Its last saved
+hook-end tension was 98.803 N and payout speed -0.000516 m/s; cumulative air
+heat was 0.522 J. These partial observations do not override the failed mesh
+check or establish sustained hold.
+
+## Next bounded design candidate
+
+An optional pre-contact governor sets a payout-speed ceiling from remaining
+travel: sqrt(terminal_speed^2 + 2 * deceleration * remaining_distance).
+Excess payout speed requests a bounded independent drum brake torque. The
+clutch remains open during flight. The initial candidate uses 0.5 m/s terminal
+speed, 30 m/s2 deceleration, 200 N per m/s speed gain and a 10 Nm brake cap.
+It does not impose projectile velocity or teleport the cable.
+
+These are provisional controller settings. Remaining distance is an explicit
+observation, not guaranteed sensing capability. The runner accepts a distance
+error for robustness checks. Timing, unknown target position and imperfect
+capture must ultimately be included. A successful ideal-distance case would
+not qualify that sensing architecture or close R23.
+
+## Restart and parameter contract
+
+`work/material_runtime/contract.py` serializes every field of the environment,
+material/drive model and controller, plus the complete mechanical/electrical
+state, all heat/work ledgers, capture point/time, miss latch, brake release,
+quiet timer and hold latch. Unknown or missing fields are rejected rather than
+filled by defaults. The JSON envelope binds source and content hashes.
+Hashes guard accidental mismatch, not adversarial authentication.
+
+Provenance is currently a required whole-fixture declaration. This is **not**
+yet R30's per-input units, uncertainty and measured/published provenance audit.
+The model is still a translating supported fixture, not a harness/body model.
+
+Tests cover exact physical continuation, missing dimensions, source/content
+changes, invalid capture metadata, duplicate/nonfinite JSON, and a nonempty
+source inventory. An initially incorrect source-root calculation was found
+before checkpointing and fixed; the self-inventory assertion now prevents an
+empty manifest from silently passing.
+
+The source-frozen combined experimental suite passes **76/76 tests**, zero
+failures/errors/skips, in `work/r14-runtime-contract-tests-v1`. This is enabling
+component evidence, separate from the 1,408-test production regression and
+from the still-unpassed continuous scenario gates.
+
+The extracted controller also fixes capture-at-time-zero handling. Its quiet
+test now uses the full hook velocity norm and cannot accrue a quiet timer
+while still arresting the launch drum. These are stricter/clearer semantics,
+not relaxed acceptance. The plotting frame now takes node positions, tension,
+payout and scalar coordinates from the same post-step state. Applied commands
+are explicitly the commands for the just-completed step.
+
+## Still open
+
+Pre-contact governor results, time/mesh and distance-error checks; general
+spatial gravity/target geometry; finite receiver/keeper and mount behavior;
+rotating/articulated body and harness coupling; complete useful duty and
+fault campaigns. Software work remains; missing real measurements are not
+being presented as the reason to stop implementation.
