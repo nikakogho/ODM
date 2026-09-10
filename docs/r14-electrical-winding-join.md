@@ -99,3 +99,14 @@ the run (1,432.7 s wall time including discovery/reporting). This includes
 the ten new common-stage/driver tests and all previous repository tests.
 Unpromoted experiments under `work/` are deliberately not represented as
 part of that regression or as enabled runtime physics.
+
+### Reusable port extraction
+
+After the sealed checkpoint, the same driver RHS was exposed as
+`electrical_port` for the closed-material join. The 15 s isolation/clutch-open
+case was run side by side against the actual `1ad7644` implementation:
+151 sampled complete-state comparisons (including the final state) agree
+exactly across 150,000 steps. Eleven focused port/transfer tests pass,
+including malformed reusable-port state rejection. Evidence is
+`work/r14-port-extraction-v1.json` and its executable verification script.
+This focused extraction check is not presented as a new full regression.

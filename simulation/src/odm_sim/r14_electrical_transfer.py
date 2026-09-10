@@ -66,16 +66,25 @@ def accounted(m,s):
             +.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.electrical[5:12]))
 
 
-def step(m,s,*,duty_override=None):
-    validate(m,s);p=m.transfer;g=m.gear;c=g.circuit
+def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None):
+    """Stage force/RHS callback with step-frozen switching, reusable by joins.
+
+    Caller owns a common-stage integrator and must obey the model timestep
+    bound. Returned force is on the gear output, not automatically on a drum.
+    """
+    g=m.gear;c=g.circuit
+    if type(isolated) is not bool or type(bms_open) is not bool:raise ValueError('Boolean electrical switches required')
+    if not isinstance(electrical,tuple) or len(electrical)!=13:raise ValueError('Complete electrical state required')
+    for n,value in enumerate(electrical):finite(value,'electrical port state',nonnegative=5<=n<12)
+    if not c.empty_voltage<=electrical[4]<=c.full_voltage or not 0<electrical[3]<c.maximum_bus_voltage:
+        raise ValueError('Physical voltage domain exceeded')
     if duty_override is not None:
         finite(duty_override,'duty')
         if not -1<=duty_override<=1: raise ValueError('Duty outside inverter range')
-    isolated=s.mechanical.tick*p.dt>=p.drive_off_time
-    ib=(s.electrical[4]-s.electrical[3])/c.battery_resistance if not isolated and not s.bms_open else 0.
-    opened=s.bms_open or ib>c.discharge_limit or ib < -c.charge_limit
+    ib=(electrical[4]-electrical[3])/c.battery_resistance if not isolated and not bms_open else 0.
+    opened=bms_open or ib>c.discharge_limit or ib < -c.charge_limit
     connected=not isolated and not opened
-    dump=s.electrical[3]>=c.dump_voltage
+    dump=electrical[3]>=c.dump_voltage
 
     def port(e,speed,radius,request):
         i,wm,delta,v,ocv=e[:5]
@@ -95,6 +104,14 @@ def step(m,s,*,duty_override=None):
                g.mesh_damping*rate*rate,g.output_viscous*wo*wo)
         housing=-c.kt*i+c.viscous*wm+g.output_viscous*wo+torque*(1/g.ratio-1)
         return (torque-g.output_viscous*wo)/radius,(di,dw,rate,dv,-ib/c.chemical_capacity)+heats+(housing,)
+
+    return port,opened
+
+
+def step(m,s,*,duty_override=None):
+    validate(m,s);p=m.transfer
+    port,opened=electrical_port(m,s.electrical,isolated=s.mechanical.tick*p.dt>=p.drive_off_time,
+                               bms_open=s.bms_open,duty_override=duty_override)
 
     a,e=t.driven_step(p,s.mechanical,s.electrical,port)
     result=State(a,e,opened,s.maximum_energy_residual)

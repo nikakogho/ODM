@@ -63,5 +63,11 @@ class ElectricalTransferTests(unittest.TestCase):
         with self.assertRaises(ValueError):replace(m,current_gain=100.)
         with self.assertRaises(ValueError):j.step(m,replace(s,bms_open=1))
 
+    def test_reusable_port_rejects_incomplete_or_invalid_initial_states(self):
+        m=self.model();e=j.initial(m).electrical
+        for state,isolated,opened in (((),False,False),(e,1,False),(e,False,1),
+                                      ((0.,)*13,False,False),((float('nan'),)+e[1:],False,False)):
+            with self.assertRaises(ValueError):j.electrical_port(m,state,isolated=isolated,bms_open=opened)
+
 
 if __name__=='__main__':unittest.main()
