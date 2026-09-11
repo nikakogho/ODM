@@ -34,6 +34,7 @@ def sources():
     paths+=list(Path('scripts').glob('*implicit_supported*.py'))+list(Path('scripts').glob('*flux_increment*.py'))
     paths+=list(Path('scripts').glob('*passive_rate_quadrature*.py'))
     paths+=list(Path('scripts').glob('*supported_linear_oracle*.py'))
+    paths+=list(Path('scripts').glob('*flux_interval*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -92,6 +93,7 @@ names+=['scripts.test_supported_flux_reference']
 names+=['scripts.test_flux_increment_law']
 names+=['scripts.test_passive_rate_quadrature','scripts.test_implicit_supported']
 names+=['scripts.test_supported_linear_oracle']
+names+=['scripts.test_flux_interval_candidate','scripts.test_flux_interval_checkpoint']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

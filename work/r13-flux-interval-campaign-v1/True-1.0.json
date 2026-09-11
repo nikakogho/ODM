@@ -1,0 +1,268 @@
+{
+  "scale": 1.0,
+  "drop": true,
+  "isolate": true,
+  "checkpoint": {
+    "payload": {
+      "schema": "flux-fixed-mode-implicit-v1",
+      "hybrid": {
+        "payload": {
+          "schema": "flux-hybrid-checkpoint-v1",
+          "model": {
+            "mechanical": {
+              "material": {
+                "ea": 2500000.0,
+                "density": 0.015
+              },
+              "cells": 4,
+              "total_length": 25.0,
+              "dry_mass": 160.0,
+              "hook_mass": 0.45,
+              "radius": 0.05,
+              "dry_inertia": 0.001,
+              "winding": {
+                "line_diameter": 0.005,
+                "drum_width": 0.08,
+                "packing": 0.8,
+                "flange_radius": 0.1
+              },
+              "gravity": [
+                0.0,
+                -9.81,
+                0.0
+              ]
+            },
+            "gear": {
+              "circuit": {
+                "inductance": 0.001,
+                "motor_resistance": 0.15,
+                "esc_resistance": 0.01,
+                "inertia": 0.002,
+                "viscous": 0.0001,
+                "bus_capacity": 0.01,
+                "battery_capacity_ah": 9.0,
+                "empty_voltage": 42.0,
+                "full_voltage": 58.8,
+                "battery_resistance": 0.1,
+                "discharge_limit": 90.0,
+                "charge_limit": 9.0,
+                "dump_resistance": 2.0,
+                "dump_voltage": 59.0,
+                "maximum_bus_voltage": 80.0,
+                "snubber_resistance": 2.0
+              },
+              "ratio": 16.0,
+              "output_inertia": 0.01,
+              "mesh_stiffness": 100.0,
+              "mesh_damping": 0.1,
+              "output_viscous": 0.0001
+            },
+            "environment": {
+              "anchor": [
+                0.0,
+                1.0164062145699997,
+                0.0
+              ],
+              "stiffness": 100000.0,
+              "damping": 100.0
+            }
+          },
+          "state": {
+            "physical": [
+              0.0,
+              -1.361908542166343e-07,
+              0.0,
+              0.0,
+              -0.0004410629024629057,
+              0.0,
+              1.0000970805466909,
+              0.13770591760319106,
+              0.0,
+              1.0006729484916022,
+              0.0,
+              0.0,
+              0.14069815323757592,
+              0.0,
+              0.0,
+              1.0005756815485238,
+              0.0,
+              0.0,
+              1.000575796874826,
+              0.0,
+              0.0,
+              1.0005760058940878,
+              0.0,
+              0.0,
+              1.0005763085721529,
+              0.0,
+              0.0,
+              0.13733148409443058,
+              0.0,
+              0.0,
+              0.1375840509253357,
+              0.0,
+              0.0,
+              0.1378240656760526,
+              0.0,
+              0.0,
+              0.13804492908282223,
+              0.0,
+              0.5342005796929645,
+              0.1454622768583133,
+              0.00015038035183893606,
+              9.373490268907384e-06,
+              49.98262527956287,
+              49.99999996713914,
+              0.00184288821084215,
+              7.399330849202497e-05,
+              6.815393334519965e-07,
+              0.0,
+              0.009773158416309357,
+              6.5204255848040385e-09,
+              7.309241925072096e-16,
+              0.0,
+              0.13948951552921682,
+              0.2092274702520126,
+              0.0003808976830008638
+            ],
+            "time": 0.002,
+            "modes": [
+              2,
+              1
+            ],
+            "numerical_defect": 8.985720494645417e-05,
+            "projection_work": 0.0,
+            "events": [
+              {
+                "after": [
+                  2,
+                  1
+                ],
+                "before": [
+                  2,
+                  0
+                ],
+                "kind": "interval_reselection",
+                "time": 0.001
+              }
+            ]
+          },
+          "energy_reference": 709744.2171884106,
+          "schedule": [
+            {
+              "brake_capacity": 150.0,
+              "clutch_capacity": 0.0,
+              "connected": true,
+              "dump": false,
+              "duty": 0.1,
+              "isolated": false,
+              "time": 0.0
+            },
+            {
+              "brake_capacity": 100.0,
+              "clutch_capacity": 0.0,
+              "connected": false,
+              "dump": false,
+              "duty": 0.0,
+              "isolated": true,
+              "time": 0.001
+            }
+          ],
+          "sources": {
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_drive_checkpoint.py": "f1b2c4fb210ee58c40f438a7e76a428cf088ee2c78b522f251926c79b5452e5a",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\ale_reel_drive.py": "96a65c4056f76764d03d186a8bb41da9ad56c845a6a1145683acfa134b9e082a",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\ale_flux_reel.py": "f71da647749a442d8efb7b28bbb28fc7bc254f719cc7029f81d5c9e759a09595",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\spatial_material_flux.py": "41bb278e6ab7e2effca37c9c87031c5388aa8f772d7585cf55d1f045104a5cd6",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_storage_geometry.py": "826b9317c23cd45023cb1f474b6435f6e1323ca23c9e3e2e4a7a3a26698d53b1",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\variational_restart.py": "a484e0e08d3368d62b13cc608e4222273313cf81c145204957337e71f97c93e7",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_anchor_environment.py": "b6c815ceac7141a8a3e4763c71acab9e3ea50c4072e475cb37e04a5e1621189c",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_hybrid_checkpoint.py": "ef1747c64d62bf439e7a6dfca095a351feba209e0204e47dd566f18bcfcf154a",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_split_hybrid.py": "a8748b6123669d21b963e5ef01c8b6bc824f18dc8ebd8824435c6254a7012ad5",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_split_drive.py": "691504680698b0abd80b1066dbed1c9b3771c20c62cea61821dc2a0afc5c2180",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\reduced_coulomb.py": "3171f255f6ad043602217e7868f3888849225defe09d61d909a7070244804550",
+            "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab"
+          },
+          "runtime": {
+            "python": "3.14.6",
+            "numpy": "2.5.2",
+            "scipy": "1.18.0",
+            "numba": "0.67.0"
+          },
+          "scope": "Provisional translating ALE reel with independent clutch/brake; no empirical validity"
+        },
+        "sha256": "74af21b54e605728a2379d1bf5a5b72dacbc99c37aca179e88930ef79b8b221f"
+      },
+      "numerics": {
+        "method": "Radau",
+        "tolerance": 1e-08
+      },
+      "sources": {
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_drive_checkpoint.py": "f1b2c4fb210ee58c40f438a7e76a428cf088ee2c78b522f251926c79b5452e5a",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\ale_reel_drive.py": "96a65c4056f76764d03d186a8bb41da9ad56c845a6a1145683acfa134b9e082a",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\ale_flux_reel.py": "f71da647749a442d8efb7b28bbb28fc7bc254f719cc7029f81d5c9e759a09595",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\spatial_material_flux.py": "41bb278e6ab7e2effca37c9c87031c5388aa8f772d7585cf55d1f045104a5cd6",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_storage_geometry.py": "826b9317c23cd45023cb1f474b6435f6e1323ca23c9e3e2e4a7a3a26698d53b1",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\variational_restart.py": "a484e0e08d3368d62b13cc608e4222273313cf81c145204957337e71f97c93e7",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_anchor_environment.py": "b6c815ceac7141a8a3e4763c71acab9e3ea50c4072e475cb37e04a5e1621189c",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_hybrid_checkpoint.py": "ef1747c64d62bf439e7a6dfca095a351feba209e0204e47dd566f18bcfcf154a",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_split_hybrid.py": "a8748b6123669d21b963e5ef01c8b6bc824f18dc8ebd8824435c6254a7012ad5",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_split_drive.py": "691504680698b0abd80b1066dbed1c9b3771c20c62cea61821dc2a0afc5c2180",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\reduced_coulomb.py": "3171f255f6ad043602217e7868f3888849225defe09d61d909a7070244804550",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_interval_checkpoint.py": "2e8606ee129c4791ae91117c49d7efa5818d5264561e5536d8868183793a0ddc",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_interval_candidate.py": "f3b08de8e7758860ca2df95ad78a95bba293ed7a613ee2579190c8b0ab4b387f",
+        "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\passive_rate_quadrature.py": "29f86f150ff01cc7b02ff7c37c67bdd903135d2890b938b8fce310b60c19b502"
+      }
+    },
+    "sha256": "980ac63ab87e9113c98e6f6ca4e4491be796b091a83bb0782ae12d07c7d1fd5a"
+  },
+  "trace": [
+    {
+      "time": 0.0005,
+      "current": 2.4022926877578596,
+      "payout": 0.0,
+      "modes": [
+        2,
+        0
+      ],
+      "energy_error": 2.3283064365386963e-10
+    },
+    {
+      "time": 0.001,
+      "current": 4.618108499616747,
+      "payout": 0.0,
+      "modes": [
+        2,
+        0
+      ],
+      "energy_error": 1.1641532182693481e-10
+    },
+    {
+      "time": 0.0015,
+      "current": 1.5737824949134125,
+      "payout": 3.157769458739246e-05,
+      "modes": [
+        2,
+        1
+      ],
+      "energy_error": 0.0
+    },
+    {
+      "time": 0.002,
+      "current": 0.5342005796929645,
+      "payout": 9.70805466908864e-05,
+      "modes": [
+        2,
+        1
+      ],
+      "energy_error": 1.1641532182693481e-10
+    }
+  ],
+  "max_interval_energy_error": 2.3283064365386963e-10
+}
