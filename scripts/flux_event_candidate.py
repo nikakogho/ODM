@@ -32,10 +32,10 @@ def advance(model,state,duration,*,event_tolerance=1e-12,**settings):
             rollback=min(lo,max(16*event_tolerance,min(remaining*1e-4,limit/4)));bridge_start=lo-rollback
             good=state if bridge_start==0 else implicit.advance(model,state,bridge_start,**settings)[0]
             bridge=min(end-good.time,hi-bridge_start+8*event_tolerance)
-            commands={k:v for k,v in settings.items() if k in ('duty','connected','isolated','dump')};capacity=settings.get('brake_capacity',150.);old_modes=good.modes or implicit.h.drive.evaluate(model,good.physical,caps=(0.,capacity),**commands)[1]['modes']
-            try:next_state=implicit.h.step(model,good,bridge,caps=(0.,capacity),event_tolerance=event_tolerance/4,**commands)
+            commands={k:v for k,v in settings.items() if k in ('duty','connected','isolated','dump')};capacity=settings.get('brake_capacity',150.);caps=(settings.get('clutch_capacity',0.),capacity);old_modes=good.modes or implicit.h.drive.evaluate(model,good.physical,caps=caps,**commands)[1]['modes']
+            try:next_state=implicit.h.step(model,good,bridge,caps=caps,event_tolerance=event_tolerance/4,**commands)
             except ValueError as error:
-                required=implicit.h.drive.evaluate(model,good.physical,caps=(0.,capacity),selected=(2,0),event_probe=True,**commands)[1]['port_forces'][1]
+                required=implicit.h.drive.evaluate(model,good.physical,caps=caps,selected=old_modes,event_probe=True,**commands)[1]['port_forces']
                 raise ValueError(f'Bridge rejected: start={good.time}, dt={bridge}, modes={good.modes}, u={good.physical[7]}, static reaction={required}') from error
             if next_state.modes==old_modes:raise RuntimeError('Explicit event bridge did not resolve a mode change')
             bridges.append(dict(start=good.time,end=next_state.time,before=old_modes,after=next_state.modes));state=next_state

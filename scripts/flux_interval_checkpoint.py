@@ -23,7 +23,6 @@ def unpack(text):
     n=p['numerics']
     if not isinstance(n,dict) or set(n)!={'method','tolerance'} or n['method'] not in ('Radau','BDF') or type(n['tolerance']) not in (int,float) or not 1e-12<=n['tolerance']<=1e-3:raise ValueError('Explicit bounded numerical controls')
     model,state,energy,commands=base.unpack(base.base.contract.canonical(p['hybrid']))
-    if any(row['clutch_capacity']!=0 for row in commands):raise ValueError('This interval adapter supports disconnected clutch only')
     return model,state,energy,commands,n
 
 
@@ -32,6 +31,6 @@ def advance(text,duration):
     if type(duration) not in (int,float) or not math.isfinite(duration) or duration<=0:raise ValueError('Finite positive continuation interval')
     boundary=min((row['time'] for row in commands if row['time']>state.time),default=math.inf)
     if state.time+duration>boundary:raise ValueError('Stop exactly at command boundary')
-    current=next(row for row in reversed(commands) if row['time']<=state.time);settings={k:v for k,v in current.items() if k not in ('time','clutch_capacity')}
+    current=next(row for row in reversed(commands) if row['time']<=state.time);settings={k:v for k,v in current.items() if k!='time'}
     result,report=solver.advance(model,state,duration,**settings,**numerics)
     return pack(model,result,energy,commands,**numerics),report
