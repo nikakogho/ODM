@@ -4,6 +4,15 @@ from scripts import compare_implicit_lifecycle as comparison
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_tolerance_refinement_only_changes_tolerance(self):
+        a,b=self.pair();b['outer_dt']=a['outer_dt'];b['tolerance']=1e-11
+        self.assertTrue(comparison.compare(a,b,'tolerance-refinement')['passed'])
+        for key,value in (('tolerance',1e-9),('tolerance',0.),('tolerance',float('nan')),('outer_dt',5e-5),('method','unknown')):
+            changed=copy.deepcopy(b);changed[key]=value
+            with self.assertRaises(ValueError):comparison.compare(a,changed,'tolerance-refinement')
+        b['final_state']['hybrid']['drive']['v'][0]=.1
+        self.assertFalse(comparison.compare(a,b,'tolerance-refinement')['passed'])
+
     def pair(self):
         m=comparison.w.Model();q,v=comparison.w.initial(m);sources={k:'hash' for k in ('experiments/variational_winding.py','experiments/variational_compiled.py','experiments/variational_electrical.py','experiments/variational_hybrid.py','work/material_runtime/controller.py')}
         row=dict(completed_horizon=True,source_unchanged=True,model={'mechanical':asdict(m)},environment={},receiver={},controller_parameters={},controller_period=.001,energy_reference=0.,source_manifest=sources,method='Radau-candidate',tolerance=1e-9,outer_dt=1e-4,events=[],max_energy_error=0.,final_state={'hybrid':{'drive':dict(q=q.tolist(),v=v.tolist(),circuit=[0.]*10,time=.02)}})

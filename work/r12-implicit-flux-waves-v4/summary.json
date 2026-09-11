@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "checks": {
+    "tolerance": true,
+    "momentum": true,
+    "energy": true,
+    "refinement": true,
+    "sources": true
+  },
+  "rows": [
+    {
+      "cells": 32,
+      "tolerance": 1e-08,
+      "elapsed_s": 0.055772899999283254,
+      "rhs_calls": 203,
+      "accepted_intervals": 27,
+      "numerical_energy_defect": 2.3553127448394662e-08,
+      "maximum_saved_energy_increase": -1.0513190318306442e-10,
+      "momentum_residual": 3.04931861011548e-22,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system."
+    },
+    {
+      "cells": 32,
+      "tolerance": 1e-10,
+      "elapsed_s": 0.11559880001004785,
+      "rhs_calls": 616,
+      "accepted_intervals": 85,
+      "numerical_energy_defect": 2.3553127448394662e-08,
+      "maximum_saved_energy_increase": -5.4654947234666906e-11,
+      "momentum_residual": 6.098637220230962e-22,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system.",
+      "tolerance_error": {
+        "gradient": 2.637779182362507e-10,
+        "velocity": 2.6377783366946154e-10
+      },
+      "continuum_gradient_error": 0.7818310570315095
+    },
+    {
+      "cells": 128,
+      "tolerance": 1e-08,
+      "elapsed_s": 0.11828269995748997,
+      "rhs_calls": 168,
+      "accepted_intervals": 22,
+      "numerical_energy_defect": 1.3342315696718288e-08,
+      "maximum_saved_energy_increase": -3.452953478699783e-10,
+      "momentum_residual": 4.269046054161674e-21,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system."
+    },
+    {
+      "cells": 128,
+      "tolerance": 1e-10,
+      "elapsed_s": 0.1903541999636218,
+      "rhs_calls": 518,
+      "accepted_intervals": 71,
+      "numerical_energy_defect": 1.3342315696718288e-08,
+      "maximum_saved_energy_increase": -2.6773250283440575e-11,
+      "momentum_residual": 1.0672615135404184e-21,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system.",
+      "tolerance_error": {
+        "gradient": 1.1102230246251565e-09,
+        "velocity": 7.33029881206844e-09
+      },
+      "continuum_gradient_error": 0.3210462073314222
+    },
+    {
+      "cells": 512,
+      "tolerance": 1e-08,
+      "elapsed_s": 0.39366039994638413,
+      "rhs_calls": 168,
+      "accepted_intervals": 22,
+      "numerical_energy_defect": 4.358952310212771e-09,
+      "maximum_saved_energy_increase": -7.773337529215496e-11,
+      "momentum_residual": 2.0455845676191353e-21,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system."
+    },
+    {
+      "cells": 512,
+      "tolerance": 1e-10,
+      "elapsed_s": 0.5655341000529006,
+      "rhs_calls": 504,
+      "accepted_intervals": 69,
+      "numerical_energy_defect": 4.359293370725936e-09,
+      "maximum_saved_energy_increase": -2.62332378042629e-11,
+      "momentum_residual": 5.069492189316987e-21,
+      "scope": "Periodic candidate only. Spatial numerical diffusion remains; no moving outlet or full system.",
+      "tolerance_error": {
+        "gradient": 3.9968028886505635e-09,
+        "velocity": 2.077649834113932e-08
+      },
+      "continuum_gradient_error": 0.0923169681648886
+    }
+  ],
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\benchmark_implicit_flux.py": "5bb5129a05c7454efce49c7fe5f63a974ca4be39b4f63adb2a7f90dbca3cc56e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\implicit_flux_trial.py": "c5c5b1236338572c60ef6f28c1c60c4c125a0c948eb751b54f1ba980730f0fa4",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\spatial_material_flux.py": "993816eda74f5932ff99eb7f2272808194e237a02ef404b06df0e1e108f78ef4"
+  },
+  "scope": "Sparse implicit periodic transverse quarter-wave candidate only; spatial diffusion persists. No moving outlet/body or full-duty runtime claim."
+}

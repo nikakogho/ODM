@@ -29,8 +29,21 @@ The current observation affects quiet/hold logic, not the pre-capture command.
 
 `work/r24-aligned-traction-v1/run` completed 1 s in 453.94 s wall time, with
 33,720 accepted outer steps and maximum accounted-energy error 2.7474e-8 J.
-It released arrest at 0.615 s and **did not reach hold**. A four-second run is
-underway. Low numerical energy error is not evidence of successful control.
+It released arrest at 0.615 s and **did not reach hold** within that horizon.
+The subsequent four-second baseline and half-step runs both reach controller
+hold at 2.917 s. Their complete endpoint comparison passes the unchanged limits:
+q 3.087e-7, v 2.581e-8, circuit 1.538e-8, ledgers 1.137e-7, capture time
+4.264e-10 s, and identical physical topology. Both final sampled-body criteria
+pass (linear <0.05 m/s, angular <0.05 rad/s, dwell >=0.1 s, maximum saved gap
+0.006 s). These are provisional sampled criteria, not human safety limits or
+proof between samples. Evidence: `work/r24-aligned-traction-refinement-v1`
+and `work/r24-aligned-traction-4s-half-v1/body-hold.json`.
+
+The same-geometry elastic-observation run also completes four seconds with an
+exactly equal physical final state and identical hold time. The controller's
+final quiet-since field differs by one 1 ms sample. This isolates the observer
+setting for this case only; it does not establish that the two traction
+definitions are generally equivalent. `work/r24-aligned-observation-ablation-v1`.
 
 ## Remaining checks
 

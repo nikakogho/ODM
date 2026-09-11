@@ -38,3 +38,26 @@ diffused, not physically damped. Momentum and explicit energy-ledger checks
 pass. These are quarter-period microsecond-scale cases, not a full-duty runtime
 benchmark. Sparse implicit integration is being evaluated separately; it
 cannot remove spatial diffusion or supply the missing outlet/body closure.
+
+## Sparse implicit candidate and retained failures
+
+The first stiff implicit benchmark exceeded 20,000 RHS evaluations. Replacing
+the numerical Jacobian with an independently checked exact Jacobian still
+failed. Evaluating differences of large common stresses was the next identified
+numerical issue: the repaired implementation evaluates material-gradient
+increments and stress differences algebraically, without subtracting the
+large common tensile preload. It does not change material stiffness, diffusion,
+tolerances or the work budget. A further report-serialization failure is also
+retained in the v3 failure directory.
+
+The v4 campaign now passes all five checks at 32/128/512 cells, with tolerances
+1e-8 and 1e-10. At 512 cells it uses 504 RHS calls and 69 accepted intervals
+in 0.57 s wall time at the tighter tolerance. Normalized tolerance differences
+are at most 2.08e-8. The spatial transverse error is still 9.23%: implicit time
+integration does not cure spatial diffusion. All recorded energy increments
+are nonpositive and momentum residuals are below 6e-21 kg m/s in these cases.
+This remains a periodic quarter-wave check, not a full lifecycle speed claim.
+
+See also [moving material-cut port](r12-moving-material-boundary-port.md): it
+documents the exact mass, momentum and energy boundary rates needed for the
+next storage/body join, without inventing its constitutive boundary condition.

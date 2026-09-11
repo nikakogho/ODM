@@ -23,6 +23,8 @@ def sources():
     paths+=list(Path('scripts').glob('*inspect_saved_shape*.py'))+list(Path('scripts').glob('*transverse_tangent_diagnostic*.py'))
     paths+=list(Path('scripts').glob('*material_transport_oracle*.py'))+list(Path('scripts').glob('*compare_configured_refinement*.py'))+list(Path('scripts').glob('*articulated_dual_campaign*.py'))
     paths+=list(Path('scripts').glob('*spatial_material_flux*.py'))+list(Path('scripts').glob('*supported_articulated_dual*.py'))
+    paths+=list(Path('scripts').glob('*supported_dual_release*.py'))+list(Path('scripts').glob('*assess_observation_ablation*.py'))+list(Path('scripts').glob('*compare_dual_scenario*.py'))+[Path('scripts/run_spatial_flux_waves.py')]
+    paths+=list(Path('scripts').glob('*material_boundary_port*.py'))+[Path('scripts/benchmark_implicit_flux.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -70,6 +72,8 @@ names+=['scripts.test_twin_articulated_restart','scripts.test_twin_articulated_r
 names+=['scripts.test_material_transport_oracle','scripts.test_twin_articulated_inputs','scripts.test_compare_configured_refinement']
 names+=['scripts.test_spatial_material_flux','scripts.test_supported_articulated_dual','scripts.test_assess_articulated_dual_campaign']
 names+=['scripts.test_twin_unequal_lines']
+names+=['scripts.test_compare_dual_scenario','scripts.test_assess_observation_ablation','scripts.test_assess_supported_dual_release','scripts.test_implicit_flux_trial']
+names+=['scripts.test_material_boundary_port']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

@@ -7,7 +7,7 @@ from experiments import variational_winding as w
 
 
 def compare(a,b,kind):
-    if kind not in ('refinement','cross-solver'):raise ValueError('Named comparison kind')
+    if kind not in ('refinement','tolerance-refinement','cross-solver'):raise ValueError('Named comparison kind')
     for row in (a,b):
         if not row['completed_horizon'] or not row['source_unchanged']:raise ValueError('Completed source-frozen runs')
     for key in ('model','environment','receiver','controller_parameters','controller_period','energy_reference'):
@@ -18,6 +18,9 @@ def compare(a,b,kind):
     if not required<=common or any(manifests[0][k]!=manifests[1][k] for k in common):raise ValueError('Shared physics sources differ or are missing')
     if kind=='refinement':
         if manifests[0]!=manifests[1] or a['method']!=b['method'] or a['tolerance']!=b['tolerance'] or b['outer_dt']!=a['outer_dt']/2:raise ValueError('Identical sources/tolerance and halved outer interval required')
+    elif kind=='tolerance-refinement':
+        if manifests[0]!=manifests[1] or a['method']!=b['method'] or a['outer_dt']!=b['outer_dt'] or not 0<b['tolerance']<a['tolerance']<1:
+            raise ValueError('Identical sources/method/outer interval and strictly tighter positive tolerance required')
     else:
         methods=[r.get('method','explicit-adaptive' if r.get('adaptive') else 'unknown') for r in (a,b)]
         allowed={'scripts/adaptive_trial.py','scripts/implicit_drive_trial.py','scripts/implicit_hybrid_candidate.py','scripts/implicit_capture_candidate.py','scripts/run_implicit_lifecycle_candidate.py','scripts/passive_heat_quadrature.py'}
@@ -46,7 +49,7 @@ def compare(a,b,kind):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('coarse',type=Path);p.add_argument('fine',type=Path);p.add_argument('--kind',choices=('refinement','cross-solver'),required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('coarse',type=Path);p.add_argument('fine',type=Path);p.add_argument('--kind',choices=('refinement','tolerance-refinement','cross-solver'),required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Refusing overwrite')
     result=compare(*[json.loads(path.read_text()) for path in (a.coarse,a.fine)],a.kind)
     result['inputs']={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in (a.coarse,a.fine)};result['checker_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()

@@ -19,10 +19,11 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **282 tests**, with
+The latest full experimental regression at this update is **293 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
+The current report is `work/r12-increment-flux-regression-v1/summary.json`.
 
 ## Important results, including failures
 
@@ -33,7 +34,7 @@ and labeled integrated validation.
 | Sixteen-cell implicit versus explicit, through 0.5 s | **Fail**: generalized q 0.01046, rate 0.3799, event 0.272 ms; both show large transverse growth |
 | Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; independent sixteen-cell solver investigation underway |
 | Original geometry, through 4 s | Completes but **no quiet hold**; substantial body rotation remains |
-| Aligned geometry and constitutive observation, through 4 s | Controller hold at 2.917 s and final sampled body-motion criterion passes; timestep and observation ablations underway |
+| Aligned geometry and constitutive observation, through 4 s | Controller hold at 2.917 s; half-step complete-state comparison and final sampled body-motion criterion pass; elastic-observer ablation has identical physical endpoint |
 | Full-weight static reference | 120 kg person + 40 kg carried mass, EA2.5 MN; approximately 88.26 N m brake reaction at provisional 56.09 mm radius |
 | Full-weight short release/hold | 100 N m numerical capacity holds; 10 N m slips; under-capacity half-step check passes over 20 ms |
 | Rigid twin short launch campaign | Capture/miss/weak receiver/isolation, each refined, passes over 40 ms; EA100 N and zero gravity |
@@ -57,7 +58,7 @@ run completes with maximum energy error 9.37e-8 J and controller hold at 2.917 s
 The declared sampled body-motion criterion also passes at the final time.
 The same-geometry elastic-observation ablation has now completed: its final
 physical state is exactly equal, and both observers enter hold at 2.917 s.
-Half-timestep verification remains in progress. This is not general equivalence
+Half-timestep verification also passes. This is not general equivalence
 of the two observation conventions.
 
 The full-weight articulated dual reference also passes a 2 ms release/hold

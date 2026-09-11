@@ -169,3 +169,18 @@ passes a retained stiff periodic-wave refinement campaign. Coarse transverse
 waves remain heavily numerically diffused. A separate sparse implicit trial's
 first stiff benchmark exhausts its RHS budget; that failure is retained and
 the candidate is not promoted. The spatial/outlet integration gate remains open.
+
+## Increment-form flux and four-second refinement checkpoint
+
+The exact-Jacobian-only sparse wave attempt also failed its original RHS budget.
+Algebraic increment/stress-difference evaluation resolves this benchmark's
+cancellation problem; the v4 campaign passes without relaxed limits, with
+remaining spatial diffusion explicitly quantified. The fresh experimental
+regression passes 293 tests with frozen sources in
+`work/r12-increment-flux-regression-v1`.
+
+The aligned four-second complete-state half-step gate and sampled-body hold
+audit both pass; the original geometry and old spatial failures are unchanged.
+The moving material-cut port now has independent flux/covariance tests and
+documents the transported energy that a future storage join must receive.
+It is not itself a complete guide or outlet constitutive model.
