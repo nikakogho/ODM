@@ -79,3 +79,31 @@ with unchanged sources in 70.67 s including startup and maximum energy error
 1.16e-10 J (`work/r25-implicit-initial20ms-v1`). Its half-interval and independent
 explicit comparisons are still pending. Neither this text nor the passing
 focused checks promotes the candidate to the original lifecycle.
+
+The initial 20 ms half-interval and explicit cross-solver checks now pass, with
+maximum rate differences 1.36e-12 and 7.60e-13 respectively. The checker verifies
+physical models, controllers, common physics sources and the explicitly named
+solver difference, and hashes its input reports. Two negative tests reject
+source/model/shape changes and failed numerical gates. Evidence:
+`work/r25-implicit-initial20ms-comparison-v2`.
+
+The next 0.5-second run **fails at about 45.2 ms**, retaining full state and
+unchanged sources, on `Physical heat quadrature unresolved`
+(`work/r25-implicit-capture500ms-v2`). Its maximum energy discrepancy before
+failure is 1.16e-10 J. A fixed quadrature order is insufficient near the
+transition. The next repair is adaptive quadrature, then numerical interval
+refinement if its physical integral disagrees with the implicit state—not
+loosening the heat acceptance criterion.
+
+A sixteen-cell initial 20 ms implicit trial completes in 371.36 s. Repeating
+with `OPENBLAS_NUM_THREADS=1` completes in 153.12 s. These runs were not isolated
+benchmarks, so timings are diagnostic rather than a controlled speed claim.
+The earlier free-port profile did not predict this cost: the implicit solver
+also factors a larger state Jacobian. The raw reports retain both outcomes;
+environment selection is recorded here and in the executed command, not yet
+inside the runner's runtime metadata. No mesh-convergence claim follows.
+
+The fixed-interval implicit solver now has an explicit 20,000-evaluation
+ceiling, with a test that budget exhaustion raises rather than silently
+accepting. The corresponding pre-scenario full suite passes 200 tests
+(`work/r12-implicit-bounded-regression-v3`).

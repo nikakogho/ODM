@@ -9,7 +9,8 @@ def sources():
     for pattern in ('*rotating*.py','*variational*.py','*adaptive*.py','*reduced_coulomb*.py','*twin*.py','*two_drive*.py','*articulated_body*.py','*rotation_charts*.py','*body_winding_join*.py','*body_join_fixture*.py','*body_drive_join*.py','*body_hybrid*.py','*cable_mesh_compare*.py','*cable_bending*.py','*constitutive_environment*.py','*cable_self_contact*.py','*body_surface_contact*.py','*spherical_strap_route*.py','*routed_body_strap*.py','*arrow_mass*.py','*cable_spectrum*.py','*arrow_join*.py','*sparse_winding_mass*.py'):
         paths+=list(Path('scripts').glob(pattern))
     paths+=list(Path('scripts').glob('*body_environment_join*.py'))+list(Path('scripts').glob('*body_capture*.py'))+list(Path('scripts').glob('*articulated_compiled*.py'))+list(Path('scripts').glob('*articulated*campaign*.py'))+list(Path('scripts').glob('*articulated_model_inputs*.py'))
-    paths+=list(Path('scripts').glob('*implicit*trial*.py'))+list(Path('scripts').glob('*viscous_cable_spectrum*.py'))+list(Path('scripts').glob('*implicit* candidate*.py'))+list(Path('scripts').glob('*implicit*candidate*.py'))
+    paths+=list(Path('scripts').glob('*implicit*trial*.py'))+list(Path('scripts').glob('*viscous_cable_spectrum*.py'))+list(Path('scripts').glob('*implicit*candidate*.py'))+list(Path('scripts').glob('*compare_implicit_lifecycle*.py'))
+    paths+=list(Path('scripts').glob('*articulated_scenario_inputs*.py'))+[Path('scripts/simulate_articulated_scenario.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -38,6 +39,8 @@ names+=['scripts.test_articulated_model_inputs']
 names+=['scripts.test_viscous_cable_spectrum','scripts.test_implicit_material_trial','scripts.test_implicit_drive_trial']
 names+=['scripts.test_implicit_hybrid_candidate']
 names+=['scripts.test_implicit_capture_candidate']
+names+=['scripts.test_compare_implicit_lifecycle']
+names+=['scripts.test_articulated_scenario_inputs']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

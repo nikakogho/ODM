@@ -21,6 +21,7 @@ class ImplicitDriveTests(unittest.TestCase):
         m=self.model();s=candidate.d.initial(m,mode='both',length=.3,stretch=1.01)
         with self.assertRaises(candidate.d.CapacityTransition):candidate.step(m,s,1e-5,brake_capacity=1e-12)
         with self.assertRaises(ValueError):candidate.step(m,s,1.,brake_capacity=10.)
+        with self.assertRaises(RuntimeError):candidate.step(m,candidate.d.initial(m),1e-5,maximum_evaluations=1)
 
     def test_isolation_and_doubling_with_initial_current(self):
         m=self.model();s=candidate.d.initial(m,length=.3);s=replace(s,circuit=(1.,*s.circuit[1:]));whole,_=candidate.step(m,s,1e-4,isolated=True);half,_=candidate.step(m,s,5e-5,isolated=True);half,_=candidate.step(m,half,5e-5,isolated=True)

@@ -54,3 +54,32 @@ R30 is not closed: receiver/initial-condition/command configuration still uses
 the bounded runner fixture, the unified dual-line schema and parameter editor
 are unfinished, uncertainty is section-level provenance rather than a complete
 per-parameter distribution contract, and empirical calibration is separate.
+
+## Complete bounded scenario document
+
+The subsequent `articulated-scenario-v1` contract adds explicit receiver,
+complete initial articulated/circuit state, ordered command schedule, duration,
+outer step and provenance for those fields. `simulate_articulated_scenario.py`
+honors command boundaries on the physical clock and saves full restart/state
+and failure evidence. This removes the hard-coded receiver/initial-state/
+command limitation for this bounded branch; the other R30 limitations above
+remain open. A completed run still does not mean useful retrieval or safety.
+
+```powershell
+.venv-r39-check/Scripts/python.exe -m scripts.articulated_scenario_inputs --output work/my-scenario.json
+.venv-r39-check/Scripts/python.exe scripts/simulate_articulated_scenario.py work/my-scenario.json --output work/my-scenario-run
+```
+
+Two new scenario tests check the complete pose/command roundtrip and reject
+missing state, bad schedules, invalid intervals and missing provenance. The
+source-frozen combined suite passes **202 tests**, zero failures/errors/skips
+(`work/r30-articulated-scenario-regression-v1`). The exported scenario actually
+runs through the file-driven CLI in 400 outer steps, with unchanged sources and
+4.66e-9 J maximum energy error (`work/r30-articulated-scenario-run-v1`). Its
+40 ms soft, synthetic, zero-gravity scope remains explicit in the data.
+
+A separate focused gravity-equivalence test also passes: adding uniform
+gravity to the free articulated 120 kg person plus equipment translates the
+whole solution by the expected free-fall displacement/velocity without
+inventing internal electrical or strap effects. This verifies a symmetry of
+the equations, not supported lifting or human-body fidelity.

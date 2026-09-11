@@ -7,15 +7,20 @@ from scipy.integrate import solve_ivp
 from experiments import variational_electrical as d,variational_ports as ports,variational_compiled as compiled
 
 
-def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,friction_trial=None,environment=None,tolerance=1e-9,_event_probe=False):
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,friction_trial=None,environment=None,tolerance=1e-9,maximum_evaluations=20000,_event_probe=False):
     d.validate(m,s);d.finite(dt,'dt',positive=True);d.finite(request,'request');d.finite(clutch_capacity,'clutch capacity',nonnegative=True);d.finite(brake_capacity,'brake capacity',nonnegative=True)
     if dt>m.electrical.transfer.dt or type(tolerance) not in (int,float) or not 0<tolerance<=1e-6:raise ValueError('Bounded electrical interval and tolerance required')
+    if type(maximum_evaluations) is not int or maximum_evaluations<1:raise ValueError('Positive integer evaluation budget')
     isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool:raise ValueError('Explicit isolation')
     old=tuple(map(float,d.legacy(m,s)));port,opened=d.electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open)
     locked=None if s.mode=='free' else ports.Sticking(m.mechanical,np.array(s.q),np.array(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
     z=np.array(s.q) if locked is None else locked.q;u=np.array(s.v) if locked is None else locked.v;n=len(z);params=compiled.parameters(m.mechanical)
+    calls=0
     def rhs(time,y,physical=False):
+        nonlocal calls
+        calls+=1
+        if calls>maximum_evaluations:raise RuntimeError('Implicit interval evaluation budget exhausted')
         zz=np.ascontiguousarray(y[:n]);uu=np.ascontiguousarray(y[n:2*n]);circuit=y[2*n:2*n+10]
         q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
         radius=float(ports.radius(m.mechanical,q[6]));legacy=d.legacy(m,s,q,v,circuit);output,de=port(legacy,float(v[-1]*radius),radius,request);gear=m.electrical.gear;c=gear.circuit
@@ -59,4 +64,4 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
     final[heat_start:]=y[heat_start:]+integrals[1]
     z=final[:n];u=final[n:2*n];q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
     result=d.State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),s.time+dt,opened,isolated,s.mode,*map(float,final[-3:]));d.validate(m,result)
-    return result,dict(evaluations=solution.nfev,jacobians=solution.njev,factorizations=solution.nlu,accepted_steps=len(solution.t)-1,heat_evaluations=9*(len(solution.t)-1),heat_quadrature_error=quadrature_error,heat_quadrature_correction=heat_correction)
+    return result,dict(evaluations=solution.nfev,total_evaluations=calls,jacobians=solution.njev,factorizations=solution.nlu,accepted_steps=len(solution.t)-1,heat_evaluations=9*(len(solution.t)-1),heat_quadrature_error=quadrature_error,heat_quadrature_correction=heat_correction)
