@@ -1,6 +1,6 @@
 """Explicit changed-geometry investigation; does not alter legacy mesh cases."""
 import argparse,json,sys
-from dataclasses import replace
+from dataclasses import replace,asdict
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts import rigid_lifecycle_inputs as inputs
@@ -15,9 +15,10 @@ def create(aligned=False,duration=.02):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--aligned',action='store_true');p.add_argument('--duration',type=float,default=.02);p.add_argument('--observer',choices=('elastic','constitutive'));p.add_argument('--dt-scale',type=float,default=1.);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--aligned',action='store_true');p.add_argument('--duration',type=float,default=.02);p.add_argument('--observer',choices=('elastic','constitutive'));p.add_argument('--dt-scale',type=float,default=1.);p.add_argument('--body-guard',action='store_true');a=p.parse_args()
     if a.output.exists():p.error('Fresh input output')
     doc=create(a.aligned,a.duration);doc['dt_scale']=a.dt_scale
     if a.observer is not None:doc['observer']=a.observer
+    if a.body_guard:doc.update(schema='rigid-lifecycle-v2',body_hold=asdict(inputs.body_hold_guard.Parameters()))
     inputs.parse(inputs.contract.canonical(doc).encode())
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(inputs.contract.canonical(doc));print(a.output)

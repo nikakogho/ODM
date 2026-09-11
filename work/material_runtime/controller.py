@@ -51,8 +51,9 @@ def validate(s,time):
             if value>time:raise ValueError('Controller event is in the future')
 
 
-def update(p,s,*,time,capture_time,tension,payout_speed,hook_speed,gear_line_speed,remaining_distance=None,radius=None):
+def update(p,s,*,time,capture_time,tension,payout_speed,hook_speed,gear_line_speed,remaining_distance=None,radius=None,allow_hold=True):
     validate(s,time)
+    if type(allow_hold) is not bool:raise ValueError('Explicit hold qualification boolean')
     for x in (tension,payout_speed,hook_speed,gear_line_speed):finite(x,'observation')
     if capture_time is not None:
         finite(capture_time,'capture time',nonnegative=True)
@@ -67,7 +68,7 @@ def update(p,s,*,time,capture_time,tension,payout_speed,hook_speed,gear_line_spe
         if elapsed>=p.earliest_release and capacity>=p.clutch_capacity and abs(payout_speed)<p.synchronization_speed and abs(gear_line_speed-payout_speed)<p.synchronization_speed:
             s=replace(s,arrest_release_time=time);arresting=False
         else:request=0.
-    quiet=(active and not arresting and abs(tension-p.target_tension)<p.hold_tension_tolerance
+    quiet=(allow_hold and active and not arresting and abs(tension-p.target_tension)<p.hold_tension_tolerance
            and abs(payout_speed)<p.hold_speed and abs(hook_speed)<p.hold_speed)
     if quiet:
         if s.quiet_since is None:s=replace(s,quiet_since=time)

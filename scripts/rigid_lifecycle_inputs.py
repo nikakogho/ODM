@@ -1,7 +1,7 @@
 """Complete provisional rigid lifecycle inputs, including observation convention."""
 import json
 from dataclasses import asdict
-from scripts import variational_restart as contract,adaptive_trial
+from scripts import variational_restart as contract,adaptive_trial,body_hold_guard
 from experiments import variational_winding as w,variational_electrical as d,variational_environment as e,variational_capture as c,variational_supervisor as supervisor
 from work.material_runtime import controller
 from simulation.src.odm_sim.r30_winding_inputs import reference
@@ -11,7 +11,9 @@ def parse(raw):
     if not isinstance(raw,bytes) or len(raw)>524288:raise ValueError('Bounded complete JSON inputs')
     doc=json.loads(raw,object_pairs_hook=contract.unique,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Finite JSON')))
     keys={'schema','name','units','model','environment','receiver','initial_state','controller_parameters','controller_period','observer','duration','dt_scale','tolerances','provenance'}
-    if not isinstance(doc,dict) or set(doc)!=keys or doc['schema']!='rigid-lifecycle-v1' or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Exact named SI lifecycle contract')
+    if isinstance(doc,dict) and doc.get('schema')=='rigid-lifecycle-v2':keys.add('body_hold')
+    if not isinstance(doc,dict) or set(doc)!=keys or doc['schema'] not in ('rigid-lifecycle-v1','rigid-lifecycle-v2') or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Exact named SI lifecycle contract')
+    if doc['schema']=='rigid-lifecycle-v2':contract.restore(body_hold_guard.Parameters(),doc['body_hold'])
     if doc['observer'] not in ('elastic','constitutive'):raise ValueError('Explicit local traction observation convention')
     m=contract.restore(d.Model(w.Model(),d.electrical.from_inputs(reference())),doc['model']);rawenv=doc['environment']
     if not isinstance(rawenv,dict) or set(rawenv)!={'mechanical','springs','dissipation','bending','self_contact'} or rawenv['mechanical']!=doc['model']['mechanical']:raise ValueError('Exact shared environmental model')

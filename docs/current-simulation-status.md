@@ -19,11 +19,11 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **293 tests**, with
+The latest full experimental regression at this update is **298 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r12-increment-flux-regression-v1/summary.json`.
+The current report is `work/r24-body-guard-regression-v2/summary.json`.
 
 ## Important results, including failures
 
