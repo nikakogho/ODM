@@ -26,3 +26,22 @@ skips or expected failures, with unchanged sources in 121.47 s
 receiver events and complete restart have not yet been joined to this new
 articulated twin wrapper. Their passes on the rigid twin do not automatically
 transfer. Full load/stiffness/duty and parameter contracts remain open.
+# Four-port event join checkpoint
+
+The new `twin_articulated_hybrid.py` applies mode selection to the full
+articulated-system mass and harness acceleration, uses reciprocal cable-only
+friction incidence, and keeps four heat ledgers plus numerical projection work.
+The initial focused run caught a tuple-versus-array absolute-value error; it was
+fixed before any passing result was recorded.
+
+Four focused tests now cover free/static recovery, capacity drop, asymmetric
+slip, energy and momentum, half-step agreement, a bracketed synchronization
+event, and one-segment recovery of the existing rigid-person hybrid trajectory.
+The full experimental regression passes **253 tests** with unchanged sources
+in `work/r26-articulated-hybrid-regression-v1`. This does not yet join the two
+receiver events, strict articulated-twin restart, or full lifecycle inputs.
+
+The separate saved-sample body-motion audit explicitly distinguishes a temporary
+quiet interval from quiet motion at the final time. The aligned 1 s case has
+the former, not the latter, and no controller hold. A body-only quiet interval
+does not mean the entire mechanism is holding.

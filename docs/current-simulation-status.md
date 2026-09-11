@@ -15,10 +15,10 @@ deliverable. It does **not** mark all computer work complete.
   four clutch/brake ports, independent ideal receivers and complete restart.
   An eight-run short launch/fault/refinement campaign passes.
 - An articulated two-line mechanical/current join, with a one-segment recovery
-  test against the rigid-person model. Its dynamic event/lifecycle join remains
-  separate work.
+  test against the rigid-person model. Four-port clutch/brake events now pass
+  focused tests; receiver/lifecycle and restart integration remain separate work.
 
-The latest full experimental regression at this update is **246 tests**, with
+The latest full experimental regression at this update is **253 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
