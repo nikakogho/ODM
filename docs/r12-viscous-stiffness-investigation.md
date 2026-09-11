@@ -142,3 +142,26 @@ and numerical projection ledgers. Negative tests demonstrate that a matching
 trajectory with mismatched ledgers or isolation/mode state cannot pass. The old
 20 ms refinement and cross-solver comparisons still pass the stronger checker
 (`work/r25-implicit-initial20ms-comparison-v3`).
+
+The independent explicit 0.5 s run agrees with the repaired candidate under the
+stronger gate: maximum rate difference 4.88e-9, ledger difference 2.75e-8 J and
+capture time difference 5.48e-10 s. The reference is faster here (298.86 s versus
+892.41 s); implicit integration is not automatically a speed win in this soft
+four-cell case. Evidence: `work/r25-implicit-capture500ms-comparison-v3`.
+
+The sixteen-cell continuation also exhausted its declared 1800 s budget just
+past 0.97 s. A further source-bound 300 s continuation is budgeted to reach 1 s,
+using the observed final step cost. Both incomplete reports remain retained.
+The original spatial gate is unchanged and has not been declared passed.
+
+The repaired four-cell 0.5 s implicit half-step comparison also passes: maximum
+rate difference 3.73e-10, ledger difference 4.00e-9 J and matching capture timing
+(`work/r25-implicit-capture500ms-comparison-v3/refinement.json`). The next
+sixteen-cell implicit run has a declared 3600 s budget to independently assess
+the divergent finer-mesh trajectory. This is not a request to relax its gate.
+
+The older three-second two-cell run remains at payout speed 0.0337 m/s near
+98.87 N, not quiet hold. Extending it under current code is correctly rejected
+because its source manifest differs. Instead a current source-matched four-cell
+one-second result is being continued to four seconds, with a declared 1200 s
+budget. This checks settling without modifying controller gains or thresholds.

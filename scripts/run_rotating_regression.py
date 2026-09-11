@@ -16,6 +16,7 @@ def sources():
     paths+=list(Path('scripts').glob('*body_joint_cone*.py'))
     paths+=list(Path('scripts').glob('*supported_weight*.py'))
     paths+=list(Path('scripts').glob('*supported_release*.py'))
+    paths+=list(Path('scripts').glob('*dual_receiver*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -52,6 +53,8 @@ names+=['scripts.test_body_joint_cone']
 names+=['scripts.test_supported_weight_fixture','scripts.test_twin_hybrid']
 names+=['scripts.test_twin_hybrid_restart']
 names+=['scripts.test_assess_supported_release']
+names+=['scripts.test_dual_receiver']
+names+=['scripts.test_dual_receiver_restart']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
