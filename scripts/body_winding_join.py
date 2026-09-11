@@ -9,6 +9,7 @@ from experiments import variational_winding as w,variational_environment as e
 from scripts import articulated_body as b
 from scripts import body_surface_contact as contact
 from scripts import spherical_strap_route as routing
+from scripts import body_joint_cone as joint
 
 
 @dataclass(frozen=True)
@@ -50,10 +51,12 @@ class Model:
     routed_straps: tuple = ()
     cable_environment: e.Environment | None = None
     backend: str = 'reference'
+    joint_cones: tuple = ()
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model) or not isinstance(self.person,b.Model):raise ValueError('Explicit chassis/cable and person models')
         if self.backend not in ('reference','compiled'):raise ValueError('Known mechanics backend')
+        if not isinstance(self.joint_cones,tuple) or any(not isinstance(c,joint.Cone) or c.segment>=len(self.person.segments) for c in self.joint_cones):raise ValueError('Explicit valid joint cones')
         if self.mechanical.person_mass or self.mechanical.lower_mass:raise ValueError('Do not count the articulated person twice')
         if self.mechanical.gravity!=self.person.gravity:raise ValueError('One shared gravity field')
         if self.cable_environment is not None and (not isinstance(self.cable_environment,e.Environment) or self.cable_environment.mechanical!=self.mechanical):raise ValueError('Cable environment must own the same mechanical model')
@@ -99,6 +102,8 @@ def straps(m,q,v):
 
 def environment(m,q,v):
     n=m.mechanical.size;force,heat,u,loads=straps(m,q,v);rows=[];routes=[]
+    for cone in m.joint_cones:
+        extra,dissipated,stored,_=joint.evaluate(m.person,q[n:],v[n:],cone);force[n:]+=extra;heat+=dissipated;u+=stored
     if m.cable_environment is not None:
         extra,dissipated,stored=m.cable_environment.evaluate(q[:n],v[:n]);force[:n]+=extra;heat+=dissipated;u+=stored
     for item in m.contacts:

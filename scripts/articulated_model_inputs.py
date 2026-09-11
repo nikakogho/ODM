@@ -5,7 +5,7 @@ from scripts import body_winding_join as b,body_drive_join as d,articulated_body
 from experiments import variational_winding as w,variational_environment as e
 from simulation.src.odm_sim.r30_winding_inputs import reference
 
-SECTIONS=('mechanical','person','straps','contacts','routed_straps','cable_environment','electrical')
+SECTIONS=('mechanical','person','straps','contacts','routed_straps','cable_environment','electrical','joint_cones')
 
 
 def exact(data,keys):
@@ -21,12 +21,13 @@ def parse(raw):
     if not isinstance(raw,bytes) or len(raw)>262144:raise ValueError('JSON bytes within 256 KiB required')
     doc=json.loads(raw,object_pairs_hook=common.unique,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Nonfinite JSON')))
     exact(doc,('schema','name','units','model','provenance'))
-    if doc['schema']!='articulated-model-v1' or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Named SI/radian schema required')
-    exact(doc['provenance'],SECTIONS)
+    if doc['schema'] not in ('articulated-model-v1','articulated-model-v2') or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Named SI/radian schema required')
+    legacy=doc['schema']=='articulated-model-v1'
+    exact(doc['provenance'],SECTIONS[:-1] if legacy else SECTIONS)
     for entry in doc['provenance'].values():
         exact(entry,('status','source'))
         if entry['status'] not in ('assumed','published','measured') or not isinstance(entry['source'],str) or not entry['source'].strip():raise ValueError('Explicit parameter status and source required')
-    physical=doc['model'];exact(physical,('mechanical','electrical'));rawbody=physical['mechanical'];exact(rawbody,[f.name for f in fields(b.Model)])
+    physical=doc['model'];exact(physical,('mechanical','electrical'));rawbody=physical['mechanical'];exact(rawbody,[f.name for f in fields(b.Model) if not (legacy and f.name=='joint_cones')])
     mm=common.restore(w.Model(),rawbody['mechanical']);rawperson=rawbody['person'];exact(rawperson,('segments','gravity'))
     segments=collection(person.Segment(-1,1.,(1.,1.,1.)),rawperson['segments']);human=person.Model(segments,common.restore((0.,0.,0.),rawperson['gravity']))
     strap=b.Strap((0.,0.,0.),0,(0.,0.,0.),0.,0.);straps=collection(strap,rawbody['straps'])
@@ -42,13 +43,14 @@ def parse(raw):
         for spring in springs:
             for endpoint in (spring.a,spring.b):
                 if endpoint.body in ('person','lower'):raise ValueError('Use articulated straps/contact for person or lower-body attachments')
-    model=b.Model(mm,human,straps,contacts,routes,env,rawbody['backend'])
+    cones=() if legacy else collection(b.joint.Cone(1,(0.,1.,0.),(0.,1.,0.),1.,0.),rawbody['joint_cones'])
+    model=b.Model(mm,human,straps,contacts,routes,env,rawbody['backend'],cones)
     electrical=common.restore(d.d.electrical.from_inputs(reference()),physical['electrical'])
     return d.Model(model,electrical),doc
 
 
 def document(model,name,provenance):
-    result=dict(schema='articulated-model-v1',name=name,units='SI-radians',model=asdict(model),provenance=provenance)
+    result=dict(schema='articulated-model-v2',name=name,units='SI-radians',model=asdict(model),provenance=provenance)
     # Roundtrip asserts the output is complete; asdict alone is not validation.
     parse(common.canonical(result).encode());return result
 

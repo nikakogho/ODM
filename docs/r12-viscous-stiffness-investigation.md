@@ -133,3 +133,12 @@ after capture at 0.425512612 s, with maximum energy discrepancy 1.86e-9 J
 already differs materially from the eight-cell value; small energy error does
 not establish trajectory convergence. A source-bound continuation to 1 s has
 an additional declared 1800 s budget, based on the faster post-capture progress.
+
+The repaired fresh implicit 0.5 s run now completes in 892.41 s, 5002 outer
+steps, unchanged sources, and maximum energy discrepancy 8.27e-9 J
+(`work/r25-implicit-capture500ms-v3`). Its half-step verification is running.
+The comparison checker now also checks physical topology and independent heat
+and numerical projection ledgers. Negative tests demonstrate that a matching
+trajectory with mismatched ledgers or isolation/mode state cannot pass. The old
+20 ms refinement and cross-solver comparisons still pass the stronger checker
+(`work/r25-implicit-initial20ms-comparison-v3`).
