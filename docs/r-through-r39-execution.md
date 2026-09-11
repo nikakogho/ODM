@@ -285,3 +285,14 @@ skips, with unchanged source and witness inputs in
 `work/r12-refreshable-jacobian-regression-v1`. The full body-retrieval campaign
 and readable saved-state visualization are retained in
 `work/r13-body-retrieval-campaign-v1` and `work/r24-retrieval-visual-v1`.
+
+## Powered stopping and actual-state handover
+
+`17d1d9c` adds the independent compliant-load stopping reference with a
+411-test source-frozen regression. The follow-on guarded handover consumes the
+actual stopped state and clock, not a reconstructed equilibrium. Its entry
+and trajectory checks extend the regression to 419 passing tests in
+`work/r24-handover-entry-regression-v2`.
+The coupled numerical campaigns are tracked separately in
+`r24-powered-stopping.md` and `r24-motion-brake-handover.md`. These short
+translating-load substeps do not close R13 or the full R24/R25 duty envelope.

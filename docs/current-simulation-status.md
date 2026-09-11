@@ -19,11 +19,16 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **406 tests**, with
+The latest full experimental regression at this update is **419 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r12-refreshable-jacobian-regression-v1/summary.json`.
+The current report is `work/r24-handover-entry-regression-v2/summary.json`.
+It includes a separate powered-stopping reference and guarded stopped-state
+handover implementation. Coupled campaign results are recorded separately in
+[powered stopping](r24-powered-stopping.md) and
+[motion-to-brake handover](r24-motion-brake-handover.md); unit/regression passes
+alone do not establish those physical sequences.
 The controlled handover's one-sample dwell overcount is repaired and its v2
 coupled campaign passes numerical refinement and exact-observation replay.
 Bounded-noise disconnect supervision now also passes a two-timestep physical

@@ -48,6 +48,7 @@ def sources():
     paths+=list(Path('scripts').glob('*retrieval*.py'))+list(Path('scripts').glob('*body_motion_controller*.py'))
     paths+=list(Path('scripts').glob('*cached_interval*.py'))+[Path('scripts/run_tracking_parameter_checks.py')]
     paths+=[Path('scripts/diagnose_cached_jacobian.py'),Path('work/r12-cached-jacobian-witness-v1/failure.json')]
+    paths+=list(Path('scripts').glob('*stop_trajectory*.py'))+list(Path('scripts').glob('*motion_brake_handover*.py'))+[Path('scripts/plot_stopping_motion.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -116,6 +117,7 @@ names+=['scripts.test_unload_controller_reference','scripts.test_assess_implicit
 names+=['scripts.test_transfer_observation_guard','scripts.test_wound_inventory_kinematics']
 names+=['scripts.test_retrieval_reference','scripts.test_body_motion_controller','scripts.test_body_retrieval_reference']
 names+=['scripts.test_flux_interval_cached_candidate']
+names+=['scripts.test_stop_trajectory_checks','scripts.test_motion_brake_handover']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
