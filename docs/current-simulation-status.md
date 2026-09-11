@@ -1,0 +1,82 @@
+# Current simulation status
+
+This page distinguishes current verified substeps from the full requested
+deliverable. It does **not** mark all computer work complete.
+
+## What now runs
+
+- A three-dimensional variable-material cable/chassis/rigid-person system with
+  rotating storage, actual motor current, clutch/brake transitions, compliant
+  ideal receiver capture, and explicit mechanical/electrical energy ledgers.
+- A separate articulated-person join with editable segment masses, inertias,
+  attachments, straps, routed straps, surface contact and passive soft swing
+  cones. Input files include pose, commands, parameters and provenance.
+- Two lines sharing a chassis/person, one battery and two actual currents,
+  four clutch/brake ports, independent ideal receivers and complete restart.
+  An eight-run short launch/fault/refinement campaign passes.
+- An articulated two-line mechanical/current join, with a one-segment recovery
+  test against the rigid-person model. Its dynamic event/lifecycle join remains
+  separate work.
+
+The latest full experimental regression at this update is **246 tests**, with
+no failures/errors/skips and unchanged sources. The production suite's earlier
+1408-test result is separate evidence; these counts must not be added together
+and labeled integrated validation.
+
+## Important results, including failures
+
+| Check | Result and boundary |
+|---|---|
+| Four-cell implicit versus explicit, through 0.5 s | Pass, including capture, modes and energy ledgers; soft EA6000 N, zero gravity |
+| Four-cell implicit half timestep, through 0.5 s | Pass; not spatial convergence |
+| Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; independent sixteen-cell solver investigation underway |
+| Original geometry, through 4 s | Completes but **no quiet hold**; substantial body rotation remains |
+| Full-weight static reference | 120 kg person + 40 kg carried mass, EA2.5 MN; approximately 88.26 N m brake reaction at provisional 56.09 mm radius |
+| Full-weight short release/hold | 100 N m numerical capacity holds; 10 N m slips; under-capacity half-step check passes over 20 ms |
+| Rigid twin short launch campaign | Capture/miss/weak receiver/isolation, each refined, passes over 40 ms; EA100 N and zero gravity |
+| Configured rigid input entry point | Exact complete-state and supervisor parity with the old 20 ms baseline; explicit observation convention |
+
+The original controller observes elastic traction even when viscosity is active.
+The saved-frame discrepancy reaches 34.44 N. That input only affects the current
+controller's quiet/hold decision, so it does not explain the pre-capture mesh
+disagreement. A new configurable entry point explicitly supports total traction
+as well. Neither quantity is automatically a calibrated drum load-cell signal.
+
+The geometry investigation is separate from the old spatial gate. At 3.5 s the
+original fixture has slow payout but about 1 rad/s chassis rotation. Its initial
+100 N cable traction has a roughly 40 N m moment about the supported person
+centre. A separately labeled aligned-load-path case is being tested; changed
+geometry cannot be used to retrospectively pass the old case. Its first second
+completed with maximum energy error 2.75e-8 J, but no hold. A four-second run is
+in progress; its result is not yet available.
+
+## Software work still required
+
+1. R09–R13: resolve the spatial discrepancy and practical stiff integration;
+   qualify the chosen guide/termination/storage chain in the continuous model.
+2. R14–R18: detailed attachment/contact and failure physics, environment and
+   structural compliance beyond ideal point receivers.
+3. R19–R21/R26: complete articulated dual-line events, restart, scenario inputs,
+   body/harness load sharing, fit and long-duration motion tests.
+4. R22–R25: commands and measured-signal models, body-aware hold/performance
+   criteria, closed-loop launch/transfer/retrieval/stop over the required range.
+5. R27–R29: integrated compound faults, worst-case/uncertainty/endurance and
+   full-system numerical qualification. Component passes do not close these.
+6. R30–R33: final unified input/uncertainty contract, defensible part feasibility
+   and design optimization, and finalized measurement/validation protocol.
+7. R37–R39: complete synchronized viewer, solver-backed scenario editor and
+   reproducible integrated release.
+
+R34–R36 will require applicable external measurements and held-out validation.
+Those data cannot be fabricated, but they are **not yet the only remaining
+dependency**. No hardware safety, manufacturability or empirical validity claim
+follows from the results above.
+
+## Evidence
+
+See [execution ledger](r-through-r39-execution.md),
+[stiff solver investigation](r12-viscous-stiffness-investigation.md),
+[full-weight reference](r13-supported-weight-equilibrium.md),
+[observation audit](r24-cable-observation-audit.md),
+[dual receiver campaign](r26-dual-ideal-receivers.md), and
+[articulated twin join](r26-articulated-twin-join.md).
