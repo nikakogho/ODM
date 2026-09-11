@@ -72,6 +72,20 @@ open. All unbought parts and harness/routing positions remain candidates.
 
 ## Next unresolved engineering dependency
 
+Current additions (superseding the historical counts below): 235 experimental
+tests pass with exact source identity. The repaired four-cell implicit lifecycle
+matches explicit and half-step runs through 0.5 s; the eight/sixteen-cell spatial
+gate fails materially and an independent sixteen-cell solver run is pending.
+The full-weight EA2.5 MN static/short-release reference requires 88.26 N m brake
+reaction for the provisional drum; 10 N m slips, 100 N m holds the synthetic
+equilibrium. The articulated branch has an explicit soft swing cone and versioned
+parameter input. The twin branch now joins environmental loads, four friction
+ports, two receiver states and complete restart, plus a short eight-run launch/
+fault/refinement campaign. See `r13-supported-weight-equilibrium.md`,
+`r19-soft-joint-cone.md`, `r26-four-port-hybrid.md` and
+`r26-dual-ideal-receivers.md`. These do not close the parent R gates or erase
+the failed spatial comparison. Computer-completable work remains.
+
 Latest 2026-09-11 checkpoint: local mass assembly and structured solution pass
 164 experimental tests and now improve full mechanical acceleration (not a
 claimed lifecycle speedup). The articulated branch additionally joins cable

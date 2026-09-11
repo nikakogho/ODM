@@ -165,3 +165,15 @@ The older three-second two-cell run remains at payout speed 0.0337 m/s near
 because its source manifest differs. Instead a current source-matched four-cell
 one-second result is being continued to four seconds, with a declared 1200 s
 budget. This checks settling without modifying controller gains or thresholds.
+
+The sixteen-cell source-bound chain completes one second after the final
+122.06 s continuation. Its eight-to-sixteen-cell gate **fails**: position
+29.34 mm, material rate 3.382 m/s, shared-coordinate difference 0.1282, shared
+rate difference 3.631, and capture-time difference 10.85 ms. Elastic tension
+alone differs by 1.23 N and passes its bound. Evidence:
+`work/r25-viscosity6-mesh8-16-comparison-v1/summary.json`.
+
+This is worse than the previous four/eight comparison and requires diagnosis,
+not extrapolation or a claim of spatial convergence. A branch from the retained
+0.471 s state to exactly 0.5 s supplies a matched endpoint for the sixteen-cell
+cross-solver investigation. The independent implicit run is pending.
