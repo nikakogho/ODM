@@ -19,11 +19,11 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **394 tests**, with
+The latest full experimental regression at this update is **406 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r23-transfer-guard-regression-v1/summary.json`.
+The current report is `work/r12-refreshable-jacobian-regression-v1/summary.json`.
 The controlled handover's one-sample dwell overcount is repaired and its v2
 coupled campaign passes numerical refinement and exact-observation replay.
 Bounded-noise disconnect supervision now also passes a two-timestep physical
@@ -58,6 +58,15 @@ cases. It has no rotating harness or resolved guide yet. See
 | Unequal-line articulated launch | Complete v2 inputs/restarts; coarse rate refinement fails, next finer pair passes over 40 ms; no spatial qualification |
 | Full-weight articulated twin equilibrium | 120 kg person + 40 kg carried, EA2.5 MN, two lines; 44.216 N m static brake reaction per line at assumed geometry |
 | Configured rigid input entry point | Exact complete-state and supervisor parity with the old 20 ms baseline; explicit observation convention |
+| New flux branch, reel-speed retrieval | **Fail** body-speed criterion: 8.57 mm rise but 0.14457 m/s upward speed at 0.15 s; solver and controller-step refinements pass |
+| New flux branch, body-aware retrieval | Pass over 0.3 s: 20.076 mm rise and 0.100291 m/s upward speed, with tighter-solver/half-controller-step agreement; preloaded translating 160 kg load and changed 0.2 s ramp |
+
+The new powered case is documented in [body-aware retrieval](r24-powered-body-tracking.md).
+It does not establish startup, stopping, full travel, spatial refinement or a
+rotating harness. Its 120 A command clamp and component parameters are assumed,
+not verified hardware ratings. A separate refreshable-Jacobian candidate passes
+a short fixed-command replay with fewer evaluations, but has not established
+a material elapsed-time improvement or been adopted for these trajectories.
 
 The original controller observes elastic traction even when viscosity is active.
 The saved-frame discrepancy reaches 34.44 N. That input only affects the current

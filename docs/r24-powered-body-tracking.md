@@ -75,6 +75,14 @@ are 0.315577 mm and 0.004449 m/s, and peak modeled current is 112.490289 A.
 The complete three-run campaign, rather than this single run alone, determines
 whether its declared refinement checks pass.
 
+The complete `work/r13-body-retrieval-campaign-v1` now passes every declared
+check with unchanged sources. Tightening the solver changes the complete state
+by 1.15e-10. Halving the controller step changes final body height by
+0.560 micrometres and body speed by 1.06e-5 m/s. Current, bus, battery current
+and clutch-state checks also pass their explicitly provisional envelopes.
+This is a 0.3 s vertical translating-load result, not a full travel or spatial
+mesh-convergence qualification.
+
 `work/r24-tracking-parameter-checks-v1` separately checks 81 reduced linear
 parameter combinations. All have stable unsaturated feedback poles and satisfy
 the reference equations within normalized residual 3.07e-13. However, the worst

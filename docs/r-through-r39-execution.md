@@ -256,3 +256,32 @@ tests in `work/r23-transfer-guard-regression-v1`; it includes the timestamp/erro
 guard and five finite-wound-inventory tests. The older offline replay failures
 and common-mode false-zero counterexample remain retained. No parent gate or
 real-world qualification is inferred from these component results.
+
+## Powered moving-load and body-tracking checkpoint
+
+`74f3a3f` retains the first powered-retrieval failure: controlling material reel
+speed does not control the compliant supported body's speed. At 0.15 s the
+body travels upward at 0.14457 m/s, outside the declared 0.09–0.11 m/s range,
+while energy and numerical-refinement checks pass.
+
+`f927ed4` checkpoints a derived compliant-load controller, its independent
+linear-reference tests, 81 parameter-consistency cases and a failed constant-
+Jacobian runtime experiment. The body-aware nonlinear campaign subsequently
+passes at three numerical settings: 20.076 mm rise and 0.100291 m/s at 0.3 s.
+The profile also changes to a gentler 0.2 s ramp; this is not a matched ablation.
+See `r24-powered-body-tracking.md` for the physical and measurement boundaries.
+
+The constant-Jacobian failure is repaired by allowing solver-requested refresh.
+The short warm-hint replay agrees in complete physical state and uses 41.2%
+fewer equation evaluations, but the concurrent wall-time measurement is nearly
+unchanged. It remains unpromoted; see `r12-cached-interval-candidate.md`.
+
+These are additional R12/R13/R24 component results. R13's rotating-body/guide
+integration and old spatial failures, full motion-to-stop duty, noisy inner-loop
+control and external physical validation remain open.
+
+The final regression for this segment passes **406 tests**, no failures/errors/
+skips, with unchanged source and witness inputs in
+`work/r12-refreshable-jacobian-regression-v1`. The full body-retrieval campaign
+and readable saved-state visualization are retained in
+`work/r13-body-retrieval-campaign-v1` and `work/r24-retrieval-visual-v1`.

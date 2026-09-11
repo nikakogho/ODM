@@ -1,7 +1,7 @@
 # Short-lived Jacobian reuse: unpromoted runtime experiment
 
 The current coupled solver starts a new implicit solve at each digital control
-tick. Its finite-difference Jacobian is expensive even when geometry and the
+tick. This repeats finite-difference Jacobian work even when geometry and the
 active clutch/brake modes change only slightly. Longer physical trajectories
 therefore need an efficiency investigation as well as correctness checks.
 
@@ -48,3 +48,22 @@ retained separately and must not be used to erase this longer-case failure.
 
 The next revision must allow the nonlinear solver to request a refreshed
 Jacobian. Keeping the matrix constant throughout each interval is not accepted.
+
+## Refreshable hint repair
+
+The repaired candidate supplies a callable Jacobian: its initial evaluation can
+reuse the compatible hint, but later solver requests rebuild the matrix from
+the unchanged residual. The exact failing interval is now a regression test
+and agrees with the existing solver. Changed capacities also invalidate a hint;
+expiry, future timestamps and compatibility are explicitly tested.
+
+`work/r12-cached-interval-benchmark-v2` passes the 100-interval replay. The fresh
+case matches the original, and the warm case differs by at most 1.12e-12 across
+the physical state. Equation evaluations fall from 19,240 to 11,313 (41.2%
+fewer). Measured wall times remain approximately 13.02 s and 13.01 s under
+concurrent work: **no material elapsed-time speedup is established**. Therefore
+this remains an unpromoted numerical candidate, not a solved runtime gate.
+
+The final source-frozen regression passes 406 tests with no failures, errors
+or skips in `work/r12-refreshable-jacobian-regression-v1`. The test witness is
+included in the source/input manifest, not treated as an untracked fixture.

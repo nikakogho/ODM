@@ -19,7 +19,7 @@ def advance(model,state,duration,*,duty=0.,clutch_capacity=0.,brake_capacity=150
     if any(type(v) not in (int,float) or not np.isfinite(v) for v in (duration,duty,clutch_capacity,brake_capacity,tolerance,maximum_cache_age)) or duration<=0 or not -1<=duty<=1 or min(clutch_capacity,brake_capacity)<0 or not 1e-12<=tolerance<=1e-3 or method not in ('Radau','BDF') or not 0<maximum_cache_age<=.01:raise ValueError('Explicit bounded interval and cache controls')
     switches=dict(connected=connected,isolated=isolated,dump=dump);caps=(clutch_capacity,brake_capacity);before=h.accounted(model,state);chosen=h.drive.evaluate(model,state.physical,duty,caps,**switches)[1]['modes']
     if state.modes is not None and chosen!=state.modes:state=replace(state,events=(*state.events,dict(time=state.time,kind='interval_reselection',before=state.modes,after=chosen)))
-    state=h.project(model,replace(state,modes=chosen),tuple(i for i,value in enumerate(chosen) if value==0));initial=np.array(state.physical);n=model.mechanical.cells;size=14+6*n;fixed=(*((6,7) if chosen[1]==0 else ()),*((size+2,) if chosen[0]==0 else ()));active=np.array([i for i in range(size+6) if i not in fixed]);origin=initial[active];gi=int(np.where(active==14)[0][0]);began=time.perf_counter();phase='integration';counts=dict(integration=0,quadrature=0);key=repr((model,tuple(active),chosen,connected,isolated,dump))
+    state=h.project(model,replace(state,modes=chosen),tuple(i for i,value in enumerate(chosen) if value==0));initial=np.array(state.physical);n=model.mechanical.cells;size=14+6*n;fixed=(*((6,7) if chosen[1]==0 else ()),*((size+2,) if chosen[0]==0 else ()));active=np.array([i for i in range(size+6) if i not in fixed]);origin=initial[active];gi=int(np.where(active==14)[0][0]);began=time.perf_counter();phase='integration';counts=dict(integration=0,quadrature=0);key=repr((model,tuple(active),chosen,caps,connected,isolated,dump))
     if cache is not None:
         if not isinstance(cache,Cache) or cache.key!=key or type(cache.created_at) not in (int,float) or not np.isfinite(cache.created_at) or not 0<=cache.created_at<=state.time:raise ValueError('Compatible, nonfuture Jacobian hint')
         matrix=np.asarray(cache.matrix,dtype=float)
@@ -42,8 +42,14 @@ def advance(model,state,duration,*,duty=0.,clutch_capacity=0.,brake_capacity=150
         return matrix
     if not use_cache:
         matrix=jac(0.,np.zeros_like(origin));cache=Cache(key,state.time,tuple(map(tuple,matrix)))
+    first=True;refreshes=0
+    def adaptive_jac(t,increment):
+        nonlocal first,cache,matrix,refreshes
+        if first:first=False;return matrix
+        matrix=jac(t,increment);refreshes+=1;cache=Cache(key,float(state.time+t),tuple(map(tuple,matrix)))
+        return matrix
     # Always solve the original residual. The hint changes only Newton's matrix.
-    sol=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,jac=matrix,rtol=tolerance,atol=tolerance*.01,max_step=duration/5,dense_output=True)
+    sol=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,jac=adaptive_jac,rtol=tolerance,atol=tolerance*.01,max_step=duration/5,dense_output=True)
     if not sol.success:raise RuntimeError(sol.message)
     phase='quadrature'
     for t,increment in zip(sol.t,sol.y.T):evaluate(float(t),increment,False)
@@ -52,4 +58,4 @@ def advance(model,state,duration,*,duty=0.,clutch_capacity=0.,brake_capacity=150
     ledgers=np.zeros(12)
     for a,b in zip(sol.t[:-1],sol.t[1:]):ledgers+=quadrature.integrate(rates,float(a),float(b),(*range(9),10),atol=1e-12*(b-a)/duration)
     y=physical(sol.y[:,-1]);y[size+6:]+=ledgers[:-1];result=replace(state,physical=tuple(y),time=state.time+duration,numerical_defect=state.numerical_defect+float(ledgers[-1]));h.validate(model,result)
-    return result,dict(energy_error=h.accounted(model,result)-before,phase_calls=counts,elapsed_s=time.perf_counter()-began,cache_used=use_cache,scope='Fixed-mode opt-in Jacobian reuse; no event localization, complete cached restart or full lifecycle adoption'),cache
+    return result,dict(energy_error=h.accounted(model,result)-before,phase_calls=counts,elapsed_s=time.perf_counter()-began,cache_used=use_cache,jacobian_refreshes=refreshes,scope='Fixed-mode initial Jacobian hint with solver-requested refresh; no event localization, complete cached restart or full lifecycle adoption'),cache

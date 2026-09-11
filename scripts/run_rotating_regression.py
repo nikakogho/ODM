@@ -47,6 +47,7 @@ def sources():
     paths+=list(Path('scripts').glob('*wound_inventory*.py'))
     paths+=list(Path('scripts').glob('*retrieval*.py'))+list(Path('scripts').glob('*body_motion_controller*.py'))
     paths+=list(Path('scripts').glob('*cached_interval*.py'))+[Path('scripts/run_tracking_parameter_checks.py')]
+    paths+=[Path('scripts/diagnose_cached_jacobian.py'),Path('work/r12-cached-jacobian-witness-v1/failure.json')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
