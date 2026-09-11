@@ -13,7 +13,7 @@ class EventCandidateTests(unittest.TestCase):
 
     def test_invalid_duration_rejected(self):
         m,s=initial()
-        for duration in (0.,-1.,float('nan')):
+        for duration in (0.,-1.,float('nan'),np.float64(.001)):
             with self.assertRaises(ValueError):solver.advance(m,s,duration)
 
     def test_stiff_arrest_matches_resolved_explicit_reference(self):

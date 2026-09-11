@@ -45,10 +45,29 @@ The solver comparison uses the complete endpoint state. The controller
 comparison uses physical-unit position/speed/current bounds. Disconnect times
 are reported separately: they are sample-triggered and need not be bitwise
 equal. This is not proof of quietness between samples or a hardware procedure.
+The checkpointed handoff is between completed phases. It does not qualify
+restart halfway through the unloading supervisor: that would also require
+persisting its observation dwell and policy phase state.
 
 ```powershell
 .venv-r39-check/Scripts/python.exe scripts/run_motion_brake_handover.py --stopping work/r24-stopping-retrieval-v1 --output work/new-motion-handover
 ```
+
+## Coupled results
+
+The first v1 attempt exposes an event-localization scalar-type defect before
+the initial brake-engagement interval completes. The failure is retained and
+the one-line internal conversion is repaired; see
+[event-policy repair and state provenance](r12-event-time-scalar.md). The v2
+campaign uses an explicitly recorded policy handoff with an unchanged inner
+physical checkpoint, rather than rewriting historical source seals.
+
+Its first complete baseline releases the clutch at 0.757681680 s and observes
+brake-only hold until 0.777681680 s. Final rise is 29.919017 mm, motor current
+-3.966e-7 A, reel speed exactly zero under the static constraint, and body
+speed 0.737021 mm/s. Peak body speed during handover is 0.763547 mm/s and the
+maximum sampled accounted-energy error is 3.609e-9 J. The three-run summary,
+not this baseline alone, determines acceptance.
 
 ## What this cannot establish
 

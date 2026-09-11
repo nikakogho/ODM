@@ -27,7 +27,7 @@ def advance(model,state,duration,*,event_tolerance=1e-12,**settings):
             # Restart slightly before the bracket: rounding a saved gradient
             # right on the capacity boundary can change its static certificate.
             wave=np.sqrt(model.mechanical.material.ea/model.mechanical.material.density);c=model.gear.circuit;frequency=np.sqrt(model.gear.mesh_stiffness*(1/(model.gear.ratio**2*c.inertia)+1/model.gear.output_inertia))
-            limit=min(1e-5,.01*good.physical[6]/model.mechanical.cells/(wave+abs(good.physical[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10,.05/frequency,implicit.h.drive.rigid.environment_step_limit(model))
+            limit=float(min(1e-5,.01*good.physical[6]/model.mechanical.cells/(wave+abs(good.physical[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10,.05/frequency,implicit.h.drive.rigid.environment_step_limit(model)))
             if 16*event_tolerance>limit/4:raise ValueError('Event tolerance must resolve explicit bridge timescale')
             rollback=min(lo,max(16*event_tolerance,min(remaining*1e-4,limit/4)));bridge_start=lo-rollback
             good=state if bridge_start==0 else implicit.advance(model,state,bridge_start,**settings)[0]
