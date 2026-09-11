@@ -21,9 +21,12 @@ def compare(coarse,fine):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--coarse',type=Path);p.add_argument('--fine',type=Path);a=p.parse_args()
     if a.output.exists():p.error('Refusing overwrite')
     a.output.mkdir(parents=True)
+    if a.coarse is not None or a.fine is not None:
+        if a.coarse is None or a.fine is None:p.error('Both comparison paths required')
+        result=compare(*[json.loads(path.read_text()) for path in (a.coarse,a.fine)]);(a.output/'summary.json').write_text(json.dumps(result,indent=2));print(result);raise SystemExit(0 if result['passed'] else 1)
     paths={k:Path('work')/f'r25-articulated-launch-{k}-v1' for k in ('capture','capture-half','miss','failure','isolation')}
     rows={k:json.loads((v/'summary.json').read_text()) for k,v in paths.items()};result=compare(rows['capture'],rows['capture-half']);checks={}
     for key,expected in (('capture',['capture']),('miss',['miss']),('failure',['capture','receiver_failure']),('isolation',['capture'])):

@@ -17,11 +17,18 @@ def model():
     return d.Model(b.Model(mm,human,straps,cable_environment=e.Environment(mm,(launcher,))),d.d.electrical.from_inputs(reference()))
 
 
-def run(output,dt,case,backend='reference',duration=.04):
-    output.mkdir(parents=True);m=model();m=replace(m,mechanical=replace(m.mechanical,backend=backend));start=c.State(c.h.State(d.initial(m)));hook,_=c.hook(m,start)
+def run(output,dt,case,backend=None,duration=.04,inputs=None):
+    from scripts import articulated_model_inputs
+    output.mkdir(parents=True);document=None
+    if inputs is None:m=model()
+    else:m,document=articulated_model_inputs.parse(inputs.read_bytes())
+    if backend is not None:m=replace(m,mechanical=replace(m.mechanical,backend=backend))
+    start=c.State(c.h.State(d.initial(m)));hook,_=c.hook(m,start)
     target=c.Receiver(center=tuple(map(float,hook+np.array((.002,.1 if case=='miss' else 0.,0.)))),stiffness=1000.,damping=2.,capacity=.5 if case=='failure' else 1000.)
     schedule=[dict(time=0.,request=0.,clutch_capacity=0.,brake_capacity=0.,isolated=False),dict(time=.02,request=-10.,clutch_capacity=1.,brake_capacity=0.,isolated=case=='isolation')]
-    source=restart.r.sources();source[__file__]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();energy=c.accounted(m,target,start);state=start;frames=[];clock=time.perf_counter();max_error=0.;statistics=dict(calls=0,rejected=0);steps=0
+    source=restart.r.sources();source[__file__]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();warmup=time.perf_counter()
+    energy=c.accounted(m,target,start);c.step(m,target,start,dt);warmup=time.perf_counter()-warmup
+    state=start;frames=[];clock=time.perf_counter();max_error=0.;statistics=dict(calls=0,rejected=0);steps=0
     def frame():
         s=state.hybrid.drive;row=b.environment(m.mechanical,np.array(s.q),np.array(s.v));x,v=c.hook(m,state)
         return dict(time=s.time,q=s.q,v=s.v,circuit=s.circuit,receiver_load=c.load(m,target,state),strap_loads=row[3],energy_error=c.accounted(m,target,state)-energy,captured=state.anchor is not None,failed=state.failed,hook_speed=float(np.linalg.norm(v)))
@@ -41,12 +48,13 @@ def run(output,dt,case,backend='reference',duration=.04):
         (output/'restart.json').write_text(restart.r.common.canonical(packet));report=dict(completed=True)
     except Exception as error:report=dict(completed=False,error=repr(error))
     current=restart.r.sources();current[__file__]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    report.update(case=case,dt=dt,duration=duration,model=asdict(m),receiver=asdict(target),schedule=schedule,final_state=asdict(state),energy_reference=energy,max_energy_error=max_error,events=state.events,steps=steps,statistics=statistics,elapsed=time.perf_counter()-clock,sources=source,sources_unchanged=source==current,scope='Bounded one-cell EA100 N, zero gravity, synthetic 120 kg articulated body, spring launch, ideal receiver; not full-duty retrieval or validation')
+    report['input_document']=document;report['input_document_sha256']=None if document is None else restart.r.common.digest(document)
+    report.update(case=case,dt=dt,duration=duration,model=asdict(m),receiver=asdict(target),schedule=schedule,final_state=asdict(state),energy_reference=energy,max_energy_error=max_error,events=state.events,steps=steps,statistics=statistics,warmup_seconds=warmup,elapsed=time.perf_counter()-clock,sources=source,sources_unchanged=source==current,scope='Bounded one-cell EA100 N, zero gravity, synthetic 120 kg articulated body, spring launch, ideal receiver; not full-duty retrieval or validation')
     (output/'summary.json').write_text(json.dumps(report,indent=2));(output/'frames.json').write_text(json.dumps(frames));print({k:report[k] for k in ('case','dt','completed','max_energy_error','events','elapsed','sources_unchanged')},flush=True)
     if not report['completed'] or not report['sources_unchanged']:raise RuntimeError(report.get('error','Source change'))
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--case',choices=('capture','miss','failure','isolation'),default='capture');p.add_argument('--dt',type=float,default=1e-4);p.add_argument('--backend',choices=('reference','compiled'),default='reference');p.add_argument('--duration',type=float,default=.04);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--case',choices=('capture','miss','failure','isolation'),default='capture');p.add_argument('--dt',type=float,default=1e-4);p.add_argument('--backend',choices=('reference','compiled'));p.add_argument('--duration',type=float,default=.04);p.add_argument('--inputs',type=Path);a=p.parse_args()
     if a.output.exists() or not 0<a.dt<=1e-4 or not .04<=a.duration<=1.:p.error('Fresh output, dt in (0, 1e-4] and duration in [0.04, 1] required')
-    run(a.output,a.dt,a.case,a.backend,a.duration)
+    run(a.output,a.dt,a.case,a.backend,a.duration,a.inputs)

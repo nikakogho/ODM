@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def sources():
     paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'scripts').glob('body_*.py'))+[ROOT/'scripts/articulated_body.py',ROOT/'scripts/reduced_coulomb.py',ROOT/'scripts/variational_restart.py',ROOT/'scripts/variational_dissipation.py',ROOT/'scripts/cable_bending.py',ROOT/'scripts/cable_self_contact.py',ROOT/'scripts/spherical_strap_route.py',ROOT/'scripts/arrow_mass_solve.py',ROOT/'scripts/sparse_winding_mass.py',ROOT/'work/r11_self_contact.py']+list((ROOT/'simulation/src/odm_sim').rglob('*.py'))
-    paths.append(ROOT/'scripts/articulated_compiled.py')
+    paths.extend((ROOT/'scripts/articulated_compiled.py',ROOT/'scripts/articulated_model_inputs.py'))
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 

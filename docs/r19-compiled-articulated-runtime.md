@@ -22,6 +22,16 @@ reference evaluation remains available. Short launch runs on both backends are
 the next whole-path parity check; kernel parity alone is not a lifecycle claim.
 Cold compilation and warm execution must be distinguished in runtime reports.
 
+The fresh 40 ms compiled/reference launch pair matches q/v/circuit to maximum
+4.44e-16 and has identical receiver events (`work/r25-articulated-backend-comparison-v1`).
+Cold-path elapsed times were 29.21 s compiled versus 26.52 s reference: this
+short run is not an end-to-end speed win. With explicit warmup separately
+recorded, the compiled 200 ms runs take 31.43 s at 100 us and 62.62 s at 50 us,
+plus about 39.5 s startup each. They pass the unchanged timestep comparison;
+maximum state-rate difference is 5.14e-11 and energy discrepancy stays below
+1.11e-8 J (`work/r25-articulated-200ms-comparison-v1`). This remains the soft,
+zero-gravity fixture, not full travel or controlled hold.
+
 Separately, profiling a warm free-port eight-cell rigid hybrid fixture shows
 100 steps plus energy evaluation in about 0.254 s under instrumentation
 (`work/r12-hybrid-profile-v1`). Force integration and hybrid mode checks dominate;
