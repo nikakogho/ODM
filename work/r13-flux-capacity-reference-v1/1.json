@@ -1,0 +1,145 @@
+{
+  "model": {
+    "mechanical": {
+      "material": {
+        "ea": 2500000.0,
+        "density": 0.015
+      },
+      "cells": 4,
+      "total_length": 25.0,
+      "dry_mass": 160.0,
+      "hook_mass": 0.45,
+      "radius": 0.05,
+      "dry_inertia": 0.001,
+      "winding": {
+        "line_diameter": 0.005,
+        "drum_width": 0.08,
+        "packing": 0.8,
+        "flange_radius": 0.1
+      },
+      "gravity": [
+        0.0,
+        -9.81,
+        0.0
+      ]
+    },
+    "gear": {
+      "circuit": {
+        "inductance": 0.001,
+        "motor_resistance": 0.15,
+        "esc_resistance": 0.01,
+        "inertia": 0.002,
+        "viscous": 0.0001,
+        "bus_capacity": 0.01,
+        "battery_capacity_ah": 9.0,
+        "empty_voltage": 42.0,
+        "full_voltage": 58.8,
+        "battery_resistance": 0.1,
+        "discharge_limit": 90.0,
+        "charge_limit": 9.0,
+        "dump_resistance": 2.0,
+        "dump_voltage": 59.0,
+        "maximum_bus_voltage": 80.0,
+        "snubber_resistance": 2.0
+      },
+      "ratio": 16.0,
+      "output_inertia": 0.01,
+      "mesh_stiffness": 100.0,
+      "mesh_damping": 0.1,
+      "output_viscous": 0.0001
+    },
+    "environment": {
+      "anchor": [
+        0.0,
+        1.0164062145699997,
+        0.0
+      ],
+      "stiffness": 100000.0,
+      "damping": 100.0
+    }
+  },
+  "state": {
+    "physical": [
+      0.0,
+      -9.99966311506385e-07,
+      0.0,
+      0.0,
+      -0.009999075724987457,
+      0.0,
+      1.0000000068696682,
+      0.00022004848820169503,
+      0.0,
+      1.0006292704768687,
+      0.0,
+      0.0,
+      -0.0003215787137089082,
+      0.0,
+      0.0,
+      1.000630240408021,
+      0.0,
+      0.0,
+      1.0006302579428072,
+      0.0,
+      0.0,
+      1.0006302724252145,
+      0.0,
+      0.0,
+      1.000630283500682,
+      0.0,
+      0.0,
+      -0.008731995111666157,
+      0.0,
+      0.0,
+      -0.006356686331132506,
+      0.0,
+      0.0,
+      -0.003964311000732532,
+      0.0,
+      0.0,
+      -0.0015645807349592804,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0813275269140765e-05,
+      0.010954958026967542,
+      2.2500042555931082e-10
+    ],
+    "time": 0.0001,
+    "modes": [
+      2,
+      1
+    ],
+    "numerical_defect": 2.3313928111445135e-07,
+    "projection_work": -5.696336304747143e-38,
+    "events": [
+      {
+        "time": 6.944486236572286e-06,
+        "kind": "capacity",
+        "bracket_start": 6.944485473632832e-06,
+        "bracket_end": 6.944486236572286e-06,
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  "energy_error": -1.1641532182693481e-10,
+  "dt": 5e-08
+}

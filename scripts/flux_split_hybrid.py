@@ -68,7 +68,11 @@ def step(m,s,dt,duty=0.,caps=(0.,0.),event_tolerance=1e-12,**switches):
                 mid=(lo+hi)/2
                 try:trial(m,s,mid,duty,caps,switches);lo=mid
                 except drive.Transition as current:hi=mid;reason=current
-            event=trial(m,s,hi,duty,caps,switches,probe=True);event=project(m,event,reason.indices)
+            event=trial(m,s,hi,duty,caps,switches,probe=True)
+            # A capacity-event probe still obeys the old static kinematics up
+            # to the event. Roundoff velocity must not select the new slip sign.
+            constraints=tuple(sorted(set(reason.indices)|{i for i,value in enumerate(s.modes) if value==0}))
+            event=project(m,event,constraints)
             chosen=drive.evaluate(m,event.physical,duty,caps,**switches)[1]['modes']
             if chosen==s.modes:raise RuntimeError('Bracket did not produce a resolved mode change')
             event=replace(event,modes=chosen,events=(*event.events,dict(time=event.time,kind=reason.reason,bracket_start=s.time+lo,bracket_end=s.time+hi,before=s.modes,after=chosen)));s=event
