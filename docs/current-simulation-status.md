@@ -65,9 +65,11 @@ cases. It has no rotating harness or resolved guide yet. See
 | Configured rigid input entry point | Exact complete-state and supervisor parity with the old 20 ms baseline; explicit observation convention |
 | New flux branch, reel-speed retrieval | **Fail** body-speed criterion: 8.57 mm rise but 0.14457 m/s upward speed at 0.15 s; solver and controller-step refinements pass |
 | New flux branch, body-aware retrieval | Pass over 0.3 s: 20.076 mm rise and 0.100291 m/s upward speed, with tighter-solver/half-controller-step agreement; preloaded translating 160 kg load and changed 0.2 s ramp |
+| New flux branch, powered stopping | Three settings and full sampled-trajectory comparisons pass through 0.7 s; 29.921 mm rise, final-window peak body speed 0.8845 mm/s and reel speed 3.236 mm/s; motor still supplies holding torque |
 
 The new powered case is documented in [body-aware retrieval](r24-powered-body-tracking.md).
-It does not establish startup, stopping, full travel, spatial refinement or a
+Powered stopping is separately verified in [the stopping report](r24-powered-stopping.md).
+These cases do not establish startup, full travel, spatial refinement or a
 rotating harness. Its 120 A command clamp and component parameters are assumed,
 not verified hardware ratings. A separate refreshable-Jacobian candidate passes
 a short fixed-command replay with fewer evaluations, but has not established

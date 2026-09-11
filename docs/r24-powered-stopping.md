@@ -52,6 +52,19 @@ energy error is 6.985e-9 J. Final motor current is -100.426758 A: stopping has
 not unloaded the motor. These baseline numbers alone do not pass the three-run
 numerical campaign; its summary is the acceptance record.
 
+The complete three-run campaign now **passes every declared gate**, with
+unchanged sources (`work/r24-stopping-retrieval-v1/summary.json`). Tightening
+the solver changes the complete final state by at most 2.407e-11 in raw state
+units. Halving the controller step changes final body height by 0.158
+micrometres and final body speed by 0.00417 mm/s.
+
+The independent whole-trajectory comparisons also pass
+(`work/r24-stopping-trajectory-v1`). For the half-step comparison, maximum
+sampled differences are 2.505 micrometres body position, 2.071 micrometres
+material displacement, 0.02912 mm/s body speed, 0.05130 mm/s material speed,
+and 0.06725 A current. These are sampled temporal comparisons, not spatial
+convergence or continuous-time error bounds. The original limits are unchanged.
+
 Four additional assessor tests inject interior motion, electrical faults,
 excess energy error, truncated/sparse observation windows and controller
 refinement errors into explicitly synthetic data. These check rejection

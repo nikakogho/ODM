@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "complete": true,
+    "energy": true,
+    "solver_refinement": true,
+    "controller_position_refinement": true,
+    "controller_speed_refinement": true,
+    "controller_current_refinement": true,
+    "body_position": true,
+    "body_quiet": true,
+    "reel_quiet": true,
+    "quiet_window_present": true,
+    "current_envelope": true,
+    "electrical_envelope": true,
+    "clutch_locked_brake_disabled": true,
+    "sources_unchanged": true
+  },
+  "solver_state_error": 2.4060670122949546e-11,
+  "controller_endpoint_errors": {
+    "body_height": 1.5748785654398634e-07,
+    "body_vertical_speed": 4.16776988236469e-06,
+    "paid_length": 1.4198350406502414e-07,
+    "payout_speed": 3.1400730855660284e-06,
+    "current": 0.0006102608029436851
+  },
+  "final_observations": [
+    {
+      "time": 0.7,
+      "body_height": 0.029920519867084907,
+      "body_vertical_speed": -0.0007747538064731715,
+      "reference_height": 0.03,
+      "reference_speed": 0.0,
+      "paid_length": 0.9700769851074605,
+      "payout_speed": -0.0005279036070744239,
+      "current": -100.42675803584495,
+      "motor_speed": -0.12265720716932021,
+      "bus": 46.5157933110912,
+      "battery_current": 34.709717092806045,
+      "target_current": -100.42798577710272,
+      "duty": -0.3456238346498555,
+      "energy_error": -5.820766091346741e-10,
+      "modes": [
+        0,
+        2
+      ]
+    },
+    {
+      "time": 0.7,
+      "body_height": 0.029920519867090975,
+      "body_vertical_speed": -0.0007747538065460947,
+      "reference_height": 0.03,
+      "reference_speed": 0.0,
+      "paid_length": 0.9700769851074597,
+      "payout_speed": -0.0005279036072165307,
+      "current": -100.42675803584707,
+      "motor_speed": -0.12265720719338088,
+      "bus": 46.515793311088935,
+      "battery_current": 34.70971709282871,
+      "target_current": -100.42798577726869,
+      "duty": -0.34562383465083074,
+      "energy_error": -5.820766091346741e-10,
+      "modes": [
+        0,
+        2
+      ]
+    },
+    {
+      "time": 0.7,
+      "body_height": 0.029920362379228363,
+      "body_vertical_speed": -0.0007705860365908069,
+      "reference_height": 0.03,
+      "reference_speed": 0.0,
+      "paid_length": 0.9700771270909646,
+      "payout_speed": -0.0005310436801599899,
+      "current": -100.42614777504201,
+      "motor_speed": -0.12337755668470486,
+      "bus": 46.515825293857816,
+      "battery_current": 34.70939747861394,
+      "target_current": -100.42743076486714,
+      "duty": -0.34562286301066025,
+      "energy_error": -1.3154931366443634e-08,
+      "modes": [
+        0,
+        2
+      ]
+    }
+  ],
+  "quiet_window_peak_body_speed": 0.000884461584143966,
+  "quiet_window_peak_reel_speed": 0.003235596017698274,
+  "passed": true,
+  "scope": "Body-aware exact-state control, preloaded translating 160 kg reference, 0.2 s ramp to 0.1 m/s; optional delayed negative ramp for powered stopping. Assumed parameters and 120 A command clamp, not hardware rating, noisy controller, brake handover or full rotating/harness qualification."
+}
