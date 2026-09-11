@@ -38,6 +38,7 @@ def sources():
     paths+=list(Path('scripts').glob('*flux_event*.py'))+list(Path('scripts').glob('*flux_arrest*.py'))
     paths+=list(Path('scripts').glob('*flux_connected*.py'))
     paths+=list(Path('scripts').glob('*flux_clutch*.py'))
+    paths+=list(Path('scripts').glob('*flux_continuation_contract*.py'))+list(Path('scripts').glob('*motor_hold*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -99,6 +100,7 @@ names+=['scripts.test_supported_linear_oracle']
 names+=['scripts.test_flux_interval_candidate','scripts.test_flux_interval_checkpoint']
 names+=['scripts.test_flux_event_candidate']
 names+=['scripts.test_flux_connected_interval']
+names+=['scripts.test_flux_continuation_contract','scripts.test_motor_hold_reference']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
