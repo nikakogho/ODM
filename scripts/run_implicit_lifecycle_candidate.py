@@ -1,5 +1,5 @@
 """Source-bound continuous lifecycle candidate with Radau fixed-mode intervals."""
-import argparse,json,sys,time,hashlib
+import argparse,json,sys,time,hashlib,os
 from dataclasses import asdict
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -12,7 +12,7 @@ from simulation.src.odm_sim.r30_winding_inputs import reference
 
 def sources():
     paths=list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
-    paths+=[Path('scripts')/name for name in ('implicit_drive_trial.py','implicit_hybrid_candidate.py','implicit_capture_candidate.py','run_implicit_lifecycle_candidate.py','variational_dissipation.py','cable_bending.py','cable_self_contact.py','arrow_mass_solve.py','sparse_winding_mass.py')]+[Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
+    paths+=[Path('scripts')/name for name in ('implicit_drive_trial.py','implicit_hybrid_candidate.py','implicit_capture_candidate.py','run_implicit_lifecycle_candidate.py','passive_heat_quadrature.py','variational_dissipation.py','cable_bending.py','cable_self_contact.py','arrow_mass_solve.py','sparse_winding_mass.py')]+[Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 
@@ -39,7 +39,7 @@ def run(a):
             if steps%100==0:print(dict(steps=steps,time=state.hybrid.drive.time,elapsed=time.perf_counter()-started,energy_error=max_error),flush=True)
         report=dict(completed_horizon=True)
     except Exception as error:report=dict(completed_horizon=False,error=repr(error))
-    frames.append(frame());report.update(source_unchanged=manifest==sources(),source_manifest=manifest,model=asdict(m),environment=asdict(base),receiver=asdict(receiver),final_state=asdict(state),events=state.events,supervisor=asdict(clock),controller=asdict(clock.feedback),controller_parameters=asdict(params),controller_period=clock_params.period,energy_reference=energy,max_energy_error=max_error,steps=steps,elapsed=time.perf_counter()-started,method='Radau-candidate',tolerance=a.tolerance,outer_dt=a.dt,budget=a.budget,scope='Unpromoted soft EA6000 N / 6 Ns / zero-gravity rigid-person lifecycle; not full duty')
+    frames.append(frame());report.update(source_unchanged=manifest==sources(),source_manifest=manifest,model=asdict(m),environment=asdict(base),receiver=asdict(receiver),final_state=asdict(state),events=state.events,supervisor=asdict(clock),controller=asdict(clock.feedback),controller_parameters=asdict(params),controller_period=clock_params.period,energy_reference=energy,max_energy_error=max_error,steps=steps,elapsed=time.perf_counter()-started,method='Radau-candidate',tolerance=a.tolerance,outer_dt=a.dt,budget=a.budget,runtime_environment={key:os.environ.get(key) for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},scope='Unpromoted soft EA6000 N / 6 Ns / zero-gravity rigid-person lifecycle; not full duty')
     (a.output/('summary.json' if report['completed_horizon'] else 'failure.json')).write_text(json.dumps(report,indent=2));(a.output/'frames.json').write_text(json.dumps(frames));print({k:report[k] for k in ('completed_horizon','source_unchanged','max_energy_error','steps','elapsed')},flush=True)
     if not report['completed_horizon'] or not report['source_unchanged']:raise RuntimeError(report.get('error','Source changed'))
 

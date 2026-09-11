@@ -5,6 +5,10 @@ Separate from the qualified hybrid orchestrator until its event tests pass.
 import numpy as np
 from scipy.integrate import solve_ivp
 from experiments import variational_electrical as d,variational_ports as ports,variational_compiled as compiled
+from scripts import passive_heat_quadrature as quadrature
+
+
+class NumericalResolutionError(RuntimeError):pass
 
 
 def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,friction_trial=None,environment=None,tolerance=1e-9,maximum_evaluations=20000,_event_probe=False):
@@ -17,7 +21,7 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
     locked=None if s.mode=='free' else ports.Sticking(m.mechanical,np.array(s.q),np.array(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
     z=np.array(s.q) if locked is None else locked.q;u=np.array(s.v) if locked is None else locked.v;n=len(z);params=compiled.parameters(m.mechanical)
     calls=0
-    def rhs(time,y,physical=False):
+    def rhs(time,y,physical=False,heat_only=False):
         nonlocal calls
         calls+=1
         if calls>maximum_evaluations:raise RuntimeError('Implicit interval evaluation budget exhausted')
@@ -35,12 +39,15 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(heat)!=2:raise ValueError('Complete friction force and heat')
             for value in heat:d.finite(float(value),'friction heat',nonnegative=physical or friction_trial is None)
             force+=extra
+        heat_rates=np.array((*de[5:12],*heat,environment_heat))
+        if heat_only and locked is None:return heat_rates
         if locked is None:
             acc=compiled.evaluate_raw(params,q,v,force)[0] if m.numerical_backend=='compiled' else d.w.evaluate(m.mechanical,q,v,force)['acceleration']
         else:
             acc,reactions=locked.response(zz,uu,force,m.numerical_backend)
             for kind,value in reactions.items():
                 if physical and not _event_probe and abs(value)>(clutch_capacity if kind=='clutch' else brake_capacity)+1e-10:raise d.CapacityTransition(kind)
+        if heat_only:return heat_rates
         return np.concatenate((uu,acc,np.array((de[0],de[3],de[4],*de[5:12])),heat,(environment_heat,)))
     y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat)))
     # Solve increments so the large chemical-energy state does not dominate
@@ -48,20 +55,12 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
     solution=solve_ivp(lambda t,change:rhs(t,y+change),(0.,dt),np.zeros_like(y),method='Radau',rtol=tolerance,atol=tolerance,dense_output=True)
     if not solution.success:raise RuntimeError('Implicit drive solve failed: '+solution.message)
     for time in solution.t:rhs(time,y+solution.sol(time),physical=True)
-    final=y+solution.y[:,-1];heat_start=2*n+3;integrals=[]
-    for order in (3,6):
-        nodes,weights=np.polynomial.legendre.leggauss(order);integral=np.zeros(len(y)-heat_start)
-        for left,right in zip(solution.t[:-1],solution.t[1:]):
-            for node,weight in zip(nodes,weights):
-                time=(left+right)/2+node*(right-left)/2;rates=rhs(time,y+solution.sol(time),physical=True)[heat_start:]
-                if np.min(rates)<0:raise RuntimeError('Negative physical heat rate')
-                integral+=weight*(right-left)/2*rates
-        integrals.append(integral)
-    quadrature_error=float(np.max(abs(integrals[0]-integrals[1])))
-    if quadrature_error>tolerance:raise RuntimeError('Physical heat quadrature unresolved')
-    heat_correction=float(np.max(abs(final[heat_start:]-y[heat_start:]-integrals[1])))
-    if heat_correction>10*tolerance:raise RuntimeError('Implicit heat state disagrees with physical quadrature')
-    final[heat_start:]=y[heat_start:]+integrals[1]
+    final=y+solution.y[:,-1];heat_start=2*n+3
+    try:integral,heat_stats=quadrature.integrate(lambda time:rhs(time,y+solution.sol(time),physical=True,heat_only=True),solution.t,tolerance)
+    except quadrature.UnresolvedHeat as error:raise NumericalResolutionError(str(error)) from error
+    quadrature_error=heat_stats['error_estimate'];heat_correction=float(np.max(abs(final[heat_start:]-y[heat_start:]-integral)))
+    if heat_correction>10*tolerance:raise NumericalResolutionError('Implicit heat state disagrees with physical quadrature')
+    final[heat_start:]=y[heat_start:]+integral
     z=final[:n];u=final[n:2*n];q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
     result=d.State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),s.time+dt,opened,isolated,s.mode,*map(float,final[-3:]));d.validate(m,result)
-    return result,dict(evaluations=solution.nfev,total_evaluations=calls,jacobians=solution.njev,factorizations=solution.nlu,accepted_steps=len(solution.t)-1,heat_evaluations=9*(len(solution.t)-1),heat_quadrature_error=quadrature_error,heat_quadrature_correction=heat_correction)
+    return result,dict(evaluations=solution.nfev,total_evaluations=calls,jacobians=solution.njev,factorizations=solution.nlu,accepted_steps=len(solution.t)-1,heat_evaluations=heat_stats['evaluations'],heat_quadrature_depth=heat_stats['maximum_depth'],heat_quadrature_error=quadrature_error,heat_quadrature_correction=heat_correction)

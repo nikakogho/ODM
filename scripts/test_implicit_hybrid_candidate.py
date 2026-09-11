@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from dataclasses import replace
 import numpy as np
 from scripts import implicit_hybrid_candidate as candidate
@@ -46,6 +47,17 @@ class ImplicitHybridTests(unittest.TestCase):
         m=self.model();base=d.initial(m);v=list(base.v);v[6]=.02;v[-1]=-.1;s=h.State(replace(base,v=tuple(v)));energy=h.accounted(m,s)
         for _ in range(20):s=candidate.step(m,s,.0001,clutch_capacity=1.,brake_capacity=1.)
         self.assertGreater(s.drive.clutch_heat,0.);self.assertGreater(s.drive.brake_heat,0.);self.assertLess(abs(h.accounted(m,s)-energy),1e-6);self.assertLess(abs(s.projection_work),1e-8)
+
+    def test_numerical_retry_splits_without_swallowing_budget_failures(self):
+        m=self.model();start=h.State(d.initial(m));calls=[]
+        def advance(model,s,dt,**commands):
+            calls.append(dt)
+            if dt>5e-5:raise candidate.implicit.NumericalResolutionError('fixture')
+            return replace(s,drive=replace(s.drive,time=s.drive.time+dt))
+        with patch.object(candidate,'_step',side_effect=advance):end=candidate.step(m,start,1e-4)
+        self.assertEqual(end.drive.time,1e-4);self.assertEqual(len(calls),3)
+        with patch.object(candidate,'_step',side_effect=RuntimeError('budget')):
+            with self.assertRaises(RuntimeError):candidate.step(m,start,1e-4)
 
 
 if __name__=='__main__':unittest.main()

@@ -20,7 +20,7 @@ def compare(a,b,kind):
         if manifests[0]!=manifests[1] or a['method']!=b['method'] or a['tolerance']!=b['tolerance'] or b['outer_dt']!=a['outer_dt']/2:raise ValueError('Identical sources/tolerance and halved outer interval required')
     else:
         methods=[r.get('method','explicit-adaptive' if r.get('adaptive') else 'unknown') for r in (a,b)]
-        allowed={'scripts/adaptive_trial.py','scripts/implicit_drive_trial.py','scripts/implicit_hybrid_candidate.py','scripts/implicit_capture_candidate.py','scripts/run_implicit_lifecycle_candidate.py'}
+        allowed={'scripts/adaptive_trial.py','scripts/implicit_drive_trial.py','scripts/implicit_hybrid_candidate.py','scripts/implicit_capture_candidate.py','scripts/run_implicit_lifecycle_candidate.py','scripts/passive_heat_quadrature.py'}
         if set(methods)!={'Radau-candidate','explicit-adaptive'} or not (set(manifests[0])^set(manifests[1]))<=allowed:raise ValueError('Only declared solver implementation difference permitted')
     states=[row['final_state']['hybrid']['drive'] for row in (a,b)]
     model=w.Model(**{k:tuple(v) if isinstance(v,list) else v for k,v in a['model']['mechanical'].items()})

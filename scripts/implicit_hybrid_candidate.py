@@ -34,7 +34,7 @@ def trial(m,s,dt,caps,request,isolated,tolerance,event_probe=False,environment=N
     return replace(s,drive=end)
 
 
-def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,tolerance=1e-9,event_tolerance=1e-10,environment=None):
+def _step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,tolerance=1e-9,event_tolerance=1e-10,environment=None):
     reference.drive.validate(m,s.drive);reference.finite(dt,'step',positive=True);reference.finite(event_tolerance,'event tolerance',positive=True)
     for cap in (clutch_capacity,brake_capacity):reference.finite(cap,'capacity',nonnegative=True)
     caps=(clutch_capacity,brake_capacity);end_time=s.drive.time+dt;zeros=() if s.modes is None else tuple(i for i,x in enumerate(s.modes) if x==0);chosen=reference.select(m,s.drive,caps,known_zero=zeros,environment=environment)
@@ -59,3 +59,14 @@ def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,
             event=dict(time=accepted.drive.time,bracket_start=s.drive.time+low,bracket_end=s.drive.time+high,reason=last.reason,before=old,after=selected)
             s=replace(accepted,modes=selected,events=(*s.events,event))
     raise RuntimeError('Implicit hybrid event budget exhausted')
+
+
+def step(m,s,dt,*,_depth=0,_budget=None,**commands):
+    if _budget is None:_budget={'calls':0}
+    _budget['calls']+=1
+    if _budget['calls']>256:raise RuntimeError('Implicit interval refinement call budget exhausted')
+    try:return _step(m,s,dt,**commands)
+    except implicit.NumericalResolutionError:
+        if _depth>=20 or dt/2<1e-14:raise
+        left=step(m,s,dt/2,_depth=_depth+1,_budget=_budget,**commands)
+        return step(m,left,dt/2,_depth=_depth+1,_budget=_budget,**commands)

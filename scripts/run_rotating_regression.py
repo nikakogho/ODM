@@ -11,6 +11,7 @@ def sources():
     paths+=list(Path('scripts').glob('*body_environment_join*.py'))+list(Path('scripts').glob('*body_capture*.py'))+list(Path('scripts').glob('*articulated_compiled*.py'))+list(Path('scripts').glob('*articulated*campaign*.py'))+list(Path('scripts').glob('*articulated_model_inputs*.py'))
     paths+=list(Path('scripts').glob('*implicit*trial*.py'))+list(Path('scripts').glob('*viscous_cable_spectrum*.py'))+list(Path('scripts').glob('*implicit*candidate*.py'))+list(Path('scripts').glob('*compare_implicit_lifecycle*.py'))
     paths+=list(Path('scripts').glob('*articulated_scenario_inputs*.py'))+[Path('scripts/simulate_articulated_scenario.py')]
+    paths+=list(Path('scripts').glob('*passive_heat_quadrature*.py'))+list(Path('scripts').glob('*articulated_gravity_equivalence*.py'))+[Path('scripts/diagnose_implicit_heat.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -41,6 +42,7 @@ names+=['scripts.test_implicit_hybrid_candidate']
 names+=['scripts.test_implicit_capture_candidate']
 names+=['scripts.test_compare_implicit_lifecycle']
 names+=['scripts.test_articulated_scenario_inputs']
+names+=['scripts.test_passive_heat_quadrature','scripts.test_articulated_gravity_equivalence']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

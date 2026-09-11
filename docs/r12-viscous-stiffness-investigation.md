@@ -107,3 +107,29 @@ The fixed-interval implicit solver now has an explicit 20,000-evaluation
 ceiling, with a test that budget exhaustion raises rather than silently
 accepting. The corresponding pre-scenario full suite passes 200 tests
 (`work/r12-implicit-bounded-regression-v3`).
+
+## Adaptive heat repair and retained limits
+
+The first adaptive repair also failed independent tests: interior Gauss rules
+could both miss an endpoint kink, and allocating error tolerance in proportion
+to interval width prevented convergence at a jump. The repaired positive-weight
+integrator compares Gauss rules with endpoint/midpoint samples and refines the
+largest estimated error against a global budget. Polynomial, kink, discontinuous
+and negative-rate cases are tested. This remains an error estimator, not a proof
+against every possible unsampled oscillation. Numerical heat-resolution failures
+alone trigger bounded interval refinement (20 levels and 256 calls); physical
+domain and evaluation-budget failures are not swallowed.
+
+The retained 45.2 ms state passes a diagnostic next interval under the repair
+(`work/r12-implicit-heat-repair-diagnostic-v1`). This explicitly changes solver
+sources and is not a source-equivalent restart or continuous acceptance. The
+fresh experimental regression passes **207 tests**, with no failures, errors,
+skips or expected failures and unchanged sources, in 104.55 s
+(`work/r12-adaptive-heat-regression-v4`). A fresh continuous 0.5 s run is pending.
+
+The explicit sixteen-cell run exhausted its 3000 s budget at 0.471445813 s,
+after capture at 0.425512612 s, with maximum energy discrepancy 1.86e-9 J
+(`work/r25-viscosity6-sparse-mesh16-v1`). This is incomplete. The capture time
+already differs materially from the eight-cell value; small energy error does
+not establish trajectory convergence. A source-bound continuation to 1 s has
+an additional declared 1800 s budget, based on the faster post-capture progress.
