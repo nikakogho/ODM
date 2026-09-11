@@ -19,7 +19,7 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **275 tests**, with
+The latest full experimental regression at this update is **278 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
@@ -38,6 +38,7 @@ and labeled integrated validation.
 | Full-weight short release/hold | 100 N m numerical capacity holds; 10 N m slips; under-capacity half-step check passes over 20 ms |
 | Rigid twin short launch campaign | Capture/miss/weak receiver/isolation, each refined, passes over 40 ms; EA100 N and zero gravity |
 | Articulated twin short launch campaign | All eight corresponding scenario-file-driven runs pass fixed behavior/refinement checks; same short/soft/zero-g limits |
+| Unequal-line articulated launch | Complete v2 inputs/restarts; coarse rate refinement fails, next finer pair passes over 40 ms; no spatial qualification |
 | Full-weight articulated twin equilibrium | 120 kg person + 40 kg carried, EA2.5 MN, two lines; 44.216 N m static brake reaction per line at assumed geometry |
 | Configured rigid input entry point | Exact complete-state and supervisor parity with the old 20 ms baseline; explicit observation convention |
 

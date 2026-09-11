@@ -11,14 +11,15 @@ def parse(raw):
     if not isinstance(raw,bytes) or len(raw)>1048576:raise ValueError('Bounded complete scenario JSON')
     doc=json.loads(raw,object_pairs_hook=common.unique,parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Nonfinite JSON')))
     single.exact(doc,('schema','name','units','model','receivers','initial_state','commands','dt','duration','provenance'))
-    if doc['schema']!='articulated-dual-scenario-v1' or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Named SI scenario')
+    if doc['schema'] not in ('articulated-dual-scenario-v1','articulated-dual-scenario-v2') or doc['units']!='SI-radians' or not isinstance(doc['name'],str) or not doc['name'].strip():raise ValueError('Named SI scenario')
     single.exact(doc['provenance'],SECTIONS)
     for row in doc['provenance'].values():
         single.exact(row,('status','source'))
         if row['status'] not in ('assumed','published','measured') or not isinstance(row['source'],str) or not row['source'].strip():raise ValueError('Explicit per-section provenance')
     rawmodel=doc['model'];single.exact(rawmodel,('mechanical','drives'));body=rawmodel['mechanical'];single.exact(body,[f.name for f in fields(d.body.Model)])
-    rawcable=body['cable'];single.exact(rawcable,('mechanical','outlets'))
-    cable=d.body.twin.Model(common.restore(single.w.Model(),rawcable['mechanical']),common.restore(((0.,0.,0.),(0.,0.,0.)),rawcable['outlets']))
+    rawcable=body['cable'];legacy=doc['schema']=='articulated-dual-scenario-v1';single.exact(rawcable,('mechanical','outlets') if legacy else ('mechanical','outlets','line_models'))
+    line_models=None if legacy or rawcable['line_models'] is None else single.collection(single.w.Model(),rawcable['line_models'])
+    cable=d.body.twin.Model(common.restore(single.w.Model(),rawcable['mechanical']),common.restore(((0.,0.,0.),(0.,0.,0.)),rawcable['outlets']),line_models)
     person=body['person'];single.exact(person,('segments','gravity'))
     person=single.person.Model(single.collection(single.person.Segment(-1,1.,(1.,1.,1.)),person['segments']),common.restore((0.,0.,0.),person['gravity']))
     straps=single.collection(single.b.Strap((0.,0.,0.),0,(0.,0.,0.),0.,0.),body['straps'])
@@ -29,7 +30,9 @@ def parse(raw):
     template=e.Spring(e.Point('upper'),e.Point('hook'),0.,0.)
     if rawenv is not None:
         single.exact(rawenv,('mechanical','lines','common_springs'))
-        if common.canonical(rawenv['mechanical'])!=common.canonical(asdict(cable)):raise ValueError('Exact common cable environment model')
+        expected_cable=asdict(cable)
+        if legacy:expected_cable.pop('line_models')
+        if common.canonical(rawenv['mechanical'])!=common.canonical(expected_cable):raise ValueError('Exact common cable environment model')
         if not isinstance(rawenv['lines'],list) or len(rawenv['lines'])!=2:raise ValueError('Two line environments')
         lines=[]
         for i,line in enumerate(rawenv['lines']):
@@ -53,5 +56,5 @@ def parse(raw):
 
 def document(model,receivers,state,commands,dt,duration,name):
     if state.hybrid.modes is not None or state.hybrid.events or state.hybrid.projection_work or state.attachments!=(c.Attachment(),c.Attachment()):raise ValueError('Fresh scenario cannot discard hybrid or attachment history')
-    result=dict(schema='articulated-dual-scenario-v1',name=name,units='SI-radians',model=asdict(model),receivers=[asdict(r) for r in receivers],initial_state=asdict(state.hybrid.drive),commands=commands,dt=dt,duration=duration,provenance={key:dict(status='assumed',source='Provisional numerical fixture, not measured or hardware-qualified') for key in SECTIONS})
+    result=dict(schema='articulated-dual-scenario-v2',name=name,units='SI-radians',model=asdict(model),receivers=[asdict(r) for r in receivers],initial_state=asdict(state.hybrid.drive),commands=commands,dt=dt,duration=duration,provenance={key:dict(status='assumed',source='Provisional numerical fixture, not measured or hardware-qualified') for key in SECTIONS})
     parse(common.canonical(result).encode());return result

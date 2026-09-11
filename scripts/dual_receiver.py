@@ -48,7 +48,8 @@ def validate(m,s):
 
 def hook(m,s,line):
     if line not in (0,1):raise ValueError('Two line indices')
-    index=m.mechanical.indices(line)[7+3*(m.mechanical.mechanical.cells-1):10+3*(m.mechanical.mechanical.cells-1)]
+    cells=m.mechanical.component(line).cells
+    index=m.mechanical.indices(line)[7+3*(cells-1):10+3*(cells-1)]
     return np.asarray(s.hybrid.drive.q)[index],np.asarray(s.hybrid.drive.v)[index]
 
 

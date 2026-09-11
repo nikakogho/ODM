@@ -5,6 +5,7 @@ Those fractions are never treated as separate physical bodies. Both local
 coordinate maps point to the SAME global body coordinates and rates.
 """
 from dataclasses import dataclass,replace
+from functools import lru_cache
 import numpy as np
 from experiments import variational_winding as w
 
@@ -13,25 +14,32 @@ from experiments import variational_winding as w
 class Model:
     mechanical: w.Model
     outlets: tuple = ((0.,.2,.1),(0.,-.2,-.1))
+    line_models: tuple | None = None
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model):raise ValueError('Explicit mechanical model required')
         if self.mechanical.lower_mass:raise ValueError('This assembly does not include an extra ideal lower joint')
         if not isinstance(self.outlets,tuple) or len(self.outlets)!=2 or any(not isinstance(x,tuple) or len(x)!=3 or not np.all(np.isfinite(x)) for x in self.outlets):raise ValueError('Two finite outlets required')
+        if self.line_models is not None:
+            if not isinstance(self.line_models,tuple) or len(self.line_models)!=2 or not all(isinstance(m,w.Model) for m in self.line_models):raise ValueError('Two explicit complete line models')
+            shared=('dry_mass','dry_inertia','gravity','lower_mass','lower_inertia','upper_joint','lower_joint','joint_stiffness','person_mass','person_inertia','person_position')
+            if any(getattr(m,key)!=getattr(self.mechanical,key) for m in self.line_models for key in shared):raise ValueError('Line models must share exactly one body specification')
 
     @property
-    def size(self):return self.common_size+2*(3*self.mechanical.cells+3)
+    def size(self):return self.common_size+sum(3*(self.mechanical if self.line_models is None else self.line_models[i]).cells+3 for i in (0,1))
 
     @property
     def common_size(self):return 12 if self.mechanical.person_mass else 6
 
+    @lru_cache(maxsize=256)
     def component(self,index):
         if index not in (0,1):raise ValueError('Two line indices')
-        m=self.mechanical
+        m=self.mechanical if self.line_models is None else self.line_models[index]
         return replace(m,dry_mass=m.dry_mass/2,dry_inertia=tuple(x/2 for x in m.dry_inertia),person_mass=m.person_mass/2,person_inertia=tuple(x/2 for x in m.person_inertia),outlet=self.outlets[index])
 
     def indices(self,index):
-        n=self.mechanical.cells;start=self.common_size+index*(3*n+3)
+        if index not in (0,1):raise ValueError('Two line indices')
+        n=self.component(index).cells;start=self.common_size+sum(3*self.component(i).cells+3 for i in range(index))
         return np.array([*range(6),*range(start,start+1+3*n),*range(6,self.common_size),start+1+3*n,start+2+3*n])
 
 

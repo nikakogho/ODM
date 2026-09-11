@@ -10,8 +10,12 @@ models, unknown fields, missing sections and attempted loss of hybrid history.
 Continuation uses the separate complete source-bound restart.
 
 This is an experimental contract, not final R30 closure or measured hardware
-data. The current twin cable assembly still shares one line-parameter template;
-outlets differ independently but unequal ropes/drums need further generalization.
+data. Version 2 now permits complete, independent line models: different cable
+meshes, stiffness, density, length, diameter, drum width/radius/offset/axis and
+hook mass. Shared body mass, inertia and gravity must match exactly; those
+contributions are assembled once. Version 1 inputs remain readable as the
+explicit equal-line case. Old source-bound restarts still require their old
+sources; input compatibility does not override restart integrity.
 The scenario horizon is deliberately bounded to 1 s until longer duty is tested.
 
 ## Continuous verification
@@ -48,3 +52,20 @@ not a selected brake rating or dynamic safety factor.
 
 The drawing shows model points and attachment offsets, not manufactured shapes.
 No anatomical fit, pressure, fall arrest or real attachment strength follows.
+
+## Unequal-line checkpoint
+
+Three tests check unequal line indexing, shared mass ownership, geometry,
+current/hybrid refinement, full input roundtrip, restart and v1 input reading.
+The full regression in `work/r30-unequal-lines-regression-v1` passes **278 tests**.
+Component construction is cached for immutable model inputs; no equations or
+loads are altered by that cache.
+
+The continuous 40 ms unequal case has one cell on line 1 and three on line 2,
+different material/storage parameters, and different rotor axes. Its first
+1e-4 versus 5e-5 s comparison **fails** the unchanged 1e-5 rate bound:
+observed 1.530e-5. The next 5e-5 versus 2.5e-5 s pair **passes**, with 7.609e-6
+rate difference. Both reports are retained under `work/r26-unequal-launch-v1`.
+This is a finite timestep comparison, not spatial convergence or a declaration
+that the coarse case was acceptable. The independent pair-checker has one
+additional focused negative test, not yet included in the 278 count.
