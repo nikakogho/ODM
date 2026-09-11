@@ -20,6 +20,7 @@ def sources():
     paths+=list(Path('scripts').glob('*dual_launch*.py'))
     paths+=list(Path('scripts').glob('*rigid_lifecycle*.py'))+list(Path('scripts').glob('*alignment_lifecycle*.py'))+list(Path('scripts').glob('*load_path_diagnostics*.py'))+list(Path('scripts').glob('*configured_parity*.py'))
     paths+=list(Path('scripts').glob('*assess_body_hold*.py'))
+    paths+=list(Path('scripts').glob('*inspect_saved_shape*.py'))+list(Path('scripts').glob('*transverse_tangent_diagnostic*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -63,6 +64,7 @@ names+=['scripts.test_twin_articulated','scripts.test_twin_articulated_drive']
 names+=['scripts.test_rigid_lifecycle_inputs','scripts.test_load_path_diagnostics','scripts.test_assess_configured_parity']
 names+=['scripts.test_twin_articulated_hybrid']
 names+=['scripts.test_assess_body_hold']
+names+=['scripts.test_twin_articulated_restart','scripts.test_twin_articulated_receiver','scripts.test_twin_articulated_receiver_restart','scripts.test_inspect_saved_shape','scripts.test_transverse_tangent_diagnostic']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

@@ -26,6 +26,22 @@ skips or expected failures, with unchanged sources in 121.47 s
 receiver events and complete restart have not yet been joined to this new
 articulated twin wrapper. Their passes on the rigid twin do not automatically
 transfer. Full load/stiffness/duty and parameter contracts remain open.
+# Receiver and restart checkpoint
+
+The articulated twin now includes two independently bracketed ideal receiver
+events and complete source-bound restart of the body, cable, electrical,
+friction-mode and attachment states. Asynchronous and simultaneous capture,
+miss/weak attachment, energy, refinement, exact next-interval restart and
+rehashed-invalid topology checks pass. The full experimental regression in
+`work/r26-articulated-dual-restart-regression-v1` passes **261 tests** with no
+skips or source changes. The first corruption-test attempt itself tried to mutate
+a tuple; it was corrected to mutate the serialized JSON representation.
+
+The receiver law remains an ideal compliant point attachment, not a real hook
+engaging an arbitrary wall. Events use bounded endpoint bracketing, not general
+continuous collision detection. Continuous dual articulated launch/rewind duty
+and complete scenario-file inputs remain to be exercised.
+
 # Four-port event join checkpoint
 
 The new `twin_articulated_hybrid.py` applies mode selection to the full

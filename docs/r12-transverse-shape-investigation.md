@@ -32,7 +32,47 @@ motion, but its result has **not** been transferred to our changing-length,
 free-end, tension-only cable. It is not evidence that this observed growth is
 physical. A second author-hosted paper could not be fetched.
 
-The independent sixteen-cell implicit run is still underway. Its comparison to
-the matching explicit half-second state is the next discriminating check. Even
-agreement would establish only agreement between time solvers on the same
-spatial model, not correct continuum physics or mesh convergence.
+## Independent solver result: failure retained
+
+The sixteen-cell implicit run completed 0.5 s in 2764.12 s wall time, with
+5002 outer steps and maximum accounted-energy error 7.57e-9 J. Its strict
+comparison against the matching explicit endpoint **fails**:
+
+| Quantity | Difference | Existing limit |
+|---|---:|---:|
+| Generalized position | 0.0104557 | 1e-6 |
+| Generalized rate | 0.379867 | 1e-5 |
+| Circuit state | 4.093e-8 | 1e-5 |
+| Heat/work ledgers | 0.002979 J | 1e-6 J |
+| Captured anchor | 7.282e-5 m | 1e-6 m |
+| Event time | 0.000271815 s | 1e-7 s |
+
+Generalized coordinate metrics mix their declared coordinate units; they are not
+all metres. Both solvers nevertheless show the large transverse shape: near
+0.2 s the implicit value is 27.941 mm versus explicit 28.812 mm, and near 0.4 s
+approximately 102.063 versus 100.355 mm (nearest saved times differ). This is
+qualitative reproduction, **not** a passing solver comparison.
+
+The strict result is retained in
+`work/r25-implicit-capture500ms-mesh16-comparison-v3/cross-solver.json`.
+A same-step implicit run with tolerance 1e-11 instead of 1e-9 is underway. No
+existing comparison threshold or physical coefficient has been changed.
+
+## Frozen tangent screen
+
+An additional diagnostic differentiates the cable Y/Z acceleration sub-block
+at saved states, with the remaining coordinates fixed for this local screen.
+It includes mechanical/environment forces but omits applied electrical rotor
+forces. It is **not** the full time-varying closed-loop stability operator.
+
+At 0.05 s the largest real eigenvalues are approximately 73.65, 161.24 and
+327.34 per second for 4, 8 and 16 cells. Halving the finite-difference increment
+from 1e-6 to 5e-7 changes these values by less than 6e-9 per second at that time.
+The mesh-dependent growth tendency is consistent with the observed problem;
+it does not identify its physical or discretization cause. A known oscillator
+and unstable-direction oracle tests the differentiation helper.
+
+Next investigation must separate sensitivity of the existing discretization
+from correct material transport. Adding damping until the plots agree would
+not establish that distinction. Even successful time-solver agreement would
+not establish correct continuum physics or mesh convergence.

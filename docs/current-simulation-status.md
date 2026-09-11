@@ -16,9 +16,10 @@ deliverable. It does **not** mark all computer work complete.
   An eight-run short launch/fault/refinement campaign passes.
 - An articulated two-line mechanical/current join, with a one-segment recovery
   test against the rigid-person model. Four-port clutch/brake events now pass
-  focused tests; receiver/lifecycle and restart integration remain separate work.
+  focused tests. Dual ideal receivers and complete captured-state restart now
+  pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **253 tests**, with
+The latest full experimental regression at this update is **261 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
@@ -29,6 +30,7 @@ and labeled integrated validation.
 |---|---|
 | Four-cell implicit versus explicit, through 0.5 s | Pass, including capture, modes and energy ledgers; soft EA6000 N, zero gravity |
 | Four-cell implicit half timestep, through 0.5 s | Pass; not spatial convergence |
+| Sixteen-cell implicit versus explicit, through 0.5 s | **Fail**: generalized q 0.01046, rate 0.3799, event 0.272 ms; both show large transverse growth |
 | Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; independent sixteen-cell solver investigation underway |
 | Original geometry, through 4 s | Completes but **no quiet hold**; substantial body rotation remains |
 | Full-weight static reference | 120 kg person + 40 kg carried mass, EA2.5 MN; approximately 88.26 N m brake reaction at provisional 56.09 mm radius |
