@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "checks": {
+    "axial_fine": true,
+    "axial_refinement": true,
+    "transverse_fine": true,
+    "transverse_refinement": true,
+    "momentum": true,
+    "energy_ledger": true,
+    "no_unexplained_energy_gain": true,
+    "sources_unchanged": true
+  },
+  "rows": [
+    {
+      "cells": 16,
+      "kind": "axial",
+      "duration_s": 3.8729833462074166e-05,
+      "steps": 10,
+      "elapsed_s": 0.0015506999334320426,
+      "relative_gradient_error": 0.16628764964654152,
+      "relative_velocity_error": 0.16628764957962594,
+      "momentum_residual": 8.1315162936412905e-22,
+      "numerical_energy_defect": 7.670603565657075e-07,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 32,
+      "kind": "axial",
+      "duration_s": 3.8729833462074166e-05,
+      "steps": 20,
+      "elapsed_s": 0.0026307000080123544,
+      "relative_gradient_error": 0.08803694119780434,
+      "relative_velocity_error": 0.08803694133035694,
+      "momentum_residual": 1.626303258728257e-20,
+      "numerical_energy_defect": 4.215403919261007e-07,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 64,
+      "kind": "axial",
+      "duration_s": 3.8729833462074166e-05,
+      "steps": 40,
+      "elapsed_s": 0.006392500014044344,
+      "relative_gradient_error": 0.045167157224136126,
+      "relative_velocity_error": 0.0451671575179012,
+      "momentum_residual": 1.4738373282224825e-20,
+      "numerical_energy_defect": 2.2083790440774465e-07,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 128,
+      "kind": "axial",
+      "duration_s": 3.8729833462074166e-05,
+      "steps": 80,
+      "elapsed_s": 0.017517499974928796,
+      "relative_gradient_error": 0.022861026877100815,
+      "relative_velocity_error": 0.02286102705347047,
+      "momentum_residual": 2.9857911390714087e-20,
+      "numerical_energy_defect": 1.1301119684503647e-07,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 32,
+      "kind": "transverse",
+      "duration_s": 0.0003892300091205711,
+      "steps": 201,
+      "elapsed_s": 0.02582280000206083,
+      "relative_gradient_error": 0.7816123457658901,
+      "relative_velocity_error": 0.7816123457643338,
+      "momentum_residual": 1.0164395367051613e-22,
+      "numerical_energy_defect": 2.355571382395283e-08,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 64,
+      "kind": "transverse",
+      "duration_s": 0.0003892300091205711,
+      "steps": 402,
+      "elapsed_s": 0.0630214000120759,
+      "relative_gradient_error": 0.5370421991967961,
+      "relative_velocity_error": 0.5370421991910749,
+      "momentum_residual": 2.2504606617362695e-21,
+      "numerical_energy_defect": 1.943763550116273e-08,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 128,
+      "kind": "transverse",
+      "duration_s": 0.0003892300091205711,
+      "steps": 804,
+      "elapsed_s": 0.17200380004942417,
+      "relative_gradient_error": 0.3200588925947844,
+      "relative_velocity_error": 0.3200588925831432,
+      "momentum_residual": 8.345921508415027e-22,
+      "numerical_energy_defect": 1.3323187886271626e-08,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 256,
+      "kind": "transverse",
+      "duration_s": 0.0003892300091205711,
+      "steps": 1608,
+      "elapsed_s": 0.5153819000115618,
+      "relative_gradient_error": 0.17546925061544272,
+      "relative_velocity_error": 0.17546925059858073,
+      "momentum_residual": 5.366086069754e-22,
+      "numerical_energy_defect": 7.91285970080935e-09,
+      "minimum_step_defect": 0.0,
+      "energy_ledger_residual": 0.0
+    },
+    {
+      "cells": 512,
+      "kind": "transverse",
+      "duration_s": 0.0003892300091205711,
+      "steps": 3216,
+      "elapsed_s": 1.6899412999628112,
+      "relative_gradient_error": 0.09196985545892652,
+      "relative_velocity_error": 0.09196985543866872,
+      "momentum_residual": 1.9608101353610256e-20,
+      "numerical_energy_defect": 4.324732572058565e-09,
+      "minimum_step_defect": -1.9895196601282805e-13,
+      "energy_ledger_residual": 0.0
+    }
+  ],
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_spatial_flux_waves.py": "0985e023521e0cb25e77b29ff07f556a09874de388fc426ee9154657fb4a0821",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\spatial_material_flux.py": "993816eda74f5932ff99eb7f2272808194e237a02ef404b06df0e1e108f78ef4"
+  },
+  "scope": "EA2.5 MN periodic first-order flux candidate, quarter-wave period; exact axial and small-amplitude transverse reference. No outlet, body or full-duty benchmark. Numerical diffusion is not physical heat."
+}

@@ -4,6 +4,15 @@ from scripts import spatial_material_flux as f
 
 
 class FluxTests(unittest.TestCase):
+    def test_vectorized_backend_matches_scalar_for_seeded_spatial_states(self):
+        rng=np.random.default_rng(91013);m=f.Material();n=32
+        for _ in range(20):
+            g=rng.normal(size=(n,3));g/=np.linalg.norm(g,axis=1)[:,None];g*=rng.uniform(.8,1.2,(n,1));v=rng.normal(size=(n,3))*.1
+            a=f.step(m,0.,1.,g,v,1e-5,0.,1.,periodic=True)
+            b=f.step(m,0.,1.,g,v,1e-5,0.,1.,periodic=True,backend='vectorized')
+            for i in (0,1):np.testing.assert_allclose(a[i],b[i],atol=1e-14,rtol=1e-14)
+            for key in a[2]:np.testing.assert_allclose(a[2][key],b[2][key],atol=1e-14,rtol=1e-14)
+
     def test_scalar_limit_recovers_existing_r09_flux(self):
         from simulation.src.odm_sim import r09_slack_cable as scalar
         rng=np.random.default_rng(91011);m=f.Material();old=scalar.Material(m.ea,m.density)

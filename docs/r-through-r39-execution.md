@@ -154,3 +154,18 @@ heat join is being verified (`r26-twin-environment-join.md`). These are real
 software gaps being addressed, not reasons to request hardware measurements
 prematurely. All previously open parent integration and empirical gates remain
 open until their actual completion criteria pass.
+
+## Full-weight dual release and observer ablation checkpoint
+
+The source-frozen experimental suite reaches 282 passing tests in
+`work/r13-full-weight-dual-regression-v1`. The full-weight articulated dual
+fixture passes 2 ms hold/release and half-step checks with physical brake heat
+and complete restarts. This is a short mechanism check, not a full-duty test.
+The aligned four-second elastic-observer ablation exactly matches the
+constitutive-observer physical endpoint; both enter hold at 2.917 s.
+
+The vectorized spatial material-flux candidate matches its scalar backend and
+passes a retained stiff periodic-wave refinement campaign. Coarse transverse
+waves remain heavily numerically diffused. A separate sparse implicit trial's
+first stiff benchmark exhausts its RHS budget; that failure is retained and
+the candidate is not promoted. The spatial/outlet integration gate remains open.

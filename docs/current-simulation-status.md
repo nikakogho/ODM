@@ -19,7 +19,7 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **278 tests**, with
+The latest full experimental regression at this update is **282 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
@@ -55,7 +55,18 @@ centre. A separately labeled aligned-load-path case is being tested; changed
 geometry cannot be used to retrospectively pass the old case. Its four-second
 run completes with maximum energy error 9.37e-8 J and controller hold at 2.917 s.
 The declared sampled body-motion criterion also passes at the final time.
-Half-timestep and same-geometry elastic-observation checks remain in progress.
+The same-geometry elastic-observation ablation has now completed: its final
+physical state is exactly equal, and both observers enter hold at 2.917 s.
+Half-timestep verification remains in progress. This is not general equivalence
+of the two observation conventions.
+
+The full-weight articulated dual reference also passes a 2 ms release/hold
+check and half-step comparison. Reducing one numerical brake capacity from
+50 to 10 N m produces 1.4825 mm payout and 0.26431 J brake heat; the other line
+remains held. Both 50 N m capacities hold the reference. This short component
+check is not a stopping-distance, full fall, endurance or hardware rating test.
+Evidence: `work/r13-articulated-dual-release-assessment-v1/summary.json` and
+`work/r13-full-weight-dual-regression-v1/summary.json`.
 
 ## Software work still required
 
