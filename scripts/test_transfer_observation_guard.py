@@ -49,5 +49,10 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(ValueError):g.update(g.Parameters(),g.State(),time=0.,observation=self.sample(1.),brake_confirmed=True)
         with self.assertRaises(ValueError):self.sample(0.,current_error=-1.)
 
+    def test_physical_runner_rejects_invalid_uncertainty_before_integration(self):
+        from scripts.load_transfer_reference import run_controlled
+        for errors in ((-.1,0.,0.),(float('nan'),0.,0.),[0.,0.,0.],(True,0.,0.)):
+            with self.assertRaises(ValueError):run_controlled(observation_errors=errors)
+
 
 if __name__=='__main__':unittest.main()

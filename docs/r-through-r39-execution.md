@@ -216,3 +216,43 @@ geometry-dependent capacity requirement, not a selected commercial brake or a
 human-use rating. Longer constrained implicit tests are being investigated in
 `r13-implicit-flux-runtime.md`. Detailed moving-guide, rotating/articulated
 transport, launch/capture and full-duty integration gates remain open.
+
+## Subsequent current, event and transfer checkpoints
+
+The fixed-mode stiff solver now evaluates increments without subtracting large
+near-equal strains, keeps passive heat quadrature outside the nonlinear solve,
+and carries complete source-bound hybrid continuation. Static projection at
+capacity transitions was repaired. Connected-clutch current feedback and a
+weak-clutch reversal have independent explicit comparisons. The distinct
+checkpoints and their retained runtime/event failures are documented in
+`r13-implicit-flux-runtime.md`, `r13-flux-internal-events.md`,
+`r13-flux-connected-interval.md` and `r13-motor-hold-reference.md`.
+
+The off-state electrical audit distinguishes active zero duty, explicit snubber
+isolation and an averaged unpowered diode bridge. The diode component returns
+stored current energy to its bus and stops at the declared overvoltage domain;
+it is not yet the full mechanical model's power-loss topology. See
+`r08-unpowered-bridge.md`; its complete regression passed 372 tests.
+
+The zero-duty motor unloading policy fails to quiet the gearbox and correctly
+leaves the clutch connected (`f413daa`). A parameter-derived smooth unloading
+reference passes numerical comparisons, but an independent sensor replay
+exposes a one-sample dwell overcount (`5a2f279`, 380-test regression). The
+timestamp-based repair and rerun pass the exact-observation handover
+(`6a64dea`); bounded-noise supervision is being integrated rather than inferred
+from missing telemetry. See `r13-controlled-load-transfer.md`.
+
+These are R06/R08/R13/R23 enabling results, **not** closure of full R13 or a
+claim that only external data remains. The new flux branch still lacks the
+resolved moving guide and rotating/articulated-body join. The older rotating
+branch's spatial refinement failures remain failed. `r13-wound-inventory-audit.md`
+reuses the already implemented exact finite helix to examine which storage
+approximations must be retained or quantitatively bounded for that join.
+
+The subsequent bounded-noise disconnect-supervisor campaign passes at two
+controller timesteps by actually delaying the physical command. The inner motor
+loop still reads exact state. The fresh source-frozen regression passes 394
+tests in `work/r23-transfer-guard-regression-v1`; it includes the timestamp/error
+guard and five finite-wound-inventory tests. The older offline replay failures
+and common-mode false-zero counterexample remain retained. No parent gate or
+real-world qualification is inferred from these component results.

@@ -19,15 +19,18 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **380 tests**, with
+The latest full experimental regression at this update is **394 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r13-controlled-transfer-regression-v1/summary.json`.
+The current report is `work/r23-transfer-guard-regression-v1/summary.json`.
 The controlled handover's one-sample dwell overcount is repaired and its v2
 coupled campaign passes numerical refinement and exact-observation replay.
-Noisy-observation decision integration remains open; the offline replay cannot
-invent the missing later telemetry. See [handover audit](r13-controlled-load-transfer.md).
+Bounded-noise disconnect supervision now also passes a two-timestep physical
+campaign by waiting for sufficient actual observations. The inner motor loop
+still uses exact state; common-mode false-zero observations remain an explicit
+counterexample. See [handover audit](r13-controlled-load-transfer.md) and
+[observation boundaries](r23-transfer-observations.md).
 
 A separate first-order material-flux candidate now includes changing stored/free
 mass, a translating carrier, optional equivalent-annulus winding and the actual R08

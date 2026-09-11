@@ -122,6 +122,11 @@ measurements with falsely declared zero error can permit opening while actual
 torque remains large. This is retained as an unsafe-permission counterexample,
 not labeled successful fault detection.
 
+The subsequent physical noisy-supervisor campaign now passes at two control
+timesteps; it waits for sufficient actual observations before opening. See
+[disconnect observations](r23-transfer-observations.md) for results and the
+remaining distinction between noisy supervision and exact inner-loop feedback.
+
 ## What still prevents a broader claim
 
 - Initial conditions are preloaded equilibrium, not a startup or falling load.
