@@ -1,0 +1,64 @@
+{
+  "passed": false,
+  "checks": {
+    "endpoint_position_error": true,
+    "endpoint_velocity_error": true,
+    "flux_angular_error": false,
+    "nodal_angular_error": true,
+    "nodal_energy_error": true,
+    "sources_unchanged": true
+  },
+  "limits": {
+    "endpoint_position_error": 2e-05,
+    "endpoint_velocity_error": 0.002,
+    "flux_angular_error": 1e-06,
+    "nodal_angular_error": 1e-10,
+    "nodal_energy_error": 1e-09
+  },
+  "rows": [
+    {
+      "cells": 16,
+      "elapsed_s": 0.8811970999231562,
+      "endpoint_position_error": 5.6762953703382024e-05,
+      "endpoint_velocity_error": 0.002981715068705079,
+      "flux_angular_error": 0.00017296095038897737,
+      "nodal_angular_error": 2.6020852139652106e-18,
+      "nodal_energy_error": 4.926614671774132e-16
+    },
+    {
+      "cells": 32,
+      "elapsed_s": 1.8881568999495357,
+      "endpoint_position_error": 3.761002264468516e-05,
+      "endpoint_velocity_error": 0.0022430037209244663,
+      "flux_angular_error": 8.349966229245255e-05,
+      "nodal_angular_error": 0.0,
+      "nodal_energy_error": 1.7381929229287607e-15
+    },
+    {
+      "cells": 64,
+      "elapsed_s": 4.225387699902058,
+      "endpoint_position_error": 2.1970073270205503e-05,
+      "endpoint_velocity_error": 0.0014563737225017082,
+      "flux_angular_error": 3.252451497469302e-05,
+      "nodal_angular_error": 2.6020852139652106e-18,
+      "nodal_energy_error": 3.0010716134398763e-16
+    },
+    {
+      "cells": 128,
+      "elapsed_s": 10.51417980005499,
+      "endpoint_position_error": 1.1873325289180059e-05,
+      "endpoint_velocity_error": 0.0008483574066321248,
+      "flux_angular_error": 1.0662991573560932e-05,
+      "nodal_angular_error": 4.336808689942018e-18,
+      "nodal_energy_error": 3.165870343657673e-16
+    }
+  ],
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\compare_nodal_endpoint_reference.py": "892248323a7b8a02313729c1c1554f3e6cc1d00c4ae2dce57cc82c7aa0008ae1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_endpoint_masses.py": "4c70961405d37d0cadd7568515416c9e07e47db0a5f33525aca9247fad9bccee",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\spatial_material_flux.py": "993816eda74f5932ff99eb7f2272808194e237a02ef404b06df0e1e108f78ef4",
+    "scripts\\run_flux_endpoint_campaign.py": "9ff3abd548c5ab3671a7c73177d211e51f93484bc12231d2491ec3f1005c3723"
+  },
+  "scope": "Matched fixed-material 50 ms endpoint cross-discretization screen. No payout/guide qualification. Explicit angular gate separate from energy."
+}
