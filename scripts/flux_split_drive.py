@@ -19,14 +19,14 @@ def initial(m,**kwargs):
     return np.r_[y,0.,0.,0.,0.,50.,50.,np.zeros(11)]
 
 
-def evaluate(m,y,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False,selected=None,event_probe=False):
+def evaluate(m,y,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False,selected=None,event_probe=False,gradient_parts=None):
     size=14+6*m.mechanical.cells;y=np.asarray(y,dtype=float)
     if y.shape!=(size+17,) or not np.all(np.isfinite(y)) or min(y[size+6:size+15])<0 or y[size+16]<0 or type(duty) not in (float,int) or not -1<=duty<=1 or len(caps)!=2 or any(type(x) not in (float,int) or not np.isfinite(x) or x<0 for x in caps) or any(type(x) is not bool for x in (connected,isolated,dump)):raise ValueError('Complete split-drive state, capacities and switches')
     mechanical=y[:size];values=y[size:size+6];i,wm,wo,delta,bus,ocv=values;c=m.gear.circuit;winding=rigid.reel.geometry(m.mechanical,mechanical[6]);r=winding['radius']
     if not 0<bus<c.maximum_bus_voltage or not c.empty_voltage<=ocv<=c.full_voltage:raise ValueError('Physical electrical voltage domain')
     mass,a,source=rigid.geared.network(m.gear,duty,0.,connected=connected,dump=dump,isolated=isolated);force=a@values+source
     env=rigid.environment(m,mechanical)
-    free,free_row=rigid.reel.evaluate(m.mechanical,mechanical,forces=env['forces'])
+    free,free_row=rigid.reel.evaluate(m.mechanical,mechanical,forces=env['forces'],gradient_parts=gradient_parts)
     effective=winding['effective_mass']
     metric=np.diag([effective,m.gear.output_inertia]);incidence=np.array([[-1/r,1/r],[1.,0.]])
     speeds=np.array([mechanical[7],wo]);free_acc=np.array([free[7],force[2]/m.gear.output_inertia])
@@ -39,7 +39,7 @@ def evaluate(m,y,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False
         relative=incidence.T@speeds;tol=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(max(abs(speeds))),1e-30)
         reversed_ports=[i for i,value in enumerate(selected) if value in (-1,1) and value*relative[i]<-tol[i]]
         if reversed_ports and not event_probe:raise Transition('zero_slip',reversed_ports)
-    friction=incidence@mode['forces'];dm,row=rigid.reel.evaluate(m.mechanical,mechanical,float(friction[0]),forces=env['forces']);force[2]+=friction[1];dc=force/np.diag(mass)
+    friction=incidence@mode['forces'];dm,row=rigid.reel.evaluate(m.mechanical,mechanical,float(friction[0]),forces=env['forces'],gradient_parts=gradient_parts);force[2]+=friction[1];dc=force/np.diag(mass)
     slip=incidence.T@speeds;friction_heat=np.array([-force*speed if value in (-1,1) else 0. for force,speed,value in zip(mode['forces'],slip,mode['modes'])])
     if min(friction_heat)<-1e-10 and not event_probe:raise ValueError('Negative Coulomb power')
     if not event_probe:friction_heat=np.maximum(0.,friction_heat)

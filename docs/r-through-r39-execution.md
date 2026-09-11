@@ -201,3 +201,18 @@ retrieval energy source was repaired by separating numerical boundary transport
 stabilization from radial tension, not adding physical damping. The full
 experimental suite reaches 311 passing tests with frozen sources. See
 `r13-ale-flux-reel.md`; no parent rotating-body/full-duty gate is closed.
+
+## Winding, gravity and pre-attached support checkpoints
+
+Subsequent checkpoints cover exact rigid and split-mode continuation, independent
+clutch/brake event refinement, variable annulus radius/inertia, gravity and a
+pre-attached compliant receiver with its own physical heat. The latest committed
+full experimental suite is 336 passing tests. See `r13-flux-receiver-join.md`.
+
+The 160 kg lumped-load, stiff-cable reference requires about 109.52 N m at its
+69.60 mm filled-drum radius. A 100 N m run consistently slips; a separate 150 N m
+run holds on 4/8/16 cells and both timesteps over 1 ms. This identifies a
+geometry-dependent capacity requirement, not a selected commercial brake or a
+human-use rating. Longer constrained implicit tests are being investigated in
+`r13-implicit-flux-runtime.md`. Detailed moving-guide, rotating/articulated
+transport, launch/capture and full-duty integration gates remain open.

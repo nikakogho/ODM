@@ -39,14 +39,14 @@ def initial(m,length=1.,speed=.1,gradient=(1.01,0.,0.),velocity=(0.,0.,0.)):
     y=np.r_[np.zeros(3),velocity,length,speed,length*np.asarray(gradient),v[-1],g.ravel(),v.ravel()];evaluate(m,y);return y
 
 
-def evaluate(m,y,drive_force=0.,forces=((0.,0.,0.),(0.,0.,0.))):
+def evaluate(m,y,drive_force=0.,forces=((0.,0.,0.),(0.,0.,0.)),gradient_parts=None):
     y=np.asarray(y,dtype=float);n=m.cells
     if y.shape!=(14+6*n,) or not np.all(np.isfinite(y)) or not np.isfinite(drive_force):raise ValueError('Complete finite ALE reel state and drive force')
     body=y[:3];velocity=y[3:6];length,u=y[6:8];hook=y[8:11];hook_v=y[11:14];g=y[14:14+3*n].reshape(n,3);v=y[14+3*n:].reshape(n,3)
     if not 0<length<m.total_length:raise ValueError('Free/stored material exhausted')
     forces=np.asarray(forces,dtype=float);gravity=np.asarray(m.gravity)
     if forces.shape!=(2,3) or not np.all(np.isfinite(forces)):raise ValueError('Two finite external force ports')
-    stress,potential,wave=f.batch_law(m.material,g);rho=m.material.density;h=length/n;hdot=u/n
+    stress,potential,wave=f.batch_law(m.material,g,gradient_parts);rho=m.material.density;h=length/n;hdot=u/n
     carrier=m.dry_mass+rho*(m.total_length-length);winding=geometry(m,length);rotor=winding['effective_mass'];radius=winding['radius'];rp=winding['radius_derivative']
     inlet_v=velocity+u*g[0];directions=g/np.linalg.norm(g,axis=1)[:,None]
     left_tension=max(0.,np.linalg.norm(stress[0])+rho*wave[0]*((v[0]-inlet_v)@directions[0]))*directions[0]
@@ -54,7 +54,7 @@ def evaluate(m,y,drive_force=0.,forces=((0.,0.,0.),(0.,0.,0.))):
     outlet_numerical_force=rho*abs(u)*(v[0]-inlet_v)
     left=left_tension+outlet_numerical_force
     right=max(0.,np.linalg.norm(stress[-1])+rho*wave[-1]*((hook_v-v[-1])@directions[-1]))*directions[-1]
-    flux,_=f.batch_faces(m.material,g,v,-u*(1-np.arange(1,n)/n))
+    flux,_=f.batch_faces(m.material,g,v,-u*(1-np.arange(1,n)/n),gradient_parts)
     faces=np.vstack((np.r_[-velocity,-left+rho*u*inlet_v],flux[:,:6],np.r_[-hook_v,-right]))
     dg=(faces[:-1,:3]-faces[1:,:3]-hdot*g)/h
     dv=(faces[:-1,3:6]-faces[1:,3:6]-rho*hdot*v)/(rho*h)+gravity

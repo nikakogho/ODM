@@ -45,12 +45,19 @@ def inventory(material,a,b,gradient,velocity):
     return dict(mass=material.density*(b-a),momentum=material.density*h*np.sum(v,axis=0),energy=float(h*(potential+.5*material.density*np.sum(v*v))))
 
 
-def batch_law(material,g):
+def batch_law(material,g,gradient_parts=None):
     g=np.asarray(g,dtype=float)
     if g.ndim!=2 or g.shape[1]!=3 or not np.all(np.isfinite(g)):raise ValueError('Finite spatial gradients')
     length=np.linalg.norm(g,axis=1)
     if np.min(length)<=1e-12:raise ValueError('Collapsed material cell')
-    strain=np.maximum(0.,length-1.)
+    if gradient_parts is None:strain=np.maximum(0.,length-1.)
+    else:
+        base,increment=map(np.asarray,gradient_parts)
+        if base.shape!=g.shape or increment.shape!=g.shape or not np.all(np.isfinite(base)) or not np.all(np.isfinite(increment)) or not np.array_equal(base+increment,g):raise ValueError('Exact finite reference plus gradient increment')
+        norm=np.linalg.norm(base,axis=1)
+        if np.min(norm)<=1e-12:raise ValueError('Noncollapsed gradient reference')
+        change=np.sum(2*base*increment+increment*increment,axis=1)/(length+norm)
+        strain=np.maximum(0.,norm-1.+change)
     return material.ea*strain[:,None]*g/length[:,None],.5*material.ea*strain**2,np.where(strain>0,np.sqrt(material.ea/material.density),0.)
 
 
@@ -61,13 +68,15 @@ def batch_inventory(material,a,b,g,v):
     return dict(mass=material.density*(b-a),momentum=material.density*h*np.sum(v,axis=0),energy=float(h*(sum(potential)+.5*material.density*np.sum(v*v))))
 
 
-def batch_faces(material,g,v,speeds):
+def batch_faces(material,g,v,speeds,gradient_parts=None):
     g=np.asarray(g);v=np.asarray(v);speeds=np.asarray(speeds)
     if v.shape!=g.shape or speeds.shape!=(len(g)-1,) or not np.all(np.isfinite(v)) or not np.all(np.isfinite(speeds)):raise ValueError('Complete finite face arrays')
-    stress,potential,wave=batch_law(material,g);energy=potential+.5*material.density*np.sum(v*v,axis=1)
+    stress,potential,wave=batch_law(material,g,gradient_parts);energy=potential+.5*material.density*np.sum(v*v,axis=1)
     conserved=np.column_stack((g,material.density*v,energy));physical=np.column_stack((-v,-stress,-np.sum(stress*v,axis=1)))
     bound=abs(speeds)+np.maximum(wave[:-1],wave[1:])
-    flux=(physical[:-1]+physical[1:]-speeds[:,None]*(conserved[:-1]+conserved[1:])-bound[:,None]*(conserved[1:]-conserved[:-1]))/2
+    jump=conserved[1:]-conserved[:-1]
+    if gradient_parts is not None:jump[:,:3]=np.diff(gradient_parts[0],axis=0)+np.diff(gradient_parts[1],axis=0)
+    flux=(physical[:-1]+physical[1:]-speeds[:,None]*(conserved[:-1]+conserved[1:])-bound[:,None]*jump)/2
     return flux,bound
 
 
