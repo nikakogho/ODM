@@ -16,11 +16,14 @@ class Model:
 
     def __post_init__(self):
         if not isinstance(self.mechanical,w.Model):raise ValueError('Explicit mechanical model required')
-        if self.mechanical.lower_mass or not self.mechanical.person_mass:raise ValueError('This assembly requires one independent person and no extra ideal joint')
+        if self.mechanical.lower_mass:raise ValueError('This assembly does not include an extra ideal lower joint')
         if not isinstance(self.outlets,tuple) or len(self.outlets)!=2 or any(not isinstance(x,tuple) or len(x)!=3 or not np.all(np.isfinite(x)) for x in self.outlets):raise ValueError('Two finite outlets required')
 
     @property
-    def size(self):return 12+2*(3*self.mechanical.cells+3)
+    def size(self):return self.common_size+2*(3*self.mechanical.cells+3)
+
+    @property
+    def common_size(self):return 12 if self.mechanical.person_mass else 6
 
     def component(self,index):
         if index not in (0,1):raise ValueError('Two line indices')
@@ -28,8 +31,8 @@ class Model:
         return replace(m,dry_mass=m.dry_mass/2,dry_inertia=tuple(x/2 for x in m.dry_inertia),person_mass=m.person_mass/2,person_inertia=tuple(x/2 for x in m.person_inertia),outlet=self.outlets[index])
 
     def indices(self,index):
-        n=self.mechanical.cells;start=12+index*(3*n+3)
-        return np.array([*range(6),*range(start,start+1+3*n),*range(6,12),start+1+3*n,start+2+3*n])
+        n=self.mechanical.cells;start=self.common_size+index*(3*n+3)
+        return np.array([*range(6),*range(start,start+1+3*n),*range(6,self.common_size),start+1+3*n,start+2+3*n])
 
 
 def initial(m,length=1.,stretch=1.):

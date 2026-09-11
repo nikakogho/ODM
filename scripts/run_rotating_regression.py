@@ -57,6 +57,7 @@ names+=['scripts.test_assess_supported_release']
 names+=['scripts.test_dual_receiver']
 names+=['scripts.test_dual_receiver_restart']
 names+=['scripts.test_assess_dual_launch']
+names+=['scripts.test_twin_articulated','scripts.test_twin_articulated_drive']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
