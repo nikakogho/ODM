@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "checks": {
+    "ready": true,
+    "state_handoff_exact": true,
+    "energy": true,
+    "solver_refinement": true,
+    "controller_position_refinement": true,
+    "controller_speed_refinement": true,
+    "controller_current_refinement": true,
+    "body_stays_quiet": true,
+    "end_brake_only": true,
+    "final_motor_unloaded": true,
+    "electrical_envelope": true,
+    "sources_unchanged": true
+  },
+  "solver_state_error": 6.366462912410498e-11,
+  "controller_endpoint_errors": {
+    "body_height": 6.326571782427903e-08,
+    "body_vertical_speed": 2.503753760672205e-06,
+    "paid_length": 1.419815418568504e-07,
+    "payout_speed": 0.0,
+    "current": 3.3842731216541324e-08
+  },
+  "final_observations": [
+    {
+      "time": 0.7776816795799067,
+      "body_height": 0.02991901664062605,
+      "body_vertical_speed": 0.0007370208527668948,
+      "body_speed": 0.0007370208527668948,
+      "paid_length": 0.9700769849430158,
+      "payout_speed": 0.0,
+      "current": -3.9654378571948603e-07,
+      "motor_speed": 4.49353419503677e-06,
+      "gear_torque": 1.5677107802084666e-06,
+      "bus": 49.98643849279414,
+      "battery_current": -1.4210854715202004e-13,
+      "modes": [
+        2,
+        0
+      ],
+      "energy_error": -3.14321368932724e-09
+    },
+    {
+      "time": 0.7776816795799067,
+      "body_height": 0.029919016640629587,
+      "body_vertical_speed": 0.0007370208528172454,
+      "body_speed": 0.0007370208528172454,
+      "paid_length": 0.9700769849430149,
+      "payout_speed": 0.0,
+      "current": -3.965437857194943e-07,
+      "motor_speed": 4.4935341950366595e-06,
+      "gear_torque": 1.5677107802033633e-06,
+      "bus": 49.98643849279414,
+      "battery_current": -1.4210854715202004e-13,
+      "modes": [
+        2,
+        0
+      ],
+      "energy_error": -3.026798367500305e-09
+    },
+    {
+      "time": 0.7775685424949169,
+      "body_height": 0.029918953374908224,
+      "body_vertical_speed": 0.0007345170990062226,
+      "body_speed": 0.0007345170990062226,
+      "paid_length": 0.9700771269245576,
+      "payout_speed": 0.0,
+      "current": -4.3038651693602736e-07,
+      "motor_speed": 5.025712683327841e-06,
+      "gear_torque": 5.573609943904689e-06,
+      "bus": 49.98643848835499,
+      "battery_current": -1.4210854715202004e-13,
+      "modes": [
+        2,
+        0
+      ],
+      "energy_error": -1.3853423297405243e-08
+    }
+  ],
+  "release_times": [
+    0.7576816795799067,
+    0.7576816795799067,
+    0.7575685424949169
+  ],
+  "max_energy_error": 1.909211277961731e-08,
+  "scope": "Exact stopped-state continuation into a 150 Nm assumed brake and exact-state guarded motor unloading; no physical ratings or noisy-control qualification."
+}

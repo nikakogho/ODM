@@ -296,3 +296,24 @@ and trajectory checks extend the regression to 419 passing tests in
 The coupled numerical campaigns are tracked separately in
 `r24-powered-stopping.md` and `r24-motion-brake-handover.md`. These short
 translating-load substeps do not close R13 or the full R24/R25 duty envelope.
+
+On 2026-09-11, `b500c70` checkpoints the complete three-setting powered-stop
+campaign and both full sampled-trajectory comparisons, all passing at the
+declared limits. The first continuous brake engagement then exposes a NumPy
+time-scalar contract defect. `fcd8c86` retains the failure, repairs the internal
+conversion and validates an explicit old-to-new event-policy handoff that
+keeps the inner physical checkpoint unchanged. The original failure remains
+independently reproducible without replacing current sources.
+
+The final source-frozen regression passes **428 tests**, no failures/errors/
+skips (`work/r12-event-scalar-regression-v1`). All three corrected continuous
+handover cases also pass in `work/r24-motion-handover-v2`: exact state transfer,
+quiet body, brake-only final modes, unloaded motor, electrical/energy envelopes
+and numerical comparisons. The final observed horizon is approximately
+0.778 s, not a full-travel/endurance result. The corresponding readable plot is
+`work/r24-joined-stop-visual-v1/motion.png`.
+
+Next integration gaps remain computer work: startup/brake release, the resolved
+guide and rotating/articulated-body join, spatial accuracy, measured-signal
+control and the complete launch-to-stop/fault envelope. No R13 parent seal or
+hardware qualification is implied by this short continuous segment.

@@ -69,9 +69,32 @@ speed 0.737021 mm/s. Peak body speed during handover is 0.763547 mm/s and the
 maximum sampled accounted-energy error is 3.609e-9 J. The three-run summary,
 not this baseline alone, determines acceptance.
 
+The complete v2 campaign now **passes all declared checks** with unchanged
+sources and inputs (`work/r24-motion-handover-v2/summary.json`). Every initial
+physical state equals its corresponding stopped checkpoint; each numerical-
+policy transition preserves the entire canonical inner checkpoint.
+The maximum sampled energy error over the handover cases is 1.910e-8 J.
+Tightening solver tolerance changes the complete final state by at most
+6.367e-11 in raw state units. Halving the controller step changes final body
+height by 0.0633 micrometres and body speed by 0.002504 mm/s. All final reel
+speeds are zero under the static brake constraint, with disconnected clutches
+and unloaded motors.
+
+The half-step case releases the clutch at 0.757568542 s, 113.137 microseconds
+earlier than baseline. This is a reported sampled-controller timing difference,
+not a claim of bitwise event-time equality. The handover also inherits the
+corresponding refined stopping state. The final post-disconnect observations
+span 20 ms; they are not an endurance test.
+
+The combined saved-state plot is `work/r24-joined-stop-visual-v1/motion.png`.
+It was rendered and visually inspected. It shows why near-zero body velocity
+does not unload the motor: current remains near 100 A under the provisional
+electrical model until the brake takes over. Brake-actuator consumption and
+power-loss behavior are not inferred from the final modeled motor current.
+
 ## What this cannot establish
 
-Even if it passes, the result is a short pre-attached vertical retrieval–stop–
+This passing result is a short pre-attached vertical retrieval–stop–
 handover sequence. Startup from a brake, launch/capture, distributed spatial
 refinement, rotating harness coupling, noisy inner-loop feedback, power-loss
 faults, thermal endurance and physical hardware evidence remain separate.
