@@ -12,8 +12,11 @@ from simulation.src.odm_sim import r14_electrical_transfer as electrical
 class Model:
     mechanical: twin.Model
     drives: tuple
+    environment: object = None
 
     def __post_init__(self):
+        from scripts.twin_environment import Environment
+        if self.environment is not None and (not isinstance(self.environment,Environment) or self.environment.mechanical!=self.mechanical):raise ValueError('Matching twin environment required')
         if not isinstance(self.drives,tuple) or len(self.drives)!=2 or not all(isinstance(d,electrical.Model) for d in self.drives):raise ValueError('Two explicit drives required')
         first=self.drives[0].gear.circuit
         shared=('bus_capacity','chemical_capacity','battery_resistance','empty_voltage','full_voltage','maximum_bus_voltage','dump_voltage','dump_resistance','charge_limit','discharge_limit')
@@ -33,6 +36,7 @@ class State:
     bms_open: bool = False
     isolated: bool = False
     modes: tuple = ('free','free')
+    environment_heat: float = 0.
 
 
 def initial(m,*,modes=('free','free'),**kwargs):
@@ -41,6 +45,7 @@ def initial(m,*,modes=('free','free'),**kwargs):
 
 
 def validate(m,s):
+    if type(s.environment_heat) not in (int,float) or not np.isfinite(s.environment_heat) or s.environment_heat<0:raise ValueError('Finite nonnegative environmental heat')
     n=m.mechanical.size;c=m.drives[0].gear.circuit
     if np.shape(s.q)!=(n,) or np.shape(s.v)!=(n,) or not np.all(np.isfinite((*s.q,*s.v,*s.circuit))):raise ValueError('Complete finite twin state')
     if len(s.circuit)!=16 or min(s.circuit[4:])<0:raise ValueError('Complete nonnegative heat ledgers')
@@ -70,8 +75,11 @@ def rhs(m,q,v,values,requests,isolated,opened,dump):
     dc[2]=(ib-bus_draw-(bus/shared.dump_resistance if dump else 0.))/shared.bus_capacity;dc[3]=-ib/shared.chemical_capacity
     dc[14]=shared.battery_resistance*ib**2;dc[15]=bus**2/shared.dump_resistance if dump else 0.
     balance=float(f@v+mesh_power+sum(m.drives[i].gear.circuit.inductance*values[i]*dc[i] for i in (0,1))+shared.bus_capacity*bus*dc[2]+shared.chemical_capacity*ocv*dc[3]+sum(dc[4:]))
+    heat=0.
+    if m.environment is not None:
+        extra,heat,_=m.environment.evaluate(q,v);f+=extra
     mechanics=twin.evaluate(m.mechanical,q,v,f);acc=mechanics['acceleration']
-    return np.concatenate((v,acc,dc)),dict(battery_current=ib,bus_draw=bus_draw,power_residual=balance,acceleration=acc,mass=mechanics['mass'])
+    return np.concatenate((v,acc,dc)),dict(battery_current=ib,bus_draw=bus_draw,power_residual=balance,acceleration=acc,mass=mechanics['mass'],environment_heat_rate=heat)
 
 
 def accounted(m,s):
@@ -80,7 +88,8 @@ def accounted(m,s):
         index=m.mechanical.indices(i);delta=q[index[-2]]/drive.gear.ratio-q[index[-1]]
         value+=.5*drive.gear.mesh_stiffness*delta**2+.5*drive.gear.circuit.inductance*s.circuit[i]**2
     value+=.5*c.bus_capacity*s.circuit[2]**2+.5*c.chemical_capacity*(s.circuit[3]**2-c.empty_voltage**2)+sum(s.circuit[4:])
-    return float(value)
+    if m.environment is not None:value+=m.environment.potential(q)
+    return float(value+s.environment_heat)
 
 
 def step(m,s,dt,requests=(0.,0.),isolated=None,clutch_capacities=(10.,10.),brake_capacities=(10.,10.)):
@@ -97,12 +106,12 @@ def step(m,s,dt,requests=(0.,0.),isolated=None,clutch_capacities=(10.,10.),brake
     from scripts.twin_static_ports import Sticking
     locked=Sticking(m.mechanical,s.q,s.v,s.modes);n=len(locked.q)
     def f(y):
-        q=locked.expand(y[:n]);v=locked.mapping(y[:n])@y[n:2*n];whole,row=rhs(m,q,v,y[2*n:],requests,isolated,opened,dump)
+        q=locked.expand(y[:n]);v=locked.mapping(y[:n])@y[n:2*n];whole,row=rhs(m,q,v,y[2*n:2*n+16],requests,isolated,opened,dump)
         acc,reactions=locked.response(y[:n],y[n:2*n],row['acceleration'],row['mass'])
         for (i,kind),load in reactions.items():
             capacity=(clutch_capacities if kind=='clutch' else brake_capacities)[i]
             if abs(load)>capacity+1e-10:raise ValueError('Twin static capacity exceeded; dynamic slip required')
-        return np.concatenate((y[n:2*n],acc,whole[2*full:]))
-    y=np.array((*locked.q,*locked.v,*s.circuit));a=f(y);b=f(y+dt*a/2);cc=f(y+dt*b/2);dd=f(y+dt*cc);end=y+dt*(a+2*b+2*cc+dd)/6
+        return np.concatenate((y[n:2*n],acc,whole[2*full:],(row['environment_heat_rate'],)))
+    y=np.array((*locked.q,*locked.v,*s.circuit,s.environment_heat));a=f(y);b=f(y+dt*a/2);cc=f(y+dt*b/2);dd=f(y+dt*cc);end=y+dt*(a+2*b+2*cc+dd)/6
     q=locked.expand(end[:n]);v=locked.mapping(end[:n])@end[n:2*n]
-    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,end[2*n:])),s.time+dt,opened,isolated,s.modes);validate(m,result);return result
+    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,end[2*n:2*n+16])),s.time+dt,opened,isolated,s.modes,float(end[-1]));validate(m,result);return result

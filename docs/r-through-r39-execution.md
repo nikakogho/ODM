@@ -116,3 +116,27 @@ whole-system campaigns, parameter/provenance and final viewer/release integratio
 remain open. Do not substitute the passing 100 N / EA6000 N translating fixture
 or a 0.2 s free harness fixture for those gates. R34's missing real measurements
 are not the cause of these remaining software gaps.
+
+## Further computer work (2026-09-11)
+
+The source-frozen experimental suite now passes 207 tests after an adaptive
+physical-heat repair. The articulated branch includes compiled/reference parity,
+a short capture/miss/weak-receiver/isolation campaign, complete editable model
+and scenario documents, source-bound scenario execution, and a uniform-gravity
+equivalence check. See `r19-compiled-articulated-runtime.md`,
+`r25-articulated-receiver-join.md` and `r30-articulated-input-contract.md`.
+
+The stiff solver remains an unpromoted candidate. Its initial 20 ms matches an
+independent explicit run; a longer run exposed a heat quadrature failure that
+was retained and repaired, with fresh continuous verification pending. The
+sixteen-cell explicit run is incomplete at its declared runtime budget and its
+capture time does not agree with the eight-cell result. See
+`r12-viscous-stiffness-investigation.md`.
+
+An observation audit found elastic-only controller feedback despite nonzero
+viscous traction. The diagnostic and force/heat tests are recorded in
+`r24-cable-observation-audit.md`. A twin environment/shared-current force and
+heat join is being verified (`r26-twin-environment-join.md`). These are real
+software gaps being addressed, not reasons to request hardware measurements
+prematurely. All previously open parent integration and empirical gates remain
+open until their actual completion criteria pass.
