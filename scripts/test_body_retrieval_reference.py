@@ -13,5 +13,9 @@ class BodyRetrievalTests(unittest.TestCase):
         self.assertTrue(all(x['brake_capacity']==0. for x in r['commands']))
         self.assertEqual(r['trace'][-1]['modes'],(0,2))
 
+    def test_incomplete_or_invalid_stop_profile_rejected(self):
+        for kwargs in (dict(stop_at=True),dict(stop_at=.1),dict(stop_at=.3,duration=.4),dict(stop_at=.3,duration=.81),dict(stop_at=float('nan'))):
+            with self.assertRaises(ValueError):run(**kwargs)
+
 
 if __name__=='__main__':unittest.main()

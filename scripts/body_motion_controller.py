@@ -47,8 +47,19 @@ def reference(p,time):
     return state,derivative,float(force)
 
 
-def command(p,k,time,state):
+def stopping_reference(p,time,stop_at):
+    """Superpose a delayed negative ramp; stop_at is deceleration start."""
+    if type(stop_at) not in (int,float) or not np.isfinite(stop_at) or stop_at<p.ramp:
+        raise ValueError('Deceleration must start at or after the acceleration ramp')
+    state,rate,force=reference(p,time)
+    if time>=stop_at:
+        delayed,delayed_rate,delayed_force=reference(p,time-stop_at)
+        state=state-delayed;rate=rate-delayed_rate;force-=delayed_force
+    return state,rate,float(force)
+
+
+def command(p,k,time,state,stop_at=None):
     state=np.asarray(state,dtype=float);k=np.asarray(k,dtype=float)
     if state.shape!=(4,) or k.shape!=(4,) or not np.all(np.isfinite(np.r_[state,k])):raise ValueError('Four finite mechanical states and gains')
-    target,_,feed=reference(p,time)
+    target,_,feed=reference(p,time) if stop_at is None else stopping_reference(p,time,stop_at)
     return float(feed-k@(state-target)),target
