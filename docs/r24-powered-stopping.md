@@ -44,6 +44,20 @@ large; it exceeded the absolute continuity bound. Moving the limit probe to
 
 ## Boundaries and next integration
 
+The first complete baseline in `work/r24-stopping-retrieval-v1` reaches
+29.920520 mm rise at 0.7 s, with -0.774754 mm/s vertical body speed. Over the
+0.6–0.7 s window, peak absolute body/reel speeds are 0.884462 and 3.235596 mm/s,
+respectively. Peak current is 112.490289 A and the largest sampled accounted-
+energy error is 6.985e-9 J. Final motor current is -100.426758 A: stopping has
+not unloaded the motor. These baseline numbers alone do not pass the three-run
+numerical campaign; its summary is the acceptance record.
+
+Four additional assessor tests inject interior motion, electrical faults,
+excess energy error, truncated/sparse observation windows and controller
+refinement errors into explicitly synthetic data. These check rejection
+logic, not physics. The final source-frozen regression passes **423 tests**,
+no failures/errors/skips (`work/r24-stopping-gates-regression-v1`).
+
 The first source-frozen regression for this addition passes **411 tests** with
 no failures/errors/skips (`work/r24-stopping-regression-v1`). This is software
 regression evidence; the nonlinear stopping campaign is assessed separately.
