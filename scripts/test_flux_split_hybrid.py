@@ -14,7 +14,7 @@ class SplitHybridTests(unittest.TestCase):
 
     def test_clutch_synchronization_is_bracketed_with_heat(self):
         m=h.drive.Model();s=h.initial(m,speed=0.,gradient=(1.,0.,0.));y=np.array(s.physical);size=14+6*m.mechanical.cells;y[size+2]=.001;s=replace(s,physical=tuple(y));before=h.accounted(m,s)
-        end=h.step(m,s,1e-5,caps=(1.,0.));self.assertEqual(end.modes,(0,2));self.assertTrue(end.events);self.assertGreater(end.physical[-3],0.);self.assertLess(abs(h.accounted(m,end)-before),1e-6)
+        end=h.step(m,s,1e-5,caps=(1.,0.));self.assertEqual(end.modes,(0,2));self.assertTrue(end.events);self.assertGreater(end.physical[14+6*m.mechanical.cells+13],0.);self.assertLess(abs(h.accounted(m,end)-before),1e-6)
 
     def test_capacity_drop_releases_previously_held_reel(self):
         m=h.drive.Model();s=h.initial(m,speed=0.);s=h.step(m,s,1e-5,caps=(0.,1.));self.assertEqual(s.modes,(2,0))

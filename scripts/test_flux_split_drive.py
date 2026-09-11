@@ -13,13 +13,13 @@ class FluxSplitTests(unittest.TestCase):
     def test_hold_and_slip_use_finite_independent_capacities(self):
         m=split.Model();y=split.initial(m,speed=0.);size=14+6*m.mechanical.cells
         dy,row=split.evaluate(m,y,0.,(100.,100.));self.assertEqual(row['modes'],(0,0));self.assertLess(abs(dy[7]),1e-12);self.assertLess(abs(dy[size+2]),1e-12)
-        y[size+2]=2.;dy,row=split.evaluate(m,y,0.,(.001,.001));self.assertEqual(row['modes'][0],1);self.assertGreater(dy[-3],0.)
+        y[size+2]=2.;dy,row=split.evaluate(m,y,0.,(.001,.001));self.assertEqual(row['modes'][0],1);self.assertGreater(dy[size+13],0.)
 
     def test_randomized_slip_power_and_separate_heat(self):
         rng=np.random.default_rng(2109);m=split.Model();size=14+6*m.mechanical.cells
         for _ in range(50):
             y=split.initial(m,speed=float(rng.uniform(-.2,.2)));y[size:size+6]=[rng.uniform(-3,3),rng.uniform(-20,20),rng.uniform(-2,2),rng.uniform(-.01,.01),50.,50.01]
-            dy,row=split.evaluate(m,y,.1,(.02,.03));self.assertLess(abs(row['power_residual']),1e-8);self.assertTrue(np.all(dy[-3:-1]>=0.))
+            dy,row=split.evaluate(m,y,.1,(.02,.03));self.assertLess(abs(row['power_residual']),1e-8);self.assertTrue(np.all(dy[size+13:size+15]>=0.))
 
 
 if __name__=='__main__':unittest.main()

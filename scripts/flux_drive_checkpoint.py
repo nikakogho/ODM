@@ -10,7 +10,7 @@ SCOPE='Provisional translating reel with rigid gear connection; no empirical val
 
 def sources():
     paths=(Path(__file__),Path(drive.__file__),Path(drive.reel.__file__),Path(drive.reel.f.__file__),Path(drive.reel.storage.__file__),Path(drive.geared.__file__),Path(contract.__file__),Path('simulation/src/odm_sim/r08_circuit.py'),Path('simulation/src/odm_sim/stage12a2_energy_ports.py'))
-    return {str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    return {str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths,Path(drive.environment_port.__file__))}
 
 
 def schedule(rows):
@@ -43,6 +43,7 @@ def unpack(text):
     if any(type(p[k]) not in (int,float) or not math.isfinite(p[k]) for k in ('time','numerical_defect','energy_reference')) or p['time']<0:raise ValueError('Finite time and persistent ledgers')
     rows=schedule(p['schedule']);template=drive.Model()
     if isinstance(p['model'],dict) and isinstance(p['model'].get('mechanical'),dict) and p['model']['mechanical'].get('winding') is not None:template=replace(template,mechanical=replace(template.mechanical,winding=drive.reel.storage.Winding()))
+    if isinstance(p['model'],dict) and p['model'].get('environment') is not None:template=replace(template,environment=drive.environment_port.Environment())
     m=contract.restore(template,p['model'])
     if not isinstance(p['state'],list) or any(type(v) not in (int,float) or not math.isfinite(v) for v in p['state']):raise ValueError('Finite complete physical coordinates')
     state=np.asarray(p['state']);drive.evaluate(m,state,**command(rows,p['time']))
@@ -55,7 +56,7 @@ def advance(m,state,time,numerical_defect,rows,dt):
     if type(dt) not in (int,float) or not math.isfinite(dt) or dt<=0:raise ValueError('Positive finite interval')
     next_time=min((r['time'] for r in rows if r['time']>time),default=math.inf)
     c=m.gear.circuit;wave=np.sqrt(m.mechanical.material.ea/m.mechanical.material.density)
-    if dt>min(1e-5,.1*state[6]/m.mechanical.cells/(wave+abs(state[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10) or time+dt>next_time+64*math.ulp(max(1.,time+dt)):raise ValueError('Resolved step must stop at command boundary')
+    if dt>min(1e-5,drive.environment_step_limit(m),.1*state[6]/m.mechanical.cells/(wave+abs(state[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10) or time+dt>next_time+64*math.ulp(max(1.,time+dt)):raise ValueError('Resolved step must stop at command boundary')
     def rhs(z):
         dy,row=drive.evaluate(m,z[:-1],**settings);return np.r_[dy,row['numerical_energy_defect_rate']]
     y=np.r_[state,numerical_defect];a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c);z=y+dt*(a+2*b+2*c+d)/6

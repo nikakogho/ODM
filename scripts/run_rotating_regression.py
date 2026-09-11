@@ -29,6 +29,7 @@ def sources():
     paths+=list(Path('scripts').glob('*flux_drive_checkpoint*.py'))+list(Path('scripts').glob('*flux_split*.py'))+[Path('scripts/verify_flux_continuation.py')]
     paths+=list(Path('scripts').glob('*flux_storage*.py'))+list(Path('scripts').glob('*flux_wound*.py'))
     paths+=list(Path('scripts').glob('*flux_hybrid_checkpoint*.py'))+list(Path('scripts').glob('*flux_gravity*.py'))
+    paths+=list(Path('scripts').glob('*flux_anchor*.py'))+list(Path('scripts').glob('*flux_receiver*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -82,6 +83,7 @@ names+=['scripts.test_flux_endpoint_masses','scripts.test_ale_flux_reel','script
 names+=['scripts.test_flux_drive_checkpoint','scripts.test_flux_split_drive','scripts.test_flux_split_hybrid']
 names+=['scripts.test_flux_storage_geometry','scripts.test_flux_wound_join']
 names+=['scripts.test_flux_hybrid_checkpoint','scripts.test_flux_gravity']
+names+=['scripts.test_flux_anchor_environment','scripts.test_flux_receiver_join']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

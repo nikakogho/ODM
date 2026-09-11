@@ -30,6 +30,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--wound',action='store_true');a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
     paths=[Path(__file__),Path(h.__file__),Path(h.drive.__file__),Path(h.drive.rigid.__file__),Path(h.drive.rigid.reel.__file__),Path(h.drive.rigid.reel.f.__file__),Path(h.drive.rigid.reel.storage.__file__),Path(h.drive.reduced_coulomb.__file__),Path(h.drive.reduced_coulomb.modes.__file__),Path(h.drive.rigid.geared.__file__),Path('simulation/src/odm_sim/r08_circuit.py')];manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths};rows=[];a.output.mkdir(parents=True)
+    paths.append(Path(h.drive.rigid.environment_port.__file__));manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     for kind in ('engage','brake','capacity_drop','isolation'):
         for scale in (1.,.5):
             row=case(kind,scale,a.wound);rows.append(row);(a.output/f'{kind}-{scale}.json').write_text(json.dumps(row,indent=2));print({k:v for k,v in row.items() if k not in ('model','final_state')},flush=True)

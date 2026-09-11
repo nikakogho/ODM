@@ -13,7 +13,7 @@ class HybridCheckpointTests(unittest.TestCase):
             bad=json.loads(c.base.contract.canonical(doc));p=bad['payload']
             if fault=='history':p['state']['events'][-1]['after']=[2,1]
             elif fault=='static_velocity':p['state']['physical'][7]=1.
-            elif fault=='heat':p['state']['physical'][-2]=-1.
+            elif fault=='heat':p['state']['physical'][-1]=-1.
             elif fault=='reference':p['energy_reference']=True
             else:p['scope']='physical validation'
             bad['sha256']=c.base.contract.digest(p)

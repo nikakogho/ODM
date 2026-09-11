@@ -11,7 +11,7 @@ class FluxCheckpointTests(unittest.TestCase):
         np.testing.assert_array_equal(a[0],b[0]);self.assertEqual(a[1:],b[1:]);self.assertEqual(restored[4],energy)
         for fault in ('heat','time','source','field','state','scope'):
             bad=copy.deepcopy(doc);p=bad['payload']
-            if fault=='heat':p['state'][-2]=-1.
+            if fault=='heat':p['state'][-1]=-1.
             elif fault=='time':p['time']=-1.
             elif fault=='source':p['sources']={}
             elif fault=='field':p['invented']=1.

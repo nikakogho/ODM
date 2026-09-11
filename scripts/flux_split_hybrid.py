@@ -53,7 +53,7 @@ def step(m,s,dt,duty=0.,caps=(0.,0.),event_tolerance=1e-12,**switches):
     validate(m,s)
     if type(dt) not in (float,int) or not 0<dt<=1e-5 or type(event_tolerance) not in (float,int) or not 0<event_tolerance<=1e-8:raise ValueError('Bounded hybrid interval and bracket tolerance')
     c=m.gear.circuit;wave=np.sqrt(m.mechanical.material.ea/m.mechanical.material.density);frequency=np.sqrt(m.gear.mesh_stiffness*(1/(m.gear.ratio**2*c.inertia)+1/m.gear.output_inertia))
-    if dt>min(.05*s.physical[6]/m.mechanical.cells/(wave+abs(s.physical[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10,.05/frequency):raise ValueError('Resolved material/electrical/gear interval required')
+    if dt>min(drive.rigid.environment_step_limit(m),.05*s.physical[6]/m.mechanical.cells/(wave+abs(s.physical[7])),c.inductance/(c.motor_resistance+c.esc_resistance+c.snubber_resistance)/10,.05/frequency):raise ValueError('Resolved material/electrical/gear/receiver interval required')
     end=s.time+dt;chosen=drive.evaluate(m,s.physical,duty,caps,**switches)[1]['modes']
     if s.modes is not None and chosen!=s.modes:s=replace(s,events=(*s.events,dict(time=s.time,kind='interval_reselection',before=s.modes,after=chosen)))
     s=replace(s,modes=chosen)

@@ -36,6 +36,7 @@ def unpack(text):
     if type(p['energy_reference']) not in (int,float) or not math.isfinite(p['energy_reference']):raise ValueError('Persistent finite original energy reference')
     rows=schedule(p['schedule']);template=hybrid.drive.Model()
     if isinstance(p['model'],dict) and isinstance(p['model'].get('mechanical'),dict) and p['model']['mechanical'].get('winding') is not None:template=replace(template,mechanical=replace(template.mechanical,winding=hybrid.drive.rigid.reel.storage.Winding()))
+    if isinstance(p['model'],dict) and p['model'].get('environment') is not None:template=replace(template,environment=hybrid.drive.rigid.environment_port.Environment())
     model=base.contract.restore(template,p['model']);raw=p['state']
     if not isinstance(raw,dict) or set(raw)!={'physical','time','modes','numerical_defect','projection_work','events'} or not isinstance(raw['physical'],list) or not isinstance(raw['events'],list):raise ValueError('Complete independent-rotor state and history')
     if any(type(v) not in (int,float) or not math.isfinite(v) for v in raw['physical']):raise ValueError('Finite physical state')

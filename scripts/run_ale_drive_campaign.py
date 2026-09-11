@@ -29,6 +29,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
     paths=[Path(__file__),Path(j.__file__),Path(j.reel.__file__),Path(j.reel.f.__file__),Path(j.reel.storage.__file__),Path(j.geared.__file__),Path('simulation/src/odm_sim/r08_circuit.py'),Path('simulation/src/odm_sim/stage12a2_energy_ports.py')];sources={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths};rows=[]
+    paths.append(Path(j.environment_port.__file__));sources={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     for kind in ('payout','retrieve','coast','isolation'):
         for scale in (1.,.5):rows.append(case(kind,scale));print({k:v for k,v in rows[-1].items() if k not in ('model','final_state')},flush=True)
     refinement=max(float(max(abs(np.array(a['final_state'])-b['final_state']))) for a,b in zip(rows[::2],rows[1::2]))
