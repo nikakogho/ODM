@@ -25,7 +25,7 @@ def sources():
     paths+=list(Path('scripts').glob('*spatial_material_flux*.py'))+list(Path('scripts').glob('*supported_articulated_dual*.py'))
     paths+=list(Path('scripts').glob('*supported_dual_release*.py'))+list(Path('scripts').glob('*assess_observation_ablation*.py'))+list(Path('scripts').glob('*compare_dual_scenario*.py'))+[Path('scripts/run_spatial_flux_waves.py')]
     paths+=list(Path('scripts').glob('*material_boundary_port*.py'))+list(Path('scripts').glob('*body_hold_guard*.py'))+list(Path('scripts').glob('*assess_body_guard_parity*.py'))+[Path('scripts/benchmark_implicit_flux.py')]
-    paths+=list(Path('scripts').glob('*flux_endpoint*.py'))
+    paths+=list(Path('scripts').glob('*flux_endpoint*.py'))+list(Path('scripts').glob('*ale_flux_reel*.py'))+list(Path('scripts').glob('*ale_reel*.py'))+[Path('scripts/run_ale_drive_campaign.py'),Path('scripts/compare_nodal_endpoint_reference.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -75,7 +75,7 @@ names+=['scripts.test_spatial_material_flux','scripts.test_supported_articulated
 names+=['scripts.test_twin_unequal_lines']
 names+=['scripts.test_compare_dual_scenario','scripts.test_assess_observation_ablation','scripts.test_assess_supported_dual_release','scripts.test_implicit_flux_trial']
 names+=['scripts.test_material_boundary_port','scripts.test_body_hold_guard','scripts.test_assess_body_guard_parity']
-names+=['scripts.test_flux_endpoint_masses']
+names+=['scripts.test_flux_endpoint_masses','scripts.test_ale_flux_reel','scripts.test_ale_reel_drive']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

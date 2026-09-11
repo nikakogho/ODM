@@ -19,11 +19,17 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **303 tests**, with
+The latest full experimental regression at this update is **311 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r13-flux-endpoint-regression-v1/summary.json`.
+The current report is `work/r13-ale-actual-current-regression-v1/summary.json`.
+
+A separate first-order material-flux candidate now includes changing stored/free
+mass, a translating carrier, an ideal constant-radius reel and the actual R08
+current/compliant-gear network through a rigid connection. Its short balance,
+half-step and isolation cases pass. It has no rotating harness, clutch/brake
+or resolved guide yet. See [ALE interface boundaries](r13-ale-flux-reel.md).
 
 ## Important results, including failures
 

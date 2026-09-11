@@ -184,3 +184,20 @@ audit both pass; the original geometry and old spatial failures are unchanged.
 The moving material-cut port now has independent flux/covariance tests and
 documents the transported energy that a future storage join must receive.
 It is not itself a complete guide or outlet constitutive model.
+
+## Body-aware entry and first-order ALE current checkpoint
+
+The opt-in body-motion/freshness guard prevents a quiet reel alone from entering
+hold; it never automatically releases a latched brake when motion reappears.
+The matched short pre-capture on/off runs have exactly equal physical states.
+The 298-test checkpoint and its initial tuple/JSON comparison failure remain
+retained.
+
+Fixed-material flux endpoint recoil passes a fine-grid comparison against the
+existing nodal cable only at the declared fine resolution; the coarse angular
+failures remain retained. The first-order ALE reel/current join then passes
+short bidirectional and powered/coasting/isolation cases. A discovered slack
+retrieval energy source was repaired by separating numerical boundary transport
+stabilization from radial tension, not adding physical damping. The full
+experimental suite reaches 311 passing tests with frozen sources. See
+`r13-ale-flux-reel.md`; no parent rotating-body/full-duty gate is closed.
