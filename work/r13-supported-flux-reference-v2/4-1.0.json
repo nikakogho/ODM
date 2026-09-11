@@ -1,0 +1,139 @@
+{
+  "cells": 4,
+  "scale": 1.0,
+  "model": {
+    "mechanical": {
+      "material": {
+        "ea": 2500000.0,
+        "density": 0.015
+      },
+      "cells": 4,
+      "total_length": 25.0,
+      "dry_mass": 160.0,
+      "hook_mass": 0.45,
+      "radius": 0.05,
+      "dry_inertia": 0.001,
+      "winding": {
+        "line_diameter": 0.005,
+        "drum_width": 0.08,
+        "packing": 0.8,
+        "flange_radius": 0.1
+      },
+      "gravity": [
+        0.0,
+        -9.81,
+        0.0
+      ]
+    },
+    "gear": {
+      "circuit": {
+        "inductance": 0.001,
+        "motor_resistance": 0.15,
+        "esc_resistance": 0.01,
+        "inertia": 0.002,
+        "viscous": 0.0001,
+        "bus_capacity": 0.01,
+        "battery_capacity_ah": 9.0,
+        "empty_voltage": 42.0,
+        "full_voltage": 58.8,
+        "battery_resistance": 0.1,
+        "discharge_limit": 90.0,
+        "charge_limit": 9.0,
+        "dump_resistance": 2.0,
+        "dump_voltage": 59.0,
+        "maximum_bus_voltage": 80.0,
+        "snubber_resistance": 2.0
+      },
+      "ratio": 16.0,
+      "output_inertia": 0.01,
+      "mesh_stiffness": 100.0,
+      "mesh_damping": 0.1,
+      "output_viscous": 0.0001
+    },
+    "environment": {
+      "anchor": [
+        0.0,
+        1.0164062145699997,
+        0.0
+      ],
+      "stiffness": 100000.0,
+      "damping": 100.0
+    }
+  },
+  "state": {
+    "physical": [
+      0.0,
+      -1.3620476419152935e-07,
+      0.0,
+      0.0,
+      -0.00044106736547024127,
+      0.0,
+      1.000097082091923,
+      0.1377081970021036,
+      0.0,
+      1.0006729502326086,
+      0.0,
+      0.0,
+      0.1406992171962905,
+      0.0,
+      0.0,
+      1.0005756817575049,
+      0.0,
+      0.0,
+      1.0005757970844154,
+      0.0,
+      0.0,
+      1.0005760061031652,
+      0.0,
+      0.0,
+      1.0005763087795962,
+      0.0,
+      0.0,
+      0.13733360195983868,
+      0.0,
+      0.0,
+      0.13758587254934082,
+      0.0,
+      0.0,
+      0.13782559055528656,
+      0.0,
+      0.0,
+      0.13804615790011987,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      50.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.13949173579020407,
+      0.10000000000000195,
+      0.00038091169429347146
+    ],
+    "time": 0.001,
+    "modes": [
+      2,
+      1
+    ],
+    "numerical_defect": 8.98531878232936e-05,
+    "projection_work": 0.0,
+    "events": []
+  },
+  "max_energy_error": 2.3283064365386963e-10,
+  "body_displacement": 1.3620476419152935e-07,
+  "body_speed": 0.00044106736547024127,
+  "hook_displacement": 4.366816260881201e-05,
+  "payout": 9.708209192305084e-05,
+  "brake_heat": 0.13949173579020407,
+  "receiver_heat": 0.00038091169429347146,
+  "steps": 1291,
+  "elapsed_s": 5.252405499923043
+}

@@ -43,4 +43,21 @@ The first harness invocation rejected a NumPy scalar timestep; the harness was
 corrected to pass a native float without weakening the validator. The next
 campaign deliberately retains a 100 N m brake reference. Preliminary results
 show slip: the filled drum radius requires more torque than this capacity.
-Results and higher-capacity comparison will be recorded after completion.
+The completed reference (`work/r13-supported-flux-reference-v2`) fails the hold
+criterion, while energy and timestep refinement pass: approximately 0.09755 mm
+of line pays out in 1 ms at 16 cells, generating 0.14016 J of brake heat.
+The actual effective radius is 69.597 mm; static reaction is 109.5204 N m.
+
+The separate 150 N m campaign (`work/r13-supported-flux-hold-v1`) passes all
+declared gates on 4/8/16 cells and both timesteps. Payout and brake heat remain
+zero. Maximum energy residual is 1.17e-10 J, temporal state difference 8.79e-12.
+Carrier drift decreases from 7.25e-12 m to 1.83e-12 m under spatial refinement;
+this is numerical drift, not proof of exact static preservation.
+These capacities are simulation inputs, not purchased hardware ratings.
+
+Two support-specific tests verify total weight receipt and the radius-dependent
+capacity threshold. A first exact-zero acceleration assertion encountered
+6.67e-13 m/s2 cancellation error; its replacement bounds the equation residual
+at 1e-10 rather than requiring bitwise cancellation. All 336 experimental tests
+pass with unchanged sources in 135.180 s; report:
+`work/r13-supported-flux-regression-v1/summary.json`.
