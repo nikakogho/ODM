@@ -32,7 +32,8 @@ The current report is `work/r12-increment-flux-regression-v1/summary.json`.
 | Four-cell implicit versus explicit, through 0.5 s | Pass, including capture, modes and energy ledgers; soft EA6000 N, zero gravity |
 | Four-cell implicit half timestep, through 0.5 s | Pass; not spatial convergence |
 | Sixteen-cell implicit versus explicit, through 0.5 s | **Fail**: generalized q 0.01046, rate 0.3799, event 0.272 ms; both show large transverse growth |
-| Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; independent sixteen-cell solver investigation underway |
+| Sixteen-cell implicit tolerance 1e-9 versus 1e-11 | **Fail**: rate 0.0400, event 22.76 microseconds; low energy error does not establish trajectory convergence |
+| Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; transport/boundary reformulation remains open |
 | Original geometry, through 4 s | Completes but **no quiet hold**; substantial body rotation remains |
 | Aligned geometry and constitutive observation, through 4 s | Controller hold at 2.917 s; half-step complete-state comparison and final sampled body-motion criterion pass; elastic-observer ablation has identical physical endpoint |
 | Full-weight static reference | 120 kg person + 40 kg carried mass, EA2.5 MN; approximately 88.26 N m brake reaction at provisional 56.09 mm radius |

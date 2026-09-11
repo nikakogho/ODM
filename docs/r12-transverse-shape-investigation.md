@@ -55,8 +55,16 @@ qualitative reproduction, **not** a passing solver comparison.
 
 The strict result is retained in
 `work/r25-implicit-capture500ms-mesh16-comparison-v3/cross-solver.json`.
-A same-step implicit run with tolerance 1e-11 instead of 1e-9 is underway. No
-existing comparison threshold or physical coefficient has been changed.
+The same-step implicit run with tolerance 1e-11 instead of 1e-9 completed in
+3421.64 s, with maximum energy error 3.49e-10 J. Its strict tolerance comparison
+also **fails**: q 8.560e-4, v 0.040012, ledger 2.219e-4 J, anchor 6.620e-6 m,
+and event time 2.276e-5 s. Only the circuit difference meets its bound.
+`work/r25-implicit-capture500ms-mesh16-tight-comparison-v3/tolerance.json`.
+No existing threshold or physical coefficient was changed. More long runs at
+ever tighter tolerance are not the next priority: the existing discretization
+already has a retained transport-instability counterexample, and its large
+mesh-dependent growth is not a qualified prediction. Work continues on the
+first-order material-gradient/velocity transport and explicit boundary closure.
 
 ## Frozen tangent screen
 
