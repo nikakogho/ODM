@@ -1,7 +1,9 @@
 """Simulation-only motor-to-brake transfer; exact-state policy, not hardware control."""
 from dataclasses import replace
+import time
 import numpy as np
 from scripts import motor_hold_reference as fixture,flux_continuation_contract as checkpoint
+from scripts import unload_controller_reference as controller
 
 
 def run(mesh_stiffness=1e5,tolerance=1e-8):
@@ -18,3 +20,22 @@ def run(mesh_stiffness=1e5,tolerance=1e-8):
     if ready:advance(.01,command(0.,0.))
     doc=checkpoint.pack(model,state,reference,commands,tolerance=tolerance)
     return dict(ready_to_disconnect=ready,checkpoint=doc,trace=trace,max_sampled_energy_error=maximum,commands=commands,mesh_stiffness=mesh_stiffness,tolerance=tolerance,scope='Exact-state simulated transfer: engage brake, command active zero duty while clutch stays engaged, wait for current/speed/torque thresholds, then disconnect clutch. Provisional stiffness and thresholds; not a hardware procedure, noisy-sensor controller or power-loss simulation.')
+
+
+def run_controlled(mesh_stiffness=1e5,tolerance=1e-8,dt_scale=1.,progress=None):
+    from dataclasses import asdict
+    began=time.perf_counter()
+    model,state,duty,inputs=fixture.initial();model=replace(model,gear=replace(model.gear,mesh_stiffness=mesh_stiffness));y=np.array(state.physical);size=14+6*model.mechanical.cells;y[size+3]=inputs['required_output_torque_Nm']/mesh_stiffness;state=replace(state,physical=tuple(y));reference=fixture.h.accounted(model,state);delta0=y[size+3];current0=y[size];natural=np.sqrt(mesh_stiffness/(model.gear.ratio**2*model.gear.circuit.inertia));dt=float(dt_scale*min(.001,1/(20*natural)));commands=[];trace=[];quiet=0.;maximum=0.;ready=False
+    if type(dt_scale) not in (int,float) or not np.isfinite(dt_scale) or not 0<dt_scale<=2:raise ValueError('Bounded positive controller step scale')
+    def step(duration,duty,clutch):
+        nonlocal state,maximum
+        if len(commands)>=9000 or time.perf_counter()-began>900:raise RuntimeError('Declared 9000-command / 900-second transfer budget')
+        command=dict(time=state.time,duty=duty,clutch_capacity=clutch,brake_capacity=150.,connected=True,isolated=False,dump=False);commands.append(command);settings={k:v for k,v in command.items() if k!='time'};state,report=checkpoint.hybrid.advance(model,state,duration,tolerance=tolerance,**settings);y=state.physical;torque=mesh_stiffness*y[size+3]+model.gear.mesh_damping*(y[size+1]/model.gear.ratio-y[size+2]);error=fixture.h.accounted(model,state)-reference;maximum=max(maximum,abs(error));row=dict(time=state.time,current=float(y[size]),motor_speed=float(y[size+1]),gear_torque=float(torque),payout=float(y[6]-1.),body_displacement=float(np.linalg.norm(y[:3])),energy_error=error,modes=state.modes,duty=duty);trace.append(row)
+        if progress is not None:progress(row)
+    step(.001,duty,1000.);start=state.time
+    while state.time-start<1.5:
+        duty,_=controller.controls(model.gear,delta0,current0,state.time-start,np.asarray(state.physical[size:size+6]));step(dt,duty,1000.);row=trace[-1];good=abs(row['current'])<=1 and abs(row['motor_speed'])<=1 and abs(row['gear_torque'])<=1;quiet=quiet+dt if good else 0.
+        if quiet>=.01:ready=True;break
+    if ready:step(.01,0.,0.)
+    doc=checkpoint.pack(model,state,reference,commands,tolerance=tolerance)
+    return dict(ready_to_disconnect=ready,checkpoint=doc,trace=trace,max_sampled_energy_error=maximum,commands=commands,policy=asdict(controller.Policy()),mesh_stiffness=mesh_stiffness,tolerance=tolerance,dt=dt,quiet_time=quiet,elapsed_s=time.perf_counter()-began,scope='Exact-state smooth unloading policy in full translating flux/current model; brake engaged before unloading and clutch opens only after sampled joint current/speed/torque dwell. No sensor, firmware or hardware qualification; endpoint samples do not prove continuous threshold satisfaction between observations.')

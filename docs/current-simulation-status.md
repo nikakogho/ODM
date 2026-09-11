@@ -19,11 +19,14 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **372 tests**, with
+The latest full experimental regression at this update is **380 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
-The current report is `work/r08-unpowered-bridge-regression-v2/summary.json`.
+The current report is `work/r13-controlled-transfer-regression-v1/summary.json`.
+The controlled handover passes numerical refinement, but a subsequent independent
+observation replay found a one-sample dwell overcount. Its qualification remains
+open pending repair and rerun; see [handover audit](r13-controlled-load-transfer.md).
 
 A separate first-order material-flux candidate now includes changing stored/free
 mass, a translating carrier, optional equivalent-annulus winding and the actual R08

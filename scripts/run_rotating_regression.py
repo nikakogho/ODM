@@ -41,6 +41,8 @@ def sources():
     paths+=list(Path('scripts').glob('*flux_continuation_contract*.py'))+list(Path('scripts').glob('*motor_hold*.py'))
     paths+=list(Path('scripts').glob('*drive_port_observations*.py'))+list(Path('scripts').glob('*unpowered_bridge*.py'))
     paths+=list(Path('scripts').glob('*artifact_json*.py'))
+    paths+=list(Path('scripts').glob('*unload_controller*.py'))+list(Path('scripts').glob('*load_transfer*.py'))+list(Path('scripts').glob('*controlled_transfer*.py'))
+    paths+=list(Path('scripts').glob('*assess_implicit_supported*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -105,6 +107,7 @@ names+=['scripts.test_flux_connected_interval']
 names+=['scripts.test_flux_continuation_contract','scripts.test_motor_hold_reference']
 names+=['scripts.test_drive_port_observations','scripts.test_unpowered_bridge_port','scripts.test_unpowered_bridge_circuit']
 names+=['scripts.test_artifact_json']
+names+=['scripts.test_unload_controller_reference','scripts.test_assess_implicit_supported']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
