@@ -21,6 +21,8 @@ def sources():
     paths+=list(Path('scripts').glob('*rigid_lifecycle*.py'))+list(Path('scripts').glob('*alignment_lifecycle*.py'))+list(Path('scripts').glob('*load_path_diagnostics*.py'))+list(Path('scripts').glob('*configured_parity*.py'))
     paths+=list(Path('scripts').glob('*assess_body_hold*.py'))
     paths+=list(Path('scripts').glob('*inspect_saved_shape*.py'))+list(Path('scripts').glob('*transverse_tangent_diagnostic*.py'))
+    paths+=list(Path('scripts').glob('*material_transport_oracle*.py'))+list(Path('scripts').glob('*compare_configured_refinement*.py'))+list(Path('scripts').glob('*articulated_dual_campaign*.py'))
+    paths+=list(Path('scripts').glob('*spatial_material_flux*.py'))+list(Path('scripts').glob('*supported_articulated_dual*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -65,6 +67,8 @@ names+=['scripts.test_rigid_lifecycle_inputs','scripts.test_load_path_diagnostic
 names+=['scripts.test_twin_articulated_hybrid']
 names+=['scripts.test_assess_body_hold']
 names+=['scripts.test_twin_articulated_restart','scripts.test_twin_articulated_receiver','scripts.test_twin_articulated_receiver_restart','scripts.test_inspect_saved_shape','scripts.test_transverse_tangent_diagnostic']
+names+=['scripts.test_material_transport_oracle','scripts.test_twin_articulated_inputs','scripts.test_compare_configured_refinement']
+names+=['scripts.test_spatial_material_flux','scripts.test_supported_articulated_dual','scripts.test_assess_articulated_dual_campaign']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

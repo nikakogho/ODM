@@ -19,7 +19,7 @@ deliverable. It does **not** mark all computer work complete.
   focused tests. Dual ideal receivers and complete captured-state restart now
   pass focused tests; continuous articulated dual duty remains separate work.
 
-The latest full experimental regression at this update is **261 tests**, with
+The latest full experimental regression at this update is **275 tests**, with
 no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
@@ -33,9 +33,12 @@ and labeled integrated validation.
 | Sixteen-cell implicit versus explicit, through 0.5 s | **Fail**: generalized q 0.01046, rate 0.3799, event 0.272 ms; both show large transverse growth |
 | Eight versus sixteen cells, through 1 s | **Fail**: 29.34 mm position, 3.382 m/s material rate, 10.85 ms capture-time difference; independent sixteen-cell solver investigation underway |
 | Original geometry, through 4 s | Completes but **no quiet hold**; substantial body rotation remains |
+| Aligned geometry and constitutive observation, through 4 s | Controller hold at 2.917 s and final sampled body-motion criterion passes; timestep and observation ablations underway |
 | Full-weight static reference | 120 kg person + 40 kg carried mass, EA2.5 MN; approximately 88.26 N m brake reaction at provisional 56.09 mm radius |
 | Full-weight short release/hold | 100 N m numerical capacity holds; 10 N m slips; under-capacity half-step check passes over 20 ms |
 | Rigid twin short launch campaign | Capture/miss/weak receiver/isolation, each refined, passes over 40 ms; EA100 N and zero gravity |
+| Articulated twin short launch campaign | All eight corresponding scenario-file-driven runs pass fixed behavior/refinement checks; same short/soft/zero-g limits |
+| Full-weight articulated twin equilibrium | 120 kg person + 40 kg carried, EA2.5 MN, two lines; 44.216 N m static brake reaction per line at assumed geometry |
 | Configured rigid input entry point | Exact complete-state and supervisor parity with the old 20 ms baseline; explicit observation convention |
 
 The original controller observes elastic traction even when viscosity is active.
@@ -48,9 +51,10 @@ The geometry investigation is separate from the old spatial gate. At 3.5 s the
 original fixture has slow payout but about 1 rad/s chassis rotation. Its initial
 100 N cable traction has a roughly 40 N m moment about the supported person
 centre. A separately labeled aligned-load-path case is being tested; changed
-geometry cannot be used to retrospectively pass the old case. Its first second
-completed with maximum energy error 2.75e-8 J, but no hold. A four-second run is
-in progress; its result is not yet available.
+geometry cannot be used to retrospectively pass the old case. Its four-second
+run completes with maximum energy error 9.37e-8 J and controller hold at 2.917 s.
+The declared sampled body-motion criterion also passes at the final time.
+Half-timestep and same-geometry elastic-observation checks remain in progress.
 
 ## Software work still required
 
