@@ -36,3 +36,19 @@ The next repair is to separate non-feedback accumulated ledgers from the
 physical nonlinear solve and integrate passive rates with positive-weight
 quadrature, then validate accepted physical ledgers. No thermal-feedback state
 may be omitted this way if such coupling is added later.
+
+The positive-weight 3/5-point adaptive quadrature repair passes the 10 ms
+disturbed case at both tolerances: state difference 1.60e-11 and absolute energy
+residual 1.17e-10 J, in 4.49 / 13.10 s. The numerical defect is 2.13e-6 J and
+is still not counted as physical heat. The 100 ms disturbed extension completes
+at loose tolerance but hits the combined 50,000-call budget at tight tolerance;
+that extension remains unpassed (`work/r13-implicit-supported-motion100ms-v1`).
+The budget currently combines nonlinear integration and postprocessed ledger
+quadrature. The next audit will distinguish those costs before choosing a
+runtime remedy; it will not change trajectory or energy error limits.
+
+The quadrature checkpoint passes all 344 experimental tests with unchanged
+sources in 137.431 s. The independent two-endpoint consistent-mass rod reduction
+also matches the completed loose 100 ms run within 2.52 nm position and
+1.19e-7 m/s velocity (both endpoints). This is only a small axial low-frequency
+sanity check; its passing result does not override the tight-run budget failure.
