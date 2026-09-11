@@ -24,7 +24,7 @@ def assess(rows):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
-    a.output.mkdir(parents=True);paths=(Path(__file__),Path(solver.__file__),Path(solver.controller.__file__),Path(solver.fixture.__file__),Path('scripts/run_supported_flux_reference.py'),Path(artifact_json.__file__));sources={**solver.checkpoint.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}};rows=[]
+    a.output.mkdir(parents=True);paths=(Path(__file__),Path(solver.__file__),Path(solver.controller.__file__),Path(solver.guard.__file__),Path(solver.fixture.__file__),Path('scripts/run_supported_flux_reference.py'),Path(artifact_json.__file__));sources={**solver.checkpoint.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}};rows=[]
     (a.output/'manifest.json').write_text(artifact_json.dumps(sources))
     for tolerance,scale in ((1e-8,1.),(1e-10,1.),(1e-8,.5)):
         last=[-1.]

@@ -24,9 +24,10 @@ no failures/errors/skips and unchanged sources. The production suite's earlier
 1408-test result is separate evidence; these counts must not be added together
 and labeled integrated validation.
 The current report is `work/r13-controlled-transfer-regression-v1/summary.json`.
-The controlled handover passes numerical refinement, but a subsequent independent
-observation replay found a one-sample dwell overcount. Its qualification remains
-open pending repair and rerun; see [handover audit](r13-controlled-load-transfer.md).
+The controlled handover's one-sample dwell overcount is repaired and its v2
+coupled campaign passes numerical refinement and exact-observation replay.
+Noisy-observation decision integration remains open; the offline replay cannot
+invent the missing later telemetry. See [handover audit](r13-controlled-load-transfer.md).
 
 A separate first-order material-flux candidate now includes changing stored/free
 mass, a translating carrier, optional equivalent-annulus winding and the actual R08

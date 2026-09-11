@@ -100,6 +100,28 @@ The source-frozen experimental regression for this reference passes 380 tests
 in `work/r13-controlled-transfer-regression-v1`. That count did not detect the
 above cross-component gate defect and is not evidence that it does not exist.
 
+### Timestamp correction
+
+`work/r13-controlled-transfer-campaign-v2` passes the coupled campaign after
+replacing interval counting with `transfer_observation_guard` timestamps.
+The first qualifying sample starts, rather than completes, its first dwell
+interval. The baseline now opens at 57.568542 ms; halving the control interval
+changes release time by 56.568542 microseconds. Complete-state solver refinement
+error is 1.97e-10. The independent exact-observation replay now agrees with the
+opening time, and eight guard tests include the first-sample counterexample.
+
+The replay campaign v2 still deliberately reports an overall failure: bounded
+noise needs a later quiet decision, but the exact-input trace stops dense
+observations at its earlier clutch opening. Its final observation follows a
+10 ms gap and cannot establish continuous sampled dwell. The next test must
+let uncertain observations actually delay the simulated decision; interpolated
+or invented telemetry must not be used to fill that gap.
+
+The common-mode false-zero replay also demonstrates a separate limit: lying
+measurements with falsely declared zero error can permit opening while actual
+torque remains large. This is retained as an unsafe-permission counterexample,
+not labeled successful fault detection.
+
 ## What still prevents a broader claim
 
 - Initial conditions are preloaded equilibrium, not a startup or falling load.
