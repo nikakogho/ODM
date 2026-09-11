@@ -1,0 +1,81 @@
+# R12 physical viscosity changes the numerical stiffness
+
+The sixteen-cell 6 Ns lifecycle starts much more slowly than an elastic-wave
+CFL count alone predicts. This is not evidence of hardware infeasibility.
+A new tangent calculation exposes the viscous decay modes of the exact
+implemented Kelvin-Voigt force. Its damping matrix is the sum of
+`h * viscosity * rate_map.T * rate_map` over taut elements. Two tests verify
+the matrix against the actual force and dissipated power, positive
+semidefiniteness, zero-viscosity behavior and mesh scaling.
+
+For the provisional EA6000 N, 6 Ns, 0.3 m deployed fixture:
+
+| Cells | Outer wave-based step | Taut RK4 stability bound | Ratio |
+|---|---:|---:|---:|
+| 2 | 9.487 us | 53.031 us | 0.18 |
+| 4 | 4.743 us | 4.952 us | 0.96 |
+| 8 | 2.372 us | 0.913 us | 2.60 |
+| 16 | 1.186 us | 0.210 us | 5.65 |
+| 32 | 0.593 us | 0.051 us | 11.54 |
+
+The existing error controller must subdivide unstable/insufficiently accurate
+outer trials; refining the mesh adds a viscous stiffness cost as well as more
+degrees of freedom. These held-chassis linearized bounds are explanatory,
+not permission to change nonlinear accuracy limits. Coefficients remain
+unmeasured. Evidence: `work/r12-viscous-spectrum-v1`.
+
+A separate warm sixteen-cell free-port profile does not show a speed win from
+setting `OPENBLAS_NUM_THREADS=1` (0.312 vs 0.310 s for 100 instrumented steps).
+This rejects that narrow suspected bottleneck for this profile, not all
+possible BLAS effects. It excludes the damped lifecycle's actual environment
+and adaptive rejection pattern.
+
+## Implicit candidate, not promoted
+
+`scripts/implicit_material_trial.py` compares SciPy Radau with DOP853 on the same
+passive moving-carrier equations, with explicit positive physical dissipation.
+The initial v1 run accidentally included a second Numba specialization inside
+the first Radau timing. v2 makes stage arrays contiguous and source-binds the
+report; v1 is retained, not cited as a warm benchmark.
+
+At 16 cells over 0.1 ms, the v2 Radau run takes 210 RHS evaluations / 23 accepted
+steps versus DOP853's 3206 / 208. Times are 0.641 vs 1.122 seconds on this host;
+both have energy discrepancies below 3e-15 J and final-state agreement below
+1e-6. Two/eight-cell comparisons also pass. Three tests cover exact free fall,
+cross-solver/tighter-tolerance agreement, positive heat and invalid domains.
+Evidence: `work/r12-implicit-material-screen-v2`.
+
+This is a short passive fixture, not the full hybrid lifecycle. Actual-current,
+static-port and discontinuous friction/capture events must be separately
+joined and checked before using the candidate to resolve the failed spatial
+gate. Numerical dissipation from an implicit method must not be mistaken for
+the physical heat ledger; the unchanged energy/refinement checks remain required.
+
+## Actual-current and event candidate
+
+`implicit_drive_trial.py` integrates the same actual-current circuit and
+reduced static clutch/brake coordinates using Radau increments. Three focused
+tests cover all four fixed modes against small explicit steps, energy,
+overload rejection, electrical isolation and interval halving.
+
+The first hybrid join failed its heat and capacity-event tests; the retained
+failure record is `work/r12-implicit-hybrid-failure-v1/README.md`. The corrected
+candidate does not clip negative heat. It integrates nonnegative physical heat
+rates with positive Gauss weights on the accepted dense trajectory, compares
+orders 3 and 6, and rejects an excessive correction to the provisional implicit
+heat state. Internal Newton friction evaluations use a smooth fixed-mode
+extension, while accepted nodes and quadrature points retain physical capacity,
+slip-sign and heat checks. This prevents Newton iterates from masquerading as
+real mode transitions. These sampled checks are not continuous-contact proof.
+
+Five hybrid tests now cover free/static parity, synchronization, abrupt and
+within-interval capacity loss, timestep/event refinement, spatial momenta and
+separate simultaneous clutch/brake heat. The ideal receiver candidate adds
+capture/miss/failure and refinement comparisons. A full source-frozen regression
+and an initial 20 ms lifecycle trial now pass. The source-frozen experimental
+suite has **198 passing tests**, no failures/errors/skips, in 107.89 s
+(`work/r12-implicit-hybrid-regression-v2`). The four-cell 20 ms trial completes
+with unchanged sources in 70.67 s including startup and maximum energy error
+1.16e-10 J (`work/r25-implicit-initial20ms-v1`). Its half-interval and independent
+explicit comparisons are still pending. Neither this text nor the passing
+focused checks promotes the candidate to the original lifecycle.
