@@ -7,7 +7,7 @@ from scripts import flux_split_hybrid as h
 class SplitHybridTests(unittest.TestCase):
     def test_invalid_modes_ledgers_and_stiff_interval_rejected(self):
         m=h.drive.Model();s=h.initial(m)
-        for bad in (replace(s,time=-1.),replace(s,modes=(4,0)),replace(s,numerical_defect=float('nan'))):
+        for bad in (replace(s,time=-1.),replace(s,modes=(4,0)),replace(s,numerical_defect=float('nan')),replace(s,events=(None,))):
             with self.assertRaises(ValueError):h.step(m,bad,1e-5)
         stiff=replace(m,mechanical=replace(m.mechanical,material=replace(m.mechanical.material,ea=2.5e6),cells=512))
         with self.assertRaises(ValueError):h.step(stiff,h.initial(stiff,length=.1),1e-5)

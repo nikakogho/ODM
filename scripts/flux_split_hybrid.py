@@ -23,6 +23,7 @@ def validate(m,s):
     if s.modes is not None and not valid_modes(s.modes):raise ValueError('Two valid friction modes')
     drive.evaluate(m,s.physical);previous=-1.
     for event in s.events:
+        if not isinstance(event,dict):raise ValueError('Event object required')
         expected={'time','kind','before','after'} if event.get('kind')=='interval_reselection' else {'time','kind','before','after','bracket_start','bracket_end'}
         if set(event)!=expected or event['kind'] not in ('interval_reselection','capacity','zero_slip') or not valid_modes(event['before']) or not valid_modes(event['after']):raise ValueError('Complete typed event history')
         if type(event['time']) not in (int,float) or not np.isfinite(event['time']) or not previous<=event['time']<=s.time or event['time']<0:raise ValueError('Ordered finite event time')
@@ -32,7 +33,7 @@ def validate(m,s):
 
 def project(m,s,indices):
     if not indices:return s
-    y=np.array(s.physical);size=14+6*m.mechanical.cells;r=m.mechanical.radius;metric=np.diag([m.mechanical.dry_inertia/r**2+m.mechanical.material.density*(m.mechanical.total_length-y[6]),m.gear.output_inertia]);v=y[[7,size+2]].copy();before=.5*v@metric@v;incidence=np.array([[-1/r,1/r],[1.,0.]])[:,indices];response=np.linalg.solve(metric,incidence);v-=response@np.linalg.solve(incidence.T@response,incidence.T@v)
+    y=np.array(s.physical);size=14+6*m.mechanical.cells;winding=drive.rigid.reel.geometry(m.mechanical,y[6]);r=winding['radius'];metric=np.diag([winding['effective_mass'],m.gear.output_inertia]);v=y[[7,size+2]].copy();before=.5*v@metric@v;incidence=np.array([[-1/r,1/r],[1.,0.]])[:,indices];response=np.linalg.solve(metric,incidence);v-=response@np.linalg.solve(incidence.T@response,incidence.T@v)
     if 1 in indices:v[0]=0.
     if 0 in indices:v[1]=v[0]/r
     y[[7,size+2]]=v;work=float(.5*v@metric@v-before)

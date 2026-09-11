@@ -1,15 +1,15 @@
 """Complete source-bound restart for the rigidly connected ALE-current candidate."""
-from dataclasses import asdict
+from dataclasses import asdict,replace
 from pathlib import Path
 import json,hashlib,math
 import numpy as np
 from scripts import ale_reel_drive as drive,variational_restart as contract
 
-SCOPE='Provisional translating constant-radius reel with rigid gear connection; no empirical validity'
+SCOPE='Provisional translating reel with rigid gear connection; no empirical validity'
 
 
 def sources():
-    paths=(Path(__file__),Path(drive.__file__),Path(drive.reel.__file__),Path(drive.reel.f.__file__),Path(drive.geared.__file__),Path(contract.__file__),Path('simulation/src/odm_sim/r08_circuit.py'),Path('simulation/src/odm_sim/stage12a2_energy_ports.py'))
+    paths=(Path(__file__),Path(drive.__file__),Path(drive.reel.__file__),Path(drive.reel.f.__file__),Path(drive.reel.storage.__file__),Path(drive.geared.__file__),Path(contract.__file__),Path('simulation/src/odm_sim/r08_circuit.py'),Path('simulation/src/odm_sim/stage12a2_energy_ports.py'))
     return {str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
@@ -41,7 +41,9 @@ def unpack(text):
     if not isinstance(p,dict) or set(p)!={'schema','model','state','time','numerical_defect','energy_reference','schedule','sources','runtime','scope'} or p['schema']!='ale-current-checkpoint-v1':raise ValueError('Exact checkpoint schema')
     if p['sources']!=sources() or p['runtime']!=contract.runtime() or p['scope']!=SCOPE:raise ValueError('Restart source/runtime/scope mismatch')
     if any(type(p[k]) not in (int,float) or not math.isfinite(p[k]) for k in ('time','numerical_defect','energy_reference')) or p['time']<0:raise ValueError('Finite time and persistent ledgers')
-    rows=schedule(p['schedule']);m=contract.restore(drive.Model(),p['model'])
+    rows=schedule(p['schedule']);template=drive.Model()
+    if isinstance(p['model'],dict) and isinstance(p['model'].get('mechanical'),dict) and p['model']['mechanical'].get('winding') is not None:template=replace(template,mechanical=replace(template.mechanical,winding=drive.reel.storage.Winding()))
+    m=contract.restore(template,p['model'])
     if not isinstance(p['state'],list) or any(type(v) not in (int,float) or not math.isfinite(v) for v in p['state']):raise ValueError('Finite complete physical coordinates')
     state=np.asarray(p['state']);drive.evaluate(m,state,**command(rows,p['time']))
     return m,state,p['time'],p['numerical_defect'],p['energy_reference'],rows

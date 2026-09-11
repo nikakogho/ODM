@@ -22,17 +22,18 @@ def initial(m,**kwargs):
 def evaluate(m,y,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False,selected=None,event_probe=False):
     size=14+6*m.mechanical.cells;y=np.asarray(y,dtype=float)
     if y.shape!=(size+16,) or not np.all(np.isfinite(y)) or min(y[size+6:size+15])<0 or type(duty) not in (float,int) or not -1<=duty<=1 or len(caps)!=2 or any(type(x) not in (float,int) or not np.isfinite(x) or x<0 for x in caps) or any(type(x) is not bool for x in (connected,isolated,dump)):raise ValueError('Complete split-drive state, capacities and switches')
-    mechanical=y[:size];values=y[size:size+6];i,wm,wo,delta,bus,ocv=values;c=m.gear.circuit;r=m.mechanical.radius
+    mechanical=y[:size];values=y[size:size+6];i,wm,wo,delta,bus,ocv=values;c=m.gear.circuit;winding=rigid.reel.geometry(m.mechanical,mechanical[6]);r=winding['radius']
     if not 0<bus<c.maximum_bus_voltage or not c.empty_voltage<=ocv<=c.full_voltage:raise ValueError('Physical electrical voltage domain')
     mass,a,source=rigid.geared.network(m.gear,duty,0.,connected=connected,dump=dump,isolated=isolated);force=a@values+source
     free,free_row=rigid.reel.evaluate(m.mechanical,mechanical)
-    effective=m.mechanical.dry_inertia/r**2+m.mechanical.material.density*(m.mechanical.total_length-mechanical[6])
+    effective=winding['effective_mass']
     metric=np.diag([effective,m.gear.output_inertia]);incidence=np.array([[-1/r,1/r],[1.,0.]])
     speeds=np.array([mechanical[7],wo]);free_acc=np.array([free[7],force[2]/m.gear.output_inertia])
-    if selected is None:mode=reduced_coulomb.choose(metric,incidence,speeds,free_acc,np.zeros(2),np.asarray(caps))
+    target=winding['radius_derivative']/r**2*mechanical[7]**2*np.array([-1.,1.])
+    if selected is None:mode=reduced_coulomb.choose(metric,incidence,speeds,free_acc,target,np.asarray(caps))
     else:
         mobility=incidence.T@np.linalg.solve(metric,incidence);static=np.array([1e100 if event_probe and value==0 else cap for value,cap in zip(selected,caps)])
-        mode=reduced_coulomb.modes.fixed_mode(mobility,incidence.T@free_acc,np.eye(2),np.ones(2),np.zeros((2,2)),static,np.asarray(caps),np.zeros(2),selected)
+        mode=reduced_coulomb.modes.fixed_mode(mobility,incidence.T@free_acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),static,np.asarray(caps),np.zeros(2),selected)
         if mode is None:raise Transition('capacity')
         relative=incidence.T@speeds;tol=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(max(abs(speeds))),1e-30)
         reversed_ports=[i for i,value in enumerate(selected) if value in (-1,1) and value*relative[i]<-tol[i]]
@@ -44,6 +45,6 @@ def evaluate(m,y,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False
     ib=(ocv-bus)/c.battery_resistance if connected else 0.;rate=wm/m.gear.ratio-wo;torque=m.gear.mesh_stiffness*delta+m.gear.mesh_damping*rate
     heats=np.array([c.motor_resistance*i*i+c.viscous*wm*wm,0. if isolated else c.esc_resistance*i*i,c.battery_resistance*ib*ib,bus*bus/c.dump_resistance if dump else 0.,c.snubber_resistance*i*i if isolated else 0.,m.gear.mesh_damping*rate*rate,m.gear.output_viscous*wo*wo])
     housing=-c.kt*i+c.viscous*wm+m.gear.output_viscous*wo+torque*(1/m.gear.ratio-1)-mode['forces'][1]
-    extra=.5*float(values@mass@values)-.5*c.chemical_capacity*c.empty_voltage**2
+    extra=.5*c.inductance*i*i+.5*c.inertia*wm*wm+.5*m.gear.output_inertia*wo*wo+.5*m.gear.mesh_stiffness*delta*delta+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)
     power=float(values@mass@dc+sum(heats)+sum(friction_heat)+row['external_power'])
     return np.r_[dm,dc,heats,friction_heat,housing],dict(energy=float(row['energy']+extra),accounted=float(row['energy']+extra+sum(y[size+6:size+15])),power_residual=power,modes=mode['modes'],port_forces=mode['forces'],slip=slip,numerical_energy_defect_rate=row['numerical_energy_defect_rate'],scope='Instantaneous split-rotor Coulomb join only; no event integration or hardware capacity qualification')

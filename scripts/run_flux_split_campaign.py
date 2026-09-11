@@ -7,8 +7,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts import flux_split_hybrid as h
 
 
-def case(kind,scale):
-    m=h.drive.Model();s=h.initial(m,speed=.02 if kind=='brake' else 0.);size=14+6*m.mechanical.cells
+def case(kind,scale,wound=False):
+    m=h.drive.Model()
+    if wound:m=replace(m,mechanical=replace(m.mechanical,winding=h.drive.rigid.reel.storage.Winding()))
+    s=h.initial(m,speed=.02 if kind=='brake' else 0.);size=14+6*m.mechanical.cells
     if kind=='engage':
         y=np.array(s.physical);y[size+2]=1.;s=replace(s,physical=tuple(y))
     reference=h.accounted(m,s);began=time.perf_counter();maximum=0.;count=0
@@ -25,12 +27,12 @@ def case(kind,scale):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--wound',action='store_true');a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
-    paths=[Path(__file__),Path(h.__file__),Path(h.drive.__file__),Path(h.drive.rigid.__file__),Path(h.drive.rigid.reel.__file__),Path(h.drive.rigid.reel.f.__file__),Path(h.drive.reduced_coulomb.__file__),Path(h.drive.reduced_coulomb.modes.__file__),Path(h.drive.rigid.geared.__file__),Path('simulation/src/odm_sim/r08_circuit.py')];manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths};rows=[];a.output.mkdir(parents=True)
+    paths=[Path(__file__),Path(h.__file__),Path(h.drive.__file__),Path(h.drive.rigid.__file__),Path(h.drive.rigid.reel.__file__),Path(h.drive.rigid.reel.f.__file__),Path(h.drive.rigid.reel.storage.__file__),Path(h.drive.reduced_coulomb.__file__),Path(h.drive.reduced_coulomb.modes.__file__),Path(h.drive.rigid.geared.__file__),Path('simulation/src/odm_sim/r08_circuit.py')];manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths};rows=[];a.output.mkdir(parents=True)
     for kind in ('engage','brake','capacity_drop','isolation'):
         for scale in (1.,.5):
-            row=case(kind,scale);rows.append(row);(a.output/f'{kind}-{scale}.json').write_text(json.dumps(row,indent=2));print({k:v for k,v in row.items() if k not in ('model','final_state')},flush=True)
+            row=case(kind,scale,a.wound);rows.append(row);(a.output/f'{kind}-{scale}.json').write_text(json.dumps(row,indent=2));print({k:v for k,v in row.items() if k not in ('model','final_state')},flush=True)
     differences=[];topology=True;event_error=0.
     for arow,brow in zip(rows[::2],rows[1::2]):
         astate=arow['final_state'];bstate=brow['final_state'];differences.append(float(max(abs(np.array(astate['physical'])-bstate['physical']))));topology&=astate['modes']==bstate['modes'] and [(e['kind'],e['before'],e['after']) for e in astate['events']]==[(e['kind'],e['before'],e['after']) for e in bstate['events']]

@@ -33,8 +33,8 @@ def evaluate(m,y,duty=0.,*,connected=True,isolated=False,dump=False):
     mechanical=y[:size];i,wm,delta,bus,ocv=y[size:size+5];c=m.gear.circuit
     if min(y[size+5:size+12])<0:raise ValueError('Nonnegative physical heat ledgers')
     if not 0<bus<c.maximum_bus_voltage or not c.empty_voltage<=ocv<=c.full_voltage:raise ValueError('Physical electrical voltage domain')
-    wo=mechanical[7]/m.mechanical.radius;state=np.array([i,wm,wo,delta,bus,ocv]);mass,a,source=geared.network(m.gear,duty,0.,connected=connected,dump=dump,isolated=isolated);force=a@state+source
-    dm,row=reel.evaluate(m.effective,mechanical,float(force[2]/m.mechanical.radius));electrical=(force/np.diag(mass))[[0,1,3,4,5]]
+    radius=reel.geometry(m.mechanical,mechanical[6])['radius'];wo=mechanical[7]/radius;state=np.array([i,wm,wo,delta,bus,ocv]);mass,a,source=geared.network(m.gear,duty,0.,connected=connected,dump=dump,isolated=isolated);force=a@state+source
+    dm,row=reel.evaluate(m.effective,mechanical,float(force[2]/radius));electrical=(force/np.diag(mass))[[0,1,3,4,5]]
     ib=(ocv-bus)/c.battery_resistance if connected else 0.;rate=wm/m.gear.ratio-wo;torque=m.gear.mesh_stiffness*delta+m.gear.mesh_damping*rate
     heats=np.array([c.motor_resistance*i*i+c.viscous*wm*wm,0. if isolated else c.esc_resistance*i*i,c.battery_resistance*ib*ib,bus*bus/c.dump_resistance if dump else 0.,c.snubber_resistance*i*i if isolated else 0.,m.gear.mesh_damping*rate*rate,m.gear.output_viscous*wo*wo])
     housing=-c.kt*i+c.viscous*wm+m.gear.output_viscous*wo+torque*(1/m.gear.ratio-1)

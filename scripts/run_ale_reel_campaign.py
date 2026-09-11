@@ -24,7 +24,7 @@ def case(n,speed,tolerance=1e-9,boost=(0.,0.,0.),dt_scale=1.):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
-    paths=(Path(__file__),Path(j.__file__),Path(j.f.__file__));manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    paths=(Path(__file__),Path(j.__file__),Path(j.f.__file__),Path(j.storage.__file__));manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     rows=[case(n,speed) for speed in (-.2,.2) for n in (8,16,32,64)]
     refined=case(64,.2,dt_scale=.5);refined['dt_scale']=.5;rows.append(refined);baseline=rows[7]
     tolerance_error=float(max(abs(np.array(baseline['final_state'])-refined['final_state'])))

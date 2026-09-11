@@ -27,6 +27,7 @@ def sources():
     paths+=list(Path('scripts').glob('*material_boundary_port*.py'))+list(Path('scripts').glob('*body_hold_guard*.py'))+list(Path('scripts').glob('*assess_body_guard_parity*.py'))+[Path('scripts/benchmark_implicit_flux.py')]
     paths+=list(Path('scripts').glob('*flux_endpoint*.py'))+list(Path('scripts').glob('*ale_flux_reel*.py'))+list(Path('scripts').glob('*ale_reel*.py'))+[Path('scripts/run_ale_drive_campaign.py'),Path('scripts/compare_nodal_endpoint_reference.py')]
     paths+=list(Path('scripts').glob('*flux_drive_checkpoint*.py'))+list(Path('scripts').glob('*flux_split*.py'))+[Path('scripts/verify_flux_continuation.py')]
+    paths+=list(Path('scripts').glob('*flux_storage*.py'))+list(Path('scripts').glob('*flux_wound*.py'))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -78,6 +79,7 @@ names+=['scripts.test_compare_dual_scenario','scripts.test_assess_observation_ab
 names+=['scripts.test_material_boundary_port','scripts.test_body_hold_guard','scripts.test_assess_body_guard_parity']
 names+=['scripts.test_flux_endpoint_masses','scripts.test_ale_flux_reel','scripts.test_ale_reel_drive']
 names+=['scripts.test_flux_drive_checkpoint','scripts.test_flux_split_drive','scripts.test_flux_split_hybrid']
+names+=['scripts.test_flux_storage_geometry','scripts.test_flux_wound_join']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
