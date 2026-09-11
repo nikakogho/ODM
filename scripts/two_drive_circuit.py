@@ -45,7 +45,7 @@ class CapacityTransition(ValueError):pass
 
 def initial(m,*,modes=('free','free'),**kwargs):
     q,v=twin.initial(m.mechanical,**kwargs)
-    return State(tuple(q),tuple(v),(0.,0.,50.,50.)+(0.,)*12,modes=modes)
+    return State(tuple(map(float,q)),tuple(map(float,v)),(0.,0.,50.,50.)+(0.,)*12,modes=modes)
 
 
 def validate(m,s):
@@ -53,6 +53,8 @@ def validate(m,s):
     if type(s.environment_heat) not in (int,float) or not np.isfinite(s.environment_heat) or s.environment_heat<0:raise ValueError('Finite nonnegative environmental heat')
     n=m.mechanical.size;c=m.drives[0].gear.circuit
     if np.shape(s.q)!=(n,) or np.shape(s.v)!=(n,) or not np.all(np.isfinite((*s.q,*s.v,*s.circuit))):raise ValueError('Complete finite twin state')
+    for i in (0,1):
+        index=m.mechanical.indices(i);twin.w.validate(m.mechanical.component(i),np.asarray(s.q)[index],np.asarray(s.v)[index])
     if len(s.circuit)!=16 or min(s.circuit[4:])<0:raise ValueError('Complete nonnegative heat ledgers')
     if type(s.bms_open) is not bool or type(s.isolated) is not bool or type(s.time) not in (int,float) or s.time<0 or not np.isfinite(s.time):raise ValueError('Typed topology and time')
     if not 0<s.circuit[2]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[3]<=c.full_voltage:raise ValueError('Shared electrical domain exceeded')

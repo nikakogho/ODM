@@ -36,3 +36,20 @@ energy, and independently editable person/carried mass and axial stiffness.
 This axis-aligned central-strap fixture does not establish rotational stability,
 harness fit, dynamic launch, braking after a fall, retrieval or full travel.
 Those remain separate open integration tasks.
+
+## Short full-stiffness release/hold integration
+
+With EA = 2.5 MN, the implicit candidate now advances this equilibrium for
+20 ms. A 100 N m capacity retains it (maximum coordinate change 8.88e-16 and
+rate 1.65e-11). A 10 N m capacity releases into slip, paying out about 49.50 mm
+and dissipating 8.82766 J at the brake before a zero-slip transition near
+17.79 ms. The chassis initially responds to the loaded strap and the receiver
+spring recoils; payout is not equal to person descent. This is not a fall-arrest
+or a useful retrieval result.
+
+The under-capacity run and half-step repeat pass fixed state, heat, energy and
+event checks: maximum rate difference 1.01e-6, brake heat difference 3.72e-9 J,
+energy discrepancy 3.50e-10 J. Evidence:
+`work/r13-supported-release-assessment-v1/summary.json`. The source-frozen suite
+including the checker and twin restart now passes 230 tests, no failures/errors/
+skips, in 108.80 s (`work/r26-restart-weight-regression-v1`).

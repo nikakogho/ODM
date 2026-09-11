@@ -25,3 +25,13 @@ Still open: strict twin lifecycle restart, both receiver joins and asynchronous
 capture, full articulated twin coupling, longer fault campaigns and stiff
 performance. Event orchestration currently parallels the single-line reference;
 common-code consolidation must preserve its independent comparison tests.
+
+The four-port restart now passes exact next-interval equivalence and rehashed
+corruption tests. It retains all electrical/environmental/friction/projection
+ledgers, modes, event histories, future two-line commands and the original
+energy reference, with exact source/model/runtime identity. Initial NumPy scalar
+coordinates were found incompatible with the strict JSON type contract; the
+initial-state constructor now emits native floats. Missing ledgers, invalid
+material lengths, altered mode histories, schedules and sources are rejected.
+This closes that component restart task, not the still-open receiver lifecycle
+restart. The corresponding full experimental regression passes 230 tests.
