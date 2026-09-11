@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "time": 0.005,
+  "domain_terminated": false,
+  "sampled_max_bus_voltage": 57.59210848638229,
+  "final_state": [
+    0.0,
+    -2.5815754765853525,
+    -0.022734220170739967,
+    -0.0006854346883631642,
+    57.59210848638229,
+    50.0
+  ],
+  "ledgers": [
+    0.7525831056410658,
+    0.15646153485849895,
+    0.0,
+    0.0,
+    0.0,
+    9.952477112565678e-06,
+    5.572133760913812e-11,
+    0.0,
+    0.005390493155107303
+  ],
+  "projection_work": -7.361018878798305e-29,
+  "mode": 0,
+  "events": [
+    {
+      "time": 0.0015518276097791742,
+      "before": -1,
+      "after": 0
+    }
+  ],
+  "intervals": 66,
+  "energy_error": -2.3283064365386963e-10,
+  "scope": "Averaged diode-off motor/gear/capacitor circuit; stops at declared bus-domain limit. No automatic BMS/dump, parasitics, three-phase commutation or cable integration",
+  "name": "negative_current",
+  "initial": [
+    -100.0,
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    50.0
+  ],
+  "requested_duration": 0.005,
+  "tolerance": 1e-08,
+  "model": {
+    "circuit": {
+      "inductance": 0.001,
+      "motor_resistance": 0.15,
+      "esc_resistance": 0.01,
+      "inertia": 0.002,
+      "viscous": 0.0001,
+      "bus_capacity": 0.01,
+      "battery_capacity_ah": 9.0,
+      "empty_voltage": 42.0,
+      "full_voltage": 58.8,
+      "battery_resistance": 0.1,
+      "discharge_limit": 90.0,
+      "charge_limit": 9.0,
+      "dump_resistance": 2.0,
+      "dump_voltage": 59.0,
+      "maximum_bus_voltage": 80.0,
+      "snubber_resistance": 2.0
+    },
+    "ratio": 16.0,
+    "output_inertia": 0.01,
+    "mesh_stiffness": 100.0,
+    "mesh_damping": 0.1,
+    "output_viscous": 0.0001
+  },
+  "bridge": {
+    "diode_drop_V": 0.7,
+    "conducting_resistance_ohm": 0.01
+  }
+}
