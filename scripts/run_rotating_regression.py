@@ -45,6 +45,8 @@ def sources():
     paths+=list(Path('scripts').glob('*assess_implicit_supported*.py'))
     paths+=list(Path('scripts').glob('*transfer_observation*.py'))+list(Path('scripts').glob('*uncertain_transfer*.py'))
     paths+=list(Path('scripts').glob('*wound_inventory*.py'))
+    paths+=list(Path('scripts').glob('*retrieval*.py'))+list(Path('scripts').glob('*body_motion_controller*.py'))
+    paths+=list(Path('scripts').glob('*cached_interval*.py'))+[Path('scripts/run_tracking_parameter_checks.py')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -111,6 +113,8 @@ names+=['scripts.test_drive_port_observations','scripts.test_unpowered_bridge_po
 names+=['scripts.test_artifact_json']
 names+=['scripts.test_unload_controller_reference','scripts.test_assess_implicit_supported']
 names+=['scripts.test_transfer_observation_guard','scripts.test_wound_inventory_kinematics']
+names+=['scripts.test_retrieval_reference','scripts.test_body_motion_controller','scripts.test_body_retrieval_reference']
+names+=['scripts.test_flux_interval_cached_candidate']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

@@ -1,0 +1,145 @@
+{
+  "index": 11,
+  "time": 0.0022000000000000006,
+  "state": {
+    "physical": [
+      0.0,
+      1.8113291600922467e-10,
+      0.0,
+      0.0,
+      4.6130171615963576e-07,
+      0.0,
+      0.9999998845884225,
+      -0.00024304418345952867,
+      0.0,
+      1.000629231533635,
+      0.0,
+      0.0,
+      -0.00014023134622531382,
+      0.0,
+      0.0,
+      1.000629325501424,
+      0.0,
+      0.0,
+      1.0006293397168062,
+      0.0,
+      0.0,
+      1.0006293539443893,
+      0.0,
+      0.0,
+      1.000629368184236,
+      0.0,
+      0.0,
+      -0.0003215396524976699,
+      0.0,
+      0.0,
+      -0.0002958648320706608,
+      0.0,
+      0.0,
+      -0.00027029768622051175,
+      0.0,
+      0.0,
+      -0.00024486470251647546,
+      0.0,
+      -102.57288048638756,
+      -0.0637342785734036,
+      -0.0034921619140251005,
+      -0.0010959250279919796,
+      46.20797451913723,
+      49.99995887634471,
+      3.381326149633132,
+      0.2254217432993442,
+      0.2861643114991818,
+      0.0,
+      0.0,
+      3.7595210128005714e-11,
+      3.3645290164128467e-13,
+      0.0,
+      0.0,
+      0.24111915021234925,
+      3.8227607383286536e-10
+    ],
+    "time": 0.0022000000000000006,
+    "modes": [
+      0,
+      2
+    ],
+    "numerical_defect": -2.2204746366482585e-10,
+    "projection_work": 0.0,
+    "events": []
+  },
+  "model": {
+    "mechanical": {
+      "material": {
+        "ea": 2500000.0,
+        "density": 0.015
+      },
+      "cells": 4,
+      "total_length": 25.0,
+      "dry_mass": 160.0,
+      "hook_mass": 0.45,
+      "radius": 0.05,
+      "dry_inertia": 0.001,
+      "winding": {
+        "line_diameter": 0.005,
+        "drum_width": 0.08,
+        "packing": 0.8,
+        "flange_radius": 0.1
+      },
+      "gravity": [
+        0.0,
+        -9.81,
+        0.0
+      ]
+    },
+    "gear": {
+      "circuit": {
+        "inductance": 0.001,
+        "motor_resistance": 0.15,
+        "esc_resistance": 0.01,
+        "inertia": 0.002,
+        "viscous": 0.0001,
+        "bus_capacity": 0.01,
+        "battery_capacity_ah": 9.0,
+        "empty_voltage": 42.0,
+        "full_voltage": 58.8,
+        "battery_resistance": 0.1,
+        "discharge_limit": 90.0,
+        "charge_limit": 9.0,
+        "dump_resistance": 2.0,
+        "dump_voltage": 59.0,
+        "maximum_bus_voltage": 80.0,
+        "snubber_resistance": 2.0
+      },
+      "ratio": 16.0,
+      "output_inertia": 0.01,
+      "mesh_stiffness": 100000.0,
+      "mesh_damping": 0.1,
+      "output_viscous": 0.0001
+    },
+    "environment": {
+      "anchor": [
+        0.0,
+        1.0164062145699997,
+        0.0
+      ],
+      "stiffness": 100000.0,
+      "damping": 100.0
+    }
+  },
+  "duration": 0.0002000000000000001,
+  "settings": {
+    "duty": -0.3846818966172597,
+    "clutch_capacity": 1000.0,
+    "brake_capacity": 0.0,
+    "connected": true,
+    "isolated": false,
+    "dump": false
+  },
+  "error": "RuntimeError('Required step size is less than spacing between numbers.')",
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\diagnose_cached_jacobian.py": "a35033f7f826cd03b97b768c89fcafe463c4ff0cf418402e6ce858dceb694b09",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\flux_interval_cached_candidate.py": "be8521636ce87149b53e8b3eab6cc6ec49d35489e61015eccd01ae8569ad1628",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r13-body-retrieval-campaign-v1\\0.0002-1e-08.json": "8f682d0cfd0bfbc4eb1d6c9c67f5cb8e56401f5fb087386a0350d48af12558cb"
+  }
+}

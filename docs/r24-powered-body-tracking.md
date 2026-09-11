@@ -69,6 +69,19 @@ with final targets of 20 mm rise and 0.1 m/s upward body speed. Declared
 acceptance errors are 1 mm and 0.005 m/s, respectively. Timestep and solver
 checks have separate physical-unit thresholds.
 
+The baseline body-aware run reaches 20.076439 mm rise and 0.100291 m/s at
+0.3 s. Its largest sampled position/speed tracking errors over the trajectory
+are 0.315577 mm and 0.004449 m/s, and peak modeled current is 112.490289 A.
+The complete three-run campaign, rather than this single run alone, determines
+whether its declared refinement checks pass.
+
+`work/r24-tracking-parameter-checks-v1` separately checks 81 reduced linear
+parameter combinations. All have stable unsaturated feedback poles and satisfy
+the reference equations within normalized residual 3.07e-13. However, the worst
+combination requires 7,684.776 N additional feedforward force. This is **not**
+an 81-case nonlinear or hardware-feasibility pass: force/current limits must
+constrain the achievable trajectory for each design.
+
 The profile and controller both change. This is an engineering alternative,
 **not a matched ablation proving how much improvement came from feedback
 versus the gentler trajectory**. The original faster-profile failure is not
