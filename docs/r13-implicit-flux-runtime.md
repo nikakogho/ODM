@@ -52,3 +52,29 @@ sources in 137.431 s. The independent two-endpoint consistent-mass rod reduction
 also matches the completed loose 100 ms run within 2.52 nm position and
 1.19e-7 m/s velocity (both endpoints). This is only a small axial low-frequency
 sanity check; its passing result does not override the tight-run budget failure.
+
+## Separated runtime budgets and slipping reel
+
+The next run explicitly allocates up to 50,000 evaluations to integration and
+50,000 to quadrature, within the original 90-second wall-clock ceiling. This is
+an increased total compute allowance, not a relaxed numerical accuracy gate.
+The 100 ms disturbed case passes both original tolerances. The tight run uses
+30,535 integration and 37,666 quadrature calls in 47.66 s; its complete state
+differs from loose by 1.48e-10 and its energy residual is 1.17e-10 J. The prior
+combined-budget failure remains retained.
+
+The same implicit path now permits a fixed slipping brake mode. It eliminates
+paid length and speed only for an actually static brake. Unaccepted nonlinear
+probes may evaluate the fixed-mode equations, but accepted nodes and positive
+quadrature samples must satisfy capacity and slip direction. No mode crossing
+is localized or silently accepted by this benchmark.
+
+At 100 N m, the 1 ms slipping reference passes tolerance refinement, with
+2.76e-12 state difference and 6.67e-12 difference from the refined explicit
+slipping reference. Physical brake heat remains separate from signed numerical
+defect. The next integration step is a general restartable interval API, followed
+by explicit mode-boundary handling; this is not yet a full hybrid replacement.
+
+The fixed-mode slip checkpoint passes 347 experimental tests, with unchanged
+sources and no failures/errors/skips, in 141.896 s. Report:
+`work/r13-implicit-slip-regression-v1/summary.json`.
