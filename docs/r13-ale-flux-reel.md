@@ -70,3 +70,18 @@ through the explicit snubber rather than being reset to zero. Case labels
 The next gates are full source-bound continuation, guide/storage geometry,
 actual clutch/brake events and longer/spatially refined cases. None requires
 fabricating unavailable real measurements.
+
+## Complete rigid-connection continuation
+
+The source/runtime-bound checkpoint now retains all physical coordinates,
+current, gear deflection, physical heat, signed numerical defect, the original
+energy reference and the complete timed switch schedule. Missing fields,
+rehashed physical corruption, changed sources and unsupported validity labels
+are rejected. Two focused tests pass inside a fresh 313-test regression.
+
+`work/r13-ale-continuation-v1` saves just before isolation at 10 ms, restores
+and continues to 20 ms. Complete physical state, numerical ledger and clock
+match the uninterrupted branch **exactly**. Energy discrepancy is 1.13e-8 J.
+Tiny floating-point boundary intervals are explicitly advanced rather than
+silently skipping across the command time. The checkpoint does not apply to
+the new independent-rotor hybrid until that separate contract is verified.
