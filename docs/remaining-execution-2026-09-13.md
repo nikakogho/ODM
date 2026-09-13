@@ -102,8 +102,13 @@ The retained raw tuple/list comparison failure and canonical reassessment are
 documented in [r22-startup-supervisor-restart.md](r22-startup-supervisor-restart.md).
 The final source-frozen regression passes 456 tests, no failures or skips.
 
-Next is **R22.b.2** (brake-handover supervisor restart), then **R22.b.3** (joined
-phase origins/history and a freshly generated full lifecycle), followed by the
+R22.b.2 now also passes brake-handover restart through guard dwell, disconnect
+decision and hold. Missing observations produce refusal without disconnect.
+Nominal historical parity and fresh-process checks pass; 461 source-frozen
+software tests pass. See [the R22.b.2 report](r22-brake-handover-supervisor-restart.md).
+
+Next is **R22.b.3** (joined phase origins/history and a freshly generated full
+lifecycle), followed by the
 named R09–R13 residual integration work. These
 receipts do not close parent R22/R24 or establish all computer work complete.
 

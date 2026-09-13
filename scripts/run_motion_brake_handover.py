@@ -3,7 +3,7 @@ import argparse,hashlib,json,sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts import motion_brake_handover as solver,artifact_json
+from scripts import motion_brake_handover as solver,artifact_json,handover_session
 from scripts import event_policy_handoff
 
 
@@ -13,7 +13,7 @@ if __name__=='__main__':
     if json.loads((a.stopping/'summary.json').read_text())['passed'] is not True:p.error('Stopping campaign must pass first')
     inputs=[a.stopping/name for name in ('0.0002-1e-08.json','0.0002-1e-10.json','0.0001-1e-08.json')]
     paths=[Path(__file__),Path(solver.__file__),Path(solver.controller.__file__),Path(solver.guard.__file__),Path(solver.fixture.__file__),Path(artifact_json.__file__),Path(event_policy_handoff.__file__),event_policy_handoff.ARCHIVE,*inputs,a.stopping/'summary.json']
-    sources={**solver.checkpoint.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+    sources={**handover_session.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     a.output.mkdir(parents=True);(a.output/'manifest.json').write_text(artifact_json.dumps(sources));rows=[];original=[]
     for i,path in enumerate(inputs):
         source=json.loads(path.read_text());converted,policy_record=event_policy_handoff.transition(source['checkpoint']);source={**source,'checkpoint':converted};original.append(source);last=[-1.]

@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "mode": "exact",
+      "checks": {
+        "exact_session": true,
+        "exact_physical": true,
+        "exact_trajectory": true,
+        "exact_entry": true,
+        "expected_disconnect": true,
+        "terminal_rejected": true,
+        "energy": true,
+        "body_quiet": true,
+        "electrical": true,
+        "historical_physical": true,
+        "historical_trajectory": true,
+        "fresh_processes": true,
+        "dwell_pause": true,
+        "decision_pause": true,
+        "brake_only_final": true,
+        "hold_duration": true
+      },
+      "restarts": [
+        {
+          "completed_steps": 1,
+          "time": 0.701,
+          "phase": "unload",
+          "guard": {
+            "time": 0.0,
+            "last_sample": null,
+            "quiet_since": null
+          },
+          "release_time": null,
+          "session_sha256": "3f0c59a48a53679944433267d4375ce8b956b354a44307d31524606672b7e1d9"
+        },
+        {
+          "completed_steps": 416,
+          "time": 0.747951890270781,
+          "phase": "unload",
+          "guard": {
+            "time": 0.747951890270781,
+            "last_sample": 0.747951890270781,
+            "quiet_since": 0.7476124790158115
+          },
+          "release_time": null,
+          "session_sha256": "cc154cc090c26969b00db9e30e326bb74c448153067ba6780b80709cb114d8df"
+        },
+        {
+          "completed_steps": 502,
+          "time": 0.7576816795799067,
+          "phase": "brake_hold",
+          "guard": {
+            "time": 0.7576816795799067,
+            "last_sample": 0.7576816795799067,
+            "quiet_since": 0.7476124790158115
+          },
+          "release_time": 0.7576816795799067,
+          "session_sha256": "6201fdf5b8cd507a372061a01bec594ae684f31959ff99c26b35a0056ff31358"
+        },
+        {
+          "completed_steps": 505,
+          "time": 0.7582816795799067,
+          "phase": "brake_hold",
+          "guard": {
+            "time": 0.7576816795799067,
+            "last_sample": 0.7576816795799067,
+            "quiet_since": 0.7476124790158115
+          },
+          "release_time": 0.7576816795799067,
+          "session_sha256": "6dafc56b6d476f067009706f017dfa5c00cbecfd57fd4bb885eaee0336a84469"
+        },
+        {
+          "completed_steps": 603,
+          "time": 0.7776816795799067,
+          "phase": "complete",
+          "guard": {
+            "time": 0.7576816795799067,
+            "last_sample": 0.7576816795799067,
+            "quiet_since": 0.7476124790158115
+          },
+          "release_time": 0.7576816795799067,
+          "session_sha256": "5ae83a538e63875956e9687e4aea8d5f2bcc90cc6255f663edcfdbf6f1dc67b7"
+        }
+      ],
+      "process_checks": [
+        {
+          "passed": true,
+          "expected_sha256": "95de9bcfeb476c66c85a421039388dfbc7a0678de905edffc1853798b162a969",
+          "fresh_process_sha256": "95de9bcfeb476c66c85a421039388dfbc7a0678de905edffc1853798b162a969",
+          "input_guard": {
+            "time": 0.747951890270781,
+            "last_sample": 0.747951890270781,
+            "quiet_since": 0.7476124790158115
+          },
+          "output_guard": {
+            "time": 0.7482913015257505,
+            "last_sample": 0.7482913015257505,
+            "quiet_since": 0.7476124790158115
+          },
+          "interpreter": "C:\\Users\\nikak\\source\\repos\\ODM\\.venv-r39-check\\Scripts\\python.exe"
+        },
+        {
+          "passed": true,
+          "expected_sha256": "6dafc56b6d476f067009706f017dfa5c00cbecfd57fd4bb885eaee0336a84469",
+          "fresh_process_sha256": "6dafc56b6d476f067009706f017dfa5c00cbecfd57fd4bb885eaee0336a84469",
+          "input_guard": {
+            "time": 0.7576816795799067,
+            "last_sample": 0.7576816795799067,
+            "quiet_since": 0.7476124790158115
+          },
+          "output_guard": {
+            "time": 0.7576816795799067,
+            "last_sample": 0.7576816795799067,
+            "quiet_since": 0.7476124790158115
+          },
+          "interpreter": "C:\\Users\\nikak\\source\\repos\\ODM\\.venv-r39-check\\Scripts\\python.exe"
+        }
+      ],
+      "release_time": 0.7576816795799067,
+      "max_energy_error": 3.6088749766349792e-09,
+      "final_observation": {
+        "time": 0.7776816795799067,
+        "body_height": 0.02991901664062605,
+        "body_vertical_speed": 0.0007370208527668948,
+        "body_speed": 0.0007370208527668948,
+        "paid_length": 0.9700769849430158,
+        "payout_speed": 0.0,
+        "current": -3.9654378571948603e-07,
+        "motor_speed": 4.49353419503677e-06,
+        "gear_torque": 1.5677107802084666e-06,
+        "bus": 49.98643849279414,
+        "battery_current": -1.4210854715202004e-13,
+        "modes": [
+          2,
+          0
+        ],
+        "energy_error": -3.14321368932724e-09
+      }
+    },
+    {
+      "mode": "missing",
+      "checks": {
+        "exact_session": true,
+        "exact_physical": true,
+        "exact_trajectory": true,
+        "exact_entry": true,
+        "expected_disconnect": true,
+        "terminal_rejected": true,
+        "energy": true,
+        "body_quiet": true,
+        "electrical": true,
+        "clutch_retained": true,
+        "missing_cannot_accumulate_dwell": true,
+        "refused_phase": true,
+        "both_ports_static_final": true
+      },
+      "restarts": [
+        {
+          "completed_steps": 1,
+          "time": 0.701,
+          "phase": "unload",
+          "guard": {
+            "time": 0.0,
+            "last_sample": null,
+            "quiet_since": null
+          },
+          "release_time": null,
+          "session_sha256": "f57fc267dc429615ae57ff4bee7727f120a5ba3094651249dca0db1611074632"
+        },
+        {
+          "completed_steps": 589,
+          "time": 0.7675246059740223,
+          "phase": "unload",
+          "guard": {
+            "time": 0.7675246059740223,
+            "last_sample": null,
+            "quiet_since": null
+          },
+          "release_time": null,
+          "session_sha256": "0c0d49e3f42e7f295c194697a0a950947b4939a73794718ab23c79547b7db3d2"
+        },
+        {
+          "completed_steps": 1179,
+          "time": 0.8342754861180243,
+          "phase": "unload",
+          "guard": {
+            "time": 0.8342754861180243,
+            "last_sample": null,
+            "quiet_since": null
+          },
+          "release_time": null,
+          "session_sha256": "83d1effc1383a75883b10c9a663503ef23545ad61c5eb93aa7c589c1d475c47b"
+        },
+        {
+          "completed_steps": 1769,
+          "time": 0.9010263662620263,
+          "phase": "refused",
+          "guard": {
+            "time": 0.9010263662620263,
+            "last_sample": null,
+            "quiet_since": null
+          },
+          "release_time": null,
+          "session_sha256": "77bee62f892c01ff09036b6b1284b0f12f4d053e0d758007862917091c6848e1"
+        }
+      ],
+      "process_checks": [],
+      "release_time": null,
+      "max_energy_error": 4.0745362639427185e-09,
+      "final_observation": {
+        "time": 0.9010263662620263,
+        "body_height": 0.029967262030706404,
+        "body_vertical_speed": -0.0006403247766150625,
+        "body_speed": 0.0006403247766150625,
+        "paid_length": 0.9700769849430158,
+        "payout_speed": 0.0,
+        "current": -5.87250560789032e-32,
+        "motor_speed": 2.600539435537935e-33,
+        "gear_torque": -3.2618470338077404e-32,
+        "bus": 49.98643849279415,
+        "battery_current": -2.8421709430404007e-13,
+        "modes": [
+          0,
+          0
+        ],
+        "energy_error": -3.841705620288849e-09,
+        "observation": null,
+        "body_quiet": true,
+        "disconnect_decision": {
+          "allow_disconnect": false,
+          "reasons": [
+            "missing_observation"
+          ]
+        }
+      }
+    }
+  ],
+  "sources_unchanged": true,
+  "passed": true,
+  "elapsed_s": 558.3385491000081,
+  "scope": "Brake-handover supervisor only. Exact-state plant feedback with exact or missing disconnect observations; no full lifecycle rerun, measured hardware or mid-solver restart."
+}

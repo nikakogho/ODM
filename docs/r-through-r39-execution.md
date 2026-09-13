@@ -1,6 +1,13 @@
 # Computer-completable programme through R39
 
-Newest continuation: R22.b.1 startup-supervisor restart passes exact nominal and
+Newest continuation: R22.b.2 brake-handover supervisor restart passes nominal
+and missing-observation cases, exact trajectory/state restoration and two fresh-
+process checks. The missing-observation guard refuses disconnect through timeout;
+461 source-frozen experimental tests pass. See
+[R22.b.2 report](r22-brake-handover-supervisor-restart.md). R22.b.3 remains before
+the planned return to residual spatial/cable integration; no parent gate closes.
+
+Previous continuation: R22.b.1 startup-supervisor restart passes exact nominal and
 weak-current comparisons at preload/dwell/release/hold boundaries, plus two fresh
 interpreter checks. Original raw tuple/list historical comparisons remain failed
 in their retained artifact; separate canonical reassessment passes without a

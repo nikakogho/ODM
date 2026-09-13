@@ -3,7 +3,15 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
-Latest continuation: **R22.b.1 startup-supervisor restart** now preserves phase,
+Latest continuation: **R22.b.2 brake-handover supervisor restart** passes exact
+uninterrupted/resumed comparisons, historical nominal parity and fresh-process
+restores. Missing disconnect observations correctly produce refusal with the
+clutch retained, even after actual modeled motor current becomes negligible.
+The source-frozen regression passes **461 tests**, no failures or skips. See
+[brake-handover restart report](r22-brake-handover-supervisor-restart.md).
+Next is R22.b.3: phase-local origins/history and a fresh joined lifecycle.
+
+Previous continuation: **R22.b.1 startup-supervisor restart** now preserves phase,
 preload origin and release-guard dwell. Nominal and insufficient-current physical
 runs match uninterrupted execution exactly, including saved decision-boundary
 state; fresh Python-process restores also pass. A tuple/list comparison defect
