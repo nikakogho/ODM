@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "current_limit": 120.0,
+      "checks": {
+        "exact_session": true,
+        "exact_physics": true,
+        "exact_trace": true,
+        "historical_physical_parity": false,
+        "historical_trace_parity": false,
+        "energy": true,
+        "expected_release": true,
+        "terminal_resume_rejected": true,
+        "mid_dwell_and_release_covered": true
+      },
+      "restarts": [
+        {
+          "completed_steps": 2,
+          "physical_time": 0.7779079537498864,
+          "phase": "preload",
+          "quiet_since": null,
+          "release_time": null,
+          "session_sha256": "1e35a30fa5d4f689eca8aa9038b2d160cd692540cf806cec8a0244065b763492"
+        },
+        {
+          "completed_steps": 445,
+          "physical_time": 0.8280276824003828,
+          "phase": "preload",
+          "quiet_since": 0.8276882711454133,
+          "release_time": null,
+          "session_sha256": "c2861ddcfdcc1627b85f983332df307d054211bb5bb0aa9f7800d57b127cf1a9"
+        },
+        {
+          "completed_steps": 531,
+          "physical_time": 0.8377574717095085,
+          "phase": "motor_hold",
+          "quiet_since": 0.8276882711454133,
+          "release_time": 0.8377574717095085,
+          "session_sha256": "15b57f8e4a21551362a44e9b27da63f748ae28885ea328e68bff7627c158ef49"
+        },
+        {
+          "completed_steps": 534,
+          "physical_time": 0.838096882964478,
+          "phase": "motor_hold",
+          "quiet_since": 0.8276882711454133,
+          "release_time": 0.8377574717095085,
+          "session_sha256": "496e170dd30dcd4bec8a1d1bb146f7b5a86aaf77bd74abd3d07ec4cae90914a7"
+        },
+        {
+          "completed_steps": 708,
+          "physical_time": 0.8577574717095086,
+          "phase": "complete",
+          "quiet_since": 0.8276882711454133,
+          "release_time": 0.8377574717095085,
+          "session_sha256": "25151a39cca3179d5809ef2e4ec924589e63fec9b6649f331a6e8e63757693a2"
+        }
+      ],
+      "release_time": 0.8377574717095085,
+      "max_energy_error": 5.471520125865936e-09
+    },
+    {
+      "current_limit": 20.0,
+      "checks": {
+        "exact_session": true,
+        "exact_physics": true,
+        "exact_trace": true,
+        "historical_physical_parity": false,
+        "historical_trace_parity": false,
+        "energy": true,
+        "expected_release": true,
+        "terminal_resume_rejected": true
+      },
+      "restarts": [
+        {
+          "completed_steps": 2,
+          "physical_time": 0.7779079537498864,
+          "phase": "preload",
+          "quiet_since": null,
+          "release_time": null,
+          "session_sha256": "3c4ff73cae2f05713a75ba99ba651ac260d7d7d8c9f1d9d04c3ee134a28b079a"
+        },
+        {
+          "completed_steps": 236,
+          "physical_time": 0.8043820316375075,
+          "phase": "preload",
+          "quiet_since": null,
+          "release_time": null,
+          "session_sha256": "9065fe06ebf2902bb0f8c9fa75066ac53db2ef43538ef486f0064002373f405a"
+        },
+        {
+          "completed_steps": 472,
+          "physical_time": 0.8310823836951083,
+          "phase": "preload",
+          "quiet_since": null,
+          "release_time": null,
+          "session_sha256": "f057ea1147b65d5400d47c71221f8e6db8b5a8a9291d69194218aff361d875ce"
+        },
+        {
+          "completed_steps": 708,
+          "physical_time": 0.8576816795799068,
+          "phase": "refused",
+          "quiet_since": null,
+          "release_time": null,
+          "session_sha256": "785bf61bc14671c2047d6a0e54a64a6959b1d5e5a480d3306aabf78c9cd9a36b"
+        }
+      ],
+      "release_time": null,
+      "max_energy_error": 3.841705620288849e-09
+    }
+  ],
+  "sources_unchanged": true,
+  "passed": false,
+  "elapsed_s": 353.1133703000087,
+  "scope": "Startup-only physical restart; original lift/stop prefix remains historical, no complete lifecycle or sensor-buffer qualification."
+}

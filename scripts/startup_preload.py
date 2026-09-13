@@ -29,8 +29,15 @@ def release_candidate(*,modes,brake_reaction,motor_speed,body_speed,payout_speed
     return bool(modes==(0,0) and abs(brake_reaction)<1. and abs(motor_speed)<1. and 0<=body_speed<.005 and abs(payout_speed)<.005 and abs(current-current_target)<1.)
 
 
-def run(source,*,dt_scale=1.,current_limit=120.,progress=None):
+def run(source=None,*,dt_scale=1.,current_limit=120.,progress=None,pause_after_steps=None,resume=None):
+    from scripts import startup_session as session
+    if pause_after_steps is not None and (type(pause_after_steps) is not int or not 1<=pause_after_steps<=16000):raise ValueError('Positive bounded completed-step pause')
     if type(dt_scale) not in (int,float) or not math.isfinite(dt_scale) or not 0<dt_scale<=1 or type(current_limit) not in (int,float) or not math.isfinite(current_limit) or not 0<current_limit<=120:raise ValueError('Bounded startup settings')
+    if resume is not None:
+        if source is not None:raise ValueError('Resume or new physical input, not both')
+        m,s,energy,commands,numerics,etol,q=session.unpack(resume)
+        if (dt_scale,current_limit)!=(q['dt_scale'],q['current_limit']):raise ValueError('Preserve startup policy on resume')
+        return _continue(m,s,energy,commands,numerics,etol,q,pause_after_steps,progress)
     m,s,energy,commands,numerics,etol=cp.unpack(artifact_json.dumps(source['checkpoint']))
     initial=s.physical;start=s.time;size=14+6*m.mechanical.cells;y=np.asarray(initial)
     if s.modes!=(2,0) or np.linalg.norm(y[3:6])>=.005 or abs(y[7])>=.005 or abs(y[size])>=1 or abs(y[size+1])>=1:raise ValueError('Actual quiet, unloaded, brake-only endpoint required')
@@ -40,6 +47,15 @@ def run(source,*,dt_scale=1.,current_limit=120.,progress=None):
     commands=list(commands);trace=[];quiet_since=None;release_time=None;maximum=abs(fixture.h.accounted(m,s)-energy);began=time.perf_counter()
     _,ramp=controls(m.gear,delta0,target_delta,0.,y[size:size+6],current_limit)
     end=start+ramp+.03;hold_end=None
+    q=dict(initial_physical=list(initial),start=start,reaction=reaction,delta0=delta0,target_delta=target_delta,current_target=current_target,dt=dt,dt_scale=dt_scale,current_limit=current_limit,ramp=ramp,end=end,hold_end=hold_end,quiet_since=quiet_since,release_time=release_time,maximum=maximum,steps=0,initial_commands=len(commands),phase='preload')
+    return _continue(m,s,energy,commands,numerics,etol,q,pause_after_steps,progress)
+
+
+def _continue(m,s,energy,commands,numerics,etol,q,pause_after_steps,progress):
+    from scripts import startup_session as session
+    initial=q['initial_physical'];start=q['start'];reaction=q['reaction'];delta0=q['delta0'];target_delta=q['target_delta'];current_target=q['current_target'];dt=q['dt'];current_limit=q['current_limit'];ramp=q['ramp'];end=q['end'];hold_end=q['hold_end'];quiet_since=q['quiet_since'];release_time=q['release_time'];maximum=q['maximum']
+    if q['phase'] in ('complete','refused'):raise ValueError('Terminal startup session cannot continue')
+    size=14+6*m.mechanical.cells;c=m.gear.circuit;commands=list(commands);trace=[];began=time.perf_counter()
     while s.time<(end if hold_end is None else hold_end):
         if time.perf_counter()-began>900 or len(commands)>=16000:raise RuntimeError('Declared startup runtime/history budget')
         duty,_=controls(m.gear,delta0,target_delta,float(s.time-start),np.asarray(s.physical[size:size+6]),current_limit)
@@ -56,4 +72,9 @@ def run(source,*,dt_scale=1.,current_limit=120.,progress=None):
             if quiet_since is not None and s.time-quiet_since>=.01:release_time=s.time;hold_end=s.time+.02
         row.update(candidate=candidate,quiet_since=quiet_since);trace.append(row)
         if progress:progress(row)
-    return dict(checkpoint=cp.pack(m,s,energy,commands,**numerics,event_tolerance=etol),initial_physical=initial,start_time=start,release_time=release_time,ready_to_release=release_time is not None,initial_brake_reaction=reaction,current_limit=current_limit,dt=dt,trace=trace,max_energy_error=maximum,elapsed_s=time.perf_counter()-began,scope='Actual brake-held endpoint, exact-state preload and sampled 10 ms release guard; assumed 150 Nm brake and 120 A ceiling. Twenty ms motor-only observation, no noisy sensors, actuator dynamics, motion restart or hardware qualification.')
+        if pause_after_steps is not None and len(trace)>=pause_after_steps:break
+    terminal=s.time>=(end if hold_end is None else hold_end)
+    phase=('complete' if release_time is not None else 'refused') if terminal else ('motor_hold' if release_time is not None else 'preload')
+    q={**q,'hold_end':hold_end,'quiet_since':quiet_since,'release_time':release_time,'maximum':maximum,'steps':q['steps']+len(trace),'phase':phase}
+    physical=cp.pack(m,s,energy,commands,**numerics,event_tolerance=etol)
+    return dict(checkpoint=physical,session=session.pack(physical,q),initial_physical=initial,start_time=start,release_time=release_time,ready_to_release=release_time is not None,initial_brake_reaction=reaction,current_limit=current_limit,dt=dt,trace=trace,max_energy_error=maximum,elapsed_s=time.perf_counter()-began,scope='Actual brake-held endpoint, exact-state preload and sampled 10 ms release guard; assumed 150 Nm brake and 120 A ceiling. Twenty ms motor-only observation, no noisy sensors, actuator dynamics, motion restart or hardware qualification. Startup-only supervisor is restartable at completed command boundaries; trace is this invocation only.')

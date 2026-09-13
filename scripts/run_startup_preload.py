@@ -2,7 +2,7 @@
 import argparse,hashlib,json,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts import startup_preload as solver,artifact_json
+from scripts import startup_preload as solver,artifact_json,startup_session
 
 
 def assess(result,source,expect_release):
@@ -25,7 +25,7 @@ if __name__=='__main__':
     if a.output.exists():p.error('Fresh output required')
     a.output.mkdir(parents=True);input_path=Path('work/r24-motion-handover-v2/case-0.json')
     paths=[Path(__file__),Path(solver.__file__),Path(artifact_json.__file__),Path(solver.fixture.__file__),Path('scripts/run_supported_flux_reference.py'),input_path]
-    sources={**solver.cp.sources(),**{str(q.resolve()):hashlib.sha256(q.read_bytes()).hexdigest() for q in paths}}
+    sources={**startup_session.sources(),**{str(q.resolve()):hashlib.sha256(q.read_bytes()).hexdigest() for q in paths}}
     (a.output/'manifest.json').write_text(artifact_json.dumps(sources));source=json.loads(input_path.read_text());cases=[];started=time.perf_counter()
     try:
         for scale,limit in ((1.,120.),(.5,120.),(1.,20.)):
