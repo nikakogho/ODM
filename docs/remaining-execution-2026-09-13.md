@@ -96,7 +96,15 @@ to manufacture an integrated validation count.
   transfer pass, insufficient current retains the brake, 447-test regression
   passes. See [r24-startup-preload.md](r24-startup-preload.md).
 
-Next is **R22.b**, then the named R09–R13 residual integration work. These
+R22.b.1 now verifies startup-supervisor restart, including mid-dwell and the
+release decision, repeated JSON restores and fresh-interpreter continuation.
+The retained raw tuple/list comparison failure and canonical reassessment are
+documented in [r22-startup-supervisor-restart.md](r22-startup-supervisor-restart.md).
+The final source-frozen regression passes 456 tests, no failures or skips.
+
+Next is **R22.b.2** (brake-handover supervisor restart), then **R22.b.3** (joined
+phase origins/history and a freshly generated full lifecycle), followed by the
+named R09–R13 residual integration work. These
 receipts do not close parent R22/R24 or establish all computer work complete.
 
 R22.b must specifically preserve the phase-local reference origin (the current

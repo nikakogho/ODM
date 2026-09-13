@@ -1,5 +1,13 @@
 # Computer-completable programme through R39
 
+Newest continuation: R22.b.1 startup-supervisor restart passes exact nominal and
+weak-current comparisons at preload/dwell/release/hold boundaries, plus two fresh
+interpreter checks. Original raw tuple/list historical comparisons remain failed
+in their retained artifact; separate canonical reassessment passes without a
+physics change. Final source-frozen regression: 456 tests pass. See
+[R22.b.1 report](r22-startup-supervisor-restart.md). R22.b.2 and R22.b.3 remain
+before returning to the named residual spatial/cable integration programme.
+
 Latest 13 September 2026 continuation: exact residual tasks are now collected in
 [remaining-execution-2026-09-13.md](remaining-execution-2026-09-13.md), preserving
 all original R IDs. `c4c7672` verifies bounded powered-controller restart;

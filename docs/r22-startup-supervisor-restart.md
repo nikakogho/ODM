@@ -91,3 +91,51 @@ exact release-decision snapshot (tick 531) pass with unchanged sources. Their
 quiet-since timestamp stays 0.8276882711454133 s. Evidence is in
 `work/r22-startup-process-v1` and `work/r22-startup-release-process-v1`.
 This is process restart, not clean-machine installation qualification.
+
+## Physical campaign result
+
+The initial raw-representation assessment remains FAILED at
+`work/r22-startup-session-v1/summary.json`. Its source-frozen physical runs and
+restart checks passed; only the tuple/list backward-comparison fields failed.
+Commit `e861aed` retains that script and evidence before the assessment fix.
+
+The separate canonical reassessment at
+`work/r22-startup-session-reassessment-v1/summary.json` **passes every check**,
+including exact previous-physics/trace parity. It retains every original verdict
+alongside the corrected comparison results. No physics rerun was needed.
+
+| Nominal interruption | Completed intervals | Saved phase | Guard state |
+|---|---:|---|---|
+| Early preload | 2 | preload | No quiet dwell |
+| Inside quiet dwell | 445 | preload | Original quiet-since retained |
+| Release decision | 531 | motor_hold | Original release and quiet-since retained |
+| After brake removal | 534 | motor_hold | Original hold deadline retained |
+| Finished hold | 708 | complete | Further startup continuation rejected |
+
+The weak-current case restarts after intervals 2, 236 and 472, then reaches
+`refused` at interval 708. It never releases. Both cases exactly reproduce their
+uninterrupted sessions, physical checkpoints and full concatenated trajectories.
+Maximum accounted-energy errors are 5.472e-9 J (nominal) and 3.842e-9 J (weak),
+under the unchanged 1e-6 J gate. The nominal release time remains
+0.8377574717095085 s, unchanged by restart.
+
+The first full regression passed 453 tests; the final regression adds the three
+canonical-parity tests. These are software tests, not 453 independent physical
+scenarios. The nominal and weak cases are the two physical restart cases here.
+
+Final verification: `work/r22-startup-session-final-regression-v1/summary.json`
+reports **456 tests passed**, zero failures/errors/skips/expected failures,
+unchanged selected sources, 223.9 s. The source-manifested process checks remain
+separate evidence, not additional tests folded into this count.
+
+## Exact next work
+
+- **R22.b.2:** save/restart brake application, motor unloading, disconnect guard
+  state and the post-disconnect hold. Test interruption during guard dwell and
+  exactly at the disconnect decision, including no-disconnect cases.
+- **R22.b.3:** join phase-local motion origins and retain the required recent
+  quiet-motion observation window across restart. Regenerate a full updated-
+  source motion/stop/brake/startup lifecycle and test interruption in each phase.
+  A physical checkpoint does not substitute for the required observation buffer.
+- Then return to the stated R09–R13 spatial/cable integration programme. These
+  controller checks do not resolve the known spatial convergence failures.

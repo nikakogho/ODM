@@ -3,7 +3,16 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
-Latest 13 September update: powered-motion boundary restart and short startup
+Latest continuation: **R22.b.1 startup-supervisor restart** now preserves phase,
+preload origin and release-guard dwell. Nominal and insufficient-current physical
+runs match uninterrupted execution exactly, including saved decision-boundary
+state; fresh Python-process restores also pass. A tuple/list comparison defect
+is retained and repaired by separate exact canonical reassessment. Final
+experimental regression: **456 passed**, unchanged sources, no failures/skips.
+See [startup supervisor report](r22-startup-supervisor-restart.md). Next:
+R22.b.2 brake-handover supervisor restart, then R22.b.3 full phase/history join.
+
+Earlier 13 September update: powered-motion boundary restart and short startup
 from the actual brake-held endpoint now pass their bounded campaigns. Startup
 preloads actual motor/gear state before brake release; an insufficient-current
 counterexample correctly retains the brake. The expanded experimental regression

@@ -2,7 +2,7 @@
 import argparse,hashlib,json,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts import startup_preload as runner,startup_session as session,artifact_json
+from scripts import startup_preload as runner,startup_session as session,artifact_json,startup_session_parity as parity
 
 
 if __name__=='__main__':
@@ -10,7 +10,7 @@ if __name__=='__main__':
     if a.output.exists():p.error('Fresh output required')
     a.output.mkdir(parents=True);input_path=Path('work/r24-motion-handover-v2/case-0.json')
     historical=[Path(f'work/r24-startup-preload-v1/1.0-{limit}.json') for limit in (120.,20.)]
-    paths=[Path(__file__),input_path,*historical]
+    paths=[Path(__file__),Path(parity.__file__),input_path,*historical]
     sources={**session.sources(),**{str(q.resolve()):hashlib.sha256(q.read_bytes()).hexdigest() for q in paths}}
     (a.output/'manifest.json').write_text(artifact_json.dumps(sources));source=json.loads(input_path.read_text());cases=[];began=time.perf_counter()
     try:
@@ -38,7 +38,7 @@ if __name__=='__main__':
             except ValueError:terminal_rejected=True
             old=json.loads(old_path.read_text())['result']
             checks=dict(exact_session=part['session']==whole['session'],exact_physics=part['checkpoint']==whole['checkpoint'],exact_trace=joined==rows,
-                        historical_physical_parity=whole['checkpoint']==old['checkpoint'],historical_trace_parity=rows==old['trace'],energy=whole['max_energy_error']<1e-6,
+                        historical_physical_parity=parity.equivalent(whole['checkpoint'],old['checkpoint']),historical_trace_parity=parity.equivalent(rows,old['trace']),energy=whole['max_energy_error']<1e-6,
                         expected_release=whole['ready_to_release']==(limit==120.),terminal_resume_rejected=terminal_rejected)
             if limit==120.:checks['mid_dwell_and_release_covered']=any(r['phase']=='preload' and r['quiet_since'] is not None for r in receipts) and any(r['phase']=='motor_hold' and r['physical_time']==whole['release_time'] for r in receipts)
             result=dict(current_limit=limit,checks=checks,restarts=receipts,release_time=whole['release_time'],max_energy_error=whole['max_energy_error'])
