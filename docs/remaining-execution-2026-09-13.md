@@ -86,3 +86,15 @@ Each substantive checkpoint needs a report, prospective checks, retained failure
 evidence, proportionate regression and a Git commit. No finite scenario list
 proves all physical cases. Test counts from different branches must not be added
 to manufacture an integrated validation count.
+
+## Execution receipts
+
+- `7328608`: this exact residual plan recorded before implementation.
+- `c4c7672`: R22.a bounded powered-controller restart verified; three nonlinear
+  numerical settings reproduce uninterrupted results exactly, 441 tests pass.
+- R24.a bounded actual-state startup verified: nominal and half-step load
+  transfer pass, insufficient current retains the brake, 447-test regression
+  passes. See [r24-startup-preload.md](r24-startup-preload.md).
+
+Next is **R22.b**, then the named R09–R13 residual integration work. These
+receipts do not close parent R22/R24 or establish all computer work complete.

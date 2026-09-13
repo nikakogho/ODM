@@ -3,6 +3,14 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+Latest 13 September update: powered-motion boundary restart and short startup
+from the actual brake-held endpoint now pass their bounded campaigns. Startup
+preloads actual motor/gear state before brake release; an insufficient-current
+counterexample correctly retains the brake. The expanded experimental regression
+passes 447 tests. See [r22-powered-motion-restart.md](r22-powered-motion-restart.md),
+[r24-startup-preload.md](r24-startup-preload.md) and the exact
+[remaining execution plan](remaining-execution-2026-09-13.md).
+
 ## What now runs
 
 - A three-dimensional variable-material cable/chassis/rigid-person system with
