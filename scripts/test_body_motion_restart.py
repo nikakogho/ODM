@@ -1,5 +1,7 @@
 import copy
 import json
+import hashlib
+from pathlib import Path
 import unittest
 from dataclasses import replace
 from unittest.mock import patch
@@ -90,6 +92,14 @@ class MotionRestartTests(unittest.TestCase):
                 joined+=part['trace'];source=json.dumps(part['session'])
             self.assertEqual(part['session'],whole['session'])
             self.assertEqual(joined,whole['trace'])
+
+    def test_motion_campaigns_seal_transitive_restart_sources(self):
+        from scripts import run_body_retrieval_campaign as moving,run_stopping_retrieval_campaign as stopping
+        required=restart.sources()
+        for module in (moving,stopping):
+            manifest=module.source_manifest()
+            self.assertTrue(required.items()<=manifest.items())
+            self.assertEqual(manifest[str(Path(module.__file__).resolve())],hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest())
 
 
 if __name__=='__main__':unittest.main()

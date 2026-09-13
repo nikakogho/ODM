@@ -7,7 +7,7 @@ Latest 13 September update: powered-motion boundary restart and short startup
 from the actual brake-held endpoint now pass their bounded campaigns. Startup
 preloads actual motor/gear state before brake release; an insufficient-current
 counterexample correctly retains the brake. The expanded experimental regression
-passes 447 tests. See [r22-powered-motion-restart.md](r22-powered-motion-restart.md),
+passes 448 tests after the transitive source-manifest audit. See [r22-powered-motion-restart.md](r22-powered-motion-restart.md),
 [r24-startup-preload.md](r24-startup-preload.md) and the exact
 [remaining execution plan](remaining-execution-2026-09-13.md).
 
@@ -146,12 +146,3 @@ See [execution ledger](r-through-r39-execution.md),
 [observation audit](r24-cable-observation-audit.md),
 [dual receiver campaign](r26-dual-ideal-receivers.md), and
 [articulated twin join](r26-articulated-twin-join.md).
-# Latest continuation: 13 September 2026
-
-The exact residual R01–R40 tasks and execution ordering are in
-[remaining-execution-2026-09-13.md](remaining-execution-2026-09-13.md).
-R22.a now supports source-bound powered-controller restart at fixed command
-boundaries. Three 20 ms nonlinear settings reproduce uninterrupted state,
-history and trajectory exactly; 441 experimental tests pass with unchanged
-sources. See [r22-powered-motion-restart.md](r22-powered-motion-restart.md).
-This does not close R22 or replace historical long-motion qualification.

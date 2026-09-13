@@ -92,9 +92,16 @@ to manufacture an integrated validation count.
 - `7328608`: this exact residual plan recorded before implementation.
 - `c4c7672`: R22.a bounded powered-controller restart verified; three nonlinear
   numerical settings reproduce uninterrupted results exactly, 441 tests pass.
-- R24.a bounded actual-state startup verified: nominal and half-step load
+- `d128788`: R24.a bounded actual-state startup verified: nominal and half-step load
   transfer pass, insufficient current retains the brake, 447-test regression
   passes. See [r24-startup-preload.md](r24-startup-preload.md).
 
 Next is **R22.b**, then the named R09–R13 residual integration work. These
 receipts do not close parent R22/R24 or establish all computer work complete.
+
+R22.b must specifically preserve the phase-local reference origin (the current
+powered reference assumes the original motion origin), sampled guard dwell,
+held command, scheduled next tick and sensor/history state. A physical checkpoint
+alone cannot supply those policy values. Requalification must include a fresh
+updated-source motion/stop/brake/startup prefix and interruption in each phase;
+the old prefix must not be silently relabeled as a new-policy run.

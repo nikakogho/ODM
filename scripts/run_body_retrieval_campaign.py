@@ -4,13 +4,18 @@ from pathlib import Path
 import numpy as np
 import scipy
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts import body_retrieval_reference as solver,artifact_json
+from scripts import body_retrieval_reference as solver,artifact_json,body_motion_restart
+
+
+def source_manifest():
+    paths=(Path(__file__),Path(artifact_json.__file__))
+    return {**body_motion_restart.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
-    a.output.mkdir(parents=True);paths=(Path(__file__),Path(solver.__file__),Path(solver.controller.__file__),Path(solver.fixture.__file__),Path('scripts/run_supported_flux_reference.py'),Path(artifact_json.__file__));sources={**solver.checkpoint.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}};rows=[]
+    a.output.mkdir(parents=True);sources=source_manifest();rows=[]
     (a.output/'manifest.json').write_text(artifact_json.dumps(sources))
     for dt,tolerance in ((.0002,1e-8),(.0002,1e-10),(.0001,1e-8)):
         last=[-1.]

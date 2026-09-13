@@ -1,5 +1,15 @@
 # Computer-completable programme through R39
 
+Latest 13 September 2026 continuation: exact residual tasks are now collected in
+[remaining-execution-2026-09-13.md](remaining-execution-2026-09-13.md), preserving
+all original R IDs. `c4c7672` verifies bounded powered-controller restart;
+`d128788` verifies actual-state motor preload/brake release and insufficient-
+current non-release. The final source-manifest audit passes 448 experimental
+tests with unchanged sources. Reports: [R22.a](r22-powered-motion-restart.md),
+[R24.a](r24-startup-preload.md). Next is R22.b operational-supervisor restart,
+then residual spatial/cable integration. No parent R gate is closed and
+computer-completable work remains before external measurements are the blocker.
+
 Authorized 9 September 2026. Preserve the original R IDs and historical
 component evidence. E07 is a reduced supported-motion release, not acceptance
 of the integrated R programme. No physical tests, buying or vendor messages

@@ -20,6 +20,6 @@ if __name__=='__main__':
             axes[0].annotate('Brake released',xy=(release,0),xytext=(release+2,35),arrowprops=dict(arrowstyle='->'),fontsize=10)
     axes[0].set_ylabel('Brake reaction magnitude (N m)');axes[1].set_ylabel('Motor current magnitude (A)');axes[2].set_ylabel('Body speed (mm/s)');axes[2].set_xlabel('Time since startup began (ms)')
     axes[0].set_title('Startup: motor takes the load before brake release\nActual saved simulation; provisional parameters, not hardware validation')
-    axes[0].legend(loc='upper right',fontsize=10)
+    axes[0].legend(loc='lower left',fontsize=10)
     for ax in axes:ax.grid(alpha=.2);ax.set_ylim(bottom=0)
     a.output.parent.mkdir(parents=True,exist_ok=True);fig.savefig(a.output,dpi=150)

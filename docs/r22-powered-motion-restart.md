@@ -72,3 +72,10 @@ elapsed 128.6 s while the separate regression also ran (not a serial benchmark).
 failures/errors/skips/expected failures, unchanged selected sources, 207.5 s.
 This includes 13 new restart tests. Startup-preload work is a separate subsequent
 checkpoint, not implicitly included in this 441-test manifest.
+
+Final dependency audit: both older powered-motion campaign launchers now obtain
+their manifest from the complete controller-session source closure. A regression
+test checks that neither can omit the new restart module. No physical source
+or numerical policy changed in this audit. The final expanded regression at
+`work/r22-r24-final-regression-v1/summary.json` passes **448 tests**, zero
+failures/errors/skips/expected failures and unchanged selected sources (208.6 s).

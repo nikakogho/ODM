@@ -53,6 +53,12 @@ lift/stop prefix retains its historical controller source provenance; startup
 is a new continuation of its current-policy physical endpoint, not a claim to
 have rerun that prefix with the newly restartable motion controller.
 
+The final source-manifest/plot cleanup is additionally covered by
+`work/r22-r24-final-regression-v1/summary.json`: **448 tests pass**, unchanged
+selected sources, no failures/errors/skips. This is the latest regression, not
+an additional independent 448 physical scenarios. Startup physics/policy and its
+campaign input hashes were unchanged by the cleanup.
+
 ## Results
 
 `work/r24-startup-preload-v1/summary.json`: **all three cases and the declared
@@ -77,6 +83,7 @@ errors, skips or expected failures, unchanged selected sources. Six new startup
 tests cover independent feedforward limits, guard channels, malformed inputs and
 assessor fault injection. Synthetic assessor/stub tests are not physical cases.
 
-Saved-state plot: `work/r24-startup-visual-v1/startup.png`, rendered and visually
-inspected. All parent R gates remain open. In particular, startup from this
+Saved-state plot: `work/r24-startup-visual-v2/startup.png`, rendered and visually
+inspected after moving the legend away from the weak-current trace. Original v1
+is retained. All parent R gates remain open. In particular, startup from this
 endpoint is not a fresh rerun of the whole updated lift/stop/startup lifecycle.
