@@ -138,3 +138,12 @@ See [execution ledger](r-through-r39-execution.md),
 [observation audit](r24-cable-observation-audit.md),
 [dual receiver campaign](r26-dual-ideal-receivers.md), and
 [articulated twin join](r26-articulated-twin-join.md).
+# Latest continuation: 13 September 2026
+
+The exact residual R01–R40 tasks and execution ordering are in
+[remaining-execution-2026-09-13.md](remaining-execution-2026-09-13.md).
+R22.a now supports source-bound powered-controller restart at fixed command
+boundaries. Three 20 ms nonlinear settings reproduce uninterrupted state,
+history and trajectory exactly; 441 experimental tests pass with unchanged
+sources. See [r22-powered-motion-restart.md](r22-powered-motion-restart.md).
+This does not close R22 or replace historical long-motion qualification.
