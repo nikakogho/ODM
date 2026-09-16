@@ -27,6 +27,21 @@ seeded stiff/soft/slack/taut/winding/gravity evaluations, stable tiny gradient
 increments, invalid inputs, no global mutation, full drive ports and one
 complete implicit interval. Runtime used Python 3.14.6 and Numba 0.67.0.
 
-Three hybrid event comparisons against fresh resolved explicit references are
-in progress. Until they and backend-bound continuation pass, the compiled path
-remains an unpromoted performance candidate.
+## Events and backend-bound continuation
+
+`work/r12-compiled-events-v1/summary.json` now passes brake arrest, capacity
+release and clutch reversal against both the original hybrid implementation
+and fresh resolved explicit references. Worst complete-state discrepancy is
+4.07e-9; event-time discrepancy is below 5.31e-13 seconds. Modes, event types
+and energy checks pass. These short cases do not cover every compound event.
+
+`compiled_continuation.py` now records a distinct backend identity, its sources,
+Numba/LLVM runtime versions and the existing physical representation. Four
+focused tests pass: same-partition JSON continuation, exact fresh-process
+continuation, source/runtime/schema rejection and scheduled-command boundaries.
+The physical inner object is not a claim that the old evaluator generated the
+new state; the mandatory outer policy identifies the compiled evaluator.
+
+A full 0.7 s powered-motion comparison and expanded broad regression are in
+progress. They do not alter the concurrently running original-policy lifecycle.
+The compiled path is not yet adopted into the joined operational supervisor.

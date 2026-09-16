@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": {
+    "state": true,
+    "event": true,
+    "topology": true,
+    "energy": true,
+    "sources_unchanged": true
+  },
+  "errors": [
+    {
+      "kind": "arrest",
+      "state_error": 2.146291841085765e-11,
+      "event_time_error": 5.304011699612811e-13,
+      "topology": true
+    },
+    {
+      "kind": "capacity",
+      "state_error": 3.244256426004899e-12,
+      "event_time_error": 1.3741271168892302e-13,
+      "topology": true
+    },
+    {
+      "kind": "clutch",
+      "state_error": 4.0688730162941056e-09,
+      "event_time_error": 4.711993057023023e-13,
+      "topology": true
+    }
+  ],
+  "scope": "Three short full-weight event cases; original and compiled hybrid versus freshly resolved explicit references. No full lifecycle/restart backend adoption."
+}
