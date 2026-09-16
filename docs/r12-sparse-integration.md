@@ -55,3 +55,9 @@ The expanded source-frozen experimental regression passes **510 tests**, zero
 failures/errors/skips, in 635.46 seconds (`work/r12-sparse-regression-v1`).
 This includes the new parameter-input and sparse interval/continuation tests;
 the later directional-drive adapter is not included in that count.
+
+After that regression checkpoint, the short powered runner's final summary
+writer was switched to the existing strict NumPy-normalizing artifact serializer.
+Its two focused serialization tests pass. This is a reporting-only repair;
+the failed V1 writer and its separately assessed numerical outputs remain
+retained at their recorded source revision, not relabeled as a fresh rerun.

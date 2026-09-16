@@ -4,7 +4,7 @@ from pathlib import Path
 from dataclasses import replace
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts import sparse_interval_backend as sparse, supported_scenario_inputs as inputs, compiled_continuation as cp
+from scripts import sparse_interval_backend as sparse, supported_scenario_inputs as inputs, compiled_continuation as cp, artifact_json
 
 def case(n,step,method):
     config=inputs.example();config['mechanical']['cells']=n;config['gear']['ratio']=25.
@@ -38,6 +38,6 @@ if __name__=='__main__':
         time_error=max(float(np.max(abs(np.array(rows[3]['final'])-r['final']))) for r in rows[4:])
         checks=dict(finest_position=errors[-1]['position']<1e-4,finest_velocity=errors[-1]['velocity']<.001,finest_port=errors[-1]['port']<.1,time_and_solver=time_error<1e-5,energy=max(r['maximum_energy_error'] for r in rows)<1e-6,modes=all(tuple(t['modes'])==(0,2) for r in rows for t in r['trace']),sources_unchanged=all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==h for f,h in sources.items()))
         report=dict(passed=all(checks.values()),checks=checks,mesh_errors=errors,time_solver_full_state_error=time_error,scope='5 ms preloaded 160 kg full-stiffness vertical motion only; no startup, stop, guide, slack or full-duty qualification')
-        (q.output/'summary.json').write_text(json.dumps(report,indent=2));print(report,flush=True);raise SystemExit(0 if report['passed'] else 1)
+        (q.output/'summary.json').write_text(artifact_json.dumps(report));print(report,flush=True);raise SystemExit(0 if report['passed'] else 1)
     except Exception as exc:
         (q.output/'failure.json').write_text(json.dumps(dict(error=repr(exc),completed_cases=len(rows)),indent=2));raise
