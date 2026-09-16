@@ -102,6 +102,17 @@ and 0.000772 rad), and drops about 8.82 micrometres as the unrestrained outlet
 torque rotates the carrier. No harness-restraint torque is invented. The
 overall off-center campaign remains incomplete, not a pass.
 
+The single-thread full retry (`work/r13-offset-loaded-window-v2`) also reached
+the runtime limit during explicit heat quadrature. A separate continuation
+uses four contiguous 2.5 ms RK45 intervals rather than two 5 ms intervals,
+preserving the physical state, heat and original energy at each boundary.
+It passes all four independent-comparison gates with maximum full-state
+difference **5.47e-11** versus the saved Radau endpoint. Each interval retains
+the same 120-second cap; no simulation state is reset. Its 8/16-cell dimensional
+diagnostic passes, but the original mixed-coordinate spatial criterion still
+fails (3.86e-4 versus 1e-4) and is not relabeled. See
+`work/r13-offset-explicit-continuation-v1` for the complete receipt.
+
 A process-local BLAS-thread microbenchmark preserves solutions to 5.21e-18,
 but its timings occurred under concurrent load and do not qualify the full
 solver. A separate full-equation fresh-process policy comparison is required
