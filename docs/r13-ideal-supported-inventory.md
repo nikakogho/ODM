@@ -38,7 +38,17 @@ trajectory is converted and no equilibrium reset occurs during integration.
    Physically scaled centered derivatives are the next explicit numerical fix;
    fresh trajectory and independent-solver gates must pass before adoption.
 
+The actual SciPy Jacobian diagnostic is retained at
+`work/r12-increment-jacobian-witness-v1`: the default derivative is zero;
+physical-scale and half-scale estimates both return -6.666666667e8 for the
+same cable acceleration/gradient entry. This directly confirms the missing
+stiffness term, rather than inferring it solely from slow runtime.
+
 After the quadrature change, `work/r13-ale-port-restart-v3` again passes all six
 restart gates and three tests with unchanged sources. The exact before/after
 event continuation fixture is still the short soft-material free-endpoint case,
 not the new loaded anchor scene. Its result does not qualify stiff motion.
+
+The positive-quadrature event requalification also passes all twelve gates,
+ten tests and unchanged sources (`work/r13-ale-port-hybrid-v2`). All nine
+arrest/release trajectories retain their prior refined event timings and modes.
