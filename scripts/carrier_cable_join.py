@@ -32,7 +32,7 @@ def initial(m,length=1.,speed=.1,gradient=(1.02,0.,0.)):
     if m.fixed_hook is not None and not np.allclose(hook,m.fixed_hook,rtol=0.,atol=1e-12):raise ValueError('Initial cable geometry must reach the configured fixed anchor')
     return np.r_[q,v,hook,velocity if m.fixed_hook is None else np.zeros(3),np.tile(gradient,m.cells),np.tile(velocity,m.cells)]
 
-def evaluate(m,state,*,drive=None,hook_force=(0.,0.,0.),active=None):
+def evaluate(m,state,*,drive=None,hook_force=(0.,0.,0.),active=None,gradient_parts=None):
     y=np.asarray(state,dtype=float);n=m.cells
     if y.shape!=(24+6*n,) or not np.all(np.isfinite(y)):raise ValueError('Complete finite rotating carrier/cable state')
     q,v=y[:9],y[9:18];carrier.validate(m.carrier,q,v);hook=y[18:21];hook_v=y[21:24];g=y[24:24+3*n].reshape(n,3);cv=y[24+3*n:].reshape(n,3);force=np.asarray(hook_force,dtype=float)
@@ -41,7 +41,7 @@ def evaluate(m,state,*,drive=None,hook_force=(0.,0.,0.),active=None):
     r,_,_,_,jac=carrier.frames(m.carrier,q);point=q[:3]+r@np.asarray(m.carrier.outlet);mount_v=jac@v;length,u=q[6],v[6];rho=m.carrier.density;h=length/n;hdot=u/n;gravity=np.asarray(m.carrier.gravity)
     auxiliary=np.r_[point,mount_v,length,u,hook,hook_v,g.ravel(),cv.ravel()];mech=mechanical(m)
     operator=base.evaluate if m.flux=='scalar' else directional.evaluate
-    cd,cr=operator(mech,auxiliary,forces=(np.zeros(3),force));stress,potential,_=base.f.batch_law(mech.material,g)
+    cd,cr=operator(mech,auxiliary,forces=(np.zeros(3),force),gradient_parts=gradient_parts);stress,potential,_=base.f.batch_law(mech.material,g,gradient_parts)
     anchor_reaction=np.zeros(3)
     if m.fixed_hook is not None:
         # Ideal zero-work world constraint, not a high-stiffness penalty spring.

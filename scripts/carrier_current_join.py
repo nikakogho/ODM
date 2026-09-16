@@ -28,7 +28,7 @@ def initial(m,**kwargs):
     return np.r_[cable.initial(m.mechanical,**kwargs),0.,50.,50.,np.zeros(9)]
 
 
-def evaluate(m,state,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False,active=None):
+def evaluate(m,state,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=False,active=None,gradient_parts=None):
     size=24+6*m.mechanical.cells;y=np.asarray(state,dtype=float);c=m.gear.circuit
     if y.shape!=(size+12,) or not np.all(np.isfinite(y)) or np.any(y[size+3:]<0):
         raise ValueError('Complete finite state with nonnegative heat')
@@ -44,7 +44,7 @@ def evaluate(m,state,duty=0.,caps=(0.,0.),*,connected=True,isolated=False,dump=F
     mass,a,source=geared.network(m.gear,duty,0.,connected=connected,isolated=isolated,dump=dump)
     force=a@values+source;electrical=(force/np.diag(mass))[[0,4,5]]
     extra=np.zeros(9);extra[7:]=force[1:3]
-    free,row=cable.evaluate(m.mechanical,mechanical,drive=extra,active=active)
+    free,row=cable.evaluate(m.mechanical,mechanical,drive=extra,active=active,gradient_parts=gradient_parts)
     matrix=cable.carrier.mass(m.mechanical.carrier,q)
     radius=cable.carrier.geometry(m.mechanical.carrier,q[6])[0]
     alpha=m.mechanical.carrier.diameter**2/(4*m.mechanical.carrier.width*m.mechanical.carrier.packing)

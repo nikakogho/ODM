@@ -27,7 +27,9 @@ def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,
         calls+=1
         if calls>150000 or time.perf_counter()-begin>180:raise RuntimeError('Rotating event interval budget')
         z=origin+change;whole=expand(z);whole[-9:]=y[-9:]
-        return z,phase.evaluate(m,whole,duty,caps,modes=modes,probe=True,**switches)
+        start=2*n+24-tail_start;cells=m.mechanical.cells
+        parts=(y[24:24+3*cells].reshape(cells,3),change[start:start+3*cells].reshape(cells,3))
+        return z,phase.evaluate(m,whole,duty,caps,modes=modes,probe=True,gradient_parts=parts,**switches)
     def rhs(t,change):
         z,(dy,row)=evaluate(change)
         return np.r_[z[n:2*n],dy[9:18][indices],dy[tail_start:],row['numerical_energy_defect_rate']]

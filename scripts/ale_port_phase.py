@@ -19,10 +19,10 @@ def select(m,y,duty,caps,*,known_zero=(),exclude=(),**switches):
     return current.reduced_coulomb.choose(current.cable.carrier.mass(c,q),incidence,v,dy[9:18],target,np.array(caps),known_zero=known_zero,exclude=exclude)['modes']
 
 
-def evaluate(m,y,duty=0.,caps=(0.,0.),*,modes,probe=False,connected=True,isolated=False,dump=False):
+def evaluate(m,y,duty=0.,caps=(0.,0.),*,modes,probe=False,connected=True,isolated=False,dump=False,gradient_parts=None):
     if not isinstance(modes,tuple) or len(modes)!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in modes) or type(probe) is not bool:raise ValueError('Explicit fixed modes and boolean probe')
     if len(caps)!=2 or any(type(x) not in (int,float) or not np.isfinite(x) or x<0 for x in caps) or any(mode==2 and cap!=0 for mode,cap in zip(modes,caps)):raise ValueError('Finite capacities; free ports require zero capacity')
-    y=np.asarray(y);dy,row=current.evaluate(m,y,duty,connected=connected,isolated=isolated,dump=dump)
+    y=np.asarray(y);dy,row=current.evaluate(m,y,duty,connected=connected,isolated=isolated,dump=dump,gradient_parts=gradient_parts)
     q,v=y[:9],y[9:18];c=m.mechanical.carrier;radius=current.cable.carrier.geometry(c,q[6])[0];alpha=c.diameter**2/(4*c.width*c.packing)
     incidence=np.zeros((9,2));incidence[6]=[-1/radius,1/radius];incidence[8,0]=1.
     mass=current.cable.carrier.mass(c,q);response=np.linalg.solve(mass,incidence);mobility=incidence.T@response

@@ -35,7 +35,9 @@ def advance(m,state,duration,*,clutch=False,brake=False,caps=(100.,100.),duty=0.
         # valid initial ledgers, while integrating their rates independently.
         # The accepted accumulated values are retained and validated below.
         probe=whole.copy();probe[-9:]=y[-9:]
-        dy,row=current.evaluate(m,probe,duty,**switches)
+        start=2*n+24-tail_start;cells=m.mechanical.cells
+        parts=(y[24:24+3*cells].reshape(cells,3),increment[start:start+3*cells].reshape(cells,3))
+        dy,row=current.evaluate(m,probe,duty,gradient_parts=parts,**switches)
         matrix=static.c.mass(m.mechanical.carrier,whole[:9]);acc,_,loads=lock.response(z[:n],z[n:2*n],dy[9:18],matrix)
         for kind,value in loads.items():
             index=0 if kind=='clutch' else 1;maximum_load[index]=max(maximum_load[index],abs(value))

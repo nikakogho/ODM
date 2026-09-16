@@ -4,6 +4,20 @@ Status: anchor accounting/geometry/serialization tests pass. The first stiff
 trajectory campaign failed its computation budget before completing a case;
 `work/r13-ideal-supported-inventory-v1` is retained, not marked passed.
 
+Latest v3 result: all six full-stiffness trajectories now complete. Energy,
+closure, mesh, independent solver, current, rotation, support-reaction, fifteen
+tests and source-integrity checks pass. **The overall campaign still fails its
+powered-rise gate**: at 1 ms the extra rise is only 1.12e-12 m, below its declared
+1e-10 m requirement. This is neither useful travel nor a passed movement test.
+The next movement campaign must run longer; the failed gate is not loosened.
+
+Receipt: `work/r13-ideal-supported-inventory-v3/summary.json`. Complete-state
+Radau/RK45 difference is 2.45e-12; endpoint mesh difference is 5.014e-6 in mixed
+coordinates/rates. Maximum energy error is 4.66e-10 J. The numerical fixes cut
+the previously exhausted first Radau interval to about 6.4 s at eight cells
+and 14.2 s at sixteen cells, excluding compilation. Longer useful motion still
+needs practical integration and its own performance gates.
+
 The cable model now has an optional explicit fixed world-anchor coordinate.
 It reports the support reaction needed to cancel terminal acceleration, with
 exactly zero terminal velocity and support work. Energy, linear momentum,
@@ -58,6 +72,12 @@ already carries reference-plus-increment gradients through its constitutive
 law; the new rotating/current wrappers had not forwarded that representation.
 The next repair must propagate those existing gradient parts end to end, with
 explicit tests, rather than increasing the runtime or loosening physical gates.
+
+V3 implements that repair through cable, current, fixed-mode and solver layers.
+A focused test confirms that a 5e-17 gradient increment, invisible when rounded
+into its O(1) physical coordinate, still changes the stiff force calculation
+through the reference-plus-increment representation. This changes numerical
+representation, not material stiffness or forces selected to fit a result.
 
 After the quadrature change, `work/r13-ale-port-restart-v3` again passes all six
 restart gates and three tests with unchanged sources. The exact before/after
