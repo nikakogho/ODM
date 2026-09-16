@@ -46,10 +46,11 @@ def advance(m,state,duration,*,clutch=False,brake=False,caps=(100.,100.),duty=0.
     options={'jac':lambda t,z:increment_jacobian.evaluate(rhs,t,z,origin)} if method=='Radau' else {}
     result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,dense_output=True,**options)
     if not result.success:raise RuntimeError(result.message)
+    integration_calls=calls
     ledger=np.zeros(10)
     for left,right in zip(result.t[:-1],result.t[1:]):ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[-10:],float(left),float(right),tuple(range(9)),atol=1e-12*(right-left)/duration)
     correction=float(max(abs(ledger-result.y[-10:,-1])))
     if correction>10*tolerance:raise RuntimeError('Passive quadrature disagrees with integrated ledger')
     change=result.y[:,-1].copy();change[-10:]=ledger
     final=expand(origin+change);before=current.evaluate(m,y,duty,**switches)[1];after=current.evaluate(m,final,duty,**switches)[1]
-    return final,dict(energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,maximum_load=maximum_load.tolist(),calls=calls,elapsed_s=time.perf_counter()-began,scope='Fixed algebraic locks only; no accepted continuation through capacity or slip transition')
+    return final,dict(energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,maximum_load=maximum_load.tolist(),calls=calls,integration_calls=integration_calls,quadrature_calls=calls-integration_calls,accepted_steps=len(result.t)-1,nfev=result.nfev,njev=result.njev,nlu=result.nlu,elapsed_s=time.perf_counter()-began,scope='Fixed algebraic locks only; no accepted continuation through capacity or slip transition')
