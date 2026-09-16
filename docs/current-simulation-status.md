@@ -7,9 +7,7 @@ Latest additional checks: unchanged compiled mechanics passes the full 0.7 s
 motion comparison and a **500-test** source-frozen regression. Explicit input
 configurations pass five bounded startup scenarios and four separate tests;
 see [compiled mechanics](r12-compiled-mechanics.md) and
-[parameterized startup](r30-supported-inputs.md). The two-cycle lifecycle
-baseline is complete, but its independent restart replay remains in progress.
-Update: the independent replay has now passed as well. **R22.b.3 is complete
+[parameterized startup](r30-supported-inputs.md). **R22.b.3 is complete
 within its two-cycle, preattached translating boundary**: exact final-state and
 full-trajectory equality, four fresh-process checks, all eleven campaign gates.
 The historical in-progress paragraphs below retain prior checkpoint context.
@@ -21,6 +19,8 @@ See [sparse integration](r12-sparse-integration.md). Full 0.7 s 8/16-cell
 motion comparison now passes its bounded vertical gates. The expanded source-frozen
 experimental regression now passes **510 tests**, zero failures or skips;
 the later directional-drive adapter has separate checks.
+
+## Earlier progress records (superseded where noted above)
 
 16 September work in progress: R22.b.3 joined lifecycle implementation passes
 a source-frozen **468-test** regression; the fresh two-cycle physical/restart

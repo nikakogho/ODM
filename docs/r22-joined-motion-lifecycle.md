@@ -1,9 +1,10 @@
 # R22.b.3 — joined supported-motion lifecycle
 
-Status: implementation, focused tests and 468-test source-frozen regression
-pass; fresh physical campaign running. This page does not yet record a campaign
-pass. The 13 September attempts were interrupted without a completed result;
-the 16 September reruns use separate v2 evidence directories.
+Status: bounded R22.b.3 complete. Implementation, focused tests, source-frozen
+regression and fresh two-cycle physical/restart campaign pass. The 13 September
+attempts were interrupted without a completed result; the 16 September campaign
+uses separate v2 evidence directories. Parent R22 and full-system acceptance
+remain open.
 
 ## What is joined
 
@@ -98,3 +99,5 @@ Parent R22/R24 remain open: no launch, actual sensor/actuator faults, full trave
 rotating harness or endurance is included. The 9,622-command run fits the current
 10,000-command physical-history cap; finer two-cycle grids need preflight/history
 work rather than a claim that every accepted configuration is executable.
+
+![Two cycles with exact replay verified](../work/r22-supported-cycle-visual-v2/supported-cycles.png)
