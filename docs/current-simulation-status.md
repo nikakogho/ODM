@@ -7,9 +7,13 @@ Latest loaded rotating result: a centered **100 ms** full-stiffness, 160 kg
 open-loop motion produces about **0.588 mm** rise. The 16/32-cell dimensional
 error and effective temporal-refinement campaign passes all nine gates;
 the earlier mixed-coordinate spatial-gate failure is retained, not relabeled.
-An off-center outlet trajectory has three implicit references but still awaits
-its independent explicit comparison. The new articulated-person/strap force
-join has focused checks, not yet a supported full-system trajectory. See
+The off-center outlet's separate explicit continuation now agrees with its
+implicit endpoint within 5.47e-11 (the old mixed-unit mesh failure is retained).
+The articulated-person/strap join passes a 5 ms full-stiffness supported hold
+with 120 kg person plus 40 kg carried mass; this is not supported motion.
+A 100 ms exact-state rotating startup passes, and the full 0.7 s rise/stop
+campaign is running. See [person join](r13-articulated-person-local-flux.md),
+[continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
 The latest anchored-inventory regression passes **559 tests**, no failures,
@@ -19,6 +23,14 @@ momentum-arithmetic candidate matches four reference trajectories within
 1.55e-13 and passes three tests, but takes longer (7.26–16.14 s versus
 6.40–14.66 s). It is retained as an unpromoted diagnostic, not a performance
 improvement (`work/r12-stable-operator-v1`).
+
+The [market screen](r31-market-screen-2026-09-16.md) now identifies concrete
+gearbox/limiter/brake classes without selecting or purchasing them. An 864-case
+necessary-condition sweep passes six tests: 278 combinations meet its assumed
+mass/current/torque/tolerance bounds, and none are declared hardware-ready.
+Evidence: `work/r31-market-capacity-screen-v1`. The larger gearbox candidate
+exceeds the 40 kg carried budget under the screen's explicit 16 kg other-kit
+assumption; lower mass is not supplied silently by the model.
 
 Latest additional checks: unchanged compiled mechanics passes the full 0.7 s
 motion comparison and a **500-test** source-frozen regression. Explicit input
