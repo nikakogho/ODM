@@ -17,3 +17,8 @@ laws without changing original module globals. Whole-command parity and saved
 trajectory parity are separate acceptance requirements before using it to claim
 a simulation-level performance improvement. No mechanical equation, timestep,
 tolerance, current bound or trajectory target is changed by the cache.
+
+The whole-command test now passes exact dictionary equality for 56 randomized
+states across startup, ramp boundaries and stopping times (14.37 s including
+fixture initialization). It also confirms the original reference function was
+not globally replaced. Saved-trajectory parity remains the next check.
