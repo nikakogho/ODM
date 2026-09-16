@@ -24,13 +24,14 @@ def raw(m,q,v,force):
     mdot_v=(reference.mass(m,q.astype(np.complex128)+1j*eps*vc)@vc).imag/eps
     damping,heat=reference.damping(m,q,v);acc=np.linalg.solve(matrix,force+damping-du+gradient-mdot_v)
     energy=.5*v@matrix@v+reference.potential(m,q)
-    return acc,matrix,heat,energy
+    balance=v@(matrix@acc)+.5*v@mdot_v+du@v+heat-v@force
+    return acc,matrix,heat,energy,balance
 
 
 def evaluate(m,q,v,force=None):
     q=np.asarray(q,dtype=float);v=np.asarray(v,dtype=float);reference.validate(m,q,v);f=np.zeros(m.size) if force is None else np.asarray(force,dtype=float)
     if f.shape!=(m.size,) or not np.all(np.isfinite(f)):raise ValueError('Complete finite force')
-    acc,matrix,heat,energy=raw(parameters(m),q,v,f);canonical=matrix@v;angular=np.cross(q[:3],canonical[:3])
+    acc,matrix,heat,energy,balance=raw(parameters(m),q,v,f);canonical=matrix@v;angular=np.cross(q[:3],canonical[:3])
     for i in range(len(m.segments)):
         k=3+3*i;_,j=reference.rotation(q[k:k+3]);angular+=np.linalg.solve(j.T,canonical[k:k+3])
-    return dict(acceleration=acc,mass=matrix,heat_rate=float(heat),energy=float(energy),momentum=canonical[:3],angular_momentum=angular)
+    return dict(acceleration=acc,mass=matrix,heat_rate=float(heat),energy=float(energy),momentum=canonical[:3],angular_momentum=angular,power_balance=float(balance))

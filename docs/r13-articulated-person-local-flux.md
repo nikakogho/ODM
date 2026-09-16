@@ -56,3 +56,26 @@ including bitwise parity with the older carrier-only interval at RK45/Radau,
 constant continuous-policy recovery and correct noncontiguous heat ownership
 with appended person states. It is an unpromoted integration candidate until
 the supported body and actual controlled-motion campaigns pass.
+
+## Subsequent full-stiffness supported screen
+
+`supported_carrier_person` constructs a fresh ideal-anchor reference with
+40 kg carrier, 70+50 kg person segments, full EA = 2.5 MN and rope density
+0.015 kg/m. Each of two adjustable-rest-length straps carries **588.6 N**.
+Their default effective stiffness is an assumed 20,000 N/m each, damping
+100 N s/m each; the 29.43 mm initial extension is a design assumption, not
+a measured harness fit. Initial articulated-person acceleration is zero to
+the test tolerance without hidden support forces.
+
+`work/r13-supported-carrier-person-v1` **passes all ten gates and seven tests**:
+8/16-cell 5 ms holds, plus a tighter 16-cell temporal reference, actual current,
+fixed clutch capacity 150 Nm and distinct noncontiguous body/drive heat ledgers.
+Maximum body displacement is 1.24e-12 m; energy error below 2.33e-10 J;
+mesh comparison 2.67e-5 and temporal comparison 3.53e-9 in the declared
+state norms. This is an initial supported hold, not motion or endurance.
+
+The candidate backend combines the already tested inventory and articulated
+compiled kernels. Six separate tests pass random full-join and locked-state
+parity plus the existing compiled-body suite. The body kernel now returns its
+already available variational power-balance diagnostic; this is not a new force.
+No fast-math, artificial body restraint or mass reset is introduced.
