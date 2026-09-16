@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "size": 9,
+      "method": "numpy_solve",
+      "maximum_difference": 0.0,
+      "speedup": 1.214007887854757,
+      "inherited_s": 9.360001422464848e-05,
+      "one_thread_s": 7.71000050008297e-05
+    },
+    {
+      "size": 9,
+      "method": "scipy_lu",
+      "maximum_difference": 0.0,
+      "speedup": 1.148183556671357,
+      "inherited_s": 0.00024020002456381917,
+      "one_thread_s": 0.00020920002134516835
+    },
+    {
+      "size": 128,
+      "method": "numpy_solve",
+      "maximum_difference": 5.204170427930421e-18,
+      "speedup": 672.6541066042803,
+      "inherited_s": 0.6756138000055216,
+      "one_thread_s": 0.0010044000227935612
+    },
+    {
+      "size": 128,
+      "method": "scipy_lu",
+      "maximum_difference": 0.0,
+      "speedup": 1.1501837343334755,
+      "inherited_s": 0.0013770000077784061,
+      "one_thread_s": 0.0011972000356763601
+    },
+    {
+      "size": 256,
+      "method": "numpy_solve",
+      "maximum_difference": 5.204170427930421e-18,
+      "speedup": 303.4912607722259,
+      "inherited_s": 1.4552406000439078,
+      "one_thread_s": 0.004795000015292317
+    },
+    {
+      "size": 256,
+      "method": "scipy_lu",
+      "maximum_difference": 3.469446951953614e-18,
+      "speedup": 7.4093773990842235,
+      "inherited_s": 0.03808420000132173,
+      "one_thread_s": 0.005140000022947788
+    }
+  ],
+  "source_sha256": "53aaaee2de48773aa866a1593acf4df8791c734ae199343a83caa59435efe215",
+  "scope": "Linear algebra microbenchmark under concurrent machine load. Environment request only; actual thread count not measured. Not full solver parity or a production policy change."
+}

@@ -12,7 +12,7 @@ from scripts import run_rotating_loaded_window as window
 from scripts import artifact_json,ale_port_checkpoint as checkpoint
 
 
-def case(n,mode,step,fast):
+def case(n,mode,step,fast,tolerance=1e-9):
     m,initial,duty,info=window.fixture.initial(n)
     requested=duty-(.01 if mode=='powered' else 0.)
     maximum_current=0.
@@ -26,14 +26,14 @@ def case(n,mode,step,fast):
     state=initial.copy();defect=0.;rows=[];samples=[initial.tolist()]
     for i in range(10):
         state,report=advance(m,state,.01,clutch=True,caps=(150.,0.),duty=requested,
-                            maximum_step=step,method='Radau',tolerance=1e-9)
+                            maximum_step=step,method='Radau',tolerance=tolerance)
         defect+=report['numerical_defect'];physical=fast.evaluate(m,state,requested)[1]
         rows.append(dict(time=(i+1)*.01,report=report,energy_error=float(physical['accounted']+defect-original),
             closure=float(max(abs(physical['closure'])))))
         samples.append(state.tolist())
         print(dict(cells=n,mode=mode,step=step,time=(i+1)*.01,height=float(state[1]),
             current=float(state[24+6*n]),energy_error=rows[-1]['energy_error'],wall_s=report['elapsed_s']),flush=True)
-    return dict(cells=n,mode=mode,step=step,initial=info,final=state.tolist(),
+    return dict(cells=n,mode=mode,step=step,tolerance=tolerance,initial=info,final=state.tolist(),
         samples=samples,rows=rows,maximum_rhs_current=maximum_current,
         maximum_clutch=max(r['report']['maximum_load'][0] for r in rows),
         wall_s=sum(r['report']['elapsed_s'] for r in rows))

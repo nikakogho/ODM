@@ -79,3 +79,37 @@ prospective gate rather than reinterpret it as a pass:
 
 The prior 559-test anchored regression predates the new solver statistics and
 two new test modules. It must not be presented as their regression receipt.
+
+## Effective refinement attempt and runtime failure
+
+`work/r13-loaded-refinement-v1` attempted 32 cells at the original tolerance
+and 16 cells at tenfold tighter tolerance. It exhausted the existing interval
+budget in the first 32-cell case; no finer result is accepted. The previously
+failed mixed-unit gate is retained.
+
+The dimensional diagnostic identifies the maximum at 80 ms in motor speed:
+5.1191e-4 rad/s. Other whole-trajectory maxima are 4.65e-8 m body position,
+2.35e-6 m/s body velocity and 1.88e-4 A current. The new prospective diagnostic
+budgets separate these units and require the dominant mesh error to decrease.
+The 1e-3 rad/s motor budget corresponds to approximately 2.8e-6 m/s at the
+drum through 25:1 gearing; the angle budget likewise corresponds to a fraction
+of a micrometre. These are numerical diagnostic budgets, not safety margins.
+
+`work/r13-offset-loaded-window-v1` completed three implicit off-center
+10 ms cases but exhausted the budget in the independent explicit comparison.
+The fine implicit trajectory rotates about two axes (approximately -0.000232
+and 0.000772 rad), and drops about 8.82 micrometres as the unrestrained outlet
+torque rotates the carrier. No harness-restraint torque is invented. The
+overall off-center campaign remains incomplete, not a pass.
+
+A process-local BLAS-thread microbenchmark preserves solutions to 5.21e-18,
+but its timings occurred under concurrent load and do not qualify the full
+solver. A separate full-equation fresh-process policy comparison is required
+before adopting that runtime setting. No global environment is changed.
+
+An exact-state continuous tracking policy has also been prepared separately
+for the centered model: three tests cover actual hold-duty recovery, current
+and voltage clamps, stop-reference geometry, and invalid layouts/states.
+It is **not yet integrated into a motion trajectory**. Its spring/damper
+approximation is only controller design; it cannot replace the nonlinear cable
+force law. The current command clamp is 100 A, not the older 120 A assumption.
