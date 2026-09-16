@@ -61,3 +61,20 @@ writer was switched to the existing strict NumPy-normalizing artifact serializer
 Its two focused serialization tests pass. This is a reporting-only repair;
 the failed V1 writer and its separately assessed numerical outputs remain
 retained at their recorded source revision, not relabeled as a fresh rerun.
+
+## Complete rise and powered stop
+
+`work/r12-sparse-motion-mesh-v1` now passes the full 0.7 s 160 kg vertical
+rise/stop profile with fresh 8- and 16-cell runs, compared with the original
+4-cell baseline. All 3,500 sample clocks and modes agree; energy and source/input
+identity gates pass. Maximum 8/16-cell differences are 0.332 micrometres body
+height, 1.32e-6 m/s body speed and 0.000681 A current. The corresponding 4/8
+differences are almost exactly twice as large, consistent with first-order
+spatial convergence for this smooth axial reference.
+
+The curve rises about 30 mm; deceleration starts at the dashed 0.3 s line.
+The difference panel uses micrometres, not millimetres. Current demand is still
+the provisional 16:1/120 A-command reference, not a feasible hardware selection.
+This result does not settle transverse/slack/rotating-guide mesh errors.
+
+![Full motion mesh comparison](../work/r12-motion-resolution-visual-v1/motion-resolution.png)
