@@ -107,6 +107,12 @@ but its timings occurred under concurrent load and do not qualify the full
 solver. A separate full-equation fresh-process policy comparison is required
 before adopting that runtime setting. No global environment is changed.
 
+That follow-up (`work/r12-loaded-blas-policy-v1`) now **passes**: 16/32-cell
+full-equation 1 ms state differences are 4.25e-13 and 2.31e-13. Measured
+integration-time ratios are 2.05 and 3.06. This supports an explicitly recorded
+process-local `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` retry; it does not
+establish these ratios for every problem size or machine.
+
 An exact-state continuous tracking policy has also been prepared separately
 for the centered model: three tests cover actual hold-duty recovery, current
 and voltage clamps, stop-reference geometry, and invalid layouts/states.

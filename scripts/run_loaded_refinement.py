@@ -1,5 +1,5 @@
 """Finer mesh and effective temporal refinement; old mixed-unit fail retained."""
-import argparse,hashlib,json,sys,unittest
+import argparse,hashlib,json,os,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts import run_rotating_loaded_travel as travel,loaded_error_metrics as metrics
@@ -19,7 +19,7 @@ if __name__=='__main__':
     files=[Path(__file__),Path(travel.__file__),Path(metrics.__file__),Path('scripts/test_loaded_error_metrics.py')]
     sources={**source_manifest['sources'],**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
     original_metrics=metrics.compare(*baseline)
-    (args.output/'manifest.json').write_text(travel.artifact_json.dumps(dict(sources=sources,runtime=travel.checkpoint.runtime(),limits=metrics.LIMITS,
+    (args.output/'manifest.json').write_text(travel.artifact_json.dumps(dict(sources=sources,runtime=travel.checkpoint.runtime(),numerical_environment={k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},limits=metrics.LIMITS,
         baseline_hashes={str(old/f'powered-{n}-0.001.json'):hashlib.sha256((old/f'powered-{n}-0.001.json').read_bytes()).hexdigest() for n in (8,16)},
         original_metrics=original_metrics,scope='32-cell refinement and tenfold tighter 16-cell tolerance; diagnostic SI budgets do not retroactively pass the original mixed-coordinate gate.')))
     rows=[]

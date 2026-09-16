@@ -1,5 +1,5 @@
 """Full-stiffness 3D off-center outlet load: a component, not harness approval."""
-import argparse,hashlib,sys,unittest
+import argparse,hashlib,os,sys,unittest
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -13,7 +13,7 @@ if __name__=='__main__':
     a.output.mkdir(parents=True)
     sources={**window.checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in
         (Path(__file__),Path(offset.__file__),Path(window.__file__),Path(window.fixture.__file__),Path(window.compiled.__file__),Path(window.compiled.k.__file__),Path(window.compiled.interval.__file__),Path('scripts/test_offset_supported_inventory.py'))}}
-    (a.output/'manifest.json').write_text(window.artifact_json.dumps(dict(sources=sources,runtime=window.checkpoint.runtime(),duration=.01,
+    (a.output/'manifest.json').write_text(window.artifact_json.dumps(dict(sources=sources,runtime=window.checkpoint.runtime(),numerical_environment={k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},duration=.01,
         limits=dict(energy=1e-6,closure=1e-9,spatial=1e-4,temporal=1e-5,clutch=150.),
         scope='Fresh 160kg full-stiffness off-center outlet (0.10,0.15,0.03)m; ideal fixed anchor, unbalanced initial body torque, no harness restraint invented.')))
     rows=[]
