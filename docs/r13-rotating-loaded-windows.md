@@ -113,6 +113,17 @@ integration-time ratios are 2.05 and 3.06. This supports an explicitly recorded
 process-local `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` retry; it does not
 establish these ratios for every problem size or machine.
 
+The retry `work/r13-loaded-refinement-v2` **passes all nine gates and two
+metric tests**, unchanged sources. The 16/32-cell body-position difference is
+2.325e-8 m; motor-rate difference 2.5613e-4 rad/s, approximately half the prior
+8/16-cell error. Current differs by at most 9.39e-5 A. Tenfold tighter temporal
+tolerance increases accepted steps from 1,843 to 3,091, with maximum body
+position change 1.23e-16 m and current change 2.73e-12 A at saved times.
+The numerical error is therefore predominantly spatial in this fixture and
+meets the new dimensional diagnostic budgets. The old mixed-coordinate gate
+is still not passed or overwritten. This supports only the bounded 100 ms
+centered open-loop motion, not a complete controlled lift, harness or system.
+
 An exact-state continuous tracking policy has also been prepared separately
 for the centered model: three tests cover actual hold-duty recovery, current
 and voltage clamps, stop-reference geometry, and invalid layouts/states.

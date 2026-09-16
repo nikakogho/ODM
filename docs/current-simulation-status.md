@@ -3,6 +3,15 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+Latest loaded rotating result: a centered **100 ms** full-stiffness, 160 kg
+open-loop motion produces about **0.588 mm** rise. The 16/32-cell dimensional
+error and effective temporal-refinement campaign passes all nine gates;
+the earlier mixed-coordinate spatial-gate failure is retained, not relabeled.
+An off-center outlet trajectory has three implicit references but still awaits
+its independent explicit comparison. The new articulated-person/strap force
+join has focused checks, not yet a supported full-system trajectory. See
+[loaded windows and limits](r13-rotating-loaded-windows.md).
+
 The latest anchored-inventory regression passes **559 tests**, no failures,
 errors or skips, in 475.32 seconds with unchanged sources
 (`work/r13-anchored-inventory-regression-v1`). The separately tested stable
