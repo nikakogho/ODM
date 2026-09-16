@@ -38,11 +38,18 @@ Finest cable-velocity RMS difference is 0.0008578 m/s; load-port torque differen
 6.56e-5 Nm; complete-state time/solver discrepancy 2.00e-9. Maximum energy
 discrepancy stays below 4.08e-9 J. No numerical gate was loosened.
 
-A fresh 0.7 s controlled rise/stop extension at 16/32 cells is prepared using
+A fresh 0.7 s controlled rise/stop extension at 16/32 cells now passes using
 the same 25:1 candidate, disturbed transverse cable and existing controller.
 Its additional prospective checks include actual modeled current below 100 A,
 final height within 2 mm of 30 mm and quiet powered stop. It will retain actual
-physical cable snapshots for visualization. It is not yet a passed campaign.
+physical cable snapshots for visualization. Receipt:
+`work/r13-directional-controlled-motion-v1/summary.json`; all ten gates pass
+with unchanged sources. Maximum paired height difference is 1.650e-7 m,
+vertical-speed difference 5.283e-7 m/s and current difference 0.000301 A.
+Both runs finish near the 30 mm target with quiet powered stops. The actual
+current screen passes without changing the original controller command clamp.
+This remains a fixed-orientation carrier with exact-state feedback, not a
+rotating harness, a thermal duty qualification or validated real current limit.
 
 The source-frozen experimental regression including this adapter passes
 **514 tests**, zero failures/errors/skips, in 638.53 seconds
