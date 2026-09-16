@@ -61,3 +61,20 @@ has its own explicitly scoped evidence.
 Parent R22/R24 and R09–R13 spatial qualification remain open. Completion of
 this checkpoint is followed by spatial/model-error isolation, not another
 open-ended series of controller wrappers.
+
+## Fresh baseline completed; replay still running
+
+The six freshly generated phase outputs in `work/r22-motion-lifecycle-v2/`
+now reach the declared terminal phase after two cycles. Final time is
+1.7155149434 s, body rise 59.7048 mm, body vertical speed 0.22865 mm/s and
+payout speed -0.18461 mm/s. The motor-supported modes are `(0, 2)`, with
+9,622 retained commands and five physical-state-preserving transitions.
+Maximum original-reference energy discrepancy is 1.39e-8 J.
+
+This completes the **baseline**, not the independent replay/process checks.
+The figure is generated from actual phase samples and explicitly labels that
+remaining verification. It also shows the assumed current demand exceeding
+the catalogue comparison value: software trajectory success is not hardware
+feasibility approval.
+
+![Two completed baseline cycles, replay pending](../work/r22-supported-cycle-visual-v1/supported-cycles.png)
