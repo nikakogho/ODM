@@ -37,5 +37,5 @@ No physical clutch collision, actuator delay, brake fade, wear, diode/BMS
 switching, finite guide, harness or hardware rating is qualified by this result.
 The run is not full-stiffness loaded travel and does not close R13.
 
-Restart is being added as a separately source-bound held-command contract,
+Restart now passes a separately source-bound held-command contract,
 not an automatic upgrade of earlier translating/controller checkpoints.

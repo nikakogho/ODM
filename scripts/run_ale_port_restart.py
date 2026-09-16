@@ -6,6 +6,9 @@ from scripts import ale_port_checkpoint as c,artifact_json
 from scripts.test_carrier_current_join import fixture
 
 
+def canonical_digest(value):return hashlib.sha256(c.contract.canonical(value).encode()).hexdigest()
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
@@ -19,7 +22,9 @@ if __name__=='__main__':
             restored,report=c.advance(serialized,next_duration)
             code=f'import sys; from scripts import ale_port_checkpoint as c; print(c.contract.canonical(c.advance(sys.stdin.read(),{next_duration!r})[0]))'
             child=subprocess.run([sys.executable,'-c',code],input=serialized,text=True,capture_output=True,check=True)
-            fresh=json.loads(child.stdout);rows.append(dict(cut=cut,duration=next_duration,local_exact=restored==expected,fresh_exact=fresh==expected,energy_error=report['total_energy_error'],events=len(direct.events),modes=direct.modes))
+            fresh=json.loads(child.stdout);expected_digest=canonical_digest(expected);fresh_digest=canonical_digest(fresh)
+            rows.append(dict(cut=cut,duration=next_duration,local_exact=canonical_digest(restored)==expected_digest,fresh_exact=fresh_digest==expected_digest,expected_digest=expected_digest,fresh_digest=fresh_digest,energy_error=report['total_energy_error'],events=len(direct.events),modes=direct.modes))
+            (a.output/f'next-{cut}.json').write_text(c.contract.canonical(fresh))
             (a.output/f'cut-{cut}.json').write_text(artifact_json.dumps(doc));print(rows[-1],flush=True)
         with (a.output/'tests.log').open('w') as log:tests=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('scripts.test_ale_port_checkpoint'))
         checks=dict(local_exact=all(r['local_exact'] for r in rows),fresh_exact=all(r['fresh_exact'] for r in rows),energy=max(abs(r['energy_error']) for r in rows)<2e-7,one_event=all(r['events']==1 and r['modes']==(2,0) for r in rows),tests=tests.wasSuccessful(),sources_unchanged=all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==v for f,v in sources.items()))

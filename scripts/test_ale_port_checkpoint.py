@@ -8,6 +8,11 @@ SETTINGS=dict(duty=.05,caps=[100.,100.],connected=True,isolated=False,dump=False
 
 
 class CheckpointTests(unittest.TestCase):
+    def test_runner_compares_canonical_not_container_types(self):
+        from scripts.run_ale_port_restart import canonical_digest
+        self.assertEqual(canonical_digest({'x':(1.,2.)}),canonical_digest({'x':[1.,2.]}))
+        self.assertNotEqual(canonical_digest({'x':(1.,2.)}),canonical_digest({'x':[1.,3.]}))
+
     def test_exact_roundtrip_and_fresh_process_next_step(self):
         m=fixture();s=c.h.initial(m,speed=0.);doc=c.pack(m,s,settings=SETTINGS);text=c.contract.canonical(doc)
         mm,ss,settings,energy=c.unpack(text);self.assertEqual(mm,m);self.assertEqual(ss,s)
