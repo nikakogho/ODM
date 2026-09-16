@@ -3,6 +3,13 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+Latest additional checks: unchanged compiled mechanics passes the full 0.7 s
+motion comparison and a **500-test** source-frozen regression. Explicit input
+configurations pass five bounded startup scenarios and four separate tests;
+see [compiled mechanics](r12-compiled-mechanics.md) and
+[parameterized startup](r30-supported-inputs.md). The two-cycle lifecycle
+baseline is complete, but its independent restart replay remains in progress.
+
 16 September work in progress: R22.b.3 joined lifecycle implementation passes
 a source-frozen **468-test** regression; the fresh two-cycle physical/restart
 campaign is still running and is not yet a pass. See

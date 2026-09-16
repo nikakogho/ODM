@@ -42,6 +42,11 @@ continuation, source/runtime/schema rejection and scheduled-command boundaries.
 The physical inner object is not a claim that the old evaluator generated the
 new state; the mandatory outer policy identifies the compiled evaluator.
 
-A full 0.7 s powered-motion comparison and expanded broad regression are in
-progress. They do not alter the concurrently running original-policy lifecycle.
+The full 0.7 s powered-motion comparison now passes
+(`work/r12-compiled-motion-v1`). Maximum height difference is 4.45e-15 m,
+current difference 2.83e-10 A, and energy-error-field difference 3.73e-9 J.
+All sampled modes and clocks agree. This diagnostic is not a migrated controller
+checkpoint. The expanded source-frozen regression passes **500 tests**, with
+zero failures, errors or skips (`work/r12-compiled-regression-v1`, 646 seconds).
+These do not alter the concurrently running original-policy lifecycle.
 The compiled path is not yet adopted into the joined operational supervisor.
