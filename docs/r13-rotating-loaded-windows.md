@@ -119,3 +119,14 @@ and voltage clamps, stop-reference geometry, and invalid layouts/states.
 It is **not yet integrated into a motion trajectory**. Its spring/damper
 approximation is only controller design; it cannot replace the nonlinear cable
 force law. The current command clamp is 100 A, not the older 120 A assumption.
+
+## Reading the saved behavior
+
+![Centered rise and off-center attachment torque](../work/r13-loaded-attachment-visual-v2/loaded-attachment-comparison.png)
+
+The top plots cover 100 ms and show less than a millimetre of centered rise.
+The lower plots cover only 10 ms: moving the force application point creates
+a lever arm and rotates the lumped carrier. Those clocks and scales are
+different deliberately and labeled. The schematic uses initial geometry;
+it is not a drawing of an approved harness. The image was visually checked;
+the first render had overlapping titles and was replaced by the v2 layout.
