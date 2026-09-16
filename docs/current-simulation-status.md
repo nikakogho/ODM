@@ -23,6 +23,12 @@ failures/errors/skips, unchanged sources). The separate historical simulation
 suite passes **1,408 tests**, with exact test-ID coverage and unchanged sources.
 These suites are separate software checks, not a combined full-system validation.
 
+The subsequent rotating-current regression passes **537 tests**, zero failures,
+errors or skips, in 659.59 seconds with unchanged sources
+(`work/r13-rotating-current-regression-v1`). It includes the new rotating cable,
+current, exact-lock and independent angular-audit tests. Later compiler and
+event-locator candidates retain separate tests and are not included in 537.
+
 The directional cable now passes full-stiffness 10 ms transverse disturbances
 with both brake-held and connected powered modes, mesh/time/second-solver checks.
 The full 25:1 controlled disturbed-cable rise/stop passes all ten gates at

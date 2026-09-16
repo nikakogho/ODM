@@ -53,6 +53,15 @@ unchanged by timestep refinement. This identifies a spatial/operator issue,
 not an ODE tolerance issue. Longer travel and strong rotation need their own
 angular-momentum refinement gates; this result does not excuse that work.
 
+An independent instantaneous angular audit now derives carrier angular rate
+from its open material port, then adds the cable-cell and hook angular rates.
+It matches a separate finite-difference derivative of total angular momentum
+with nonzero gravity, arbitrary orientation and external forces/torques. The
+uniform axial limit has zero spurious angular source. This diagnoses the
+spatial source; it does **not** add a compensating force or relabel numerically
+lost angular momentum as conserved physical momentum. Its two focused tests
+are included in the expanded rotating regression campaign.
+
 Still absent: actual current, geared clutch/brake events, articulated person,
 harness, finite guide/contact, attachment and environment. Existing components
 must be joined and tested rather than assumed compatible because each passed

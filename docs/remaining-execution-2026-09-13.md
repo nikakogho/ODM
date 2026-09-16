@@ -140,3 +140,24 @@ Parent R gates are unchanged. Next integration must address front/force/error
 budgets explicitly, then qualify any selected directional/compiled backend
 through source-bound events and the supported/rotating system. Historical
 failures and non-adopted candidates must remain distinguishable.
+
+## Rotating local-flux integration receipts (16 September)
+
+- `aa4b7e2`: full 0.7 s, 25:1, disturbed-cable rise/stop passes at 16/32 cells;
+  still fixed carrier orientation and exact-state control.
+- `533acd1`: actual rotating annular inventory joined to spatial material flow;
+  signed payout/retrieval, mesh/time/solver and conservation gates pass within
+  the soft-material 50 ms interface fixture.
+- `5216e80`: actual-current, geared rotating inventory and instantaneous Coulomb
+  ports; ten short powered/isolated open-port trajectories pass.
+- `6034fff`: exact clutch/brake/both locked coordinates and nine short refined
+  trajectories pass. This does not yet include lock/slip event localization.
+
+Next computer work remains, in order: qualify the same-equation faster rotating
+inventory calculation; implement and qualify fixed-slip and lock/release event
+continuation; establish practical full-stiffness rotating integration and useful
+loaded travel; bind restart/state/parameter provenance to that backend; join
+finite guide/contact and the existing articulated body/harness components;
+then run the named remaining integration, fault and whole-system gates above.
+These are enabling steps under R09–R13, not replacements for the stable R IDs.
+No human-only blocker has been reached. The full R40 acceptance gate remains open.
