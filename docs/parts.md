@@ -18,6 +18,15 @@ A wearable mechatronics system using a dual-motor cable-winding mechanism for ra
 
 ## Current simulation candidates — not bought
 
+**Historical candidate families, not one selected bill of materials.** The
+list below records earlier capstan/16:1 planning. The current distributed,
+rotating-inventory reference instead uses a **25:1 gearbox and variable-radius
+winding drum**; its torque, inertia, dimensions and 40 kg carried mass are
+provisional inputs. The capstan study is parked, not silently joined to that
+drum model. See [current status](current-simulation-status.md) and the
+[16 September market screen](r31-market-screen-2026-09-16.md) for the present
+verification boundary. Neither architecture has a final approved parts list.
+
 * 14S2P high-power-cell battery screening pack: the old 6S note was not a
   design decision; 14S is the Stage 5 voltage candidate and remains replaceable.
 * 2x 16:1 standard planetary gearboxes with custom motor adapters: the old 20:1

@@ -1,0 +1,46 @@
+# R24 person-aware rotating motion
+
+This campaign is distinct from the 160 kg lumped-carrier controller. It uses
+40 kg dry equipment, a separate 120 kg two-segment person, and two explicitly
+located compliant straps. Distributed cable, rotating equipment, actual motor
+current and joint/strap forces are integrated together. The ideal fixed anchor,
+body inertias, strap stiffness, preload and dimensions are still assumptions.
+
+## Controller and prospective checks
+
+The controlled observation is the **person root's vertical position and rate**,
+not equipment position. The reduced controller design puts cable and strap
+compliance in series, reflects rotor inertia and includes equipment mass on the
+drive side. This reduction computes a command; it does not replace any plant
+forces. Four focused tests check mass accounting, equilibrium current,
+observation indexing, non-mutation, bounds and rejected unsupported geometry.
+
+The command retains the 0.2 s ramp and 0.1 m/s reference, with deceleration
+starting at 0.3 s. The short 0.1 s campaign does not assess stopping. The full
+0.7 s campaign must independently check person, equipment and payout speeds
+below 1 mm/s at the final endpoint. Those are engineering test criteria, not
+human exposure limits. The prospective tracking budget is 3 mm, looser than
+the lumped-carrier test because the explicit compliant suspension is now part
+of the controlled plant. Errors are reported, not concealed by that budget.
+
+Each campaign runs 8 and 16 cable cells at tolerance 1e-7, and a 16-cell 1e-8
+temporal reference. It checks energy, actual current, clutch reactions, joint
+closure and taut straps in addition to vertical motion. A separate saved-trace
+audit checks **all three root coordinates and every segment rotation/rate**,
+with dimensional error budgets and strict matching clocks. Three fault-injection
+tests ensure lateral/rotational disagreement or truncated traces cannot pass
+because the vertical endpoint looks right.
+
+## What this still does not establish
+
+This is continuous exact-state feedback, not sensor-based control. It starts
+already supported and preloaded; there is no launch/capture or brake handover
+in this campaign. A rotating segment model is not calibrated anatomy. Strap
+tension is not tissue pressure, and a small vertical error does not establish
+acceptable attitude, comfort, fit, fall-arrest loading or physical safety.
+The separate trace audit reports lateral and rotational motion so these cannot
+be mistaken for controlled degrees of freedom.
+
+Evidence paths: `work/r24-person-controlled-start-v1` (running when this
+protocol was written); later outcomes must be recorded below without rewriting
+the original receipt or prospective criteria.
