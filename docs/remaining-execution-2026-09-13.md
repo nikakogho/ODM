@@ -118,3 +118,21 @@ held command, scheduled next tick and sensor/history state. A physical checkpoin
 alone cannot supply those policy values. Requalification must include a fresh
 updated-source motion/stop/brake/startup prefix and interruption in each phase;
 the old prefix must not be silently relabeled as a new-policy run.
+
+## 16 September continuation receipts
+
+- `d66c3cb`: R22.b.3 implementation and 468-test regression; fresh two-cycle
+  physical/restart campaign still running, not declared complete.
+- `4f14583`, `878b8d7`, `41b0547`, `29b7341`: directional flux, retained slack
+  failures, independent endpoint comparison and ALE conservation screen.
+  The subsequent combined regression passes 484 tests with unchanged sources.
+- `3375c46`: exact pickup-front oracle and diagnostic of the retained strict
+  pointwise-monotonicity failure; no blanket slack/3D acceptance.
+- `e24b12f`: 216 necessary drivetrain-sizing combinations with four algebraic
+  tests; exposes current/voltage/heating constraints, not component approval.
+
+The program remains computer-work limited, not yet external-evidence-only.
+Parent R gates are unchanged. Next integration must address front/force/error
+budgets explicitly, then qualify any selected directional/compiled backend
+through source-bound events and the supported/rotating system. Historical
+failures and non-adopted candidates must remain distinguishable.

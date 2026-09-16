@@ -11,6 +11,17 @@ cable-flux candidate improves periodic transverse-wave accuracy, but its
 finite-amplitude slack mesh gate remains under investigation. See
 [directional flux screen](r12-impedance-flux-screen.md). Neither closes R12/R13.
 
+The subsequent source-frozen directional-candidate regression passes **484
+tests**, zero failures/errors/skips (`work/r13-directional-regression-v1`).
+Directional fixed-endpoint and translating ALE component screens pass their
+bounded gates. The nonlinear periodic slack screen still retains a pointwise
+monotonicity failure; a separate exact pickup-front oracle passes and explains
+why that criterion is not sufficient for discontinuous fields. See
+[pickup-front interpretation](r09-pickup-front-oracle.md). A necessary
+[drivetrain sizing screen](r32-drivetrain-necessary-bounds.md) also flags that
+the 16:1 reference and assumed 120 A clamp are not hardware qualification.
+These separately reported sizing/oracle tests are not included in the 484 count.
+
 Latest continuation: **R22.b.2 brake-handover supervisor restart** passes exact
 uninterrupted/resumed comparisons, historical nominal parity and fresh-process
 restores. Missing disconnect observations correctly produce refusal with the
