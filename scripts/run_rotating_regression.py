@@ -50,6 +50,7 @@ def sources():
     paths+=list(Path('scripts').glob('*startup_preload*.py'))
     paths+=list(Path('scripts').glob('*startup_session*.py'))
     paths+=list(Path('scripts').glob('*handover_session*.py'))
+    paths+=list(Path('scripts').glob('*motion_lifecycle*.py'))
     paths+=list(Path('scripts').glob('*cached_interval*.py'))+[Path('scripts/run_tracking_parameter_checks.py')]
     paths+=[Path('scripts/diagnose_cached_jacobian.py'),Path('work/r12-cached-jacobian-witness-v1/failure.json')]
     paths+=list(Path('scripts').glob('*stop_trajectory*.py'))+list(Path('scripts').glob('*motion_brake_handover*.py'))+[Path('scripts/plot_stopping_motion.py')]
@@ -131,6 +132,7 @@ names+=['scripts.test_startup_preload']
 names+=['scripts.test_startup_session']
 names+=['scripts.test_startup_session_parity']
 names+=['scripts.test_handover_session']
+names+=['scripts.test_motion_lifecycle']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

@@ -1,0 +1,63 @@
+# R22.b.3 — joined supported-motion lifecycle
+
+Status: implementation, focused tests and 468-test source-frozen regression
+pass; fresh physical campaign running. This page does not yet record a campaign
+pass. The 13 September attempts were interrupted without a completed result;
+the 16 September reruns use separate v2 evidence directories.
+
+## What is joined
+
+The parent supervisor runs powered motion and stopping, brake handover, and
+motor preload/brake release on the same physical state and original energy
+reference. A second cycle starts from the first cycle's actual endpoint. It
+does not restore the original height, spool inventory, clock, current, heat,
+mesh deflection or controller command history.
+
+Motion now has explicit reference time, body height and paid-length origins.
+The second motion origin is derived from the supported endpoint; reduced
+controller coefficients use its actual geometry. The initial reference remains
+a preloaded, preattached translating 160 kg fixture. This is not launch or
+general 3D harness dynamics.
+
+The parent checkpoint embeds a source-bound phase checkpoint, phase/cycle,
+configuration, original energy reference through the child, transition receipts
+and the recent actual motion samples needed by the brake-entry quiet guard.
+Receipts compare the entering and outgoing physical-state digests. Recreating
+an equilibrium or inventing a quiet history is forbidden. Pending transitions
+are serializable and can be resumed in a fresh interpreter.
+
+## Prospective checks
+
+The two-cycle campaign compares an uninterrupted baseline against repeated
+JSON restores at motion, guard-dwell, release-decision and hold boundaries.
+It requires exact canonical equality of the complete endpoint checkpoint and
+sampled trajectory, plus fresh-interpreter one-step parity at four boundaries.
+Each cycle must end motor-supported, with body and reel speeds below 5 mm/s,
+and body height within 2 mm of 30 mm per completed cycle. The original energy
+residual must stay below 1 microjoule. Existing electrical-domain checks remain
+unchanged. These are numerical criteria, not hardware safety limits.
+
+Focused tests cover a real nonzero-clock/nonzero-height startup endpoint,
+short exact restart, preserved physical history, mismatched parent/child
+state, corrupt recent samples, invalid configuration, source identity and
+strict JSON. The 24-test focused suite passes; seven tests are new.
+
+`work/r22-motion-lifecycle-regression-v2/summary.json` records 468 tests,
+zero failures/errors/skips and unchanged sources in 427.97 seconds. This
+regression does not include the separate directional-flux candidate, which
+has its own explicitly scoped evidence.
+
+## Deliberate limits
+
+- Four cable cells, fixed carrier orientation, preattached ideal receiver.
+- Exact-state inner feedback; missing observations are tested separately in
+  the handover supervisor and do not constitute a complete sensor model.
+- Ideal commanded brake/clutch capacity, no actuator delay or fade here.
+- Assumed component parameters and 120 A command clamp, not verified ratings.
+- At most two short cycles; not full travel, exhaustion or endurance.
+- Controller-session schema v2 rejects old v1 sessions rather than silently
+  adding missing reference origins. Historical evidence is not relabeled.
+
+Parent R22/R24 and R09–R13 spatial qualification remain open. Completion of
+this checkpoint is followed by spatial/model-error isolation, not another
+open-ended series of controller wrappers.

@@ -3,6 +3,14 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+16 September work in progress: R22.b.3 joined lifecycle implementation passes
+a source-frozen **468-test** regression; the fresh two-cycle physical/restart
+campaign is still running and is not yet a pass. See
+[joined lifecycle](r22-joined-motion-lifecycle.md). Separately, a directional
+cable-flux candidate improves periodic transverse-wave accuracy, but its
+finite-amplitude slack mesh gate remains under investigation. See
+[directional flux screen](r12-impedance-flux-screen.md). Neither closes R12/R13.
+
 Latest continuation: **R22.b.2 brake-handover supervisor restart** passes exact
 uninterrupted/resumed comparisons, historical nominal parity and fresh-process
 restores. Missing disconnect observations correctly produce refusal with the
