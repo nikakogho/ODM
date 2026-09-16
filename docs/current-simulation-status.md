@@ -18,7 +18,18 @@ powered mesh/time/solver screen and 24 nonvertical Jacobian stress probes.
 See [sparse integration](r12-sparse-integration.md). Full 0.7 s 8/16-cell
 motion comparison now passes its bounded vertical gates. The expanded source-frozen
 experimental regression now passes **510 tests**, zero failures or skips;
-the later directional-drive adapter has separate checks.
+the subsequent directional-drive regression now passes **514 tests** (zero
+failures/errors/skips, unchanged sources). The separate historical simulation
+suite passes **1,408 tests**, with exact test-ID coverage and unchanged sources.
+These suites are separate software checks, not a combined full-system validation.
+
+The directional cable now passes full-stiffness 10 ms transverse disturbances
+with both brake-held and connected powered modes, mesh/time/second-solver checks.
+The full 25:1 controlled disturbed-cable rise/stop is running. A fixed-material
+moving-attachment adapter also passes dynamic rotation and conservation checks;
+rotating material-inventory boundary equations pass algebraic checks but are not
+yet a coupled cable trajectory. See [directional drive](r13-directional-drive.md),
+[moving mount](r13-moving-body-port.md), and [material port](r13-carrier-material-port.md).
 
 ## Earlier progress records (superseded where noted above)
 

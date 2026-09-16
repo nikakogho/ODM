@@ -43,3 +43,9 @@ the same 25:1 candidate, disturbed transverse cable and existing controller.
 Its additional prospective checks include actual modeled current below 100 A,
 final height within 2 mm of 30 mm and quiet powered stop. It will retain actual
 physical cable snapshots for visualization. It is not yet a passed campaign.
+
+The source-frozen experimental regression including this adapter passes
+**514 tests**, zero failures/errors/skips, in 638.53 seconds
+(`work/r13-directional-drive-regression-v1`). The newer fixed-material body
+adapter and open-inventory carrier algebra have separate focused tests and are
+not included in this count.

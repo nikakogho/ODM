@@ -55,6 +55,7 @@ def sources():
     for pattern in ('*compiled_reel*.py','*compiled_interval*.py','*compiled_continuation*.py','*compiled_event*.py','*compiled_motion*.py','*cable_pickup*.py','*drivetrain_feasibility*.py','*sparse_interval*.py','*sparse_continuation*.py','*sparse_event*.py','*sparse_powered*.py','*sparse_motion*.py','*supported_scenario_inputs*.py','*supported_input_screen*.py'):
         paths+=list(Path('scripts').glob(pattern))
     paths+=list(Path('scripts').glob('*cached_interval*.py'))+[Path('scripts/run_tracking_parameter_checks.py')]
+    paths+=list(Path('scripts').glob('*directional_drive*.py'))+list(Path('scripts').glob('*directional_transverse*.py'))+list(Path('scripts').glob('*directional_controlled_motion*.py'))
     paths+=[Path('scripts/diagnose_cached_jacobian.py'),Path('work/r12-cached-jacobian-witness-v1/failure.json')]
     paths+=list(Path('scripts').glob('*stop_trajectory*.py'))+list(Path('scripts').glob('*motion_brake_handover*.py'))+[Path('scripts/plot_stopping_motion.py')]
     paths+=[Path('scripts/test_stopping_campaign_gates.py'),Path('scripts/check_motion_trace_pair.py')]
@@ -139,6 +140,7 @@ names+=['scripts.test_motion_lifecycle']
 names+=['scripts.test_impedance_flux_candidate','scripts.test_impedance_endpoint_candidate','scripts.test_impedance_ale_candidate']
 names+=['scripts.test_cable_pickup_oracle','scripts.test_drivetrain_feasibility_screen','scripts.test_compiled_reel_kernel','scripts.test_compiled_interval_backend','scripts.test_compiled_continuation']
 names+=['scripts.test_supported_scenario_inputs','scripts.test_sparse_interval_backend','scripts.test_sparse_continuation']
+names+=['scripts.test_directional_drive_candidate']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
