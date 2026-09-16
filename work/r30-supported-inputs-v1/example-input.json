@@ -1,0 +1,77 @@
+{
+  "schema": "supported-scenario-v1",
+  "person_mass_kg": 120.0,
+  "carried_dry_mass_kg": 40.0,
+  "free_length_m": 1.0,
+  "gravity_m_s2": 9.81,
+  "brake_capacity_Nm": 150.0,
+  "initial_ocv_V": 50.0,
+  "mechanical": {
+    "material": {
+      "ea": 2500000.0,
+      "density": 0.015
+    },
+    "cells": 4,
+    "total_length": 25.0,
+    "hook_mass": 0.45,
+    "radius": 0.05,
+    "dry_inertia": 0.001,
+    "winding": {
+      "line_diameter": 0.005,
+      "drum_width": 0.08,
+      "packing": 0.8,
+      "flange_radius": 0.1
+    }
+  },
+  "gear": {
+    "circuit": {
+      "inductance": 0.001,
+      "motor_resistance": 0.15,
+      "esc_resistance": 0.01,
+      "inertia": 0.002,
+      "viscous": 0.0001,
+      "bus_capacity": 0.01,
+      "battery_capacity_ah": 9.0,
+      "empty_voltage": 42.0,
+      "full_voltage": 58.8,
+      "battery_resistance": 0.1,
+      "discharge_limit": 90.0,
+      "charge_limit": 9.0,
+      "dump_resistance": 2.0,
+      "dump_voltage": 59.0,
+      "maximum_bus_voltage": 80.0,
+      "snubber_resistance": 2.0
+    },
+    "ratio": 16.0,
+    "output_inertia": 0.01,
+    "mesh_stiffness": 100000.0,
+    "mesh_damping": 0.1,
+    "output_viscous": 0.0001
+  },
+  "receiver": {
+    "stiffness": 100000.0,
+    "damping": 100.0
+  },
+  "provenance": {
+    "gear": {
+      "status": "assumed",
+      "source": "Provisional numerical reference; not measured assembly data",
+      "units": "SI"
+    },
+    "initial_conditions": {
+      "status": "assumed",
+      "source": "Provisional numerical reference; not measured assembly data",
+      "units": "SI"
+    },
+    "mechanical": {
+      "status": "assumed",
+      "source": "Provisional numerical reference; not measured assembly data",
+      "units": "SI"
+    },
+    "receiver": {
+      "status": "assumed",
+      "source": "Provisional numerical reference; not measured assembly data",
+      "units": "SI"
+    }
+  }
+}
