@@ -44,3 +44,9 @@ campaign is now running.
 Three focused tests pass: JSON and fresh-process exact continuation at 16 cells,
 cross-backend/corrupt policy rejection, and scheduled-command boundaries.
 No original saved supervisor is silently converted to the sparse solver.
+
+An additional independent every-column audit (`work/r12-coloring-stress-v1`)
+passes 24 seeded nonvertical slack/mixed/taut states at 4 and 16 cells and four
+capacity combinations. Colored and ungrouped finite differences agree exactly
+in these cases. These deliberately general algebraic probes are not physically
+equilibrated scenarios and do not qualify dynamic slack pickup.

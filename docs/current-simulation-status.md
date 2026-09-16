@@ -10,6 +10,12 @@ see [compiled mechanics](r12-compiled-mechanics.md) and
 [parameterized startup](r30-supported-inputs.md). The two-cycle lifecycle
 baseline is complete, but its independent restart replay remains in progress.
 
+A sparse Jacobian candidate now passes dense-state parity at 8–64 cells,
+three short event references, source-bound fresh-process restart, a 5 ms
+powered mesh/time/solver screen and 24 nonvertical Jacobian stress probes.
+See [sparse integration](r12-sparse-integration.md). Full 0.7 s 8/16-cell
+motion comparison and expanded regression are running, not yet passed.
+
 16 September work in progress: R22.b.3 joined lifecycle implementation passes
 a source-frozen **468-test** regression; the fresh two-cycle physical/restart
 campaign is still running and is not yet a pass. See
