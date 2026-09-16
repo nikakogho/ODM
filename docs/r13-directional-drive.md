@@ -26,3 +26,20 @@ This is **not powered retraction**: energizing a disconnected motor does not
 prove load transfer. Connected powered transverse motion is the next check.
 Neither this result nor vertical mesh agreement qualifies slack pickup, moving
 guides, rotating storage/body/harness, long duty or real hardware.
+
+## Connected powered disturbance
+
+`work/r13-directional-powered-transverse-v1` now repeats the five settings with
+25:1 gearing, actual preloaded current, clutch connected and brake disabled.
+All runs actually retract material and lift the carrier, but the 10 ms duration
+means this is only a tiny initial movement, not useful travel. The four tests,
+unchanged-source, energy, mode, mesh and independent-solver gates all pass.
+Finest cable-velocity RMS difference is 0.0008578 m/s; load-port torque difference
+6.56e-5 Nm; complete-state time/solver discrepancy 2.00e-9. Maximum energy
+discrepancy stays below 4.08e-9 J. No numerical gate was loosened.
+
+A fresh 0.7 s controlled rise/stop extension at 16/32 cells is prepared using
+the same 25:1 candidate, disturbed transverse cable and existing controller.
+Its additional prospective checks include actual modeled current below 100 A,
+final height within 2 mm of 30 mm and quiet powered stop. It will retain actual
+physical cable snapshots for visualization. It is not yet a passed campaign.

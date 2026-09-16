@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": {
+    "endpoint": true,
+    "velocity_rms": true,
+    "load_port": true,
+    "time_solver": true,
+    "energy": true,
+    "modes": true,
+    "tests": true,
+    "sources_unchanged": true,
+    "actual_retraction": true
+  },
+  "mesh_errors": [
+    {
+      "cells": [
+        16,
+        32
+      ],
+      "endpoint": 5.249461120733617e-05,
+      "velocity_rms": 0.001068284497867465,
+      "load_port": 7.120138612037863e-05
+    },
+    {
+      "cells": [
+        32,
+        64
+      ],
+      "endpoint": 3.772470116027182e-05,
+      "velocity_rms": 0.0008577743718928147,
+      "load_port": 6.552690020100727e-05
+    }
+  ],
+  "time_solver_error": 1.9910758063991507e-09,
+  "tests_run": 4,
+  "mode": "powered",
+  "scope": "10 ms full-stiffness transverse cable; explicitly selected brake-held or preloaded connected powered mode. No startup, slack, rotation, guide or full-duty qualification."
+}
