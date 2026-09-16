@@ -23,6 +23,6 @@ def rate(m,y,*,drive=None,hook_force=(0.,0.,0.)):
     carrier_rate=np.cross(point,traction-rho*v[6]*material_v)+np.cross(carrier_moment,gravity)+external_drive
     field_rate=rho*hdot*np.cross(centers,cv).sum(axis=0)+rho*h*(np.cross(center_rates,cv)+np.cross(centers,dv)).sum(axis=0)
     hook_rate=m.carrier.hook_mass*np.cross(y[18:21],dy[21:24])
-    external=np.cross(carrier_moment+rho*h*centers.sum(axis=0)+m.carrier.hook_mass*y[18:21],gravity)+external_drive+np.cross(y[18:21],hook_force)
+    external=np.cross(carrier_moment+rho*h*centers.sum(axis=0)+m.carrier.hook_mass*y[18:21],gravity)+external_drive+np.cross(y[18:21],np.asarray(hook_force)+row['anchor_reaction'])
     predicted=carrier_rate+field_rate+hook_rate
     return dict(predicted_rate=predicted,external_torque=external,discrete_angular_source=predicted-external,scope='Diagnostic spatial angular source, not absorbed into physical momentum or fed into forces')

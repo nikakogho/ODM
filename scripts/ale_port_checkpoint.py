@@ -32,6 +32,9 @@ def model_from(data):
         if isinstance(field.default,tuple):
             if not isinstance(body[field.name],list):raise ValueError('Spatial model arrays required')
             body[field.name]=tuple(body[field.name])
+    if mechanical['fixed_hook'] is not None:
+        if not isinstance(mechanical['fixed_hook'],list):raise ValueError('Fixed anchor array required')
+        mechanical['fixed_hook']=tuple(mechanical['fixed_hook'])
     mechanical['carrier']=c.cable.carrier.Model(**body);gear['circuit']=c.geared.Circuit(**circuit)
     return c.Model(c.cable.Model(**mechanical),c.geared.Model(**gear))
 

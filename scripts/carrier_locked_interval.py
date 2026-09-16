@@ -7,6 +7,7 @@ import time
 import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import carrier_current_join as current,carrier_static_ports as static
+from scripts import passive_rate_quadrature as quadrature
 
 
 class CapacityTransition(RuntimeError):pass
@@ -18,10 +19,11 @@ def advance(m,state,duration,*,clutch=False,brake=False,caps=(100.,100.),duty=0.
     y=np.asarray(state,dtype=float);switches=dict(connected=connected,isolated=isolated,dump=dump)
     current.evaluate(m,y,duty,**switches)
     lock=static.Sticking(m.mechanical.carrier,y[:9],y[9:18],clutch=clutch,brake=brake);n=len(lock.q)
-    origin=np.r_[lock.q,lock.v,y[18:],0.];calls=0;began=time.perf_counter();maximum_load=np.zeros(2)
+    tail_start=24 if m.mechanical.fixed_hook is not None else 18
+    origin=np.r_[lock.q,lock.v,y[tail_start:],0.];calls=0;began=time.perf_counter();maximum_load=np.zeros(2)
     def expand(z):
         q=lock.expand(z[:n]);v=lock.mapping(z[:n])@z[n:2*n]
-        return np.r_[q,v,z[2*n:-1]]
+        return np.r_[q,v,y[18:tail_start],z[2*n:-1]]
     def rhs(t,increment):
         nonlocal calls
         calls+=1
@@ -37,8 +39,13 @@ def advance(m,state,duration,*,clutch=False,brake=False,caps=(100.,100.),duty=0.
         for kind,value in loads.items():
             index=0 if kind=='clutch' else 1;maximum_load[index]=max(maximum_load[index],abs(value))
             if abs(value)>caps[index]+1e-10:raise CapacityTransition(f'{kind} reaction {value} exceeds {caps[index]}; event localization required')
-        return np.r_[z[n:2*n],acc,dy[18:],row['numerical_energy_defect_rate']]
-    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step)
+        return np.r_[z[n:2*n],acc,dy[tail_start:],row['numerical_energy_defect_rate']]
+    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,dense_output=True)
     if not result.success:raise RuntimeError(result.message)
-    final=expand(origin+result.y[:,-1]);before=current.evaluate(m,y,duty,**switches)[1];after=current.evaluate(m,final,duty,**switches)[1]
-    return final,dict(energy_error=float(after['accounted']+result.y[-1,-1]-before['accounted']),numerical_defect=float(result.y[-1,-1]),maximum_load=maximum_load.tolist(),calls=calls,elapsed_s=time.perf_counter()-began,scope='Fixed algebraic locks only; no accepted continuation through capacity or slip transition')
+    ledger=np.zeros(10)
+    for left,right in zip(result.t[:-1],result.t[1:]):ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[-10:],float(left),float(right),tuple(range(9)),atol=1e-12*(right-left)/duration)
+    correction=float(max(abs(ledger-result.y[-10:,-1])))
+    if correction>10*tolerance:raise RuntimeError('Passive quadrature disagrees with integrated ledger')
+    change=result.y[:,-1].copy();change[-10:]=ledger
+    final=expand(origin+change);before=current.evaluate(m,y,duty,**switches)[1];after=current.evaluate(m,final,duty,**switches)[1]
+    return final,dict(energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,maximum_load=maximum_load.tolist(),calls=calls,elapsed_s=time.perf_counter()-began,scope='Fixed algebraic locks only; no accepted continuation through capacity or slip transition')

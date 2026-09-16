@@ -38,7 +38,10 @@ rotating material-inventory boundary equations now pass coupled signed-flow
 trajectories, and the actual-current rotating join passes ten short powered and
 isolated open-port runs. Exact clutch/brake lock integration passes nine short
 mesh/solver-refined trajectories and ten focused tests;
-event transitions and loaded rotating travel are not yet qualified.
+short soft-material arrest/capacity transitions and source-bound restart now
+also pass. Loaded rotating travel is not yet qualified. An ideal fixed anchor
+has been added; its first full-stiffness implicit run hit a numerical derivative
+resolution problem, diagnosed in [supported rotating inventory](r13-ideal-supported-inventory.md).
 See [rotating cable](r13-carrier-cable-join.md),
 [rotating current](r13-carrier-current-join.md),
 [directional drive](r13-directional-drive.md),

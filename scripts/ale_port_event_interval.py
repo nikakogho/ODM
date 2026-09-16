@@ -7,6 +7,7 @@ import time
 import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import ale_port_phase as phase,carrier_static_ports as static
+from scripts import passive_rate_quadrature as quadrature
 
 
 def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853'):
@@ -14,11 +15,12 @@ def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,
     y=np.asarray(state,dtype=float);switches=dict(connected=connected,isolated=isolated,dump=dump)
     _,before=phase.evaluate(m,y,duty,caps,modes=modes,**switches)
     lock=static.Sticking(m.mechanical.carrier,y[:9],y[9:18],clutch=modes[0]==0,brake=modes[1]==0) if 0 in modes else None
-    indices=np.arange(9) if lock is None else lock.active;n=len(indices);origin=np.r_[y[:9][indices],y[9:18][indices],y[18:],0.]
+    indices=np.arange(9) if lock is None else lock.active;n=len(indices);tail_start=24 if m.mechanical.fixed_hook is not None else 18
+    origin=np.r_[y[:9][indices],y[9:18][indices],y[tail_start:],0.]
     begin=time.perf_counter();calls=0
     def expand(z):
         q=z[:n] if lock is None else lock.expand(z[:n]);v=z[n:2*n] if lock is None else lock.mapping(z[:n])@z[n:2*n]
-        return np.r_[q,v,z[2*n:-1]]
+        return np.r_[q,v,y[18:tail_start],z[2*n:-1]]
     def evaluate(change):
         nonlocal calls
         calls+=1
@@ -27,7 +29,7 @@ def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,
         return z,phase.evaluate(m,whole,duty,caps,modes=modes,probe=True,**switches)
     def rhs(t,change):
         z,(dy,row)=evaluate(change)
-        return np.r_[z[n:2*n],dy[9:18][indices],dy[18:],row['numerical_energy_defect_rate']]
+        return np.r_[z[n:2*n],dy[9:18][indices],dy[tail_start:],row['numerical_energy_defect_rate']]
     events=[];identities=[]
     for index,mode in enumerate(modes):
         if mode==2:continue
@@ -35,10 +37,15 @@ def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,
             _,(_,row)=evaluate(change)
             return caps[index]-abs(row['port_forces'][index]) if mode==0 else mode*row['slip'][index]
         event.terminal=True;event.direction=-1.;events.append(event);identities.append((index,'capacity' if mode==0 else 'zero_slip'))
-    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,events=events or None)
+    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,events=events or None,dense_output=True)
     if not result.success:raise RuntimeError(result.message)
-    final=expand(origin+result.y[:,-1]);_,after=phase.evaluate(m,final,duty,caps,modes=modes,probe=True,**switches)
+    ledger=np.zeros(10)
+    for left,right in zip(result.t[:-1],result.t[1:]):ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[-10:],float(left),float(right),tuple(range(9)),atol=1e-12*(right-left)/duration)
+    correction=float(max(abs(ledger-result.y[-10:,-1])))
+    if correction>10*tolerance:raise RuntimeError('Passive quadrature disagrees with event ledger')
+    change=result.y[:,-1].copy();change[-10:]=ledger
+    final=expand(origin+change);_,after=phase.evaluate(m,final,duty,caps,modes=modes,probe=True,**switches)
     found=[dict(port=identities[i][0],kind=identities[i][1],time=float(values[0])) for i,values in enumerate(result.t_events or []) if len(values)]
     if not found:phase.evaluate(m,final,duty,caps,modes=modes,**switches)
     # An event endpoint is not silently projected or returned as a new mode.
-    return final,dict(elapsed=float(result.t[-1]),events=found,modes=modes,energy_error=float(after['accounted']+result.y[-1,-1]-before['accounted']),numerical_defect=float(result.y[-1,-1]),slip=after['slip'].tolist(),port_forces=after['port_forces'].tolist(),calls=calls,wall_s=time.perf_counter()-begin,scope='First event localized; no next mode, synchronization or restart certificate')
+    return final,dict(elapsed=float(result.t[-1]),events=found,modes=modes,energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,slip=after['slip'].tolist(),port_forces=after['port_forces'].tolist(),calls=calls,wall_s=time.perf_counter()-begin,scope='First event localized; no next mode, synchronization or restart certificate')
