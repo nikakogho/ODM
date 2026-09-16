@@ -29,7 +29,7 @@ orientation is truly constrained; randomized rotating states check power for
 powered, isolated, battery-disconnected and dump topologies. A motor-torque test
 checks nonzero housing acceleration and no spurious external angular impulse.
 
-## Exact lock coordinates: next bounded gate
+## Exact lock coordinates: bounded gate passed
 
 `carrier_static_ports.py` implements the existing analytic clutch/brake
 coordinate map for the new nine-coordinate inventory. Three focused tests
@@ -49,6 +49,14 @@ valid initial passive ledgers, while all actual heat increments are integrated
 and retained for final validation. No heat rate or force is clipped to repair
 an energy discrepancy. All three interval tests then pass, including independent
 solver refinement and capacity rejection without mutation of input state.
+
+The fresh `work/r13-carrier-locked-v1` campaign now passes all seven gates and
+ten focused tests with unchanged sources. Nine 5 ms trajectories cover clutch,
+brake and both locked, 8/16 cells and independent RK45/DOP853. Maximum lock
+error is 1.12e-16 rad/s, endpoint closure 2.23e-16 m, energy error 4.66e-10 J,
+endpoint mesh discrepancy 4.37e-8 (mixed coordinates/rates), and complete-state
+time/solver difference 6.78e-15. This is still a short smooth-phase check, not
+a lock/release event campaign.
 
 Still required: longer fixed-mode campaigns, event localization and restart,
 full-stiffness practical integration, loaded powered travel with rotation,
