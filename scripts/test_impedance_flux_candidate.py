@@ -51,6 +51,13 @@ class ImpedanceFluxTests(unittest.TestCase):
         d,r=c.derivative(m,1.,y.ravel(),report=True)
         self.assertTrue(np.all(np.isfinite(d)));self.assertLessEqual(r['energy_rate'],0)
 
+    def test_mixed_slack_face_keeps_bounded_longitudinal_impedance(self):
+        m=c.material_flux.Material(100.,.2);left=np.array([[1.01,0,0]]);right=np.array([[.98,0,0]])
+        inverse,direct,defect=c.corrections(m,left,right,np.zeros((1,3)))
+        expected=-m.ea*.01/(m.density*np.sqrt(m.ea/m.density))
+        self.assertAlmostEqual(inverse[0,0],expected,places=12)
+        self.assertGreater(defect[0],0);np.testing.assert_array_equal(direct,np.zeros((1,3)))
+
     def test_invalid_inputs(self):
         m=c.material_flux.Material();y=np.tile([1.01,0,0,0,0,0],2)
         for length in (0,-1,float('nan'),True):

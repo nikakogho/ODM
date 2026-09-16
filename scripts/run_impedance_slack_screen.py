@@ -15,7 +15,8 @@ def case(n,sign,tolerance):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--cells',type=int,nargs=3,default=[32,64,128]);a=p.parse_args()
+    if a.cells[0]<8 or a.cells[-1]>512 or any(b!=2*c for c,b in zip(a.cells,a.cells[1:])):p.error('Three bounded doubled meshes required')
     if a.output.exists():p.error('Fresh directory required')
     a.output.mkdir(parents=True);files=[Path(__file__),Path(c.__file__),Path(c.material_flux.__file__),Path('scripts/implicit_flux_trial.py')]
     sources={str(q.resolve()):hashlib.sha256(q.read_bytes()).hexdigest() for q in files}
@@ -23,9 +24,9 @@ if __name__=='__main__':
     (a.output/'manifest.json').write_text(json.dumps(dict(sources=sources,limits=limits),indent=2));rows=[]
     try:
         for sign in (-1,1):
-            for n in (32,64,128):
+            for n in a.cells:
                 row=case(n,sign,1e-9);rows.append(row);(a.output/f'{sign}-{n}.json').write_text(json.dumps(row,indent=2));print({k:v for k,v in row.items() if k not in ('g','v')},flush=True)
-            row=case(128,sign,1e-11);rows.append(row);(a.output/f'{sign}-128-tight.json').write_text(json.dumps(row,indent=2))
+            row=case(a.cells[-1],sign,1e-11);rows.append(row);(a.output/f'{sign}-{a.cells[-1]}-tight.json').write_text(json.dumps(row,indent=2))
         pairs=[];refined=[]
         for sign in (-1,1):
             selected=[r for r in rows if r['sign']==sign];deltas=[]

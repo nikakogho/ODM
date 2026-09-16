@@ -25,11 +25,14 @@ def corrections(material,left,right,velocity_jump,gradient_jump=None,floor=1e-6)
     left=np.asarray(left);right=np.asarray(right);dv=np.asarray(velocity_jump)
     if left.shape!=right.shape or dv.shape!=left.shape or not np.all(np.isfinite(dv)):raise ValueError('Matching finite face states')
     ds=stress_jump(material,left,right,gradient_jump)
-    lengths=.5*(np.linalg.norm(left,axis=1)+np.linalg.norm(right,axis=1))
+    lengths=np.maximum(np.linalg.norm(left,axis=1),np.linalg.norm(right,axis=1))
     directions=left+right;norm=np.linalg.norm(directions,axis=1)
     fallback=norm<1e-12;directions[fallback]=left[fallback];norm=np.linalg.norm(directions,axis=1);directions/=norm[:,None]
     axial=np.sqrt(material.ea/material.density)
-    longitudinal=np.where(lengths>1,axial,axial*floor)
+    # Keep the longitudinal impedance bounded through the taut/slack kink.
+    # Using the mean stretch can assign almost zero impedance to a face with
+    # nonzero tensile stress jump. This is a numerical flux, not slack stiffness.
+    longitudinal=np.full_like(lengths,axial)
     transverse=axial*np.maximum(floor,np.sqrt(np.maximum(0,1-1/lengths)))
     zl=material.density*longitudinal;zt=material.density*transverse
     inverse=ds/zt[:,None]+directions*(np.sum(directions*ds,axis=1)*(1/zl-1/zt))[:,None]
