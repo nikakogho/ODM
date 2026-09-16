@@ -23,3 +23,24 @@ cost 7.50 seconds reported separately. They are not a whole-duty speed claim,
 spatial-convergence result or backend adoption. Event and moving-load checks
 must pass separately; original lifecycle replay continues with its original
 source-bound backend.
+
+## Subsequent gates
+
+`work/r12-sparse-events-v1` passes arrest, capacity release and clutch reversal
+against fresh resolved explicit trajectories. Maximum complete-state discrepancy
+is 4.07e-9, event-time discrepancy below 5.31e-13 s; event kinds and modes agree.
+
+The six 5 ms powered runs at 8/16/32/64 cells, half timestep and independent BDF
+all finished. Their first report writer failed on NumPy boolean serialization;
+that failure remains in `work/r12-sparse-powered-v1`. The separate assessment
+in `work/r12-sparse-powered-assessment-v1` applies the original recorded gates
+without rerunning or changing thresholds. It passes: finest height difference
+3.54e-12 m, speed difference 1.36e-9 m/s, port-torque difference 5.94e-5 Nm,
+complete-state time/solver difference 2.67e-9. This very short nearly-static
+case is not sufficient motion qualification. A fresh full 0.7 s rise/stop mesh
+campaign is now running.
+
+`sparse_continuation.py` uses a distinct mandatory backend/source identity.
+Three focused tests pass: JSON and fresh-process exact continuation at 16 cells,
+cross-backend/corrupt policy rejection, and scheduled-command boundaries.
+No original saved supervisor is silently converted to the sparse solver.
