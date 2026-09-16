@@ -8,6 +8,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import ale_port_phase as phase,carrier_static_ports as static
 from scripts import passive_rate_quadrature as quadrature
+from scripts import physical_increment_jacobian as increment_jacobian
 
 
 def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853'):
@@ -37,7 +38,8 @@ def advance(m,state,duration,*,modes,caps,duty=0.,connected=True,isolated=False,
             _,(_,row)=evaluate(change)
             return caps[index]-abs(row['port_forces'][index]) if mode==0 else mode*row['slip'][index]
         event.terminal=True;event.direction=-1.;events.append(event);identities.append((index,'capacity' if mode==0 else 'zero_slip'))
-    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,events=events or None,dense_output=True)
+    options={'jac':lambda t,z:increment_jacobian.evaluate(rhs,t,z,origin)} if method=='Radau' else {}
+    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,events=events or None,dense_output=True,**options)
     if not result.success:raise RuntimeError(result.message)
     ledger=np.zeros(10)
     for left,right in zip(result.t[:-1],result.t[1:]):ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[-10:],float(left),float(right),tuple(range(9)),atol=1e-12*(right-left)/duration)

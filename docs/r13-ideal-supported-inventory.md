@@ -22,6 +22,13 @@ line density 0.015 kg/m, 25:1 gearing and actual preload current/bus/mesh state.
 It now includes free carrier rotation and ideal world support. No old live
 trajectory is converted and no equilibrium reset occurs during integration.
 
+The initial test uses a deliberately non-limiting 1000 Nm clutch ceiling to
+isolate the joined equations. That is **not a proposed wearable clutch rating**
+or procurement decision. Meaningful operating-envelope runs must replace this
+fixture ceiling with justified candidate capacities and retain slip/failure
+outcomes. Gear losses, thermal duty, body inertia and anchor strength remain
+unqualified assumptions; the current screen alone cannot settle feasibility.
+
 ## Numerical issues found, not physical failures
 
 1. Near-zero physical heat can acquire negative roundoff in implicit ODE ledger
@@ -43,6 +50,14 @@ The actual SciPy Jacobian diagnostic is retained at
 physical-scale and half-scale estimates both return -6.666666667e8 for the
 same cable acceleration/gradient entry. This directly confirms the missing
 stiffness term, rather than inferring it solely from slow runtime.
+
+The Jacobian-only retry (`work/r13-ideal-supported-inventory-v2`) still exhausted
+the first-interval budget. Correct derivatives alone are insufficient when the
+RHS itself rounds away sub-ULP strain increments. The older translating backend
+already carries reference-plus-increment gradients through its constitutive
+law; the new rotating/current wrappers had not forwarded that representation.
+The next repair must propagate those existing gradient parts end to end, with
+explicit tests, rather than increasing the runtime or loosening physical gates.
 
 After the quadrature change, `work/r13-ale-port-restart-v3` again passes all six
 restart gates and three tests with unchanged sources. The exact before/after

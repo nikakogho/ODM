@@ -15,7 +15,7 @@ contract=cp.contract
 
 def sources():
     modules=(h,h.interval,h.interval.phase,h.sync,h.interval.static,h.interval.phase.current,h.interval.phase.current.cable,h.interval.phase.current.cable.carrier,h.interval.phase.current.cable.carrier.reference)
-    files=[Path(__file__),*[Path(module.__file__) for module in modules]]
+    files=[Path(__file__),Path(h.interval.increment_jacobian.__file__),*[Path(module.__file__) for module in modules]]
     return {**cp.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
 
 

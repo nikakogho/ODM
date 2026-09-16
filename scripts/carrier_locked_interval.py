@@ -8,6 +8,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import carrier_current_join as current,carrier_static_ports as static
 from scripts import passive_rate_quadrature as quadrature
+from scripts import physical_increment_jacobian as increment_jacobian
 
 
 class CapacityTransition(RuntimeError):pass
@@ -40,7 +41,8 @@ def advance(m,state,duration,*,clutch=False,brake=False,caps=(100.,100.),duty=0.
             index=0 if kind=='clutch' else 1;maximum_load[index]=max(maximum_load[index],abs(value))
             if abs(value)>caps[index]+1e-10:raise CapacityTransition(f'{kind} reaction {value} exceeds {caps[index]}; event localization required')
         return np.r_[z[n:2*n],acc,dy[tail_start:],row['numerical_energy_defect_rate']]
-    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,dense_output=True)
+    options={'jac':lambda t,z:increment_jacobian.evaluate(rhs,t,z,origin)} if method=='Radau' else {}
+    result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,dense_output=True,**options)
     if not result.success:raise RuntimeError(result.message)
     ledger=np.zeros(10)
     for left,right in zip(result.t[:-1],result.t[1:]):ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[-10:],float(left),float(right),tuple(range(9)),atol=1e-12*(right-left)/duration)
