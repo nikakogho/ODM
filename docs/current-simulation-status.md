@@ -16,7 +16,13 @@ campaign is running. See [person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
-The latest anchored-inventory regression passes **559 tests**, no failures,
+The latest supported-person regression passes **592 tests**, no failures,
+errors or skips, in 1175.19 seconds with unchanged sources
+(`work/r13-supported-person-regression-v1`). This includes the compiled
+person/strap backend and shared exact-lock core, but predates the separate
+person tracking controller and explicit friction-phase tests.
+
+The preceding anchored-inventory regression passes **559 tests**, no failures,
 errors or skips, in 475.32 seconds with unchanged sources
 (`work/r13-anchored-inventory-regression-v1`). The separately tested stable
 momentum-arithmetic candidate matches four reference trajectories within

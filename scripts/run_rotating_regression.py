@@ -60,6 +60,8 @@ def sources():
         paths+=list(Path('scripts').glob(pattern))
     for pattern in ('*ale_port*.py','*ale_event_sync*.py','*inventory_kernel*.py','*physical_increment_jacobian*.py','*diagnose_increment_jacobian*.py','*ideal_supported_inventory*.py','*ideal_anchor*.py'):
         paths+=list(Path('scripts').glob(pattern))
+    for pattern in ('*stable_material*.py','*locked_solver_statistics*.py','*lifecycle_command_preflight*.py','*offset_supported_inventory*.py','*loaded_error_metrics*.py','*loaded_refinement*.py'):
+        paths+=list(Path('scripts').glob(pattern))
     paths+=[Path('scripts/diagnose_cached_jacobian.py'),Path('work/r12-cached-jacobian-witness-v1/failure.json')]
     paths+=list(Path('scripts').glob('*stop_trajectory*.py'))+list(Path('scripts').glob('*motion_brake_handover*.py'))+[Path('scripts/plot_stopping_motion.py')]
     paths+=[Path('scripts/test_stopping_campaign_gates.py'),Path('scripts/check_motion_trace_pair.py')]
@@ -147,6 +149,7 @@ names+=['scripts.test_supported_scenario_inputs','scripts.test_sparse_interval_b
 names+=['scripts.test_directional_drive_candidate']
 names+=['scripts.test_cable_body_port','scripts.test_carrier_material_port','scripts.test_carrier_cable_join','scripts.test_carrier_current_join','scripts.test_carrier_static_ports','scripts.test_carrier_locked_interval','scripts.test_cable_angular_audit']
 names+=['scripts.test_inventory_kernel','scripts.test_physical_increment_jacobian','scripts.test_ideal_anchor','scripts.test_ideal_supported_inventory','scripts.test_ale_port_phase','scripts.test_ale_event_sync','scripts.test_ale_port_event_interval','scripts.test_ale_port_hybrid','scripts.test_ale_port_checkpoint']
+names+=['scripts.test_stable_material_operator','scripts.test_locked_solver_statistics','scripts.test_rotating_world_covariance','scripts.test_lifecycle_command_preflight','scripts.test_offset_supported_inventory','scripts.test_loaded_error_metrics','scripts.test_rotating_motion_policy','scripts.test_carrier_person_join','scripts.test_carrier_person_free_interval','scripts.test_rotating_locked_core','scripts.test_carrier_person_backend','scripts.test_supported_carrier_person','scripts.test_rotating_controlled_gates']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
