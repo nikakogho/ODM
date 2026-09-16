@@ -64,6 +64,9 @@ open-ended series of controller wrappers.
 
 ## Fresh baseline completed; replay still running
 
+Historical subsection below records the baseline-only checkpoint. The complete
+campaign has since passed; see the final receipt following it.
+
 The six freshly generated phase outputs in `work/r22-motion-lifecycle-v2/`
 now reach the declared terminal phase after two cycles. Final time is
 1.7155149434 s, body rise 59.7048 mm, body vertical speed 0.22865 mm/s and
@@ -78,3 +81,20 @@ the catalogue comparison value: software trajectory success is not hardware
 feasibility approval.
 
 ![Two completed baseline cycles, replay pending](../work/r22-supported-cycle-visual-v1/supported-cycles.png)
+
+## R22.b.3 final receipt
+
+`work/r22-motion-lifecycle-v2/summary.json` passes all eleven gates. The repeated
+JSON-restored run has **exact canonical final snapshot and full sampled-trajectory
+equality** with the uninterrupted two-cycle baseline. All four fresh-interpreter
+boundary continuations match their expected snapshot digests. Phase transitions,
+nonzero second-cycle origin, energy, electrical domain, quiet endpoints and
+terminal-state rejection pass with unchanged sources.
+
+Final rise is 59.7048 mm after 1.715515 simulated seconds; maximum energy
+discrepancy remains 1.3854e-8 J. The entire fresh baseline/replay campaign took
+5,394 seconds on this host. The bounded R22.b.3 checkpoint is complete.
+Parent R22/R24 remain open: no launch, actual sensor/actuator faults, full travel,
+rotating harness or endurance is included. The 9,622-command run fits the current
+10,000-command physical-history cap; finer two-cycle grids need preflight/history
+work rather than a claim that every accepted configuration is executable.

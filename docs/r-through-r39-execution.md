@@ -1,5 +1,12 @@
 # Computer-completable programme through R39
 
+16 September update: R22.b.3 now passes the complete fresh two-cycle lifecycle,
+exact split replay, four fresh-process checks and unchanged sources. Its bounded
+receipt is [here](r22-joined-motion-lifecycle.md). Sparse full-motion mesh checks
+and a 510-test regression also pass; directional cable/current and moving-body
+port work are progressing separately. Parent R gates and the full R40 deliverable
+remain open. The older entries below are historical receipts.
+
 Newest continuation: R22.b.2 brake-handover supervisor restart passes nominal
 and missing-observation cases, exact trajectory/state restoration and two fresh-
 process checks. The missing-observation guard refuses disconnect through timeout;

@@ -9,6 +9,10 @@ configurations pass five bounded startup scenarios and four separate tests;
 see [compiled mechanics](r12-compiled-mechanics.md) and
 [parameterized startup](r30-supported-inputs.md). The two-cycle lifecycle
 baseline is complete, but its independent restart replay remains in progress.
+Update: the independent replay has now passed as well. **R22.b.3 is complete
+within its two-cycle, preattached translating boundary**: exact final-state and
+full-trajectory equality, four fresh-process checks, all eleven campaign gates.
+The historical in-progress paragraphs below retain prior checkpoint context.
 
 A sparse Jacobian candidate now passes dense-state parity at 8–64 cells,
 three short event references, source-bound fresh-process restart, a 5 ms

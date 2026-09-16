@@ -132,6 +132,10 @@ the old prefix must not be silently relabeled as a new-policy run.
   tests; exposes current/voltage/heating constraints, not component approval.
 
 The program remains computer-work limited, not yet external-evidence-only.
+R22.b.3 subsequently completed: `work/r22-motion-lifecycle-v2/summary.json`
+passes exact two-cycle trajectory/snapshot replay and all four fresh-process
+checks, with unchanged sources. Continue the named R09–R13 residual integration;
+do not reopen the bounded lifecycle pass as an endless controller-wrapper task.
 Parent R gates are unchanged. Next integration must address front/force/error
 budgets explicitly, then qualify any selected directional/compiled backend
 through source-bound events and the supported/rotating system. Historical
