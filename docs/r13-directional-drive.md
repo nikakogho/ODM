@@ -51,6 +51,13 @@ current screen passes without changing the original controller command clamp.
 This remains a fixed-orientation carrier with exact-state feedback, not a
 rotating harness, a thermal duty qualification or validated real current limit.
 
+![Saved lift, signed current and sideways cable positions](../work/r13-controlled-spatial-visual-v1/controlled-spatial-motion.png)
+
+The bottom plots show actual X/Z coordinates at saved times, in millimetres;
+they are not a geometrically scaled drawing. Reconstructed cable endpoints
+agree with stored endpoint positions to 2.67e-15 m. The disturbance largely
+decays before the manoeuvre ends, so this is not a sustained lateral-load test.
+
 The source-frozen experimental regression including this adapter passes
 **514 tests**, zero failures/errors/skips, in 638.53 seconds
 (`work/r13-directional-drive-regression-v1`). The newer fixed-material body
