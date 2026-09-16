@@ -27,3 +27,20 @@ fixture. A 150 N m assumed brake is applied instantaneously. It compares 8/16
 cells and 16-cell temporal refinement over a maximum 5 ms. This is not a saved
 lift-to-stop continuation, a finite-actuator model, or fall-arrest certification.
 The campaign was running when this protocol was recorded.
+
+## Full-stiffness first-event result
+
+V1 passes all nine declared gates. The brake reaches zero reel slip at
+approximately **1.179 microseconds**, with about **1.27 microjoules** of brake
+heat. Mesh event-time difference is 1.05e-16 s; tighter-tolerance full-state
+difference is 7.72e-10. Accepted cable closure is below 6.67e-16 m and total
+energy error below 4.66e-10 J. A separate command-callback test passes exact
+constant-command parity and proves the callback receives a non-mutating copy.
+
+The very short event is **not a claim that a human or real brake stops in a
+microsecond**. Only the small imposed reel-rate perturbation is arrested here;
+the person starts at rest, the drive remains powered, and brake torque is
+applied as an ideal step. Finite actuator response, subsequent load transfer,
+brake-only holding and the actual saved moving-person trajectory remain to be
+joined. The result validates event localization and heat ownership under this
+precisely limited perturbation, not realistic stopping performance.

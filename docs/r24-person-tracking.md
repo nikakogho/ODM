@@ -24,7 +24,7 @@ the lumped-carrier test because the explicit compliant suspension is now part
 of the controlled plant. Errors are reported, not concealed by that budget.
 
 Each campaign runs 8 and 16 cable cells at tolerance 1e-7, and a 16-cell 1e-8
-temporal reference. It checks energy, actual current, clutch reactions, joint
+temporal reference. It checks energy, actual current, clutch reactions, cable
 closure and taut straps in addition to vertical motion. A separate saved-trace
 audit checks **all three root coordinates and every segment rotation/rate**,
 with dimensional error budgets and strict matching clocks. Three fault-injection
