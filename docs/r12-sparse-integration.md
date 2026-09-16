@@ -50,3 +50,8 @@ passes 24 seeded nonvertical slack/mixed/taut states at 4 and 16 cells and four
 capacity combinations. Colored and ungrouped finite differences agree exactly
 in these cases. These deliberately general algebraic probes are not physically
 equilibrated scenarios and do not qualify dynamic slack pickup.
+
+The expanded source-frozen experimental regression passes **510 tests**, zero
+failures/errors/skips, in 635.46 seconds (`work/r12-sparse-regression-v1`).
+This includes the new parameter-input and sparse interval/continuation tests;
+the later directional-drive adapter is not included in that count.

@@ -14,7 +14,9 @@ A sparse Jacobian candidate now passes dense-state parity at 8–64 cells,
 three short event references, source-bound fresh-process restart, a 5 ms
 powered mesh/time/solver screen and 24 nonvertical Jacobian stress probes.
 See [sparse integration](r12-sparse-integration.md). Full 0.7 s 8/16-cell
-motion comparison and expanded regression are running, not yet passed.
+motion comparison is running, not yet passed. The expanded source-frozen
+experimental regression now passes **510 tests**, zero failures or skips;
+the later directional-drive adapter has separate checks.
 
 16 September work in progress: R22.b.3 joined lifecycle implementation passes
 a source-frozen **468-test** regression; the fresh two-cycle physical/restart
