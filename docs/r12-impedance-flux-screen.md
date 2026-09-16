@@ -57,3 +57,20 @@ finite-amplitude slack/reversal tests.
 Next: qualify finite-amplitude periodic slack transitions and moving-material
 ports before any adoption into the supported drive. R09–R13 remain open;
 the old rotating-model mesh failures remain retained and unresolved.
+
+## Slack-interface revision and retained failures
+
+The first nonlinear slack run exceeded its 30,000-RHS budget (retained in
+`work/r12-impedance-slack-v1`). A face with one taut side could receive nearly
+zero longitudinal impedance when its mean stretch was slack. The revised
+flux keeps longitudinal impedance at the axial value and takes the larger
+adjacent stretch for transverse impedance. This remains a passive numerical
+flux, not an introduced physical slack stiffness. A direct mixed-face test
+checks the bounded correction.
+
+The wave rerun v2 still passes. Nonlinear slack runs now finish and pass
+time-integration/energy checks, but spatial checks fail on both 32/64/128 and
+64/128/256 cells. The latter finest velocity difference is 0.02226 m/s against
+0.02 m/s. These failures are retained in v2/v3; a finer 128/256/512 screen
+keeps the original criteria. See also the independent
+[endpoint comparison](r13-directional-endpoint-screen.md).
