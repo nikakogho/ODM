@@ -3,6 +3,14 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+The latest anchored-inventory regression passes **559 tests**, no failures,
+errors or skips, in 475.32 seconds with unchanged sources
+(`work/r13-anchored-inventory-regression-v1`). The separately tested stable
+momentum-arithmetic candidate matches four reference trajectories within
+1.55e-13 and passes three tests, but takes longer (7.26–16.14 s versus
+6.40–14.66 s). It is retained as an unpromoted diagnostic, not a performance
+improvement (`work/r12-stable-operator-v1`).
+
 Latest additional checks: unchanged compiled mechanics passes the full 0.7 s
 motion comparison and a **500-test** source-frozen regression. Explicit input
 configurations pass five bounded startup scenarios and four separate tests;
