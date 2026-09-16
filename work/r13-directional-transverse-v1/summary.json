@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "checks": {
+    "endpoint": true,
+    "velocity_rms": true,
+    "brake": true,
+    "time_solver": true,
+    "energy": true,
+    "static_brake": true,
+    "tests": true,
+    "sources_unchanged": true
+  },
+  "mesh_errors": [
+    {
+      "cells": [
+        16,
+        32
+      ],
+      "endpoint": 5.248948353809234e-05,
+      "velocity_rms": 0.0010691536164046632,
+      "brake": 6.403801256738006e-05
+    },
+    {
+      "cells": [
+        32,
+        64
+      ],
+      "endpoint": 3.7722668057370805e-05,
+      "velocity_rms": 0.0008583909495082251,
+      "brake": 5.562211444498644e-05
+    }
+  ],
+  "time_solver_error": 4.138735576475483e-09,
+  "tests_run": 4,
+  "scope": "10 ms full-stiffness transverse cable, brake-held body, actual energized but disconnected motor; not powered retraction, slack, rotation or guide qualification"
+}
