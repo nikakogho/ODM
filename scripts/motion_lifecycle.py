@@ -23,6 +23,12 @@ def config_check(c):
     if not isinstance(c,dict) or set(c)!=CONFIG:raise ValueError('Complete lifecycle configuration')
     if any(not finite(c[k]) for k in ('duration','stop_at','dt','tolerance','phase_step_scale')) or not .5<=c['duration']<=.8 or not .2<=c['stop_at']<=c['duration']-.2 or c['dt'] not in (.0001,.0002) or not 1e-12<=c['tolerance']<=1e-3 or not 0<c['phase_step_scale']<=1:raise ValueError('Supported bounded lifecycle settings')
     if type(c['cycles']) is not int or c['cycles'] not in (1,2) or c['observation_mode'] not in ('exact','missing'):raise ValueError('Explicit cycle count and observation policy')
+    # The physical checkpoint preserves at most 10,000 commands. Even the
+    # motion-only lower bound (plus one command in each required later phase)
+    # must fit before starting an expensive lifecycle. This is a necessary
+    # preflight, not a promise that arbitrarily small phase steps will fit.
+    if c['cycles']*(math.ceil(c['duration']/c['dt'])+2)>10000:
+        raise ValueError('Lifecycle minimum command count exceeds checkpoint history capacity')
 
 
 def child_state(child):
