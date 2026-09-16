@@ -52,8 +52,15 @@ those fixture values to Python floats corrected the input, not the physics.
 
 ## Results
 
-Campaigns are in progress. Results must be read from their final summaries;
-partial trajectory rows do not constitute a pass:
+The **10 ms campaign passes all nine gates and nine focused tests**, with
+unchanged sources. Its maximum whole-state Radau/RK45 difference is 4.25e-11;
+the 8/16-cell body-state comparison is 5.12e-5 in the declared mixed-coordinate
+norm. The fine powered height is 3.7634e-7 m (0.376 micrometres), versus
+2.2611e-10 m for hold. Current reaches approximately -66.47 A at the powered
+endpoint. This is observable initial motion, not useful full travel.
+
+The 100 ms campaign remains in progress. Partial trajectory rows do not
+constitute its pass:
 
 - `work/r13-rotating-loaded-window-v1/`
 - `work/r13-rotating-loaded-travel-v1/`
