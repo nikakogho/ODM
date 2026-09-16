@@ -59,8 +59,20 @@ norm. The fine powered height is 3.7634e-7 m (0.376 micrometres), versus
 2.2611e-10 m for hold. Current reaches approximately -66.47 A at the powered
 endpoint. This is observable initial motion, not useful full travel.
 
-The 100 ms campaign remains in progress. Partial trajectory rows do not
-constitute its pass:
+The **100 ms campaign completed but failed its spatial gate**. Powered rise
+relative to hold is 0.587814 mm; energy, closure, current, clutch capacity and
+movement gates pass. The 8/16-cell maximum mixed-coordinate difference over
+the saved times is 5.1191e-4, above the declared 1e-4 limit. The final height
+difference is only 4.65e-8 m, so this is not evidence of failed lifting. At the
+endpoint the largest difference is motor angular speed, 9.40e-5 rad/s; the
+trajectory-wide peak must be identified before choosing the next remedy.
+The two maximum-step settings produce identical trajectories, so this is
+not an effective temporal refinement for this adaptive run. It must not be
+advertised as strong independent temporal evidence at 100 ms.
+
+Next: report errors in physical units, test a finer spatial mesh, and make
+the temporal refinement actually affect accepted steps. Preserve this failed
+prospective gate rather than reinterpret it as a pass:
 
 - `work/r13-rotating-loaded-window-v1/`
 - `work/r13-rotating-loaded-travel-v1/`
