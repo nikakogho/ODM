@@ -11,8 +11,13 @@ The off-center outlet's separate explicit continuation now agrees with its
 implicit endpoint within 5.47e-11 (the old mixed-unit mesh failure is retained).
 The articulated-person/strap join passes a 5 ms full-stiffness supported hold
 with 120 kg person plus 40 kg carried mass; this is not supported motion.
-A 100 ms exact-state rotating startup passes, and the full 0.7 s rise/stop
-campaign is running. See [person join](r13-articulated-person-local-flux.md),
+A full 0.7 s exact-state rotating rise/stop now passes all 13 gates and nine
+tests: 29.946 mm rise, body and payout endpoint speeds below 0.58 mm/s.
+It remains motor-supported, not brake-only holding. The separate-person
+startup failed a Jacobian-probe-contaminated geometry monitor; actual saved
+closure is at roundoff, and accepted-step monitoring is being corrected.
+See [person tracking](r24-person-tracking.md),
+[person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 

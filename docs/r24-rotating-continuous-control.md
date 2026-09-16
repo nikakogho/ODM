@@ -35,3 +35,19 @@ accuracy at intermediate saved times, not just the final state.
 The 0.7 s campaign must start fresh and pass full motion, intermediate tracking,
 body stop and payout stop gates. It cannot inherit a stopping pass from this
 short prefix. No broad stage or full-system acceptance follows from startup.
+
+## Full 0.7 s result
+
+`work/r24-rotating-controlled-stop-v1` passes all 13 gates and nine focused
+tests, with unchanged sources. The 16-cell endpoint is 29.9459 mm rise,
+-0.5756 mm/s body speed and +0.5773 mm/s payout speed. The motor is still
+supporting the load at approximately -64.38 A: this is controlled stopping,
+not brake-only holding. Maximum 8/16 differences are 3.31e-7 m in height,
+8.95e-7 m/s in speed and 1.35e-4 A in current. The tighter temporal run differs
+by at most 3.75e-6 in the declared full-state comparison.
+
+The controller tracks at every saved 25 ms point within 1 mm, and actual
+current and clutch capacity stay within the prospective bounds. These are
+sampled performance checks, not continuous-time envelope proofs. This result
+still uses the lumped 160 kg carrier; the separate articulated-person campaign
+and its suspension dynamics have their own acceptance record.
