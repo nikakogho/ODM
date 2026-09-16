@@ -44,3 +44,25 @@ be mistaken for controlled degrees of freedom.
 Evidence paths: `work/r24-person-controlled-start-v1` (running when this
 protocol was written); later outcomes must be recorded below without rewriting
 the original receipt or prospective criteria.
+
+## V1 outcome and monitor diagnosis
+
+The 0.1 s V1 campaign **failed its closure gate**; all other declared gates
+passed. Fine-grid person rise is 1.3733 mm, equipment rise 4.1822 mm, and maximum
+saved tracking error 0.1892 mm. Actual current remained below 83.49 A in the
+monitored evaluations. The full-person trace comparison passes its dimensional
+spatial/temporal checks but correctly retains the failed parent verdict.
+
+The failed quantity was cable geometric closure, **not joint closure**. The
+monitor took a maximum over every right-hand-side evaluation, including the
+deliberately off-manifold finite-difference states used to form a Jacobian.
+Its reported value was approximately 1e-6 m. Independently recomputing closure
+on every saved physical state gives at most 4.45e-16 m. Perturbing only carrier X
+by the Jacobian's 1e-6 m test step reproduces the apparent 1e-6 m violation.
+Two tests verify that distinction, including a rotated off-center outlet.
+Evidence: `work/r24-person-closure-diagnosis-v1`.
+
+This diagnosis does not retroactively pass V1. The next run must monitor all
+accepted solver states, excluding Jacobian probes, and retain the original
+1e-9 m geometric budget. No force, tolerance or controller change is justified
+by this instrumentation error. The accepted-step monitor remains to be added.

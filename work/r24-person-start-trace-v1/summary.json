@@ -1,0 +1,58 @@
+{
+  "passed": false,
+  "checks": {
+    "source_campaign_passed": false,
+    "spatial": true,
+    "temporal": true,
+    "tests": true,
+    "sources_unchanged": true
+  },
+  "spatial": {
+    "errors": {
+      "position_m": 2.0356346719374585e-08,
+      "rotation_rad": 5.231597159877175e-10,
+      "speed_m_s": 5.568199339112123e-07,
+      "rotation_rate_rad_s": 1.717906673794241e-08
+    },
+    "limits": {
+      "position_m": 0.0001,
+      "rotation_rad": 0.0001,
+      "speed_m_s": 0.001,
+      "rotation_rate_rad_s": 0.001
+    },
+    "passed": true
+  },
+  "temporal": {
+    "errors": {
+      "position_m": 2.7755575615628914e-16,
+      "rotation_rad": 1.0928419085474983e-17,
+      "speed_m_s": 1.6295992333326126e-14,
+      "rotation_rate_rad_s": 2.2899867765935333e-14
+    },
+    "limits": {
+      "position_m": 0.0001,
+      "rotation_rad": 0.0001,
+      "speed_m_s": 0.001,
+      "rotation_rate_rad_s": 0.001
+    },
+    "passed": true
+  },
+  "motion": {
+    "maximum_transverse_displacement_m": 2.492598652724051e-06,
+    "maximum_person_rotation_rad": 4.21799826594814e-05,
+    "maximum_person_rotation_rate_rad_s": 0.0014492409270575387,
+    "final_root_speed_m_s": 0.0468149052910203,
+    "note": "Rotation-vector coordinate rates are reported, not calibrated joint or tissue exposure limits."
+  },
+  "tests_run": 3,
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\assess_person_trace.py": "02885144ed598c2d44129a88d9a51c0a16d3810d544f89c4f138fcbb22febb74",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\person_trace_quality.py": "f679018f1239108687f1bc71049f6f868c2464821eba97813bd8916ae977d843",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\test_person_trace_quality.py": "fe8d08350afca332206e26e8a3fc14c78d832b595f02451aa3ebed2a25c05ef9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-person-controlled-start-v1\\summary.json": "ba7aa02bc5f0de24ee7f5293aec0f53d7fdad75d19d8490c282550839ab63c44",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-person-controlled-start-v1\\8-1e-07.json": "022833eb2cc9a6c4325b779af65ab514b2c0458356184abfdf4a8513a538fa2a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-person-controlled-start-v1\\16-1e-07.json": "daabe9d206a8a3fc9d0995671f43b4f23d50d57da1eb656098e51be0b4c7f91c",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-person-controlled-start-v1\\16-1e-08.json": "2a46e2f88bac918a4068c74a11ffee978c70cbf10854c877027548f1004eb2bc"
+  },
+  "scope": "All saved root position/rates and segment rotation-coordinate/rates, not just vertical rise. No anatomical tolerance or hardware safety acceptance."
+}
