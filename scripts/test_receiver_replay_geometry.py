@@ -27,5 +27,14 @@ class Tests(unittest.TestCase):
             y=self.y.copy();y[0]=float('nan') if key=='nan' else .1
             with self.assertRaises(ValueError):geometry.frame(self.model,y,0.,'bad')
 
+    def test_free_delay_label_comes_from_recorded_modes(self):
+        self.assertEqual(geometry.brake_phase(dict(modes=[0,2])), 'Brake response delay; zero capacity')
+        for mode in (-1,0,1):
+            self.assertEqual(geometry.brake_phase(dict(modes=[0,mode])), 'Brake applying; motor still powered')
+
+    def test_unknown_brake_phase_is_not_guessed(self):
+        for row in ({},dict(modes=[0,3]),dict(modes=[False,2]),dict(modes=[0]),dict(modes=[1,2])):
+            with self.assertRaises(ValueError):geometry.brake_phase(row)
+
 
 if __name__=='__main__':unittest.main()

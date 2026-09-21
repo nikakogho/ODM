@@ -3,6 +3,13 @@ import numpy as np
 from scripts import carrier_material_port as carrier,articulated_body as body
 
 
+def brake_phase(row):
+    modes=row.get('modes')
+    if not isinstance(modes,(list,tuple)) or len(modes)!=2 or any(type(x) is not int for x in modes) or modes[0]!=0 or modes[1] not in (-1,0,1,2):
+        raise ValueError('Explicit recorded clutch/brake modes required')
+    return 'Brake response delay; zero capacity' if modes[1]==2 else 'Brake applying; motor still powered'
+
+
 def frame(model,state,time,phase):
     y=np.asarray(state,dtype=float);base=model.base;n=base.drive_size;p=base.person.size;m=base.drive.mechanical
     if y.shape!=(model.size,) or not np.all(np.isfinite(y)) or type(time) not in (int,float) or not np.isfinite(time) or time<0:raise ValueError('Complete finite recorded state and clock required')

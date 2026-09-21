@@ -46,3 +46,33 @@ inertia are later evidence, not prerequisites for a transparent sensitivity stud
 
 The exact follow-on IDs and frame/initialization requirements are recorded in
 [R30.g1-R30.g5](r30-input-initialization-contract.md).
+
+## R30.g1 implemented: pure consistency screen
+
+`scripts/mass_properties.py` now validates physical COM tensors, combines
+rotated/offset components with the parallel-axis theorem, and screens a
+declared axis-aligned envelope. It also checks individual second moments,
+which can reject cases that pass the weaker pair-sum inertia bounds. It
+preserves products of inertia instead of silently discarding them.
+
+Fifteen tests pass, including 100 seeded random point-cloud assemblies checked
+against an independent second-moment formula and grouping invariance, and 100
+random bounded clouds that must pass the necessary envelope bounds. Other
+tests cover uniform boxes, unequal masses, frame rotations/translations,
+reflection and nonphysical tensor refusal, wrong numeric types, degenerate
+point/line masses, and large finite tensor validation. Validation admits
+roundoff at a relative 1e-12 tensor tolerance; it does not repair geometry.
+
+`work/r30-equipment-envelope-v1/summary.json` independently reads the actual
+design and reproduces the failed illustrative envelope screen with unchanged
+sources. `audit_completed: true` means the calculation ran correctly;
+`necessary_bounds_pass: false` means this envelope is rejected. No simulated
+state, chosen hardware or measured field was altered.
+
+The first isolated-checkout receipt is `work/r30-mass-properties-tests-v1`
+(15 tests). The subsequent combined receipt is
+`work/r30-mass-properties-replay-tests-v1` (20 tests: 15 mass, 5 replay;
+zero failures/errors/skips and unchanged sources). Absolute source paths in
+these receipts identify the isolated checkout used during the concurrent
+frozen main-branch simulation. These are not full-system regression receipts.
+R30.g2-g5 and the parent R30 gate remain open.

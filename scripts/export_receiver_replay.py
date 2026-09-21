@@ -19,7 +19,7 @@ if __name__=='__main__':
     if any(not np.array_equal(x,y) for x,y in boundaries):raise ValueError('Exact continuous physical boundaries required')
     rows=[dict(time=0.,physical=origin['initial'],phase='Initial supported state')]
     for source,label in ((origin['samples'],'Powered rise / attempted stop'),(settling['samples'],'Powered settling'),(brake['samples'],'Brake applying; motor still powered'),(unload['steps'],'Powered motor unloading')):
-        rows += [dict(time=r['time'],physical=r['physical'],phase=label) for r in source]
+        rows += [dict(time=r['time'],physical=r['physical'],phase=geometry.brake_phase(r) if source is brake['samples'] else label) for r in source]
     labels=dict(guard='Disconnect guard; still powered',switch='Ideal isolation command',isolated_hold='Isolated brake-only hold')
     rows += [dict(time=r['time'],physical=r['physical'],phase=labels[r['phase']]) for r in hold['samples']]
     if any(b['time']<a['time']-1e-12 for a,b in zip(rows,rows[1:])):raise ValueError('Monotone original time required')
