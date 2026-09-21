@@ -18,6 +18,8 @@ The expanded regression ran 687 tests with unchanged sources: 686 passed and
 one hit an elapsed-time budget during a documented host sleep. The exact
 unchanged-source replay passes in 12.772 s. This is not labeled an
 uninterrupted full-suite pass; see the [regression receipt](r13-support-layout-regression.md).
+The subsequent frozen full run **passes all 717 tests** in 780.965 s, with
+zero failures/errors/skips. This new pass does not overwrite the older receipts.
 
 The [manufacturer brake audit](r31-brake-catalogue-audit.md) now rejects one
 previously plausible torque-only parts combination on carried mass. Catalogue
@@ -36,6 +38,13 @@ Both unloading files exactly reproduce the fresh-process reference. Its
 over 98 paired samples. Maximum cable-tension difference is 0.02513 N.
 The existing 203-frame replay shows the older zero-delay branch; the separate
 209-frame [delayed replay](r37-finite-receiver-replay.md) shows the new trace.
+
+The [equipment mass-property audit](r30-equipment-inertia-audit.md) now has
+tested component/COM/tensor calculations and necessary envelope screens.
+The assumed 40 kg tensor does not fit the illustrative compact envelope;
+that envelope is not a selected package. Geometry-consistent inputs and
+fresh initialization are tracked as [R30.g1-g5](r30-input-initialization-contract.md).
+No measured dimensions or real-hardware qualification have been inferred.
 
 ## Detailed history and limits
 

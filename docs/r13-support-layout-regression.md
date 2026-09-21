@@ -1,5 +1,19 @@
 # Expanded support-layout regression
 
+## Latest complete pass: delayed transfer and geometry checks
+
+`work/r13-delayed-geometry-full-regression-v1` passes **717 tests**, zero
+failures, errors, skips, expected failures or unexpected successes. Source
+hashes and the source set stayed unchanged. Elapsed time: 780.965 s on Python
+3.14.6 with one-thread BLAS settings. The earlier timeout and source-drift
+receipts below remain unchanged; this is a new complete pass, not a relabel.
+
+This run includes the delayed-brake chain support and initial mass-property/
+replay checks at commit `48d0481`. The later component-layout parser and fresh
+initial-state work were developed in an isolated checkout and are **not**
+included in this 717-test receipt. Their focused regression is separate.
+The full R13 integration seal remains open at the documented physical scope.
+
 `work/r13-support-layout-regression-v1` ran 665 tests with unchanged sources:
 zero assertion failures, **one error**, no skips. It is **not a passing suite**.
 Elapsed time was 2041.34 s. The preceding 643-test suite remains a separate
