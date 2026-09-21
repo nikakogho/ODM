@@ -3,6 +3,25 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+## Read this first: what is and is not joined
+
+- The longer lift/stop/brake/isolation replay uses the older provisional
+  equipment inertia and its supported-reference initialization.
+- The editable tilted-input branch has a smaller assumed equipment inertia
+  and verified 16/32-cell motion for **50 ms**, not the longer mission.
+- The caliper/gearbox mass screen is a separate necessary-condition calculation.
+  Its candidate masses, discs, release system and uncertain wear/friction have
+  **not** been imported as a complete physical assembly into either trajectory.
+- None of these receipts establishes safe person suspension, arbitrary-wall
+  attachment, a complete dual-line mission, or calibrated hardware behavior.
+
+The next engineering integration is optional explicit equilibrium/controller
+initialization (R30.g4), then actual mass/harness sensitivity trajectories
+(R30.g5). Runtime work supports those campaigns; passing a local faster policy
+does not substitute for them. Launch/capture/failure, guide contact, dual-line
+and compound-fault joins remain computer work. The eventual measurement gate
+is real, but it is not the current stopping point.
+
 ## Newest bounded result: finite-receiver transfer and replay
 
 Latest extension: the explicit tilted-input 32-cell 50 ms trace and the
@@ -15,8 +34,10 @@ The parts grid reproduces its 576 case records byte-for-byte on the main
 checkout. The [R12 profile and opt-in stepping benchmark](r12-explicit-trace-runtime.md)
 now pass: exact reference replay plus three warm comparison pairs, median
 observed speed ratio 1.361 over one event-free 5 ms interval. The faster policy
-is not promoted to the production solver; whole-trace/startup/event gates
-remain. R40 remains open and computer work is not exhausted.
+also passes the 16-cell accumulated 50 ms/startup comparison at 1,897
+within-interval times, with an observed integration speed ratio of 1.416.
+It is not promoted to the production solver; finer-mesh and eventful/fault
+policy gates remain. R40 remains open and computer work is not exhausted.
 
 The actual 8/16-cell states now continue through brake application, motor
 unloading, a qualifying observation window and 20 ms of isolated holding.

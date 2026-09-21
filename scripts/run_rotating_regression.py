@@ -96,6 +96,7 @@ def sources():
     paths+=[Path('scripts/plot_explicit_receiver_trace.py'),Path('scripts/test_explicit_trace_plot.py')]
     paths+=list(Path('scripts').glob('*disc_caliper_screen*.py'))+list(Path('scripts').glob('*combined_caliper_capacity*.py'))
     paths+=list(Path('scripts').glob('*explicit_interval_observer*.py'))+[Path('scripts/run_explicit_policy_benchmark.py')]
+    paths+=list(Path('scripts').glob('*explicit_policy_trace*.py'))
     paths+=[Path('simulation/configs/pfs47-catalogue-screen.json')]
     paths += [Path('work/r30-initial-parameter-checks-v4')/name for name in ('tilted_equipment_compact-design.json','tilted_equipment_compact-initial.json')]
     paths+=[Path('work/r30-receiver-design-v1/design.json'),Path('work/r24-person-receiver-stop-v1/16-1e-08.json')]
@@ -205,6 +206,7 @@ names+=['scripts.test_explicit_receiver_trace']
 names+=['scripts.test_explicit_trace_plot']
 names+=['scripts.test_disc_caliper_screen','scripts.test_combined_caliper_capacity']
 names+=['scripts.test_explicit_interval_observer']
+names+=['scripts.test_explicit_policy_trace']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

@@ -95,3 +95,35 @@ Remaining before promotion: accumulated whole-trace error, startup transients,
 event localization/history, changed masses/harness/mesh, fault cases and
 whole-suite regression of any eventual production change. Current production
 policy and physical equations are unchanged. R12 is not closed.
+
+## R12.e3: accumulated 50 ms candidate continuation
+
+`run_explicit_policy_trace.py` advances both policies from the original fresh
+physical input. It selects initial modes using the unchanged phase selector;
+after that each policy owns and carries its own complete continuation state.
+The candidate is never reset to reference states at observation boundaries.
+Each 5 ms interval compares the union of accepted times, cable/kinematic
+dimensions, port torque and dense cable closure; corrected endpoint heat,
+interval energy, accepted-state closure and event history are also gated.
+The reference must exactly reproduce every original saved endpoint.
+
+The initial focused receipt `work/r12-explicit-policy-trace-tests-v1` passes
+six tests, including wrong clocks, events, policies, initial ledgers/modes,
+missing observations, failed parents and changed-model refusals. A successful
+trajectory would qualify only this assumed event-free 50 ms case; it would
+not qualify eventful brake/limiter switching, uncertain hardware or missions.
+
+The 16-cell run `work/r12-explicit-policy-trace-v1` passes all ten intervals,
+with exact reference replay at every endpoint and unchanged sources. Across
+1,897 within-interval comparison times (interval boundaries counted in each
+adjacent interval), maximum cable-tension error is 7.57e-6 N, port-torque error
+1.18e-7 N m, cable-velocity error 3.33e-9 m/s and corrected heat error 7.39e-13 J.
+Summed warm integration times are 83.269 s reference and 58.806 s candidate,
+an observed ratio of 1.416. Setup takes 37.197 s separately. This single
+trajectory timing is descriptive; the earlier three-pair benchmark remains
+the repetition evidence for its narrower interval.
+
+A subsequent admission-hardening test explicitly rejects NaN, infinite,
+boolean and string clocks. This changes only preflight checking, not the
+physical equations or the completed V1 trajectory. The finer mesh and
+eventful policies remain separate gates.
