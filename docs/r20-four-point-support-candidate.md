@@ -42,7 +42,7 @@ close R20, R21, R24 or R40.
 
 The candidate's final maximum speed is **2.113 mm/s**, compared with
 **1.874 mm/s** in the two-point baseline continuation. The late trace is shown
-in `work/r20-four-point-support-visual-v1/support-layout.png`. There is no
+in `work/r20-four-point-support-visual-v2/support-layout.png`. There is no
 demonstrated settling benefit, so this candidate is **not promoted as a fix**.
 This one-case comparison is not a general ranking of real harness layouts;
 it would require mesh/time checks and broader body/geometry cases to make one.

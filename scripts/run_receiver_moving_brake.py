@@ -8,6 +8,7 @@ from scripts import receiver_design_inputs as inputs,receiver_tracking_policy as
 from scripts import supported_carrier_person as fixture,carrier_person_backend as backend
 from scripts import person_event_continuation as hybrid,brake_capacity_profile as ramp
 from scripts import artifact_json,ale_port_checkpoint as checkpoint
+from scripts import rotating_locked_core as locked
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--design',type=Path,required=True);p.add_argument('--settling',type=Path,required=True);p.add_argument('--origin',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
@@ -25,7 +26,7 @@ if __name__=='__main__':
     slip=hybrid.interval.phase.evaluate(model,y,duty,(150.,0.),mechanical=model.base.drive.mechanical,base=evaluate,friction_heat_indices=(n-2,n-1),modes=(0,2))[1]['slip'][1]
     if abs(slip)<1e-8:p.error('Explicitly moving reel required')
     a.output.mkdir(parents=True);modules=(inputs,inputs.person_inputs,inputs.receiver,control,control.person,control.cached,control.cached.cache,control.person.drive_control,control.person.drive_control.tracking,fixture,fixture.initial_drive,backend,backend.inventory,backend.inventory.k,backend.person,backend.join,backend.join.legacy,backend.join.legacy.b,hybrid,hybrid.interval,hybrid.interval.phase,hybrid.interval.geometry,hybrid.interval.jacobian,hybrid.interval.quadrature,hybrid.sync,ramp)
-    files=[Path(__file__),a.design,a.settling,a.origin,*[Path(m.__file__) for m in modules]];sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
+    files=[Path(__file__),Path(locked.__file__),a.design,a.settling,a.origin,*[Path(m.__file__) for m in modules]];sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
     (a.output/'manifest.json').write_text(artifact_json.dumps(dict(sources=sources,runtime=checkpoint.runtime(),duration_s=.05,brake_rise_s=.05,capacity_Nm=150.,scope='Explicit still-moving finite-receiver branch. Motor controller remains powered. Assumed 50ms brake capacity ramp; no quiet-start, power-off transfer, actuator calibration or hardware safety claim.')))
     reference=evaluate(model,initial)[1]['accounted'];results=[];profile=ramp.Profile()
     try:
@@ -34,7 +35,17 @@ if __name__=='__main__':
             def observed(m,z,*args,**kwargs):
                 dy,row=evaluate(m,z,*args,**kwargs);peak[0]=max(peak[0],abs(row['current']));return dy,row
             for index in range(10):
-                state,report=hybrid.advance(model,state,.005,mechanical=model.base.drive.mechanical,base=observed,heat_indices=np.r_[np.arange(n-9,n),model.base.size-1,model.size-1],friction_heat_indices=(n-2,n-1),duty_policy=lambda t,z:control.command(policy,model,t,z)['duty'],capacity_policy=lambda t,z:profile.at(max(0.,t-start)),maximum_step=.0005,tolerance=tol,method='Radau')
+                if state.modes==(0,0):
+                    # This particular profile is monotone and state-independent.
+                    # Its start capacity is a conservative bound throughout the
+                    # interval; the core refuses any reaction above that bound.
+                    clock=state.time;caps=profile.at(max(0.,clock-start))
+                    final,report=locked.advance(model,state.physical,.005,mechanical=model.base.drive.mechanical,evaluate=observed,heat_indices=np.r_[np.arange(n-9,n),model.base.size-1,model.size-1],clutch=True,brake=True,caps=caps,duty_policy=lambda t,z:control.command(policy,model,clock+t,z)['duty'],maximum_step=.0005,tolerance=tol,method='Radau')
+                    state=replace(state,physical=tuple(final),time=clock+.005,numerical_defect=state.numerical_defect+report['numerical_defect'])
+                    report['route']='exact locked coordinates with conservative start capacity'
+                else:
+                    state,report=hybrid.advance(model,state,.005,mechanical=model.base.drive.mechanical,base=observed,heat_indices=np.r_[np.arange(n-9,n),model.base.size-1,model.size-1],friction_heat_indices=(n-2,n-1),duty_policy=lambda t,z:control.command(policy,model,t,z)['duty'],capacity_policy=lambda t,z:profile.at(max(0.,t-start)),maximum_step=.0005,tolerance=tol,method='Radau')
+                    report['route']='event localization'
                 physical=np.array(state.physical);energy=evaluate(model,physical)[1]['accounted']+state.numerical_defect-state.projection_work-reference
                 row=dict(time=state.time,physical=state.physical,modes=state.modes,original_energy_error=energy,person_speed=float(np.linalg.norm(physical[n+b:n+b+3])),equipment_speed=float(np.linalg.norm(physical[9:12])),payout_speed=abs(float(physical[15])),report=report)
                 rows.append(row);print(dict(tolerance=tol,time=state.time,modes=state.modes,person_speed=row['person_speed'],events=len(state.events)),flush=True)
@@ -45,4 +56,4 @@ if __name__=='__main__':
         summary=dict(probe_passed=all(checks.values()),checks=checks,temporal_full_state=temporal,qualified=False,scope='Same 8-cell parent and two integration tolerances; not spatial refinement, motor unloading, isolated holding or cessation of all body motion.')
         (a.output/'summary.json').write_text(artifact_json.dumps(summary));print(summary)
     except Exception as exc:
-        (a.output/'failure.json').write_text(artifact_json.dumps(dict(error=repr(exc),completed_cases=len(results))));raise
+        (a.output/'failure.json').write_text(artifact_json.dumps(dict(error=repr(exc),completed_cases=len(results),last_completed_state=asdict(state),completed_steps=rows)));raise

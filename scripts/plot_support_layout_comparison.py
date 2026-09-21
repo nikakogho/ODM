@@ -24,7 +24,7 @@ if __name__=='__main__':
     ax.axhline(1,color='black',ls=':',label='Sampled quietness threshold');ax.axvspan(1.4,1.5,color='.8',alpha=.3,label='Declared final 100 ms')
     ax.set(xlabel='Global time (s)',ylabel='Largest of four speeds (mm/s)',title='Person, equipment, receiver terminal and reel all included');ax.grid(alpha=.2);ax.legend(ncol=2,fontsize=9)
     fig.suptitle('Harness attachment layout test: same total vertical stiffness and damping')
-    fig.get_layout_engine().set(rect=(0,.07,1,.94))
+    fig.get_layout_engine().set(rect=(0,.07,1,.89))
     fig.text(.02,.015,'Top views show model attachment points, not a wearable harness design. Bottom: saved 8-cell simulation states.\nOnly layout changes; connectors remain idealized and massless. One-case comparison is not physical qualification.',fontsize=9)
     target=a.output/'support-layout.png';fig.savefig(target,dpi=150)
     (a.output/'receipt.json').write_text(json.dumps(dict(sources={str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in [Path(__file__),*files]},output=str(target.resolve())),indent=2));print(target.resolve())

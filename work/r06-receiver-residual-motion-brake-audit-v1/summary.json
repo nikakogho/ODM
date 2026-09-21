@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checks": {
+    "parent_probe_passed": true,
+    "reel_locked": true,
+    "original_energy": true,
+    "finite_capacity": true,
+    "tests": true,
+    "sources_unchanged": true
+  },
+  "cases": [
+    {
+      "reel_locked": true,
+      "person_speed_m_s": 0.001032225577672932,
+      "equipment_speed_m_s": 0.0018265241625932095,
+      "whole_body_quiet": false,
+      "scope": "Reel locking is distinct from whole-body quietness; no unloading or power-off hold is inferred.",
+      "tolerance": 1e-07,
+      "original_energy_error_J": -1.0477378964424133e-09,
+      "clutch_reaction_Nm": 109.52188021881535,
+      "brake_reaction_Nm": 0.03201990037787539
+    },
+    {
+      "reel_locked": true,
+      "person_speed_m_s": 0.001032225577674149,
+      "equipment_speed_m_s": 0.0018265241661117567,
+      "whole_body_quiet": false,
+      "scope": "Reel locking is distinct from whole-body quietness; no unloading or power-off hold is inferred.",
+      "tolerance": 1e-08,
+      "original_energy_error_J": -1.1641532182693481e-10,
+      "clutch_reaction_Nm": 109.52188021881534,
+      "brake_reaction_Nm": 0.03201979239447894
+    }
+  ],
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\audit_receiver_brake.py": "c14cadaaf11c4163d302a65a79a2ef9eaf7b648d25b29545991c074bc64fb122",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\receiver_brake_trace.py": "6b04e713036d750709cd7404be21b9086f8544638c11bccee97393d9c98ba6fc",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r30-receiver-design-v1\\design.json": "26c53249f4b0e31e7676c351865cee25be68184123659a0d6b73e9507db1ac8d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-receiver-settling-probe-v1\\summary.json": "954e4dede619d76e0bcdae6ecadf37ac8b57d946d05b68d249a3c3521fd94751",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r24-person-receiver-stop-v1\\8-1e-07.json": "937784b86a644cc615a692d9d67e307c3978ff87bf86fb1df8edeb59c72b8286",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r06-receiver-residual-motion-brake-v2\\1e-07.json": "c6a3a49bc77db14a429146670ad34da6d21dc4f56fa54df7b07bd3df56c62c30",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r06-receiver-residual-motion-brake-v2\\1e-08.json": "e4fa769c5a79e39fd918146e427e6683babde997f251c12b018e836d215fc917",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r06-receiver-residual-motion-brake-v2\\manifest.json": "b6695a583e04114eaa3e1e55acec1c787b933164b03c72624129fc1deaa8914c",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\r06-receiver-residual-motion-brake-v2\\summary.json": "fab0de145f63e3589604d33b84b163d5d6606eac506440e683c49fa5ee67ae9c",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\test_receiver_lock_route.py": "6fc1e9f50c9a039e337665c312c55c2033dd0b66a90fd614acabbf52904a4e45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\test_receiver_brake_trace.py": "eb90c0666a58efb66f5d066ff039c2c28e8fb5f001c25f575b9afd6a1b77e5e6"
+  },
+  "tests_run": 4,
+  "qualified": false,
+  "scope": "Independent saved-state structural checks and direct endpoint recomputation, not an independent physical model or complete spatial refinement."
+}
