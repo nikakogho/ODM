@@ -18,24 +18,44 @@ class State:
     events:tuple=()
 
 
-def advance(model,state,duration,*,mechanical,base,heat_indices,friction_heat_indices,duty_policy,capacity_policy,
-            connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853'):
+def validate_state(state):
     if not isinstance(state,State) or not isinstance(state.physical,tuple) or not isinstance(state.events,tuple) or any(type(x) not in (int,float) or not np.isfinite(x) for x in (state.time,state.numerical_defect,state.projection_work)) or state.time<0:
         raise ValueError('Complete finite continuation state')
-    if type(duration) not in (int,float) or not np.isfinite(duration) or not 0<duration<=.05 or not callable(duty_policy) or not callable(capacity_policy):
-        raise ValueError('Bounded interval and pure absolute-time command functions')
     def valid_modes(modes):return isinstance(modes,tuple) and len(modes)==2 and all(type(x) is int and x in (-1,0,1,2) for x in modes)
     if state.modes is not None and not valid_modes(state.modes):raise ValueError('Explicit valid current modes')
-    previous=-1.
+    previous=-1.;previous_mode=None
     for record in state.events:
-        if not isinstance(record,dict) or set(record)!={'time','kind','ports','before','after','projection_work','capacities'} or record['kind'] not in ('zero_slip','capacity') or not valid_modes(record['before']) or not valid_modes(record['after']):
+        if not isinstance(record,dict) or set(record)!={'time','kind','ports','before','after','projection_work','capacities'} or record['kind'] not in ('zero_slip','capacity','command') or not valid_modes(record['before']) or not valid_modes(record['after']):
             raise ValueError('Complete typed event history')
         if any(type(record[k]) not in (int,float) or not np.isfinite(record[k]) for k in ('time','projection_work')) or not 0<=record['time']<=state.time or record['time']<previous:
             raise ValueError('Finite ordered event clock and numerical work')
-        if not isinstance(record['ports'],tuple) or not record['ports'] or len(set(record['ports']))!=len(record['ports']) or any(type(x) is not int or x not in (0,1) for x in record['ports']):raise ValueError('Valid event ports')
+        if not isinstance(record['ports'],tuple) or (not record['ports'] and record['kind']!='command') or len(set(record['ports']))!=len(record['ports']) or any(type(x) is not int or x not in (0,1) for x in record['ports']):raise ValueError('Valid event ports')
+        if record['kind']=='command' and (record['ports'] or record['projection_work']!=0.):raise ValueError('Command boundaries do not project physical state')
+        if previous_mode is not None and record['before']!=previous_mode:raise ValueError('Continuous retained mode history')
         if not isinstance(record['capacities'],tuple) or len(record['capacities'])!=2 or any(type(x) not in (int,float) or not np.isfinite(x) or x<0 for x in record['capacities']):raise ValueError('Finite event capacities')
-        previous=record['time']
+        previous=record['time'];previous_mode=record['after']
     if state.events and state.events[-1]['after']!=state.modes:raise ValueError('Current mode must match last event')
+
+
+def command_boundary(model,state,*,mechanical,base,duty,caps,connected=True,isolated=False,dump=False):
+    """Explicit boundary reselection; does not project or reset physical state.
+
+    Caller must separately retain the command/topology policy and authorize the
+    switch through its supervisor. This is not a disconnect safety guard.
+    """
+    validate_state(state)
+    if state.modes is None:raise ValueError('Known previous mode required at command boundary')
+    chosen=interval.phase.select(model,state.physical,duty,caps,mechanical=mechanical,base=base,connected=connected,isolated=isolated,dump=dump)
+    record=dict(time=state.time,kind='command',ports=(),before=state.modes,after=chosen,projection_work=0.,capacities=tuple(caps))
+    result=replace(state,modes=chosen,events=(*state.events,record));validate_state(result)
+    return result
+
+
+def advance(model,state,duration,*,mechanical,base,heat_indices,friction_heat_indices,duty_policy,capacity_policy,
+            connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853'):
+    validate_state(state)
+    if type(duration) not in (int,float) or not np.isfinite(duration) or not 0<duration<=.05 or not callable(duty_policy) or not callable(capacity_policy):
+        raise ValueError('Bounded interval and pure absolute-time command functions')
     switches=dict(connected=connected,isolated=isolated,dump=dump)
     def controls(t,y):return duty_policy(float(t),np.array(y,copy=True)),capacity_policy(float(t),np.array(y,copy=True))
     def accounted(s):return base(model,s.physical,**switches)[1]['accounted']+s.numerical_defect-s.projection_work

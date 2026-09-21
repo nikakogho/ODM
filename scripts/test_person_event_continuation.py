@@ -6,6 +6,25 @@ from scripts.test_carrier_person_join import model
 
 
 class PersonContinuationTests(unittest.TestCase):
+    def test_explicit_command_reselection_preserves_state_and_ledgers(self):
+        m=model();y=person.initial(m,drive_state=person.current.initial(m.drive,speed=0.))
+        s=h.State(tuple(y),modes=(0,0),numerical_defect=.001)
+        released=h.command_boundary(m,s,mechanical=m.drive.mechanical,base=person.evaluate,duty=0.,caps=(0.,5.))
+        self.assertEqual(released.modes,(2,0));self.assertEqual(released.physical,s.physical)
+        self.assertEqual(released.time,s.time);self.assertEqual(released.numerical_defect,s.numerical_defect)
+        self.assertEqual(released.projection_work,s.projection_work);self.assertEqual(released.events[-1]['kind'],'command')
+        end,_=h.advance(m,released,.00001,mechanical=m.drive.mechanical,base=person.evaluate,heat_indices=np.r_[np.arange(m.drive_size-9,m.drive_size),m.size-1],friction_heat_indices=(m.drive_size-2,m.drive_size-1),duty_policy=lambda t,y:0.,capacity_policy=lambda t,y:(0.,5.))
+        self.assertEqual(end.modes,(2,0));self.assertEqual(end.events,released.events)
+
+    def test_command_boundary_does_not_lock_real_slip_or_accept_broken_history(self):
+        m=model();y=person.initial(m);y[15]=.001;s=h.State(tuple(y),modes=(2,2))
+        applied=h.command_boundary(m,s,mechanical=m.drive.mechanical,base=person.evaluate,duty=0.,caps=(0.,5.))
+        self.assertEqual(applied.modes,(2,1));self.assertEqual(applied.physical,s.physical)
+        bad=replace(applied,events=(*applied.events,{**applied.events[-1],'before':(0,0)}))
+        with self.assertRaises(ValueError):h.validate_state(bad)
+        bad=replace(applied,events=({**applied.events[0],'projection_work':1.},))
+        with self.assertRaises(ValueError):h.validate_state(bad)
+
     def test_finite_ramp_preserves_absolute_clock_across_chunks(self):
         from scripts.brake_capacity_profile import Profile
         m=model();y=person.initial(m);y[15]=.001

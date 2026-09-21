@@ -156,3 +156,28 @@ capacity, while mesh torque is below 0.001 N m. This is a recomputation using
 the same physical equations, not an independent physical model. The inspected
 `work/r06-person-transfer-visual-v1/load-transfer.png` shows this load transfer,
 current unloading and residual person speed separately.
+
+### Explicit switching boundary and sampled guard
+
+The continuation now has a separate `command_boundary` operation. It chooses
+the new friction mode while preserving the entire physical state, clock and
+energy ledgers exactly; command records cannot claim projection work. Ordered
+event history must form a continuous mode chain. The operation does **not**
+itself authorize disconnecting a load: its caller owns the supervisor and
+command/topology provenance. No persistent restart certificate is implied.
+
+Seventeen focused tests pass after this extension (54.312 s), including the
+existing missing/stale/repeated/uncertain observation guard tests, ramp split
+parity and explicit command switching. A new unit test initially constructed
+a supposedly stationary state using a fixture whose default payout was
+0.1 m/s. The selector correctly returned a slipping brake. The test fixture
+was corrected to zero initial speed; a separate test explicitly verifies that
+real moving slip is not erased by a command boundary.
+
+The prospective actual-plant switching campaigns use 1 ms observations over
+12 ms, the existing 10 ms quiet guard, and a separate 1 mm/s person/carrier
+translation check. Nominal eligible switching opens the ideal clutch and
+isolates the battery/ESC with the existing snubber path, followed by a 20 ms
+hold. Missing observations must refuse switching and leave both friction
+ports engaged. These are ideal scheduled switch tests, not a realistic clutch
+release-time, relay contact, brake fault or endurance qualification.
