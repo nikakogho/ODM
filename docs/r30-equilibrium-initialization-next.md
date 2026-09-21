@@ -11,7 +11,7 @@ still. The 50 ms tilted-input witness is deliberately not in equilibrium.
 derivatives, current/bus derivatives, closure and locked-port slip into
 explicitly dimensioned targets. These are declared development diagnostics,
 not certified safety or control-performance tolerances. The helper summarizes
-an supplied RHS; `run_stationary_receiver_audit.py` first validates fresh input
+a supplied RHS; `run_stationary_receiver_audit.py` first validates fresh input
 geometry/domains and then obtains that RHS from the actual coupled model.
 
 `work/r30-stationary-residual-tests-v1` passes five tests, including derivative
@@ -36,6 +36,8 @@ They illustrate why zeroing every ODE derivative is the wrong hold criterion.
 The boundary-cell residual must be understood before requesting an exact
 stationary solve. Existing transient/replay comparisons remain transient
 evidence; they are not retroactively declared equilibrium qualification.
+The [independent boundary diagnosis](r30-hydrostatic-boundary-diagnosis.md)
+now reproduces and explains the residual across five mesh sizes and two fluxes.
 
 ## Exact substeps
 

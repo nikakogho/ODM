@@ -22,6 +22,16 @@ does not substitute for them. Launch/capture/failure, guide contact, dual-line
 and compound-fault joins remain computer work. The eventual measurement gate
 is real, but it is not the current stopping point.
 
+R30.g4.a now audits the complete stationary residual. Neither the nominal
+reference nor the deliberately tilted input meets all stationary targets.
+The nominal reference has a [diagnosed hydrostatic boundary residual](r30-hydrostatic-boundary-diagnosis.md):
+first/last cable cells accelerate at approximately half gravity because the
+current endpoint rule uses cell-center tension. Eight focused tests and ten
+mesh/flux diagnostic cases verify the explanation. This is not person
+acceleration and does not invalidate transient comparisons; it prevents an
+exact-equilibrium claim. Gravity-balanced reconstruction is the next numerical
+correction gate before the bounded initialization solve.
+
 ## Newest bounded result: finite-receiver transfer and replay
 
 Latest extension: the explicit tilted-input 32-cell 50 ms trace and the
