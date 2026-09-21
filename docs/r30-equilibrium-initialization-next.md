@@ -1,9 +1,41 @@
 # R30.g4: next equilibrium/initialization work
 
-This is the next engineering integration contract, not a completed solve.
+This is the engineering integration contract, not a completed solve.
 The current explicit-input path preserves data and exposes acceleration; it
 does not promise that arbitrary supplied poses and harness lengths can hold
 still. The 50 ms tilted-input witness is deliberately not in equilibrium.
+
+## R30.g4.a completed: dimensioned residual audit
+
+`stationary_receiver_residuals.py` separates rates, accelerations, cable-field
+derivatives, current/bus derivatives, closure and locked-port slip into
+explicitly dimensioned targets. These are declared development diagnostics,
+not certified safety or control-performance tolerances. The helper summarizes
+an supplied RHS; `run_stationary_receiver_audit.py` first validates fresh input
+geometry/domains and then obtains that RHS from the actual coupled model.
+
+`work/r30-stationary-residual-tests-v1` passes five tests, including derivative
+partition oracles, moving-but-unaccelerated rejection, capacity/closure/slip,
+negative physical heat, invalid data and nonzero heat/chemical drain. The
+controlled partition fixtures are not physical equilibrium demonstrations.
+
+The source-frozen actual-model audit `work/r30-stationary-residual-audit-v1`
+completes on two unchanged inputs, but **neither meets all hold targets**:
+
+| Input | Equipment translation acceleration maximum | Cable acceleration maximum | Other failed targets |
+|---|---:|---:|---|
+| Original reference | 0.00011394 m/s2 | 4.90500004 m/s2 | Cable-gradient derivative, 0.00037994 per s |
+| Tilted compact-inertia input | 0.00091732 m/s2 | 4.90500004 m/s2 | Equipment/person rotation, payout/rotor acceleration, person translation, cable-gradient derivative |
+
+The nominal reference's current derivative is zero and its bus derivative is
+about 3.38e-12 V/s, but its modeled motor, ESC and battery heat rates are
+618.746, 41.250 and 18.409 W, and chemical OCV rate is -0.0070353 V/s.
+These are provisional circuit-model outputs, not measured heat or cell data.
+They illustrate why zeroing every ODE derivative is the wrong hold criterion.
+
+The boundary-cell residual must be understood before requesting an exact
+stationary solve. Existing transient/replay comparisons remain transient
+evidence; they are not retroactively declared equilibrium qualification.
 
 ## Exact substeps
 
