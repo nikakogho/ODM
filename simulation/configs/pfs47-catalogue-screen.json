@@ -1,0 +1,24 @@
+{
+  "schema": "disc-caliper-catalogue-v1",
+  "name": "PFS47 published nominal wear table; simulation screening only",
+  "units": "SI",
+  "specification": {
+    "braking_radius_offset_m": 0.022098,
+    "reference_friction": 0.45,
+    "mass_kg": 2.49,
+    "total_pad_wear_m": [0, 0.001524, 0.003048, 0.004572, 0.006096, 0.00762, 0.009144],
+    "tangential_force_N": [2068.4230510961325, 1721.4617651058135, 1374.5004791154945, 1027.5391931251756, 680.5779071348565, 333.6166211445375, 0]
+  },
+  "sources": [
+    {
+      "url": "https://cdn.wcbranham.com/files/PFS47_Series_DimPrint021709.pdf",
+      "sha256": "aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba",
+      "description": "2009 manufacturer drawing, visually checked 2026-09-21. Total pad wear in inches converted with 0.0254 m/in. Tangential lbf converted with 4.4482216152605 N/lbf. Radius offset 0.870 in. Nominal friction 0.45."
+    },
+    {
+      "url": "https://info.wcbranham.com/hubfs/Advanced_Content/PFSBrakesBrochure_99909PFS_FA_Web.pdf",
+      "sha256": "a41aa802435495f45990ecf521e19d3deb48e451a59ab7c354cdc1115173b4fb",
+      "description": "Manufacturer brochure printed page 7, visually checked 2026-09-21. Published rounded caliper-only mass 2.49 kg. Intermittent emergency stopping/holding; cyclic use requires separate qualification."
+    }
+  ]
+}
