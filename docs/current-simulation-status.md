@@ -55,7 +55,12 @@ See [person tracking](r24-person-tracking.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
-The latest receiver/control regression passes **643 tests**, no failures,
+The expanded support-layout regression ran **665 tests** with one runtime
+budget error in a historical clutch-reversal test, no assertion failures and
+unchanged sources. It is not a pass; isolated replay is pending. See
+[regression diagnosis](r13-support-layout-regression.md).
+
+The latest passing receiver/control regression has **643 tests**, no failures,
 errors or skips, in 1006.08 seconds with unchanged sources
 (`work/r13-receiver-control-regression-v1`). It adds receiver inputs/control,
 saved-state motion checks and the continuous ideal-anchor lifecycle audit.

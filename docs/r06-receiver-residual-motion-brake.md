@@ -33,6 +33,10 @@ two integration tolerances. Maximum full-state temporal difference is
 2.00e-9. The independent endpoint audit passes six checks and four tests,
 recomputing energy within 1.05e-9 J of the original reference.
 
+The V2 audit additionally rejects nonfinite clocks and event-work fields;
+ordinary comparisons with NaN must not silently pass. It reruns the same four
+tests with those negative cases included and retains the same physical result.
+
 ## What the result actually means
 
 The reel is locked, but the person still moves at 1.032 mm/s and equipment
