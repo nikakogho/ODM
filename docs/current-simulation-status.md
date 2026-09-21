@@ -54,8 +54,11 @@ probes pass ten checks, including an independent mass/acceleration balance.
 These later additions are not included in the earlier 717-test full receipt.
 The explicit-input path now passes a [2 ms tilted transient](r30-explicit-short-trajectory.md)
 and a [separate-process saved-state restart](r30-explicit-restart.md), with
-exact same-schedule full-state equality. General equilibrium/control, longer
-motion and spatial refinement of this changed-input case remain open.
+exact same-schedule full-state equality. Its extension to 5 ms passes temporal
+and split checks on both 16 and 32 cells, and a separate
+[15-check endpoint spatial audit](r30-explicit-mesh-refinement.md).
+General equilibrium/control, longer motion and full-trace spatial refinement
+of this changed-input case remain open.
 
 ## Detailed history and limits
 

@@ -35,3 +35,26 @@ Input equivalence is preparation, not a passing spatial motion comparison.
 The next witness compares explicit tilted-input 16/32-cell trajectories at
 5 ms, with temporal and split checks on each mesh. Endpoint agreement alone
 will not establish full-trajectory convergence or asymptotic order.
+
+## Completed 5 ms endpoint witness
+
+`work/r30-explicit-tilted-32-5ms-v1` passes all 21 temporal/split checks in
+90.575 s. Maximum temporal tension difference is 2.45e-7 N and maximum
+per-chunk energy residual magnitude is 4.66e-10 J. Its wall time is a receipt,
+not a controlled speed comparison against the 16-cell run.
+
+`work/r30-explicit-tilted-spatial-v1` passes all **15 endpoint checks**.
+The comparison verifies identical non-cable initial values, the same affine
+cable field, model equality except mesh count, identical held commands and
+horizon, and 475 unchanged shared implementation files. The distinct meshes
+also have independently passing temporal/split receipts.
+
+At 5 ms, maximum differences are position 5.33e-10 m, translational rate
+1.20e-6 m/s, cable material velocity 1.19e-5 m/s and cable tension 0.00551 N.
+These are within the pre-existing dimensional limits, not tuned thresholds.
+`work/r30-explicit-mesh-comparison-tests-v1` passes 15 focused tests in
+7.637 s, including changed receiver, person and cable-field refusal tests.
+
+Next is longer, sampled explicit-input motion: the endpoint witness does not
+check every intermediate state. General equilibrium/control adaptation and
+the real component/harness constraints remain open.
