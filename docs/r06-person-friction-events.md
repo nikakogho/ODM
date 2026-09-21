@@ -44,3 +44,38 @@ applied as an ideal step. Finite actuator response, subsequent load transfer,
 brake-only holding and the actual saved moving-person trajectory remain to be
 joined. The result validates event localization and heat ownership under this
 precisely limited perturbation, not realistic stopping performance.
+
+## Continuous events and finite capacity (21 September 2026)
+
+`person_event_continuation.py` now continues the same appended-person state
+through a friction event and into the next mode. Physical heat, signed cable
+defect and roundoff-only projection work are separate ledgers. The existing
+full-mass-matrix event synchronizer is used; real slip is not projected away.
+Pure command/capacity callbacks receive absolute simulation time and copied
+state. The first-event solver also supports a time-varying capacity callback.
+
+The focused suite passed **14 tests in 61.502 s**: old-layout exact event and
+derivative parity, second-solver/half-step person arrest, body/drive heat
+ownership, invalid inputs, constant callback parity, event-to-hold continuity,
+and a finite-ramp whole-interval versus split-interval comparison. These tests
+include soft fixtures and are not a supported-person braking qualification.
+
+`brake_capacity_profile.Profile` is an explicitly assumed delayed linear
+capacity envelope. Its default 150 N m over 50 ms is **not measured actuator
+performance**, coil dynamics, or a qualified purchasable brake. It reproduces
+the earlier Stage 4 envelope without claiming additional hardware evidence.
+The new `run_person_brake_ramp.py` campaign continues actual saved, verified
+moving-person states for the first 5 ms of that ramp, retaining the powered
+position controller. It requires fresh output and records source/input hashes,
+8/16-cell comparison, tolerance refinement, energy and heat checks.
+
+Limitations remain explicit:
+
+- No persistent, source-bound hybrid checkpoint schema yet.
+- No automatic free-port activation across a delayed command discontinuity.
+  The present ramp starts at the interval boundary with an explicitly known
+  reel-slip sign; delayed activation requires a scheduled split/mode update.
+- No claim of completed motor-unloading, brake-only hold, electromagnetic
+  response, finite receiver strength, tissue safety or full lifecycle coverage.
+- Any unresolved zero-time event, unchanged event mode or event-budget overflow
+  fails instead of silently skipping time.

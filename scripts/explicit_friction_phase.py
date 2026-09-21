@@ -9,6 +9,15 @@ from scripts import ale_port_phase as reference
 Transition=reference.Transition
 
 
+def select(model,y,duty,caps,*,mechanical,base,known_zero=(),exclude=(),**switches):
+    if len(caps)!=2 or any(type(x) not in (int,float) or not np.isfinite(x) or x<0 for x in caps):raise ValueError('Two finite nonnegative port capacities')
+    dy,_=base(model,y,duty,caps=(0.,0.),**switches);q=np.asarray(y[:9]);v=np.asarray(y[9:18]);c=mechanical.carrier
+    current=reference.current;radius=current.cable.carrier.geometry(c,q[6])[0];alpha=c.diameter**2/(4*c.width*c.packing)
+    incidence=np.zeros((9,2));incidence[6]=[-1/radius,1/radius];incidence[8,0]=1.
+    target=-alpha/(2*radius**3)*v[6]**2*np.array([-1.,1.])
+    return current.reduced_coulomb.choose(current.cable.carrier.mass(c,q),incidence,v,dy[9:18],target,np.array(caps),known_zero=known_zero,exclude=exclude)['modes']
+
+
 def evaluate(model,y,duty=0.,caps=(0.,0.),*,mechanical,base,friction_heat_indices,modes,probe=False,connected=True,isolated=False,dump=False,gradient_parts=None):
     if not isinstance(modes,tuple) or len(modes)!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in modes) or type(probe) is not bool:
         raise ValueError('Explicit fixed modes and boolean probe')
