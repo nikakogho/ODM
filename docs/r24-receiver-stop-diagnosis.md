@@ -8,6 +8,13 @@ energy, current, clutch capacity, closure and ten unit tests. The independent
 physical-state audit also correctly fails stopping in all three cases.
 Reaching the position target is not a substitute for stopping.
 
+The 0.7 s horizon and 1 mm/s quietness limit are development checks, not
+user-specified product requirements or a physiological safety threshold.
+Failure does not by itself make the architecture unbuildable. A separate
+finite-brake application while residual motion exists is a legitimate future
+simulation branch, but must be named and assessed as dynamic transfer, not
+passed off as transfer from an already stopped system.
+
 ## What is being checked
 
 1. Finish the original three-case, same-geometry 0.7 s campaign. Preserve any
