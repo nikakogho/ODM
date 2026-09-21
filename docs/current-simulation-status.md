@@ -52,7 +52,10 @@ supplied geometry, pose, current and heat without rebuilding the old fixture.
 The later 44-test focused receipt passes; seven instantaneous parameter/pose
 probes pass ten checks, including an independent mass/acceleration balance.
 These later additions are not included in the earlier 717-test full receipt.
-General equilibrium/control and time-continuation integration remain open.
+The explicit-input path now passes a [2 ms tilted transient](r30-explicit-short-trajectory.md)
+and a [separate-process saved-state restart](r30-explicit-restart.md), with
+exact same-schedule full-state equality. General equilibrium/control, longer
+motion and spatial refinement of this changed-input case remain open.
 
 ## Detailed history and limits
 

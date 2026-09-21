@@ -59,6 +59,7 @@ long-duration motion, spatial refinement, launch/capture, layout suitability,
 real component inertias or human safety. The original supported stop and its
 old fixture-dependent continuation paths are not silently replaced.
 
-Next: source-bound serialized restart of this explicit-state path, longer and
-mesh-refined motion, then initialization/control for changed designs. R30.g4,
+The [source-bound serialized restart](r30-explicit-restart.md) now passes its
+separate-process witness. Next: longer and mesh-refined motion, then
+initialization/control for changed designs. R30.g4,
 R30.g5 and the full R13/R30 gates remain open.
