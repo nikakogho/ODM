@@ -19,3 +19,30 @@ without competing campaigns, preserving physics, tolerances and both budgets.
 If it passes, rerun the full source-frozen suite in isolation. If it does not,
 profile and repair the actual problem. Do not increase budgets or skip this
 test merely to obtain a green summary.
+
+## Isolated replay
+
+`work/r13-clutch-reversal-isolated-v1` replays precisely that test against
+the original source hashes: **PASS**, one test, 43.265 s, no skips, unchanged
+sources. No competing physics campaign was running. This supports contention
+as an explanation but is not proof of causation or a full-suite pass.
+
+The next isolated full run adds the four already passing receiver brake/route
+tests, for 669 tests. Its result must be recorded separately; the failed
+665-test artifact remains unchanged.
+
+## Full isolated run: tests pass, source-set receipt does not
+
+`work/r13-receiver-brake-isolated-regression-v1`: **669 tests**, zero failures,
+errors or skips, 1104.487 s. The previously timing-out case passes within this
+full run. No other physics campaign ran concurrently. This further supports,
+but does not prove, the resource-contention explanation.
+
+The run's overall `passed` field is nevertheless **false**: the broad source
+discovery included a newly added postprocessing script,
+`scripts/plot_finite_load_transfer.py`. It was created while the tests ran.
+`work/r13-receiver-brake-source-delta-v1` reuses the unchanged discovery function
+and confirms exactly one added file, **zero changed original files and zero
+removed files**. This is not a physics regression, but neither is it a clean
+frozen-source-set receipt. The original failed receipt remains untouched.
+The next final regression must start after all supporting scripts are present.
