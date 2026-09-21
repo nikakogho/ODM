@@ -31,7 +31,15 @@ See [person tracking](r24-person-tracking.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
-The latest supported-person regression passes **592 tests**, no failures,
+The latest person/events regression passes **623 tests**, no failures, errors
+or skips, in 733.29 seconds with unchanged sources
+(`work/r13-person-events-regression-v1`). It adds accepted-state closure,
+person tracking/trace/input tests, coefficient-cache parity and the explicit
+friction/event/capacity-ramp continuation tests. The later rotor-unloading
+adapter's two tests are separate, not included in this count. This regression
+does not close the parent integration or human-safety gates.
+
+The preceding supported-person regression passes **592 tests**, no failures,
 errors or skips, in 1175.19 seconds with unchanged sources
 (`work/r13-supported-person-regression-v1`). This includes the compiled
 person/strap backend and shared exact-lock core, but predates the separate
