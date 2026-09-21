@@ -96,3 +96,16 @@ V1 is retained as a runner-construction failure: it attempted to deserialize
 a nonexistent policy class before any continuation case ran. V2 rebuilds the
 existing policy from the unchanged initial fixture and checks its serialized
 parameters against the parent before using the saved moving state.
+
+The next application campaign extends to the entire 50 ms ramp in 5 ms
+continuous chunks. Unlike V2's local energy difference alone, it imports the
+parent's accumulated numerical defect and checks against the original pre-lift
+energy reference as well. Actual-current monitoring and every saved temporal
+comparison are included. These are prospective requirements, not a passed run.
+
+`rotor_unload_adapter.py` reuses the existing motor-unloading controller with
+the actual rotating drivetrain's relative shaft coordinates/current/bus. It
+does not substitute the reduced reference plant for the real joined plant.
+Two unit tests pass: exact reference-command parity over five times without
+state mutation, and correct layout/relative-coordinate handling with malformed
+input rejection. It has not yet qualified unloading the supported person.
