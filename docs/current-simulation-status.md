@@ -36,8 +36,11 @@ perturbation screen. It replaces the ideal anchor with three explicit spring/
 damper axes and has strict editable/provenance-bearing inputs. Its first
 8/16 comparison slightly changed support geometry through the preload builder;
 a stricter same-geometry 8/16/32 follow-up now passes: the terminal-speed
-difference halves on refinement. A fresh 100 ms controlled startup with that
-finite receiver is running. This receiver has not yet been qualified through
+difference halves on refinement. The fresh 100 ms controlled startup passes
+14 gates and ten tests; the separate physical-motion audit also passes. Its
+saved states are now being continued through the 0.7 s rise/stop. The first
+two resolutions fail the endpoint stop-speed requirement; no brake transfer
+is authorized from these moving endpoints. This receiver has not yet been qualified through
 the lift/stop lifecycle and does not model capture or retention failure.
 See [finite receiver](r04-person-compliant-receiver.md).
 See [person tracking](r24-person-tracking.md),
@@ -45,7 +48,13 @@ See [person tracking](r24-person-tracking.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
-The latest receiver/isolation regression passes **631 tests**, no failures,
+The latest receiver/control regression passes **643 tests**, no failures,
+errors or skips, in 1006.08 seconds with unchanged sources
+(`work/r13-receiver-control-regression-v1`). It adds receiver inputs/control,
+saved-state motion checks and the continuous ideal-anchor lifecycle audit.
+The subsequently added gearbox-loss and local-spectrum tests are separate.
+
+The preceding receiver/isolation regression passes **631 tests**, no failures,
 errors or skips, in 892.36 seconds with unchanged sources
 (`work/r13-receiver-isolation-regression-v1`). It includes the explicit
 command-boundary/mode-history checks, rotor-unloading adapter and finite

@@ -9,6 +9,14 @@ def stub():
 
 
 class StartupQualityTests(unittest.TestCase):
+    def test_stopped_person_does_not_hide_moving_carrier_terminal_or_reel(self):
+        case=stub();case['duration']=.7;row=case['samples'][0];row['time']=.7
+        row['physical'][55]=0.;row['person_v'][1]=0.
+        self.assertTrue(quality.inspect(case)['passed'])
+        for index in (9,21,15):
+            bad=copy.deepcopy(case);bad['samples'][0]['physical'][index]=.002
+            self.assertFalse(quality.inspect(bad)['passed'])
+
     def test_positive_motion_and_stationary_negative_control(self):
         case=stub();self.assertTrue(quality.inspect(case)['passed']);row=case['samples'][0];row['physical']=case['initial'].copy();row['person_q']=[0.]*6;row['person_v']=[0.]*6
         self.assertFalse(quality.inspect(case)['passed'])
