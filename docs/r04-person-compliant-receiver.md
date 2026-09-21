@@ -56,3 +56,20 @@ produces the expected 1,000 N force change with no mutation of the original;
 and rejection of missing/unknown fields, wrong units, nonfinite values,
 duplicate keys and empty provenance. Reconfiguration creates a fresh design,
 not a live-state reinterpretation.
+
+## Stricter mesh-comparison audit
+
+The first 32-cell follow-up correctly **refused** to run because its strict
+model comparison found that more than the cell count changed. The original
+preload constructor recomputed the receiver support from each mesh's ideal
+reaction. The 8- and 16-cell support Y coordinates differ by about 4.60e-8 m.
+This small geometry change means the V1 differences above are not a strictly
+same-geometry mesh study. Its original numerical gates remain recorded, but
+they cannot be used alone to establish pure spatial convergence.
+
+`work/r04-person-receiver-refinement-v1` retains the refusal. V2 fixes the
+physical support at the existing 16-cell coordinate, reuses that exact 16-cell
+result and recomputes 8 and 32 cells at tolerance 1e-8. Every model field other
+than cell count must compare exactly. The prospective endpoint criterion is
+that the new 16/32 terminal-speed difference is below 75% of the new,
+same-geometry 8/16 difference, alongside energy, closure and positive heat.
