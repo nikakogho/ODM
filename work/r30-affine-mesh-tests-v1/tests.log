@@ -1,0 +1,38 @@
+test_actual_input_preserves_noncable_data_and_closure (scripts.test_receiver_affine_mesh.Tests.test_actual_input_preserves_noncable_data_and_closure) ... FAIL
+test_affine_midpoint_oracle_and_mean (scripts.test_receiver_affine_mesh.Tests.test_affine_midpoint_oracle_and_mean) ... ok
+test_measured_data_and_coarsening_refused (scripts.test_receiver_affine_mesh.Tests.test_measured_data_and_coarsening_refused) ... ok
+test_nonaffine_and_invalid_counts_refused (scripts.test_receiver_affine_mesh.Tests.test_nonaffine_and_invalid_counts_refused) ... ok
+test_actual_exporter_uses_initial_not_evolved_endpoint (scripts.test_receiver_initial_state.Tests.test_actual_exporter_uses_initial_not_evolved_endpoint) ... ok
+test_edited_mass_and_inertia_do_not_force_the_old_fixture (scripts.test_receiver_initial_state.Tests.test_edited_mass_and_inertia_do_not_force_the_old_fixture) ... ok
+test_exact_reference_roundtrip_without_fixture (scripts.test_receiver_initial_state.Tests.test_exact_reference_roundtrip_without_fixture) ... ok
+test_input_and_output_mutations_do_not_alias (scripts.test_receiver_initial_state.Tests.test_input_and_output_mutations_do_not_alias) ... ok
+test_invalid_domains_are_refused (scripts.test_receiver_initial_state.Tests.test_invalid_domains_are_refused) ... ok
+test_nonzero_rates_are_kept_not_called_equilibrium (scripts.test_receiver_initial_state.Tests.test_nonzero_rates_are_kept_not_called_equilibrium) ... ok
+test_provenance_document_preserves_state_and_command (scripts.test_receiver_initial_state.Tests.test_provenance_document_preserves_state_and_command) ... ok
+test_rotated_scene_closes_in_actual_three_dimensions (scripts.test_receiver_initial_state.Tests.test_rotated_scene_closes_in_actual_three_dimensions) ... ok
+test_segment_count_is_model_owned_not_fixed_at_two (scripts.test_receiver_initial_state.Tests.test_segment_count_is_model_owned_not_fixed_at_two) ... ok
+test_shape_unknown_fields_and_closure_refusal (scripts.test_receiver_initial_state.Tests.test_shape_unknown_fields_and_closure_refusal) ... ok
+test_state_document_and_command_refusals (scripts.test_receiver_initial_state.Tests.test_state_document_and_command_refusals) ... ok
+test_translated_geometry_is_accepted_without_refitting (scripts.test_receiver_initial_state.Tests.test_translated_geometry_is_accepted_without_refitting) ... ok
+test_collector_preserves_duplicate_boundary_observations (scripts.test_finite_transfer_metrics.Tests.test_collector_preserves_duplicate_boundary_observations) ... ok
+test_collector_rejects_state_clock_and_ledger_jumps (scripts.test_finite_transfer_metrics.Tests.test_collector_rejects_state_clock_and_ledger_jumps) ... ok
+test_constant_fields_recover_across_meshes (scripts.test_finite_transfer_metrics.Tests.test_constant_fields_recover_across_meshes) ... ok
+test_hidden_person_component_is_measured (scripts.test_finite_transfer_metrics.Tests.test_hidden_person_component_is_measured) ... ok
+test_nonfinite_state_and_outside_material_rejected (scripts.test_finite_transfer_metrics.Tests.test_nonfinite_state_and_outside_material_rejected) ... ok
+test_temporal_cell_averages_do_not_jump_at_sampling_boundaries (scripts.test_finite_transfer_metrics.Tests.test_temporal_cell_averages_do_not_jump_at_sampling_boundaries) ... ok
+test_temporal_metric_detects_actual_changed_cell_values (scripts.test_finite_transfer_metrics.Tests.test_temporal_metric_detects_actual_changed_cell_values) ... ok
+
+======================================================================
+FAIL: test_actual_input_preserves_noncable_data_and_closure (scripts.test_receiver_affine_mesh.Tests.test_actual_input_preserves_noncable_data_and_closure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_receiver_affine_mesh.py", line 38, in test_actual_input_preserves_noncable_data_and_closure
+    self.assertEqual(restored,design['person_design']['model'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dri[127 chars]ia': (1.5, 1.5, 2.4), 'total_length': 25.0, 'c[1825 chars]: ()} != {'dri[127 chars]ia': [1.5, 1.5, 2.4], 'total_length': 25.0, 'c[1825 chars]: []}
+Diff is 8738 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 23 tests in 26.986s
+
+FAILED (failures=1)

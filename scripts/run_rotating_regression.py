@@ -90,6 +90,7 @@ def sources():
     paths+=list(Path('scripts').glob('*explicit_receiver_interval*.py'))
     paths+=list(Path('scripts').glob('*explicit_receiver_checkpoint*.py'))
     paths+=[Path('scripts/run_explicit_receiver_restart.py')]
+    paths+=list(Path('scripts').glob('*receiver_affine_mesh*.py'))
     paths += [Path('work/r30-initial-parameter-checks-v4')/name for name in ('tilted_equipment_compact-design.json','tilted_equipment_compact-initial.json')]
     paths+=[Path('work/r30-receiver-design-v1/design.json'),Path('work/r24-person-receiver-stop-v1/16-1e-08.json')]
     paths+=[Path('work')/name/'16-1e-08.json' for name in ('r24-person-controlled-stop-v1','r06-person-stopped-brake-ramp-v1','r06-person-braked-unload-v1','r06-person-isolated-hold-v1')]
@@ -192,6 +193,7 @@ names+=['scripts.test_component_layout_inputs']
 names+=['scripts.test_receiver_initial_state']
 names+=['scripts.test_explicit_receiver_interval']
 names+=['scripts.test_explicit_receiver_checkpoint']
+names+=['scripts.test_receiver_affine_mesh']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
