@@ -149,3 +149,10 @@ criterion, not a claim that the compliant person stays motionless throughout
 transfer. The quiet-motor criterion passes only for the stated saved samples.
 An additional saved-state reaction recomputation is being run to directly
 check the brake load instead of inferring it from the small motor current.
+
+The reaction recomputation `work/r06-person-transfer-reactions-v1` passes six
+checks: the final brake reaction is **109.629 N m**, below the assumed 150 N m
+capacity, while mesh torque is below 0.001 N m. This is a recomputation using
+the same physical equations, not an independent physical model. The inspected
+`work/r06-person-transfer-visual-v1/load-transfer.png` shows this load transfer,
+current unloading and residual person speed separately.
