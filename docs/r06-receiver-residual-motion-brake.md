@@ -50,3 +50,7 @@ The next checks are same-state finer-mesh continuation and powered rotor
 unloading, followed by an explicitly assessed load-transfer/disconnection
 guard. The full body is allowed to move in the model; any quietness criterion
 must remain separately visible, not inferred from zero reel speed.
+
+The subsequent [powered-unloading probe](r06-receiver-powered-unload.md) now
+passes its nine checks: load moves onto the brake, but electronics remain
+powered and person translation is not yet below the development criterion.
