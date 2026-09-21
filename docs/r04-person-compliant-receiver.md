@@ -97,3 +97,29 @@ current/voltage command bounds, unchanged physical state, and rejection of
 unsupported initial geometry/motion. No compliant-receiver controlled
 trajectory has passed yet. The ideal-anchor coefficient calculation used
 inside this design is not installed as a physical constraint in the plant.
+
+## Fresh controlled startup protocol
+
+`work/r24-person-receiver-start-v1` runs the first 100 ms of the commanded
+motion with the finite receiver left in the actual plant. It reads the strict
+design file and holds receiver geometry fixed across meshes. The current
+preloader explicitly rejects changed person/drive geometry rather than
+silently imposing default initial conditions on an unsupported design.
+General fresh-initial-condition solving remains open.
+
+Prospective checks include original energy, accepted closure, actual current,
+clutch capacity, taut straps, tracking and dimensioned full-person mesh checks,
+plus tighter-tolerance full-state comparison. Because the 3 mm tracking
+budget alone could let a completely stationary 100 ms trajectory pass, an
+independent saved-state audit additionally requires positive physical rise
+and upward speed. Two tests verify stationary/corrupt/truncated negative
+controls and exact agreement between plotted/observed metadata and physical
+state coordinates. No compliant-receiver startup pass is yet recorded here.
+
+The fresh startup now passes **14 gates and ten tests**, and the independent
+`work/r24-receiver-start-audit-v1` passes four checks and two negative-control
+tests. Person rise at 100 ms is 1.09374 mm, with upward speed 46.9370 mm/s.
+Maximum mesh person-position difference is 1.33e-8 m, speed difference
+4.54e-7 m/s, and temporal full-state difference 1.33e-6. Receiver heat is
+positive, actual current stays within 100 A, and the 150 N m clutch gate
+passes. This establishes startup only; the person is clearly still moving.
