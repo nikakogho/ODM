@@ -73,3 +73,10 @@ result and recomputes 8 and 32 cells at tolerance 1e-8. Every model field other
 than cell count must compare exactly. The prospective endpoint criterion is
 that the new 16/32 terminal-speed difference is below 75% of the new,
 same-geometry 8/16 difference, alongside energy, closure and positive heat.
+
+The complete editable example is
+`work/r30-receiver-design-v1/design.json`. Its exporter passes exact-model
+roundtrip, source-integrity and three input tests. Every value is labeled as
+an assumption from the specific saved 16-cell scenario. This is a design
+document, not a state checkpoint or a claim that edited designs pass the
+source scenario's tests.

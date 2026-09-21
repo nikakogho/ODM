@@ -31,6 +31,13 @@ through ideal clutch opening/electrical isolation into a **20 ms brake-only
 hold**, not indefinite support or realistic switching qualification.
 The prior 5 ms application from the moving startup state passes
 its numerical checks but neither arrests the reel nor completes load transfer.
+A separate fresh finite-receiver scenario now passes a 5 ms terminal
+perturbation screen. It replaces the ideal anchor with three explicit spring/
+damper axes and has strict editable/provenance-bearing inputs. Its first
+8/16 comparison slightly changed support geometry through the preload builder;
+a stricter same-geometry 8/16/32 follow-up is running. This receiver has not yet
+been qualified through the lift/stop lifecycle and does not model capture or
+retention failure. See [finite receiver](r04-person-compliant-receiver.md).
 See [person tracking](r24-person-tracking.md),
 [person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and
