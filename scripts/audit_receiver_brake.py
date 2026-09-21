@@ -13,8 +13,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--design',type=Path,required=True);p.add_argument('--input',type=Path,required=True);p.add_argument('--settling',type=Path,required=True);p.add_argument('--origin',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
     parent=json.loads(a.settling.read_text());origin=json.loads(a.origin.read_text());summary=json.loads((a.input/'summary.json').read_text());manifest=json.loads((a.input/'manifest.json').read_text());cells=parent['cells']
-    profile=Profile(**manifest.get('profile',{}));timing=dict(start=manifest.get('start_s',1.5),step=manifest.get('step_s',.005),duration=manifest['duration_s'],profile=profile)
-    if 'profile' not in manifest and manifest['duration_s']!=.05:raise ValueError('Legacy trace supports only its original 50ms profile')
+    timing=audit.application_timing(manifest);profile=timing['profile']
     model,_=inputs.parse(a.design.read_bytes());model=replace(model,base=replace(model.base,drive=replace(model.base.drive,mechanical=replace(model.base.drive.mechanical,cells=cells))))
     _,initial,_,info=fixture.initial(cells);initial=np.r_[initial,0.]
     if not np.array_equal(initial,origin['initial']):raise ValueError('Original energy reference required')

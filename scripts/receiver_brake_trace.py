@@ -3,6 +3,21 @@ import numpy as np
 from scripts.brake_capacity_profile import Profile,schedule_steps
 
 
+def application_timing(manifest):
+    """Read supported application provenance; do not silently accept new ratings."""
+    if not isinstance(manifest,dict):raise ValueError('Explicit brake application manifest')
+    if 'profile' not in manifest and (manifest.get('duration_s')!=.05 or manifest.get('brake_rise_s')!=.05):
+        raise ValueError('Legacy application supports only its original 50ms profile')
+    try:profile=Profile(**manifest.get('profile',{}))
+    except TypeError as exc:raise ValueError('Explicit supported brake profile fields') from exc
+    if profile.clutch_Nm!=150. or profile.brake_Nm!=150. or manifest.get('capacity_Nm')!=150. or manifest.get('brake_rise_s')!=profile.rise_s:
+        raise ValueError('This continuation supports the declared 150 Nm ports only')
+    timing=dict(start=manifest.get('start_s',1.5),step=manifest.get('step_s',.005),duration=manifest.get('duration_s'),profile=profile)
+    if type(timing['start']) not in (int,float) or not np.isfinite(timing['start']) or timing['start']<0:raise ValueError('Finite declared application origin')
+    schedule_steps(profile,timing['duration'],timing['step'])
+    return timing
+
+
 def inspect(case,parent,cells,*,start=1.5,step=.005,duration=.05,profile=None):
     profile=Profile() if profile is None else profile
     steps,delay_steps=schedule_steps(profile,duration,step)

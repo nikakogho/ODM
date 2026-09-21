@@ -1,0 +1,38 @@
+"""Source-frozen, explicitly selected regression checkpoint, not a full suite."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import sys
+import time
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+
+def sources():
+    files=list(Path('scripts').glob('*.py'))+list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    files += [Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
+    return {str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(files)}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--tests',nargs='+',required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    if args.output.exists():parser.error('Fresh output required')
+    if len(set(args.tests))!=len(args.tests) or any(not re.fullmatch(r'scripts\.test_[a-z0-9_]+',name) for name in args.tests):
+        parser.error('Unique explicit script test modules required')
+    manifest=sources();start=time.perf_counter();args.output.mkdir(parents=True)
+    suite=unittest.defaultTestLoader.loadTestsFromNames(args.tests)
+    with (args.output/'tests.log').open('w',encoding='utf-8') as log:
+        result=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
+    report=dict(tests=args.tests,tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),source_manifest=manifest,elapsed_s=time.perf_counter()-start,python=platform.python_version(),environment={k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},scope='Only the explicitly named test modules; not a complete regression or physical qualification.')
+    report['passed']=result.wasSuccessful() and result.testsRun>0 and not result.skipped and not result.expectedFailures and report['sources_unchanged']
+    (args.output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
+    print({k:v for k,v in report.items() if k!='source_manifest'})
+    raise SystemExit(0 if report['passed'] else 1)

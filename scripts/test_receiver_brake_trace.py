@@ -45,5 +45,19 @@ class Tests(unittest.TestCase):
         for duration in (.08,float('nan'),True):
             with self.assertRaises(ValueError):audit.inspect(r,r['initial'],2,duration=duration)
 
+    def test_legacy_and_explicit_application_timing(self):
+        legacy=dict(duration_s=.05,brake_rise_s=.05,capacity_Nm=150.)
+        self.assertEqual(audit.application_timing(legacy)['duration'],.05)
+        explicit=dict(duration_s=.08,brake_rise_s=.04,capacity_Nm=150.,start_s=1.5,step_s=.005,profile=dict(delay_s=.04,rise_s=.04))
+        timing=audit.application_timing(explicit)
+        self.assertEqual(timing['profile'].delay_s,.04);self.assertEqual(timing['duration'],.08)
+
+    def test_inconsistent_or_unsupported_application_rejected(self):
+        base=dict(duration_s=.08,brake_rise_s=.04,capacity_Nm=150.,profile=dict(delay_s=.04,rise_s=.04))
+        for key,value in (('duration_s',.05),('capacity_Nm',149.),('brake_rise_s',.05),('start_s',float('nan')),('start_s',True),('step_s',0.),('profile',dict(brake_Nm=149.,delay_s=.04,rise_s=.04)),('profile',dict(extra=1))):
+            with self.assertRaises(ValueError):audit.application_timing({**base,key:value})
+        del base['profile']
+        with self.assertRaises(ValueError):audit.application_timing(base)
+
 
 if __name__=='__main__':unittest.main()

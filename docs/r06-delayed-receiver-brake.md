@@ -68,3 +68,21 @@ Thus the reel is locked but the motor/clutch still carries almost all load.
 This is not completed load transfer, even though the brake capacity is fully
 available. Finer-mesh repetition and subsequent powered unloading are separate
 next checks. The original failed 0.7 s stop criterion is not relabeled.
+
+## Delayed-branch powered unloading
+
+`work/r06-delayed-receiver-unload-8-v1` passes all nine checks and two adapter
+tests at both tolerances. It starts from the exact 1.58 s brake endpoint and
+continues to 1.73 s. Full-state temporal difference is 5.54e-9. Tight endpoint:
+brake reaction -109.592594 N m, clutch reaction -0.000358 N m, current
+-9.91e-6 A, person speed 0.943828 mm/s and equipment speed 0.130076 mm/s.
+Electronics are still powered; guard/isolation and independent unloading
+recomputation remain subsequent checks.
+
+The unloading runner now validates the declared application timing rather
+than requiring exactly 50 ms. Explicit-profile traces require a passing
+independent brake audit bound to the actual files, design and original state.
+Unsupported torque ratings are refused instead of silently treated as 150 N m.
+`work/r13-receiver-timing-selected-v1` passes 21 focused tests, no failures,
+errors or skips, with unchanged sources in 21.866 s. This selected regression
+does not replace the earlier interrupted 687-test full receipt.

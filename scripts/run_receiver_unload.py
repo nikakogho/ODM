@@ -12,22 +12,34 @@ from scripts import receiver_design_inputs as inputs,carrier_person_backend as b
 from scripts import rotor_unload_adapter as control,person_event_continuation as hybrid
 from scripts import rotating_locked_core as core,explicit_friction_phase as phase
 from scripts import artifact_json,ale_port_checkpoint as checkpoint
+from scripts import receiver_brake_trace as brake_trace
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--design',type=Path,required=True);p.add_argument('--input',type=Path,required=True);p.add_argument('--origin',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--design',type=Path,required=True);p.add_argument('--input',type=Path,required=True);p.add_argument('--origin',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--brake-audit',type=Path);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
     summary=json.loads((a.input/'summary.json').read_text());manifest=json.loads((a.input/'manifest.json').read_text());origin=json.loads(a.origin.read_text());cells=origin['cells']
-    if summary.get('probe_passed') is not True or manifest['duration_s']!=.05:p.error('Numerically passing full brake-application probe required')
+    if summary.get('probe_passed') is not True or summary.get('cells')!=cells:p.error('Numerically passing same-mesh brake application required')
+    timing=brake_trace.application_timing(manifest)
+    for source in (a.design,a.origin):
+        if manifest['sources'].get(str(source.resolve()))!=hashlib.sha256(source.read_bytes()).hexdigest():p.error('Brake parent must reference this exact design and original state')
+    if 'profile' in manifest and a.brake_audit is None:p.error('Explicit-profile applications require their independent brake audit')
+    if a.brake_audit is not None:
+        audit=json.loads(a.brake_audit.read_text())
+        if audit.get('passed') is not True:p.error('Passing independent brake audit required')
+        for source in (*a.input.glob('*.json'),a.design,a.origin):
+            if audit['sources'].get(str(source.resolve()))!=hashlib.sha256(source.read_bytes()).hexdigest():p.error('Brake audit must bind the exact input trace, design and origin')
     model,_=inputs.parse(a.design.read_bytes());model=replace(model,base=replace(model.base,drive=replace(model.base.drive,mechanical=replace(model.base.drive.mechanical,cells=cells))))
     if json.loads(artifact_json.dumps(asdict(model)))!=origin['model']:p.error('Same physical model and original energy reference required')
     evaluate=inputs.receiver.evaluator(backend.evaluator());initial=np.array(origin['initial']);energy=evaluate(model,initial)[1]['accounted'];n=model.base.drive_size;b=model.base.person.size
     a.output.mkdir(parents=True);modules=(inputs,inputs.person_inputs,inputs.receiver,backend,backend.inventory,backend.inventory.k,backend.person,backend.join,backend.join.legacy,backend.join.legacy.b,control,control.reference,hybrid,hybrid.interval,hybrid.interval.phase,hybrid.interval.geometry,hybrid.interval.jacobian,hybrid.interval.quadrature,hybrid.sync,core,phase)
-    files=[Path(__file__),a.design,a.origin,*a.input.glob('*.json'),Path('scripts/test_rotor_unload_adapter.py'),*[Path(m.__file__) for m in modules]];sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
+    files=[Path(__file__),Path(brake_trace.__file__),Path('scripts/brake_capacity_profile.py'),a.design,a.origin,*a.input.glob('*.json'),Path('scripts/test_rotor_unload_adapter.py'),Path('scripts/test_receiver_brake_trace.py'),*[Path(m.__file__) for m in modules]];sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
+    if a.brake_audit is not None:sources[str(a.brake_audit.resolve())]=hashlib.sha256(a.brake_audit.read_bytes()).hexdigest()
     (a.output/'manifest.json').write_text(artifact_json.dumps(dict(sources=sources,runtime=checkpoint.runtime(),duration_s=.15,capacity_Nm=150.,current_limit_A=100.,scope='Powered rotor unloading from actual finite-receiver brake-locked states; exact-state controller, same full physical model. No disconnection, electrical isolation, quiet-body claim or hardware qualification.')))
     cases=[]
     try:
         for tol in (1e-7,1e-8):
             parent=json.loads((a.input/f'{tol}.json').read_text());y=np.array(parent['samples'][-1]['physical']);t0=parent['samples'][-1]['time']
+            if type(t0) not in (int,float) or not np.isfinite(t0) or abs(t0-timing['start']-timing['duration'])>1e-12 or len(parent['samples'])!=round(timing['duration']/timing['step']):raise ValueError('Complete declared brake application clock required')
             if parent['samples'][-1]['modes']!=[0,0]:raise ValueError('Both ports must already be locked')
             values=control.observation(model.base,y[:-1]);delta0=float(values[3]);current0=float(values[0])
             events=tuple({**e,**{k:tuple(e[k]) for k in ('ports','before','after','capacities')}} for e in parent['events'])
