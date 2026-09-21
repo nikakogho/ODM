@@ -100,8 +100,22 @@ The 0.7 s stopping plot is in
 `work/r24-receiver-stop-visual-v2/receiver-stop.png`; V2 fixes the first draft's
 title spacing and sets the zoomed speed panel's scale from the visible data.
 
-An explicitly still-moving brake-application probe now starts from the
+An explicitly still-moving brake-application probe starts from the
 baseline's actual 1.5 s state. It retains the powered controller and applies
-the existing assumed 50 ms capacity ramp. Two integration tolerances are
-being compared. This branch does not erase the failed quietness gate and
-does not imply isolated holding, motor unloading or real brake qualification.
+the existing assumed 50 ms capacity ramp. Both integration tolerances pass
+the probe checks. The subsequent powered unloading transfers load to the
+brake; neither result erases the failed quietness gate or qualifies hardware.
+
+## Settling refinement confirms the motion
+
+`work/r24-receiver-settling-refinement-v1` compares the entire saved extension
+at 8 cells/1e-7, 16 cells/1e-7 and 16 cells/1e-8. All numerical gates and nine
+tests pass: maximum position difference 3.35e-7 m, speed difference 8.57e-7 m/s,
+rotation difference 1.08e-7 rad and rotation-rate difference 8.97e-7 rad/s.
+The fine-mesh temporal full-state difference is 3.60e-7.
+
+The overall result remains **FAIL**, because the sampled quietness criterion
+fails in every case. The fine endpoint maximum speed is 1.874725 mm/s. Mesh
+and timestep error do not explain away the residual motion. This criterion
+remains a development check, not a human safety threshold or a user-imposed
+product stopping deadline.
