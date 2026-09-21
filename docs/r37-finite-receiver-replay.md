@@ -34,3 +34,13 @@ launch/capture sequence, arbitrary parameter recomputation, measured body fit,
 strap pressure map, CAD geometry or full dual-line/fault viewer here. The early
 failed stopping gate stays visible in the narrative; subsequent ideal isolation
 must not be mistaken for original 0.7 s stop success or indefinite support.
+
+## Delayed-brake branch replay
+
+`work/r37-delayed-receiver-replay-v1/replay.html` adds a separate 209-frame
+recording through 1.78 s. It uses the delayed 8-cell chain and labels the
+zero-capacity response delay from saved brake modes, rather than describing
+that interval as brake application. Five geometry/phase tests pass. Browser
+checks cover the 1.540/1.545 s label transition, endpoint values, playback,
+front/side controls and 320 px wrapping; see its `browser-qa.md` receipt.
+The older V4 replay is retained unchanged as the zero-delay baseline.
