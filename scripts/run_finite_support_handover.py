@@ -18,7 +18,9 @@ from scripts import artifact_json, ale_port_checkpoint as checkpoint
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for name in ('design','input','audit','origin','output'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--observations',choices=('exact','missing'),default='exact');a=p.parse_args()
+    p.add_argument('--observations',choices=('exact','missing'),default='exact')
+    p.add_argument('--guard-steps',type=int,default=12);a=p.parse_args()
+    if not 12<=a.guard_steps<=100:p.error('Guard window must be 12 to 100 one-millisecond steps')
     if a.output.exists():p.error('Fresh output required')
     parent_summary=json.loads((a.input/'summary.json').read_text()); audited=json.loads(a.audit.read_text());origin=json.loads(a.origin.read_text());cells=origin['cells']
     if parent_summary.get('probe_passed') is not True or audited.get('passed') is not True:p.error('Passing unload and independent audit required')
@@ -30,7 +32,7 @@ if __name__=='__main__':
     modules=(inputs,inputs.person_inputs,inputs.receiver,backend,backend.inventory,backend.inventory.k,backend.person,backend.join,backend.join.legacy,backend.join.legacy.b,control,control.reference,hybrid,hybrid.interval,hybrid.interval.phase,hybrid.interval.geometry,hybrid.interval.jacobian,hybrid.interval.quadrature,hybrid.sync,core,guard)
     files=[Path(__file__),a.design,a.origin,a.audit,*a.input.glob('*.json'),Path('scripts/test_transfer_observation_guard.py'),*[Path(m.__file__) for m in modules]]
     sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
-    a.output.mkdir(parents=True);(a.output/'manifest.json').write_text(artifact_json.dumps(dict(sources=sources,runtime=checkpoint.runtime(),observations=a.observations,guard_s=.012,sample_s=.001,hold_s=.02,body_threshold_m_s=.001,brake_capacity_Nm=150.,scope='Same physical state through sampled guard; ideal switch only if eligible. No finite contact dynamics, sensor model or human safety qualification.')))
+    a.output.mkdir(parents=True);(a.output/'manifest.json').write_text(artifact_json.dumps(dict(sources=sources,runtime=checkpoint.runtime(),observations=a.observations,guard_s=.001*a.guard_steps,sample_s=.001,hold_s=.02,body_threshold_m_s=.001,brake_capacity_Nm=150.,scope='Same physical state through sampled guard; ideal switch only if eligible. No finite contact dynamics, sensor model or human safety qualification.')))
     cases=[];state=None;rows=[]
     try:
         for tol in (1e-7,1e-8):
@@ -52,7 +54,7 @@ if __name__=='__main__':
             def record(label,decision=None):
                 z=np.array(state.physical);r=evaluate(model,z,connected=label!='isolated_hold',isolated=label=='isolated_hold')[1]
                 row=dict(time=state.time,phase=label,physical=state.physical,modes=state.modes,decision=decision,person_speed=float(np.linalg.norm(z[n+b:n+b+3])),equipment_speed=float(np.linalg.norm(z[9:12])),numerical_defect=state.numerical_defect,projection_work=state.projection_work,energy_error=float(r['accounted']+state.numerical_defect-state.projection_work-energy));rows.append(row);return row
-            for index in range(13):
+            for index in range(a.guard_steps+1):
                 if index:advance()
                 z=np.array(state.physical);r=evaluate(model,z)[1];values=control.observation(model.base,z[:-1]);quiet=bool(max(np.linalg.norm(z[9:12]),np.linalg.norm(z[n+b:n+b+3]))<.001)
                 observation=None if a.observations=='missing' else guard.Observation(state.time,float(values[0]),float(values[1]),float(r['mesh_torque']),0.,0.,0.)
@@ -64,7 +66,7 @@ if __name__=='__main__':
                 if state.physical!=before or state.modes!=(2,0):raise ValueError('Ideal switch must preserve state and open only clutch')
                 record('switch')
                 for index in range(20):advance(True);record('isolated_hold')
-            case=dict(cells=cells,tolerance=tol,initial=asdict(initial_state),released=released,samples=rows,final=asdict(state),maximum_load_Nm=maximum.tolist(),maximum_current_A=peak[0]);cases.append(case)
+            case=dict(cells=cells,tolerance=tol,initial=asdict(initial_state),guard_state=asdict(gs),released=released,samples=rows,final=asdict(state),maximum_load_Nm=maximum.tolist(),maximum_current_A=peak[0]);cases.append(case)
             (a.output/f'{tol}.json').write_text(artifact_json.dumps(case));print(dict(tolerance=tol,released=released,decision=decision,final_person_speed=rows[-1]['person_speed']),flush=True)
         same_decision=cases[0]['released']==cases[1]['released'];same_samples=len(cases[0]['samples'])==len(cases[1]['samples'])
         temporal=max(float(np.max(abs(np.array(x['physical'])-z['physical']))) for x,z in zip(cases[0]['samples'],cases[1]['samples'])) if same_samples else None

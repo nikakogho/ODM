@@ -24,3 +24,32 @@ This is a passing **refusal test**, not a successful disconnection or an
 unbuildability result. A longer observation window with the same thresholds
 is legitimate next work. It must preserve this first result and explicitly
 retain the original physical starting state and command history.
+
+## Longer 30 ms window: short isolated hold
+
+`work/r06-finite-support-handover-30ms-v1` uses the same initial physical state,
+unchanged thresholds, 1 ms samples and the same unload controller. Both
+integration tolerances pass all eight checks and nine guard tests. The
+original thirteen physical samples, clock values and numerical ledgers match
+the shorter refusal run bit for bit; its refusal has not been erased.
+
+The longer observation history permits an **ideal** clutch opening and
+electrical isolation at 1.73 s. The state then continues to 1.75 s under
+brake-only support. Endpoint person speed is 0.871419 mm/s and equipment speed
+0.087051 mm/s. Full-state temporal difference is 6.80e-9.
+
+This is only a 20 ms isolated continuation on one spatial mesh. It does not
+demonstrate indefinite holding, actual brake heating, realistic contactor or
+clutch motion, real sensing, structural strength, capture retention or safe
+human use. Independent decision/energy replay, missing-observation comparison
+and finer-mesh continuation remain separate checks.
+
+The independent replay in `work/r06-finite-support-handover-audit-v1` passes
+four checks and three structural-audit tests. It reconstructs every guard
+decision from physical current, motor rate, mesh torque and translation,
+validates retained event modes, checks the exact switch boundary, and
+recomputes original-reference energy at every saved state. Maximum energy
+error is 1.52e-9 J. The qualifying quiet history begins at 1.705 s; the longer
+window therefore supplies real additional observations rather than crediting
+unobserved dwell. This remains the same physical model, not independent
+physical validation.
