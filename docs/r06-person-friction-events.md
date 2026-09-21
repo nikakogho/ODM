@@ -198,3 +198,13 @@ These establish a **short simulated isolated brake-only hold** after the
 continuous lift/stop/application/unload sequence. They do not establish
 indefinite holding, realistic switch timing, measured sensing, brake-failure
 tolerance, real receiver strength or suitability for lifting a person.
+
+The separate `work/r25-person-lifecycle-chain-v1` audit passes six checks and
+three fault-injection tests. At each numerical setting it joins 103 saved
+states over 0.932 s, verifies exact physical equality at all three campaign
+boundaries, preserves earlier event history and nondecreasing heat, checks
+the parent-file hash links and independently recomputes all four endpoint
+energies against the original pre-lift reference. Maximum error is below
+2.10e-9 J. Boundary state resets, altered clocks/events and internal heat resets
+are rejected by tests. This is a continuous **ideal-anchor** chain, not a
+full launch-to-attachment lifecycle or a compliant-receiver lifecycle.
