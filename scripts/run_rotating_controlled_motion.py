@@ -42,6 +42,7 @@ if __name__=='__main__':
     if a.output.exists() or a.duration not in (.1,.7):p.error('Fresh output and a declared 0.1 or 0.7 s horizon required')
     a.output.mkdir(parents=True)
     files=[Path(__file__),Path(control.__file__),Path(control.tracking.__file__),Path(core.__file__),Path(w.__file__),Path(w.fixture.__file__),Path(w.compiled.__file__),Path(w.compiled.k.__file__),Path('scripts/test_rotating_motion_policy.py'),Path('scripts/test_rotating_locked_core.py'),Path('scripts/test_rotating_controlled_gates.py')]
+    files.append(Path(core.geometry.__file__))
     sources={**w.checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
     (a.output/'manifest.json').write_text(w.artifact_json.dumps(dict(sources=sources,runtime=w.checkpoint.runtime(),numerical_environment={k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},duration=a.duration,
         limits=dict(energy=1e-6,mesh_position=1e-4,mesh_speed=1e-3,mesh_current=.05,temporal_full_state=1e-4,current=100.,clutch=150.,final_position_error=.001,final_stop_speed=.001),

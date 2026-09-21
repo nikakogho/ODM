@@ -31,5 +31,15 @@ class SharedCoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):core.advance(m,y,.0001,mechanical=m.mechanical,evaluate=old.current.evaluate,heat_indices=heat)
         with self.assertRaises(ValueError):core.advance(m,y,.0001,mechanical=m.mechanical,evaluate=old.current.evaluate,heat_indices=list(range(len(y)-9,len(y))),duty_policy=1.)
 
+    def test_geometry_monitor_excludes_jacobian_probes(self):
+        m=fixture();y=old.current.initial(m,speed=0.);maximum=0.
+        def observe(model,state,*args,**kwargs):
+            nonlocal maximum
+            maximum=max(maximum,float(np.max(abs(core.geometry.error(m.mechanical,state)))))
+            return old.current.evaluate(model,state,*args,**kwargs)
+        _,report=core.advance(m,y,.0001,mechanical=m.mechanical,evaluate=observe,heat_indices=np.arange(len(y)-9,len(y)),brake=True,duty=.05,method='Radau',maximum_step=.00005)
+        self.assertGreater(maximum,1e-7)
+        self.assertLess(report['maximum_accepted_cable_closure_m'],1e-10)
+
 
 if __name__=='__main__':unittest.main()

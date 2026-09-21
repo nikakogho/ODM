@@ -11,7 +11,7 @@ if __name__=='__main__':
     if a.output.exists():p.error('Fresh output required')
     a.output.mkdir(parents=True)
     j=backend.join;l=j.legacy
-    modules=(fixture,fixture.initial_drive,backend,backend.inventory,backend.inventory.k,backend.person,core,j,l,l.b,l.contact,l.routing,l.joint)
+    modules=(fixture,fixture.initial_drive,backend,backend.inventory,backend.inventory.k,backend.person,core,core.geometry,j,l,l.b,l.contact,l.routing,l.joint)
     files=[Path(__file__),*[Path(m.__file__) for m in modules],Path('scripts/test_supported_carrier_person.py'),Path('scripts/test_carrier_person_backend.py'),Path('scripts/test_rotating_locked_core.py')]
     sources={**checkpoint.sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
     (a.output/'manifest.json').write_text(artifact_json.dumps(dict(sources=sources,runtime=checkpoint.runtime(),numerical_environment={k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},

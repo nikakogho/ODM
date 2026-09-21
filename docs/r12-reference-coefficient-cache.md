@@ -22,3 +22,8 @@ The whole-command test now passes exact dictionary equality for 56 randomized
 states across startup, ramp boundaries and stopping times (14.37 s including
 fixture initialization). It also confirms the original reference function was
 not globally replaced. Saved-trajectory parity remains the next check.
+
+The corrected 100 ms person-startup V2 campaign now passes exact saved-state
+parity with the uncached V1 at 8/16 cells and both temporal tolerances. This
+qualifies the candidate for that trajectory without a whole-simulation timing
+claim; workload and concurrent-process differences confound elapsed comparisons.

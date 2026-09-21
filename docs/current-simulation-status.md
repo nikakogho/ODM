@@ -14,8 +14,10 @@ with 120 kg person plus 40 kg carried mass; this is not supported motion.
 A full 0.7 s exact-state rotating rise/stop now passes all 13 gates and nine
 tests: 29.946 mm rise, body and payout endpoint speeds below 0.58 mm/s.
 It remains motor-supported, not brake-only holding. The separate-person
-startup failed a Jacobian-probe-contaminated geometry monitor; actual saved
-closure is at roundoff, and accepted-step monitoring is being corrected.
+startup V1 failed a Jacobian-probe-contaminated geometry monitor. V2 corrects
+that monitor and passes all 14 gates and 13 tests with exact saved-state parity
+to V1. Its independent whole-person spatial/temporal audit also passes.
+The separate-person full rise/stop campaign is running.
 See [person tracking](r24-person-tracking.md),
 [person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and

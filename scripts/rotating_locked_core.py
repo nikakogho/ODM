@@ -8,6 +8,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import carrier_static_ports as static,passive_rate_quadrature as quadrature
 from scripts import physical_increment_jacobian as increment_jacobian
+from scripts import cable_geometry_monitor as geometry
 
 
 class CapacityTransition(RuntimeError):pass
@@ -49,6 +50,7 @@ def advance(model,state,duration,*,mechanical,evaluate,heat_indices,clutch=False
     options={'jac':lambda t,z:increment_jacobian.evaluate(rhs,t,z,origin)} if method=='Radau' else {}
     result=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,max_step=maximum_step,dense_output=True,**options)
     if not result.success:raise RuntimeError(result.message)
+    accepted_closure=max(float(np.max(abs(geometry.error(mechanical,expand(origin+change))))) for change in result.y.T)
     integration_calls=calls;ledger=np.zeros(len(ledger_indices))
     for left,right in zip(result.t[:-1],result.t[1:]):
         ledger+=quadrature.integrate(lambda t:rhs(t,result.sol(t))[ledger_indices],float(left),float(right),tuple(range(len(heat))),atol=1e-12*(right-left)/duration)
@@ -56,5 +58,5 @@ def advance(model,state,duration,*,mechanical,evaluate,heat_indices,clutch=False
     if correction>10*tolerance:raise RuntimeError('Passive quadrature disagrees with integrated ledger')
     change=result.y[:,-1].copy();change[ledger_indices]=ledger
     final=expand(origin+change);before=evaluate(model,y,command(0.,y),**switches)[1];after=evaluate(model,final,command(duration,final),**switches)[1]
-    return final,dict(energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,maximum_load=maximum_load.tolist(),calls=calls,integration_calls=integration_calls,quadrature_calls=calls-integration_calls,accepted_steps=len(result.t)-1,nfev=result.nfev,njev=result.njev,nlu=result.nlu,elapsed_s=time.perf_counter()-began,
+    return final,dict(energy_error=float(after['accounted']+ledger[-1]-before['accounted']),numerical_defect=float(ledger[-1]),ledger_quadrature_correction=correction,maximum_load=maximum_load.tolist(),maximum_accepted_cable_closure_m=accepted_closure,calls=calls,integration_calls=integration_calls,quadrature_calls=calls-integration_calls,accepted_steps=len(result.t)-1,nfev=result.nfev,njev=result.njev,nlu=result.nlu,elapsed_s=time.perf_counter()-began,
         scope='Fixed algebraic carrier locks only; no accepted continuation through capacity or slip transition; optional pure continuous duty policy.')

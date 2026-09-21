@@ -66,3 +66,17 @@ This diagnosis does not retroactively pass V1. The next run must monitor all
 accepted solver states, excluding Jacobian probes, and retain the original
 1e-9 m geometric budget. No force, tolerance or controller change is justified
 by this instrumentation error. The accepted-step monitor remains to be added.
+
+## V2 corrected monitor and unchanged-trajectory check
+
+V2 now passes all 14 gates and 13 tests. Cable closure is checked at every
+accepted solver state, not at Jacobian probes. The numerical budget remains
+1e-9 m. The coefficient-cache candidate is enabled, and every saved physical
+state is **exactly equal** to V1 at all three mesh/tolerance settings. Neither
+the forces nor the original failed receipt were changed.
+
+The independent `work/r24-person-start-trace-v2` audit also passes, including
+all root coordinates and segment rotations/rates and three fault-injection
+tests. Maximum mesh differences are 2.04e-8 m in root position and 5.24e-10 rad
+in segment rotation coordinates. This remains 100 ms startup, not stopping.
+The fresh full 0.7 s campaign is `work/r24-person-controlled-stop-v1`.
