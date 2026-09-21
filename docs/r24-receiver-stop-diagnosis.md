@@ -1,10 +1,12 @@
 # R24: compliant-receiver stopping diagnosis
 
 The earlier ideal-anchor stop cannot be inherited by the finite receiver.
-The first two completed cases in `work/r24-person-receiver-stop-v1` reach
-approximately 29.899 mm rise at 0.7 s but fail the unchanged 1 mm/s endpoint
-speed requirement. The tight-tolerance third case is still running at this
-checkpoint. Reaching the position target is not a substitute for stopping.
+All three cases in `work/r24-person-receiver-stop-v1` reach approximately
+29.899 mm rise at 0.7 s but fail the unchanged 1 mm/s endpoint speed
+requirement. All other fifteen gates pass, including numerical refinement,
+energy, current, clutch capacity, closure and ten unit tests. The independent
+physical-state audit also correctly fails stopping in all three cases.
+Reaching the position target is not a substitute for stopping.
 
 ## What is being checked
 
@@ -61,3 +63,30 @@ this one-case probe. The original 0.7 s failure remains a failure.
 
 No physical measurements or human action are needed to do these next checks.
 R24 and R40 remain open.
+
+## Results and next physical-design question
+
+The 8-cell unchanged-controller probe to 1.5 s **fails** sampled settling;
+all seven other probe checks pass. Its independent audit passes five unit
+tests and reproduces the failure. Final maximum speed is 1.874 mm/s.
+At that time the equipment velocity in world XYZ is approximately
+(-1.728, -0.0735, -0.720) mm/s: mainly sideways. The person velocity is
+(-0.886, +0.479, -0.369) mm/s. It is therefore not justified to keep extending
+the same vertical-control run and assume vertical settling solves everything.
+
+The original two strap points lie on one diagonal. A fresh four-corner
+candidate halves each connector's stiffness/damping, preserving the same
+total vertical stiffness/damping and initial support force/energy/derivative.
+It preserves the controller coefficients too. Three unit tests pass, including
+the vertical-extension contribution to roll/pitch stiffness changing from
+rank one to rank two. This is a limited geometric observation, not a claim
+that the original full preloaded stiffness was singular.
+
+`work/r20-four-point-support-probe-v1` tests that candidate from the original
+stationary supported state, not by teleporting attachment points mid-motion.
+Its 1.5 s result is pending. Four connectors remain massless idealized straps;
+real routing, pressure distribution, structural mounts and fit are not solved.
+
+The 0.7 s stopping plot is in
+`work/r24-receiver-stop-visual-v2/receiver-stop.png`; V2 fixes the first draft's
+title spacing and sets the zoomed speed panel's scale from the visible data.

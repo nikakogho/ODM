@@ -38,9 +38,14 @@ damper axes and has strict editable/provenance-bearing inputs. Its first
 a stricter same-geometry 8/16/32 follow-up now passes: the terminal-speed
 difference halves on refinement. The fresh 100 ms controlled startup passes
 14 gates and ten tests; the separate physical-motion audit also passes. Its
-saved states are now being continued through the 0.7 s rise/stop. The first
-two resolutions fail the endpoint stop-speed requirement; no brake transfer
-is authorized from these moving endpoints. This receiver has not yet been qualified through
+saved states were continued through the 0.7 s rise/stop: all three settings
+pass numerical checks but fail stopping (terminal speed about 8.19 mm/s).
+An unchanged-controller 1.5 s exploratory extension also fails, now mainly
+because of sideways equipment motion. A fresh four-point support candidate
+is being tested without increasing aggregate strap stiffness or damping.
+No brake transfer is authorized from these unqualified endpoints.
+See [stop diagnosis](r24-receiver-stop-diagnosis.md).
+This receiver has not yet been qualified through
 the lift/stop lifecycle and does not model capture or retention failure.
 See [finite receiver](r04-person-compliant-receiver.md).
 See [person tracking](r24-person-tracking.md),
