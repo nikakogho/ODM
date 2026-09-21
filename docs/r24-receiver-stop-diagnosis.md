@@ -91,9 +91,17 @@ that the original full preloaded stiffness was singular.
 
 `work/r20-four-point-support-probe-v1` tests that candidate from the original
 stationary supported state, not by teleporting attachment points mid-motion.
-Its 1.5 s result is pending. Four connectors remain massless idealized straps;
+It also fails at 1.5 s (maximum speed 2.113 mm/s), so it is not promoted as a
+settling fix. Its independent audit passes eleven tests and confirms failure.
+Four connectors remain massless idealized straps;
 real routing, pressure distribution, structural mounts and fit are not solved.
 
 The 0.7 s stopping plot is in
 `work/r24-receiver-stop-visual-v2/receiver-stop.png`; V2 fixes the first draft's
 title spacing and sets the zoomed speed panel's scale from the visible data.
+
+An explicitly still-moving brake-application probe now starts from the
+baseline's actual 1.5 s state. It retains the powered controller and applies
+the existing assumed 50 ms capacity ramp. Two integration tolerances are
+being compared. This branch does not erase the failed quietness gate and
+does not imply isolated holding, motor unloading or real brake qualification.

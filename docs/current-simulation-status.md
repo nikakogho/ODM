@@ -42,8 +42,10 @@ saved states were continued through the 0.7 s rise/stop: all three settings
 pass numerical checks but fail stopping (terminal speed about 8.19 mm/s).
 An unchanged-controller 1.5 s exploratory extension also fails, now mainly
 because of sideways equipment motion. A fresh four-point support candidate
-is being tested without increasing aggregate strap stiffness or damping.
-No brake transfer is authorized from these unqualified endpoints.
+also fails (2.113 mm/s maximum final speed versus 1.874 mm/s baseline), despite
+unchanged aggregate strap stiffness/damping; it is not promoted as a fix.
+An explicitly still-moving brake-application probe is running as a separate
+branch, not as transfer from an already stopped/qualified endpoint.
 See [stop diagnosis](r24-receiver-stop-diagnosis.md).
 This receiver has not yet been qualified through
 the lift/stop lifecycle and does not model capture or retention failure.
