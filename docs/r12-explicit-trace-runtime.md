@@ -36,3 +36,62 @@ The existing rejected/qualified cache experiments must be respected.
    ledgers. Do not reset clock/history or silently omit event projections.
 
 No faster policy or solver change is qualified by this cost report alone.
+
+## R12.e1: unchanged warm interval profile
+
+`work/r12-explicit-interval-profile-v1` profiles the first 5 ms at the reference
+1e-8 / 50 us policy. Complete physical state, clock, numerical ledgers, modes
+and event history reproduce the prior trace **exactly**. Energy, closure and
+source-freeze checks pass. Compilation/setup takes 68.878 s in this process;
+the instrumented warm interval takes 44.485 s. Neither is a speedup claim.
+
+The cumulative profile attributes 18.643 s (about 42%) to passive quadrature
+and 5.264 s (about 12%) to Jacobian construction. These are nested cumulative
+costs and must not be added to parent totals. The full coupled RHS dominates
+both. The earlier restart/Jacobian observation alone was therefore not a
+complete bottleneck diagnosis. Reducing necessary steps may reduce both costs,
+but accuracy between display frames has to be checked before adoption.
+
+## R12.e2: opt-in numerical policy benchmark
+
+`run_explicit_policy_benchmark.py` compares reference 1e-8 / 50 us and candidate
+1e-7 / 200 us settings over the actual event-free 25 to 30 ms interval, with
+three alternating warm timing pairs. Both start from the same complete saved
+state. The reference must exactly recover the original continuation endpoint.
+The physical model, damping, quadrature, acceptance limits and event mechanism
+are unchanged. The candidate is not substituted into existing checkpoints.
+
+`explicit_interval_observer.py` injects a local solve observer without mutating
+module globals. It reconstructs the solver's constrained coordinate layout and
+compares kinematics, cable tension and port torques on the union of both sets
+of accepted times. Reported peaks are over that finite union, **not certified
+continuous extrema**. Dense raw passive ledgers are not treated as corrected
+heat; independently corrected continuation endpoints supply the heat/energy
+checks. Eventful intervals are explicitly refused by this bounded observer.
+
+`work/r12-explicit-observer-tests-v1` passes five focused tests: constrained
+reconstruction, no aliasing, out-of-range and eventful/unrun refusal, plus the
+existing physical-increment Jacobian oracles. The real reference replay is an
+additional end-to-end check, not replaced by the synthetic layout tests.
+
+### Completed narrow policy result
+
+`work/r12-explicit-policy-benchmark-v1` passes all three pairs with unchanged
+sources. Every reference endpoint exactly reproduces the original complete
+state. Each pair compares 163 times. Maximum cable-tension difference is
+1.98e-6 N, port-torque difference 2.67e-8 N m, cable-velocity difference
+9.40e-10 m/s and corrected endpoint heat difference 7.11e-14 J.
+All energy, accepted-closure and empty-event-history checks pass.
+
+Reference accepted steps: 101; candidate: 62. Warm integration times are
+5.747/4.223 s, 5.671/4.057 s, and 5.483/4.192 s (reference/candidate).
+Median observed speed ratio is 1.361, range 1.308 to 1.398. Setup is separately
+37.870 s; the timing excludes the subsequent comparison work, includes the
+same observer for both policies, and is not a controlled cross-machine result.
+The original first-interval profile and these later-interval timings must not
+be directly compared as a speedup: they use different states and instrumentation.
+
+Remaining before promotion: accumulated whole-trace error, startup transients,
+event localization/history, changed masses/harness/mesh, fault cases and
+whole-suite regression of any eventual production change. Current production
+policy and physical equations are unchanged. R12 is not closed.

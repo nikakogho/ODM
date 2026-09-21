@@ -12,8 +12,11 @@ cable-tension difference is 0.02028 N. See the
 29-test focused run covers the sampled postprocessor and integrated caliper
 screens; the older 766-test full receipt does not cover those later additions.
 The parts grid reproduces its 576 case records byte-for-byte on the main
-checkout. R12 runtime profiling is next; R40 remains open and computer work
-is not exhausted.
+checkout. The [R12 profile and opt-in stepping benchmark](r12-explicit-trace-runtime.md)
+now pass: exact reference replay plus three warm comparison pairs, median
+observed speed ratio 1.361 over one event-free 5 ms interval. The faster policy
+is not promoted to the production solver; whole-trace/startup/event gates
+remain. R40 remains open and computer work is not exhausted.
 
 The actual 8/16-cell states now continue through brake application, motor
 unloading, a qualifying observation window and 20 ms of isolated holding.
