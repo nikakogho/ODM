@@ -53,6 +53,7 @@ approved for purchase, and no vendor has been contacted.
    caliper, spring mechanism, release actuator and mount mass. Do not substitute
    a motor-side brake for the required independent drum load path.
 
-R06 and R31 remain open. The immediate computer task is delay sensitivity and
-auditable parameterization; thermal, mass, circuit and fault qualification are
-still separate work.
+Items 1-4 now have a [delayed transfer/refinement receipt](r06-delayed-receiver-brake.md).
+Item 5 has an initial [lighter caliper screen](r31-light-caliper-screen.md),
+including manufacturer pad-wear derating. R06 and R31 remain open; thermal,
+mass, release-system, cyclic-use and fault qualification are separate work.
