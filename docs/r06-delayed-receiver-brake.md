@@ -112,3 +112,27 @@ isolation, not a power-loss scenario or a measured brake. A 16-cell repeat
 and spatial comparison remain before this branch's refinement gate closes.
 The original stop/settling failure, geometry/inertia uncertainty, finite
 switching hardware, long-duration support and full R06 gate remain open.
+
+## Delayed 8/16-cell refinement passes
+
+`work/r06-delayed-receiver-chain-16-v1` completes all six application/audit/
+unloading/audit/guard-hold/audit components in 891.974 s with unchanged sources.
+Both tolerances isolate at 1.76 s and finish at 1.78 s. The tighter endpoint
+person/equipment speeds are 0.671160/0.251032 mm/s; maximum guard/hold
+original-energy error is 1.514e-9 J.
+
+`work/r06-delayed-transfer-refinement-v1` passes all 14 checks and five tests
+over 98 paired saved samples. Maximum differences include:
+
+| Quantity | Maximum 8/16-cell difference |
+|---|---:|
+| Body/terminal/payout position component | 3.275e-7 m |
+| Body/terminal/payout translation-rate component | 1.112e-5 m/s |
+| Cable position at common material labels | 1.023e-7 m |
+| Cable cell-average material velocity | 1.599e-4 m/s |
+| Cable tension | 0.02513 N |
+| Motor current | 1.559e-5 A |
+
+This closes the two-mesh check for this timing-sensitivity branch, not
+asymptotic convergence or every cable wave mode. Neither a real actuator
+waveform nor a successful power-failure response has been established.

@@ -32,8 +32,10 @@ timing-sensitivity branch, not the already replayed baseline transfer chain.
 That delayed branch now also passes unloading, independent state/energy audits,
 guarded ideal isolation at 1.76 s and holding to 1.78 s on the 8-cell mesh.
 Both unloading files exactly reproduce the fresh-process reference. Its
-16-cell chain and full spatial comparison are still pending; the existing
-203-frame replay shows the older zero-delay branch, not this new trace.
+16-cell chain and full spatial comparison now pass: 14 checks and five tests
+over 98 paired samples. Maximum cable-tension difference is 0.02513 N.
+The existing 203-frame replay shows the older zero-delay branch; the separate
+209-frame [delayed replay](r37-finite-receiver-replay.md) shows the new trace.
 
 ## Detailed history and limits
 
