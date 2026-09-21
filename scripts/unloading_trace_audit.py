@@ -1,6 +1,7 @@
 """Structural audit of receiver unloading; never infer isolation from low current."""
 import math
 import numpy as np
+from scripts import person_event_continuation as history
 
 
 def finite(value):
@@ -53,6 +54,8 @@ def inspect(case, parent, cells):
         previous = y
     if finite(case['numerical_defect']) != case['steps'][-1]['numerical_defect']:
         raise ValueError('Final defect mismatch')
+    events=tuple({**e,**{k:tuple(e[k]) for k in ('ports','before','after','capacities')}} for e in case['events'])
+    history.validate_state(history.State(tuple(y),time=case['steps'][-1]['time'],modes=(0,0),numerical_defect=case['numerical_defect'],projection_work=projection,events=events))
     return dict(person_speed_m_s=actual['person_speed'],equipment_speed_m_s=actual['equipment_speed'],
                 body_quiet=max(actual['person_speed'],actual['equipment_speed'])<.001,
                 isolated=False,scope='Both ports locked and electronics still powered. No guard dwell or isolated hold inferred.')

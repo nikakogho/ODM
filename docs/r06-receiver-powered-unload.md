@@ -32,11 +32,15 @@ The 150 N m brake, 50 ms application envelope and all receiver/body properties
 remain assumed inputs. This experiment has no measured thermal, actuator,
 retention, sensor or structural qualification.
 
-The saved-state structural audit also passes two tests with twelve corruption
+The saved-state structural audit also passes two tests with thirteen corruption
 cases: altered clocks, nonfinite fields, heat reset, hidden motion/current,
 wrong lock modes, changed initial state, missing samples/history and ledger
-mismatch. Both real tolerance traces pass this structural check. Direct
-reaction/energy recomputation is a separate pending check at this checkpoint.
+mismatch, including event-mode history corruption. Both real tolerance traces
+pass this structural check. `work/r06-finite-unloading-audit-v1` additionally
+passes all six independent audit checks and those two tests. It recomputes
+reactions and original-reference energy at every saved unload sample using
+the full receiver/person model. This is independent saved-state recomputation,
+not an independent physical model or empirical validation.
 
 The static plot in `work/r06-finite-load-transfer-visual-v1/load-transfer.png`
 uses the actual tight-tolerance saved samples. Its three panels deliberately
