@@ -45,6 +45,14 @@ The assumed 40 kg tensor does not fit the illustrative compact envelope;
 that envelope is not a selected package. Geometry-consistent inputs and
 fresh initialization are tracked as [R30.g1-g5](r30-input-initialization-contract.md).
 No measured dimensions or real-hardware qualification have been inferred.
+The [component-layout input path](r30-component-layout-inputs.md) accepts
+explicit dimensions/tensors and provenance. The
+[fresh-state constructor and audit](r30-explicit-initial-state.md) preserve
+supplied geometry, pose, current and heat without rebuilding the old fixture.
+The later 44-test focused receipt passes; seven instantaneous parameter/pose
+probes pass ten checks, including an independent mass/acceleration balance.
+These later additions are not included in the earlier 717-test full receipt.
+General equilibrium/control and time-continuation integration remain open.
 
 ## Detailed history and limits
 
