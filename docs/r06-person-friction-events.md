@@ -133,3 +133,19 @@ current, and final sampled rotor/current/mesh-torque quietness. Three quiet
 samples spanning 10 ms are **not** a continuous dwell certificate or permission
 to disconnect anything. No clutch disconnection or electrical isolation occurs
 in that campaign; subsequent guarded switching remains separate work.
+
+### Powered unloading result
+
+`work/r06-person-braked-unload-v1` passes eight declared gates and the two
+adapter tests. It continues to 0.9 s without resetting any physical state.
+Final motor current is about 8.66 microamps and gearbox mesh torque is about
+-0.000940 N m. Maximum saved temporal full-state difference is 2.40e-6 and
+person mesh-position difference is 3.34e-7 m. Original energy-reference checks
+pass. Both friction ports stay locked; electrical supply remains connected.
+
+The person's total speed briefly reaches about 1.314 mm/s during unloading
+and ends at 0.666 mm/s. The earlier 1 mm/s stopping threshold is an endpoint
+criterion, not a claim that the compliant person stays motionless throughout
+transfer. The quiet-motor criterion passes only for the stated saved samples.
+An additional saved-state reaction recomputation is being run to directly
+check the brake load instead of inferring it from the small motor current.
