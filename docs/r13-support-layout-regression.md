@@ -46,3 +46,19 @@ and confirms exactly one added file, **zero changed original files and zero
 removed files**. This is not a physics regression, but neither is it a clean
 frozen-source-set receipt. The original failed receipt remains untouched.
 The next final regression must start after all supporting scripts are present.
+
+## Expanded 687-test frozen run: host sleep and exact replay
+
+`work/r13-finite-transfer-frozen-regression-v1` retains **687 tests, zero
+assertion failures, one error, no skips, and unchanged sources**, 2170.029 s.
+The error is `Sparse interval budget` in the directional axial-interval test,
+during passive quadrature. Windows' power log records 697.746 s asleep during
+the run; the timestamp receipt is saved beside the test log. This is strong
+evidence of a host interruption affecting the 90 s elapsed-time guard, not
+evidence of a changed physical equation. The full receipt remains **FAIL**.
+
+`work/r13-axial-interval-isolated-v1` replays that exact test against every
+original source hash: **PASS**, one test, 12.772 s, unchanged sources, no skips
+and no competing physics job. Thus all 687 test cases have passed across the
+full run and its exact replay, but this is explicitly **not** an uninterrupted
+687-test full-suite pass. No budget or numerical tolerance was increased.

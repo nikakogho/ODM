@@ -5,6 +5,11 @@ historical components need rebuilding. Canonical names and acceptance criteria
 remain in [remaining-checkpoints.md](remaining-checkpoints.md). All parent R
 gates below remain open. Component passes retain their recorded scope.
 
+For the 21 September finite-receiver/brake continuation, use
+[current-simulation-status.md](current-simulation-status.md). The historical
+checkpoint below is retained for provenance, not presented as the newest
+result. The exact parent completion tasks in the table still apply.
+
 Latest prior checkpoint: `c672e0f`, a preloaded translating 160 kg model lifted
 about 3 cm, stopped and handed over to a brief brake-only hold. The 428-test
 experimental regression passed. That does not establish launch, full travel,

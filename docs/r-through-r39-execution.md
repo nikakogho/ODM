@@ -1,5 +1,24 @@
 # Computer-completable programme through R39
 
+21 September continuation: the finite-receiver branch now preserves the
+actual 120 kg person plus 40 kg equipment state through lift, attempted stop,
+settling, finite brake application and powered unloading. The 1.5 s settling
+criterion still fails after mesh/time refinement; four-point support has not
+demonstrated a fix. Unloading transfers approximately 109.5 N m to the assumed
+brake. A longer, independently audited guard window then permits ideal
+isolation at 1.73 s and 20 ms of brake-only continuation. Missing observations
+refuse isolation on the identical pre-switch physical trace. The complete
+8/16-cell transfer comparison passes 14 checks, including cable shape,
+material velocity and tension. See
+[current status](current-simulation-status.md),
+[unloading](r06-receiver-powered-unload.md), and the
+[motor convention audit](r07-motor-convention-audit.md).
+The [3D replay](r37-finite-receiver-replay.md) shows actual saved geometry;
+the [brake catalogue audit](r31-brake-catalogue-audit.md) exposes a mass-budget
+incompatibility in one off-the-shelf pairing and unverified actuation timing.
+This is continuing R04/R06/R07/R12/R13/R20/R24 integration, not completion of
+those parent gates. R40 remains open and computer work is not exhausted.
+
 16 September update: R22.b.3 now passes the complete fresh two-cycle lifecycle,
 exact split replay, four fresh-process checks and unchanged sources. Its bounded
 receipt is [here](r22-joined-motion-lifecycle.md). Sparse full-motion mesh checks

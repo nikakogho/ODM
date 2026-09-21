@@ -3,6 +3,30 @@
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
+## Newest bounded result: finite-receiver transfer and replay
+
+The actual 8/16-cell states now continue through brake application, motor
+unloading, a qualifying observation window and 20 ms of isolated holding.
+All 14 [transfer refinement checks](r06-finite-transfer-refinement.md) pass.
+This does not retroactively make the earlier stop/settling deadline pass, nor
+validate real brakes, sensing or indefinite support. The
+[3D replay](r37-finite-receiver-replay.md) displays 203 actual saved frames
+from the 8-cell branch, with body frames, strap endpoints and cable geometry.
+Desktop and narrow-browser checks are recorded there.
+
+The expanded regression ran 687 tests with unchanged sources: 686 passed and
+one hit an elapsed-time budget during a documented host sleep. The exact
+unchanged-source replay passes in 12.772 s. This is not labeled an
+uninterrupted full-suite pass; see the [regression receipt](r13-support-layout-regression.md).
+
+The [manufacturer brake audit](r31-brake-catalogue-audit.md) now rejects one
+previously plausible torque-only parts combination on carried mass. Catalogue
+switching times are mean values, not guaranteed bounds. The next simulation
+change is explicit actuator-delay sensitivity, not a claim that the existing
+assumed 50 ms ramp represents a purchased brake.
+
+## Detailed history and limits
+
 Latest loaded rotating result: a centered **100 ms** full-stiffness, 160 kg
 open-loop motion produces about **0.588 mm** rise. The 16/32-cell dimensional
 error and effective temporal-refinement campaign passes all nine gates;
@@ -44,8 +68,15 @@ An unchanged-controller 1.5 s exploratory extension also fails, now mainly
 because of sideways equipment motion. A fresh four-point support candidate
 also fails (2.113 mm/s maximum final speed versus 1.874 mm/s baseline), despite
 unchanged aggregate strap stiffness/damping; it is not promoted as a fix.
-An explicitly still-moving brake-application probe is running as a separate
-branch, not as transfer from an already stopped/qualified endpoint.
+An explicitly still-moving brake-application probe passes its numerical
+checks as a separate branch. Powered unloading then transfers about 109.5 N m
+onto the brake at 1.7 s, with negligible motor current and clutch reaction.
+The first 12 ms guard window correctly refuses insufficient dwell. A 30 ms
+window with unchanged thresholds permits ideal isolation at 1.73 s and a
+20 ms brake-only continuation. Independent physical-state decision/energy
+replay passes; this is not indefinite support or whole-body qualification. The 8/16-cell
+settling comparison passes its numerical gates but confirms the earlier
+quietness failure rather than resolving it.
 See [stop diagnosis](r24-receiver-stop-diagnosis.md).
 This receiver has not yet been qualified through
 the lift/stop lifecycle and does not model capture or retention failure.
@@ -57,7 +88,11 @@ See [person tracking](r24-person-tracking.md),
 
 The expanded support-layout regression ran **665 tests** with one runtime
 budget error in a historical clutch-reversal test, no assertion failures and
-unchanged sources. It is not a pass; isolated replay is pending. See
+unchanged sources. It is not a pass; the exact isolated one-test replay passes
+in 43.265 s. The isolated 669-test full run has zero failures, errors or skips,
+but its source-set receipt fails because one plotting script was added during
+the run. All originally recorded hashes are unchanged; the precise difference
+is retained separately, not relabeled as a clean frozen-source pass. See
 [regression diagnosis](r13-support-layout-regression.md).
 
 The latest passing receiver/control regression has **643 tests**, no failures,
