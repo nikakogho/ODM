@@ -53,6 +53,13 @@ the change is in the comparison report, not the physical results. SHA256:
 
 ## Remaining boundary
 
+The same input also passes all 21 checks at **5 ms** in
+`work/r30-explicit-tilted-5ms-v1` (113.165 s, unchanged sources).
+Maximum temporal cable-tension difference is 3.43e-7 N, cable-velocity
+difference 1.05e-10 m/s, and reported whole-run energy residual magnitude
+1.17e-10 J. This extends the horizon, not the physical assumptions or mesh
+coverage. The clutch remains locked and brake free.
+
 This demonstrates parameter/pose input reaching actual short coupled motion.
 It does not establish a new stable equilibrium, general controller adaptation,
 long-duration motion, spatial refinement, launch/capture, layout suitability,
