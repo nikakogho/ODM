@@ -109,3 +109,27 @@ does not substitute the reduced reference plant for the real joined plant.
 Two unit tests pass: exact reference-command parity over five times without
 state mutation, and correct layout/relative-coordinate handling with malformed
 input rejection. It has not yet qualified unloading the supported person.
+
+### Full application after the person stop
+
+`work/r06-person-stopped-brake-ramp-v1` passes **nine gates and 11 tests**.
+It starts at the verified 0.7 s stopped-person endpoint and continues to
+0.75 s, completing the assumed 50 ms ramp. The brake reaches zero reel slip
+at about 0.7003182 s and remains locked. At that instant capacity is about
+0.955 N m, because the motor still supports almost all of the load. This is
+**not a test of arresting a falling person with a 0.955 N m brake**.
+
+The full ramp reaches 150 N m available capacity. Actual current peaks below
+65.739 A. Original pre-lift energy-reference and local-continuation checks both
+pass, including the carried numerical-defect and projection-work ledgers.
+Mesh endpoint person-position difference is 3.27e-7 m, speed difference
+6.53e-8 m/s; maximum saved temporal full-state difference is 1.88e-7.
+No physical state or strap preload was reset at the handover boundary.
+
+The next campaign, `run_braked_rotor_unload.py`, keeps both friction ports
+engaged while reducing motor preload over a declared 150 ms horizon. It
+checks the same full plant at three mesh/tolerance settings, original energy,
+current, and final sampled rotor/current/mesh-torque quietness. Three quiet
+samples spanning 10 ms are **not** a continuous dwell certificate or permission
+to disconnect anything. No clutch disconnection or electrical isolation occurs
+in that campaign; subsequent guarded switching remains separate work.
