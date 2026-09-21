@@ -1,0 +1,111 @@
+{
+  "analysis_passed": true,
+  "hardware_validated": false,
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\report_motor_conventions.py": "b86e45a3dce6f16825e5045180455132b8fda04632936208fbfae94bfd7a14c8",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\motor_convention_audit.py": "4435867373e8acfcba742cfaedce20c92d0f9392a51ab1b67e9906a179293593",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\scenarios\\stage_03_electrical_1d.json": "bf80c60a4bed35db7a90c65b691b42f0dd140e674cc7ab220751b0c0d7fe633e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\test_motor_convention_audit.py": "32170ad674149ffc74c9c4882ca8f4cc23a352ff7c6879e8835085727c3f0801"
+  },
+  "tests_run": 3,
+  "proxy_parameters": {
+    "voltage": 48.0,
+    "resistance": 0.15,
+    "kt": 0.06820926132509801,
+    "viscous": 0.0001
+  },
+  "proxy_no_load": {
+    "rpm": 6698.403871864217,
+    "current_A": 1.0283870540848346
+  },
+  "published_no_load": {
+    "rpm": 6500.0,
+    "current_A": 1.5
+  },
+  "prior_stage3_parameters": {
+    "published_phase_resistance": {
+      "value": 0.0335,
+      "unit": "ohm",
+      "confidence": "B",
+      "source_id": "SRC-MOTOR-CURVE",
+      "use": "ledger_only_pending_measurement_convention"
+    },
+    "equivalent_resistance": {
+      "value": 0.14856081708449395,
+      "unit": "ohm",
+      "confidence": "B",
+      "derivation": "48 V divided by the manufacturer's extrapolated 323.1 A stall current",
+      "note": "Curve-calibration parameter; it is not the published phase resistance."
+    },
+    "equivalent_back_emf_constant": {
+      "value": 0.07019050140764145,
+      "unit": "V_s_per_rad",
+      "confidence": "B",
+      "derivation": "Chosen with equivalent resistance to reproduce 48 V, 6500 rpm, 1.5 A no load"
+    },
+    "published_torque_constant": {
+      "value": 0.072,
+      "unit": "N_m_per_A",
+      "confidence": "B",
+      "source_id": "SRC-MOTOR-CURVE"
+    },
+    "inductance": {
+      "value": 0.0001,
+      "unit": "H",
+      "confidence": "D",
+      "note": "Provisional until exact motor measurement."
+    }
+  },
+  "comparisons": [
+    {
+      "name": "maximum_efficiency",
+      "published": {
+        "speed_rpm": 6078.0,
+        "current_A": 22.5,
+        "torque_N_m": 1.5114,
+        "output_power_W": 961.9,
+        "efficiency": 0.891
+      },
+      "proxy": {
+        "current_A": 30.5714285714285,
+        "shaft_torque_Nm": 2.021605893348405,
+        "shaft_power_W": 1286.725206379229,
+        "copper_W": 140.1918367346932,
+        "drag_W": 40.51152831464587,
+        "power_residual_W": -4.263256414560601e-14
+      },
+      "differences": {
+        "current_A": 8.071428571428498,
+        "shaft_torque_Nm": 0.510205893348405
+      },
+      "allowed_for_design": false
+    },
+    {
+      "name": "maximum_output",
+      "published": {
+        "speed_rpm": 3250.0,
+        "current_A": 163.0,
+        "torque_N_m": 11.6265,
+        "output_power_W": 3956.9,
+        "efficiency": 0.506,
+        "allowed_operating_point": false
+      },
+      "proxy": {
+        "current_A": 165.2380952380952,
+        "shaft_torque_Nm": 11.236734498542779,
+        "shaft_power_W": 3824.3012763541064,
+        "copper_W": 4095.5442176870733,
+        "drag_W": 11.583077387389595,
+        "power_residual_W": 1.262989712813578e-12
+      },
+      "differences": {
+        "current_A": 2.2380952380952124,
+        "shaft_torque_Nm": -0.3897655014572212
+      },
+      "allowed_for_design": false
+    }
+  ],
+  "scope": "Motor-only constant-48V steady scalar reciprocal model. Excludes ESC, battery, gearbox and controller. Does not establish current convention equivalence, continuous ratings, measured thermal loss or a refitted motor. No existing physics changed.",
+  "sources_unchanged": true
+}
