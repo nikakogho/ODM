@@ -29,6 +29,11 @@ seven checks at two tolerances plus an independent twelve-test audit. At
 1.58 s its reel is locked, but equipment still moves at 1.624 mm/s and the
 clutch carries 109.57 N m; the brake carries only 0.088 N m. It is a separate
 timing-sensitivity branch, not the already replayed baseline transfer chain.
+That delayed branch now also passes unloading, independent state/energy audits,
+guarded ideal isolation at 1.76 s and holding to 1.78 s on the 8-cell mesh.
+Both unloading files exactly reproduce the fresh-process reference. Its
+16-cell chain and full spatial comparison are still pending; the existing
+203-frame replay shows the older zero-delay branch, not this new trace.
 
 ## Detailed history and limits
 

@@ -77,7 +77,7 @@ continues to 1.73 s. Full-state temporal difference is 5.54e-9. Tight endpoint:
 brake reaction -109.592594 N m, clutch reaction -0.000358 N m, current
 -9.91e-6 A, person speed 0.943828 mm/s and equipment speed 0.130076 mm/s.
 Electronics are still powered; guard/isolation and independent unloading
-recomputation remain subsequent checks.
+recomputation were subsequent checks, now recorded below.
 
 The unloading runner now validates the declared application timing rather
 than requiring exactly 50 ms. Explicit-profile traces require a passing
@@ -86,3 +86,29 @@ Unsupported torque ratings are refused instead of silently treated as 150 N m.
 `work/r13-receiver-timing-selected-v1` passes 21 focused tests, no failures,
 errors or skips, with unchanged sources in 21.866 s. This selected regression
 does not replace the earlier interrupted 687-test full receipt.
+
+## Complete delayed 8-cell chain
+
+`work/r06-delayed-receiver-chain-8-v1` passes with unchanged sources in
+651.169 s. It independently re-audits the existing brake (7 checks, 14 tests),
+repeats unloading (9 checks, 2 tests), audits unloading (6 checks, 2 tests),
+continues the guard/hold (8 checks, 9 tests), and audits that continuation
+(4 checks, 3 tests). These are component counts, not unique full-suite tests.
+
+Both complete unloading case files are byte-identical to the fresh-process
+reference, including clocks, states, events and ledgers. This verifies the
+shared-interpreter runner for this case, not universal process equivalence
+or a controlled performance speedup.
+
+The observation window runs from 1.73 to 1.76 s, then ideal electrical
+isolation is followed by 20 ms of holding to 1.78 s. Both tolerances agree
+on isolation. The tighter endpoint has person speed 0.670703 mm/s and
+equipment speed 0.250260 mm/s. Maximum independently recomputed original
+energy error during guard/hold is 1.514e-9 J; the full-state temporal
+difference is 7.871e-9. Missing observations still refuse isolation.
+
+This is a powered, catalogue-inspired timing sensitivity followed by ideal
+isolation, not a power-loss scenario or a measured brake. A 16-cell repeat
+and spatial comparison remain before this branch's refinement gate closes.
+The original stop/settling failure, geometry/inertia uncertainty, finite
+switching hardware, long-duration support and full R06 gate remain open.

@@ -25,6 +25,10 @@ propagation, unknown-component refusal, a real subprocess timing-mismatch
 refusal before output creation, and detection of changed replay state. Most
 dispatch is mocked: these tests alone do **not** establish physics equivalence.
 The actual file-backed campaign and fresh-process comparison are separate gates.
+Those gates now pass for `work/r06-delayed-receiver-chain-8-v1`: all five
+executed components pass, the source snapshot is unchanged, and both complete
+unloading files exactly match the independent fresh-process reference.
+Recorded chain elapsed time is 651.169 s. This is not a matched speed benchmark.
 The focused source-frozen checkpoint `work/r13-receiver-timing-selected-v1`
 passes all 21 selected timing, activation, unloading, trace and dispatch tests.
 
