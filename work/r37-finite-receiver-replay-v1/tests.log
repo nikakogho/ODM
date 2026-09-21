@@ -1,0 +1,19 @@
+setUpClass (scripts.test_receiver_replay_geometry.Tests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (scripts.test_receiver_replay_geometry.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_receiver_replay_geometry.py", line 11, in setUpClass
+    cls.model=receiver.Model(m,tuple(y[18:21]));cls.y=np.r_[y,0.]
+              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 7, in __init__
+  File "C:\Users\nikak\source\repos\ODM\scripts\compliant_receiver_person.py", line 24, in __post_init__
+    if not isinstance(value,tuple) or len(value)!=3 or any(type(x) not in (int,float) or not np.isfinite(x) for x in value):raise ValueError('Three finite explicitly owned receiver axes')
+                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Three finite explicitly owned receiver axes
+
+----------------------------------------------------------------------
+Ran 0 tests in 8.707s
+
+FAILED (errors=1)
