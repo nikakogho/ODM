@@ -57,3 +57,7 @@ accounting, and validate static, perturbed, nonvertical and eventful cases.
 Do not merely subtract the observed acceleration, freeze cable cells, invent
 a balancing material velocity or loosen the stationary targets to hide it.
 This correction and its validation are computer work, not a human-only block.
+
+The first [separate vertical reconstruction candidate](r30-vertical-gravity-flux-candidate.md)
+now passes local static/perturbed checks. It is not adopted in the coupled
+receiver/person model, and the original diagnosed residual remains there.

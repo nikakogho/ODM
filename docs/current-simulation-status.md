@@ -31,6 +31,11 @@ mesh/flux diagnostic cases verify the explanation. This is not person
 acceleration and does not invalidate transient comparisons; it prevents an
 exact-equilibrium claim. Gravity-balanced reconstruction is the next numerical
 correction gate before the bounded initialization solve.
+The [opt-in vertical correction](r30-vertical-gravity-flux-candidate.md) now
+passes 13 focused tests and six 50-microsecond static/perturbed cases. This
+small cable-only result is not the 50-millisecond person trace and has not
+replaced its production flux. Coupled/generalized reconstruction and the
+bounded initialization solve remain computer work.
 
 ## Newest bounded result: finite-receiver transfer and replay
 
