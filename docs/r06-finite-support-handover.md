@@ -53,3 +53,18 @@ error is 1.52e-9 J. The qualifying quiet history begins at 1.705 s; the longer
 window therefore supplies real additional observations rather than crediting
 unobserved dwell. This remains the same physical model, not independent
 physical validation.
+
+## Missing observations: paired refusal
+
+`work/r06-finite-support-missing-observations-v1` passes eight checks and nine
+guard tests. It preserves power and both locks through 1.73 s, reporting
+`missing_observation`. Independent saved-state replay passes four checks and
+three structural tests, including exact mode/event retention and original
+energy accounting.
+
+`work/r06-finite-handover-prefix-comparison-v1` passes two tests and exact
+comparisons at both tolerances. The missing-observation and nominal runs share
+all 31 pre-switch physical states/clock/ledgers bit for bit. The short/long
+observation-window cases share the first thirteen. Thus this narrow test
+isolates observation availability/dwell as the reason for different decisions;
+it does not pretend to simulate an actual failed sensor or prove fault coverage.
