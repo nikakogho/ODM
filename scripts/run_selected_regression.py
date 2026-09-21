@@ -17,6 +17,7 @@ def sources():
     files=list(Path('scripts').glob('*.py'))+list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
     files += [Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
     files += [Path('simulation/configs/component-layout-example.json')]
+    files += [Path('work/r30-receiver-design-v1/design.json'),Path('work/r24-person-receiver-stop-v1/16-1e-08.json')]
     return {str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(files)}
 
 

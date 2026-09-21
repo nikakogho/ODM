@@ -84,6 +84,10 @@ def sources():
     paths+=list(Path('scripts').glob('*mass_properties*.py'))+[Path('scripts/audit_equipment_envelope.py')]
     paths+=list(Path('scripts').glob('*component_layout_inputs*.py'))
     paths+=[Path('scripts/audit_component_layout.py'),Path('simulation/configs/component-layout-example.json')]
+    paths+=list(Path('scripts').glob('*receiver_initial_state*.py'))
+    paths+=[Path('scripts/export_receiver_initial_reference.py')]
+    paths+=[Path('scripts/run_initial_parameter_checks.py')]
+    paths+=[Path('work/r30-receiver-design-v1/design.json'),Path('work/r24-person-receiver-stop-v1/16-1e-08.json')]
     paths+=[Path('work')/name/'16-1e-08.json' for name in ('r24-person-controlled-stop-v1','r06-person-stopped-brake-ramp-v1','r06-person-braked-unload-v1','r06-person-isolated-hold-v1')]
     paths+=list(Path('scripts').glob('*event_policy_handoff*.py'))+[Path('scripts/diagnose_event_scalar.py'),Path('work/r12-event-scalar-witness-v1/event-policy-before.py'),Path('work/r24-stopping-retrieval-v1/0.0002-1e-08.json')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
@@ -181,6 +185,7 @@ names+=['scripts.test_zero_capacity_brake_activation']
 names+=['scripts.test_receiver_timing_chain']
 names+=['scripts.test_mass_properties']
 names+=['scripts.test_component_layout_inputs']
+names+=['scripts.test_receiver_initial_state']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

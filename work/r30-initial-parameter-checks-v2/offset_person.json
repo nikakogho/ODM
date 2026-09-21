@@ -1,0 +1,487 @@
+{
+  "name": "offset_person",
+  "model": {
+    "base": {
+      "drive": {
+        "mechanical": {
+          "carrier": {
+            "cells": 2,
+            "ea": 2500000.0,
+            "density": 0.015,
+            "hook_mass": 0.45,
+            "dry_mass": 40.0,
+            "dry_inertia": [
+              10.0,
+              15.0,
+              10.0
+            ],
+            "total_length": 25.0,
+            "core_radius": 0.05,
+            "width": 0.08,
+            "diameter": 0.005,
+            "packing": 0.8,
+            "drum_axial_inertia": 0.001,
+            "motor_axial_inertia": 0.002,
+            "gear_axial_inertia": 0.01,
+            "drum_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "outlet": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "gravity": [
+              0.0,
+              -9.81,
+              0.0
+            ],
+            "lower_mass": 0.0,
+            "lower_inertia": [
+              5.0,
+              5.0,
+              5.0
+            ],
+            "upper_joint": [
+              0.0,
+              -0.4,
+              0.0
+            ],
+            "lower_joint": [
+              0.0,
+              0.4,
+              0.0
+            ],
+            "joint_stiffness": 0.0,
+            "person_mass": 0.0,
+            "person_inertia": [
+              10.0,
+              15.0,
+              10.0
+            ],
+            "person_position": [
+              0.0,
+              -0.3,
+              0.15
+            ]
+          },
+          "cells": 16,
+          "flange_radius": 0.1,
+          "flux": "directional",
+          "fixed_hook": null
+        },
+        "gear": {
+          "circuit": {
+            "inductance": 0.001,
+            "motor_resistance": 0.15,
+            "esc_resistance": 0.01,
+            "inertia": 0.002,
+            "viscous": 0.0001,
+            "bus_capacity": 0.01,
+            "battery_capacity_ah": 9.0,
+            "empty_voltage": 42.0,
+            "full_voltage": 58.8,
+            "battery_resistance": 0.1,
+            "discharge_limit": 90.0,
+            "charge_limit": 9.0,
+            "dump_resistance": 2.0,
+            "dump_voltage": 59.0,
+            "maximum_bus_voltage": 80.0,
+            "snubber_resistance": 2.0
+          },
+          "ratio": 25.0,
+          "output_inertia": 0.01,
+          "mesh_stiffness": 100000.0,
+          "mesh_damping": 0.1,
+          "output_viscous": 0.0001
+        }
+      },
+      "person": {
+        "segments": [
+          {
+            "parent": -1,
+            "mass": 70.0,
+            "inertia": [
+              5.0,
+              6.0,
+              5.0
+            ],
+            "parent_joint": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "child_joint": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stiffness": 0.0,
+            "damping": 0.0
+          },
+          {
+            "parent": 0,
+            "mass": 50.0,
+            "inertia": [
+              3.0,
+              4.0,
+              3.0
+            ],
+            "parent_joint": [
+              0.0,
+              -0.2,
+              0.0
+            ],
+            "child_joint": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "stiffness": 20.0,
+            "damping": 1.0
+          }
+        ],
+        "gravity": [
+          0.0,
+          -9.81,
+          0.0
+        ]
+      },
+      "straps": [
+        {
+          "chassis_point": [
+            0.12,
+            0.0,
+            0.05
+          ],
+          "segment": 0,
+          "body_point": [
+            0.12,
+            0.1,
+            0.05
+          ],
+          "rest": 0.37057,
+          "stiffness": 20000.0,
+          "damping": 100.0
+        },
+        {
+          "chassis_point": [
+            -0.12,
+            0.0,
+            -0.05
+          ],
+          "segment": 0,
+          "body_point": [
+            -0.12,
+            0.1,
+            -0.05
+          ],
+          "rest": 0.37057,
+          "stiffness": 20000.0,
+          "damping": 100.0
+        }
+      ],
+      "routed_straps": [],
+      "contacts": [],
+      "joint_cones": []
+    },
+    "anchor": [
+      0.0,
+      1.0164061685856227,
+      0.0
+    ],
+    "stiffness": [
+      100000.0,
+      100000.0,
+      100000.0
+    ],
+    "damping": [
+      10.0,
+      10.0,
+      10.0
+    ]
+  },
+  "values": {
+    "equipment_q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -0.027380023240182825,
+      0.0
+    ],
+    "equipment_v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "terminal_position_m": [
+      0.0,
+      1.00062928207,
+      0.0
+    ],
+    "terminal_velocity_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cable_gradients": [
+      [
+        0.0,
+        1.000629254479375,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629258158125,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629261836875,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629265515625,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629269194375,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629272873125,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629276551875,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629280230625,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629283909375,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629287588125,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629291266875,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629294945625,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629298624375,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629302303125,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629305981875,
+        0.0
+      ],
+      [
+        0.0,
+        1.000629309660625,
+        0.0
+      ]
+    ],
+    "cable_material_velocity_m_s": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "current_A": -64.22593696696886,
+    "bus_V": 48.643190654635404,
+    "ocv_V": 50.0,
+    "drive_heat_J": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "person_q": [
+      0.05,
+      -0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "person_v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "body_heat_J": 0.0,
+    "receiver_heat_J": 0.0
+  },
+  "construction": {
+    "cable_closure_m": 0.0,
+    "equilibrium_solved": false,
+    "model_changed": false,
+    "scope": "Explicit fresh kinematics and electrical/heat domains only. No preload fit, equilibrium, controller initialization or time continuation."
+  },
+  "equipment_acceleration": [
+    4.000444403644227,
+    -2.8359487267444625,
+    0.0,
+    0.0,
+    -5.920852790175721e-17,
+    1.4190531213779265e-15,
+    -1.8189894035458565e-12,
+    -3.470140148147811e-15,
+    3.637978807091713e-12
+  ],
+  "person_acceleration": [
+    -1.8799896672797103,
+    0.9538624087387328,
+    0.0,
+    0.0,
+    1.4802973661668753e-16,
+    4.423505099481673,
+    0.0,
+    0.0,
+    1.9905772947667515
+  ],
+  "current_derivative_A_s": 0.0,
+  "strap_loads": [
+    650.8577482985501,
+    650.8577482985501
+  ],
+  "modes": [
+    0,
+    2
+  ],
+  "finite": true,
+  "receiver_power_balance": 0.0,
+  "internal_port_balance": -1.1368683772161603e-13
+}
