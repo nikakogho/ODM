@@ -79,3 +79,20 @@ Limitations remain explicit:
   response, finite receiver strength, tissue safety or full lifecycle coverage.
 - Any unresolved zero-time event, unchanged event mode or event-budget overflow
   fails instead of silently skipping time.
+
+### Saved moving-person ramp result
+
+`work/r06-person-moving-brake-ramp-v2` passes seven declared gates and 11
+focused tests. The 5 ms continuation starts at the previous 100 ms moving
+endpoint, with every physical coordinate and heat state retained. The brake
+capacity reaches only **15 N m**, not 150 N m. It generates about **0.02847 J**
+of heat; the reel is still slipping and the powered person is still rising.
+No arrest event occurs. This is consistent with testing the beginning of brake
+application, not a completed stop. Mesh differences are 2.32e-8 m in person
+position and 5.99e-7 m/s in person speed; temporal full-state difference is
+3.14e-6 (mixed coordinate diagnostic), energy error below 4.66e-10 J.
+
+V1 is retained as a runner-construction failure: it attempted to deserialize
+a nonexistent policy class before any continuation case ran. V2 rebuilds the
+existing policy from the unchanged initial fixture and checks its serialized
+parameters against the parent before using the saved moving state.
