@@ -80,3 +80,20 @@ roundtrip, source-integrity and three input tests. Every value is labeled as
 an assumption from the specific saved 16-cell scenario. This is a design
 document, not a state checkpoint or a claim that edited designs pass the
 source scenario's tests.
+
+V2 now passes all five same-geometry follow-up gates. The terminal-speed
+difference falls from 8.05e-5 m/s (8/16) to 4.06e-5 m/s (16/32), a ratio of
+0.5044, consistent with approximately first-order endpoint convergence in
+this probe. The 32-cell energy error is below 2.33e-10 J and accepted closure
+below 6.67e-16 m. This remains an endpoint witness, not a full-travel or full-
+trajectory convergence result. Runtime for the 32-cell 5 ms integration was
+109.37 s in this run, so longer campaigns need bounded intervals.
+
+The next controller candidate accounts for receiver compliance in the
+low-frequency series-spring/damper design only. The actual plant is unchanged
+and retains the moving terminal mass. Three tests pass: exact initial hold
+command, series-compliance relation, stiff-receiver limiting coefficients,
+current/voltage command bounds, unchanged physical state, and rejection of
+unsupported initial geometry/motion. No compliant-receiver controlled
+trajectory has passed yet. The ideal-anchor coefficient calculation used
+inside this design is not installed as a physical constraint in the plant.
