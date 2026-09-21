@@ -57,3 +57,12 @@ or selected physical assembly follows from this table.
 The next useful step is a concrete residual-kit and layout inventory, followed
 by fresh dynamic cases for the retained envelope. The result supplies something
 specific to investigate; it is not a reason to skip those gates.
+
+Main-checkout replay: `work/r32-combined-caliper-grid-main-v1` reproduces all
+576 case records byte-for-byte against V2 (SHA256
+`3a23dc46303b4bad893da05402b7cfff8ececf43a927081a941593f15a029727`).
+The companion `work/r31-light-caliper-torque-wear-main-v1` reproduces the
+3/12 nominal-demand passes, still with no hardware qualification.
+`work/r30-r32-integrated-selected-v2` passes 29 focused tests with unchanged
+sources, including all 22 catalogue/combined/market tests plus seven spatial
+postprocessor tests. This is not a replacement full-suite receipt.

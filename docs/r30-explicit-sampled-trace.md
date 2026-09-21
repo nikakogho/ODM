@@ -22,7 +22,30 @@ and event-history equality with recording on/off.
 This is temporal/split verification of one assumed input. It does not prove
 equilibrium, robust control, complete continuous-time error bounds, spatial
 convergence throughout the longer trace, or real-world suitability. The
-earlier 5 ms spatial endpoint receipt remains separate.
+earlier 5 ms spatial endpoint receipt remains separate. The later sampled
+spatial check below extends that evidence, not to unsampled times.
+
+## 32-cell and sampled spatial checkpoint
+
+`work/r30-explicit-tilted-32-50ms-v1` passes all eight grouped temporal/split
+checks in 524.923 s: 3,371 accepted steps, 90,456 counted RHS evaluations,
+maximum accepted closure 6.67e-16 m and fixed-interval energy error 5.83e-10 J.
+The unchanged 16/32-cell traces compare at all 11 saved observations in
+`work/r30-explicit-tilted-50ms-spatial-v1`: all 15 checks pass.
+Maximum differences are 6.49e-9 m position, 1.28e-5 m/s translation rate,
+3.23e-5 m/s cable material velocity, and 0.02028 N cable tension.
+
+The comparator requires the same physical model except cell count, the same
+affine fresh cable field, identical non-cable inputs/command, passing parent
+gates and unchanged common physics implementation (477 files here). It now
+explicitly refuses eventful or missing event histories in sampled mode:
+matching modes at frames alone cannot qualify event timing. Both traces have
+empty event histories. Seven comparator tests are included in the 29-test
+passing receipt `work/r30-r32-integrated-selected-v2`; the other tests cover
+the separately integrated caliper and combined-capacity screens.
+
+This is recorded-state mesh agreement for one 50 ms transient, not an
+asymptotic convergence proof, eventful mission, equilibrium or hardware gate.
 
 ## Completed 50 ms gate
 

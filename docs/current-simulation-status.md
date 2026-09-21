@@ -5,6 +5,16 @@ deliverable. It does **not** mark all computer work complete.
 
 ## Newest bounded result: finite-receiver transfer and replay
 
+Latest extension: the explicit tilted-input 32-cell 50 ms trace and the
+16/32-cell comparison pass all declared gates at 11 saved times. Maximum
+cable-tension difference is 0.02028 N. See the
+[sampled trace checkpoint](r30-explicit-sampled-trace.md). A separate frozen
+29-test focused run covers the sampled postprocessor and integrated caliper
+screens; the older 766-test full receipt does not cover those later additions.
+The parts grid reproduces its 576 case records byte-for-byte on the main
+checkout. R12 runtime profiling is next; R40 remains open and computer work
+is not exhausted.
+
 The actual 8/16-cell states now continue through brake application, motor
 unloading, a qualifying observation window and 20 ms of isolated holding.
 All 14 [transfer refinement checks](r06-finite-transfer-refinement.md) pass.
@@ -65,6 +75,15 @@ The [50 ms sampled transient](r30-explicit-sampled-trace.md) now passes eight
 grouped temporal/split, heat, clock and accepted-state geometry checks.
 General equilibrium/control, operational-duration motion and full-trace
 spatial refinement of this changed-input case remain open.
+
+The [lighter caliper review](r31-light-caliper-screen.md) now has a tested
+torque/wear/friction screen and a [combined feasibility grid](r32-combined-caliper-envelope.md).
+Of 576 conditional cases, 91 meet the declared necessary conditions; six
+configurations pass all six sampled wear/friction cases. They depend on an
+explicit 8 kg residual-kit allowance and are not selected or qualified BOMs.
+After integration, 28 selected comparison/caliper/drivetrain tests pass in
+`work/r30-r32-integrated-selected-v1` with unchanged sources. That is separate
+from the earlier 766-test full receipt.
 
 ## Detailed history and limits
 

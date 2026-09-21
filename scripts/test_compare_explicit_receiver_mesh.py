@@ -29,5 +29,29 @@ class Tests(unittest.TestCase):
         state=self.states[1].copy();state[25]+=.00001;state[28]-=.00001
         with self.assertRaises(ValueError):audit.same_initial_problem(self.models[0],self.states[0],self.models[1],state)
 
+    def test_sampled_clock_and_missing_observation_refused(self):
+        manifest=dict(steps=2,observation_interval_s=.005)
+        case=dict(samples=[dict(time=t,physical=[],modes=None,events=[]) for t in (0.,.005,.01)])
+        rows,end=audit.observations(manifest,case,True)
+        self.assertEqual(end,.01);self.assertEqual(len(rows),3)
+        case['samples'][1]['time']=.006
+        with self.assertRaises(ValueError):audit.observations(manifest,case,True)
+        case['samples'].pop()
+        with self.assertRaises(ValueError):audit.observations(manifest,case,True)
+
+    def test_eventful_or_missing_history_refused(self):
+        manifest=dict(steps=1,observation_interval_s=.005)
+        for history in (None,[dict(time=.002)]):
+            case=dict(samples=[dict(time=t,physical=[],modes=None,events=history) for t in (0.,.005)])
+            with self.assertRaisesRegex(ValueError,'event histories'):
+                audit.observations(manifest,case,True)
+
+    def test_endpoint_clock_and_nonsampled_compatibility(self):
+        case=dict(initial=[],state=dict(time=.005,physical=[],modes=(0,2)))
+        rows,end=audit.observations(dict(duration_s=.005),case,False)
+        self.assertEqual(len(rows),2);self.assertEqual(end,.005)
+        case['state']['time']=float('nan')
+        with self.assertRaises(ValueError):audit.observations(dict(duration_s=.005),case,False)
+
 
 if __name__=='__main__':unittest.main()

@@ -43,8 +43,10 @@ calipers plus those discs add about 8.13 kg. With the earlier 22.56 kg gearbox/
 limiter pair, this leaves only about 9.31 kg of the assumed 40 kg allowance
 for everything else. This is a screening lead, not a demonstrated feasible BOM.
 
-Next computer work: tested torque/wear/radius screening, release-system mass
-and timing sensitivity, and a complete component layout. A custom alternative
+The [tested torque/wear screen](r31-caliper-numerical-screen.md) and
+[coupled mass/drivetrain envelope](r32-combined-caliper-envelope.md) now add
+nominal parameter screening. Next: release-system mass and timing sensitivity,
+and a complete component layout. A custom alternative
 must meet the same quantified requirements; being custom is not evidence that
 it is cheap, light or reliable.
 
