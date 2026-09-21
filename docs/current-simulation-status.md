@@ -24,6 +24,11 @@ previously plausible torque-only parts combination on carried mass. Catalogue
 switching times are mean values, not guaranteed bounds. The next simulation
 change is explicit actuator-delay sensitivity, not a claim that the existing
 assumed 50 ms ramp represents a purchased brake.
+The first [delayed application](r06-delayed-receiver-brake.md) now passes
+seven checks at two tolerances plus an independent twelve-test audit. At
+1.58 s its reel is locked, but equipment still moves at 1.624 mm/s and the
+clutch carries 109.57 N m; the brake carries only 0.088 N m. It is a separate
+timing-sensitivity branch, not the already replayed baseline transfer chain.
 
 ## Detailed history and limits
 

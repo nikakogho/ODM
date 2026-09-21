@@ -79,6 +79,7 @@ def sources():
         paths+=list(Path('scripts').glob(pattern))
     paths+=[Path('scripts/'+name+'.py') for name in ('audit_unloading_states','run_receiver_unload','run_receiver_moving_brake','check_handover_comparisons')]
     paths+=list(Path('scripts').glob('*receiver_replay*.py'))+[Path('simulation/viewer/receiver-replay-template.html')]
+    paths+=list(Path('scripts').glob('*zero_capacity_brake_activation*.py'))
     paths+=[Path('work')/name/'16-1e-08.json' for name in ('r24-person-controlled-stop-v1','r06-person-stopped-brake-ramp-v1','r06-person-braked-unload-v1','r06-person-isolated-hold-v1')]
     paths+=list(Path('scripts').glob('*event_policy_handoff*.py'))+[Path('scripts/diagnose_event_scalar.py'),Path('work/r12-event-scalar-witness-v1/event-policy-before.py'),Path('work/r24-stopping-retrieval-v1/0.0002-1e-08.json')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
@@ -172,6 +173,7 @@ names+=['scripts.test_gear_load_loss','scripts.test_receiver_local_dynamics','sc
 names+=['scripts.test_receiver_lock_route','scripts.test_receiver_brake_trace']
 names+=['scripts.test_motor_convention_audit','scripts.test_unloading_trace_audit','scripts.test_finite_handover_trace','scripts.test_handover_prefix_check','scripts.test_finite_transfer_metrics']
 names+=['scripts.test_receiver_replay_geometry']
+names+=['scripts.test_zero_capacity_brake_activation']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)
