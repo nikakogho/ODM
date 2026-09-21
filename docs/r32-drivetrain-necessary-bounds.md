@@ -5,6 +5,14 @@ or a hardware approval. It retains 120 kg person mass and varies carried mass,
 radius, acceleration, speed and assumed gearbox efficiency. The 216 input
 combinations each evaluate five ratios, including infeasible results.
 
+21 September clarification: this retained screen uses its own stated 0.16 ohm
+assumption. The active rotating circuit uses 0.15 ohm; neither is a verified
+conversion of the manufacturer's phase resistance. See the
+[motor-convention audit](r07-motor-convention-audit.md). The
+[brake catalogue audit](r31-brake-catalogue-audit.md) also rejects specific
+brake/gearbox combinations under the assumed 40 kg equipment allowance.
+Passing the equations below does not mean a complete parts list fits that mass.
+
 The motor manufacturer currently lists 100 A maximum current, 4–14S for the
 140 KV family, and a short-time torque limit. Those are not interchangeable
 with a continuous thermal rating or a confirmed inverter phase-current
