@@ -67,6 +67,8 @@ def sources():
     paths+=[Path('scripts/test_stopping_campaign_gates.py'),Path('scripts/check_motion_trace_pair.py')]
     for pattern in ('*person_tracking*.py','*person_trace*.py','*person_drive_inputs*.py','*person_event_continuation*.py','*cached_person_command*.py','*cached_tracking_reference*.py','*cable_geometry_monitor*.py','*explicit_friction_phase*.py','*phase_transition_interval*.py','*phase_policy*.py','*brake_capacity_profile*.py'):
         paths+=list(Path('scripts').glob(pattern))
+    for pattern in ('*rotor_unload*.py','*compliant_receiver*.py','*person_disconnect*.py'):
+        paths+=list(Path('scripts').glob(pattern))
     paths+=list(Path('scripts').glob('*event_policy_handoff*.py'))+[Path('scripts/diagnose_event_scalar.py'),Path('work/r12-event-scalar-witness-v1/event-policy-before.py'),Path('work/r24-stopping-retrieval-v1/0.0002-1e-08.json')]
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
@@ -153,6 +155,7 @@ names+=['scripts.test_cable_body_port','scripts.test_carrier_material_port','scr
 names+=['scripts.test_inventory_kernel','scripts.test_physical_increment_jacobian','scripts.test_ideal_anchor','scripts.test_ideal_supported_inventory','scripts.test_ale_port_phase','scripts.test_ale_event_sync','scripts.test_ale_port_event_interval','scripts.test_ale_port_hybrid','scripts.test_ale_port_checkpoint']
 names+=['scripts.test_stable_material_operator','scripts.test_locked_solver_statistics','scripts.test_rotating_world_covariance','scripts.test_lifecycle_command_preflight','scripts.test_offset_supported_inventory','scripts.test_loaded_error_metrics','scripts.test_rotating_motion_policy','scripts.test_carrier_person_join','scripts.test_carrier_person_free_interval','scripts.test_rotating_locked_core','scripts.test_carrier_person_backend','scripts.test_supported_carrier_person','scripts.test_rotating_controlled_gates']
 names+=['scripts.test_person_tracking_policy','scripts.test_person_trace_quality','scripts.test_person_drive_inputs','scripts.test_cached_person_command','scripts.test_cached_tracking_reference','scripts.test_cable_geometry_monitor','scripts.test_explicit_friction_phase','scripts.test_phase_transition_interval','scripts.test_phase_policy','scripts.test_brake_capacity_profile','scripts.test_person_event_continuation']
+names+=['scripts.test_rotor_unload_adapter','scripts.test_compliant_receiver_person']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

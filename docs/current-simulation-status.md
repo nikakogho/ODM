@@ -35,15 +35,24 @@ A separate fresh finite-receiver scenario now passes a 5 ms terminal
 perturbation screen. It replaces the ideal anchor with three explicit spring/
 damper axes and has strict editable/provenance-bearing inputs. Its first
 8/16 comparison slightly changed support geometry through the preload builder;
-a stricter same-geometry 8/16/32 follow-up is running. This receiver has not yet
-been qualified through the lift/stop lifecycle and does not model capture or
-retention failure. See [finite receiver](r04-person-compliant-receiver.md).
+a stricter same-geometry 8/16/32 follow-up now passes: the terminal-speed
+difference halves on refinement. A fresh 100 ms controlled startup with that
+finite receiver is running. This receiver has not yet been qualified through
+the lift/stop lifecycle and does not model capture or retention failure.
+See [finite receiver](r04-person-compliant-receiver.md).
 See [person tracking](r24-person-tracking.md),
 [person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and
 [loaded windows and limits](r13-rotating-loaded-windows.md).
 
-The latest person/events regression passes **623 tests**, no failures, errors
+The latest receiver/isolation regression passes **631 tests**, no failures,
+errors or skips, in 892.36 seconds with unchanged sources
+(`work/r13-receiver-isolation-regression-v1`). It includes the explicit
+command-boundary/mode-history checks, rotor-unloading adapter and finite
+receiver force/energy/preload tests. The later receiver design-input,
+tracking-policy and startup-observation tests are separate from this count.
+
+The preceding person/events regression passes **623 tests**, no failures, errors
 or skips, in 733.29 seconds with unchanged sources
 (`work/r13-person-events-regression-v1`). It adds accepted-state closure,
 person tracking/trace/input tests, coefficient-cache parity and the explicit
