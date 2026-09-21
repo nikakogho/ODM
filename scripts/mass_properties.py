@@ -13,16 +13,25 @@ def array(value, shape):
     raw = np.asarray(value, dtype=object)
     if raw.shape != shape or any(not isinstance(x, Real) or isinstance(x, (bool, np.bool_)) for x in raw.flat):
         raise ValueError('Explicit real numeric array with the required shape')
-    result = np.asarray(raw, dtype=float)
+    try:
+        result = np.asarray(raw, dtype=float)
+    except (OverflowError, TypeError) as error:
+        raise ValueError('Representable finite SI values required') from error
     if not np.all(np.isfinite(result)):
         raise ValueError('Finite SI values required')
     return result
 
 
 def positive_mass(value):
-    if not isinstance(value, Real) or isinstance(value, (bool, np.bool_)) or not np.isfinite(value) or value <= 0:
+    if not isinstance(value, Real) or isinstance(value, (bool, np.bool_)):
         raise ValueError('Positive finite mass in kg required')
-    return float(value)
+    try:
+        result = float(value)
+    except (OverflowError, TypeError) as error:
+        raise ValueError('Representable finite mass required') from error
+    if not np.isfinite(result) or result <= 0:
+        raise ValueError('Positive finite mass in kg required')
+    return result
 
 
 def inertia_tensor(value):

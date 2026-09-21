@@ -115,5 +115,10 @@ class Tests(unittest.TestCase):
         with np.errstate(over='ignore', invalid='ignore'):
             with self.assertRaises(ValueError): m.parallel_axis(1e308, (1e308, 0., 0.))
 
+    def test_unrepresentable_integers_refused_cleanly(self):
+        huge = 10**1000
+        with self.assertRaises(ValueError): m.positive_mass(huge)
+        with self.assertRaises(ValueError): self.point(1., (huge, 0., 0.))
+
 
 if __name__ == '__main__': unittest.main()

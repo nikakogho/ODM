@@ -16,6 +16,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 def sources():
     files=list(Path('scripts').glob('*.py'))+list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
     files += [Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
+    files += [Path('simulation/configs/component-layout-example.json')]
     return {str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(files)}
 
 

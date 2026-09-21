@@ -1,0 +1,41 @@
+{
+  "schema": "component-mass-layout-v1",
+  "name": "Synthetic two-block example, not an ODM bill of materials",
+  "units": "kg-m-radians",
+  "components": [
+    {
+      "name": "Synthetic left block",
+      "mass_kg": 2.0,
+      "center_m": [-0.15, 0.0, 0.0],
+      "rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      "inertia": {"method": "uniform_box", "full_dimensions_m": [0.2, 0.3, 0.1], "density_assumption": "uniform"},
+      "provenance": {
+        "mass_kg": {"status": "assumed", "source": "Synthetic example only, not purchased hardware"},
+        "center_m": {"status": "assumed", "source": "Synthetic example assembly coordinates"},
+        "rotation": {"status": "assumed", "source": "Aligned synthetic block axes"},
+        "inertia": {"status": "assumed", "source": "Uniform-density block approximation, not measured inertia"}
+      }
+    },
+    {
+      "name": "Synthetic right block",
+      "mass_kg": 3.0,
+      "center_m": [0.15, 0.0, 0.0],
+      "rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      "inertia": {"method": "uniform_box", "full_dimensions_m": [0.2, 0.3, 0.1], "density_assumption": "uniform"},
+      "provenance": {
+        "mass_kg": {"status": "assumed", "source": "Synthetic example only, not purchased hardware"},
+        "center_m": {"status": "assumed", "source": "Synthetic example assembly coordinates"},
+        "rotation": {"status": "assumed", "source": "Aligned synthetic block axes"},
+        "inertia": {"status": "assumed", "source": "Uniform-density block approximation, not measured inertia"}
+      }
+    }
+  ],
+  "envelope": {
+    "full_dimensions_m": [0.6, 0.4, 0.2],
+    "center_m": [0.0, 0.0, 0.0],
+    "provenance": {
+      "full_dimensions_m": {"status": "assumed", "source": "Illustrative example envelope, not a chosen wearable package"},
+      "center_m": {"status": "assumed", "source": "Example assembly origin"}
+    }
+  }
+}
