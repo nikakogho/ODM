@@ -90,7 +90,10 @@ The exporter initially referenced a nonexistent `ke` attribute; the actual
 circuit uses reciprocal `kt` for both ports. The real subprocess test now
 exercises that code path. Neither correction changed the physical model.
 
-This completes the bounded construction/audit substep R30.g3.a. R30.g3.b is
-still to integrate these explicit inputs into source-bound time continuation
-without rebuilding the old fixture in controller and audit paths. A general
-equilibrium solver and arbitrary-layout controller are not implemented here.
+This completes the bounded construction/audit substep R30.g3.a. The subsequent
+[R30.g3.b short-motion gate](r30-explicit-short-trajectory.md),
+[R30.g3.c restart](r30-explicit-restart.md), and
+[5 ms endpoint mesh audit](r30-explicit-mesh-refinement.md) now pass their
+documented bounded cases without rebuilding the old supported fixture.
+A general equilibrium solver and arbitrary-layout controller are not
+implemented here; the old controller/audit paths are not all converted.

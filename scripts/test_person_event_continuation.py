@@ -52,6 +52,13 @@ class PersonContinuationTests(unittest.TestCase):
         self.assertLess(abs(row['energy_error']),1e-7)
         again,_=h.advance(m,end,.0001,**kw);self.assertGreaterEqual(again.physical[-1],end.physical[-1])
         self.assertEqual(again.physical[6],end.physical[6]);self.assertEqual(again.events,end.events)
+        recorded,detail=h.advance(m,s,.0002,record_intervals=True,**kw)
+        self.assertEqual(recorded,end);self.assertEqual(detail['energy_error'],row['energy_error'])
+        self.assertEqual(len(detail['intervals']),2)
+        self.assertEqual(detail['intervals'][0]['absolute_start_s'],0.)
+        self.assertEqual(detail['intervals'][1]['absolute_start_s'],end.events[0]['time'])
+        self.assertTrue(all(r['accepted_closure_m']<1e-9 for r in detail['intervals']))
+        self.assertNotIn('intervals',row)
 
     def test_invalid_state_and_clock_rejected(self):
         m=model();s=h.State(tuple(person.initial(m)),time=-1.)

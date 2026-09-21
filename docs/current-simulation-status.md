@@ -57,8 +57,10 @@ and a [separate-process saved-state restart](r30-explicit-restart.md), with
 exact same-schedule full-state equality. Its extension to 5 ms passes temporal
 and split checks on both 16 and 32 cells, and a separate
 [15-check endpoint spatial audit](r30-explicit-mesh-refinement.md).
-General equilibrium/control, longer motion and full-trace spatial refinement
-of this changed-input case remain open.
+The [50 ms sampled transient](r30-explicit-sampled-trace.md) now passes eight
+grouped temporal/split, heat, clock and accepted-state geometry checks.
+General equilibrium/control, operational-duration motion and full-trace
+spatial refinement of this changed-input case remain open.
 
 ## Detailed history and limits
 

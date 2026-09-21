@@ -18,6 +18,10 @@ parts layout. R30.g3.a's explicit fresh-state constructor and actual-model
 initial audit are implemented; R30.g3.b has a bounded 2 ms time-continuation
 gate and R30.g3.c has a source-bound separate-process restart witness.
 These do not complete general time-continuation qualification.
+R30.g3.b now also has a 5 ms 16/32-cell endpoint refinement witness.
+R30.g3.d is the longer sampled explicit-input trace gate, retaining accepted
+solver-state geometry and interval diagnostics; its work is documented in
+[the trace report](r30-explicit-sampled-trace.md).
 See [mass properties](r30-equipment-inertia-audit.md),
 [layout inputs](r30-component-layout-inputs.md) and
 [initial state](r30-explicit-initial-state.md). R30.g4-g5 remain open.

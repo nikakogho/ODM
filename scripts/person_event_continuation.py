@@ -52,8 +52,10 @@ def command_boundary(model,state,*,mechanical,base,duty,caps,connected=True,isol
 
 
 def advance(model,state,duration,*,mechanical,base,heat_indices,friction_heat_indices,duty_policy,capacity_policy,
-            connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853'):
+            connected=True,isolated=False,dump=False,maximum_step=1e-5,tolerance=1e-9,method='DOP853',record_intervals=False):
     validate_state(state)
+    if type(record_intervals) is not bool:raise ValueError('Explicit diagnostic recording flag required')
+    interval_reports=[]
     if type(duration) not in (int,float) or not np.isfinite(duration) or not 0<duration<=.05 or not callable(duty_policy) or not callable(capacity_policy):
         raise ValueError('Bounded interval and pure absolute-time command functions')
     switches=dict(connected=connected,isolated=isolated,dump=dump)
@@ -67,14 +69,15 @@ def advance(model,state,duration,*,mechanical,base,heat_indices,friction_heat_in
         s=replace(s,modes=chosen)
     for _ in range(16):
         remaining=end-s.time
-        if remaining<=0:return s,dict(energy_error=accounted(s)-before)
+        if remaining<=0:return s,dict(energy_error=accounted(s)-before,**({'intervals':interval_reports} if record_intervals else {}))
         origin=s.time
         physical,report=interval.advance(model,s.physical,remaining,mechanical=mechanical,base=base,heat_indices=heat_indices,friction_heat_indices=friction_heat_indices,modes=s.modes,caps=caps,
             duty_policy=lambda t,y:duty_policy(origin+t,y),capacity_policy=lambda t,y:capacity_policy(origin+t,y),maximum_step=min(maximum_step,remaining),tolerance=tolerance,method=method,**switches)
+        if record_intervals:interval_reports.append(dict(report,absolute_start_s=origin))
         now=s.time+report['elapsed']
         if not report['events']:
             result=replace(s,physical=tuple(physical),time=end,numerical_defect=s.numerical_defect+report['numerical_defect'])
-            return result,dict(energy_error=accounted(result)-before)
+            return result,dict(energy_error=accounted(result)-before,**({'intervals':interval_reports} if record_intervals else {}))
         if report['elapsed']<=0:raise RuntimeError('Unresolved zero-time event; no skipped interval')
         event=report['events'][0];ports=tuple(r['port'] for r in report['events'])
         constraints=tuple(sorted(set(i for i,mode in enumerate(s.modes) if mode==0)|set(ports if event['kind']=='zero_slip' else ())))
