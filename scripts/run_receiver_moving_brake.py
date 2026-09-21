@@ -53,7 +53,7 @@ if __name__=='__main__':
             results.append(result);(a.output/f'{tol}.json').write_text(artifact_json.dumps(result))
         temporal=max(float(np.max(abs(np.array(x['physical'])-z['physical']))) for x,z in zip(results[0]['samples'],results[1]['samples']))
         checks=dict(original_energy=max(abs(r['original_energy_error']) for c in results for r in c['samples'])<1e-6,current=max(c['maximum_current_A'] for c in results)<100.,brake_heat=all(c['brake_heat_J']>=0 for c in results),both_ports_locked=all(c['samples'][-1]['modes']==(0,0) for c in results),reel_stopped=all(c['samples'][-1]['payout_speed']<1e-10 for c in results),temporal=temporal<1e-4,sources_unchanged=all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==h for f,h in sources.items()))
-        summary=dict(probe_passed=all(checks.values()),checks=checks,temporal_full_state=temporal,qualified=False,scope='Same 8-cell parent and two integration tolerances; not spatial refinement, motor unloading, isolated holding or cessation of all body motion.')
+        summary=dict(probe_passed=all(checks.values()),checks=checks,cells=cells,temporal_full_state=temporal,qualified=False,scope=f'Same {cells}-cell parent and two integration tolerances; not spatial refinement, motor unloading, isolated holding or cessation of all body motion.')
         (a.output/'summary.json').write_text(artifact_json.dumps(summary));print(summary)
     except Exception as exc:
         (a.output/'failure.json').write_text(artifact_json.dumps(dict(error=repr(exc),completed_cases=len(results),last_completed_state=asdict(state),completed_steps=rows)));raise
