@@ -36,8 +36,12 @@ now pass: exact reference replay plus three warm comparison pairs, median
 observed speed ratio 1.361 over one event-free 5 ms interval. The faster policy
 also passes the 16-cell accumulated 50 ms/startup comparison at 1,897
 within-interval times, with an observed integration speed ratio of 1.416.
-It is not promoted to the production solver; finer-mesh and eventful/fault
-policy gates remain. R40 remains open and computer work is not exhausted.
+The 32-cell accumulated comparison also passes at 2,079 within-interval
+times, observed speed ratio 1.367. Fourteen focused preflight/observer/audit
+tests pass. The faster policy is not promoted to the production solver;
+eventful/fault policy gates remain. The next initialization work is explicitly
+named [R30.g4.a-e](r30-equilibrium-initialization-next.md).
+R40 remains open and computer work is not exhausted.
 
 The actual 8/16-cell states now continue through brake application, motor
 unloading, a qualifying observation window and 20 ms of isolated holding.

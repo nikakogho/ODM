@@ -24,7 +24,9 @@ solver-state geometry and interval diagnostics; its work is documented in
 [the trace report](r30-explicit-sampled-trace.md).
 See [mass properties](r30-equipment-inertia-audit.md),
 [layout inputs](r30-component-layout-inputs.md) and
-[initial state](r30-explicit-initial-state.md). R30.g4-g5 remain open.
+[initial state](r30-explicit-initial-state.md). R30.g4-g5 remain open. The
+[R30.g4.a-e execution contract](r30-equilibrium-initialization-next.md) names
+the next residual, bounded-solve and controller-handoff substeps.
 
 | ID | Deliverable | Required evidence |
 |---|---|---|

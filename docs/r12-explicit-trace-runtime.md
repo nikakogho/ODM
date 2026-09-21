@@ -127,3 +127,22 @@ A subsequent admission-hardening test explicitly rejects NaN, infinite,
 boolean and string clocks. This changes only preflight checking, not the
 physical equations or the completed V1 trajectory. The finer mesh and
 eventful policies remain separate gates.
+
+### Finer-mesh result
+
+`work/r12-explicit-policy-trace-32-v1` passes all ten 32-cell intervals with
+unchanged sources and exact recovery of every original reference endpoint.
+Across 2,079 within-interval comparison times, maximum cable-tension error is
+6.15e-6 N, cable-velocity error 8.83e-9 m/s, port-torque error 1.12e-7 N m and
+corrected heat error 8.74e-13 J. Warm integration costs 118.995 s reference
+versus 87.037 s candidate, observed ratio 1.367; setup is 56.220 s separately.
+Both mesh runs carry the candidate's own state through startup and all ten
+intervals. This does not add an eventful-case or continuous-extrema claim.
+
+The final focused preflight/observer/spatial-postprocessor receipt
+`work/r12-explicit-policy-trace-tests-v2` passes 14 tests with unchanged
+sources. It is distinct from the older 766-test full regression. Existing
+production equations and default numerical policy have not been changed.
+
+Next: eventful/fault policy checks before any default-policy promotion;
+the next engineering integration remains [R30.g4.a-e](r30-equilibrium-initialization-next.md).
