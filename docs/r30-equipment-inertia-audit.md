@@ -43,3 +43,6 @@ ongoing run would change its energy and dynamics; do not do that.
 
 These are computer-completable tasks. Actual package measurements and calibrated
 inertia are later evidence, not prerequisites for a transparent sensitivity study.
+
+The exact follow-on IDs and frame/initialization requirements are recorded in
+[R30.g1-R30.g5](r30-input-initialization-contract.md).
