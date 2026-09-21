@@ -20,6 +20,10 @@ unchanged-source replay passes in 12.772 s. This is not labeled an
 uninterrupted full-suite pass; see the [regression receipt](r13-support-layout-regression.md).
 The subsequent frozen full run **passes all 717 tests** in 780.965 s, with
 zero failures/errors/skips. This new pass does not overwrite the older receipts.
+The later [explicit-input full regression](r13-support-layout-regression.md)
+passes **766 tests** in 1111.642 s with unchanged sources and zero failures,
+errors or skips. It includes the 50 ms trace/diagnostic implementation but
+predates the later standalone caliper feasibility modules.
 
 The [manufacturer brake audit](r31-brake-catalogue-audit.md) now rejects one
 previously plausible torque-only parts combination on carried mass. Catalogue

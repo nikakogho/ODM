@@ -1,5 +1,17 @@
 # Expanded support-layout regression
 
+## Latest complete pass: explicit-input motion and diagnostics
+
+`work/r13-explicit-input-full-regression-v1` passes **766 tests**, zero
+failures, errors, skips, expected failures or unexpected successes. Source
+content and set remained unchanged. Elapsed time: 1111.642 s, Python 3.14.6,
+one-thread BLAS settings. This covers the source state at `172cda9`, including
+the explicit initial inputs, checkpoint/restart, affine mesh preparation,
+sampled trace and optional event-interval diagnostics. It does not include
+the later isolated caliper/combined-feasibility modules, whose focused tests
+are separate. This is a software regression result, not closure of full R13
+or empirical validation. Earlier failed and passing receipts remain retained.
+
 ## Latest complete pass: delayed transfer and geometry checks
 
 `work/r13-delayed-geometry-full-regression-v1` passes **717 tests**, zero

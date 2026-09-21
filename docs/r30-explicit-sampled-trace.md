@@ -52,6 +52,10 @@ depth. Vertical root motion is only about 0.00115 mm downward. This is the
 coupled response to an initially tilted, non-equilibrium configuration,
 not a commanded lift. Physical modeled losses accumulate about 34 J in
 50 ms; these are proxy-model outputs, not measured motor heating.
+The negative current is the model's winding/rotation sign convention, not
+automatically regeneration: the held duty is also negative, so their product
+is positive. The heat curve is accumulated energy, not temperature; thermal
+capacity, cooling and the motor-current convention still need qualification.
 
 The static figure at `work/r30-explicit-tilted-50ms-plot-v2/trace.png` displays
 actual saved observations, with orientation measured relative to the starting
