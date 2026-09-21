@@ -17,7 +17,13 @@ It remains motor-supported, not brake-only holding. The separate-person
 startup V1 failed a Jacobian-probe-contaminated geometry monitor. V2 corrects
 that monitor and passes all 14 gates and 13 tests with exact saved-state parity
 to V1. Its independent whole-person spatial/temporal audit also passes.
-The separate-person full rise/stop campaign is running.
+The separate-person full 0.7 s rise/stop now passes 14 gates and 13 tests:
+29.918 mm rise, final person total speed 0.621 mm/s, equipment vertical speed
+0.971 mm/s. Its independent full-person 3D trace audit passes five gates and
+three tests. This remains motor-supported (about 64.3 A at the endpoint),
+not brake-only hold. A finite brake-capacity application from that endpoint
+is running. The prior 5 ms application from the moving startup state passes
+its numerical checks but neither arrests the reel nor completes load transfer.
 See [person tracking](r24-person-tracking.md),
 [person join](r13-articulated-person-local-flux.md),
 [continuous control](r24-rotating-continuous-control.md), and

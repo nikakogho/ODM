@@ -80,3 +80,26 @@ all root coordinates and segment rotations/rates and three fault-injection
 tests. Maximum mesh differences are 2.04e-8 m in root position and 5.24e-10 rad
 in segment rotation coordinates. This remains 100 ms startup, not stopping.
 The fresh full 0.7 s campaign is `work/r24-person-controlled-stop-v1`.
+
+## Full rise and motor-supported stop (21 September)
+
+The 0.7 s campaign passes **14 gates and 13 tests**, with unchanged sources.
+The person rises **29.9178 mm**; endpoint vertical speeds are -0.6073 mm/s
+for the person and -0.9707 mm/s for the equipment, with +0.7916 mm/s payout.
+Maximum saved tracking error is 0.3984 mm. Mesh differences in person position
+and speed are 3.28e-7 m and 1.22e-6 m/s, respectively. Actual current and
+clutch-capacity gates pass, straps stay taut and accepted-state cable closure
+remains within the declared 1e-9 m budget.
+
+The independent `work/r24-person-stop-trace-v1` audit passes all five gates
+and three tests across every saved root coordinate and segment rotation/rate.
+The person's final **total** root speed is 0.6214 mm/s, not just its vertical
+component. Maximum transverse motion is 0.0582 mm and maximum segment rotation
+coordinate magnitude is 0.001082 rad. These are reported motion, not validated
+comfort or anatomy limits.
+
+The motor still carries about **64.3 A** at the endpoint. This is a passed
+motor-supported stop, **not a brake-only hold**. The equipment/person speed
+curves differ while the compliant straps load and rebound. The inspected
+figure is `work/r24-person-stop-visual-v1/person-motion.png`; it uses actual
+saved states and labels the ideal anchor and assumed geometry explicitly.
