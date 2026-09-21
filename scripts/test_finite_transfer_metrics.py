@@ -20,6 +20,23 @@ class Tests(unittest.TestCase):
         error=metrics.compare_states(a.drive.mechanical,y,a.drive.mechanical,z)
         self.assertEqual(error['translation_rate_m_s'],.002)
         self.assertGreater(error['translation_rate_m_s'],metrics.LIMITS['translation_rate_m_s'])
+
+    def test_temporal_cell_averages_do_not_jump_at_sampling_boundaries(self):
+        a,y,_,_=fixture.initial(2);y=np.r_[y,0.]
+        y[24:30]=[0.,1.001,0.,0.,1.002,0.]
+        y[30:36]=[.1,0.,0.,.2,0.,0.]
+        z=y.copy();z[6]+=1e-13
+        error=metrics.compare_temporal_states(a.drive.mechanical,y,z)
+        self.assertEqual(error['cable_material_velocity_m_s'],0.)
+        self.assertEqual(error['cable_tension_N'],0.)
+        self.assertGreater(error['position_m'],0.)
+
+    def test_temporal_metric_detects_actual_changed_cell_values(self):
+        a,y,_,_=fixture.initial(2);y=np.r_[y,0.];z=y.copy()
+        z[31]+=.02;z[25]+=.00001
+        error=metrics.compare_temporal_states(a.drive.mechanical,y,z)
+        self.assertAlmostEqual(error['cable_material_velocity_m_s'],.02)
+        self.assertAlmostEqual(error['cable_tension_N'],25.,places=7)
     def test_nonfinite_state_and_outside_material_rejected(self):
         a,y,_,_=fixture.initial(2);y=np.r_[y,0.];z=y.copy();z[0]=float('nan')
         with self.assertRaises(ValueError):metrics.compare_states(a.drive.mechanical,y,a.drive.mechanical,z)

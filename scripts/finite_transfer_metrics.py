@@ -36,3 +36,23 @@ def compare_states(coarse,first,fine,second):
     left=cable_sample(coarse,a,labels);right=cable_sample(fine,b,labels)
     errors.update({k:float(np.max(abs(x-z))) for k,x,z in zip(('cable_position_m','cable_material_velocity_m_s','cable_tension_N'),left,right)})
     return errors
+
+
+def compare_temporal_states(model, first, second):
+    """Same-mesh temporal comparison using corresponding ALE cell averages.
+
+    Common physical material-label sampling is retained for continuous cable
+    positions. For discontinuous cell-average velocity/tension, sampling at a
+    cell boundary can switch adjacent cells after roundoff-size payout changes.
+    Compare the corresponding ALE averages instead. This is not a cross-mesh
+    interpolation rule or an assertion that material cell boundaries coincide.
+    """
+    errors=compare_states(model,first,model,second)
+    n=model.cells;a=np.asarray(first,dtype=float);b=np.asarray(second,dtype=float)
+    ga=a[24:24+3*n].reshape(n,3);gb=b[24:24+3*n].reshape(n,3)
+    va=a[24+3*n:24+6*n];vb=b[24+3*n:24+6*n]
+    ta=model.carrier.ea*np.maximum(0.,np.linalg.norm(ga,axis=1)-1.)
+    tb=model.carrier.ea*np.maximum(0.,np.linalg.norm(gb,axis=1)-1.)
+    errors['cable_material_velocity_m_s']=float(np.max(abs(va-vb)))
+    errors['cable_tension_N']=float(np.max(abs(ta-tb)))
+    return errors

@@ -4,6 +4,7 @@ All variants retain supplied physical values, including strap rest lengths,
 cable preload and current. They are deliberately not re-equilibrated.
 """
 import argparse
+import copy
 from dataclasses import replace,asdict
 import hashlib
 import json
@@ -22,7 +23,7 @@ if __name__=='__main__':
     a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
     def snapshot():return {**sources(),**{str(f.resolve()):hashlib.sha256(f.read_bytes()).hexdigest() for f in (a.design,a.input)}}
-    before=snapshot();model,_=inputs.parse(a.design.read_bytes());_,_,doc=initial.parse(a.input.read_bytes(),model)
+    before=snapshot();model,design_doc=inputs.parse(a.design.read_bytes());_,_,doc=initial.parse(a.input.read_bytes(),model)
     carrier=model.base.drive.mechanical.carrier
     if carrier.dry_mass!=40. or carrier.dry_inertia!=(10.,15.,10.) or any(carrier.drum_center) or any(carrier.outlet) or any(doc['values']['equipment_v']):
         p.error('This sensitivity campaign requires the centered stationary 40 kg reference; the state constructor itself is general')
@@ -47,6 +48,18 @@ if __name__=='__main__':
                     finite=bool(np.all(np.isfinite(dy))),receiver_power_balance=float(row['receiver_power_balance']),
                     internal_port_balance=float(row['internal_port_balance']))
         cases.append(result);(a.output/f'{name}.json').write_text(artifact_json.dumps(result),encoding='utf-8')
+        fresh_design=copy.deepcopy(design_doc);fresh_design['name']=f'Explicit assumed parameter case: {name}'
+        fresh_design['person_design']['model']=asdict(m.base)
+        fresh_design['person_design']['provenance']['drive']=dict(status='assumed',source=f'Fresh sensitivity case {name}; not a selected or measured package')
+        parsed,_=inputs.parse(artifact_json.dumps(fresh_design).encode())
+        if parsed!=m:raise ValueError('Exact fresh parameter model required')
+        fresh_input=copy.deepcopy(doc);fresh_input['name']=f'Fresh parameter state: {name}';fresh_input['values']=values
+        for key in ('equipment_q','person_q'):
+            fresh_input['provenance'][key]=dict(status='assumed',source=f'Explicit fresh sensitivity pose {name}; no evolved state converted')
+        recovered,_,_=initial.parse(artifact_json.dumps(fresh_input).encode(),parsed)
+        if not np.array_equal(y,recovered):raise ValueError('Exact fresh parameter state required')
+        (a.output/f'{name}-design.json').write_text(artifact_json.dumps(fresh_design),encoding='utf-8')
+        (a.output/f'{name}-initial.json').write_text(artifact_json.dumps(fresh_input),encoding='utf-8')
         print({key:result[key] for key in ('name','equipment_acceleration','person_acceleration','finite')},flush=True)
     # This is a sensitivity check, not a performance or physical acceptance gate.
     stored_mass=carrier.density*(carrier.total_length-doc['values']['equipment_q'][6])

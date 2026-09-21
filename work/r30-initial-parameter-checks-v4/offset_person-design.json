@@ -1,0 +1,258 @@
+{
+  "schema": "compliant-receiver-person-design-v1",
+  "name": "Explicit assumed parameter case: offset_person",
+  "units": "SI-radians",
+  "person_design": {
+    "schema": "rotating-person-model-v1",
+    "name": "Receiver probe person and drive",
+    "units": "SI-radians",
+    "model": {
+      "drive": {
+        "mechanical": {
+          "carrier": {
+            "cells": 2,
+            "ea": 2500000.0,
+            "density": 0.015,
+            "hook_mass": 0.45,
+            "dry_mass": 40.0,
+            "dry_inertia": [
+              10.0,
+              15.0,
+              10.0
+            ],
+            "total_length": 25.0,
+            "core_radius": 0.05,
+            "width": 0.08,
+            "diameter": 0.005,
+            "packing": 0.8,
+            "drum_axial_inertia": 0.001,
+            "motor_axial_inertia": 0.002,
+            "gear_axial_inertia": 0.01,
+            "drum_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "outlet": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "gravity": [
+              0.0,
+              -9.81,
+              0.0
+            ],
+            "lower_mass": 0.0,
+            "lower_inertia": [
+              5.0,
+              5.0,
+              5.0
+            ],
+            "upper_joint": [
+              0.0,
+              -0.4,
+              0.0
+            ],
+            "lower_joint": [
+              0.0,
+              0.4,
+              0.0
+            ],
+            "joint_stiffness": 0.0,
+            "person_mass": 0.0,
+            "person_inertia": [
+              10.0,
+              15.0,
+              10.0
+            ],
+            "person_position": [
+              0.0,
+              -0.3,
+              0.15
+            ]
+          },
+          "cells": 16,
+          "flange_radius": 0.1,
+          "flux": "directional",
+          "fixed_hook": null
+        },
+        "gear": {
+          "circuit": {
+            "inductance": 0.001,
+            "motor_resistance": 0.15,
+            "esc_resistance": 0.01,
+            "inertia": 0.002,
+            "viscous": 0.0001,
+            "bus_capacity": 0.01,
+            "battery_capacity_ah": 9.0,
+            "empty_voltage": 42.0,
+            "full_voltage": 58.8,
+            "battery_resistance": 0.1,
+            "discharge_limit": 90.0,
+            "charge_limit": 9.0,
+            "dump_resistance": 2.0,
+            "dump_voltage": 59.0,
+            "maximum_bus_voltage": 80.0,
+            "snubber_resistance": 2.0
+          },
+          "ratio": 25.0,
+          "output_inertia": 0.01,
+          "mesh_stiffness": 100000.0,
+          "mesh_damping": 0.1,
+          "output_viscous": 0.0001
+        }
+      },
+      "person": {
+        "segments": [
+          {
+            "parent": -1,
+            "mass": 70.0,
+            "inertia": [
+              5.0,
+              6.0,
+              5.0
+            ],
+            "parent_joint": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "child_joint": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stiffness": 0.0,
+            "damping": 0.0
+          },
+          {
+            "parent": 0,
+            "mass": 50.0,
+            "inertia": [
+              3.0,
+              4.0,
+              3.0
+            ],
+            "parent_joint": [
+              0.0,
+              -0.2,
+              0.0
+            ],
+            "child_joint": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "stiffness": 20.0,
+            "damping": 1.0
+          }
+        ],
+        "gravity": [
+          0.0,
+          -9.81,
+          0.0
+        ]
+      },
+      "straps": [
+        {
+          "chassis_point": [
+            0.12,
+            0.0,
+            0.05
+          ],
+          "segment": 0,
+          "body_point": [
+            0.12,
+            0.1,
+            0.05
+          ],
+          "rest": 0.37057,
+          "stiffness": 20000.0,
+          "damping": 100.0
+        },
+        {
+          "chassis_point": [
+            -0.12,
+            0.0,
+            -0.05
+          ],
+          "segment": 0,
+          "body_point": [
+            -0.12,
+            0.1,
+            -0.05
+          ],
+          "rest": 0.37057,
+          "stiffness": 20000.0,
+          "damping": 100.0
+        }
+      ],
+      "routed_straps": [],
+      "contacts": [],
+      "joint_cones": []
+    },
+    "provenance": {
+      "drive": {
+        "status": "assumed",
+        "source": "Fresh sensitivity case offset_person; not a selected or measured package"
+      },
+      "person": {
+        "status": "assumed",
+        "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+      },
+      "straps": {
+        "status": "assumed",
+        "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+      },
+      "routed_straps": {
+        "status": "assumed",
+        "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+      },
+      "contacts": {
+        "status": "assumed",
+        "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+      },
+      "joint_cones": {
+        "status": "assumed",
+        "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+      }
+    }
+  },
+  "receiver": {
+    "anchor": [
+      0.0,
+      1.0164061685856227,
+      0.0
+    ],
+    "stiffness": [
+      100000.0,
+      100000.0,
+      100000.0
+    ],
+    "damping": [
+      10.0,
+      10.0,
+      10.0
+    ]
+  },
+  "receiver_provenance": {
+    "anchor": {
+      "status": "assumed",
+      "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+    },
+    "stiffness": {
+      "status": "assumed",
+      "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+    },
+    "damping": {
+      "status": "assumed",
+      "source": "Assumed simulation case C:\\Users\\nikak\\source\\repos\\ODM\\work\\r04-person-compliant-receiver-v1\\16-1e-08.json"
+    }
+  }
+}
