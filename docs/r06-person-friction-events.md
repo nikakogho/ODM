@@ -181,3 +181,20 @@ isolates the battery/ESC with the existing snubber path, followed by a 20 ms
 hold. Missing observations must refuse switching and leave both friction
 ports engaged. These are ideal scheduled switch tests, not a realistic clutch
 release-time, relay contact, brake fault or endurance qualification.
+
+Both actual switching campaigns now pass **eight gates and 17 tests each**:
+
+- `work/r06-person-isolated-hold-v1`: the guard permits disconnection in all
+  three numerical cases; the clutch becomes free, the brake remains locked,
+  and the battery/ESC are isolated with the existing snubber path. The same
+  state continues for a 20 ms hold to 0.932 s. Final person total speed is
+  0.963 mm/s. Temporal full-state difference is 3.99e-9 and original energy
+  accounting passes.
+- `work/r06-person-missing-observations-v1`: every case refuses disconnection,
+  retains both locked ports and stays powered. Temporal full-state difference
+  is 1.27e-10. Missing data cannot manufacture guard dwell.
+
+These establish a **short simulated isolated brake-only hold** after the
+continuous lift/stop/application/unload sequence. They do not establish
+indefinite holding, realistic switch timing, measured sensing, brake-failure
+tolerance, real receiver strength or suitability for lifting a person.

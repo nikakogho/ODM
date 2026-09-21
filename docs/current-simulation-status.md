@@ -23,8 +23,13 @@ The separate-person full 0.7 s rise/stop now passes 14 gates and 13 tests:
 three tests. This remains motor-supported (about 64.3 A at the endpoint),
 not brake-only hold. A full 50 ms finite brake-capacity application from that
 endpoint now passes nine gates and 11 tests, preserving the original physical
-state and energy reference. Powered motor unloading is running next; no
-disconnection or brake-only hold is claimed. The prior 5 ms application from the moving startup state passes
+state and energy reference. Powered motor unloading now passes eight gates;
+recomputed final brake reaction is 109.63 N m with negligible gearbox torque.
+The nominal guarded-disconnection campaign and the missing-observation refusal
+campaign each pass eight gates and 17 tests. Nominally the same state continues
+through ideal clutch opening/electrical isolation into a **20 ms brake-only
+hold**, not indefinite support or realistic switching qualification.
+The prior 5 ms application from the moving startup state passes
 its numerical checks but neither arrests the reel nor completes load transfer.
 See [person tracking](r24-person-tracking.md),
 [person join](r13-articulated-person-local-flux.md),
