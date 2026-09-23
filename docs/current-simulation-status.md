@@ -480,3 +480,11 @@ See [execution ledger](r-through-r39-execution.md),
 [observation audit](r24-cable-observation-audit.md),
 [dual receiver campaign](r26-dual-ideal-receivers.md), and
 [articulated twin join](r26-articulated-twin-join.md).
+# 23 September: curved equilibrium reference checkpoint
+
+Added an independent elastic curved-cable equilibrium oracle and eight
+unmodified-operator diagnostics. The oblique case reproduces the boundary
+residual; the strongly curved case reveals that a taut continuum can have
+apparently slack coarse cell averages. No general 3D correction has been
+adopted. See `docs/r30-curved-cable-equilibrium-oracle.md` for equations,
+tests and the next reconstruction requirements. R30.g4/R40 remain open.
