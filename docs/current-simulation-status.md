@@ -1,5 +1,22 @@
 # Current simulation status
 
+## 23 September: curved motion and slack tests
+
+Four 30 ms curved cable/carrier/reel runs pass their accounting/closure/
+momentum/bounded-speed gates. Timestep comparisons pass; 8/16-cell spatial
+comparison passes narrowly in velocity. **The physical slack-transition gate
+fails:** terminal-support removal is refused after the last accepted 6.6 ms
+step when boundary tension would clamp. This is retained, not skipped.
+Numerical damping is substantial relative to the small initial wave energy,
+so these results do not justify production promotion. Detailed evidence and
+stress-run outcomes: `docs/r30-curved-motion-slack-stability.md`.
+
+The 0.3 s tenfold-wave and 30 ms alternating/in-plane stress runs complete,
+but the **in-plane energy-growth screen fails**: negative numerical defect
+reaches 14.64 times the initial disturbance energy. Accounting balance does
+not establish passivity. The backend remains unqualified for promotion;
+45 focused regression tests pass while preserving these scenario failures.
+
 ## 23 September: opt-in curved backend integrated
 
 Curved acoustic reconstruction is now locally connected to the full
