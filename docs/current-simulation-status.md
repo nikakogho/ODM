@@ -1,5 +1,13 @@
 # Current simulation status
 
+## 23 September: local curved-cell reconstruction
+
+Standalone inverse hydrostatic reconstruction now recovers the curved
+reference tensions without normalizing cell geometry: 440 sampled cases
+pass. This is not yet a moving-cable or coupled-backend correction. See
+`docs/r30-curved-cell-reconstruction.md` for acceptance gates and remaining
+flux/energy/slack work. No production physics was changed; R40 remains open.
+
 This page distinguishes current verified substeps from the full requested
 deliverable. It does **not** mark all computer work complete.
 
