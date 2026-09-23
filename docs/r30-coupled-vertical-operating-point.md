@@ -76,3 +76,22 @@ An implicit solver's legitimate transverse Jacobian probes are outside this
 strict vertical candidate's domain; it cannot simply replace the general RHS.
 The older 766-test full regression predates these additions. Production
 physics/default policy and prior saved reference artifacts remain unchanged.
+
+## Actual continuation probe and retained refusal
+
+`work/r30-vertical-receiver-continuation-probe-v1` attempts 50 microseconds of
+the full-state candidate using the accepted 16-cell input. DOP853 completes
+at 1 us maximum steps and 1e-8 tolerance. Radau refuses with
+`Vertical endpoint/material velocities required`: its legitimate transverse
+Jacobian perturbations leave the strict vertical candidate domain. This is a
+domain limitation, not evidence that the physical equilibrium is unstable.
+
+The refusal is retained and `trajectory_qualified` remains false. One explicit
+run is not temporal/solver/event qualification. No transverse coordinates are
+clamped or hidden to make the implicit solver pass. A dedicated regression
+test checks transverse equipment, hook and cable-velocity probe refusal.
+Generalized reconstruction/backend qualification is the next prerequisite
+for using this correction with the normal full-state implicit workflow.
+
+`work/r30-vertical-hold-tests-v3` records 21 focused tests passing with frozen
+sources, including the transverse-probe refusal. This is not a full regression.

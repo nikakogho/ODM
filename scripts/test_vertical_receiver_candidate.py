@@ -52,5 +52,11 @@ class Tests(unittest.TestCase):
         y=self.y.copy();y[24]=.001
         with self.assertRaises(ValueError):self.evaluate(self.m,y,**self.kw)
 
+    def test_transverse_velocity_probe_is_explicitly_outside_domain(self):
+        for index in (9,21,24+3*self.m.base.drive.mechanical.cells):
+            y=self.y.copy();y[index]=1e-6
+            with self.subTest(index=index),self.assertRaisesRegex(ValueError,'Vertical endpoint/material velocities'):
+                self.evaluate(self.m,y,**self.kw)
+
 
 if __name__=='__main__':unittest.main()

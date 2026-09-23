@@ -44,6 +44,10 @@ including impossible/asymmetric and immutable-input cases. Both fresh solves
 meet all declared hold targets without changing model parameters, anchor or
 harness geometry. This is a vertical-only candidate, not default-backend
 adoption, elapsed-motion/controller qualification or completion of R30.g4.
+An actual 50-microsecond continuation probe completes with DOP853 but refuses
+Radau's transverse Jacobian probes, which are outside the candidate's strict
+vertical domain. This retained numerical-domain limitation requires a
+generalized backend; it is neither physical instability nor a human-only blocker.
 
 ## Newest bounded result: finite-receiver transfer and replay
 
