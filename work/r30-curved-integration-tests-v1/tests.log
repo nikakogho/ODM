@@ -1,0 +1,40 @@
+test_boundary_clamp_refused (scripts.test_curved_gravity_flux_candidate.Tests.test_boundary_clamp_refused) ... ok
+test_moving_payout_momentum_closure_and_energy (scripts.test_curved_gravity_flux_candidate.Tests.test_moving_payout_momentum_closure_and_energy) ... ok
+test_rotational_covariance (scripts.test_curved_gravity_flux_candidate.Tests.test_rotational_covariance) ... ERROR
+test_static_curved_fields_and_end_tractions (scripts.test_curved_gravity_flux_candidate.Tests.test_static_curved_fields_and_end_tractions) ... ok
+test_zero_gravity_taut_limit (scripts.test_curved_gravity_flux_candidate.Tests.test_zero_gravity_taut_limit) ... ok
+test_coupled_momentum_and_energy_derivatives (scripts.test_curved_receiver_candidate.Tests.test_coupled_momentum_and_energy_derivatives) ... FAIL
+test_default_unchanged (scripts.test_curved_receiver_candidate.Tests.test_default_unchanged) ... ok
+test_transverse_full_state_probes_accepted (scripts.test_curved_receiver_candidate.Tests.test_transverse_full_state_probes_accepted) ... ok
+
+======================================================================
+ERROR: test_rotational_covariance (scripts.test_curved_gravity_flux_candidate.Tests.test_rotational_covariance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_curved_gravity_flux_candidate.py", line 48, in test_rotational_covariance
+    a,ra=candidate.evaluate(m,y);b,rb=candidate.evaluate(replace(m,gravity=tuple(q@np.array(m.gravity))),rotate(y))
+                                                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\dataclasses.py", line 1778, in replace
+    return _replace(obj, **changes)
+  File "C:\Python314\Lib\dataclasses.py", line 1812, in _replace
+    return self.__class__(**changes)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 12, in __init__
+  File "C:\Users\nikak\source\repos\ODM\scripts\ale_flux_reel.py", line 28, in __post_init__
+    if not isinstance(self.gravity,tuple) or len(self.gravity)!=3 or any(type(v) not in (int,float) or not np.isfinite(v) for v in self.gravity):raise ValueError('Finite spatial gravity')
+                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Finite spatial gravity
+
+======================================================================
+FAIL: test_coupled_momentum_and_energy_derivatives (scripts.test_curved_receiver_candidate.Tests.test_coupled_momentum_and_energy_derivatives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_curved_receiver_candidate.py", line 37, in test_coupled_momentum_and_energy_derivatives
+    self.assertLess(abs((hi['accounted']-lo['accounted'])/(2*dt)+row['numerical_energy_defect_rate']),1e-4)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.00017462298274040222) not less than 0.0001
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.564s
+
+FAILED (failures=1, errors=1)

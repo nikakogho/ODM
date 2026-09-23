@@ -1,5 +1,14 @@
 # Current simulation status
 
+## 23 September: opt-in curved backend integrated
+
+Curved acoustic reconstruction is now locally connected to the full
+equipment/drive/person/receiver RHS. Both DOP853 and Radau complete a 50 us
+vertical-start probe; transverse Jacobian probes no longer trigger the old
+domain refusal. Production defaults remain unchanged. Radau takes about
+91 s for this probe, and curved transient/event/slack/energy-stability gates
+remain open. See `docs/r30-curved-backend-integration.md` for exact scope.
+
 ## 23 September: local curved-cell reconstruction
 
 Standalone inverse hydrostatic reconstruction now recovers the curved

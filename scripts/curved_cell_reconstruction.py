@@ -4,12 +4,20 @@ Recover a center traction whose gravity-varying taut elastic gradient has
 the supplied cell average. No normalization or mutation of that average.
 """
 import numpy as np
+from functools import lru_cache
 from numpy.polynomial.legendre import leggauss
 from scipy.optimize import least_squares
 
 
+@lru_cache(maxsize=2)
+def _quadrature(order):
+    nodes,weights=leggauss(order)
+    nodes.flags.writeable=False;weights.flags.writeable=False
+    return nodes,weights
+
+
 def _average(p, slope, width, ea, order):
-    nodes, weights=leggauss(order)
+    nodes, weights=_quadrature(order)
     stress=p+width/2*nodes[:,None]*slope
     norm=np.linalg.norm(stress,axis=1)
     if min(norm)<=1e-14:raise ValueError('Singular quadrature traction')
