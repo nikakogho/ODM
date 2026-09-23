@@ -99,6 +99,7 @@ def sources():
     paths+=list(Path('scripts').glob('*explicit_policy_trace*.py'))
     paths+=list(Path('scripts').glob('*stationary_receiver*.py'))+list(Path('scripts').glob('*hydrostatic_boundary_probe*.py'))
     paths+=list(Path('scripts').glob('*vertical_gravity_flux_candidate*.py'))
+    paths+=list(Path('scripts').glob('*vertical_receiver_candidate*.py'))+list(Path('scripts').glob('*vertical_hold_initializer*.py'))+[Path('simulation/configs/vertical-hold-bounds.json')]
     paths+=[Path('simulation/configs/pfs47-catalogue-screen.json')]
     paths += [Path('work/r30-initial-parameter-checks-v4')/name for name in ('tilted_equipment_compact-design.json','tilted_equipment_compact-initial.json')]
     paths+=[Path('work/r30-receiver-design-v1/design.json'),Path('work/r24-person-receiver-stop-v1/16-1e-08.json')]
@@ -211,6 +212,7 @@ names+=['scripts.test_explicit_interval_observer']
 names+=['scripts.test_explicit_policy_trace']
 names+=['scripts.test_stationary_receiver_residuals','scripts.test_hydrostatic_boundary_probe']
 names+=['scripts.test_vertical_gravity_flux_candidate']
+names+=['scripts.test_vertical_receiver_candidate','scripts.test_vertical_hold_initializer']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

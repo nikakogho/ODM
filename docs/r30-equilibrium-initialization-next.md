@@ -5,6 +5,10 @@ The current explicit-input path preserves data and exposes acceleration; it
 does not promise that arbitrary supplied poses and harness lengths can hold
 still. The 50 ms tilted-input witness is deliberately not in equilibrium.
 
+23 September: [bounded coupled vertical examples](r30-coupled-vertical-operating-point.md)
+now pass g4.b-c input-ownership and operating-point checks at two meshes,
+with selected g4.d refusal tests. General-layout qualification and g4.e remain open.
+
 ## R30.g4.a completed: dimensioned residual audit
 
 `stationary_receiver_residuals.py` separates rates, accelerations, cable-field

@@ -37,6 +37,14 @@ small cable-only result is not the 50-millisecond person trace and has not
 replaced its production flux. Coupled/generalized reconstruction and the
 bounded initialization solve remain computer work.
 
+23 September: the [coupled vertical operating-point candidate](r30-coupled-vertical-operating-point.md)
+now passes instantaneous total-momentum/energy checks and a five-variable
+bounded initialization on both 16 and 32 cells. Twenty focused tests pass,
+including impossible/asymmetric and immutable-input cases. Both fresh solves
+meet all declared hold targets without changing model parameters, anchor or
+harness geometry. This is a vertical-only candidate, not default-backend
+adoption, elapsed-motion/controller qualification or completion of R30.g4.
+
 ## Newest bounded result: finite-receiver transfer and replay
 
 Latest extension: the explicit tilted-input 32-cell 50 ms trace and the
