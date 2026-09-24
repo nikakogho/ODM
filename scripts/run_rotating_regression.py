@@ -225,7 +225,7 @@ names+=['scripts.test_curved_cable_equilibrium_oracle']
 names+=['scripts.test_curved_cell_reconstruction']
 names+=['scripts.test_curved_gravity_flux_candidate','scripts.test_curved_receiver_candidate']
 names+=['scripts.test_curved_motion_campaign']
-names+=['scripts.test_resolved_cable_reference','scripts.test_resolved_cable_comparison']
+names+=['scripts.test_resolved_cable_reference','scripts.test_resolved_cable_comparison','scripts.test_resolved_cable_modes']
 suite=unittest.defaultTestLoader.loadTestsFromNames(names)
 with (a.output/'tests.log').open('w') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
 report=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),expected_failures=len(result.expectedFailures),unexpected_successes=len(result.unexpectedSuccesses),sources_unchanged=manifest==sources(),elapsed=time.perf_counter()-started,python=platform.python_version(),source_manifest=manifest)

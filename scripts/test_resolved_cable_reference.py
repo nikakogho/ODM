@@ -57,5 +57,23 @@ class Tests(unittest.TestCase):
                 np.testing.assert_allclose(result[:2*size],dy,atol=2e-9,rtol=1e-11)
                 self.assertAlmostEqual(result[-4],row['work'],places=12)
 
+    def test_increment_kernel_matches_physical_state(self):
+        m,L,added,y,f=reference.fixture(16);size=len(y)//2
+        mass=np.full(17,m.rho*L/16);mass[[0,-1]]/=2;mass[[0,-1]]+=added
+        origin=np.r_[y,0.,np.zeros(3)];change=np.zeros_like(origin)
+        change[:2*size]=np.random.default_rng(2410).normal(0,1e-5,2*size)
+        old=kernel.rhs(origin+change,mass,L/16,m.ea,np.array(m.gravity),f)
+        new=kernel.increment_rhs(change,origin,mass,L/16,m.ea,np.array(m.gravity),f)
+        np.testing.assert_allclose(new,old,atol=2e-9,rtol=1e-10)
+
+    def test_increment_preserves_sub_coordinate_resolution_extension(self):
+        n=8;size=3*(n+1);origin=np.zeros(2*size+4)
+        origin[:size]=np.column_stack((2**20+np.arange(n+1)/8,np.zeros((n+1,2)))).ravel()
+        z=np.zeros_like(origin);z[3*n]=1e-15
+        result=kernel.increment_rhs(z,origin,np.ones(n+1),1/8,10000.,np.zeros(3),np.zeros((2,3)))
+        self.assertLess(result[size+3*n],-1e-11)
+        self.assertAlmostEqual(result[size+3*n],-8e-11,places=23)
+        np.testing.assert_array_equal(origin+z,origin)
+
 
 if __name__=='__main__':unittest.main()

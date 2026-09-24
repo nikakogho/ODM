@@ -6,10 +6,16 @@ An opt-in fixed-material reference now reuses the existing nodal cable law,
 with explicit geometry and endpoint masses. Forces and energy share one
 tension-only potential. It conserves energy without a defect ledger and
 continues through slackening and re-tensioning. The tightened conservation/
-transition campaign passes; **trajectory qualification remains open** because
-spatial velocity agreement and late re-tension timestep agreement fail.
+transition campaign passes. The increment-state correction plus tighter
+integration now passes two successive late re-tension timestep comparisons
+for the 16-segment, 100 ms case. **Trajectory qualification remains open**:
+spatial velocity agreement still fails. Independent linear normal modes
+reproduce that mesh error; even 1024/2048 differs by 2.14e-4 m/s against
+the 1e-4 target. No acceptance threshold was relaxed. The final focused
+checkpoint has 60 passing tests, not a complete full-system regression.
 It is not yet joined to payout or the full person/winch model. Details and
-retained failures: `docs/r30-resolved-energy-slack-correction.md`.
+retained failures: `docs/r30-increment-refinement-diagnosis.md` and
+`docs/r30-resolved-energy-slack-correction.md`.
 
 ## 23 September: curved motion and slack tests
 

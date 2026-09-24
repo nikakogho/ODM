@@ -1,5 +1,10 @@
 # R30: resolving the force/energy and slack representation mismatch
 
+Follow-up: `r30-increment-refinement-diagnosis.md` records the subsequent
+passing 16-segment re-tension refinement checkpoint and the still-failing
+spatial study. Results below remain the historical baseline, not current
+re-tension status.
+
 ## Decision
 
 Do not repair the failed hydrostatic backend by removing its refusal or adding
