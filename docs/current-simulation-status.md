@@ -1,5 +1,16 @@
 # Current simulation status
 
+## 24 September: energy-consistent resolved cable correction
+
+An opt-in fixed-material reference now reuses the existing nodal cable law,
+with explicit geometry and endpoint masses. Forces and energy share one
+tension-only potential. It conserves energy without a defect ledger and
+continues through slackening and re-tensioning. The tightened conservation/
+transition campaign passes; **trajectory qualification remains open** because
+spatial velocity agreement and late re-tension timestep agreement fail.
+It is not yet joined to payout or the full person/winch model. Details and
+retained failures: `docs/r30-resolved-energy-slack-correction.md`.
+
 ## 23 September: curved motion and slack tests
 
 Four 30 ms curved cable/carrier/reel runs pass their accounting/closure/
