@@ -1,0 +1,49 @@
+test_force_matches_owned_elastic_and_viscous_ports (scripts.test_n09_free_tangent.Tests.test_force_matches_owned_elastic_and_viscous_ports) ... ok
+test_force_tangent_includes_payout_and_clipped_branch (scripts.test_n09_free_tangent.Tests.test_force_tangent_includes_payout_and_clipped_branch) ... ok
+test_full_free_jacobian_matches_smooth_owned_rhs (scripts.test_n09_free_tangent.Tests.test_full_free_jacobian_matches_smooth_owned_rhs) ... ok
+test_loaded_moving_body_jacobian_and_evaluation_accounting (scripts.test_n09_free_tangent.Tests.test_loaded_moving_body_jacobian_and_evaluation_accounting) ... ok
+test_free_derivative_interval_matches_and_rejects_held_scope (scripts.test_n09_ledger_ports.Tests.test_free_derivative_interval_matches_and_rejects_held_scope) ... ok
+test_held_derivative_matches_interval_and_falls_back_when_released (scripts.test_n09_ledger_ports.Tests.test_held_derivative_matches_interval_and_falls_back_when_released) ... ok
+test_legacy_and_global_ledger_keep_same_physical_solution (scripts.test_n09_ledger_ports.Tests.test_legacy_and_global_ledger_keep_same_physical_solution) ... ok
+test_rates_only_match_full_owned_rhs_and_preserve_reactions (scripts.test_n09_ledger_ports.Tests.test_rates_only_match_full_owned_rhs_and_preserve_reactions) ... ok
+test_cheap_calls_separate_but_bounded_and_wall_always_checked (scripts.test_n09_heat_retry.Tests.test_cheap_calls_separate_but_bounded_and_wall_always_checked) ... ok
+test_does_not_retry_unrelated_failure (scripts.test_n09_heat_retry.Tests.test_does_not_retry_unrelated_failure) ... ok
+test_exhaustion_is_failure_not_acceptance (scripts.test_n09_heat_retry.Tests.test_exhaustion_is_failure_not_acceptance) ... ok
+test_refines_same_state_against_fixed_requested_gate (scripts.test_n09_heat_retry.Tests.test_refines_same_state_against_fixed_requested_gate) ... ok
+test_failed_case_stale_source_and_changed_threshold_rejected (scripts.test_n09_fault_boundary.Tests.test_failed_case_stale_source_and_changed_threshold_rejected) ... ok
+test_prefix_and_exact_event_are_both_checked_without_mutating_receipts (scripts.test_n09_fault_boundary.Tests.test_prefix_and_exact_event_are_both_checked_without_mutating_receipts) ... ok
+test_terminal_force_direction_and_unobserved_terminal_velocity_fail (scripts.test_n09_fault_boundary.Tests.test_terminal_force_direction_and_unobserved_terminal_velocity_fail) ... ok
+test_events_and_sampled_energy_fail_closed (scripts.test_n09_assembly_compare.Tests.test_events_and_sampled_energy_fail_closed) ... ok
+test_failures_not_hidden_by_matching_peak (scripts.test_n09_assembly_compare.Tests.test_failures_not_hidden_by_matching_peak) ... ok
+test_force_direction_cannot_hide_behind_matching_magnitude (scripts.test_n09_assembly_compare.Tests.test_force_direction_cannot_hide_behind_matching_magnitude) ... ok
+test_identical_and_changed_mesh_metadata (scripts.test_n09_assembly_compare.Tests.test_identical_and_changed_mesh_metadata) ... ok
+test_incomplete_stale_physics_and_missing_clock_rejected (scripts.test_n09_assembly_compare.Tests.test_incomplete_stale_physics_and_missing_clock_rejected) ... ok
+test_vector_distance_not_componentwise (scripts.test_n09_assembly_compare.Tests.test_vector_distance_not_componentwise) ... ok
+test_fixed_material_limit_matches_independent_mass_solve (scripts.test_n09_transport.Tests.test_fixed_material_limit_matches_independent_mass_solve) ... ok
+test_fixture_ownership_support_and_material_rate (scripts.test_n09_transport.Tests.test_fixture_ownership_support_and_material_rate) ... ok
+test_independent_uniform_transport_effective_mass (scripts.test_n09_transport.Tests.test_independent_uniform_transport_effective_mass) ... ok
+test_invalid_inputs (scripts.test_n09_transport.Tests.test_invalid_inputs) ... ok
+test_main_rhs_matches_uncompiled_oracle_on_curved_state (scripts.test_n09_transport.Tests.test_main_rhs_matches_uncompiled_oracle_on_curved_state) ... ok
+test_material_velocity_in_straight_transport_is_uniform (scripts.test_n09_transport.Tests.test_material_velocity_in_straight_transport_is_uniform) ... ok
+test_pickup_differs_from_slack_translation (scripts.test_n09_transport.Tests.test_pickup_differs_from_slack_translation) ... ok
+test_small_run_has_actual_output_force_and_no_false_qualification (scripts.test_n09_transport.Tests.test_small_run_has_actual_output_force_and_no_false_qualification) ... ERROR
+test_viscosity_is_explicit_physical_input (scripts.test_n09_transport.Tests.test_viscosity_is_explicit_physical_input) ... ok
+
+======================================================================
+ERROR: test_small_run_has_actual_output_force_and_no_false_qualification (scripts.test_n09_transport.Tests.test_small_run_has_actual_output_force_and_no_false_qualification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n09_transport.py", line 60, in test_small_run_has_actual_output_force_and_no_false_qualification
+    r=t.run('straight_payout',1,duration=.0001,maximum_step=.00005)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n09_transport.py", line 86, in run
+    audit(0.,np.zeros_like(origin),True);failure=None;rows=[];solver={}
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n09_transport.py", line 59, in audit
+    acceleration=physical(origin+z)[count:2*count][hook_active]
+                                          ~^~~~~~
+TypeError: unsupported operand type(s) for *: 'int' and 'function'
+
+----------------------------------------------------------------------
+Ran 30 tests in 64.763s
+
+FAILED (errors=1)

@@ -16,10 +16,11 @@ CONTRACT=Path('simulation/configs/n-programme-v1.json')
 
 def sources():
     return {**stress.sources(),str(Path(__file__).relative_to(stress.a.restart.ROOT)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'scripts/n09_assembly_compare.py':hashlib.sha256(Path(comparison.__file__).read_bytes()).hexdigest(),
         CONTRACT.as_posix():hashlib.sha256(CONTRACT.read_bytes()).hexdigest()}
 
 
-def run(cells,tolerance=1e-7,maximum_step=.001,jacobian_step=1e-8):
+def run(cells,tolerance=1e-7,maximum_step=.001,jacobian_step=1e-8,mechanical_jacobian='finite'):
     before=sources();began=time.perf_counter();c,m,env,state,fixed,_,caps=stress.fixture('brake_release',cells);mm=m.mechanical
     threshold=json.loads(CONTRACT.read_text())['acceptance']['engineering_limits']['fault_descent_m']
     initial=state;initial_y=state.drive.q[-7];base=stress.a.energy(m,env,state)
@@ -47,7 +48,7 @@ def run(cells,tolerance=1e-7,maximum_step=.001,jacobian_step=1e-8):
             target=min(.5,(np.floor((state.drive.time+1e-10)/.01)+1)*.01)
             state,row=stress.stiff.advance(m,env,state,float(target-state.drive.time),fixed=fixed,
                 clutch_capacity=caps[0],brake_capacity=caps[1],isolated=True,method='Radau',tolerance=tolerance,
-                maximum_step=maximum_step,jacobian_step=jacobian_step,diagnostics=diagnostic,
+                maximum_step=maximum_step,jacobian_step=jacobian_step,mechanical_jacobian=mechanical_jacobian,diagnostics=diagnostic,
                 state_events=(('fault_descent_exceeded',lambda d:initial_y-d.q[-7]-threshold,1),))
             intervals.append(row);record(state)
             worst=max(worst,row['accepted_midpoint_diagnostic_peaks']['energy_error_J'],abs(frames[-1]['energy_error_J']))
@@ -71,6 +72,7 @@ def run(cells,tolerance=1e-7,maximum_step=.001,jacobian_step=1e-8):
         engineering_outcome='descent_limit_exceeded' if event=='fault_descent_exceeded' else 'unassessed',
         ea_N=mm.ea,viscosity_N_s=env.dissipation.strain_viscosity,tolerance=tolerance,
         maximum_step_s=maximum_step,jacobian_step=jacobian_step,frames=frames,intervals=intervals,peaks=peaks,
+        mechanical_jacobian=mechanical_jacobian,
         input=c,model=asdict(m),environment=asdict(env),initial_state=asdict(initial),final_state=asdict(state),
         sources=before,sources_unchanged=before==sources(),wall_s=time.perf_counter()-began,
         scope='Failure-threshold trajectory only; not half-second release qualification, safe stopping or later impact')
@@ -80,6 +82,9 @@ def compare(a,b):
     for r in (a,b):
         if not all(r[k] for k in ('completed','conservation_pass','sources_unchanged')):raise ValueError('Complete conservative failure-boundary cases required')
         if r['terminal_event']!='fault_descent_exceeded' or r['engineering_outcome']!='descent_limit_exceeded':raise ValueError('Same explicit engineering failure required')
+        if abs(r['frames'][-1]['time_s']-r['accepted_end_s'])>1e-12:raise ValueError('Actual terminal frame required')
+        descent=r['frames'][0]['q'][-7]-r['frames'][-1]['q'][-7]
+        if abs(descent-r['fault_limit_m'])>1e-8:raise ValueError('Actual threshold crossing required')
     if a['fault_limit_m']!=b['fault_limit_m']:raise ValueError('Same declared descent threshold required')
     end=.01*np.floor(min(a['accepted_end_s'],b['accepted_end_s'])/.01+1e-10)
     def prefix(r):
@@ -107,11 +112,11 @@ def compare(a,b):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cells',type=int,default=16);p.add_argument('--tolerance',type=float,default=1e-7);p.add_argument('--maximum-step',type=float,default=.001)
-    p.add_argument('--compare',nargs=2,type=Path);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p.add_argument('--mechanical-jacobian',choices=('finite','free'),default='finite');p.add_argument('--compare',nargs=2,type=Path);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh output required')
     if args.compare:
         result=compare(*(json.loads(path.read_text()) for path in args.compare));result['input_sha256']={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in args.compare};result['comparison_sources']=sources()
-    else:result=run(args.cells,args.tolerance,args.maximum_step)
+    else:result=run(args.cells,args.tolerance,args.maximum_step,mechanical_jacobian=args.mechanical_jacobian)
     args.output.mkdir(parents=True);(args.output/'summary.json').write_text(json.dumps(artifact_json.normalize(result),separators=(',',':'),allow_nan=False))
     print({k:v for k,v in result.items() if k not in ('frames','intervals','input','model','environment','initial_state','final_state','sources','comparison_sources')},flush=True)
     raise SystemExit(0 if result.get('passed',result.get('completed',False) and result.get('conservation_pass',False)) else 1)

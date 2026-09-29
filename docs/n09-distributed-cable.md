@@ -524,3 +524,23 @@ The local force and derivative checks pass, including free payout, clipped
 load and full owned-RHS parity. A source-frozen focused regression and a fresh
 32-element slack trajectory are active. This candidate is not yet credited
 with a full-run accuracy or speedup result.
+
+The first implementation regression caught a callback/coordinate-count name
+collision before a new trajectory was produced. It is fixed and retained in
+`work/n09-free-tangent-regression-v9`; the fresh V10 regression passes **30
+tests**, no skips, 66.61 s. A subsequent three-test comparison-only regression
+checks the exact terminal frame and actual threshold displacement. Unsupported
+held-drive cases and nonzero holding-capacity cases do not use the free tangent.
+
+The fresh 16-element free-tangent failure-boundary run completes in 101.76 s;
+its tighter 1e-8 / 0.5 ms run completes in 116.95 s. Their root times differ
+by 1.41e-11 s, and the complete prefix/terminal comparison passes
+(`work/n09-fault-boundary-time-v10`). Its accepted energy errors are 3.13e-7
+and 5.93e-8 J. This is a bounded unsafe-outcome verification, not nominal safe
+operation. The 32-element free-tangent cases are still active.
+
+A separately labelled DOP853 integrator trial uses the same transport RHS,
+unilateral material law and accepted/midpoint energy/force audits. It does not
+use Jacobians. This tests whether the implicit method is the source of poor
+slack-transition runtime; it is not another physical simulator or a material
+regularization. No result or speedup is credited before completion/refinement.

@@ -193,3 +193,12 @@ The body-attached guide force/work port passes 17 focused tests but is not yet
 an integrated, locally resolved mission route. Finer brake release and slack
 pickup remain numerically incomplete; local mesh, remaining transitions and
 distributed mission qualification are still open.
+
+N09.6b/c retain the failed full-release spatial comparison and verify a separate
+engineering failure boundary: with both holding paths removed, the 0.15 m
+descent limit is crossed at about 0.211798 s. The 8/16 boundary spatial and
+16-element temporal comparisons pass without crediting the later fall.
+N09.6d adds a branch-consistent free-payout derivative with 30 focused tests
+passing; finer slack/runtime trials remain active. No constitutive law or
+acceptance threshold has been softened. The local-mesh integration contract
+is documented, not implemented. N09–N18 are still open.

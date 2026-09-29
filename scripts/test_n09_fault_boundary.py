@@ -5,7 +5,7 @@ from scripts.test_n09_assembly_compare import fixture
 
 def result():
     r=fixture();r.update(kind='brake_release_to_fault_limit',terminal_event='fault_descent_exceeded',engineering_outcome='descent_limit_exceeded',fault_limit_m=.15,accepted_end_s=.025)
-    terminal=copy.deepcopy(r['frames'][-1]);terminal['time_s']=.025;r['frames'].append(terminal)
+    terminal=copy.deepcopy(r['frames'][-1]);terminal['time_s']=.025;terminal['q'][-7]=-.15;r['frames'].append(terminal)
     return r
 
 
@@ -28,6 +28,8 @@ class Tests(unittest.TestCase):
         for key,value in (('completed',False),('sources_unchanged',False),('fault_limit_m',.2),('engineering_outcome','safe')):
             other=copy.deepcopy(a);other[key]=value
             with self.assertRaises(ValueError):b.compare(a,other)
+        other=copy.deepcopy(a);other['frames'][-1]['q'][-7]=-.1
+        with self.assertRaisesRegex(ValueError,'Actual threshold'):b.compare(a,other)
 
 
 if __name__=='__main__':unittest.main()

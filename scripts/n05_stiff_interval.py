@@ -67,7 +67,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
-    if mechanical_jacobian not in ('finite','held'):raise ValueError('Explicit mechanical derivative method')
+    if mechanical_jacobian not in ('finite','held','free'):raise ValueError('Explicit mechanical derivative method')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -88,17 +88,23 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         friction=friction,environment=env,_event_probe=True,fixed=fixed)
     began=time.perf_counter();calls=0;ledger_calls=0;n=physical.coordinate_count;phase='integration'
     budget=EvaluationBudget(wall_s=wall_budget) if _budget is None else _budget
-    def rhs(t,change,_rates_only=False):
+    def count(kind,t):
         nonlocal calls
         calls+=1
-        budget.consume('rates' if _rates_only else 'mechanics',phase,t)
+        budget.consume(kind,phase,t)
+    def rhs(t,change,_rates_only=False):
+        count('rates' if _rates_only else 'mechanics',t)
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)),_rates_only=_rates_only)
-    prepared=None
+    prepared=None;free_derivative=None
     if mechanical_jacobian=='held':
         from scripts import n09_held_tangent as tangent
         if tangent.applicable(m,env,start,fixed):prepared=tangent.Prepared(m,env,start,fixed)
+    if mechanical_jacobian=='free' and isolated and command is None and caps==(0.,0.):
+        from scripts import n09_free_tangent as free_tangent
+        if free_tangent.applicable(m,env,start,fixed):free_derivative=free_tangent.Derivative(m,env,start,fixed)
     def derivative(t,z):
+        if free_derivative is not None:return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time))
         if prepared is None:return jac.evaluate(rhs,t,z,origin,jacobian_step)
         result=jac.evaluate(lambda t,x:rhs(t,x,_rates_only=True),t,z,origin,jacobian_step)
         drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared)
@@ -176,7 +182,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
-        mechanical_jacobian='held' if prepared is not None else 'finite',
+        mechanical_jacobian='free' if free_derivative is not None else 'held' if prepared is not None else 'finite',
         heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)

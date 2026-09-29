@@ -4,6 +4,17 @@ from scripts import n09_supported_stress as stress
 
 
 class Tests(unittest.TestCase):
+    def test_free_derivative_interval_matches_and_rejects_held_scope(self):
+        _,m,e,s,fixed,_,_=stress.fixture('brake_release',2)
+        kwargs=dict(fixed=fixed,isolated=True,clutch_capacity=0.,brake_capacity=0.,tolerance=1e-8)
+        a,ra=stress.stiff.advance(m,e,s,.0001,mechanical_jacobian='finite',**kwargs)
+        b,rb=stress.stiff.advance(m,e,s,.0001,mechanical_jacobian='free',**kwargs)
+        for key in ('q','v','circuit'):np.testing.assert_allclose(getattr(a.drive,key),getattr(b.drive,key),atol=1e-7,rtol=0)
+        self.assertEqual(rb['mechanical_jacobian'],'free')
+        self.assertGreater(rb['evaluation_counts_including_retries']['mechanics'],0)
+        _,row=stress.stiff.advance(m,e,s,.00001,fixed=fixed,isolated=True,mechanical_jacobian='free')
+        self.assertEqual(row['mechanical_jacobian'],'finite')
+
     def test_held_derivative_matches_interval_and_falls_back_when_released(self):
         _,m,e,s,fixed,_,caps=stress.fixture('stop',2)
         kwargs=dict(fixed=fixed,isolated=True,clutch_capacity=caps[0],brake_capacity=caps[1],tolerance=1e-8)

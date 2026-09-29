@@ -109,7 +109,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--kind',choices=('stop','sway','brake_release'),required=True);p.add_argument('--cells',type=int,default=8)
     p.add_argument('--interval',type=float,default=.01)
     p.add_argument('--jacobian-step',type=float,default=1e-6);p.add_argument('--method',choices=('Radau','BDF'),default='Radau')
-    p.add_argument('--mechanical-jacobian',choices=('finite','held'),default='finite')
+    p.add_argument('--mechanical-jacobian',choices=('finite','held','free'),default='finite')
     p.add_argument('--duration',type=float,default=.5);p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--maximum-step',type=float,default=.001);p.add_argument('--ea',type=float,default=250000.);p.add_argument('--viscosity',type=float,default=20.);p.add_argument('--budget',type=float,default=600.);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh output required')
     r=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,ea=args.ea,viscosity=args.viscosity,budget=args.budget,interval=args.interval,jacobian_step=args.jacobian_step,method=args.method,mechanical_jacobian=args.mechanical_jacobian)
