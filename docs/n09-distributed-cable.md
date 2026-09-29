@@ -415,3 +415,38 @@ full-mechanics, 691,380 rate and 85,296 ledger evaluations. That remains a
 baseline pending the 32-element and tighter-time comparisons. Source-matched
 release and slack-pickup refinements are also active; no missing result is
 treated as a pass.
+
+## N09.6 — finer loaded qualification and moving guide port (active)
+
+The V8 16/32-element loaded-sway comparison passes all declared decision
+outputs, including full vector loads (`work/n09-sway-space16-32-v8`). The
+hook-velocity difference falls to 0.00130736 m/s; receiver vector difference
+is 1.03831 N (magnitude difference 0.163407 N). The runs complete the full
+second in 150.20 and 302.57 s. This does not turn the retained 8/16 failure
+into a pass, qualify internal nodal fields, or supply the pending temporal
+comparison.
+
+`n09_moving_guide.py` adds a finite spherical sliding-obstacle port attached
+to the upper equipment body or person, alongside the exact fixed-world limit.
+Normal force derives from its potential, including changing reference measure.
+Friction uses cable **material** velocity relative to the translating/rotating
+guide surface. Equal and opposite forces/moments act on the owning body;
+friction heat equals lost mechanical power. The contact-location moment arm
+is shared by both sides of the penalty interaction. This is not a rolling
+pulley, bearing model or manufactured fairlead geometry.
+
+Seventeen source-frozen focused tests pass (`work/n09-moving-guide-regression-v1`),
+including the fixed-world limit, nonzero-contact potential gradients, owner
+action/reaction, both transport directions, rigid co-motion, stationary-mesh
+material slip, and energy rate through the owned physical RHS with a freely
+moving owner. The initial test fixture incorrectly treated world offsets as
+body-local under a rotated carrier; its positive-heat assertion caught an
+absent contact. The fixture now transforms coordinates properly and explicit
+positive-contact assertions prevent vacuous gradient/co-motion checks.
+
+This port is not yet on the mission path or a clearance-verified route. Its
+mass must be owned by the existing body inventory, not created by a massless
+new component. Local spatial resolution remains necessary before a small
+loaded fairlead can be simulated credibly. The affine partition contract must
+be integrated consistently into kinetic mass, transport, strain, gravity,
+guide measure and passive ports; changing only segment lengths would be wrong.
