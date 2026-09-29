@@ -125,3 +125,47 @@ moving clearance, structural strength, attachment load paths or internal
 spool routing. It still uses the historical annulus radius, preceding the
 radius-definition correction. Reproduce with `python -m work.n09_open_frame_join`
 in a fresh output folder at its recorded source revision.
+
+## Single-layer alternative: bounded complexity reduction
+
+Before implementing a multi-layer traverse reversal/crossover mechanism, a
+wider single-layer candidate is now screened in `n09_single_layer_route.py`.
+It retains the winding-drum architecture, but proposes a 400 mm barrel width
+instead of 120 mm. With 5.5 mm pitch and 45.5 mm first rope-centreline radius,
+71 complete turns hold 20.302 m. Four reserved turns are an explicit *assumed*
+input (1.144 m), not a demonstrated termination rating. The 0.6–16 m external
+rope range fits without a layer crossover or traverse reversal.
+
+This model includes the two internal straight spans, a moving point-guide
+tracking the helical take-off angle, and the actual carriage force. It solves
+`total = wound + internal spans + external` rather than assigning all material
+outside the free span to a drum. Virtual work independently verifies that
+shaft torque equals rope tension times the effective payout radius, including
+the carriage-drive contribution. Omitting that contribution is not permitted.
+Four tests cover inventory inversion, the usable traverse range, differential
+work, invalid inventory and equal-azimuth adjacent-turn separation.
+
+Receipt: `work/n09-single-layer-screen-v1`, reproduced by
+`python -m work.n09_single_layer_screen` in a fresh output directory. At the
+declared 1,630 N screening tension:
+
+- Effective payout radius ranges from 44.950 to 45.807 mm after carriage work.
+- Peak carriage axial force is approximately 1,008 N.
+- Carriage contribution reaches 0.882 N m at the drum shaft.
+- At 17 m/s external line speed, traverse speed reaches 0.331 m/s.
+- Each bare drum grows from 0.458 to 1.050 kg; both drums add 1.183 kg before
+  the longer shaft/bearings, rails, traverse drive, guards and structure.
+
+This is a **conditional alternative**, not the selected integrated default.
+The wider drum conflicts with the existing short coaxial layout unless those
+parts are relocated, and demands renewed shaft/structure/mass/clearance checks.
+Point redirects omit finite sheave arcs, contact, elasticity, inertia and
+losses. The exact work identity for that reduction cannot qualify the real
+moving mechanism. This candidate is valuable because it avoids a complicated
+multi-layer transition, but its extra bulk and unpriced parts may still reject it.
+Do not put it into the old annulus runtime by merely changing width/radius.
+
+Next architecture decision: compare a finite-guide realization of this candidate
+against the compact multi-layer carriage using the same mission, inventory,
+mass/cost and failure requirements. No additional architecture family or
+indefinite solver benchmark campaign is required for that comparison.
