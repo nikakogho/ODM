@@ -156,3 +156,31 @@ away a real motion error. This will be applied as a separately retained
 post-audit to the source-frozen V3 trajectory campaign; its original report
 is preserved. Nine targeted comparison/IO/observer tests pass in
 `work/n09-common-frame-comparison-tests-v1`.
+
+### Trial-state diagnosis: unloading, guide lift-off and slack
+
+`work/n09-free-interval-profile-v1` preserves solver trial states separately
+from accepted trajectory data. The stalled interval unloads the rope: guide
+penetration falls from about 90 micrometres at 0.09 s to below 0.4 micrometres
+near 0.096587 s, and the number of active contact samples falls from 110 to 2.
+Several long-span elements enter negative strain while neighbouring elements
+remain barely taut. These trial states are not a completed physical solution.
+
+A centered position perturbation of 1e-7 m can cross taut/slack branches in
+the short contact elements. The next derivative candidate therefore freezes
+and subtracts the existing cable force only inside the Newton Jacobian,
+then restores its analytic active-branch tangent, including the rotating
+first-point map derivatives. The actual ODE, unilateral force law and heat
+ledger are unchanged. Three force/tangent/scope tests pass in
+`work/n09-free-pose-cable-tests-v1`; full-RHS and continuation tests are still
+required. This is a falsifiable solver diagnosis, not yet a proved resolution.
+
+The current 16/32/48 spatial campaign refines the guide-contact window, not
+the entire deployed free span: all three retain four long-span elements.
+Even a passing contact-window comparison will not close the outstanding
+free-span wave, slack/re-tension and full mission resolution obligations.
+The 48-contact-cell run is substantially slower; if its original 1,500 s
+review budget is reached, retain the incomplete trajectory. A separately
+budgeted, exact-state continuation may finish that specific comparison after
+a runtime review; do not call the partial run complete or silently change
+its budget. No new physics or relaxed output criterion is justified by cost.
