@@ -311,3 +311,14 @@ Three geometry/inventory/work tests pass over the 0.6–16 m free-span envelope.
 This is the next single-layer integration candidate; it is not yet integrated,
 mass/cost-qualified, or physically validated. See `n09-spooling-layout.md`.
 N09 and N10–N18 remain open. No external-only blocker is claimed.
+
+The complete V3 ideal-inlet lift/stop campaign now has all three trajectories.
+The temporal, event-time, load-vector, body-motion and peak comparisons pass;
+the spatial comparison FAILS guide-wheel angle (0.0205753 rad against 0.005).
+This is not a spatially qualified route. The complete post-audit is retained
+at `work/n09-routed-retrieval-campaign-v3/post-audit.json`, including source
+and input hashes. No threshold is relaxed. A 100 ms fresh-process isolated
+hold restart passes; neither a long hold nor all-phase restart is claimed.
+Rather than refine the obsolete ideal inlet solely to polish wheel phase,
+the next physical-route fixture concentrates cable elements around the finite
+bend and must independently pass the unchanged guide-phase gate.

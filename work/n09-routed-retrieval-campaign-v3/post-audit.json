@@ -1,0 +1,300 @@
+{
+  "time16": {
+    "histories": {
+      "checks": {
+        "person_position": {
+          "maximum": 4.5352610555937645e-14,
+          "gate_ratio": 2.2676305277968822e-11,
+          "passed": true
+        },
+        "carrier_position": {
+          "maximum": 4.798939023942239e-14,
+          "gate_ratio": 2.3994695119711196e-11,
+          "passed": true
+        },
+        "hook_position": {
+          "maximum": 6.483702999971144e-13,
+          "gate_ratio": 3.241851499985572e-10,
+          "passed": true
+        },
+        "person_velocity": {
+          "maximum": 3.179858720087081e-13,
+          "gate_ratio": 6.359717440174162e-11,
+          "passed": true
+        },
+        "carrier_velocity": {
+          "maximum": 4.055788257323334e-12,
+          "gate_ratio": 8.111576514646668e-10,
+          "passed": true
+        },
+        "hook_velocity": {
+          "maximum": 7.147096343907972e-10,
+          "gate_ratio": 1.4294192687815946e-07,
+          "passed": true
+        },
+        "receiver_force": {
+          "maximum": 9.89212144619152e-08,
+          "gate_ratio": 9.72943502936678e-09,
+          "passed": true
+        },
+        "guide_force": {
+          "maximum": 8.047431198761031e-07,
+          "gate_ratio": 5.9404786692875174e-08,
+          "passed": true
+        },
+        "strap0_force": {
+          "maximum": 5.018715213226632e-10,
+          "gate_ratio": 9.665035788080493e-11,
+          "passed": true
+        },
+        "strap1_force": {
+          "maximum": 5.017548329879536e-10,
+          "gate_ratio": 9.662788605518608e-11,
+          "passed": true
+        },
+        "current_A": {
+          "maximum": 1.2085812528539464e-07,
+          "gate": 0.2,
+          "passed": true
+        },
+        "paid_length_m": {
+          "maximum": 7.704947790898586e-12,
+          "gate": 0.002,
+          "passed": true
+        },
+        "paid_rate_m_s": {
+          "maximum": 7.953821917067172e-09,
+          "gate": 0.005,
+          "passed": true
+        },
+        "guide_angle_rad": {
+          "maximum": 2.7718812661836623e-10,
+          "gate": 0.005,
+          "passed": true
+        },
+        "guide_surface_speed_m_s": {
+          "maximum": 8.556425506490994e-09,
+          "gate": 0.005,
+          "passed": true
+        }
+      },
+      "passed": true,
+      "scope": "Complete common-clock body, endpoint, material, guide and load-vector histories. Event/peak comparisons also required before qualification."
+    },
+    "event_sequence_passed": true,
+    "events": [
+      {
+        "event": "preload_pass",
+        "difference_s": 0.0,
+        "gate_s": 0.0001,
+        "passed": true
+      },
+      {
+        "event": "brake_zero_slip",
+        "difference_s": 2.5757174171303632e-14,
+        "gate_s": 0.0001,
+        "passed": true
+      },
+      {
+        "event": "drive_isolated",
+        "difference_s": 0.0,
+        "gate_s": 0.0001,
+        "passed": true
+      }
+    ],
+    "peaks": {
+      "guide_force_norm_N": {
+        "difference": 2.0578909243340604e-07,
+        "gate": 13.583736181973554,
+        "passed": true
+      },
+      "receiver_force_norm_N": {
+        "difference": 4.223727501084795e-07,
+        "gate": 10.18088499202647,
+        "passed": true
+      },
+      "current_A": {
+        "difference": 1.9588888733323984e-08,
+        "gate": 0.2,
+        "passed": true
+      },
+      "person_speed_m_s": {
+        "difference": 1.2729898662966477e-09,
+        "gate": 0.005,
+        "passed": true
+      },
+      "carrier_speed_m_s": {
+        "difference": 1.0473799882948498e-09,
+        "gate": 0.005,
+        "passed": true
+      },
+      "material_rate_m_s": {
+        "difference": 4.402741123066267e-10,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_surface_speed_m_s": {
+        "difference": 9.65181400081061e-10,
+        "gate": 0.005,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "scope": "Numerical history, event-time and accepted-step/midpoint peak comparison. No restart, physical route or full mission qualification."
+  },
+  "space16_32": {
+    "histories": {
+      "checks": {
+        "person_position": {
+          "maximum": 0.000384148981253829,
+          "gate_ratio": 0.1920744906269145,
+          "passed": true
+        },
+        "carrier_position": {
+          "maximum": 0.00038175466463918895,
+          "gate_ratio": 0.19087733231959447,
+          "passed": true
+        },
+        "hook_position": {
+          "maximum": 2.4390681736390433e-06,
+          "gate_ratio": 0.0012195340868195216,
+          "passed": true
+        },
+        "person_velocity": {
+          "maximum": 0.0004177398339873205,
+          "gate_ratio": 0.0835479667974641,
+          "passed": true
+        },
+        "carrier_velocity": {
+          "maximum": 0.00041377138868530297,
+          "gate_ratio": 0.0827542777370606,
+          "passed": true
+        },
+        "hook_velocity": {
+          "maximum": 5.1410645311707164e-05,
+          "gate_ratio": 0.010282129062341433,
+          "passed": true
+        },
+        "receiver_force": {
+          "maximum": 0.2437678705613958,
+          "gate_ratio": 0.024007643411714477,
+          "passed": true
+        },
+        "guide_force": {
+          "maximum": 5.72941475227962,
+          "gate_ratio": 0.4229886755188952,
+          "passed": true
+        },
+        "strap0_force": {
+          "maximum": 0.1208467357486614,
+          "gate_ratio": 0.023290441357668206,
+          "passed": true
+        },
+        "strap1_force": {
+          "maximum": 0.12084673574927172,
+          "gate_ratio": 0.02329044135778581,
+          "passed": true
+        },
+        "current_A": {
+          "maximum": 0.021868202109509127,
+          "gate": 0.2,
+          "passed": true
+        },
+        "paid_length_m": {
+          "maximum": 0.0005133879898000515,
+          "gate": 0.002,
+          "passed": true
+        },
+        "paid_rate_m_s": {
+          "maximum": 0.000403038121998385,
+          "gate": 0.005,
+          "passed": true
+        },
+        "guide_angle_rad": {
+          "maximum": 0.02057531969016635,
+          "gate": 0.005,
+          "passed": false
+        },
+        "guide_surface_speed_m_s": {
+          "maximum": 0.0004757584553343325,
+          "gate": 0.005,
+          "passed": true
+        }
+      },
+      "passed": false,
+      "scope": "Complete common-clock body, endpoint, material, guide and load-vector histories. Event/peak comparisons also required before qualification."
+    },
+    "event_sequence_passed": true,
+    "events": [
+      {
+        "event": "preload_pass",
+        "difference_s": 0.0,
+        "gate_s": 0.0001,
+        "passed": true
+      },
+      {
+        "event": "brake_zero_slip",
+        "difference_s": 3.2156137450556344e-06,
+        "gate_s": 0.0001,
+        "passed": true
+      },
+      {
+        "event": "drive_isolated",
+        "difference_s": 0.0,
+        "gate_s": 0.0001,
+        "passed": true
+      }
+    ],
+    "peaks": {
+      "guide_force_norm_N": {
+        "difference": 3.830114268563193,
+        "gate": 13.583736181973554,
+        "passed": true
+      },
+      "receiver_force_norm_N": {
+        "difference": 0.08621142844503993,
+        "gate": 10.181316047056832,
+        "passed": true
+      },
+      "current_A": {
+        "difference": 0.007589922471609611,
+        "gate": 0.2,
+        "passed": true
+      },
+      "person_speed_m_s": {
+        "difference": 0.00040168308273737935,
+        "gate": 0.005,
+        "passed": true
+      },
+      "carrier_speed_m_s": {
+        "difference": 0.00039807520870695917,
+        "gate": 0.005,
+        "passed": true
+      },
+      "material_rate_m_s": {
+        "difference": 0.0003881086337775737,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_surface_speed_m_s": {
+        "difference": 0.0004605188653106565,
+        "gate": 0.005,
+        "passed": true
+      }
+    },
+    "passed": false,
+    "scope": "Numerical history, event-time and accepted-step/midpoint peak comparison. No restart, physical route or full mission qualification."
+  },
+  "inputs_and_sources": {
+    "work\\n09-routed-retrieval-campaign-v3\\base16.json": "2be061dc94f112672c82cd8ca1448df6e89a7551aef169503487d995ba596fa5",
+    "work\\n09-routed-retrieval-campaign-v3\\time16.json": "3a6273631184ecdcf1c4e9056057286105930b849465f868c40424c9d30bd785",
+    "work\\n09-routed-retrieval-campaign-v3\\space32.json": "1677e8b06ce7151b4fe0138aee16f2e1b9a136a877306ca631dd6268a81cc3e9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_routed_retrieval_post_audit.py": "6a03cf412ce22cfc04d56016286159ce48d0ee93ee52d35364620babaf942763",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_retrieval_comparison.py": "5ed6b7e4d96b37e657ceabad117cc2a7918d03c6ae3465ec638d5d1b353eb4e3",
+    "work\\n09_routed_retrieval_campaign.py": "3220c8c32c865d404142b7307f10c15d901bd37c2917e74bcfef31f4d578c4ba"
+  },
+  "physical_route_qualified": false,
+  "full_mission_qualified": false,
+  "disposition": "Retain failed spatial guide-angle gate. Carry guide-phase qualification into the physical direct-exit route; do not silently waive it or relabel this mesh qualified.",
+  "files_unchanged": true
+}
