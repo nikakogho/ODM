@@ -1,0 +1,84 @@
+# N09 routed assembly join protocol
+
+This is a continuation of N09, not a new roadmap or a declaration that the
+guide component has passed spatial qualification. The next useful join is
+the same inventoried guide, actual person/straps and a finite receiver on one
+physical state. It must not inherit the fixed-person/fixed-hook supports of
+the short wheel-spin probe.
+
+## J1 — fresh supported routed equilibrium
+
+Use the current provisional N04 package plus the explicitly inventoried guide
+block/mount. Include gravity, the original strap rest lengths/stiffness and a
+100,000 N/m, 100 N s/m finite receiver. Carrier/person transverse position and
+attitude are externally guided; their vertical coordinates and all cable-node
+coordinates are free. The drum is held by its real brake/clutch ports, with
+capacity checked against actual reactions.
+
+Solve for carrier/person vertical position and planar cable shape, then check
+the full unlocked three-dimensional acceleration. Check total vertical receiver
+reaction against the full installed weight, including stored/deployed rope.
+Changing rest lengths, resetting a retained state, or adding a vertical brace
+to force an equilibrium is forbidden. Failure requires diagnosis, not a hidden
+support. The initialization prototype is
+`work/n09_route_development/supported_initial.py`.
+
+This is a **fresh initial-state test**, not a launch continuation. It earns no
+capture, mission continuity, free-suspension or fitted-harness claim.
+
+The first 16-local-element initial state is solved at total mass 166.2460 kg.
+Its vertical receiver reaction is 1,630.87338 N, differing from total weight
+by 5.73e-11 N. Free-coordinate force residual is 5.67e-9 N; the maximum initial
+unlocked acceleration is 8.64e-5 in the coordinate's SI units (small-mass cable
+coordinates amplify the residual). Actual holding-port selection succeeds.
+Receipt: `work/n09-routed-supported-initial16-v1`. The later source-integrity
+flag was added after this receipt; do not retrofit that flag into it.
+
+A first 20 ms undisturbed hold completes with unchanged sources, body drifts
+below 1.3e-14 m and body speeds below 1.2e-12 m/s. A SciPy BDF internal
+subtraction warning was emitted; the returned accepted states and diagnostics
+are finite. Retain the warning and check it in the next repeated/refined hold
+instead of treating a nominal pass as its resolution. Receipt:
+`work/n09-routed-supported-hold16-v1`. This is short initialization stability,
+not the full hold duty, a mesh comparison, or retrieval.
+
+The [static saved-state picture](../work/n09-routed-supported-figure-v2/routed-static.png)
+shows the load path and local bend. The full views expand horizontal scales
+for legibility. Grey equipment boxes are provisional occupied-envelope proxies,
+not clearance-qualified solids; no motion animation is synthesized.
+
+The warning was subsequently reproduced independently on the installed SciPy
+1.18.0 BDF solver: its initial `D[2:]` scratch storage is uninitialized, and
+the first unused high-order difference can subtract a signalling NaN. Poisoning
+only that scratch storage reproduces the exact warning at line 421, while
+every accepted state/time matches a zero-initialized control exactly.
+`work/n09-bdf-scratch-v1` pins the installed implementation and probe hashes.
+This diagnoses this warning mechanism; it does not excuse arbitrary numerical
+warnings or replace checking actual accepted states.
+
+## J2 — hold, disturbance and actual guided retrieval
+
+First integrate an undisturbed hold to expose bad initialization or persistent
+constraint drift. Then release/load-transfer the actual shaft ports using the
+existing N05 controller mechanism, not imposed body movement. Retain current,
+strap/receiver/guide force vectors, guide spin, material length, energy and heat.
+Compare a complete useful movement and stop against its temporal/spatial
+refinements. Guide-contact spatial/runtime issues remain explicit prerequisites
+for claiming qualified motion; a held equilibrium cannot waive them.
+
+## J3 — same-route launch and lifecycle joins
+
+Make the finite launcher's loaded geometry agree with the routed cable and
+actual material inventory. The current N06 straight uniform initialization is
+not valid for a locally refined bent route. Adapt that initializer explicitly,
+including the launcher axis and mass/inertia inventory, then check trigger,
+payout, capture, keeper, take-up and drive engagement on the same state.
+Do not rethread, teleport, or reuse an old passing straight-route receipt.
+
+## J4 — complete distributed mission evidence
+
+Run the whole sequence and numerical/restart/fault comparisons. Reconcile all
+remaining N09 obligations, including routed reversal/capacity, guide retention
+or escape, local self-contact/clearance, and practical runtime. Only then close
+N09 and advance the completed main path to N10. The static and isolated-port
+checks are supporting evidence, not substitutes for this sequence.
