@@ -233,3 +233,14 @@ all three full trajectories pass, with unchanged sources. Endpoint spatial
 force error is 1.04039 N; temporal force error is 2.9592e-5 N. The old internal
 nodal failure remains, as do guide/route and full-mission obligations. Receipt:
 `work/n09-explicit-qualification-v13`; details in the working cable report.
+
+N09.7c/d retain rolling-transient runtime failures and add exact corner-aware
+guide geometry. Twenty-two focused checks and the complete 16-element temporal
+comparison pass. The 32-element spatial run remains incomplete; practical
+routed mission runtime is still open. See the guide-route and runtime reviews.
+
+N09.8a verifies the isolated finite end-stop/reversal using existing physical
+ports: 8/16 and 16/32 spatial comparisons plus a 16-element time refinement
+pass, with five focused fixture/comparison tests. It does not qualify routed
+reversal or the full mission. See `n09-capacity-reversal.md` for boundaries and
+reproduction commands. N09–N18 remain open; no external-only blocker is claimed.
