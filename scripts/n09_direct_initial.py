@@ -10,11 +10,11 @@ import hashlib,time,argparse
 import numpy as np
 from scipy.optimize import root
 from experiments import variational_compiled as compiled
-from scripts import n04_model as a,n09_direct_package as package,n09_direct_exit_route as direct,n09_single_layer_route as route,artifact_json
+from scripts import n04_model as a,n09_direct_package as package,n09_direct_exit_route as direct,n09_single_layer_route as route,n09_equilibrium_frame as frame,artifact_json
 
 
 def sources():
-    modules=(package,direct,route)
+    modules=(package,direct,route,frame)
     paths=[Path(__file__).resolve(),*[Path(x.__file__).resolve() for x in modules],Path(__file__).with_name('n09_finite_redirect.py'),Path(__file__).with_name('n09_spool_route.py')]
     return {**a.source_manifest(),**{p.relative_to(a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
@@ -68,6 +68,25 @@ def fixture(contact_cells=16,free_span=8.):
         active,K,_=held.mechanical_blocks(m,env,state.drive,fixed,guide_derivative='local')
         restricted=B[active];D=restricted.T@M[np.ix_(active,active)]@K@restricted
         q+=B@np.linalg.solve(D,-r)
+    # Fine contact elements amplify roundoff in absolute world coordinates.
+    # Translate the ENTIRE system, including fixed world spring endpoints,
+    # into a guide-centred frame; this is not a geometry/design change.
+    R=a.w.rotation(q[3:6])[0]
+    shift=-(q[:3]+R@(np.asarray(env.guide.center)+np.asarray(mm.carriage_slope)*(q[6]-mm.carriage_reference_length)))
+    q,env=frame.translate(mm,env,q,shift);receiver=env.base.springs[-1];anchor+=shift
+    positions=np.r_[1,np.arange(7,7+3*mm.cells),mm.size-7]
+    spatial_corrections=[]
+    for iteration in range(13):
+        drive=replace(state.drive,q=tuple(q),v=tuple(v),mode='both',isolated=True)
+        y,rhs,_=a.d.interval(m,drive,environment=env,fixed=fixed,isolated=True,clutch_capacity=120.,brake_capacity=145.)
+        n=rhs.coordinate_count;acceleration=float(max(abs(rhs(y)[n:2*n])))
+        spatial_corrections.append(acceleration)
+        if acceleration<=1e-4:break
+        if iteration==12:raise RuntimeError(f'Guide-centred full 3D equilibrium unresolved: {acceleration}')
+        force=env(q,v)[0];acc,M=compiled.evaluate_raw(params,q,v,force);r=(M@acc)[positions]
+        active,K,_=held.mechanical_blocks(m,env,drive,fixed,guide_derivative='local')
+        force_tangent=M[np.ix_(active,active)]@K;indices=[list(active).index(i) for i in positions]
+        q[positions]+=np.linalg.solve(force_tangent[np.ix_(indices,indices)],-r)
     force=env(q,v)[0];acc,M=compiled.evaluate_raw(params,q,v,force)
     residual=float(max(abs(B.T@(M@acc))))
     if residual>.001:raise RuntimeError(f'Corrected static force residual: {residual} N')
@@ -81,7 +100,8 @@ def fixture(contact_cells=16,free_span=8.):
     if acceleration>1e-4:raise RuntimeError(f'Unresolved full 3D acceleration: {acceleration}')
     report.update(equilibrium_force_residual_N=residual,receiver_force_vector_N=force.tolist(),receiver_weight_residual_N=weight_error,
         initial_unlocked_acceleration_max=acceleration,root_calls=calls,wall_s=time.perf_counter()-began,
-        initializer_plane_basis=basis.tolist(),initializer_plane_normal=normal.tolist(),receiver_anchor_m=anchor.tolist(),correction_force_residuals_N=correction_history,scope=__doc__)
+        initializer_plane_basis=basis.tolist(),initializer_plane_normal=normal.tolist(),receiver_anchor_m=anchor.tolist(),correction_force_residuals_N=correction_history,
+        world_translation_m=shift.tolist(),spatial_correction_accelerations_m_s2=spatial_corrections,scope=__doc__)
     return c,m,env,state,fixed,report
 
 
