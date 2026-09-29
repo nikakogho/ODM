@@ -258,3 +258,10 @@ Thirteen focused checks pass. The largest spatial guide-vector error is
 is 0.0015351 N. The real-person/strap/receiver static join and short undisturbed
 hold are recorded separately. Spool-to-outlet geometry and frame clearance
 remain explicit gaps; next is their resolution and routed motion. N09 is open.
+
+N09 J1 repeated/refined holds complete at 16/32 local cells, including a tighter
+time setting, with RuntimeWarnings promoted to failures. The diagnosed BDF
+unused-scratch warning is resolved by deterministic scratch initialization;
+no physical law, solver coefficient or acceptance limit changes. Six focused
+checks pass and all three holds retain unchanged sources. This closes that
+initialization warning, not routed retrieval or physical spool geometry.

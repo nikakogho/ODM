@@ -7,6 +7,7 @@ import time
 from dataclasses import replace
 import numpy as np
 from scipy.integrate import solve_ivp
+from scripts.n09_initialized_bdf import InitializedBDF
 from scripts import n04_model as a,physical_increment_jacobian as jac,passive_rate_quadrature as quadrature
 from scripts import n09_ledger_quadrature as global_quadrature
 
@@ -148,7 +149,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if error_scale=='held-guide-v1':
         from scripts.n09_error_scales import held_guide
         absolute_tolerance=held_guide(m,env,start,fixed,origin,tolerance)
-    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=absolute_tolerance,
+    solver=InitializedBDF if method=='BDF' else method
+    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=solver,rtol=tolerance,atol=absolute_tolerance,
         max_step=min(maximum_step,duration),dense_output=True,events=events,
         jac=derivative)
     if not solution.success:raise RuntimeError(solution.message)

@@ -56,6 +56,17 @@ every accepted state/time matches a zero-initialized control exactly.
 This diagnoses this warning mechanism; it does not excuse arbitrary numerical
 warnings or replace checking actual accepted states.
 
+The shared BDF adapter now initializes only its unused high-order difference
+scratch slots deterministically. It does not suppress warnings, edit SciPy,
+alter method coefficients or change the physical RHS. Two direct method/event
+tests and four block/assembly checks pass. The repeated 20 ms hold at 16 cells,
+its tighter-time version, and the 32-cell hold all complete with RuntimeWarnings
+treated as errors and unchanged source hashes. Maximum body drift is below
+4.8e-13 m and speed below 4.3e-11 m/s; energy discrepancy is at most 1.17e-10 J.
+Receipt: `work/n09-routed-supported-hold-v2`; reproduce with
+`python -m work.n09_supported_hold_v2` using a fresh output folder. These are
+three undisturbed initialization checks, not a general dynamic spatial pass.
+
 ## Explicit geometry gaps before calling J2 a physical route
 
 The saved-state conservative screen (`work/n09-routed-clearance-v2`, with

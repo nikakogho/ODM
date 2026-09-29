@@ -17,6 +17,7 @@ def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
 def sources():
     paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'simulation/src/odm_sim').glob('*.py'))+[Path(__file__).resolve(),ROOT/'scripts/variational_dissipation.py',ROOT/'scripts/cable_bending.py',ROOT/'scripts/cable_self_contact.py',ROOT/'scripts/arrow_mass_solve.py',ROOT/'scripts/sparse_winding_mass.py',ROOT/'work/r11_self_contact.py']
     paths.append(ROOT/'scripts/n09_constraint_solve.py')
+    paths.append(ROOT/'scripts/n09_initialized_bdf.py')
     paths.append(ROOT/'scripts/n09_viscosity_kernel.py')
     paths.append(ROOT/'scripts/n09_mesh_contract.py')
     paths.append(ROOT/'scripts/n09_rolling_guide.py')

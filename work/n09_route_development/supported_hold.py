@@ -8,9 +8,9 @@ from work.n09_route_development import supported_initial as initial
 a=initial.a
 
 
-def run(duration=.02,tolerance=1e-6):
+def run(duration=.02,tolerance=1e-6,local_cells=16,maximum_step=.001):
     src={**initial.sources(),__file__:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()};began=time.perf_counter()
-    c,m,e,s,fixed,report=initial.fixture(16);mm=m.mechanical;start=s;base=a.energy(m,e,s)
+    c,m,e,s,fixed,report=initial.fixture(local_cells);mm=m.mechanical;start=s;base=a.energy(m,e,s)
     zero=replace(mm,gravity=(0.,0.,0.));gate=1e-6+1e-5*max(1.,a.w.potential(zero,np.asarray(s.drive.q))+e.potential(s.drive.q))
     worst=0.;intervals=[];frames=[];failure=None
     def diagnostic(d):
@@ -23,7 +23,7 @@ def run(duration=.02,tolerance=1e-6):
             if time.perf_counter()-began>600:raise RuntimeError('Routed hold case review budget')
             dt=min(.005,duration-s.drive.time)
             s,row=stiff.advance(m,e,s,dt,fixed=fixed,clutch_capacity=120.,brake_capacity=145.,isolated=True,
-                tolerance=tolerance,maximum_step=.001,method='BDF',mechanical_jacobian='held',error_scale='held-guide-v1',diagnostics=diagnostic)
+                tolerance=tolerance,maximum_step=maximum_step,method='BDF',mechanical_jacobian='held-local',error_scale='held-guide-v1',diagnostics=diagnostic)
             intervals.append(row);save(s)
             for k,v in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),v)
             worst=max(worst,peaks['energy_error_J'])
@@ -34,7 +34,7 @@ def run(duration=.02,tolerance=1e-6):
         carrier_speed=peaks.get('carrier_speed_m_s',float('inf'))<=.005)
     current={**initial.sources(),__file__:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     return dict(completed=failure is None,passed=failure is None and all(checks.values()),failure=failure,checks=checks,
-        accepted_end_s=s.drive.time,duration_s=duration,tolerance=tolerance,energy_error_J=worst,energy_gate_J=gate,peaks=peaks,
+        accepted_end_s=s.drive.time,duration_s=duration,tolerance=tolerance,local_cells=local_cells,maximum_step=maximum_step,energy_error_J=worst,energy_gate_J=gate,peaks=peaks,
         frames=frames,intervals=intervals,input=c,model=asdict(m),environment=asdict(e),initial_state=asdict(start),final_state=asdict(s),package=report,
         sources=src,sources_unchanged=src==current,wall_s=time.perf_counter()-began,
         scope='Fresh routed undisturbed hold with transverse/attitude body guides; not retrieval, long holding, spatial qualification or free suspension')
