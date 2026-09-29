@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "case": "release8-radau",
+      "completed": true,
+      "conservation_pass": true,
+      "sources_unchanged": true,
+      "failure": null,
+      "wall_s": 52.232853499939665,
+      "artifact_sha256": "9605fb27df9433cf27f6d8902538ffe45dbcbb85ca2380b7c4a3b2011a23d09a"
+    },
+    {
+      "case": "release16-radau",
+      "completed": false,
+      "conservation_pass": true,
+      "sources_unchanged": true,
+      "failure": "RuntimeError(\"Stiff interval review budget exceeded: phase=integration, counts={'mechanics': 100001, 'rates': 0, 'ledger': 0}, trial_time=0.00945620466887498\")",
+      "wall_s": 474.3635201000143,
+      "artifact_sha256": "1851279809c55f922d8554b7ed6d3c8152932d5f6621e1f3dd6f551811f3f33c"
+    }
+  ],
+  "wall_s": 526.6942193000577,
+  "sources_unchanged": true,
+  "scope": "Individual simulations; comparisons and gates remain separate"
+}
