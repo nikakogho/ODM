@@ -22,6 +22,11 @@ def mass(m,q):
         indices=np.array((3,4,5,index));port=np.zeros(4,dtype=q.dtype);port[:3]=axis@j;port[3]=1/radius if which==0 else 1.
         for a in range(4):
             for b in range(4):result[indices[a],indices[b]]+=coefficient*port[a]*port[b]
+    if m.guide_axial_inertia:
+        indices=np.array((3,4,5,m.guide_index));port=np.zeros(4,dtype=q.dtype)
+        port[:3]=(r@np.asarray(m.guide_axis,dtype=q.dtype))@j;port[3]=1.
+        for a in range(4):
+            for b in range(4):result[indices[a],indices[b]]+=m.guide_axial_inertia*port[a]*port[b]
     if m.person_mass:
         index=size-8;pr,pj=w.rotation(q[index+3:index+6]);result[index:index+3,index:index+3]+=m.person_mass*identity;result[index+3:index+6,index+3:index+6]+=pj.T@pr@np.diag(np.asarray(m.person_inertia,dtype=q.dtype))@pr.T@pj
     if m.lower_mass:

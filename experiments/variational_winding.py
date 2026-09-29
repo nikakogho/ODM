@@ -40,6 +40,8 @@ class Model:
     mesh_offsets: tuple = ()
     mesh_fractions: tuple = ()
     mesh_domain: tuple = (0.,0.)
+    guide_axial_inertia: float = 0.
+    guide_axis: tuple = (0.,0.,1.)
 
     def __post_init__(self):
         if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
@@ -47,7 +49,7 @@ class Model:
             if k=='cells' or k.startswith('mesh_'):continue
             if isinstance(v,tuple):
                 if len(v)!=3 or not np.all(np.isfinite(v)):raise ValueError('Spatial model input')
-            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass') else v<=0):raise ValueError('Finite model input in physical domain required')
+            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass','guide_axial_inertia') else v<=0):raise ValueError('Finite model input in physical domain required')
         if min(self.dry_inertia)<=0 or self.packing>1 or abs(np.linalg.norm(self.axis)-1)>1e-12:raise ValueError('Inertia, packing or axis')
         for inertia in (self.dry_inertia,self.lower_inertia,self.person_inertia):
             if min(inertia)<=0 or 2*max(inertia)>sum(inertia):raise ValueError('Physical principal inertia required')
@@ -58,9 +60,13 @@ class Model:
             p=Partition(self.mesh_offsets,self.mesh_fractions,*self.mesh_domain)
             if p.cells!=self.cells or p.maximum_length_m>=self.total_length:raise ValueError('Partition must match cells and usable inventory')
         elif self.mesh_domain!=(0.,0.):raise ValueError('Implicit uniform partition has no restricted domain')
+        if abs(np.linalg.norm(self.guide_axis)-1)>1e-12:raise ValueError('Unit guide spin axis required')
 
     @property
-    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)
+    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)+(1 if self.guide_axial_inertia else 0)
+
+    @property
+    def guide_index(self):return 7+3*self.cells+(3 if self.lower_mass else 0) if self.guide_axial_inertia else -1
 
 
 def skew(v):
@@ -134,6 +140,9 @@ def mass(m,q):
     port=axis@omega;port[6]+=1/radius;result+=(m.drum_axial_inertia+rope_axial)*np.outer(port,port)
     port=axis@omega;port[m.size-2]+=1.;result+=m.motor_axial_inertia*np.outer(port,port)
     port=axis@omega;port[m.size-1]+=1.;result+=m.gear_axial_inertia*np.outer(port,port)
+    if m.guide_axial_inertia:
+        port=(r@np.asarray(m.guide_axis,dtype=q.dtype))@omega;port[m.guide_index]+=1.
+        result+=m.guide_axial_inertia*np.outer(port,port)
     for i in range(m.cells):
         h,hp,b=reference_element(m,length,i)
         gradient=(points[i+1]-points[i])/h
@@ -182,6 +191,7 @@ def kinetic(m,q,v):
     value+=.5*mr*(center_v@center_v)+.5*(jr/2+mr*m.width**2/12)*((omega@omega)-(omega@axis)**2)
     value+=.5*(m.drum_axial_inertia+jr)*(omega@axis+v[6]/radius)**2
     value+=.5*m.motor_axial_inertia*(omega@axis+v[-2])**2+.5*m.gear_axial_inertia*(omega@axis+v[-1])**2
+    if m.guide_axial_inertia:value+=.5*m.guide_axial_inertia*(omega@(r@np.asarray(m.guide_axis,dtype=q.dtype))+v[m.guide_index])**2
     if m.lower_mass:
         index=7+3*m.cells;lr,lj=rotation(q[index:index+3]);lo=lj@v[index:index+3]
         lv=v[:3]+np.cross(omega,r@np.asarray(m.upper_joint,dtype=q.dtype))-np.cross(lo,lr@np.asarray(m.lower_joint,dtype=q.dtype))

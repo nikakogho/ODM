@@ -62,3 +62,52 @@ unpriced. No item was ordered or vendor contacted.
 The local-mesh implementation rejects active nonuniform self-contact pending
 its local-measure/exclusion join. A no-self-contact route still needs a checked
 clearance envelope; disabling contact does not establish absence of contact.
+
+## N09.7b implementation checkpoint
+
+The common mechanical model now optionally owns one guide spin coordinate,
+between cable/lower-body coordinates and the person/motor/gear coordinates.
+Its axial kinetic energy includes carrier angular velocity. N04 subtracts
+the same axial moment from the identified guide component's carrier tensor;
+mass and transverse inertia stay in the inventory. Invalid component identity,
+impossible moment or non-unit axis reject. The input/configuration and restart
+retain the actual guide, not only the underlying spring environment.
+
+`n09_rolling_guide` supplies one carrier-owned, finite-width, grooved rolling
+surface. Normal contact comes from a reference-length penalty potential;
+material slip, actual surface spin and bearing losses account for work and
+heat. It does not impose no-slip or an ideal capstan ratio. The optimized
+local implementation agrees with a separate matrix/virtual-work assembly.
+These are alternative evaluations of the same port, not competing simulators.
+
+The surface is a cylinder minus a toroidal groove, represented by a signed
+constructive-geometry penalty field. Cable-radius contact near nonsmooth
+seams **rejects**, since that field is not a resolved rounded-corner distance.
+The first attempted route exposed a wrongly positioned groove, with the
+toroid center inside the outer rim. That initial seam failure is retained at
+`work/n09-rolling-disturbance8-v1`; no trajectory is credited. The corrected
+open groove places its center outside the rim and its bottom inside. A new
+radial-approach test rules out spurious midplane rim contact. This is a geometry
+correction, not removal of the seam guard. Keeper/escape and corner behaviour
+remain unresolved.
+
+The broad port/inertia/restart regression passes 45 tests at the first source
+state (506.42 s on the busy host). After the geometry correction, eight focused
+guide tests pass at the corrected source state (135.99 s). These cover dense
+versus sparse kinetic energy, shared-RHS acceleration, internal torque recoil,
+conservative pose/payout gradients, both slip directions, corigid zero-loss
+motion, exact compiled/reference force/heat parity and restart ownership.
+They are not motion, lifetime, retention or hardware suitability evidence.
+
+The new fixed-body disturbance prototype uses the actual N04 assembly with
+0.292 kg guide-block and 0.100 kg mount allocations added, an assumed
+2e-5 kg m^2 sheave inertia and explicit provisional groove/bearing inputs.
+Carrier, person and hook are fixed; straps are removed for this component
+probe only. A loaded 90-degree turn is solved before a 10 rad/s sheave-spin
+disturbance. The first corrected motion run is active. None of these support
+conditions or guessed part dimensions may be promoted to the full mission.
+
+The [saved static comparison figure](../work/n09-guide-figure-v1/guide-equilibrium.png)
+shows the earlier spherical diagnostic, not this rolling guide. Its distinct
+scope is printed directly on the figure. The 8/16 and 16/32 coarse failures
+remain visible alongside the passing finer load comparisons.

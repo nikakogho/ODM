@@ -576,3 +576,21 @@ MoorDyn distinguishes numerical segment damping from physical damping; its
 elastic/slack and damping implementation is not the same law as this model.
 No mesh-dependent damping or constitutive substitution was adopted to obtain a
 pass. Our coefficient remains provisional and unmeasured.
+
+The frozen-checkout canonical baseline subsequently completes in 737.74 s
+(`work/n09-slack32-explicit-v12`, source `ac479e36`). The 16/32 spatial comparison
+passes the declared endpoint/material gates: speed difference 0.001994 m/s,
+force-vector difference 1.0404 N and peak-force difference 0.01274 N. Internal
+interpolated cable-node diagnostics differ by 0.00535 m and 0.2366 m/s; these
+are **not** historical nodal-gate passes. The finer 32-element temporal case
+is still active. This comparison predates the later local-partition extension;
+that extension has its own uniform-limit and equation-parity tests.
+
+The V12 finer time run subsequently exhausts 1,200 s after reaching the
+re-tension peak (68.2952 N) but before the full requested endpoint. It stays
+incomplete. Review identifies an avoidable audit cost: `accounted` rebuilds a
+dense mass matrix for each accepted/midpoint energy check. The independently
+tested scalar kinetic integral can evaluate the identical energy in linear
+cost. A frozen-checkout V13 campaign first tests that equivalence, then reruns
+16/32 spatial and 32-element temporal cases under one unchanged source. It
+does not compare mismatched source receipts or relax accuracy limits.

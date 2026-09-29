@@ -8,12 +8,12 @@ from . import variational_winding as reference
 from scripts.arrow_mass_solve import kernel as arrow_solve
 from scripts.sparse_winding_mass import mass as sparse_mass
 
-Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size',))
+Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size','guide_index'))
 
 
 @lru_cache(maxsize=128)
 def parameters(model):
-    return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
+    return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size','guide_index') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 
 
 for name in ('reference_element','skew','rotation','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):

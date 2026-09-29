@@ -60,7 +60,7 @@ def component(row,doc):
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -95,6 +95,17 @@ def build(config,backend='compiled'):
     jd=geometry['hardware_spin_inertia_kg_m2']+geometry['disc_spin_inertia_kg_m2']+rotors['output_interface_J_kg_m2']
     spin=jd+rotors['motor_J_kg_m2']+rotors['gear_and_limiter_J_kg_m2']
     carrier_tensor=np.asarray(dry.inertia_kg_m2)-spin*np.outer([0,1,0],[0,1,0])
+    guide_rotor=c.get('guide_rotor');guide_J=0.;guide_axis=np.array([0.,0.,1.])
+    if guide_rotor is not None:
+        if not isinstance(guide_rotor,dict) or set(guide_rotor)!={'component_name','axis_assembly','inertia_kg_m2'}:raise ValueError('Exact owned guide rotor inputs')
+        matches=[row for row in dry_rows if row['name']==guide_rotor['component_name'] and row['owner']=='equipment']
+        if len(matches)!=1:raise ValueError('Guide rotor must belong to one inventoried equipment component')
+        guide_axis=mp.array(guide_rotor['axis_assembly'],(3,));guide_J=mp.positive_mass(guide_rotor['inertia_kg_m2'])
+        if abs(np.linalg.norm(guide_axis)-1)>1e-12:raise ValueError('Unit guide axis')
+        row=matches[0];rotation=np.asarray(row['rotation']);own=rotation@np.asarray(component(row,doc).inertia_kg_m2)@rotation.T
+        if guide_J>guide_axis@own@guide_axis:raise ValueError('Guide spin inertia exceeds its inventoried component moment')
+        mp.inertia_tensor(own-guide_J*np.outer(guide_axis,guide_axis))
+        carrier_tensor-=guide_J*np.outer(guide_axis,guide_axis)
     moments,P=principal(carrier_tensor);origin=np.asarray(dry.center_m)
     local=lambda point:tuple(P.T@(np.asarray(point)-origin))
     # Person and person-mounted harness have separate ownership from carrier.
@@ -114,7 +125,8 @@ def build(config,backend='compiled'):
         width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
         drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
         drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
-        gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments),**mesh_inputs)
+        gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments),
+        guide_axial_inertia=guide_J,guide_axis=tuple(P.T@guide_axis),**mesh_inputs)
     maximum_radius=math.sqrt(mm.core_radius**2+mm.diameter**2*mm.total_length/(4*mm.width*mm.packing))
     if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
     electrical=restart.restore(d.electrical.from_inputs(old_electrical()),c['electrical']);m=d.Model(mm,electrical,backend)
@@ -122,6 +134,12 @@ def build(config,backend='compiled'):
         e.Point('person',tuple(B.T@(human_center+mp.array(s['person_local_m'],(3,))-body.center_m))),
         s['rest_m'],s['stiffness_N_m'],s['damping_N_s_m'],'tension') for s in c['straps'])
     env=e.Environment(mm,straps)
+    if 'rolling_guide' in c:
+        from scripts import n09_rolling_guide as rolling
+        raw=c['rolling_guide']
+        if not isinstance(raw,dict) or set(raw)!=(set(rolling.Guide.__dataclass_fields__)-{'center'})|{'center_assembly_m','quadrature_order'}:raise ValueError('Exact rolling-guide configuration')
+        g=rolling.Guide(center=local(raw['center_assembly_m']),**{k:v for k,v in raw.items() if k not in ('center_assembly_m','quadrature_order')})
+        env=rolling.Environment(env,g,raw['quadrature_order'])
     q,v=w.initial(mm,length=rope['initial_length_m'],stretch=rope['initial_stretch'])
     q[:3]=origin;q[3:6]=Rotation.from_matrix(P).as_rotvec()
     for i,knot in enumerate(w.reference_knots(mm,rope['initial_length_m'])[1:]):q[7+3*i:10+3*i]=np.asarray(c['outlet_assembly_m'])+knot*rope['initial_stretch']*direction
@@ -136,6 +154,7 @@ def build(config,backend='compiled'):
         dry_owner_names=[r['name'] for r in dry_rows],carrier_origin_assembly_m=origin.tolist(),carrier_principal_to_assembly=P.tolist(),
         carrier_rigid_tensor_before_axial_split=np.asarray(dry.inertia_kg_m2).tolist(),
         explicit_axial_moments=dict(drum=jd,motor=mm.motor_axial_inertia,gear=mm.gear_axial_inertia),
+        explicit_guide_rotor=guide_rotor,
         continuous_maximum_radius_m=maximum_radius,
         scope='One active line, opposite projectile/rope stowed as rigid box proxies; rigid person plus real rest-length straps; provisional rotor/geometry inputs. No launch, receiver or useful movement qualified.')
     from simulation.src.odm_sim.e03_architecture import drum
@@ -156,8 +175,12 @@ def source_manifest():
 
 
 def pack(config,m,env,state,schedule,dt,energy_reference):
+    from scripts.n09_rolling_guide import Environment as Rolling
+    configured,configured_env,_,_=build(config,m.numerical_backend)
+    if configured!=m or configured_env!=env:raise ValueError('Restart must retain the actual configured physical environment')
+    base=env.base if isinstance(env,Rolling) else env
     payload=dict(schema='n04-owned-restart-v1',config=config,sources=source_manifest(),
-        runtime=restart.pack(m,env,state,schedule,dt=dt,energy_reference=energy_reference))
+        runtime=restart.pack(m,base,state,schedule,dt=dt,energy_reference=energy_reference))
     return dict(payload=payload,sha256=restart.digest(payload))
 
 
@@ -169,5 +192,7 @@ def unpack(encoded):
     if set(p)!={'schema','config','sources','runtime'} or p['schema']!='n04-owned-restart-v1' or p['sources']!=source_manifest():raise ValueError('N04 source contract')
     m,env,state,schedule,dt,base=restart.unpack(restart.canonical(p['runtime']))
     check,checkenv,_,report=build(p['config'],m.numerical_backend)
-    if check!=m or checkenv!=env:raise ValueError('N04 model/config disagreement')
-    return p['config'],m,env,state,schedule,dt,base,report
+    from scripts.n09_rolling_guide import Environment as Rolling
+    expected=checkenv.base if isinstance(checkenv,Rolling) else checkenv
+    if check!=m or expected!=env:raise ValueError('N04 model/config disagreement')
+    return p['config'],m,checkenv,state,schedule,dt,base,report

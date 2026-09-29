@@ -64,7 +64,7 @@ def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,vis
         for i,spring in enumerate(env.springs):
             force,_,_=spring.evaluate(mm,q,v)
             key='receiver_force_vector_N' if i==len(env.springs)-1 else f'strap_{i}_force_vector_N'
-            vectors[key]=force[-11:-8].tolist() if i==len(env.springs)-1 else force[-8:-5].tolist()
+            vectors[key]=force[7+3*(cells-1):7+3*cells].tolist() if i==len(env.springs)-1 else force[-8:-5].tolist()
         return dict(time_s=state.drive.time,q=state.drive.q,v=state.drive.v,circuit=state.drive.circuit,modes=state.modes,
             environment_heat_J=state.drive.environment_heat,brake_heat_J=state.drive.brake_heat,clutch_heat_J=state.drive.clutch_heat,
             energy_error_J=float(a.energy(m,env,state)-base),outputs={**diagnostics(state.drive),**vectors})

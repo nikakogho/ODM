@@ -217,3 +217,11 @@ explicit local-mesh stability reject. A loaded planar contact equilibrium has
 passing 32/48 local-mesh and 16/32 quadrature load comparisons, with coarse
 failures retained; three comparison/balance tests pass. Real guide selection,
 motion, remaining transitions and distributed missions are still open.
+
+N09.7b adds an owned guide rotor and a finite-width grooved contact/bearing
+port, with exact mass/inertia and restart ownership. Forty-five broad tests
+pass at the first source state. An initial route rejects a problematic groove
+entry; corrected open-groove geometry retains the seam guard and passes eight
+focused tests. The corrected short loaded-guide disturbance is active, not
+qualified. The static guide figure is explicitly labelled as the earlier
+spherical diagnostic. N09–N18 remain open.
