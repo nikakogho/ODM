@@ -12,6 +12,9 @@ class Tests(unittest.TestCase):
         for row in rows:
             self.assertAlmostEqual(row['wound_m']+row['internal_m']+row['free_span_m'],route.total_rope,places=12)
             self.assertAlmostEqual(row['drive_torque_Nm'],1630.*row['vertical_effective_radius_m'],places=10)
+            radial=np.array(row['pickup']);radial[1]=0.
+            np.testing.assert_allclose(row['takeoff_shift_per_paid_length']+row['incoming_direction'],
+                np.cross(row['rotation_axis'],radial)/route.helix_radius,atol=1e-12)
         self.assertLess(np.ptp(centers[:,1]),route.width)
 
     def test_actual_hook_kinematics_matches_drive_work(self):

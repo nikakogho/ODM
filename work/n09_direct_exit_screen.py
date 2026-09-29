@@ -6,7 +6,7 @@ from scripts import n09_direct_exit_route as d,n09_single_layer_route as s,n09_f
 
 
 def main():
-    out=Path('work/n09-direct-exit-screen-v1')
+    out=Path('work/n09-direct-exit-screen-v2')
     if out.exists():raise ValueError('Fresh output required')
     out.mkdir();start=time.perf_counter()
     with (out/'tests.log').open('w') as log:tests=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('scripts.test_n09_direct_exit_route'))
