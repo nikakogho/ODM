@@ -1,0 +1,140 @@
+{
+  "mechanical": {
+    "cells": 1,
+    "ea": 10000.0,
+    "density": 0.015,
+    "hook_mass": 0.8,
+    "dry_mass": 42.75401240400544,
+    "dry_inertia": [
+      1.7766924707068907,
+      1.560139026395417,
+      2.4660137034457845
+    ],
+    "total_length": 20.0,
+    "core_radius": 0.04,
+    "width": 0.12,
+    "diameter": 0.005,
+    "packing": 0.8,
+    "drum_axial_inertia": 0.007133310212514337,
+    "motor_axial_inertia": 0.0002,
+    "gear_axial_inertia": 0.002,
+    "drum_center": [
+      -0.19686277525865717,
+      -0.05925642081588284,
+      -0.005054786077841074
+    ],
+    "outlet": [
+      -0.16745165803538564,
+      0.006639495429626017,
+      0.10074083956823118
+    ],
+    "axis": [
+      0.3969026233640945,
+      0.9147000759947688,
+      0.07610570636860446
+    ],
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lower_mass": 0.0,
+    "lower_inertia": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "upper_joint": [
+      0.0,
+      -0.4,
+      0.0
+    ],
+    "lower_joint": [
+      0.0,
+      0.4,
+      0.0
+    ],
+    "joint_stiffness": 0.0,
+    "person_mass": 122.0,
+    "person_inertia": [
+      29.928160655737702,
+      2.254066666666668,
+      30.92742732240437
+    ],
+    "person_position": [
+      0.0,
+      -0.3,
+      0.15
+    ]
+  },
+  "electrical": {
+    "transfer": {
+      "projectile_mass": 0.45,
+      "radius": 0.03,
+      "output_inertia": 0.0006,
+      "drive_output_referred_inertia": 0.002,
+      "cable_stiffness": 2000.0,
+      "cable_damping": 2.0,
+      "launch_peak_force": 350.0,
+      "launch_stroke": 0.45,
+      "initial_length": 0.1,
+      "available_length": 25.0,
+      "receiver_position": 3.0,
+      "receiver_stiffness": 4000.0,
+      "receiver_damping": 20.0,
+      "receiver_travel_limit": 0.3,
+      "launch_tail_force": 0.5,
+      "retrieval_tail_force": 0.5,
+      "drag_speed_scale": 0.02,
+      "clutch_capacity_nm": 10.0,
+      "engagement_delay": 0.05,
+      "engagement_ramp": 0.1,
+      "target_tension": 100.0,
+      "drive_force_limit": 250.0,
+      "drive_speed_damping": 200.0,
+      "dt": 1e-05,
+      "winding_width": 0.08,
+      "winding_diameter": 0.005,
+      "winding_packing": 0.8,
+      "winding_density": 0.015,
+      "winding_flange": 0.08,
+      "output_brake_capacity": 10.0,
+      "output_brake_start": 1000000000.0,
+      "output_brake_ramp": 0.03,
+      "drive_off_time": 1000000000.0,
+      "clutch_open_time": 1000000000.0,
+      "automatic_hold_brake": true,
+      "hold_settle_time": 0.1,
+      "hold_speed_limit": 0.01,
+      "hold_tension_tolerance": 2.0
+    },
+    "gear": {
+      "circuit": {
+        "inductance": 0.001,
+        "motor_resistance": 0.15,
+        "esc_resistance": 0.01,
+        "inertia": 0.0002,
+        "viscous": 0.0001,
+        "bus_capacity": 0.01,
+        "battery_capacity_ah": 9.0,
+        "empty_voltage": 42.0,
+        "full_voltage": 58.8,
+        "battery_resistance": 0.1,
+        "discharge_limit": 90.0,
+        "charge_limit": 9.0,
+        "dump_resistance": 2.0,
+        "dump_voltage": 59.0,
+        "maximum_bus_voltage": 80.0,
+        "snubber_resistance": 2.0
+      },
+      "ratio": 25.0,
+      "output_inertia": 0.002,
+      "mesh_stiffness": 10000.0,
+      "mesh_damping": 0.1,
+      "output_viscous": 0.0001
+    },
+    "current_limit": 100.0,
+    "current_gain": 0.5
+  },
+  "numerical_backend": "compiled"
+}

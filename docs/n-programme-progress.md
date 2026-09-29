@@ -59,4 +59,20 @@ The conditional model can enter N04/N05 supported retrieval; it cannot receive
 launch or manufactured-package acceptance. The N06 launch design gate is open.
 Thirty-six focused tests pass at this bounded-package checkpoint.
 
-N04–N18 remain open; N19–N22 retain their external-evidence dependencies.
+## N04 — owned runtime and parameter adapter
+
+[Report](n04-owned-runtime.md). The package now feeds one active-line common-
+stage variational mechanics/current model with the other line physically stowed.
+Full tensors, frame transforms and separate mass/energy ownership are checked.
+The 165.854 kg total includes the 120 kg person. Restart is source/configuration
+bound. V2's five probes pass energy, time/ref-formula comparison and restart
+checks with 45 focused tests. V3 adds strict input/topology/provenance rejection.
+V3 reran all five cases and 46 focused tests successfully in 56.84 s (including
+48.13 s first compilation); source hashes stayed unchanged during each case.
+These millisecond probes are not useful-motion or launch acceptance.
+
+Compiled execution is the main path, uncompiled formulas the oracle. Its
+explicit-step cost triggers a method comparison before N05's longer motion;
+another unbounded tiny-step campaign is not the plan.
+
+N05–N18 remain open; N19–N22 retain their external-evidence dependencies.

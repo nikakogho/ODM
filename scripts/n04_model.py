@@ -1,0 +1,166 @@
+"""N03 package -> existing variational runtime, one active line, other stowed.
+
+This is an explicit reduced-fidelity integration contract. No second independent
+battery, phantom 40 kg carrier or hard-coded package tensor is introduced.
+"""
+import copy,itertools,math
+from dataclasses import asdict,replace
+import numpy as np
+from scipy.spatial.transform import Rotation
+from scripts import n03_package as package,mass_properties as mp,variational_restart as restart
+from experiments import variational_winding as w,variational_environment as e,variational_electrical as d,variational_hybrid as h
+from simulation.src.odm_sim.r30_winding_inputs import reference as old_electrical
+
+
+def reference():
+    electrical=d.electrical.from_inputs(old_electrical())
+    gear=replace(electrical.gear,ratio=25.,output_inertia=.002,mesh_stiffness=10000.)
+    electrical=replace(electrical,gear=gear,transfer=replace(electrical.transfer,drive_output_referred_inertia=.002,dt=1e-5),current_limit=100.)
+    return dict(schema='n04-input-v1',package=package.derived(package.reference()),active_side='left',
+        cable=dict(cells=1,ea_N=10000.,density_kg_m=.015,total_length_m=20.,packing=.8,initial_length_m=8.,initial_stretch=1.0001,direction=[0.,1.,0.]),
+        person=dict(mass_kg=120.,dimensions_m=[.4,1.7,.25],center_assembly_m=[0.,-.45,-.28]),
+        rotors=dict(motor_J_kg_m2=.0002,gear_and_limiter_J_kg_m2=.002,output_interface_J_kg_m2=.00075),
+        gravity_m_s2=[0.,0.,0.],outlet_assembly_m=[-.15,.08,.10],
+        straps=[dict(chassis_assembly_m=[x,0.,-.20],person_local_m=[x,.25,0.],rest_m=.20,stiffness_N_m=20000.,damping_N_s_m=100.) for x in (-.12,.12)],
+        electrical=asdict(electrical),
+        provenance=dict(status='conditional-assumed',geometry='N03 editable box and annular proxies',
+            winding='Continuous annulus reduction; discrete layer radius differences are retained in report, not silently equated',
+            rotor_values='Within declared allocation bounds, not measured. Sweep before mission acceptance.',
+            person='Rigid-body reduction; articulation and fitted harness remain N11',
+            runtime='Existing variational common-stage current/mesh/winding model; no ALE state substitution'))
+
+
+def principal(tensor):
+    values,axes=np.linalg.eigh(mp.inertia_tensor(tensor))
+    # Stable, near-assembly-axis labelling rather than sorted eigenvalue labels.
+    order=max(itertools.permutations(range(3)),key=lambda p:sum(abs(axes[i,p[i]]) for i in range(3)))
+    axes=axes[:,order];values=values[list(order)]
+    for i in range(3):
+        if axes[i,i]<0:axes[:,i]*=-1
+    if np.linalg.det(axes)<0:axes[:,-1]*=-1
+    mp.rotation_matrix(axes)
+    return values,axes
+
+
+def component(row,doc):
+    """Geometry-derived axial moments replace the matching box approximation."""
+    mass=row['mass_kg'];dims=row['dimensions_m'];tensor=mp.box_inertia(mass,dims)
+    g=doc['drum']
+    if row['group']=='drum':
+        core=g['core_radius_m'];outer=core+g['barrel_wall_m'];flange=g['flange_radius_m'];width=g['width_m'];t=g['flange_thickness_m']
+        barrel=math.pi*(outer**2-core**2)*width*g['material_density_kg_m3'];plates=mass-barrel
+        transverse=barrel*(3*(core**2+outer**2)+width**2)/12+plates*(3*(core**2+flange**2)+t**2)/12+plates*((width+t)/2)**2
+        tensor=np.diag([transverse,g['hardware_spin_inertia_kg_m2'],transverse])
+    elif row['group']=='disc':
+        radius=g['disc_diameter_m']/2;t=g['disc_thickness_m']
+        tensor=np.diag([mass*(3*radius**2+t**2)/12,g['disc_spin_inertia_kg_m2'],mass*(3*radius**2+t**2)/12])
+    return mp.Component(mass,tuple(row['center_m']),tuple(map(tuple,tensor)),tuple(map(tuple,row['rotation'])))
+
+
+def build(config,backend='compiled'):
+    c=copy.deepcopy(config)
+    template=reference()
+    if set(c)!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    for group in ('cable','person','rotors','provenance'):
+        if not isinstance(c[group],dict) or set(c[group])!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
+    if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
+    for strap in c['straps']:
+        if not isinstance(strap,dict) or set(strap)!=set(template['straps'][0]):raise ValueError('Exact strap input fields')
+    if c['provenance']['status']!='conditional-assumed':raise ValueError('Measured claims require evidence importer')
+    doc=package.derived(c['package']);inventory=package.audit(doc);side=c['active_side']
+    if side not in ('left','right'):raise ValueError('One named active line')
+    rows=doc['components'];get=lambda group:next(r for r in rows if r['name'].startswith(side+'_') and r['group']==group)
+    geometry=doc['drum'];rope=c['cable'];human=c['person'];rotors=c['rotors']
+    if geometry['shaft_axis']!=[0,1,0]:raise ValueError('Explicit coaxial Y-axis topology required')
+    for key in ('ea_N','density_kg_m','total_length_m','packing','initial_length_m','initial_stretch'):mp.positive_mass(rope[key])
+    if not 0<rope['initial_length_m']<rope['total_length_m'] or rope['initial_stretch']<1:raise ValueError('Admissible initial inventory and straight cable stretch')
+    if not np.isclose(get('rope')['mass_kg'],rope['density_kg_m']*rope['total_length_m'],atol=1e-12,rtol=0):raise ValueError('Active rope inventory disagrees with cable inputs')
+    direction=mp.array(rope['direction'],(3,))
+    if abs(np.linalg.norm(direction)-1)>1e-12:raise ValueError('Unit cable direction')
+    gravity=tuple(mp.array(c['gravity_m_s2'],(3,)))
+    for value in rotors.values():mp.positive_mass(value)
+    # Bounds apply to rotation about local Y; a future non-coaxial assembly
+    # requires its own actual transmission mapping, not an unnoticed axis edit.
+    for group in ('motor','gear','limiter','drum','disc','interfaces'):
+        if not np.allclose(np.asarray(get(group)['rotation'])@np.array([0,1,0]),[0,1,0],rtol=0,atol=1e-12):raise ValueError('Non-coaxial drive requires explicit transmission')
+        if not np.allclose(np.asarray(get(group)['center_m'])[[0,2]],np.asarray(get('drum')['center_m'])[[0,2]],rtol=0,atol=1e-12):raise ValueError('Offset shafts require explicit transmission')
+    for groups,key in ((('motor',),'motor_J_kg_m2'),(('gear','limiter'),'gear_and_limiter_J_kg_m2'),(('interfaces',),'output_interface_J_kg_m2')):
+        # The frozen component tensor must contain the dynamic axial inertia.
+        # This stricter admissibility check prevents subtracting an impossible
+        # internal rotor from a convenient but incompatible housing proxy.
+        axial=sum(np.asarray(component(get(g),doc).inertia_kg_m2)[1,1] for g in groups)
+        if rotors[key]>axial:raise ValueError('Rotor inertia exceeds declared component axial moment: '+key)
+    dry_rows=[r for r in rows if r['owner']=='equipment' or (r['owner'] in ('projectile','variable_rope') and not r['name'].startswith(side+'_'))]
+    dry=mp.combine(component(r,doc) for r in dry_rows)
+    jd=geometry['hardware_spin_inertia_kg_m2']+geometry['disc_spin_inertia_kg_m2']+rotors['output_interface_J_kg_m2']
+    spin=jd+rotors['motor_J_kg_m2']+rotors['gear_and_limiter_J_kg_m2']
+    carrier_tensor=np.asarray(dry.inertia_kg_m2)-spin*np.outer([0,1,0],[0,1,0])
+    moments,P=principal(carrier_tensor);origin=np.asarray(dry.center_m)
+    local=lambda point:tuple(P.T@(np.asarray(point)-origin))
+    # Person and person-mounted harness have separate ownership from carrier.
+    human_center=mp.array(human['center_assembly_m'],(3,));human_mass=mp.positive_mass(human['mass_kg'])
+    bodyparts=[mp.Component(human_mass,tuple(human_center),tuple(map(tuple,mp.box_inertia(human_mass,human['dimensions_m']))))]
+    bodyparts.extend(component(r,doc) for r in rows if r['owner']=='person_harness')
+    body=mp.combine(bodyparts);body_moments,B=principal(body.inertia_kg_m2)
+    mm=w.Model(cells=rope['cells'],ea=rope['ea_N'],density=rope['density_kg_m'],hook_mass=get('projectile')['mass_kg'],
+        dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=geometry['core_radius_m'],
+        width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
+        drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
+        drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
+        gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments))
+    maximum_radius=math.sqrt(mm.core_radius**2+mm.diameter**2*mm.total_length/(4*mm.width*mm.packing))
+    if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
+    electrical=restart.restore(d.electrical.from_inputs(old_electrical()),c['electrical']);m=d.Model(mm,electrical,backend)
+    straps=tuple(e.Spring(e.Point('upper',local(s['chassis_assembly_m'])),
+        e.Point('person',tuple(B.T@(human_center+mp.array(s['person_local_m'],(3,))-body.center_m))),
+        s['rest_m'],s['stiffness_N_m'],s['damping_N_s_m'],'tension') for s in c['straps'])
+    env=e.Environment(mm,straps)
+    q,v=w.initial(mm,length=rope['initial_length_m'],stretch=rope['initial_stretch'])
+    q[:3]=origin;q[3:6]=Rotation.from_matrix(P).as_rotvec()
+    for i in range(mm.cells):q[7+3*i:10+3*i]=np.asarray(c['outlet_assembly_m'])+(i+1)/mm.cells*rope['initial_length_m']*rope['initial_stretch']*direction
+    q[mm.size-8:mm.size-5]=body.center_m;q[mm.size-5:mm.size-2]=Rotation.from_matrix(B).as_rotvec()
+    state=h.State(replace(d.initial(m),q=tuple(q),v=tuple(v)))
+    d.validate(m,state.drive)
+    expected=human_mass+inventory['total_installed_kg']
+    actual=mm.dry_mass+mm.person_mass+mm.hook_mass+mm.density*mm.total_length
+    if abs(expected-actual)>1e-10:raise ValueError('Mass counted twice or lost')
+    report=dict(total_mass_kg=actual,person_including_harness_kg=mm.person_mass,dry_carrier_kg=mm.dry_mass,
+        active_projectile_kg=mm.hook_mass,active_rope_kg=mm.density*mm.total_length,
+        dry_owner_names=[r['name'] for r in dry_rows],carrier_origin_assembly_m=origin.tolist(),carrier_principal_to_assembly=P.tolist(),
+        carrier_rigid_tensor_before_axial_split=np.asarray(dry.inertia_kg_m2).tolist(),
+        explicit_axial_moments=dict(drum=jd,motor=mm.motor_axial_inertia,gear=mm.gear_axial_inertia),
+        continuous_maximum_radius_m=maximum_radius,
+        scope='One active line, opposite projectile/rope stowed as rigid box proxies; rigid person plus real rest-length straps; provisional rotor/geometry inputs. No launch, receiver or useful movement qualified.')
+    from simulation.src.odm_sim.e03_architecture import drum
+    report['winding_reduction_comparison']=[dict(stored_m=stored,
+        annulus_radius_m=math.sqrt(mm.core_radius**2+mm.diameter**2*stored/(4*mm.width*mm.packing)),
+        layer_radius_m=drum(mm.core_radius,geometry['flange_radius_m'],mm.width,mm.diameter,1.1,stored,mm.density,jd)['radius_m']) for stored in (4.,8.,12.,16.,20.) if stored<=mm.total_length]
+    return m,env,state,report
+
+
+def energy(m,env,state):return h.accounted(m,state)+env.potential(state.drive.q)
+
+
+def source_manifest():
+    from pathlib import Path
+    import hashlib
+    names=('scripts/n04_model.py','scripts/n04_runtime.py','scripts/n03_package.py','scripts/n02_feasibility.py','scripts/mass_properties.py')
+    return {**restart.sources(),**{name:hashlib.sha256((restart.ROOT/name).read_bytes()).hexdigest() for name in names}}
+
+
+def pack(config,m,env,state,schedule,dt,energy_reference):
+    payload=dict(schema='n04-owned-restart-v1',config=config,sources=source_manifest(),
+        runtime=restart.pack(m,env,state,schedule,dt=dt,energy_reference=energy_reference))
+    return dict(payload=payload,sha256=restart.digest(payload))
+
+
+def unpack(encoded):
+    import json
+    obj=json.loads(encoded,object_pairs_hook=restart.unique)
+    if set(obj)!={'payload','sha256'} or restart.digest(obj['payload'])!=obj['sha256']:raise ValueError('N04 restart integrity')
+    p=obj['payload']
+    if set(p)!={'schema','config','sources','runtime'} or p['schema']!='n04-owned-restart-v1' or p['sources']!=source_manifest():raise ValueError('N04 source contract')
+    m,env,state,schedule,dt,base=restart.unpack(restart.canonical(p['runtime']))
+    check,checkenv,_,report=build(p['config'],m.numerical_backend)
+    if check!=m or checkenv!=env:raise ValueError('N04 model/config disagreement')
+    return p['config'],m,env,state,schedule,dt,base,report
