@@ -48,3 +48,40 @@ an explicit prerequisite for a representative free-wearable mission.
 No physical experiment, hardware order or human-load trial is authorized or
 qualified by this audit. Parameters and mechanical contact predictions remain
 provisional until later external evidence.
+
+## Reuse and integration decision
+
+The earlier `stage09b1_routed_static_harness_3d.py` already contains an
+eight-branch rigid pelvic-yoke topology, a nonnegative six-dimensional wrench
+solver, surface routing, friction checks and mirrored/rigid-transform audits.
+Reuse those laws and tests, not their old trajectory or old load magnitudes.
+Its `_solve_frame` balances the inherited cable wrench; it does not include
+the present 52.7 kg equipment inventory, its COM, moving guide or shaft loads.
+Calling the old yoke result the answer for the current machine would repeat
+the integration gap.
+
+The selected variational runtime already supports arbitrary numbers of
+point-to-point tension springs and a separate six-DOF person. Its four-strap
+tests verify force/moment transfer and conservation, not routed skin contact.
+The stationary-plane body-contact module uses a different articulated state;
+adapting its law requires an explicit two-moving-body Jacobian and ownership
+check, not a direct import with incompatible indices.
+
+The next N11 sequence is therefore:
+
+1. Fit the existing yoke topology around the current configurable body and
+   equipment proxies. Inventory every added rigid member and connection.
+   Screen body/equipment and rope/structure intersections before dynamic runs.
+2. Solve carrier and person force/moment balance together, including component
+   weight and actual line pickup(s). Keep single-line hanging posture distinct
+   from upright supported motion and from a two-line tension solution.
+3. Map the existing routed unilateral strap/contact laws into the selected
+   runtime, preserving action/reaction, elastic energy and friction heat.
+   Set real rest lengths once; do not resize straps at each timestep.
+4. Check rank/available wrench cone, slack cases, body pose, contact/clearance,
+   mirror/frame covariance and free equilibrium. Only then resume representative
+   free-wearable missions. Finite equilibrium is not dynamic stability.
+
+N09 supported cable qualification can continue in parallel with this design
+dependency. The failed 0.09 s old free-release prefix remains a retained stress
+test; passing it is not a prerequisite for accepting a different mounting.

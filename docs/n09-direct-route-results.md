@@ -212,3 +212,17 @@ changing a threshold. Evidence: `work/n09-direct-v3-*-post-audit` and
 `work/n09-direct-space{32,48}-continuation-v1`. This qualifies this supported
 short retrieval's contact-window comparisons, not its four-cell long span,
 long holds, free wearable mounting, launch or full-mission runtime.
+
+### Ten-second supported brake-only extension
+
+The same complete 6.2 s physical end state continues for another 10 s with
+the clutch open and brake holding. A guarded local Jacobian changes the
+Newton derivative, not the ODE or heat gate. Baseline/tighter-time runs both
+complete with unchanged sources in 233.139/251.492 s including warmup. Peak
+person speed is 0.000270383 m/s versus the existing 0.005 m/s hold gate;
+the maximum energy discrepancy is 3.50e-10 J. The common-clock body, hook,
+force, current and guide-phase comparison passes. Evidence:
+`work/n09-long-hold-v1-{base,time,comparison}`. This is a quiet supported
+hold, not hot-brake endurance, capacity loss, free-body stability or 16 m duty.
+The imported source-identical *physical* model and state are checked; the
+new numerical method means this is not labelled an identical-source replay.

@@ -1,0 +1,113 @@
+{
+  "checks": {
+    "person_position": {
+      "maximum": 1.779687508474126e-13,
+      "gate_ratio": 8.89843754237063e-11,
+      "passed": true
+    },
+    "carrier_position": {
+      "maximum": 1.285360706759775e-13,
+      "gate_ratio": 6.426803533798875e-11,
+      "passed": true
+    },
+    "hook_position": {
+      "maximum": 1.57188329515001e-11,
+      "gate_ratio": 7.85941647575005e-09,
+      "passed": true
+    },
+    "person_velocity": {
+      "maximum": 2.2279697889111133e-12,
+      "gate_ratio": 4.4559395778222266e-10,
+      "passed": true
+    },
+    "carrier_velocity": {
+      "maximum": 3.0265625346626718e-12,
+      "gate_ratio": 6.053125069325344e-10,
+      "passed": true
+    },
+    "hook_velocity": {
+      "maximum": 7.074423909509185e-09,
+      "gate_ratio": 1.414884781901837e-06,
+      "passed": true
+    },
+    "receiver_force": {
+      "maximum": 1.7379429255979596e-06,
+      "gate_ratio": 1.6596985055997246e-07,
+      "passed": true
+    },
+    "guide_force": {
+      "maximum": 1.4088847208427298e-06,
+      "gate_ratio": 1.0220866689042446e-07,
+      "passed": true
+    },
+    "strap0_force": {
+      "maximum": 2.0332795077506564e-09,
+      "gate_ratio": 3.9196035995798683e-10,
+      "passed": true
+    },
+    "strap1_force": {
+      "maximum": 2.0332795077506564e-09,
+      "gate_ratio": 3.9196035995798683e-10,
+      "passed": true
+    },
+    "current_A": {
+      "maximum": 2.2731268060070028e-13,
+      "gate": 0.2,
+      "passed": true
+    },
+    "paid_length_m": {
+      "maximum": 0.0,
+      "gate": 0.002,
+      "passed": true
+    },
+    "paid_rate_m_s": {
+      "maximum": 0.0,
+      "gate": 0.005,
+      "passed": true
+    },
+    "guide_angle_rad": {
+      "maximum": 3.6148861681795097e-13,
+      "gate": 0.005,
+      "passed": true
+    },
+    "guide_surface_speed_m_s": {
+      "maximum": 4.768774407850555e-12,
+      "gate": 0.005,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "scope": "Complete common-clock body, endpoint, material, guide and load-vector histories. Event/peak comparisons also required before qualification.",
+  "peak_checks": {
+    "guide_force_norm_N": {
+      "difference": 2.228329594800016e-05,
+      "gate": 13.788968519331426,
+      "passed": true
+    },
+    "receiver_force_norm_N": {
+      "difference": 1.843761151576473e-05,
+      "gate": 10.473036655088567,
+      "passed": true
+    },
+    "current_A": {
+      "difference": 0.0,
+      "gate": 0.2,
+      "passed": true
+    },
+    "guide_surface_speed_m_s": {
+      "difference": 5.34626281195739e-11,
+      "gate": 0.005,
+      "passed": true
+    },
+    "person_speed_m_s": {
+      "difference": 2.94416774911533e-09,
+      "gate": 0.005,
+      "passed": true
+    }
+  },
+  "inputs": {
+    "work\\n09-long-hold-v1-base\\summary.json": "2e567e5fa1c0502ec1a595d3e1b998bd8729b685993447f93b03c2ecf515fd82",
+    "work\\n09-long-hold-v1-time\\summary.json": "480d3c59056a2d66b63603266e7f0c5d3355cdc53fd84720f1569ed892ff0201"
+  },
+  "comparison_source_sha256": "a041ab5e12117cbcb2382e1ee0081d3fc03146dc40f86e14e4367d10edf59acb"
+}
