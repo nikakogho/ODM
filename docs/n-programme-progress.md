@@ -250,3 +250,11 @@ and four spatial/temporal comparisons pass under frozen sources. These are
 near-unloaded straight cases, not loaded routed motion. The routed person/
 strap/receiver initial equilibrium is now under explicit join verification;
 it is not a launch continuation or an N09 completion claim.
+
+N09.7f completes the short rolling-guide disturbance's method, 16/32 spatial
+and 32-element temporal comparisons using a guarded local/block derivative.
+Thirteen focused checks pass. The largest spatial guide-vector error is
+11.1112 N against the existing absolute-plus-relative budget; temporal error
+is 0.0015351 N. The real-person/strap/receiver static join and short undisturbed
+hold are recorded separately. Spool-to-outlet geometry and frame clearance
+remain explicit gaps; next is their resolution and routed motion. N09 is open.

@@ -43,8 +43,9 @@ class Prepared:
         if m!=self.m or env!=self.env or fixed!=self.fixed or not np.array_equal(np.asarray(state.q)[list(self.held)],self.values):raise ValueError('Prepared held-mass contract changed')
 
 
-def mechanical_blocks(m,env,state,fixed,prepared=None,before_contact=None):
+def mechanical_blocks(m,env,state,fixed,prepared=None,before_contact=None,guide_derivative='finite'):
     if not applicable(m,env,state,fixed):raise ValueError('Held tangent scope is not satisfied')
+    if guide_derivative not in ('finite','local'):raise ValueError('Explicit guide derivative')
     mm=m.mechanical;q=np.asarray(state.q);v=np.asarray(state.v)
     prepared=Prepared(m,env,state,fixed) if prepared is None else prepared;prepared.check(m,env,state,fixed)
     active=prepared.system.active;K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
@@ -66,7 +67,11 @@ def mechanical_blocks(m,env,state,fixed,prepared=None,before_contact=None):
             on=spring.mode=='both' or (extension>0 if spring.mode=='tension' else extension<0)
             k,c=load_tangent(edge,B@v,spring.stiffness,spring.stiffness*extension,spring.damping,active=on,clip=spring.mode)
         add(B,k,c)
-    if type(env) is rolling.Environment:
+    if type(env) is rolling.Environment and guide_derivative=='local':
+        from scripts import n09_rolling_tangent as local
+        if before_contact is not None:before_contact()
+        extraK,extraC=local.evaluate(m,env,state,fixed);K+=extraK;C+=extraC
+    elif type(env) is rolling.Environment:
         # Differentiate only the inexpensive local force port; the cable
         # tangent and constant consistent-mass solve remain analytic/exact.
         def port(qv,vv):

@@ -55,3 +55,39 @@ compare with the full-port derivative, including a translating carrier.
 The candidate is `n09_rolling_tangent`; its first independent full-port parity
 and passive velocity-Jacobian check passes. It is not yet an active solver
 choice or a trajectory result.
+
+## V8 result: short fine-guide transient comparisons complete
+
+`held-local` is now an explicit, guarded isolated/command-free held-guide
+solver choice. The local point tangent retains the changing guide-torque arm
+and matches the full-port derivative, including a translating carrier. Its
+Newton matrix retains the physical state blocks and known electrical heat
+derivatives but omits the one-way environment-heat row. This is explicitly an
+**inexact Newton Jacobian**, not an ODE/heat-law change: all physical RHS
+evaluations and independent heat quadrature remain, with the same acceptance
+limits. Commanded, free-material or unsupported cases reject this choice.
+
+Thirteen source-frozen checks pass, including full physical-RHS derivative
+parity, one-way heat-state independence, real strap/receiver equilibrium,
+local/full contact derivatives and heat-retry guards. A paired alternating
+32-local-element operation benchmark reports median 0.63944 s full versus
+0.01153 s local tangent, approximately 55.46x for that operation. Relative K/C
+differences are 9.56e-14/2.11e-11. This is not a whole-mission speedup claim.
+
+All four V8 5 ms cases complete. At 16 local elements the old and new methods
+agree in force vector to 3.2781e-8 N. The 16/32 spatial comparison passes:
+force-vector difference 11.1112 N (0.8265 of its allowed budget), surface-speed
+difference 0.00064044 m/s and wheel-angle difference 1.7050e-5 rad. Peak-force
+difference is 10.5893 N. The 32-element tighter-time comparison also passes:
+force-vector 0.0015351 N, surface speed 1.5076e-7 m/s and peak force
+0.0009427 N. The finer run's maximum energy error is 2.9104e-9 J against
+4.1873e-4 J. Histories are compared as vectors under identical source/physics.
+
+V8 wall times are 124.64/59.64 s for old/new 16-element runs and 140.54/204.95 s
+for baseline/finer 32-element runs. Host conditions differ; only the explicitly
+paired operation benchmark supports its stated ratio. Receipts:
+`work/n09-rolling-local-block-v8` and `work/n09-local-tangent-benchmark-v1`.
+
+This closes the short held-guide disturbance comparison, not flowing material,
+guide retention/escape, spool routing or a practical full mission. Proceed to
+those engineering joins rather than repeatedly tightening this passing probe.
