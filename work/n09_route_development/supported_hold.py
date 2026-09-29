@@ -8,9 +8,9 @@ from work.n09_route_development import supported_initial as initial
 a=initial.a
 
 
-def run(duration=.02,tolerance=1e-6,local_cells=16,maximum_step=.001):
+def run(duration=.02,tolerance=1e-6,local_cells=16,maximum_step=.001,open_frame=False):
     src={**initial.sources(),__file__:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()};began=time.perf_counter()
-    c,m,e,s,fixed,report=initial.fixture(local_cells);mm=m.mechanical;start=s;base=a.energy(m,e,s)
+    c,m,e,s,fixed,report=initial.fixture(local_cells,open_frame=open_frame);mm=m.mechanical;start=s;base=a.energy(m,e,s)
     zero=replace(mm,gravity=(0.,0.,0.));gate=1e-6+1e-5*max(1.,a.w.potential(zero,np.asarray(s.drive.q))+e.potential(s.drive.q))
     worst=0.;intervals=[];frames=[];failure=None
     def diagnostic(d):

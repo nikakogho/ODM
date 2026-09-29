@@ -80,14 +80,34 @@ brake duty and component ratings will eventually require external evidence.
 ## Radius-definition defect discovered in this review
 
 The package uses `core_radius_m` as the **inner** barrel radius when calculating
-its metal shell (`outer = core + barrel_wall`). N04 currently passes that same
+its metal shell (`outer = core + barrel_wall`). N04 previously passed that same
 inner radius directly to the winding model. At nearly empty inventory the rope
 can therefore be represented inside the metal shell. This is a genuine input-
 mapping defect, separate from the admitted continuous/discrete-layer reduction.
 The physical barrel surface is 43 mm for the present 40 mm inner radius and
-3 mm wall; a 5 mm rope's first centreline is at 45.5 mm. It needs an explicit
-correction and renewed affected checks; old torque/mission receipts must not
-be silently treated as evidence for the corrected geometry.
+3 mm wall; a 5 mm rope's first centreline is at 45.5 mm.
+
+The mapping is now corrected and named `rope-centreline-annulus-v2` in the
+package report. The continuum begins at the first rope centreline, while the
+independent layer comparator begins at the metal barrel **surface**, adding
+its own half-rope offset exactly once. Tests verify that changing wall thickness
+changes winding radius and that the rope's inner surface never penetrates the
+barrel. This is still a centreline continuum, not validated layer spooling.
+
+Nineteen focused checks and three new open-frame equilibrium holds (16 cells,
+16 tighter time, 32 cells) pass. Static external-route equipment clearance is
+still clear. At 8 m deployed inventory, winding radius changes from 48.798 to
+53.399 mm and the simple vertical static torque from 79.583 to 87.088 N m.
+That approximately 9.4% increase matters: affected old N05–N09 mission receipts
+remain historical, not requalified under the corrected geometry. Independent
+cable-law mathematical checks are not thereby erased, but current assembly
+claims require the corrected-source replay and comparisons.
+
+Receipt: `work/n09-radius-correction-v1`. The original driver completed all
+tests and holds, then failed in *reporting* while trying to restore historical
+int/float field types. `work/n09_radius_summary.py` summarizes the unchanged
+saved cases and verifies their physical hashes against current code. That
+recovery is recorded in the summary, not hidden as a fresh trajectory run.
 
 ## Explicit frame aperture candidate
 

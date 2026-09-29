@@ -274,3 +274,10 @@ candidate removes the static outer-route obstruction; seven checks pass.
 The review also discovers an inner-barrel/rope-radius mapping defect in N04,
 which must be corrected and rechecked before crediting new physical-layout runs.
 See `n09-spooling-layout.md`. None of these findings is a human-only blocker.
+
+N09 radius mapping is corrected to keep rope centrelines outside the actual
+barrel wall. Nineteen focused tests and three corrected open-frame holds pass.
+The 8 m-inventory static torque estimate rises from 79.58 to 87.09 N m; affected
+old assembly mission receipts are not automatically requalified. The geometry
+report now identifies the centreline-annulus version explicitly. The V1 summary
+reporting failure and source-verified recovery are retained in its receipt.

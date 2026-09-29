@@ -5,6 +5,22 @@ defines proposed N01–N22 execution milestones mapped to the existing R program
 Approved 29 September; [execution ledger](n-programme-progress.md) tracks the
 active programme. Approval does not change the physical/numerical acceptance status below.
 
+## 29 September: N09 integration and corrected winding geometry
+
+N01–N08 have checkpoint evidence; N09 remains open. The short rolling-guide
+contact disturbance, canonical isolated slack transition and finite end-stop
+probes have qualified comparisons within their stated scopes. They are not a
+complete routed launch/retrieve mission. See the execution ledger for receipts.
+
+The physical-route audit finds excessive fleet angle at the existing idealized
+outlet and advances a moving level-wind candidate, with carriage work/inertia
+still to integrate. A four-bar frame clears the static outer route but has no
+strength or moving-clearance claim. A real inner-barrel/rope-radius mapping bug
+is fixed: 19 focused tests and corrected static/hold probes pass. Old assembly
+mission traces using the smaller radius remain historical until requalified.
+Details: [spooling review](n09-spooling-layout.md). The older dated sections
+below describe historical source states, not a current whole-system seal.
+
 ## 24 September: energy-consistent resolved cable correction
 
 An opt-in fixed-material reference now reuses the existing nodal cable law,

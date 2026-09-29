@@ -31,6 +31,18 @@ class Tests(unittest.TestCase):
         changed,_,_,new=a.build(c)
         self.assertEqual(changed.mechanical.person_mass,92.);self.assertNotEqual(changed.mechanical.drum_axial_inertia,m.mechanical.drum_axial_inertia)
         self.assertNotEqual(new['carrier_principal_to_assembly'],r['carrier_principal_to_assembly'])
+        self.assertAlmostEqual(changed.mechanical.core_radius-m.mechanical.core_radius,.0009)
+
+    def test_rope_centerline_is_outside_actual_barrel_wall(self):
+        c=a.reference();m,_,_,r=a.build(c);g=c['package']['drum'];mm=m.mechanical
+        expected=g['core_radius_m']+g['barrel_wall_m']+g['rope_diameter_m']/2
+        self.assertAlmostEqual(mm.core_radius,expected,places=14)
+        for L in (1e-6,8.,19.999999):
+            self.assertGreaterEqual(a.d.ports.radius(mm,L)-mm.diameter/2,g['core_radius_m']+g['barrel_wall_m'])
+        self.assertEqual(r['winding_geometry']['schema'],'rope-centreline-annulus-v2')
+        # Independent layer count starts at barrel SURFACE plus half a rope,
+        # not another half-diameter added to the continuum centreline radius.
+        self.assertAlmostEqual(r['winding_reduction_comparison'][0]['layer_radius_m'],expected)
 
     def test_impossible_or_inconsistent_inputs_rejected(self):
         for change in ('length','rope_mass','rotor','direction','straps'):

@@ -24,7 +24,7 @@ def reference():
         straps=[dict(chassis_assembly_m=[x,0.,-.20],person_local_m=[x,.25,0.],rest_m=.20,stiffness_N_m=20000.,damping_N_s_m=100.) for x in (-.12,.12)],
         electrical=asdict(electrical),
         provenance=dict(status='conditional-assumed',geometry='N03 editable box and annular proxies',
-            winding='Continuous annulus reduction; discrete layer radius differences are retained in report, not silently equated',
+            winding='Continuous rope-centreline annulus outside the barrel surface; discrete layer radius differences are retained in report, not silently equated',
             rotor_values='Within declared allocation bounds, not measured. Sweep before mission acceptance.',
             person='Rigid-body reduction; articulation and fitted harness remain N11',
             runtime='Existing variational common-stage current/mesh/winding model; no ALE state substitution'))
@@ -120,8 +120,12 @@ def build(config,backend='compiled'):
         if not isinstance(row,dict) or set(row)!=set(Partition.__dataclass_fields__):raise ValueError('Exact material partition fields')
         part=Partition(tuple(row['offsets_m']),tuple(row['length_fractions']),row['minimum_length_m'],row['maximum_length_m'])
         mesh_inputs=dict(mesh_offsets=part.offsets_m,mesh_fractions=part.length_fractions,mesh_domain=(part.minimum_length_m,part.maximum_length_m))
+    # The package core radius describes the metal shell INNER surface. The
+    # winding coordinate describes rope CENTRELINES, not that metal radius.
+    barrel_surface=geometry['core_radius_m']+geometry['barrel_wall_m']
+    first_rope_center=barrel_surface+geometry['rope_diameter_m']/2
     mm=w.Model(cells=rope['cells'],ea=rope['ea_N'],density=rope['density_kg_m'],hook_mass=get('projectile')['mass_kg'],
-        dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=geometry['core_radius_m'],
+        dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=first_rope_center,
         width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
         drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
         drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
@@ -156,11 +160,14 @@ def build(config,backend='compiled'):
         explicit_axial_moments=dict(drum=jd,motor=mm.motor_axial_inertia,gear=mm.gear_axial_inertia),
         explicit_guide_rotor=guide_rotor,
         continuous_maximum_radius_m=maximum_radius,
+        winding_geometry=dict(schema='rope-centreline-annulus-v2',barrel_inner_radius_m=geometry['core_radius_m'],
+            barrel_surface_radius_m=barrel_surface,first_rope_centerline_radius_m=first_rope_center,
+            interpretation='A centreline continuum, not a resolved physical layer/crossover or winding pattern'),
         scope='One active line, opposite projectile/rope stowed as rigid box proxies; rigid person plus real rest-length straps; provisional rotor/geometry inputs. No launch, receiver or useful movement qualified.')
     from simulation.src.odm_sim.e03_architecture import drum
     report['winding_reduction_comparison']=[dict(stored_m=stored,
         annulus_radius_m=math.sqrt(mm.core_radius**2+mm.diameter**2*stored/(4*mm.width*mm.packing)),
-        layer_radius_m=drum(mm.core_radius,geometry['flange_radius_m'],mm.width,mm.diameter,1.1,stored,mm.density,jd)['radius_m']) for stored in (4.,8.,12.,16.,20.) if stored<=mm.total_length]
+        layer_radius_m=drum(barrel_surface,geometry['flange_radius_m'],mm.width,mm.diameter,1.1,stored,mm.density,jd)['radius_m']) for stored in (4.,8.,12.,16.,20.) if stored<=mm.total_length]
     return m,env,state,report
 
 
