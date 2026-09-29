@@ -24,8 +24,9 @@ def cable_port(m,env,q,v,derivatives=True):
     """
     mm=m.mechanical;q=np.asarray(q);v=np.asarray(v);points,maps=a.w.kinematics(mm,q)[3:]
     F=np.zeros(mm.size);K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
-    h=q[6]/mm.cells;hp=1/mm.cells;eta=env.dissipation.strain_viscosity
+    eta=env.dissipation.strain_viscosity
     for i in range(mm.cells):
+        h,hp,_=a.w.reference_element(mm,q[6],i)
         edge=points[i+1]-points[i];length=np.linalg.norm(edge)
         if length<=h:continue
         n=edge/length;B=maps[i+1]-maps[i];dv=B@v;stretch=length/h

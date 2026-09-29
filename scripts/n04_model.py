@@ -62,7 +62,7 @@ def build(config,backend='compiled'):
     template=reference()
     if set(c)!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
-        if not isinstance(c[group],dict) or set(c[group])!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
+        if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
     for strap in c['straps']:
         if not isinstance(strap,dict) or set(strap)!=set(template['straps'][0]):raise ValueError('Exact strap input fields')
@@ -102,12 +102,19 @@ def build(config,backend='compiled'):
     bodyparts=[mp.Component(human_mass,tuple(human_center),tuple(map(tuple,mp.box_inertia(human_mass,human['dimensions_m']))))]
     bodyparts.extend(component(r,doc) for r in rows if r['owner']=='person_harness')
     body=mp.combine(bodyparts);body_moments,B=principal(body.inertia_kg_m2)
+    mesh_inputs={}
+    if 'partition' in rope:
+        from scripts.n09_mesh_contract import Partition
+        row=rope['partition']
+        if not isinstance(row,dict) or set(row)!=set(Partition.__dataclass_fields__):raise ValueError('Exact material partition fields')
+        part=Partition(tuple(row['offsets_m']),tuple(row['length_fractions']),row['minimum_length_m'],row['maximum_length_m'])
+        mesh_inputs=dict(mesh_offsets=part.offsets_m,mesh_fractions=part.length_fractions,mesh_domain=(part.minimum_length_m,part.maximum_length_m))
     mm=w.Model(cells=rope['cells'],ea=rope['ea_N'],density=rope['density_kg_m'],hook_mass=get('projectile')['mass_kg'],
         dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=geometry['core_radius_m'],
         width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
         drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
         drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
-        gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments))
+        gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments),**mesh_inputs)
     maximum_radius=math.sqrt(mm.core_radius**2+mm.diameter**2*mm.total_length/(4*mm.width*mm.packing))
     if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
     electrical=restart.restore(d.electrical.from_inputs(old_electrical()),c['electrical']);m=d.Model(mm,electrical,backend)
@@ -117,9 +124,9 @@ def build(config,backend='compiled'):
     env=e.Environment(mm,straps)
     q,v=w.initial(mm,length=rope['initial_length_m'],stretch=rope['initial_stretch'])
     q[:3]=origin;q[3:6]=Rotation.from_matrix(P).as_rotvec()
-    for i in range(mm.cells):q[7+3*i:10+3*i]=np.asarray(c['outlet_assembly_m'])+(i+1)/mm.cells*rope['initial_length_m']*rope['initial_stretch']*direction
+    for i,knot in enumerate(w.reference_knots(mm,rope['initial_length_m'])[1:]):q[7+3*i:10+3*i]=np.asarray(c['outlet_assembly_m'])+knot*rope['initial_stretch']*direction
     q[mm.size-8:mm.size-5]=body.center_m;q[mm.size-5:mm.size-2]=Rotation.from_matrix(B).as_rotvec()
-    state=h.State(replace(d.initial(m),q=tuple(q),v=tuple(v)))
+    state=h.State(replace(d.initial(m,length=rope['initial_length_m']),q=tuple(q),v=tuple(v)))
     d.validate(m,state.drive)
     expected=human_mass+inventory['total_installed_kg']
     actual=mm.dry_mass+mm.person_mass+mm.hook_mass+mm.density*mm.total_length

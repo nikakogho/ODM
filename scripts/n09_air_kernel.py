@@ -8,13 +8,14 @@ from scripts.variational_dissipation import quadrature_rule
 @njit(cache=False)
 def kernel(m,q,v,rho,cd_transverse,cd_axial,hook_area,nodes,weights):
     force=np.zeros(m.size);heat=0.;r,j=w.rotation(q[3:6]);arm=r@np.asarray(m.outlet);omega=j@v[3:6]
-    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm);h=q[6]/m.cells
+    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm)
     for i in range(m.cells):
+        h,hp,b=w.reference_element(m,q[6],i)
         k=7+3*i;end=q[k:k+3];end_v=v[k:k+3];edge=end-point;length=np.sqrt(edge@edge)
         if length>1e-14:
             tangent=edge/length;gradient=edge/h
             for index in range(len(nodes)):
-                z=(nodes[index]+1)/2;beta=1-(i+z)/m.cells
+                z=(nodes[index]+1)/2;beta=1-b-z*hp
                 material=(1-z)*velocity+z*end_v+beta*v[6]*gradient
                 axial=(material@tangent)*tangent;normal=material-axial
                 load=-.25*weights[index]*rho*m.diameter*length*(cd_transverse*np.sqrt(normal@normal)*normal+cd_axial*np.sqrt(axial@axial)*axial)

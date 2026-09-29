@@ -1,0 +1,123 @@
+{
+  "comparisons": {
+    "space-8-16": {
+      "passed": false,
+      "checks": {
+        "endpoint_force_N": {
+          "error_N": 41.19890480756816,
+          "limit_N": 10.254012148135594,
+          "passed": false
+        },
+        "outlet_force_N": {
+          "error_N": 75.29477044946104,
+          "limit_N": 10.248993370329195,
+          "passed": false
+        },
+        "guide_reaction_N": {
+          "error_N": 113.36241935556572,
+          "limit_N": 13.961681746578378,
+          "passed": false
+        }
+      },
+      "meshes": [
+        12,
+        20
+      ],
+      "orders": [
+        16,
+        16
+      ],
+      "scope": "Static support/endpoint load vectors only; not motion, groove retention, pressure or historical nodal gates"
+    },
+    "space-16-32": {
+      "passed": false,
+      "checks": {
+        "endpoint_force_N": {
+          "error_N": 7.00088081735322,
+          "limit_N": 10.04802279292527,
+          "passed": true
+        },
+        "outlet_force_N": {
+          "error_N": 12.753588967489549,
+          "limit_N": 10.060515696400872,
+          "passed": false
+        },
+        "guide_reaction_N": {
+          "error_N": 18.475130246895134,
+          "limit_N": 13.450650427542651,
+          "passed": false
+        }
+      },
+      "meshes": [
+        20,
+        36
+      ],
+      "orders": [
+        16,
+        16
+      ],
+      "scope": "Static support/endpoint load vectors only; not motion, groove retention, pressure or historical nodal gates"
+    },
+    "space-32-48": {
+      "passed": true,
+      "checks": {
+        "endpoint_force_N": {
+          "error_N": 1.2545300477339145,
+          "limit_N": 10.013019597527814,
+          "passed": true
+        },
+        "outlet_force_N": {
+          "error_N": 1.9689784038401628,
+          "limit_N": 10.015932661362136,
+          "passed": true
+        },
+        "guide_reaction_N": {
+          "error_N": 2.7447469359061767,
+          "limit_N": 13.36185019068597,
+          "passed": true
+        }
+      },
+      "meshes": [
+        36,
+        52
+      ],
+      "orders": [
+        16,
+        16
+      ],
+      "scope": "Static support/endpoint load vectors only; not motion, groove retention, pressure or historical nodal gates"
+    },
+    "quadrature-16-32": {
+      "passed": true,
+      "checks": {
+        "endpoint_force_N": {
+          "error_N": 0.00017489982786395697,
+          "limit_N": 10.006747937759352,
+          "passed": true
+        },
+        "outlet_force_N": {
+          "error_N": 0.006942919473560197,
+          "limit_N": 10.006961623515384,
+          "passed": true
+        },
+        "guide_reaction_N": {
+          "error_N": 0.007082394329238513,
+          "limit_N": 13.348163880748244,
+          "passed": true
+        }
+      },
+      "meshes": [
+        52,
+        52
+      ],
+      "orders": [
+        16,
+        32
+      ],
+      "scope": "Static support/endpoint load vectors only; not motion, groove retention, pressure or historical nodal gates"
+    }
+  },
+  "finest_passed": true,
+  "driver_sha256": "c3f926330f3a313c32d759a42b15668229247cd56841522efce95d3aa153979a",
+  "scope": "Static load comparison, not full N09"
+}

@@ -18,6 +18,7 @@ def sources():
     paths=list((ROOT/'experiments').glob('*.py'))+list((ROOT/'simulation/src/odm_sim').glob('*.py'))+[Path(__file__).resolve(),ROOT/'scripts/variational_dissipation.py',ROOT/'scripts/cable_bending.py',ROOT/'scripts/cable_self_contact.py',ROOT/'scripts/arrow_mass_solve.py',ROOT/'scripts/sparse_winding_mass.py',ROOT/'work/r11_self_contact.py']
     paths.append(ROOT/'scripts/n09_constraint_solve.py')
     paths.append(ROOT/'scripts/n09_viscosity_kernel.py')
+    paths.append(ROOT/'scripts/n09_mesh_contract.py')
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
     paths.extend(ROOT/'scripts'/name for name in ('n09_spring_kernel.py','n09_air_kernel.py','n09_held_tangent.py','n09_free_tangent.py'))
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
@@ -27,6 +28,16 @@ def runtime():return dict(python=platform.python_version(),numpy=np.__version__,
 
 
 def restore(template,data):
+    if isinstance(template,w.Model):
+        expected={f.name for f in fields(template)}
+        if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact mechanical model fields required')
+        values={}
+        for k in expected:
+            if k in ('mesh_offsets','mesh_fractions','mesh_domain'):
+                if not isinstance(data[k],list) or any(type(x) not in (int,float) or not np.isfinite(x) for x in data[k]):raise ValueError('Finite material partition arrays required')
+                values[k]=tuple(data[k])
+            else:values[k]=restore(getattr(template,k),data[k])
+        return w.Model(**values)
     if is_dataclass(template):
         expected={f.name for f in fields(template)}
         if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact dataclass fields required')
@@ -83,7 +94,8 @@ def unpack(text):
     springs=tuple(restore(e.Spring(e.Point('upper'),e.Point('hook'),0.,0.),row) for row in p['springs']);environment=e.Environment(model.mechanical,springs,restore(e.dissipation.Parameters(),p['dissipation']),restore(e.bending.Parameters(),p['bending']),restore(e.self_contact.Parameters(),p['self_contact']))
     raw=p['state']
     if set(raw)!={'drive','modes','projection_work','events'}:raise ValueError('Complete hybrid state required')
-    drive=restore(d.initial(model),raw['drive']);d.validate(model,drive)
+    template_length=sum(model.mechanical.mesh_domain)/2 if model.mechanical.mesh_offsets else 1.
+    drive=restore(d.initial(model,length=template_length),raw['drive']);d.validate(model,drive)
     modes=raw['modes']
     if modes is not None and (not isinstance(modes,list) or len(modes)!=2 or any(type(x) is not int or x not in (-1,0,1,2) for x in modes)):raise ValueError('Invalid hybrid modes')
     if modes is not None:

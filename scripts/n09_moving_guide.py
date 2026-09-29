@@ -39,21 +39,22 @@ def evaluate(m,q,v,guides,order=8):
     if order not in (4,8,16,32):raise ValueError('Declared guide quadrature')
     w.validate(m,q,v);q=np.asarray(q);v=np.asarray(v)
     force=np.zeros(m.size);heat=0.;energy=0.;reaction=np.zeros((len(guides),3));moment=np.zeros_like(reaction);maxdepth=0.
-    points,maps=w.kinematics(m,q)[3:];h=q[6]/m.cells;nodes,weights=quadrature_rule(order)
+    points,maps=w.kinematics(m,q)[3:];nodes,weights=quadrature_rule(order)
     owners=[owner(m,q,g) for g in guides]
     for i in range(m.cells):
+        h,hp,b=w.reference_element(m,q[6],i)
         gradient=(points[i+1]-points[i])/h
         for node,weight in zip(nodes,weights):
             z=(node+1)/2;measure=weight*h/2;p=(1-z)*points[i]+z*points[i+1]
             spatial=(1-z)*maps[i]+z*maps[i+1]
-            material=spatial.copy();material[:,6]+=(1-(i+z)/m.cells)*gradient
+            material=spatial.copy();material[:,6]+=(1-b-z*hp)*gradient
             for k,(g,(center,J,omega)) in enumerate(zip(guides,owners)):
                 delta=p-center;distance=np.linalg.norm(delta);depth=g.radius+m.diameter/2-distance
                 if depth<=0:continue
                 if distance<1e-10:raise ValueError('Guide center intersection has undefined normal')
                 normal=delta/distance;load=g.stiffness*depth*measure;elastic=load*normal
                 value=.5*g.stiffness*depth**2*measure;energy+=value
-                force+=(spatial-J).T@elastic;force[6]-=value/q[6]
+                force+=(spatial-J).T@elastic;force[6]-=value*hp/h
                 surface=J-w.skew(delta)@omega;relative_map=material-surface
                 velocity=relative_map@v;tangent=velocity-normal*(normal@velocity)
                 sliding=-g.friction*load*tangent/np.sqrt(tangent@tangent+g.speed_regularization**2)

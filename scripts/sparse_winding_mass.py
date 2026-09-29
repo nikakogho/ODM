@@ -27,11 +27,12 @@ def mass(m,q):
     if m.lower_mass:
         index=7+3*m.cells;lr,lj=w.rotation(q[index:index+3]);mapping=np.zeros((3,9),dtype=q.dtype);mapping[:,:3]=identity;mapping[:,3:6]=-w.skew(r@np.asarray(m.upper_joint,dtype=q.dtype))@j;mapping[:,6:9]=w.skew(lr@np.asarray(m.lower_joint,dtype=q.dtype))@lj
         indices=np.array((0,1,2,3,4,5,index,index+1,index+2));add(result,indices,mapping,m.lower_mass*identity);result[index:index+3,index:index+3]+=lj.T@lr@np.diag(np.asarray(m.lower_inertia,dtype=q.dtype))@lr.T@lj
-    arm=r@np.asarray(m.outlet,dtype=q.dtype);point=q[:3]+arm;outlet_rotation=-w.skew(arm)@j;h=q[6]/m.cells
+    arm=r@np.asarray(m.outlet,dtype=q.dtype);point=q[:3]+arm;outlet_rotation=-w.skew(arm)@j
     for i in range(m.cells):
+        h,hp,b=w.reference_element(m,q[6],i)
         node=7+3*i;end=q[node:node+3];gradient=(end-point)/h
         for z in (.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)):
-            beta=1-(i+z)/m.cells
+            beta=1-b-z*hp
             if i==0:
                 indices=np.array((0,1,2,3,4,5,6,node,node+1,node+2));mapping=np.zeros((3,10),dtype=q.dtype);mapping[:,:3]=(1-z)*identity;mapping[:,3:6]=(1-z)*outlet_rotation;mapping[:,6]=beta*gradient;mapping[:,7:10]=z*identity
             else:

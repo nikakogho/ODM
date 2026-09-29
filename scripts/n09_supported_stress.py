@@ -10,10 +10,11 @@ import numpy as np
 from scripts import n05_supported as initial,n05_stiff_interval as stiff,n04_model as a,artifact_json
 
 
-def fixture(kind,cells,ea=250000.,viscosity=20.):
+def fixture(kind,cells,ea=250000.,viscosity=20.,partition=None):
     if kind not in ('stop','sway','brake_release'):raise ValueError('Named assembly stress case')
     if not np.isfinite(viscosity) or not 0<=viscosity<=100.:raise ValueError('Declared material viscosity')
     c=initial.reference();c['input']['cable'].update(cells=cells,ea_N=ea)
+    if partition is not None:c['input']['cable']['partition']=asdict(partition)
     c['support']='Ideal carrier/person transverse and attitude guides; cable nodes free in 3D during stress run; finite receiver'
     m,env,s,locks,info=initial.initial(c);mm=m.mechanical
     fixed=tuple(i for i in locks if not 7<=i<7+3*cells)
@@ -22,9 +23,9 @@ def fixture(kind,cells,ea=250000.,viscosity=20.):
     q=np.array(s.drive.q);v=np.array(s.drive.v)
     if kind=='stop':
         v[1]=-.5;v[mm.size-7]=-.5
-        for i in range(cells):v[8+3*i]=-.5*(1-(i+1)/cells)
+        for i,knot in enumerate(a.w.reference_knots(mm,q[6])[1:]):v[8+3*i]=-.5*(1-knot/q[6])
     if kind=='sway':
-        for i in range(cells):q[7+3*i]+=.01*np.sin(np.pi*(i+1)/cells)
+        for i,knot in enumerate(a.w.reference_knots(mm,q[6])[1:]):q[7+3*i]+=.01*np.sin(np.pi*knot/q[6])
     s=replace(s,drive=replace(s.drive,q=tuple(map(float,q)),v=tuple(map(float,v)),isolated=True))
     caps=(0.,0.) if kind=='brake_release' else (120.,145.)
     return c,m,env,s,fixed,info,caps

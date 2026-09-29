@@ -3,6 +3,7 @@ from dataclasses import replace
 from unittest.mock import patch
 import numpy as np
 from scripts import n09_vertical_reference as ref,n09_supported_stress as stress
+from scripts import n09_mesh_contract as mesh
 
 
 class ProbeComplete(Exception):pass
@@ -10,8 +11,8 @@ class ProbeComplete(Exception):pass
 
 class Tests(unittest.TestCase):
     def test_independent_vertical_acceleration_matches_owned_3d_equations(self):
-        for cells in (2,4):
-            _,m,e,s,fixed,_,_=stress.fixture('stop',cells);mm=m.mechanical
+        for cells,partition in ((2,None),(4,None),(4,mesh.outlet_refined(2,2,.15,.3,19.9))):
+            _,m,e,s,fixed,_,_=stress.fixture('stop',cells,partition=partition);mm=m.mechanical
             indices=np.array([1,*[8+3*i for i in range(cells)],mm.size-7]);n=len(indices)
             system=stress.a.d.ports.Sticking(mm,np.array(s.drive.q),np.array(s.drive.v),clutch=True,brake=True,fixed=fixed)
             mapped=np.array([np.flatnonzero(system.active==i)[0] for i in indices]);nf=system.size
@@ -27,7 +28,7 @@ class Tests(unittest.TestCase):
                     self.assertAlmostEqual(actual[-1],expected[-1],delta=1e-8)
                     self.assertGreaterEqual(actual[-1],0.)
                 raise ProbeComplete
-            with patch.object(ref,'solve_ivp',probe),self.assertRaises(ProbeComplete):ref.run(cells,duration=.01)
+            with patch.object(ref,'solve_ivp',probe),self.assertRaises(ProbeComplete):ref.run(cells,duration=.01,partition=partition)
 
     def test_analytic_reference_tangent_matches_directional_difference(self):
         def probe(fun,span,zero,**kwargs):

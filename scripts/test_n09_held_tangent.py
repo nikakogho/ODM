@@ -2,6 +2,7 @@ import unittest
 from dataclasses import replace
 import numpy as np
 from scripts import n09_held_tangent as tangent,n09_supported_stress as stress,physical_increment_jacobian as jac
+from scripts import n09_mesh_contract as mesh
 
 
 class Tests(unittest.TestCase):
@@ -23,8 +24,8 @@ class Tests(unittest.TestCase):
         np.testing.assert_allclose(mass,system.mass(z),atol=1e-13,rtol=1e-13)
 
     def test_full_mechanical_blocks_match_owned_rhs(self):
-        for kind in ('stop','sway'):
-            _,m,env,s,fixed,_,_=stress.fixture(kind,4)
+        for kind,partition in (('stop',None),('sway',None),('stop',mesh.outlet_refined(2,2,.15,.3,19.9))):
+            _,m,env,s,fixed,_,_=stress.fixture(kind,4,partition=partition)
             origin,rhs,finish=stress.a.d.interval(m,s.drive,environment=env,fixed=fixed,isolated=True,_event_probe=True)
             active,K,C=tangent.mechanical_blocks(m,env,s.drive,fixed);n=len(active)
             # Use the established physical-coordinate scale, not smaller

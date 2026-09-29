@@ -45,11 +45,12 @@ def mechanical_blocks(m,env,state,fixed,prepared=None):
     mm=m.mechanical;q=np.asarray(state.q);v=np.asarray(state.v)
     prepared=Prepared(m,env,state,fixed) if prepared is None else prepared;prepared.check(m,env,state,fixed)
     active=prepared.system.active;K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
-    _,_,_,points,maps=w.kinematics(mm,q);h=q[6]/mm.cells;eta=env.dissipation.strain_viscosity
+    _,_,_,points,maps=w.kinematics(mm,q);eta=env.dissipation.strain_viscosity
     def add(B,k,c):
         nonlocal K,C
         K-=B.T@k@B;C-=B.T@c@B
     for i in range(mm.cells):
+        h,_,_=w.reference_element(mm,q[6],i)
         edge=points[i+1]-points[i];B=maps[i+1]-maps[i];length=np.linalg.norm(edge)
         k,c=load_tangent(edge,B@v,mm.ea/h,mm.ea*(length/h-1),eta/h,active=length>h,clip='tension')
         add(B,k,c)

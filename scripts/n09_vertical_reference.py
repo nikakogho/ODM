@@ -12,13 +12,13 @@ from scipy.integrate import solve_ivp
 from scripts import n09_supported_stress as stress,artifact_json
 
 
-def run(cells,duration=.5,tolerance=1e-10,maximum_step=.0005):
+def run(cells,duration=.5,tolerance=1e-10,maximum_step=.0005,partition=None):
     if not 0<duration<=2 or not 1e-12<=tolerance<=1e-8 or not 0<maximum_step<=.001:raise ValueError('Bounded reference settings')
-    began=time.perf_counter();source=stress.sources();c,m,env,state,fixed,_,caps=stress.fixture('stop',cells);mm=m.mechanical
+    began=time.perf_counter();source=stress.sources();c,m,env,state,fixed,_,caps=stress.fixture('stop',cells,partition=partition);mm=m.mechanical
     q0=np.array(state.drive.q);v0=np.array(state.drive.v);indices=np.array([1,*[8+3*i for i in range(cells)],mm.size-7]);n=len(indices)
-    L=q0[6];h=L/cells;rho=mm.density;M=np.zeros((n,n))
+    L=q0[6];hs=np.diff(stress.a.w.reference_knots(mm,L));rho=mm.density;M=np.zeros((n,n))
     M[0,0]=mm.dry_mass+rho*(mm.total_length-L);M[-2,-2]=mm.hook_mass;M[-1,-1]=mm.person_mass
-    for i in range(cells):M[i:i+2,i:i+2]+=rho*h/6*np.array([[2.,1.],[1.,2.]])
+    for i,h in enumerate(hs):M[i:i+2,i:i+2]+=rho*h/6*np.array([[2.,1.],[1.,2.]])
     gravity=M@np.full(n,mm.gravity[1]);outlet=stress.a.w.kinematics(mm,q0)[3][0]
     points=stress.a.w.kinematics(mm,q0)[3]
     if np.max(abs(points[:,[0,2]]-outlet[[0,2]]))>1e-12 or np.max(abs(v0[np.setdiff1d(np.arange(mm.size),indices)]))>1e-12:raise ValueError('Exactly vertical invariant state required')
@@ -33,10 +33,11 @@ def run(cells,duration=.5,tolerance=1e-10,maximum_step=.0005):
         if ib is not None:B[ib]+=1
         springs.append((spring,pb-pa,B))
     x0=q0[indices];u0=v0[indices];lengths0=np.diff(x0[:-1]);lengths0[0]-=outlet_offset
-    elastic0=mm.ea*(lengths0/h-1)
+    elastic0=mm.ea*(lengths0/hs-1)
     def force(displacement,u,derivatives=False):
         f=gravity.copy();K=np.zeros_like(M);C=np.zeros_like(M);heat=0.
         for i in range(cells):
+            h=hs[i]
             change=displacement[i+1]-displacement[i];length=lengths0[i]+change;rate=u[i+1]-u[i]
             if length<=0:raise ValueError('Vertical invariant cannot represent an inverted element')
             elastic=elastic0[i]+mm.ea/h*change

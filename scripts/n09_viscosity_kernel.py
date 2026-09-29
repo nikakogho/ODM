@@ -7,18 +7,19 @@ from experiments import variational_compiled as compiled,variational_winding as 
 @njit(cache=False)
 def kernel(m,q,v,eta):
     force=np.zeros(m.size);heat=0.;r,j=w.rotation(q[3:6]);arm=r@np.asarray(m.outlet);omega=j@v[3:6]
-    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm);h=q[6]/m.cells
+    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm)
     for i in range(m.cells):
+        h,hp,_=w.reference_element(m,q[6],i)
         k=7+3*i;end=q[k:k+3];end_v=v[k:k+3];edge=end-point;length=np.sqrt(edge@edge)
         stretch=length/h
         if stretch>1:
-            normal=edge/length;rate=normal@(end_v-velocity)/h-stretch/q[6]*v[6]
+            normal=edge/length;rate=normal@(end_v-velocity)/h-stretch*hp/h*v[6]
             viscous=max(-m.ea*(stretch-1),eta*rate);load=viscous*normal
             force[k:k+3]-=load
             if i>0:force[k-3:k]+=load
             else:
                 force[:3]+=load;force[3:6]+=(-w.skew(arm)@j).T@load
-            force[6]+=h*viscous*stretch/q[6];heat+=h*viscous*rate
+            force[6]+=hp*viscous*stretch;heat+=h*viscous*rate
         point=end;velocity=end_v
     return force,heat
 

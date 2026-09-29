@@ -146,7 +146,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
 def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,environment=None,_event_probe=False,fixed=()):
     validate(m,s);finite(dt,'dt',positive=True)
     if method not in ('rk4','midpoint'):raise ValueError('Known integration method required')
-    h=s.q[6]/m.mechanical.cells
+    h=min(w.reference_element(m.mechanical,s.q[6],i)[0] for i in range(m.mechanical.cells))
     if dt>m.electrical.transfer.dt:raise ValueError('Electrical step cap exceeded')
     if method=='rk4' and dt>.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6])):raise ValueError('Unresolved joined explicit step')
     y,rhs,finish=interval(m,s,request=request,clutch_capacity=clutch_capacity,brake_capacity=brake_capacity,

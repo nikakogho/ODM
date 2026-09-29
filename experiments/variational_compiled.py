@@ -13,10 +13,10 @@ Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+(
 
 @lru_cache(maxsize=128)
 def parameters(model):
-    return Parameters(*(int(getattr(model,k)) if k in ('cells','size') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
+    return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 
 
-for name in ('skew','rotation','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
+for name in ('reference_element','skew','rotation','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
     register_jitable(getattr(reference,name))
 
 
@@ -49,12 +49,13 @@ def evaluate_raw(model,q,v,force):
         grad[i]=reference.kinetic(model,z,vc).imag/eps
         du[i]=reference.potential(model,z).imag/eps
     r,j=reference.rotation(q[3:6]);omega=j@v[3:6];arm=r@np.asarray(model.outlet)
-    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm);h=q[6]/model.cells;gravity=np.asarray(model.gravity)
+    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm);gravity=np.asarray(model.gravity)
     for i in range(model.cells):
+        h,hp,b=reference.reference_element(model,q[6],i)
         start=7+3*i;end=q[start:start+3];end_velocity=v[start:start+3];edge=end-point
         g=edge/h;kinetic_gradient=np.zeros(3)
         for zeta in (.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)):
-            beta=1-(i+zeta)/model.cells;material=(1-zeta)*velocity+zeta*end_velocity+beta*v[6]*g
+            beta=1-b-zeta*hp;material=(1-zeta)*velocity+zeta*end_velocity+beta*v[6]*g
             kinetic_gradient+=.5*model.density*beta*v[6]*material
         grad[start:start+3]+=kinetic_gradient
         if i>0:grad[start-3:start]-=kinetic_gradient

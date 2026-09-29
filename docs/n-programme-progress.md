@@ -209,3 +209,11 @@ tests pass. Canonical spatial/temporal comparisons remain open after 600 s
 runtime limits on the concurrently busy host. A documented 1,200 s comparison
 budget and isolated source checkout permit qualification alongside local-mesh
 integration. This does not close N09 or any historical failed nodal gate.
+
+N09.7a integrates affine local material partitions through the common physical
+equations, input/restart contract, tangents and independent vertical limit.
+The expanded regression passes 62 tests. Unsupported local self-contact and
+explicit local-mesh stability reject. A loaded planar contact equilibrium has
+passing 32/48 local-mesh and 16/32 quadrature load comparisons, with coarse
+failures retained; three comparison/balance tests pass. Real guide selection,
+motion, remaining transitions and distributed missions are still open.

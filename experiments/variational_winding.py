@@ -37,17 +37,27 @@ class Model:
     person_mass: float = 0.
     person_inertia: tuple = (10.,15.,10.)
     person_position: tuple = (0.,-.3,.15)
+    mesh_offsets: tuple = ()
+    mesh_fractions: tuple = ()
+    mesh_domain: tuple = (0.,0.)
 
     def __post_init__(self):
         if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
         for k,v in vars(self).items():
-            if k=='cells':continue
+            if k=='cells' or k.startswith('mesh_'):continue
             if isinstance(v,tuple):
                 if len(v)!=3 or not np.all(np.isfinite(v)):raise ValueError('Spatial model input')
             elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass') else v<=0):raise ValueError('Finite model input in physical domain required')
         if min(self.dry_inertia)<=0 or self.packing>1 or abs(np.linalg.norm(self.axis)-1)>1e-12:raise ValueError('Inertia, packing or axis')
         for inertia in (self.dry_inertia,self.lower_inertia,self.person_inertia):
             if min(inertia)<=0 or 2*max(inertia)>sum(inertia):raise ValueError('Physical principal inertia required')
+        if not all(isinstance(x,tuple) for x in (self.mesh_offsets,self.mesh_fractions,self.mesh_domain)):raise ValueError('Immutable material partition required')
+        if self.mesh_offsets or self.mesh_fractions:
+            from scripts.n09_mesh_contract import Partition
+            if len(self.mesh_domain)!=2:raise ValueError('Explicit mesh length domain')
+            p=Partition(self.mesh_offsets,self.mesh_fractions,*self.mesh_domain)
+            if p.cells!=self.cells or p.maximum_length_m>=self.total_length:raise ValueError('Partition must match cells and usable inventory')
+        elif self.mesh_domain!=(0.,0.):raise ValueError('Implicit uniform partition has no restricted domain')
 
     @property
     def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)
@@ -79,6 +89,19 @@ def validate(m,q,v=None):
     if m.lower_mass and np.linalg.norm(q[7+3*m.cells:10+3*m.cells])>=np.pi:raise ValueError('Lower rotation chart exceeded')
     if m.person_mass and np.linalg.norm(q[m.size-5:m.size-2])>=np.pi:raise ValueError('Person rotation chart exceeded')
     if v is not None and (np.shape(v)!=(m.size,) or not np.all(np.isfinite(v))):raise ValueError('Full generalized velocity required')
+    if len(m.mesh_offsets) and not m.mesh_domain[0]<=q[6]<=m.mesh_domain[1]:raise ValueError('Length outside declared partition domain')
+
+
+def reference_element(m,length,i):
+    """Affine material cell: reference length, length derivative, left slope."""
+    if len(m.mesh_offsets)==0:return length/m.cells,1./m.cells,i/m.cells
+    hp=m.mesh_fractions[i+1]-m.mesh_fractions[i]
+    return m.mesh_offsets[i+1]-m.mesh_offsets[i]+hp*length,hp,m.mesh_fractions[i]
+
+
+def reference_knots(m,length):
+    if len(m.mesh_offsets)==0:return np.linspace(0.,length,m.cells+1)
+    return np.asarray(m.mesh_offsets)+length*np.asarray(m.mesh_fractions)
 
 
 def kinematics(m,q):
@@ -111,28 +134,31 @@ def mass(m,q):
     port=axis@omega;port[6]+=1/radius;result+=(m.drum_axial_inertia+rope_axial)*np.outer(port,port)
     port=axis@omega;port[m.size-2]+=1.;result+=m.motor_axial_inertia*np.outer(port,port)
     port=axis@omega;port[m.size-1]+=1.;result+=m.gear_axial_inertia*np.outer(port,port)
-    h=length/m.cells
     for i in range(m.cells):
+        h,hp,b=reference_element(m,length,i)
         gradient=(points[i+1]-points[i])/h
         for z in (.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)):
-            mapping=(1-z)*maps[i]+z*maps[i+1];mapping[:,6]+=(1-(i+z)/m.cells)*gradient
+            mapping=(1-z)*maps[i]+z*maps[i+1];mapping[:,6]+=(1-b-z*hp)*gradient
             result+=m.density*h*.5*(mapping.T@mapping)
     result+=m.hook_mass*maps[-1].T@maps[-1]
     return result
 
 
 def potential(m,q):
-    q=np.asarray(q)*1.;r,_=rotation(q[3:6]);h=q[6]/m.cells
+    q=np.asarray(q)*1.;r,_=rotation(q[3:6])
     points=np.zeros((m.cells+1,3),dtype=q.dtype);points[0]=q[:3]+r@np.asarray(m.outlet,dtype=q.dtype)
     for i in range(m.cells):points[i+1]=q[7+3*i:10+3*i]
     value=0.*q[6]
     for i in range(m.cells):
+        h,_,_=reference_element(m,q[6],i)
         edge=points[i+1]-points[i]
         stretch=np.sqrt(edge@edge)/h
         if stretch.real>1:value+=.5*m.ea*h*(stretch-1)**2
     moment=m.dry_mass*q[:3]+m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center,dtype=q.dtype))+m.hook_mass*points[-1]
     if m.person_mass:moment+=m.person_mass*q[m.size-8:m.size-5]
-    moment+=m.density*h*np.sum((points[:-1]+points[1:])/2,axis=0)
+    for i in range(m.cells):
+        h,_,_=reference_element(m,q[6],i)
+        moment+=m.density*h*(points[i]+points[i+1])/2
     if m.lower_mass:
         index=7+3*m.cells;lower_r,_=rotation(q[index:index+3])
         lower_center=q[:3]+r@np.asarray(m.upper_joint,dtype=q.dtype)-lower_r@np.asarray(m.lower_joint,dtype=q.dtype)
@@ -161,11 +187,12 @@ def kinetic(m,q,v):
         lv=v[:3]+np.cross(omega,r@np.asarray(m.upper_joint,dtype=q.dtype))-np.cross(lo,lr@np.asarray(m.lower_joint,dtype=q.dtype))
         local=lr.T@lo;value+=.5*m.lower_mass*(lv@lv)+.5*np.sum(np.asarray(m.lower_inertia,dtype=q.dtype)*local**2)
     point=q[:3]+r@np.asarray(m.outlet,dtype=q.dtype)
-    velocity=v[:3]+np.cross(omega,r@np.asarray(m.outlet,dtype=q.dtype));h=q[6]/m.cells
+    velocity=v[:3]+np.cross(omega,r@np.asarray(m.outlet,dtype=q.dtype))
     for i in range(m.cells):
+        h,hp,b=reference_element(m,q[6],i)
         end=q[7+3*i:10+3*i];end_v=v[7+3*i:10+3*i];gradient=(end-point)/h
         for z in (.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)):
-            material=(1-z)*velocity+z*end_v+(1-(i+z)/m.cells)*v[6]*gradient
+            material=(1-z)*velocity+z*end_v+(1-b-z*hp)*v[6]*gradient
             value+=.25*m.density*h*(material@material)
         point=end;velocity=end_v
     value+=.5*m.hook_mass*(velocity@velocity)
@@ -219,7 +246,8 @@ def evaluate(m,q,v,force=None):
 def initial(m,length=1.,stretch=1.):
     q=np.zeros(m.size);q[6]=length
     if m.person_mass:q[m.size-8:m.size-5]=m.person_position
-    for i in range(m.cells):q[7+3*i:10+3*i]=np.asarray(m.outlet)+(length*stretch*(i+1)/m.cells,0.,0.)
+    for i,knot in enumerate(reference_knots(m,length)[1:]):q[7+3*i:10+3*i]=np.asarray(m.outlet)+(knot*stretch,0.,0.)
+    validate(m,q)
     return q,np.zeros(m.size)
 
 

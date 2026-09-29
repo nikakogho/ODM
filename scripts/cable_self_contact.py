@@ -24,6 +24,7 @@ class Parameters:
 def evaluate(m,q,p,compiled=True):
     force=np.zeros(m.size)
     if not p.enabled:return force,0.,0
+    if len(m.mesh_offsets):raise ValueError('Nonuniform self-contact reference measures/exclusions are not integrated yet')
     q=np.asarray(q);w.validate(m,q);points,maps=w.kinematics(m,q)[3:];h=q[6]/m.cells
     row=contact.cable(contact.Model(diameter=m.diameter,stiffness=p.stiffness,damping=0.,order=p.order),points,np.zeros_like(points),float(h),compiled=compiled)
     if row['pairs'] and h<=2*m.diameter:raise ValueError('Active contact outside fixed local-exclusion topology')

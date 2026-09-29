@@ -9,14 +9,15 @@ from scripts import n04_model as a,physical_increment_jacobian as jac,artifact_j
 KINDS=('straight_payout','straight_retrieval','curved_payout','curved_retrieval','slack_retrieval','slack_pickup','guide_payout','guide_retrieval')
 
 
-def fixture(kind,n,backend='compiled',viscosity=0.):
+def fixture(kind,n,backend='compiled',viscosity=0.,partition=None):
     if kind not in KINDS or type(n) is not int or not 1<=n<=64:raise ValueError('Named case and bounded mesh required')
     if not np.isfinite(viscosity) or not 0<=viscosity<=100.:raise ValueError('Declared bounded material viscosity')
     config=a.reference();config['cable'].update(cells=n,ea_N=250000.,initial_stretch=1.,direction=[1.,0.,0.])
+    if partition is not None:config['cable']['partition']=asdict(partition)
     m,env,state,report=a.build(config,backend);mm=m.mechanical
     # Fixed person and carrier cannot do work; remove irrelevant strap strain.
     env=replace(env,springs=(),dissipation=replace(env.dissipation,strain_viscosity=viscosity))
-    q=np.array(state.drive.q);v=np.zeros(mm.size);s=np.linspace(0.,1.,n+1)
+    q=np.array(state.drive.q);v=np.zeros(mm.size);s=a.w.reference_knots(mm,q[6])/q[6]
     speed=.5 if kind.endswith('payout') else -.5
     span=7.9 if kind.startswith('slack') else 8.
     origin=a.w.kinematics(mm,q)[3][0]
@@ -24,7 +25,8 @@ def fixture(kind,n,backend='compiled',viscosity=0.):
     if kind.startswith(('curved','guide','slack')):
         points[:,1]+=.05*np.sin(np.pi*s);points[:,2]+=.03*np.sin(2*np.pi*s)
     q[7:7+3*n]=points[1:].ravel();v[6]=speed
-    for i in range(n):v[7+3*i]=speed*s[i+1]
+    # Straight constant-stretch mesh motion is b_i Ldot, not zeta_i/L Ldot.
+    for i in range(n):v[7+3*i]=speed*(mm.mesh_fractions[i+1] if mm.mesh_fractions else s[i+1])
     if kind=='slack_pickup':v[7:7+3*n]=0.
     state=replace(state,drive=replace(state.drive,q=tuple(q),v=tuple(v),isolated=True,mode='free'),modes=(None,None))
     if kind.startswith('guide'):
@@ -40,13 +42,14 @@ def sources():
     return {**a.source_manifest(),**{p.relative_to(a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
-def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backend='compiled',viscosity=0.,jacobian_step=1e-6,mechanical_jacobian='finite',integration_method='Radau'):
+def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backend='compiled',viscosity=0.,jacobian_step=1e-6,mechanical_jacobian='finite',integration_method='Radau',partition=None):
     if not 0<duration<=2 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.01 or not 0<budget<=1800.:raise ValueError('Declared bounded investigation required')
     if not 1e-8<=jacobian_step<=1e-3:raise ValueError('Declared physical Jacobian scale')
     if mechanical_jacobian not in ('finite','free'):raise ValueError('Explicit mechanical derivative method')
     if integration_method not in ('Radau','DOP853'):raise ValueError('Explicit transport integration method')
     if integration_method=='DOP853' and (maximum_step>.0001 or mechanical_jacobian!='finite'):raise ValueError('DOP853 requires bounded maximum step and no unused Jacobian override')
-    source=sources();config,m,env,state,fixed,report=fixture(kind,n,backend,viscosity);mm=m.mechanical
+    source=sources();config,m,env,state,fixed,report=fixture(kind,n,backend,viscosity,partition);mm=m.mechanical
+    if partition is not None and integration_method=='DOP853':raise ValueError('Explicit local-mesh stability envelope not yet qualified; use implicit method')
     origin,physical,finish=a.d.interval(m,state.drive,isolated=True,clutch_capacity=0.,brake_capacity=0.,environment=env,fixed=fixed)
     prepared=tangent.Derivative(m,env,state.drive,fixed) if mechanical_jacobian=='free' and tangent.applicable(m,env,state.drive,fixed) else None
     base=a.energy(m,env,state);energy_scale=max(1.,a.w.kinetic(mm,np.array(state.drive.q),np.array(state.drive.v))+a.w.potential(mm,np.array(state.drive.q))+env.potential(state.drive.q))
@@ -56,7 +59,7 @@ def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backen
     def audit(t,z,save=False):
         nonlocal worst,peakforce,peakvelocity,peakport
         actual=finish(origin+z,t,check=False);q=np.array(actual.q);v=np.array(actual.v)
-        p,maps=a.w.kinematics(mm,q)[3:];h=q[6]/n;edges=np.diff(p,axis=0);length=np.linalg.norm(edges,axis=1)
+        p,maps=a.w.kinematics(mm,q)[3:];h=np.diff(a.w.reference_knots(mm,q[6]));edges=np.diff(p,axis=0);length=np.linalg.norm(edges,axis=1)
         forces=mm.ea*np.maximum(length/h-1,0.);velocity=np.array([mapping@v for mapping in maps])
         acceleration=physical(origin+z)[count:2*count][hook_active]
         port=mm.hook_mass*(acceleration-np.array(mm.gravity))-env(q,v)[0][hook:hook+3]

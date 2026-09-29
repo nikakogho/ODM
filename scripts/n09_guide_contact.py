@@ -31,19 +31,20 @@ def evaluate(m,q,v,guides,order=8):
     if order not in (4,8,16,32):raise ValueError('Declared guide quadrature')
     w.validate(m,q,v);q=np.asarray(q);v=np.asarray(v);force=np.zeros(m.size);heat=0.;energy=0.;reaction=np.zeros(3);maxdepth=0.
     if not guides:return force,heat,energy,dict(reaction_N=reaction,penetration_m=0.)
-    points,maps=w.kinematics(m,q)[3:];h=q[6]/m.cells;nodes,weights=quadrature_rule(order)
+    points,maps=w.kinematics(m,q)[3:];nodes,weights=quadrature_rule(order)
     for i in range(m.cells):
+        h,hp,b=w.reference_element(m,q[6],i)
         gradient=(points[i+1]-points[i])/h
         for node,weight in zip(nodes,weights):
             z=(node+1)/2;measure=weight*h/2;p=(1-z)*points[i]+z*points[i+1]
-            spatial=(1-z)*maps[i]+z*maps[i+1];material=spatial.copy();material[:,6]+=(1-(i+z)/m.cells)*gradient
+            spatial=(1-z)*maps[i]+z*maps[i+1];material=spatial.copy();material[:,6]+=(1-b-z*hp)*gradient
             for guide in guides:
                 delta=p-np.array(guide.center);distance=np.linalg.norm(delta);depth=guide.radius+m.diameter/2-distance
                 if depth<=0:continue
                 if distance<1e-10:raise ValueError('Guide center intersection has undefined normal; reject/refine geometry')
                 normal=delta/distance;load=guide.stiffness*depth*measure;elastic=load*normal
                 value=.5*guide.stiffness*depth**2*measure;energy+=value
-                force+=spatial.T@elastic;force[6]-=value/q[6]
+                force+=spatial.T@elastic;force[6]-=value*hp/h
                 velocity=material@v;tangent=velocity-normal*(normal@velocity)
                 sliding=-guide.friction*load*tangent/np.sqrt(tangent@tangent+guide.speed_regularization**2)
                 force+=material.T@sliding;heat-=float(sliding@velocity);reaction-=elastic+sliding;maxdepth=max(maxdepth,float(depth))
