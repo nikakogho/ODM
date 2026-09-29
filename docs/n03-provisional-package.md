@@ -84,3 +84,44 @@ N03 delivers the explicit **conditional simulation reference and comparator**.
 It does not close the final BOM, human fit or launcher mechanism qualification.
 N04 must reject incompatible ownership/derived inertia and retain these open
 fields; it must not silently translate this package into the old 40 kg fixture.
+
+## V4 correction and bounded interface dossier
+
+The V3 launch result is superseded, not qualified: it still used the old
+core-shell inertia approximation rather than the newly derived flange inertia.
+V4 uses the actual shell/flange axial moment and also bounds the allocated
+0.75 kg hub/bearing/disconnect package. Putting its entire mass at the farthest
+corner of its 0.10 m square cross-section gives **0.00375 kg m2**; bearings need
+not rotate, so this is an intentionally conservative upper bound, not a value
+inferred from an unseen drawing. The motor, gearbox and limiter are upstream
+of the open disconnect during launch and do not disappear during retrieval.
+Their corresponding box-corner bounds are in `inertia-bounds.json`.
+
+| Launch speed | Zero interface inertia, optimistic | Upper interface inertia |
+|---|---:|---:|
+| 13 m/s | 441.667 J | 617.099 J |
+| 15 m/s | 564.699 J | 798.263 J |
+| 20 m/s | 949.175 J | 1364.400 J |
+
+All are necessary work screens, not launch trajectories. The 500 J hypothesis
+does **not** survive the conservative bound. At 13 m/s its optimistic case
+remains available for sensitivity only. N06 must either demonstrate an output
+interface with sufficiently low inertia and compatible launch work, or revise
+the unbought launch/store/disconnect design and repeat the affected gates.
+Simply relabelling 750 J as an available launcher is not an acceptable fix.
+
+The public motor family permits 8/10 mm shaft alternatives; both stay unresolved
+until the bought variant is identified. The simulation uses ideal coaxial
+connections with explicit compliance/inertia parameters. Vendor questions are:
+shaft variant and projection, pilot and hole pattern, output shaft and bearing
+load envelope, direction-dependent efficiency, rotating inertia at each port,
+disconnect residual drag versus speed, synchronization torque/heat/delay, drum
+and disc balance/speed limits, brake fade and release time. None of the old
+Gemini dimensions is used as a fabrication datum.
+
+The geometry importer now recomputes shell/flange/disc mass and spin inertia;
+the audit rejects stale derived values. Impossible/nonfinite geometry is
+rejected. Thirty-six focused contract, bounds and package tests pass at this
+checkpoint. N03 has a **bounded conditional model**, not a feasible manufactured
+assembly. Launch feasibility remains an explicit N06 decision gate; N04/N05
+may test the supported retrieval slice without crediting a successful launch.

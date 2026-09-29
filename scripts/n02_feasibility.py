@@ -30,6 +30,8 @@ class Design:
     launch_speed_m_s:float=15.
     launcher_mass_kg:float=.55
     projectile_mass_kg:float=.45
+    dry_spool_spin_inertia_kg_m2:float=0.
+    additional_output_inertia_kg_m2:float=0.
 
 
 def inventory(d,caliper_mass):
@@ -55,7 +57,7 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
     force=total*(9.81+acceleration)/(lines*math.cos(math.radians(angle_deg)))
     disc_inertia=.5*(masses['discs']/2)*(d.disc_m/2)**2
     # Winding spool approximated as a core-radius shell; full physical design is N03.
-    empty=d.dry_spool_kg*d.core_m**2
+    empty=d.dry_spool_spin_inertia_kg_m2 or d.dry_spool_kg*d.core_m**2
     samples=[]
     for deployed in (0.,4.,8.,12.,16.):
         storage=drum(d.core_m,d.flange_m,d.width_m,.005,1.1,20.-deployed,d.rope_density_kg_m,empty)
@@ -63,7 +65,7 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
         # The traction candidate still pays line from the same rotating store.
         # Refer that store through v=R_store*omega_store; zero tail preload
         # does NOT imply zero storage acceleration work.
-        j=storage['inertia_kg_m2']+disc_inertia if d.architecture=='winding_drum' else .00018+disc_inertia+storage['inertia_kg_m2']*(radius/storage['radius_m'])**2
+        j=(storage['inertia_kg_m2']+disc_inertia if d.architecture=='winding_drum' else .00018+disc_inertia+storage['inertia_kg_m2']*(radius/storage['radius_m'])**2)+d.additional_output_inertia_kg_m2
         tail=0. if d.architecture=='winding_drum' else d.tail_retrieve_N
         torque=max(0.,force-tail)*radius;hold=force*radius
         kt=60/(2*math.pi*140);current=torque/(d.gear_ratio*.85*kt)

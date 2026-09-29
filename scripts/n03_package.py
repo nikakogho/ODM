@@ -1,5 +1,5 @@
 """Editable provisional package and mass ownership; no manufactured-fit claim."""
-import argparse,hashlib,json,math
+import argparse,hashlib,json,math,copy
 from pathlib import Path
 import numpy as np
 from scripts import mass_properties as mp
@@ -46,6 +46,8 @@ def reference():
             retrieve=dict(disconnect='engaged',brake='released or service stopping',store='same drum, finite capacity'),
             hold=dict(disconnect='may open only after verified transfer',brake='applied downstream of disconnect')),
         drum=dict(core_radius_m=core,width_m=width,flange_radius_m=flange,rope_diameter_m=.005,
+            barrel_wall_m=wall,flange_thickness_m=plate,material_density_kg_m3=aluminum,
+            disc_diameter_m=.2032,disc_thickness_m=.0039624,disc_density_kg_m3=7850.,
             hardware_mass_kg=drum_mass,hardware_spin_inertia_kg_m2=drum_J,
             disc_mass_kg=disc_mass,disc_spin_inertia_kg_m2=.5*disc_mass*(.2032/2)**2,
             shaft_axis=[0,1,0],hardware_inertia_excludes='hub/shaft/disconnect pending explicit allocation'),
@@ -59,9 +61,51 @@ def reference():
             'All prices unquoted; no cheapness claim','Harness proxy is not a fitted harness'])
 
 
+def derived(doc):
+    """Rebuild geometry-owned mass/inertia; dimensions cannot leave stale results."""
+    doc=copy.deepcopy(doc);d=doc['drum']
+    for k in ('core_radius_m','width_m','flange_radius_m','rope_diameter_m','barrel_wall_m',
+              'flange_thickness_m','material_density_kg_m3','disc_diameter_m','disc_thickness_m','disc_density_kg_m3'):
+        mp.positive_mass(d[k])
+    core=d['core_radius_m'];outer=core+d['barrel_wall_m'];flange=d['flange_radius_m'];width=d['width_m']
+    if outer>=flange:raise ValueError('Barrel must fit within flange')
+    barrel=math.pi*(outer**2-core**2)*width*d['material_density_kg_m3']
+    plates=2*math.pi*(flange**2-core**2)*d['flange_thickness_m']*d['material_density_kg_m3']
+    d['hardware_mass_kg']=barrel+plates
+    d['hardware_spin_inertia_kg_m2']=.5*barrel*(outer**2+core**2)+.5*plates*(flange**2+core**2)
+    d['disc_mass_kg']=math.pi*(d['disc_diameter_m']/2)**2*d['disc_thickness_m']*d['disc_density_kg_m3']
+    d['disc_spin_inertia_kg_m2']=.5*d['disc_mass_kg']*(d['disc_diameter_m']/2)**2
+    for row in doc['components']:
+        if row['group']=='drum':
+            row['mass_kg']=d['hardware_mass_kg'];row['dimensions_m']=[2*flange,width+2*d['flange_thickness_m'],2*flange]
+        if row['group']=='disc':
+            row['mass_kg']=d['disc_mass_kg'];row['dimensions_m']=[d['disc_diameter_m'],d['disc_thickness_m'],d['disc_diameter_m']]
+    return doc
+
+
+def inertia_bounds(doc):
+    """Worst corner radius of occupied boxes; not a measured inertia interval."""
+    rows=[]
+    for side in ('left','right'):
+        for group in ('motor','gear','limiter','interfaces'):
+            r=next(c for c in doc['components'] if c['name'].startswith(side+'_') and c['group']==group)
+            dx,_,dz=r['dimensions_m']
+            rows.append(dict(component=r['name'],shaft_axis_local=[0,1,0],
+                spin_inertia_interval_kg_m2=[0.,r['mass_kg']*((dx/2)**2+(dz/2)**2)],
+                spins_during_launch=group=='interfaces',
+                basis='All allocated mass at the farthest box corner; zero is a bound, not a simulation value'))
+    return rows
+
+
 def audit(doc):
     if doc['schema']!='n03-package-v1':raise ValueError('Known package schema')
     rows=doc['components']
+    recalculated=derived(doc)
+    for a,b in zip(rows,recalculated['components']):
+        if a['group'] in ('drum','disc') and (a['mass_kg']!=b['mass_kg'] or a['dimensions_m']!=b['dimensions_m']):
+            raise ValueError('Stale geometry-derived component; call derived after edits')
+    for key in ('hardware_mass_kg','hardware_spin_inertia_kg_m2','disc_mass_kg','disc_spin_inertia_kg_m2'):
+        if doc['drum'][key]!=recalculated['drum'][key]:raise ValueError('Stale derived inertia')
     if not rows or len({r['name'] for r in rows})!=len(rows):raise ValueError('Unique components')
     allowed={'equipment','variable_rope','projectile','person_harness'}
     parts=[];owners={};bounds=[]
@@ -94,20 +138,26 @@ def rescreen(doc):
     spec=brakes.parse((ROOT/'simulation/configs/pfs47-catalogue-screen.json').read_bytes())[0]
     components=doc['components'];mass=lambda group:next(r['mass_kg'] for r in components if r['group']==group)
     rows=[]
+    upper=next(r['spin_inertia_interval_kg_m2'][1] for r in inertia_bounds(doc) if r['spins_during_launch'])
     for speed in (13.,15.,20.):
-        d=Design(core_m=.04,width_m=.12,calipers_per_drive=2,dry_spool_kg=mass('drum'),
-            launcher_mass_kg=mass('launcher'),projectile_mass_kg=mass('projectile'),launch_speed_m_s=speed)
-        row=assess(d,spec,angle_deg=30.)
-        if abs(row['equipment_mass_kg']-audit(doc)['total_installed_kg'])>1e-10:raise ValueError('Package/screen mass mismatch')
-        rows.append(row)
+        for extra in (0.,upper):
+            geometry=doc['drum']
+            d=Design(core_m=geometry['core_radius_m'],width_m=geometry['width_m'],flange_m=geometry['flange_radius_m'],
+                disc_m=geometry['disc_diameter_m'],calipers_per_drive=2,dry_spool_kg=mass('drum'),
+                dry_spool_spin_inertia_kg_m2=geometry['hardware_spin_inertia_kg_m2'],additional_output_inertia_kg_m2=extra,
+                launcher_mass_kg=mass('launcher'),projectile_mass_kg=mass('projectile'),launch_speed_m_s=speed)
+            row=assess(d,spec,angle_deg=30.)
+            if abs(row['equipment_mass_kg']-audit(doc)['total_installed_kg'])>1e-10:raise ValueError('Package/screen mass mismatch')
+            row['interface_inertia_bound']='upper' if extra else 'optimistic_zero'
+            rows.append(row)
     return rows
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--config',type=Path);a=p.parse_args()
     if a.output.exists():p.error('Fresh output required')
-    doc=json.loads(a.config.read_text()) if a.config else reference();r=audit(doc)
+    doc=derived(json.loads(a.config.read_text()) if a.config else reference());r=audit(doc)
     a.output.mkdir(parents=True)
-    for name,obj in [('package',doc),('audit',r),('rescreen',rescreen(doc))]:
+    for name,obj in [('package',doc),('audit',r),('rescreen',rescreen(doc)),('inertia-bounds',inertia_bounds(doc))]:
         (a.output/f'{name}.json').write_text(json.dumps(obj,indent=2,allow_nan=False),encoding='utf-8')
     print(r)

@@ -50,8 +50,13 @@ a distinct 13 m/s candidate passes necessary bounds except mass. Physical launch
 force history, exact mechanical interfaces, level winding and pricing remain
 unqualified and must not be manufactured from assumptions.
 
-The conditional package is available to N04; final N03 acceptance remains open
-until its complete physical interface/inertia requirements are bounded. This
-is computer work, not a request for the user to perform a physical test.
+The V4 correction closes the computable inertia-bounding gap but finds another
+launch failure: exact drum inertia plus the conservative output-interface bound
+needs 617.099 J at 13 m/s, exceeding the assumed 500 J. The optimistic zero-
+interface case needs 441.667 J. V3's 421 J screen is superseded. Geometry edits
+now rederive shell/flange/disc properties and stale derived inputs are rejected.
+The conditional model can enter N04/N05 supported retrieval; it cannot receive
+launch or manufactured-package acceptance. The N06 launch design gate is open.
+Thirty-six focused tests pass at this bounded-package checkpoint.
 
 N04–N18 remain open; N19–N22 retain their external-evidence dependencies.
