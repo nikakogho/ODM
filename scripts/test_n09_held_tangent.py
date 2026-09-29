@@ -1,0 +1,46 @@
+import unittest
+from dataclasses import replace
+import numpy as np
+from scripts import n09_held_tangent as tangent,n09_supported_stress as stress,physical_increment_jacobian as jac
+
+
+class Tests(unittest.TestCase):
+    def test_axial_tangent_finite_difference_including_clip(self):
+        edge=np.array([.3,.5,-.2]);dv=np.array([.1,-.2,.4]);length=np.linalg.norm(edge)
+        for speed in (dv,-100*edge):
+            k,c=tangent.load_tangent(edge,speed,300.,50.,10.,clip='tension')
+            def load(x,v):
+                ell=np.linalg.norm(x);n=x/ell
+                return max(0.,50.+300.*(ell-length)+10.*(n@v))*n
+            h=1e-6;K=np.column_stack([(load(edge+np.eye(3)[i]*h,speed)-load(edge-np.eye(3)[i]*h,speed))/(2*h) for i in range(3)])
+            C=np.column_stack([(load(edge,speed+np.eye(3)[i]*h)-load(edge,speed-np.eye(3)[i]*h))/(2*h) for i in range(3)])
+            np.testing.assert_allclose(k,K,atol=1e-7,rtol=1e-8);np.testing.assert_allclose(c,C,atol=1e-7,rtol=1e-8)
+
+    def test_held_mass_is_constant_on_allowed_coordinates(self):
+        _,m,env,s,fixed,_,_=stress.fixture('sway',4);mm=m.mechanical
+        system=stress.a.d.ports.Sticking(mm,np.array(s.drive.q),np.array(s.drive.v),clutch=True,brake=True,fixed=fixed)
+        mass=system.mass(system.q);z=system.q+np.random.default_rng(2).normal(0,.001,system.size)
+        np.testing.assert_allclose(mass,system.mass(z),atol=1e-13,rtol=1e-13)
+
+    def test_full_mechanical_blocks_match_owned_rhs(self):
+        for kind in ('stop','sway'):
+            _,m,env,s,fixed,_,_=stress.fixture(kind,4)
+            origin,rhs,finish=stress.a.d.interval(m,s.drive,environment=env,fixed=fixed,isolated=True,_event_probe=True)
+            active,K,C=tangent.mechanical_blocks(m,env,s.drive,fixed);n=len(active)
+            # Use the established physical-coordinate scale, not smaller
+            # perturbations that amplify cancellation in the large nodal forces.
+            J=jac.evaluate(lambda t,z:rhs(origin+z),0.,np.zeros_like(origin),origin,1e-6)
+            # Absolute derivative error grows with the high-frequency stiffness;
+            # compare both entrywise and norm, without a trajectory claim.
+            np.testing.assert_allclose(K,J[n:2*n,:n],atol=.02,rtol=1e-5)
+            np.testing.assert_allclose(C,J[n:2*n,n:2*n],atol=.02,rtol=1e-5)
+            self.assertLess(np.linalg.norm(K-J[n:2*n,:n])/np.linalg.norm(K),1e-7)
+
+    def test_rejects_free_material_rotation_and_air(self):
+        _,m,env,s,fixed,_,_=stress.fixture('stop',2)
+        self.assertFalse(tangent.applicable(m,env,replace(s.drive,mode='free'),fixed))
+        self.assertFalse(tangent.applicable(m,env,s.drive,tuple(i for i in fixed if i!=3)))
+        self.assertFalse(tangent.applicable(m,replace(env,dissipation=replace(env.dissipation,air_density=1.225)),s.drive,fixed))
+
+
+if __name__=='__main__':unittest.main()

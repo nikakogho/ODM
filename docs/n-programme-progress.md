@@ -156,3 +156,13 @@ qualification. A 0.5 s, 8-element full-mass disturbance gives a preliminary
 2.442 kN receiver peak and ongoing body oscillation; its refinement remains
 active. Local guide integration, remaining transitions and the distributed
 mission are still open. See the working report for retained failures and limits.
+
+N09.3 separates output sampling from solver restarts and adds an explicit BDF
+comparison without changing physical parameters. The 0.5 s held-drum disturbance
+completes at 8 and 16 elements and passes their decision-output comparison.
+The 32-element and tighter-time cases remain incomplete under runtime budgets;
+they are not passes. A 1 s, 8-element loaded-sway case completes, with refinement
+still running. Twenty-eight focused tests pass. An analytical held-case tangent
+is locally tested but its failed performance trial remains experimental.
+The independent vertical reference and remaining loaded/transition cases are
+active; N09–N18 are not complete and no human-only blocker has been established.

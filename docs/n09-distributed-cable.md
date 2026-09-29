@@ -187,3 +187,82 @@ Next internal work: sustained loaded sway/stop and true pickup/reversal/capacity
 with common-state restarts; local guide integration and route-based bending/
 torsion/self-contact checks; then distributed mission verification. N09 remains
 open, and no numerical or unknown-material issue here is a human-only blocker.
+
+## N09.3 — loaded assembly numerical investigation (active)
+
+The first 16-element stop/disturbance run (`n09-assembly-stop16-v2`) reached
+only 0.18 s of 0.5 s before its 600 s review budget. Its conservation check
+passes, but it is incomplete. The high cost occurs while every saved element
+is stretched (minimum stretch 1.00647 initially, 1.00899 at 0.09 s), not during
+a demonstrated slack/re-tension sequence.
+
+Observation was separated from integration boundaries: `n05_stiff_interval`
+can emit dense physical states at requested times without restarting the
+solver. No sample is extrapolated past a terminal event. The default solver,
+interval settings and old callers remain unchanged. The isolated N09 stress
+case can use 50 ms integration intervals while retaining its 10 ms output
+clock; this does not change a sampled active controller because this fixture
+has none. Thirteen initial tests pass, including identical sampled/unsampled
+solutions and a terminal-event sampling check. An 8-element 0.5 s run completes
+in 111.10 s. The 16-element run still hits the per-interval budget at 0.10 s;
+fewer restarts alone are not the solution.
+
+An independent null-space projection at the saved 0.10 s loaded state differs
+from the optimized constrained RHS by at most 4.53e-13. Jacobian relative norm
+differences are 1.13e-15 for the alternative projection and 4.21e-9 for changing
+the derivative scale from 1e-6 to 1e-8. These are single-state diagnostics, not
+trajectory qualification. Reproduce with:
+
+```
+python -m scripts.n09_loaded_jacobian_diagnostic work/n09-assembly-stop16-v2/summary.json --index 10
+```
+
+A bounded **BDF versus Radau** comparison now uses the exact same physical RHS,
+events, independent heat quadrature and acceptance gates. No physical damping,
+support, stiffness or load was altered. BDF completes the 16-element, 0.5 s case
+in 134.91 s: peak receiver 2441.536 N, peak strap 1024.855 N each, peak person
+speed 0.535044 m/s. Maximum energy error is 2.69e-7 J against 9.62e-4 J.
+This successful integration is not yet a mesh/time qualification. A 19-test
+source-frozen focused regression passes; 32-element and tighter-time runs are
+being evaluated. Historical Radau failures remain retained.
+
+`n09_assembly_compare` enforces complete same-physics/source cases, a full
+common output clock, body/hook motion, material length/rate, current, receiver
+and strap force histories/peaks, events and sampled energy. It rejects stale,
+incomplete and mismatched inputs. It deliberately makes no internal cable-field
+or free-suspension qualification claim.
+
+### Retained follow-up outcomes
+
+The same-source 8/16 BDF comparison passes: maximum receiver force-history
+difference 0.001122 N, hook velocity difference 8.26e-6 m/s, person velocity
+difference 5.33e-9 m/s (`work/n09-assembly-space8-16-v4`). These are decision
+outputs, not the historical internal cable-node gate.
+
+The 32-element BDF run reaches only 0.30 s before its interval budget. The
+16-element tighter BDF attempts stop at 0 s (50 ms intervals, both derivative
+scales) and 0.02 s (10 ms intervals). The tighter 8-element case reaches 0.10 s.
+All are incomplete and excluded from a full-duration comparison. The smaller
+derivative scale also fails to complete the 16-element Radau case (0.25 s).
+An overlap diagnostic up to that point gives a Radau/BDF receiver difference
+of 2.50e-5 N, but is not credited as a completed cross-solver gate.
+
+A profiled 8-element, tight-BDF initial 50 ms interval uses 38,953 RHS calls,
+143 Jacobians and 1,539 steps. Of 47.16 profiled seconds, 30.50 are in the ODE
+solve and 16.55 in independent heat quadrature. This is operation attribution,
+not an unprofiled runtime benchmark. No heat budget was weakened.
+
+The guarded held-drum analytical mechanical tangent passes four local tests,
+including constant constrained mass and comparison with the existing RHS.
+Its explicitly labelled process-local trial nevertheless stops at 0.10 s of
+0.20 s at tighter tolerance. It is **not promoted into the main runtime**.
+The most recent focused checkpoint is 28 passing tests, no skips, 57.00 s;
+it does not cover the subsequently edited independent-reference prototype.
+
+The 8-element loaded-sway case completes 1 s in 400.84 s, with 2.92e-9 J energy
+error, peak receiver 1628.155 N and peak person speed 0.00017953 m/s. Its initial
+10 mm cable curvature is a disturbance about the supported loaded equilibrium;
+the carrier/person attitude/transverse guides are still present. Refinement,
+brake-release cases and the independent straight-case reference are active.
+No complete loaded-case qualification, full-N09 seal or free-body stability
+claim follows from these results.

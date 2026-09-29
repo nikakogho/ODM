@@ -10,8 +10,12 @@ from scipy.integrate import solve_ivp
 from scripts import n04_model as a,physical_increment_jacobian as jac,passive_rate_quadrature as quadrature
 
 
-def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None):
-    if not 0<duration<=.05 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
+def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau'):
+    if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
+    if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
+    sample_times=np.asarray(sample_times,dtype=float)
+    if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
+    if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
     caps=(clutch_capacity,brake_capacity);known=() if state.modes is None else tuple(i for i,k in enumerate(state.modes) if k==0)
     if command is not None and not callable(command):raise ValueError('Pure explicit controller callback required')
     selected=a.h.select(m,state.drive,caps,known_zero=known,environment=env,fixed=fixed)
@@ -62,9 +66,9 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
         value=(origin+change)[2*n+1]-circuit.dump_voltage
         return value if initial_dump else -value
     dump_event.terminal=True;dump_event.direction=-1;events.append(dump_event);names.append('dump_switch')
-    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method='Radau',rtol=tolerance,atol=tolerance*.01,
+    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,
         max_step=min(maximum_step,duration),dense_output=True,events=events,
-        jac=lambda t,y:jac.evaluate(rhs,t,y,origin))
+        jac=lambda t,y:jac.evaluate(rhs,t,y,origin,jacobian_step))
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
     heat_indices=np.r_[np.arange(2*n+3,2*n+10),np.arange(len(origin)-3,len(origin))]
@@ -88,8 +92,15 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
             for key,value in diagnostics(sample).items():
                 if not np.isfinite(value):raise ValueError('Finite diagnostic required')
                 peaks[key]=max(peaks.get(key,0.),abs(float(value)))
+    # Observation only: no extra solver boundaries, extrapolation past a root,
+    # or mode changes. End samples use the independently audited heat ledger;
+    # interior samples use Radau's dense physical state, not linear replay.
+    for t in sample_times:
+        if t<=elapsed:
+            sample=end if t==elapsed else replace(state,drive=finish(origin+solution.sol(float(t)),float(t),check=False),modes=selected)
+            on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
-        nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,
+        nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
         heat_quadrature_correction_J=correction,energy_error_J=after-before,selected_modes=selected,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)

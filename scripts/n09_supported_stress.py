@@ -39,8 +39,9 @@ def initial_energy_scale(m,env,s):
     return max(1.,elastic+env.potential(q)+a.w.kinetic(mm,q,np.array(s.drive.v)))
 
 
-def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,viscosity=20.,budget=600.):
+def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,viscosity=20.,budget=600.,interval=.01,jacobian_step=1e-6,method='Radau'):
     if not 0<duration<=2. or not 0<budget<=1800.:raise ValueError('Bounded assembly investigation')
+    if not .01<=interval<=.05 or abs(interval/.01-round(interval/.01))>1e-10:raise ValueError('Interval must be 10 to 50 ms in 10 ms increments')
     source=sources();start=time.perf_counter();c,m,env,s,fixed,info,caps=fixture(kind,cells,ea,viscosity);mm=m.mechanical
     base=a.energy(m,env,s);zero_gravity=replace(mm,gravity=(0.,0.,0.));q0=np.array(s.drive.q)
     elastic0=a.w.potential(zero_gravity,q0);gravity0=a.w.potential(mm,q0)-elastic0
@@ -55,19 +56,26 @@ def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,vis
         for i,spring in enumerate(env.springs[:-1]):
             f,_,_=spring.evaluate(mm,q,v);row[f'strap_{i}_force_N']=float(np.linalg.norm(f[mm.size-8:mm.size-5]))
         return row
-    def frame():
-        return dict(time_s=s.drive.time,q=s.drive.q,v=s.drive.v,circuit=s.drive.circuit,modes=s.modes,
-            environment_heat_J=s.drive.environment_heat,brake_heat_J=s.drive.brake_heat,clutch_heat_J=s.drive.clutch_heat,
-            energy_error_J=float(a.energy(m,env,s)-base),outputs=diagnostics(s.drive))
-    frames.append(frame())
+    def frame(state):
+        return dict(time_s=state.drive.time,q=state.drive.q,v=state.drive.v,circuit=state.drive.circuit,modes=state.modes,
+            environment_heat_J=state.drive.environment_heat,brake_heat_J=state.drive.brake_heat,clutch_heat_J=state.drive.clutch_heat,
+            energy_error_J=float(a.energy(m,env,state)-base),outputs=diagnostics(state.drive))
+    def record(state):
+        row=frame(state)
+        if frames and abs(frames[-1]['time_s']-row['time_s'])<1e-12:frames[-1]=row
+        else:frames.append(row)
+    record(s)
     try:
         while s.drive.time<duration-1e-11:
             if time.perf_counter()-start>budget:raise RuntimeError('N09 assembly case review budget exceeded')
-            # Fixed common 10 ms output clock, independent of solver retries.
-            target=min(duration,(np.floor((s.drive.time+1e-10)/.01)+1)*.01)
+            # Output clock stays at 10 ms even with longer integration intervals.
+            # This isolated disturbance has no sampled active controller.
+            target=min(duration,(np.floor((s.drive.time+1e-10)/interval)+1)*interval)
             previous=s.drive.time
+            times=np.arange(np.floor((previous+1e-10)/.01)+1,np.floor((target+1e-10)/.01)+1)*.01
+            times=np.minimum(times,target)-previous
             s,row=stiff.advance(m,env,s,float(target-previous),fixed=fixed,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=True,
-                tolerance=tolerance,maximum_step=min(maximum_step,target-previous),diagnostics=diagnostics)
+                tolerance=tolerance,maximum_step=min(maximum_step,target-previous),diagnostics=diagnostics,sample_times=times,on_sample=record,jacobian_step=jacobian_step,method=method)
             intervals.append(row);worst=max(worst,abs(a.energy(m,env,s)-base),row['accepted_midpoint_diagnostic_peaks']['energy_error_J'])
             qq=np.array(s.drive.q);gravity=a.w.potential(mm,qq)-a.w.potential(zero_gravity,qq)
             physical_scale=max(physical_scale,abs(gravity-gravity0));gate=1e-6+1e-5*physical_scale
@@ -79,9 +87,9 @@ def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,vis
             if s.drive.time<=previous+1e-12:
                 dt=min(m.electrical.transfer.dt,duration-s.drive.time)
                 s=a.h.step(m,s,dt,environment=env,fixed=fixed,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=True)
-            frames.append(frame())
+            record(s)
     except Exception as error:failure=repr(error)
-    return dict(kind=kind,cells=cells,ea_N=ea,viscosity_N_s=viscosity,duration_s=duration,tolerance=tolerance,maximum_step_s=maximum_step,
+    return dict(kind=kind,cells=cells,ea_N=ea,viscosity_N_s=viscosity,duration_s=duration,tolerance=tolerance,maximum_step_s=maximum_step,interval_s=interval,jacobian_step=jacobian_step,method=method,
         completed=failure is None,failure=failure,conservation_pass=worst<=gate,energy_error_J=worst,energy_gate_J=gate,
         person_descent_m=float(initial_s.drive.q[mm.size-7]-s.drive.q[mm.size-7]),peaks=peak,events=events,
         accepted_end_s=s.drive.time,frames=frames,intervals=intervals,wall_s=time.perf_counter()-start,
@@ -91,9 +99,11 @@ def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,vis
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--kind',choices=('stop','sway','brake_release'),required=True);p.add_argument('--cells',type=int,default=8)
+    p.add_argument('--interval',type=float,default=.01)
+    p.add_argument('--jacobian-step',type=float,default=1e-6);p.add_argument('--method',choices=('Radau','BDF'),default='Radau')
     p.add_argument('--duration',type=float,default=.5);p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--maximum-step',type=float,default=.001);p.add_argument('--ea',type=float,default=250000.);p.add_argument('--viscosity',type=float,default=20.);p.add_argument('--budget',type=float,default=600.);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh output required')
-    r=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,ea=args.ea,viscosity=args.viscosity,budget=args.budget)
+    r=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,ea=args.ea,viscosity=args.viscosity,budget=args.budget,interval=args.interval,jacobian_step=args.jacobian_step,method=args.method)
     args.output.mkdir(parents=True);(args.output/'summary.json').write_text(json.dumps(artifact_json.normalize(r),separators=(',',':'),allow_nan=False),encoding='utf-8')
     print({k:v for k,v in r.items() if k not in ('frames','intervals','input','model','environment','initial_state','final_state','sources')},flush=True)
     raise SystemExit(0 if r['completed'] and r['conservation_pass'] and r['sources_unchanged'] else 1)

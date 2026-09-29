@@ -1,0 +1,55 @@
+"""Exact mechanical tangent for the explicitly held, fixed-attitude fixture.
+
+Not applicable to paying cable, free body rotations, contact or sampled control.
+The physical RHS remains owned by variational_electrical; this supplies only
+the q/v blocks of its solver Jacobian in a guarded constant-mass regime.
+"""
+import numpy as np
+from experiments import variational_winding as w,variational_ports as ports,variational_environment as e
+
+
+def applicable(m,env,state,fixed):
+    mm=m.mechanical
+    rotations={3,4,5,*range(mm.size-5,mm.size-2)}
+    return (state.mode=='both' and mm.person_mass>0 and mm.lower_mass==0
+        and rotations.issubset(fixed) and type(env) is e.Environment
+        and env.dissipation.air_density==0 and vars(env.bending)==vars(e.bending.Parameters())
+        and vars(env.self_contact)==vars(e.self_contact.Parameters()))
+
+
+def load_tangent(edge,dv,elastic_slope,elastic_load,damping,active=True,clip=None):
+    """Derivative of (elastic load + damping * axial speed) times direction."""
+    length=np.linalg.norm(edge)
+    if length<1e-12:raise ValueError('Regular nonzero axial element required')
+    n=edge/length;P=np.eye(3)-np.outer(n,n)
+    load=elastic_load+damping*(n@dv)
+    if not active or (clip=='tension' and load<=0) or (clip=='compression' and load>=0):return np.zeros((3,3)),np.zeros((3,3))
+    return np.outer(n,elastic_slope*n+damping/length*(P@dv))+load/length*P,damping*np.outer(n,n)
+
+
+def mechanical_blocks(m,env,state,fixed):
+    if not applicable(m,env,state,fixed):raise ValueError('Held tangent scope is not satisfied')
+    mm=m.mechanical;q=np.asarray(state.q);v=np.asarray(state.v)
+    system=ports.Sticking(mm,q,v,clutch=True,brake=True,fixed=fixed);active=system.active
+    M=w.mass(mm,q)[np.ix_(active,active)];K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
+    _,_,_,points,maps=w.kinematics(mm,q);h=q[6]/mm.cells;eta=env.dissipation.strain_viscosity
+    def add(B,k,c):
+        nonlocal K,C
+        K-=B.T@k@B;C-=B.T@c@B
+    for i in range(mm.cells):
+        edge=points[i+1]-points[i];B=maps[i+1]-maps[i];length=np.linalg.norm(edge)
+        k,c=load_tangent(edge,B@v,mm.ea/h,mm.ea*(length/h-1),eta/h,active=length>h,clip='tension')
+        add(B,k,c)
+    for spring in env.springs:
+        pa,ja=e.point(mm,q,spring.a);pb,jb=e.point(mm,q,spring.b);B=jb-ja;edge=pb-pa
+        if spring.rest==0 and spring.mode=='both':k=spring.stiffness*np.eye(3);c=spring.damping*np.eye(3)
+        else:
+            extension=np.linalg.norm(edge)-spring.rest
+            on=spring.mode=='both' or (extension>0 if spring.mode=='tension' else extension<0)
+            k,c=load_tangent(edge,B@v,spring.stiffness,spring.stiffness*extension,spring.damping,active=on,clip=spring.mode)
+        add(B,k,c)
+    gear=m.electrical.gear
+    # The output rotor is held; motor phase and damping remain physical.
+    K[-2,-2]-=gear.mesh_stiffness/gear.ratio**2
+    C[-2,-2]-=gear.mesh_damping/gear.ratio**2+gear.circuit.viscous
+    return active,np.linalg.solve(M,K[np.ix_(active,active)]),np.linalg.solve(M,C[np.ix_(active,active)])
