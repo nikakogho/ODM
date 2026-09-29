@@ -1,14 +1,15 @@
 from dataclasses import replace
 import unittest
 import numpy as np
-from scripts.test_n09_free_pose_cable_tangent import Tests as Fixture
+from scripts import test_n09_free_pose_cable_tangent as fixture
 from scripts import n09_free_pose_structured as structured,n09_free_pose_cable_tangent as cable
 
 
 class Tests(unittest.TestCase):
     def test_decomposition_is_same_acceleration_for_free_rotations_and_shafts(self):
         for mode in ('both','brake'):
-            m,e,s=Fixture().fixture();q=np.array(s.q);v=np.array(s.v)
+            m,e,s=fixture.Tests().fixture();q=np.array(s.q);v=np.array(s.v)
+            q[m.mechanical.size-5:m.mechanical.size-2]=[.08,-.02,.05]
             if mode=='brake':v[-1]=.02
             s=replace(s,mode=mode,q=tuple(q),v=tuple(v));d=structured.Derivative(m,e,s,(),(120.,145.))
             I,M=d.inertia(q,v);F=cable.blocks(m,e,q,v)[0];acc=np.linalg.solve(M,I+d.force(q,v,s.circuit[0])+F[d.active])
@@ -16,7 +17,8 @@ class Tests(unittest.TestCase):
             np.testing.assert_allclose(acc,actual,atol=2e-6,rtol=2e-8)
 
     def test_omitted_inertia_columns_are_zero_on_held_material_subspace(self):
-        m,e,s=Fixture().fixture();d=structured.Derivative(m,e,s,(),(120.,145.));q=np.array(s.q);v=np.array(s.v);I,M=d.inertia(q,v)
+        m,e,s=fixture.Tests().fixture();q=np.array(s.q);q[m.mechanical.size-5:m.mechanical.size-2]=[-.03,.07,.04];s=replace(s,q=tuple(q))
+        d=structured.Derivative(m,e,s,(),(120.,145.));v=np.array(s.v);I,M=d.inertia(q,v)
         for index in d.active:
             delta=np.zeros_like(q);delta[index]=1e-5
             if index not in d.position_dependencies:
@@ -28,7 +30,7 @@ class Tests(unittest.TestCase):
                 np.testing.assert_allclose(ip,im,atol=2e-8,rtol=1e-10)
 
     def test_scope_guards(self):
-        m,e,s=Fixture().fixture()
+        m,e,s=fixture.Tests().fixture()
         for changed in (replace(s,mode='free'),replace(s,isolated=False)):
             with self.assertRaises(ValueError):structured.Derivative(m,e,changed,(),(120.,145.))
 
