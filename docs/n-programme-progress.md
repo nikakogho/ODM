@@ -94,4 +94,20 @@ seal in `work/n05-seal-v1` passes; 36 interval and seven additional focused test
 pass. Actual-state replay geometry and displayed values were browser-checked.
 The earlier failures above remain in the repository. See the report for scope.
 
-N06–N18 remain open; N19–N22 retain their external-evidence dependencies.
+## N06 — same-store launch/payout/capture, reduced checkpoint complete
+
+[Report](n06-launch-capture.md). Seven scenario outcomes and a finer nominal run
+pass, alongside 61 focused physics/runtime tests and four geometry tests. Both
+fresh-process continuations reproduce final state exactly. The finite-stroke
+launch, recoil, drag, payout, keeper, receiver failure and end buffer share N04's
+physical state; no cable-store swap or energy reset. The final 5 ms brake command
+clock is independent of solver retries. Nominal final excess material is 2.204 m;
+the replay explicitly says its slack curve is unresolved. The 500 J actuation
+profile is conditional, not a verified 1.5 kg launcher. Peak tension is about
+3.82 kN; real component ratings and detailed cable fidelity remain open.
+
+`work/n06-seal-v2` passes; the source-frozen campaign took 206.16 s. Earlier
+diagnostic failures and the immediate-engagement overload fix are retained.
+The final seven-case actual-state replay is `work/n06-replay-v3/replay.html`.
+
+N07–N18 remain open; N19–N22 retain their external-evidence dependencies.

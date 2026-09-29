@@ -10,7 +10,7 @@ from scipy.integrate import solve_ivp
 from scripts import n04_model as a,physical_increment_jacobian as jac,passive_rate_quadrature as quadrature
 
 
-def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None):
+def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None):
     if not 0<duration<=.05 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     caps=(clutch_capacity,brake_capacity);known=() if state.modes is None else tuple(i for i,k in enumerate(state.modes) if k==0)
     if command is not None and not callable(command):raise ValueError('Pure explicit controller callback required')
@@ -35,6 +35,12 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)))
     events=[];names=[]
+    # Optional lifecycle roots use the same dense physical state, not replay
+    # interpolation. The caller owns the event transition and its energy.
+    for name,callback,direction in state_events:
+        if not isinstance(name,str) or not callable(callback) or direction not in (-1,0,1):raise ValueError('Explicit lifecycle event contract')
+        def event(t,change,callback=callback):return float(callback(finish(origin+change,t,check=False)))
+        event.terminal=True;event.direction=direction;events.append(event);names.append(name)
     for i,kind in enumerate(('clutch','brake')):
         if selected[i]==0:
             def event(t,change,kind=kind,i=i):
@@ -64,6 +70,7 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
     heat_indices=np.r_[np.arange(2*n+3,2*n+10),np.arange(len(origin)-3,len(origin))]
     ledger=np.zeros(len(heat_indices))
     for left,right in zip(solution.t[:-1],solution.t[1:]):
+        if right==left:continue  # Terminal event at the initial state: zero work.
         ledger+=quadrature.integrate(lambda t:rhs(t,solution.sol(t))[heat_indices],float(left),float(right),tuple(range(len(heat_indices))),atol=1e-11*(right-left)/max(elapsed,1e-30))
     correction=float(np.max(abs((origin[heat_indices]+ledger)-final[heat_indices])))
     if correction>10*tolerance:raise RuntimeError('Independent heat quadrature disagrees with stiff solver')
@@ -75,7 +82,14 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
     sampled += [finish(origin+solution.sol((left+right)/2),float((left+right)/2),check=False) for left,right in zip(solution.t[:-1],solution.t[1:])]
     current_peak=max(abs(s.circuit[0]) for s in sampled)
     person_speed_peak=max(abs(s.v[m.mechanical.size-7]) for s in sampled)
+    peaks={}
+    if diagnostics is not None:
+        for sample in sampled:
+            for key,value in diagnostics(sample).items():
+                if not np.isfinite(value):raise ValueError('Finite diagnostic required')
+                peaks[key]=max(peaks.get(key,0.),abs(float(value)))
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,
         heat_quadrature_correction_J=correction,energy_error_J=after-before,selected_modes=selected,
-        accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak)
+        accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
+        accepted_midpoint_diagnostic_peaks=peaks)

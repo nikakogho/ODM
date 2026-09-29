@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "checks": {
+    "campaign": true,
+    "refinement": true,
+    "continuation": true
+  },
+  "refinement": {
+    "passed": true,
+    "checks": {
+      "peak_endpoint_tension_N": {
+        "passed": true,
+        "maximum_difference": 0.8097707321353482,
+        "maximum_normalized_error": 0.03837163153496047
+      },
+      "peak_receiver_force_N": {
+        "passed": true,
+        "maximum_difference": 0.00018569819553704292,
+        "maximum_normalized_error": 2.7839631823635554e-05
+      },
+      "peak_hook_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 7.623463779538042e-05,
+        "maximum_normalized_error": 0.015246927559076084
+      },
+      "peak_paid_length_m": {
+        "passed": true,
+        "maximum_difference": 1.3203712807552392e-06,
+        "maximum_normalized_error": 0.0006601856403776196
+      },
+      "peak_stop_compression_m": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "events": {
+        "passed": true,
+        "maximum_difference": 7.815247560216676e-08,
+        "maximum_normalized_error": 0.0007815247560216676
+      },
+      "launch_exit-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 1.4820310090257749e-08,
+        "maximum_normalized_error": 7.4101550451288745e-06
+      },
+      "launch_exit-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 8.891508542774318e-07,
+        "maximum_normalized_error": 0.00017783017085548636
+      },
+      "launch_exit-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 7.316217566732311e-19,
+        "maximum_normalized_error": 3.658108783366155e-18
+      },
+      "receiver_plane-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 1.319027655100058e-06,
+        "maximum_normalized_error": 0.000659513827550029
+      },
+      "receiver_plane-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 2.1482887042623133e-06,
+        "maximum_normalized_error": 0.00042965774085246267
+      },
+      "receiver_plane-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 3.8710545910436807e-20,
+        "maximum_normalized_error": 1.9355272955218403e-19
+      },
+      "keeper-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 1.3190781693595e-06,
+        "maximum_normalized_error": 0.00065953908467975
+      },
+      "keeper-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 5.082258009991847e-07,
+        "maximum_normalized_error": 0.00010164516019983694
+      },
+      "keeper-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 1.8113185671655754e-19,
+        "maximum_normalized_error": 9.056592835827877e-19
+      },
+      "final-restart.json_position": {
+        "passed": true,
+        "maximum_difference": 1.3203712807552392e-06,
+        "maximum_normalized_error": 0.0006601856403776196
+      },
+      "final-restart.json_velocity": {
+        "passed": true,
+        "maximum_difference": 7.976611621653513e-14,
+        "maximum_normalized_error": 1.5953223243307025e-11
+      },
+      "final-restart.json_current": {
+        "passed": true,
+        "maximum_difference": 3.4458709722996387e-18,
+        "maximum_normalized_error": 1.7229354861498194e-17
+      }
+    },
+    "scope": "N-output-v1 event-boundary states and accepted-step/midpoint peaks. No claim of mesh-converged cable shape or all continuous-time extrema."
+  },
+  "continuation": {
+    "work\\n06-resume-entry-v1": {
+      "passed": true,
+      "checks": {
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "topology": {
+          "passed": true
+        }
+      }
+    },
+    "work\\n06-resume-keeper-v1": {
+      "passed": true,
+      "checks": {
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "topology": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "tests": 60,
+  "scope": "Reduced same-store launch/payout/receiver numerical checkpoint; not selected launcher, resolved slack or hardware acceptance"
+}
