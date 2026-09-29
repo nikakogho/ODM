@@ -1,0 +1,93 @@
+{
+  "audit_completed": true,
+  "cases": 576,
+  "necessary_condition_passes": 91,
+  "hardware_ready_count": 0,
+  "all_six_sampled_wear_friction_cases_pass": [
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 8.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 0.0,
+      "drum_radius_m": 0.055,
+      "carried_mass_kg": 36.737415048208774,
+      "minimum_nominal_brake_ratio": 1.3783112357401885
+    },
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 8.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 0.0,
+      "drum_radius_m": 0.07,
+      "carried_mass_kg": 36.737415048208774,
+      "minimum_nominal_brake_ratio": 1.0829588280815765
+    },
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 8.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 1.0,
+      "drum_radius_m": 0.055,
+      "carried_mass_kg": 36.737415048208774,
+      "minimum_nominal_brake_ratio": 1.2508078836828165
+    },
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 10.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 0.0,
+      "drum_radius_m": 0.055,
+      "carried_mass_kg": 37.8722110128262,
+      "minimum_nominal_brake_ratio": 1.805593568938662
+    },
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 10.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 0.0,
+      "drum_radius_m": 0.07,
+      "carried_mass_kg": 37.8722110128262,
+      "minimum_nominal_brake_ratio": 1.4186806613089484
+    },
+    {
+      "candidate": "PLF80-90",
+      "calipers_per_disc": 2,
+      "disc_diameter_in": 10.0,
+      "residual_other_kit_kg": 8.0,
+      "upward_acceleration_m_s2": 1.0,
+      "drum_radius_m": 0.055,
+      "carried_mass_kg": 37.8722110128262,
+      "minimum_nominal_brake_ratio": 1.638563636566908
+    }
+  ],
+  "rejections": {
+    "carried_mass": 408,
+    "motor_current": 0,
+    "gearbox_duty": 0,
+    "limiter_setting_exists": 60,
+    "nominal_brake_demand": 156
+  },
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_combined_caliper_capacity.py": "9b47f657a8b7e057372774abcc0ac34b26d21fb45f37a0ec5dae38af23510209",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\combined_caliper_capacity.py": "3e625623392f6811c909297b301b4ccc88e7368a37c2e3cc8533b636c10edb0e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\disc_caliper_screen.py": "dae843d5abdb7d69967e265971ae46c6f1fc6e0b34fd2c5fe904fe77f793aa88",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\market_capacity_screen.py": "0280788267f66550311a9e84473d632054914475c58c2bf89970c3c8da10f535",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\configs\\pfs47-catalogue-screen.json": "05470aa43cd195f91882c39f02fd9932be8b22ea1bfcedd042a95ddd566abbb9"
+  },
+  "assumptions": {
+    "person_kg": 120.0,
+    "supported_lines": 1,
+    "installed_drives": 2,
+    "disc_density_kg_m3": 7850.0,
+    "disc_thickness_in": 0.156,
+    "disc_model": "Unperforated solid disc; hubs and release system belong in explicitly assumed residual kit.",
+    "demand_multiplier": 1.25,
+    "demand_multiplier_status": "Assumed screening margin, not a certified safety factor."
+  },
+  "scope": "Static/constant-acceleration force screen using existing gearbox/current/limiter bounds plus catalogue caliper wear and assumed friction. Not a final BOM, speed/heat/shock/contact/capture simulation or physical qualification."
+}

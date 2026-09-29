@@ -24,4 +24,18 @@ undeclared 16 m vertical ascent. Free-suspended and wall-supported cases differ.
 N01 evidence is recorded under `work/n01-contract-v1` and `work/n01-tests-v1`.
 No physical trajectory is newly qualified by a contract audit.
 
-N02–N18 remain open; N19–N22 retain their external-evidence dependencies.
+N01 completed at `d9c4b47`: eight focused contract checks pass; this is not
+physical qualification. The C04 command's missing `--spec` was found and fixed
+during N02; the corrected command reproduces the original 576-case screen.
+
+## N02 — conditional architecture decision
+
+[Full report](n02-whole-device-screen.md). The latest 864-case screen has zero
+all-target survivors and 38 passing all stated bounds except the provisional
+40 kg goal. The 648-case stress envelope retains failures. Direct winding is
+the conditional N03 reference because it avoids the traction-tail changeover;
+its current 43.137 kg allocation explicitly misses that target. The physical
+load requirement and motor remain unchanged. Thirty-seven focused tests pass.
+The early omitted-storage-inertia result is retained as superseded, not a pass.
+
+N03–N18 remain open; N19–N22 retain their external-evidence dependencies.
