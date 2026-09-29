@@ -169,3 +169,46 @@ Next architecture decision: compare a finite-guide realization of this candidate
 against the compact multi-layer carriage using the same mission, inventory,
 mass/cost and failure requirements. No additional architecture family or
 indefinite solver benchmark campaign is required for that comparison.
+
+## Finite-guide geometry and direct-exit simplification
+
+The point-redirect candidate cannot simply be replaced by the existing wheel
+on an axial rail. An exact circular centreline fillet of that path requires
+16.30 mm and 13.53 mm of non-axial centre motion and approximately 116.95 degrees
+of axis change over the screened inventory. Three tests cover 100 rigidly
+transformed tangent constructions and 50 independent static-work comparisons.
+The worst work residual in the 321-state screen is 1.77e-8 N m. Receipt:
+`work/n09-finite-redirect-screen-v1`. This is an exact geometry/work result for
+the declared taut reduction, not a dynamic sheave/contact qualification.
+
+The complication comes from forcing the moving guide to feed a **nearby fixed
+outlet**. That location is not a fixed project requirement. Removing that
+redirect and letting the cable leave directly upward, along the spool axis,
+allows a finite guide with a fixed spin axis on a straight axial rail. The
+helix tangent, wrap angle and guide-centre offset then stay constant. No
+shaped rail or swivel is required for the supported axial use case.
+
+Select this direct-exit **single-layer integration candidate**, not a purchase
+or final mass/cost-qualified assembly. The original compact multi-layer option
+remains a parked comparator, not a second active solver implementation.
+`work/n09-direct-exit-screen-v1` sweeps 0.6–16 m free spans with three tests:
+
+- 159.22 mm internal incoming-plus-wrap centreline length is accounted for.
+- Wound inventory is 3.841–19.241 m, within capacity and the assumed reserve.
+- Guide carriage travel is 296.22 mm; non-axial travel is roundoff only.
+- At the 1,630 N static screen tension, guide resultant is 2,282.89 N and
+  carriage axial load is 1,598.65 N. That load cannot disappear from the drive.
+- Total ideal shaft demand, including carriage work, is 72.752 N m.
+- Material payout radius is 45.508 mm; effective **vertical travel** radius
+  is 44.633 mm. Those two radii have different meanings and must not be swapped.
+- At 17 m/s material speed, carriage speed is 0.327 m/s. This combined screen
+  is not a measured or coincident mission operating point.
+
+Next implement the phased carriage's actual mass/inertia/work and the stored
+single-layer helix in the shared runtime, then its packaging and same-store
+launch/retrieval. The external free cable must remain three-dimensional and
+able to lose contact; the geometry screen does not impose permanent engagement.
+Off-axis/free-body cases still require retention/escape tests. The 400 mm barrel,
+rail, shafts, traverse drive, guards and mounts need relocated/inventoried parts,
+clearance, structural and price checks. The old 46.25 kg package does **not**
+include those changes, and the provisional 40 kg equipment goal remains unmet.

@@ -115,6 +115,28 @@ capacity is not forced to hold, and the explicit stability guard is unchanged.
 The V3 full trajectory and comparisons must validate actual continuation.
 This repair does not qualify capacity-release roots or the ideal spool inlet.
 
+The V3 baseline subsequently completes 6.2 s in 552.18 s wall time, with
+50.38598 mm person rise, peak motor-current magnitude 51.1947 A and maximum
+accounted energy discrepancy 3.73e-9 J. Actual preload passes at 1 s, the brake
+zero-slip root occurs at 5.020001591878707 s, and isolation occurs at 5.6 s.
+Peak isolated person speed in the short hold is 7.55e-5 m/s. All 621 uniform
+samples are present and sources stay unchanged. Its time/mesh comparisons
+are still running; this baseline alone is not a numerical qualification seal.
+
+The complete-state checkpoint preserves model/environment, supports, controller
+memory, current, all heat and projection work. Twelve focused checkpoint,
+comparison, event, observer and finite-geometry tests pass without skips at
+unchanged sources (`work/n09-retrieval-support-checks-v1`). A 100 ms isolated
+continuation agrees exactly in q/v/current/heat/time with a 40 ms prefix plus
+60 ms fresh-process suffix (`work/n09-routed-hold-restart-v1`). This does not
+test restart across every phase. A long ideal-inlet hold is deliberately not
+run before settling the physical spool route; it earns no long-hold credit.
+
+The [actual saved-state plot](../work/n09-routed-retrieval-figure-v2/motion.png)
+shows rise, motor current and resultant loads. It labels the ideal inlet,
+external supports and pending numerical comparisons. No synthetic motion is
+added. The first figure's footer overlap is retained in V1; V2 is inspected.
+
 Make the finite launcher's loaded geometry agree with the routed cable and
 actual material inventory. The current N06 straight uniform initialization is
 not valid for a locally refined bent route. Adapt that initializer explicitly,

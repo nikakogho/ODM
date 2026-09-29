@@ -296,3 +296,18 @@ sources. A constraint-decoupling diagnostic rejects a suspected torque-leak
 cause. Continue with Radau into actual motion, not another BDF micro-benchmark.
 The source-frozen 50 mm retrieve/stop/hold campaign and its time/mesh comparisons
 are active; no useful-motion or physical-route pass is claimed yet.
+
+The first full routed baseline hits an unresolved explicit post-root hop at
+brake zero-slip; its incomplete receipt is retained. A same-time projection/
+capacity reselection fixes that join without loosening the stability gate.
+The fresh V3 baseline completes the 50.386 mm lift, stop, unloading, isolation
+and short hold. Refinement comparisons remain active, not passed. Twelve
+focused support tests and a complete-state fresh-process hold restart pass.
+
+The finite-guide layout screen exposes a swivel/shaped-path requirement in
+the nearby-fixed-outlet candidate. Removing that optional outlet permits a
+direct axial exit with a fixed-axis finite guide on a straight phased rail.
+Three geometry/inventory/work tests pass over the 0.6–16 m free-span envelope.
+This is the next single-layer integration candidate; it is not yet integrated,
+mass/cost-qualified, or physically validated. See `n09-spooling-layout.md`.
+N09 and N10–N18 remain open. No external-only blocker is claimed.
