@@ -15,6 +15,20 @@ class Tests(unittest.TestCase):
         self.assertEqual([k['heat_error_limit'] for k in seen],[1e-7,1e-7])
         self.assertEqual(row['calls'],18);self.assertEqual(len(row['numerical_attempts']),2)
         self.assertFalse(row['numerical_attempts'][0]['accepted']);self.assertTrue(row['numerical_attempts'][1]['accepted'])
+        self.assertIs(seen[0]['_budget'],seen[1]['_budget'])
+
+    def test_cheap_calls_separate_but_bounded_and_wall_always_checked(self):
+        b=s.EvaluationBudget(mechanics_limit=2,total_limit=6)
+        for kind in ('rates','ledger','rates','mechanics','mechanics','ledger'):b.consume(kind,'test',0.)
+        self.assertEqual(b.counts,dict(mechanics=2,rates=2,ledger=2))
+        with self.assertRaisesRegex(RuntimeError,'budget exceeded'):b.consume('rates','test',0.)
+        b=s.EvaluationBudget(mechanics_limit=1,total_limit=100)
+        b.consume('mechanics','test',0.)
+        with self.assertRaises(RuntimeError):b.consume('mechanics','test',0.)
+        for kind in ('rates','ledger','mechanics'):
+            with patch.object(s.time,'perf_counter',side_effect=[0.,121.]):
+                b=s.EvaluationBudget()
+                with self.assertRaises(RuntimeError):b.consume(kind,'test',0.)
 
     def test_does_not_retry_unrelated_failure(self):
         with patch.object(s,'_advance',side_effect=ValueError('negative passive rate')) as call:

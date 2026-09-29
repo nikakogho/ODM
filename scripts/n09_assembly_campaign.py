@@ -9,6 +9,12 @@ CASES={
     'sway16':dict(kind='sway',cells=16,duration=1.),
     'release8':dict(kind='brake_release',cells=8,duration=.5),
     'release16':dict(kind='brake_release',cells=16,duration=.5),
+    'sway8-held':dict(kind='sway',cells=8,duration=1.,mechanical_jacobian='held'),
+    'sway16-held':dict(kind='sway',cells=16,duration=1.,mechanical_jacobian='held'),
+    'sway32-held':dict(kind='sway',cells=32,duration=1.,mechanical_jacobian='held'),
+    'sway16-held-time':dict(kind='sway',cells=16,duration=1.,mechanical_jacobian='held',tolerance=1e-9,maximum_step=.00025),
+    'release8-radau':dict(kind='brake_release',cells=8,duration=.5,method='Radau',interval=.01),
+    'release16-radau':dict(kind='brake_release',cells=16,duration=.5,method='Radau',interval=.01),
 }
 
 
@@ -16,7 +22,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cases',nargs='+',choices=tuple(CASES),required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     if args.output.exists() or len(set(args.cases))!=len(args.cases):raise ValueError('Fresh output and unique cases required')
     args.output.mkdir(parents=True);rows=[];start=time.perf_counter();source=stress.sources()
-    manifest=dict(cases={name:dict(CASES[name],method='BDF',interval=.05,budget=600.) for name in args.cases},
+    manifest=dict(cases={name:dict(method='BDF',interval=.05,budget=600.) | CASES[name] for name in args.cases},
         sources=source,driver_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (args.output/'manifest.json').write_text(json.dumps(manifest,indent=2,allow_nan=False))
     for name in args.cases:

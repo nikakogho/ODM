@@ -89,12 +89,14 @@ def run(cells,duration=.5,tolerance=1e-10,maximum_step=.0005):
         z=solution.sol(t);q=q0.copy();v=v0.copy();q[indices]=x0+z[:n];v[indices]=u0+z[n:2*n]
         return replace(state,drive=replace(state.drive,q=tuple(q),v=tuple(v),time=float(t),environment_heat=float(z[-1])))
     base=stress.a.energy(m,env,state);gate=1e-6+1e-5*stress.initial_energy_scale(m,env,state)
-    def outputs(s):
-        q=np.array(s.drive.q);v=np.array(s.drive.v);values=[]
-        for spring in env.springs:
+    def outputs(s,vectors=False):
+        q=np.array(s.drive.q);v=np.array(s.drive.v);values=[];vector_values={}
+        for i,spring in enumerate(env.springs):
             f,_,_=spring.evaluate(mm,q,v);index=7+3*(cells-1) if spring.b.body=='hook' else mm.size-8
             values.append(float(np.linalg.norm(f[index:index+3])))
-        return dict(receiver_force_N=values[-1],strap_0_force_N=values[0],strap_1_force_N=values[1],person_speed_m_s=abs(v[-7]))
+            key='receiver_force_vector_N' if i==len(env.springs)-1 else f'strap_{i}_force_vector_N'
+            vector_values[key]=f[index:index+3].tolist()
+        return dict(receiver_force_N=values[-1],strap_0_force_N=values[0],strap_1_force_N=values[1],person_speed_m_s=abs(v[-7]),**(vector_values if vectors else {}))
     peaks={};worst=0.
     audit=np.unique(np.r_[solution.t,(solution.t[:-1]+solution.t[1:])/2])
     for t in audit:
@@ -104,7 +106,7 @@ def run(cells,duration=.5,tolerance=1e-10,maximum_step=.0005):
     for t in np.arange(int(round(duration/.01))+1)*.01:
         if t>duration+1e-12:continue
         s=full(min(t,duration));frames.append(dict(time_s=s.drive.time,q=s.drive.q,v=s.drive.v,circuit=s.drive.circuit,modes=s.modes,
-            energy_error_J=stress.a.energy(m,env,s)-base,outputs=outputs(s)))
+            energy_error_J=stress.a.energy(m,env,s)-base,outputs=outputs(s,vectors=True)))
     end=full(duration)
     return dict(kind='stop',cells=cells,ea_N=mm.ea,viscosity_N_s=eta,duration_s=duration,tolerance=tolerance,maximum_step_s=maximum_step,
         completed=True,conservation_pass=worst<=gate,energy_error_J=worst,energy_gate_J=gate,accepted_end_s=duration,

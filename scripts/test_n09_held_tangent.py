@@ -42,5 +42,15 @@ class Tests(unittest.TestCase):
         self.assertFalse(tangent.applicable(m,env,s.drive,tuple(i for i in fixed if i!=3)))
         self.assertFalse(tangent.applicable(m,replace(env,dissipation=replace(env.dissipation,air_density=1.225)),s.drive,fixed))
 
+    def test_prepared_cache_checks_constant_coordinates_and_current_column(self):
+        _,m,env,s,fixed,_,_=stress.fixture('stop',4);p=tangent.Prepared(m,env,s.drive,fixed)
+        actual=tangent.mechanical_blocks(m,env,s.drive,fixed,p);fresh=tangent.mechanical_blocks(m,env,s.drive,fixed)
+        np.testing.assert_array_equal(actual[1],fresh[1]);np.testing.assert_array_equal(actual[2],fresh[2])
+        q=np.array(s.drive.q);q[6]+=.001
+        with self.assertRaises(ValueError):tangent.mechanical_blocks(m,env,replace(s.drive,q=tuple(q)),fixed,p)
+        origin,rhs,_=stress.a.d.interval(m,s.drive,environment=env,fixed=fixed,isolated=True,_event_probe=True);n=len(actual[0]);delta=np.zeros_like(origin);delta[2*n]=1e-4
+        measured=(rhs(origin+delta)-rhs(origin-delta))/(2e-4)
+        np.testing.assert_allclose(p.current_column,measured[n:2*n],atol=1e-7,rtol=1e-8)
+
 
 if __name__=='__main__':unittest.main()

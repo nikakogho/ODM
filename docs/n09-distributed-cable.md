@@ -351,3 +351,67 @@ and derivative optimizations are diagnostic candidates, not promoted results.
 [Saved loaded outcomes](../work/n09-loaded-figure-v5/loaded-outcomes.png) were
 visually checked. The graphic explicitly distinguishes the two starting
 conditions and does not present them as a controlled A/B experiment.
+
+## N09.5 — guarded port/Jacobian runtime integration (active)
+
+The V6 16-element release run gets past the former heat rejection with the
+fixed-gate retry policy, but reaches only 0.33 s in 634.12 s. It remains
+incomplete. Separately, the explicitly labelled held-Jacobian diagnostic
+completes the full 1 s, 16-element sway case in 536.01 s with 2.68e-9 J energy
+error. That process-local override is retained as a diagnostic, not a release.
+
+The next integration makes the same mechanical derivative available as an
+explicit `held` option in the owned interval adapter. It applies only when
+both shaft ports and body attitudes are held, the environment is the supported
+point-spring environment, and air/bending/self-contact are absent. Unsupported
+states fall back to finite differences. The constant constrained mass and
+motor-current column are checked; the low-cost rate-only path supplies the
+remaining derivative blocks. The physical motion RHS is unchanged.
+
+Point-spring forces now have a sparse compiled form for upper/person/hook/world
+attachments, with the original formulas retained and used for lower-body
+attachments. Rotation, torque, tension/compression clipping and heat are
+unchanged. The first dense-map prototype gave only 1.13x operation speedup;
+the sparse form gives 7.08x for the same three-port state, with maximum
+force/heat/potential difference 2.85e-14. Neither is a full-mission speedup
+claim. Immutable mechanical parameters are cached; the independently tested
+air-drag kernel is now joined with the viscosity kernel, with mixed-port parity
+tests. New helper files are included in source-bound restart manifests.
+
+The stress fixture now normalizes JSON scalar types and correctly describes
+its free cable nodes in metadata. A zero-interval failure no longer reports
+an assessed conservation pass. The current source-frozen focused regression
+passes **45 tests**, no skips, 76.98 s (`work/n09-fast-assembly-regression-v7`).
+Full source-matched sway/release and refinement runs are active. No whole-N09
+or hardware qualification is asserted from local kernel tests.
+
+The V7 full 16-element sway run completes in 204.65 s, but the 8/16 comparison
+**fails**: hook-velocity difference 0.005597825 m/s exceeds the unchanged
+0.005 m/s gate. Receiver magnitude history differs by 0.632 N and the other
+compared outputs pass. That is not a complete spatial pass. The V7 tighter
+16-element run exhausts 100,001 function calls in only 16.46 wall seconds;
+the 16-element release reaches 0.38 s before the same cap during quadrature.
+Both incomplete receipts remain retained.
+
+V8 separates full mechanics, cheap rate derivatives and passive-ledger calls.
+All attempts of one interval now share 100,000 full-mechanics evaluations,
+2,000,000 total evaluations and the existing 120 s wall limit. Previously every
+cheap derivative counted against the expensive-call cap, and each heat retry
+received a fresh count. These are computational review guards, not physical
+or numerical acceptance thresholds. Shared budget identity, separate counts,
+total exhaustion and wall exhaustion for every cost class are tested.
+
+New stress frames include receiver and both strap **force vectors**; the
+comparison rejects missing/nonfinite vectors and compares their Euclidean
+differences against 2 N + 0.5% of the larger magnitude. A direction reversal
+cannot pass merely because force magnitudes match. Historical magnitude-only
+receipts retain exactly their old narrower meaning. New independent-reference
+output supports the same vector schema without changing its dynamics.
+
+The source-frozen V8 regression passes **52 tests**, no skips, 40.72 s
+(`work/n09-fast-assembly-regression-v8`). The fresh 16-element sway baseline
+completes in 150.20 s and passes conservation. Its counters include 52,719
+full-mechanics, 691,380 rate and 85,296 ledger evaluations. That remains a
+baseline pending the 32-element and tighter-time comparisons. Source-matched
+release and slack-pickup refinements are also active; no missing result is
+treated as a pass.

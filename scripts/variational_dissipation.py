@@ -54,8 +54,11 @@ def evaluate_reference(m,q,v,p,quadrature=4):
 
 def evaluate(m,q,v,p,quadrature=4):
     if quadrature not in (2,4,8,16):raise ValueError('Explicit quadrature order required')
-    if p.air_density==0 and p.strain_viscosity>0:
+    force=np.zeros(m.size);air_heat=0.;strain_heat=0.
+    if p.air_density:
+        from scripts.n09_air_kernel import evaluate as air
+        force,air_heat=air(m,q,v,p,quadrature)
+    if p.strain_viscosity>0:
         from scripts.n09_viscosity_kernel import evaluate as fast
-        force,heat=fast(m,q,v,p.strain_viscosity)
-        return force,0.,float(heat)
-    return evaluate_reference(m,q,v,p,quadrature)
+        extra,strain_heat=fast(m,q,v,p.strain_viscosity);force+=extra
+    return force,float(air_heat),float(strain_heat)

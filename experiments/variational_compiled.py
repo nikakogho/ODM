@@ -1,5 +1,6 @@
 """Opt-in compilation of the same variational reference formulas."""
 from collections import namedtuple
+from functools import lru_cache
 import numpy as np
 from numba import njit
 from numba.extending import register_jitable
@@ -10,6 +11,7 @@ from scripts.sparse_winding_mass import mass as sparse_mass
 Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size',))
 
 
+@lru_cache(maxsize=128)
 def parameters(model):
     return Parameters(*(int(getattr(model,k)) if k in ('cells','size') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 

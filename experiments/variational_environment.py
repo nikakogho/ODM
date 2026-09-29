@@ -87,9 +87,8 @@ class Environment:
         if not isinstance(self.self_contact,self_contact.Parameters):raise ValueError('Explicit self-contact parameters')
 
     def evaluate(self,q,v):
-        force=np.zeros(self.mechanical.size);heat=0.;potential=0.
-        for spring in self.springs:
-            f,h,u=spring.evaluate(self.mechanical,q,v);force+=f;heat+=h;potential+=u
+        from scripts.n09_spring_kernel import evaluate as spring_ports
+        force,heat,potential=spring_ports(self.mechanical,q,v,self.springs)
         extra,air,strain=dissipation.evaluate(self.mechanical,q,v,self.dissipation);force+=extra;heat+=air+strain
         extra,stored=bending.evaluate(self.mechanical,q,self.bending);force+=extra;potential+=stored
         extra,stored,_=self_contact.evaluate(self.mechanical,q,self.self_contact);force+=extra;potential+=stored

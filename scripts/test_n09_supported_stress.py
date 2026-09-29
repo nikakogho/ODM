@@ -1,10 +1,15 @@
 import unittest
-from dataclasses import replace
+from dataclasses import replace,asdict
 import numpy as np
 from scripts import n09_supported_stress as stress
 
 
 class Tests(unittest.TestCase):
+    def test_initial_state_has_strict_json_restart_types(self):
+        _,m,env,s,fixed,_,_=stress.fixture('stop',2)
+        restored=stress.a.restart.restore(s,stress.artifact_json.normalize(asdict(s)))
+        self.assertEqual(restored,s)
+
     def test_no_hidden_cable_node_guides_and_actual_receiver(self):
         _,m,env,s,fixed,_,caps=stress.fixture('stop',4)
         self.assertTrue(all(not 7<=i<7+3*m.mechanical.cells for i in fixed))

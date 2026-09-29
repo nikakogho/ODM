@@ -19,6 +19,7 @@ def sources():
     paths.append(ROOT/'scripts/n09_constraint_solve.py')
     paths.append(ROOT/'scripts/n09_viscosity_kernel.py')
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
+    paths.extend(ROOT/'scripts'/name for name in ('n09_spring_kernel.py','n09_air_kernel.py','n09_held_tangent.py'))
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 

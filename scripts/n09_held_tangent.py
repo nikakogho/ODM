@@ -27,11 +27,24 @@ def load_tangent(edge,dv,elastic_slope,elastic_load,damping,active=True,clip=Non
     return np.outer(n,elastic_slope*n+damping/length*(P@dv))+load/length*P,damping*np.outer(n,n)
 
 
-def mechanical_blocks(m,env,state,fixed):
+class Prepared:
+    def __init__(self,m,env,state,fixed):
+        if not applicable(m,env,state,fixed):raise ValueError('Held tangent scope is not satisfied')
+        self.m=m;self.env=env;self.fixed=fixed;mm=m.mechanical
+        self.system=ports.Sticking(mm,np.asarray(state.q),np.asarray(state.v),clutch=True,brake=True,fixed=fixed)
+        self.held=tuple(sorted((*fixed,6,mm.size-1)));self.values=np.asarray(state.q)[list(self.held)].copy()
+        active=self.system.active;M=w.mass(mm,np.asarray(state.q))[np.ix_(active,active)];self.inverse=np.linalg.inv(M)
+        f=np.zeros(mm.size);f[-2]=m.electrical.gear.circuit.kt;self.current_column=self.inverse@f[active]
+
+    def check(self,m,env,state,fixed):
+        if m!=self.m or env!=self.env or fixed!=self.fixed or not np.array_equal(np.asarray(state.q)[list(self.held)],self.values):raise ValueError('Prepared held-mass contract changed')
+
+
+def mechanical_blocks(m,env,state,fixed,prepared=None):
     if not applicable(m,env,state,fixed):raise ValueError('Held tangent scope is not satisfied')
     mm=m.mechanical;q=np.asarray(state.q);v=np.asarray(state.v)
-    system=ports.Sticking(mm,q,v,clutch=True,brake=True,fixed=fixed);active=system.active
-    M=w.mass(mm,q)[np.ix_(active,active)];K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
+    prepared=Prepared(m,env,state,fixed) if prepared is None else prepared;prepared.check(m,env,state,fixed)
+    active=prepared.system.active;K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
     _,_,_,points,maps=w.kinematics(mm,q);h=q[6]/mm.cells;eta=env.dissipation.strain_viscosity
     def add(B,k,c):
         nonlocal K,C
@@ -52,4 +65,4 @@ def mechanical_blocks(m,env,state,fixed):
     # The output rotor is held; motor phase and damping remain physical.
     K[-2,-2]-=gear.mesh_stiffness/gear.ratio**2
     C[-2,-2]-=gear.mesh_damping/gear.ratio**2+gear.circuit.viscous
-    return active,np.linalg.solve(M,K[np.ix_(active,active)]),np.linalg.solve(M,C[np.ix_(active,active)])
+    return active,prepared.inverse@K[np.ix_(active,active)],prepared.inverse@C[np.ix_(active,active)]

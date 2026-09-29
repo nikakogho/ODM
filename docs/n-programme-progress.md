@@ -176,3 +176,12 @@ global interval budget; state-rate evaluation avoids an unnecessary mass solve.
 Heat-inconsistency retries refine the same state against an unchanged requested
 limit. Twenty-four focused tests pass. Sway performance remains unqualified;
 all historical incomplete runs and heat failures are retained. N09 is still open.
+
+N09.5 integrates guarded held-case derivatives and exact compiled spring/air
+ports. Fifty-two source-frozen focused tests pass. The full 16-element sway
+run now completes, but the retained 8/16 comparison fails hook speed by
+0.000598 m/s beyond its 0.005 m/s gate. Cheap derivative/ledger calls now have
+separate bounded accounting with the original shared wall limit. New load
+comparisons require vectors, not only magnitudes. The finer sway, release and
+slack-transition comparisons remain active. This is a runtime/verification
+checkpoint, not completion of N09 and not a human-only blocker.
