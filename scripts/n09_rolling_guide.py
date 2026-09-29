@@ -1,8 +1,8 @@
 """One body-owned spinning grooved-guide port for the common runtime.
 
-Axisymmetric cylinder with a toroidal groove cutout, represented by a signed
-CSG penalty field. Smooth contact patches only: inflated corner/seam contacts
-reject. No no-slip constraint, ideal tension ratio, measured friction or
+Axisymmetric cylinder with an open toroidal groove cutout, represented by its
+exact meridional signed distance, including offset contact around corners.
+Nonunique normals still reject. No no-slip constraint, ideal tension ratio, measured friction or
 hardware-retention claim is inserted. Guide mass/transverse inertia belong to
 the carrier inventory; its one axial spin coordinate belongs to the mass model.
 """
@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 from experiments import variational_winding as w,variational_environment as e
 from scripts.variational_dissipation import quadrature_rule
+from scripts import n09_guide_profile as profile
 
 
 @dataclass(frozen=True)
@@ -32,25 +33,18 @@ class Guide:
             if key=='center':continue
             if type(value) not in (int,float) or not np.isfinite(value) or (value<0 if key in ('friction','bearing_viscous','bearing_coulomb') else value<=0):raise ValueError('Finite physical guide parameters')
         if not 0<self.groove_major_radius-self.groove_minor_radius<self.outer_radius<self.groove_major_radius or self.friction>2:raise ValueError('Open groove center must lie outside the rim with its bottom inside')
+        if self.half_width<=np.sqrt(self.groove_minor_radius**2-(self.groove_major_radius-self.outer_radius)**2):raise ValueError('Groove opening must fit within finite rim width')
 
 
 def surface(delta,axis,g,rope_radius):
     z=float(delta@axis);radial=delta-z*axis;rho=float(np.linalg.norm(radial))
-    if rho<1e-12:
-        if abs(z)>g.half_width+rope_radius:return g.half_width+rope_radius-abs(z),np.zeros(3),2
-        raise ValueError('Guide-axis intersection has undefined surface normal')
-    normal_r=radial/rho;offset=rho-g.groove_major_radius;distance=float(np.hypot(offset,z))
-    # Intersect finite cylinder with the complement of the toroidal cutout.
-    values=np.array([g.outer_radius-rho,distance-g.groove_minor_radius,g.half_width-abs(z)])
-    k=int(np.argmin(values));depth=float(values[k]+rope_radius)
+    signed,n,k=profile.closest(rho,z,g.outer_radius,g.groove_major_radius,g.groove_minor_radius,g.half_width)
+    depth=signed+rope_radius
     if depth<=0:return depth,np.zeros(3),k
-    ordered=np.sort(values)
-    if ordered[1]-ordered[0]<rope_radius:raise ValueError('Inflated nonsmooth guide seam requires resolved geometry')
-    if k==0:normal=normal_r
-    elif k==1:
-        if distance<1e-12:raise ValueError('Toroidal centerline has undefined normal')
-        normal=(-offset*normal_r-z*axis)/distance
-    else:normal=np.sign(z)*axis
+    if rho<1e-12:
+        if abs(n[0])>1e-12:raise ValueError('Guide-axis intersection has undefined radial normal')
+        normal=n[1]*axis
+    else:normal=n[0]*radial/rho+n[1]*axis
     return depth,normal,k
 
 

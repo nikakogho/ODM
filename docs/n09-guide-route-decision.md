@@ -139,3 +139,33 @@ Five comparison tests pass (`work/n09-rolling-compare-regression-v1`), including
 an equal-magnitude/wrong-direction force counterexample. The comparison
 reconstructs actual guide-force vectors from retained states under exact source
 identity. This is not a spatial pass, full routed motion or a hardware claim.
+
+### N09.7d — exact profile and completed temporal comparison
+
+The active guide now uses the exact nearest point on the meridional solid
+profile: the groove arc, rim faces, end caps and their corners. Cable radius
+offsets that distance rather than intersecting separately inflated fields.
+Outside corner contact has the diagonal normal and matching conservative
+gradient. Exactly-on-corner and deep-interior nonunique normals still reject.
+The current 5 mm rope is the tested geometry; simultaneous contact with both
+groove lips for a larger rope is not established. No keeper is modelled yet.
+
+The implementation agrees with an independently sampled 50,005-point contour
+at 200 seeded positions, with normal/gradient checks. Twenty-two focused tests
+pass at this source (`work/n09-rolling-qualification-v6/tests`). An earlier
+standalone geometry-candidate receipt is retained separately, not counted as
+another trajectory or integrated test suite.
+
+Both 16-local-element 5 ms disturbances now complete using independently
+audited 1 ms intervals. Temporal refinement from 1e-6 to 1e-7 passes: maximum
+guide force-vector difference 0.0003115 N, surface-speed difference
+1.3983e-8 m/s and angle difference 1.4240e-10 rad. Peak guide-load difference
+is 5.5490e-5 N. The two full runs take 160.04 and 215.26 s on this host.
+The 32-local-element case exhausts its first interval's runtime budget at a
+trial time of 0.160911 ms; no audited interval is accepted. Spatial qualification
+therefore remains open. These are still fixed-body/held-drum component cases,
+not material flowing around the guide or a successful full mission.
+
+The explicit next numerical hypothesis and unchanged acceptance conditions
+are in [the runtime review](n09-runtime-review.md). No physical parameter has
+been changed in response to the runtime failure.

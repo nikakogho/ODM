@@ -9,6 +9,7 @@ from scripts import n09_rolling_guide as reference
 from scripts.variational_dissipation import quadrature_rule
 
 Parameters=namedtuple('GuideParameters',reference.Guide.__dataclass_fields__)
+register_jitable(reference.profile.closest)
 register_jitable(reference.surface)
 
 

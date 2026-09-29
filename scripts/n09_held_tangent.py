@@ -1,6 +1,7 @@
 """Exact mechanical tangent for the explicitly held, fixed-attitude fixture.
 
-Not applicable to paying cable, free body rotations, contact or sampled control.
+Not applicable to paying cable or free body rotations. The explicitly owned
+rolling-guide port is supported using a local force-only numerical derivative.
 The physical RHS remains owned by variational_electrical; this supplies only
 the q/v blocks of its solver Jacobian in a guarded constant-mass regime.
 """

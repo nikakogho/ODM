@@ -88,8 +88,11 @@ class Tests(unittest.TestCase):
     def test_nonsmooth_seams_and_missing_rotor_reject(self):
         m,g,q,v=fixture()
         with self.assertRaises(ValueError):rolling.evaluate(replace(m,guide_axial_inertia=0.),q,v,g)
-        # Radial cylinder/end-cap corner is not a resolved cable-radius surface.
-        with self.assertRaisesRegex(ValueError,'seam'):rolling.surface(np.array([g.outer_radius,0,g.half_width]),np.array([0.,0.,1.]),g,.0025)
+        # Exact sharp boundary is ambiguous; the exterior offset corner is resolved.
+        with self.assertRaisesRegex(ValueError,'corner'):rolling.surface(np.array([g.outer_radius,0,g.half_width]),np.array([0.,0.,1.]),g,.0025)
+        delta=np.array([g.outer_radius,0,g.half_width])+np.array([.001,0,.001])/np.sqrt(2)
+        depth,normal,_=rolling.surface(delta,np.array([0.,0.,1.]),g,.0025)
+        self.assertAlmostEqual(depth,.0015,places=12);np.testing.assert_allclose(normal,np.array([1.,0.,1.])/np.sqrt(2),atol=1e-12)
         depth,_,_=rolling.surface(np.array([0.,0.,1.]),np.array([0.,0.,1.]),g,.0025)
         self.assertLess(depth,0.)
 
