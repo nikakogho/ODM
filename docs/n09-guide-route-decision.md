@@ -111,3 +111,31 @@ The [saved static comparison figure](../work/n09-guide-figure-v1/guide-equilibri
 shows the earlier spherical diagnostic, not this rolling guide. Its distinct
 scope is printed directly on the figure. The 8/16 and 16/32 coarse failures
 remain visible alongside the passing finer load comparisons.
+
+### N09.7c — bounded rolling transient and retained runtime failures
+
+The held-drum constant-mass derivative now includes the rolling contact and
+bearing port; cable/strap terms remain analytic, and only the inexpensive
+guide-force port is differentiated numerically. An exact small-constraint
+projection also admits fixed cable endpoints. Eighteen focused source-frozen
+tests pass, including comparison with full-RHS derivatives and independent
+dense constraint projection (`work/n09-routed-tangent-regression-v4`).
+
+Cold compilation is separately timed but included in total case time. The V2
+failure spent its interval budget compiling. Warm V3 and V4 still hit runtime
+limits; V4 reached 3.666 ms in trial integration but accepted no audited
+interval. These are failures, not successful short traces.
+
+V5 at tolerance 1e-6 completes the full 5 ms disturbance, with 4,359 accepted
+steps, peak guide load 2,356.07 N and maximum energy error 3.027e-9 J against
+4.2135e-4 J. Total wall time is 182.85 s including 49.86 s cold RHS setup.
+Its 1e-7 refinement completes numerical integration but exceeds the shared
+120 s budget during independent heat auditing. It is not qualified, and no
+comparison pass is credited. Both receipts are retained. Splitting subsequent
+runs into 1 ms numerical intervals will preserve the same physics, total
+horizon and output clock while allowing each interval to complete its audit.
+
+Five comparison tests pass (`work/n09-rolling-compare-regression-v1`), including
+an equal-magnitude/wrong-direction force counterexample. The comparison
+reconstructs actual guide-force vectors from retained states under exact source
+identity. This is not a spatial pass, full routed motion or a hardware claim.

@@ -107,7 +107,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if free_derivative is not None:return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time))
         if prepared is None:return jac.evaluate(rhs,t,z,origin,jacobian_step)
         result=jac.evaluate(lambda t,x:rhs(t,x,_rates_only=True),t,z,origin,jacobian_step)
-        drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared)
+        drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared,before_contact=lambda:count('rates',t))
         result[n:2*n,:n]=K;result[n:2*n,n:2*n]=C;result[n:2*n,2*n]=prepared.current_column
         return result
     events=[];names=[]

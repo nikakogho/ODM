@@ -61,10 +61,15 @@ def fixture(local_cells=16,free_cells=4,order=16):
     return c,m,env,state,fixed,report
 
 
-def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.0001,order=16):
+def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.0001,order=16,method='BDF',mechanical_jacobian='held'):
     if not 0<duration<=.1 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.001:raise ValueError('Bounded guide disturbance required')
     source=sources();began=time.perf_counter();c,m,env,state,fixed,report=fixture(local_cells,free_cells,order);mm=m.mechanical
     v=np.asarray(state.drive.v).copy();v[mm.guide_index]=10.;state=replace(state,drive=replace(state.drive,v=tuple(v)));initial=state
+    # Compile/evaluate the same physical RHS once without advancing state.
+    # Cold setup remains in total case wall time; the 120 s interval budget
+    # measures integration, not a first-call compiler invocation.
+    warm=time.perf_counter();origin,physical,_=a.d.interval(m,state.drive,environment=env,fixed=fixed,isolated=True,clutch_capacity=120.,brake_capacity=145.)
+    physical(origin);warm=time.perf_counter()-warm
     base=a.energy(m,env,state);gate=1e-6+1e-5*max(1.,a.w.kinetic(mm,np.array(state.drive.q),v)+a.w.potential(mm,np.array(state.drive.q))+env.potential(state.drive.q))
     rows=[];failure=None;peaks={};worst=0.;intervals=[]
     def diagnostics(drive):
@@ -78,14 +83,14 @@ def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.00
             if time.perf_counter()-began>600:raise RuntimeError('Guide dynamic case review budget')
             dt=min(.01,duration-state.drive.time)
             state,row=stiff.advance(m,env,state,dt,fixed=fixed,clutch_capacity=120.,brake_capacity=145.,isolated=True,tolerance=tolerance,
-                maximum_step=min(maximum_step,dt),diagnostics=diagnostics,sample_times=np.linspace(dt/10,dt,10),on_sample=save,method='Radau')
+                maximum_step=min(maximum_step,dt),diagnostics=diagnostics,sample_times=np.linspace(dt/10,dt,10),on_sample=save,method=method,mechanical_jacobian=mechanical_jacobian)
             intervals.append(row);worst=max(worst,row['accepted_midpoint_diagnostic_peaks']['energy_error_J'])
             for k,value in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),value)
             if row['event']:raise RuntimeError('Unqualified shaft transition in guide disturbance: '+row['event'])
     except Exception as error:failure=repr(error)
     return dict(completed=failure is None,passed=failure is None and worst<=gate,failure=failure,energy_error_J=worst,energy_gate_J=gate,
         accepted_end_s=state.drive.time,duration_s=duration,local_cells=local_cells,free_cells=free_cells,quadrature_order=order,
-        tolerance=tolerance,maximum_step_s=maximum_step,wall_s=time.perf_counter()-began,peaks=peaks,frames=rows,intervals=intervals,
+        tolerance=tolerance,maximum_step_s=maximum_step,method=method,mechanical_jacobian=mechanical_jacobian,cold_rhs_setup_wall_s=warm,wall_s=time.perf_counter()-began,peaks=peaks,frames=rows,intervals=intervals,
         input=c,model=asdict(m),environment=asdict(env),initial_state=asdict(initial),final_state=asdict(state),package=report,
         sources=source,sources_unchanged=source==sources(),scope='Fixed-body loaded-guide spin disturbance; not a routed retrieval or launch mission')
 

@@ -6,6 +6,18 @@ from scripts import n09_mesh_contract as mesh
 
 
 class Tests(unittest.TestCase):
+    def test_owned_rolling_guide_tangent_and_call_accounting(self):
+        from work.n09_route_development.rolling_probe import fixture
+        _,m,env,s,fixed,_=fixture(8);mm=m.mechanical;v=np.array(s.drive.v);v[mm.guide_index]=10.;s=replace(s,drive=replace(s.drive,v=tuple(v)))
+        self.assertTrue(tangent.applicable(m,env,s.drive,fixed))
+        origin,rhs,_=stress.a.d.interval(m,s.drive,environment=env,fixed=fixed,isolated=True,_event_probe=True)
+        calls=[];active,K,C=tangent.mechanical_blocks(m,env,s.drive,fixed,before_contact=lambda:calls.append(1));n=len(active)
+        J=jac.evaluate(lambda time,z:rhs(origin+z),0.,np.zeros_like(origin),origin,1e-7)
+        self.assertEqual(len(calls),4*n)
+        np.testing.assert_allclose(K,J[n:2*n,:n],rtol=2e-5,atol=.5)
+        np.testing.assert_allclose(C,J[n:2*n,n:2*n],rtol=2e-5,atol=.5)
+        self.assertLess(np.linalg.norm(K-J[n:2*n,:n])/np.linalg.norm(K),1e-6)
+
     def test_axial_tangent_finite_difference_including_clip(self):
         edge=np.array([.3,.5,-.2]);dv=np.array([.1,-.2,.4]);length=np.linalg.norm(edge)
         for speed in (dv,-100*edge):

@@ -6,15 +6,17 @@ the q/v blocks of its solver Jacobian in a guarded constant-mass regime.
 """
 import numpy as np
 from experiments import variational_winding as w,variational_ports as ports,variational_environment as e
+from scripts import n09_rolling_guide as rolling
 
 
 def applicable(m,env,state,fixed):
     mm=m.mechanical
+    base=env.base if type(env) is rolling.Environment else env
     rotations={3,4,5,*range(mm.size-5,mm.size-2)}
     return (state.mode=='both' and mm.person_mass>0 and mm.lower_mass==0
-        and rotations.issubset(fixed) and type(env) is e.Environment
-        and env.dissipation.air_density==0 and vars(env.bending)==vars(e.bending.Parameters())
-        and vars(env.self_contact)==vars(e.self_contact.Parameters()))
+        and rotations.issubset(fixed) and type(base) is e.Environment
+        and base.dissipation.air_density==0 and vars(base.bending)==vars(e.bending.Parameters())
+        and vars(base.self_contact)==vars(e.self_contact.Parameters()))
 
 
 def load_tangent(edge,dv,elastic_slope,elastic_load,damping,active=True,clip=None):
@@ -40,12 +42,13 @@ class Prepared:
         if m!=self.m or env!=self.env or fixed!=self.fixed or not np.array_equal(np.asarray(state.q)[list(self.held)],self.values):raise ValueError('Prepared held-mass contract changed')
 
 
-def mechanical_blocks(m,env,state,fixed,prepared=None):
+def mechanical_blocks(m,env,state,fixed,prepared=None,before_contact=None):
     if not applicable(m,env,state,fixed):raise ValueError('Held tangent scope is not satisfied')
     mm=m.mechanical;q=np.asarray(state.q);v=np.asarray(state.v)
     prepared=Prepared(m,env,state,fixed) if prepared is None else prepared;prepared.check(m,env,state,fixed)
     active=prepared.system.active;K=np.zeros((mm.size,mm.size));C=np.zeros_like(K)
-    _,_,_,points,maps=w.kinematics(mm,q);eta=env.dissipation.strain_viscosity
+    base=env.base if type(env) is rolling.Environment else env
+    _,_,_,points,maps=w.kinematics(mm,q);eta=base.dissipation.strain_viscosity
     def add(B,k,c):
         nonlocal K,C
         K-=B.T@k@B;C-=B.T@c@B
@@ -54,7 +57,7 @@ def mechanical_blocks(m,env,state,fixed,prepared=None):
         edge=points[i+1]-points[i];B=maps[i+1]-maps[i];length=np.linalg.norm(edge)
         k,c=load_tangent(edge,B@v,mm.ea/h,mm.ea*(length/h-1),eta/h,active=length>h,clip='tension')
         add(B,k,c)
-    for spring in env.springs:
+    for spring in base.springs:
         pa,ja=e.point(mm,q,spring.a);pb,jb=e.point(mm,q,spring.b);B=jb-ja;edge=pb-pa
         if spring.rest==0 and spring.mode=='both':k=spring.stiffness*np.eye(3);c=spring.damping*np.eye(3)
         else:
@@ -62,6 +65,17 @@ def mechanical_blocks(m,env,state,fixed,prepared=None):
             on=spring.mode=='both' or (extension>0 if spring.mode=='tension' else extension<0)
             k,c=load_tangent(edge,B@v,spring.stiffness,spring.stiffness*extension,spring.damping,active=on,clip=spring.mode)
         add(B,k,c)
+    if type(env) is rolling.Environment:
+        # Differentiate only the inexpensive local force port; the cable
+        # tangent and constant consistent-mass solve remain analytic/exact.
+        def port(qv,vv):
+            if before_contact is not None:before_contact()
+            return rolling.evaluate(mm,qv,vv,env.guide,env.order)[0]
+        for i in active:
+            h=1e-7*max(1.,abs(q[i]));dq=np.zeros(mm.size);dq[i]=h
+            K[:,i]+=(port(q+dq,v)-port(q-dq,v))/(2*h)
+            h=1e-7*max(1.,abs(v[i]));dv=np.zeros(mm.size);dv[i]=h
+            C[:,i]+=(port(q,v+dv)-port(q,v-dv))/(2*h)
     gear=m.electrical.gear
     # The output rotor is held; motor phase and damping remain physical.
     K[-2,-2]-=gear.mesh_stiffness/gear.ratio**2
