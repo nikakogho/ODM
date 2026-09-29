@@ -265,3 +265,12 @@ unused-scratch warning is resolved by deterministic scratch initialization;
 no physical law, solver coefficient or acceptance limit changes. Four focused
 checks pass and all three holds retain unchanged sources. This closes that
 initialization warning, not routed retrieval or physical spool geometry.
+
+N09 geometry review rejects the present fixed outlet as a complete spool route:
+the tangent sweep reaches 58.04 degrees fleet and a 39.45 N m zero-fleet torque
+discrepancy. A moving level-wind needs explicit carriage work/inertia and remains
+an integration candidate, not a solved mechanism. A same-mass four-bar frame
+candidate removes the static outer-route obstruction; seven checks pass.
+The review also discovers an inner-barrel/rope-radius mapping defect in N04,
+which must be corrected and rechecked before crediting new physical-layout runs.
+See `n09-spooling-layout.md`. None of these findings is a human-only blocker.

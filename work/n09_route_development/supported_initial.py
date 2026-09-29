@@ -18,10 +18,17 @@ a=rolling.a
 def sources():return {**rolling.sources(),__file__:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
-def fixture(local_cells=16):
+def fixture(local_cells=16,open_frame=False):
     start=time.perf_counter();c,_,_,seed,_,_=rolling.fixture(local_cells)
+    frame_report=None
+    if open_frame:
+        from scripts.n09_open_frame import apply
+        c,frame_report=apply(c)
     c['gravity_m_s2']=[0.,-9.81,0.]
-    m,env,s,report=a.build(c);mm=m.mechanical;q=np.asarray(seed.drive.q).copy();v=np.zeros(mm.size)
+    m,env,s,report=a.build(c);mm=m.mechanical;q=np.asarray(s.drive.q).copy();v=np.zeros(mm.size)
+    # Retain world cable seed geometry while rebuilding body principal frames
+    # from the actual selected inventory; do not copy an old carrier attitude.
+    q[7:7+3*mm.cells]=seed.drive.q[7:7+3*mm.cells]
     hook=7+3*(mm.cells-1);anchor=q[hook:hook+3]+[0.,report['total_mass_kg']*9.81/100000.,0.]
     receiver=a.e.Spring(a.e.Point('world',tuple(anchor)),a.e.Point('hook'),0.,100000.,100.)
     env=replace(env,base=replace(env.base,springs=(*env.base.springs,receiver),dissipation=replace(env.base.dissipation,strain_viscosity=20.)))
@@ -49,7 +56,7 @@ def fixture(local_cells=16):
     derivative=rhs(origin);acceleration=float(max(abs(derivative[rhs.coordinate_count:2*rhs.coordinate_count])))
     report.update(equilibrium_force_residual_N=residual,receiver_force_vector_N=force.tolist(),receiver_weight_residual_N=force_balance,
         initial_unlocked_acceleration_max=acceleration,root_calls=calls,wall_s=time.perf_counter()-start,
-        scope=__doc__,receiver_anchor_m=anchor.tolist())
+        scope=__doc__,receiver_anchor_m=anchor.tolist(),open_frame=frame_report)
     return c,m,env,s,fixed,report
 
 
