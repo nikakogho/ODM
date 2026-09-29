@@ -350,3 +350,14 @@ Fine-mesh force residual diagnostics and a bounded full-3D Newton experiment
 identify coordinate-precision conditioning as the next initialization
 investigation. See `n09-direct-route-results.md` for the retained failures.
 All of this remains computer work; no external-only blocker is asserted.
+
+The V3 supported direct-route time and successive 16/32/48 contact-window
+comparisons now pass. Original fine-case budget stops remain separate from
+the exact-state continuations that complete them within reviewed total budgets.
+The free-span discretization and longer holds are still unqualified. A new
+brake-only local derivative passes three targeted checks; its long-hold utility
+must be demonstrated. The independent N11 mounting audit rejects the upright
+two-collinear-strap fixture: its unbalanced pivot moment is 471.666 N m.
+Do not spend further solver-method sweeps trying to qualify that as a finished
+wearable mount. A revised explicit load path and whole-system balance are
+prerequisites for representative free-wearable missions. N09–N18 remain open.

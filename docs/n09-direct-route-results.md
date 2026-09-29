@@ -184,3 +184,31 @@ review budget is reached, retain the incomplete trajectory. A separately
 budgeted, exact-state continuation may finish that specific comparison after
 a runtime review; do not call the partial run complete or silently change
 its budget. No new physics or relaxed output criterion is justified by cost.
+V3 baseline and tighter-time runs complete. The 32/48 cases stop at the
+unchanged 1,500 s whole-case review limit, at accepted times 6.04/4.54 s.
+Their raw states and failures remain retained. The slow cases are dominated
+by the finer numerical model, not a detected energy or actuator failure.
+To finish the already declared comparison, permit one exact-state continuation
+per case, with at most 1,500 s additional case work and 3,200 s total including
+explicit restart warmup. Per-interval budgets and all accuracy gates remain
+unchanged. This is a documented method/runtime review, not a practical-mission
+runtime pass. Further retries beyond this continuation require another review.
+
+`work/n09_continue_direct_campaign.py` binds the original source/input/model,
+complete state, energy origin, controller flags and event history. Its result
+must merge at exactly the saved boundary without resetting heat or erasing
+prior peak failures. Three focused combiner tests pass. The original failure,
+restart packet, continuation leg and combined report are retained separately.
+V1 lifecycle packets regenerate report metadata, so the source-bound original
+report's numerical world translation is explicitly carried alongside the packet.
+
+### Completed V3 supported comparison (30 September)
+
+The separately budgeted 32/48 continuations both finish 6.2 s, preserving
+the original review-budget failures and exact complete-state joins. Their
+combined solver/warmup costs are 1661.508 s and 2566.725 s. The strict
+common-world-frame time, 16-to-32 and 32-to-48 post-audits all pass without
+changing a threshold. Evidence: `work/n09-direct-v3-*-post-audit` and
+`work/n09-direct-space{32,48}-continuation-v1`. This qualifies this supported
+short retrieval's contact-window comparisons, not its four-cell long span,
+long holds, free wearable mounting, launch or full-mission runtime.
