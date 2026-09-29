@@ -75,25 +75,28 @@ def accounted(m,s):
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat)
 
 
-def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,environment=None,_event_probe=False):
-    validate(m,s);finite(dt,'dt',positive=True);finite(request,'request')
+def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,environment=None,_event_probe=False,fixed=()):
+    """One physical RHS/coordinate map shared by explicit and stiff solvers.
+
+    Circuit switches and mechanical mode are frozen for this interval. A stiff
+    caller MUST bracket their transitions; this factory is not a lifecycle.
+    """
+    validate(m,s);finite(request,'request')
     finite(clutch_capacity,'clutch capacity',nonnegative=True);finite(brake_capacity,'brake capacity',nonnegative=True)
     isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool:raise ValueError('Isolation boolean required')
-    if method not in ('rk4','midpoint'):raise ValueError('Known integration method required')
-    h=s.q[6]/m.mechanical.cells
-    if dt>m.electrical.transfer.dt:raise ValueError('Electrical step cap exceeded')
-    if method=='rk4' and dt>.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6])):raise ValueError('Unresolved joined explicit step')
     old=tuple(map(float,legacy(m,s)))
     port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open)
     locked=None
-    if s.mode!='free':locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'))
+    if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
-    def rhs(y):
+    def rhs(y,request_override=None):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
         q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
         r=float(ports.radius(m.mechanical,q[6]));e=legacy(m,s,q,v,circuit)
-        output,de=port(e,float(v[-1]*r),r,request);g=m.electrical.gear;c=g.circuit
+        demand=request if request_override is None else request_override
+        finite(demand,'request')
+        output,de=port(e,float(v[-1]*r),r,demand);g=m.electrical.gear;c=g.circuit
         mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
         f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
         heat=(0.,0.)
@@ -109,6 +112,7 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
             for value in heat:finite(float(value),'friction heat rate',nonnegative=True)
             f+=extra
         if locked is None:
+            reactions={}
             if m.numerical_backend=='reference':acc=w.evaluate(m.mechanical,q,v,f)['acceleration']
             else:
                 from . import variational_compiled as compiled
@@ -118,11 +122,30 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
             for kind,value in reactions.items():
                 limit=clutch_capacity if kind=='clutch' else brake_capacity
                 if not _event_probe and abs(value)>limit+1e-10:raise CapacityTransition(kind)
+        rhs.last_reactions=reactions
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
         return np.concatenate((uu,acc,dc,heat,(environment_heat,)))
     y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat)))
+    def finish(final,elapsed,check=True):
+        z=final[:n];u=final[n:2*n]
+        q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,float(final[-3]),float(final[-2]),float(final[-1]))
+        if check:validate(m,result)
+        return result
+    rhs.coordinate_count=n
+    return y,rhs,finish
+
+
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,environment=None,_event_probe=False,fixed=()):
+    validate(m,s);finite(dt,'dt',positive=True)
+    if method not in ('rk4','midpoint'):raise ValueError('Known integration method required')
+    h=s.q[6]/m.mechanical.cells
+    if dt>m.electrical.transfer.dt:raise ValueError('Electrical step cap exceeded')
+    if method=='rk4' and dt>.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6])):raise ValueError('Unresolved joined explicit step')
+    y,rhs,finish=interval(m,s,request=request,clutch_capacity=clutch_capacity,brake_capacity=brake_capacity,
+        isolated=isolated,friction=friction,environment=environment,_event_probe=_event_probe,fixed=fixed)
     if method=='rk4':
         a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c);final=y+dt*(a+2*b+2*c+d)/6
     else:
@@ -131,7 +154,4 @@ def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=Non
         error=float(np.max(np.abs(residual(solution.x))))
         if not solution.success or error>2e-9:raise RuntimeError(f'Joined implicit solve rejected: {solution.message}; residual={error}')
         final=y+solution.x
-    z=final[:n];u=final[n:2*n]
-    q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
-    result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),s.time+dt,opened,isolated,s.mode,float(final[-3]),float(final[-2]),float(final[-1]))
-    validate(m,result);return result
+    return finish(final,dt)

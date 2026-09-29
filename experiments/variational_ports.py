@@ -27,14 +27,18 @@ def impulse(m,q,v,kind,capacity,dt):
 
 class Sticking:
     """Holonomic elimination avoids static friction creep and duplicate rotors."""
-    def __init__(self,m,q,v,*,clutch=False,brake=False):
+    def __init__(self,m,q,v,*,clutch=False,brake=False,fixed=()):
         w.validate(m,q,v)
-        if not clutch and not brake:raise ValueError('At least one sticking port required')
+        if not isinstance(fixed,tuple) or any(type(i) is not int or not 0<=i<m.size for i in fixed) or len(set(fixed))!=len(fixed):raise ValueError('Unique explicit fixed coordinate indices')
+        if any(i in (6,m.size-2,m.size-1) for i in fixed):raise ValueError('Material and drive coordinates require their actual ports, not guide locks')
+        if any(v[i]!=0 for i in fixed):raise ValueError('Fixed guide cannot silently erase velocity')
+        if not clutch and not brake and not fixed:raise ValueError('At least one sticking port or guide required')
+        self.fixed=fixed
         self.m=m;self.reference=np.array(q);self.clutch=clutch;self.brake=brake
         self.kinds=tuple(k for k,on in (('clutch',clutch),('brake',brake)) if on)
         for kind in self.kinds:
             if abs(incidence(m,q,kind)@v)>1e-10:raise ValueError('Impulse synchronization required before sticking')
-        excluded=({m.size-1} if clutch else set())|({6} if brake else set())
+        excluded=({m.size-1} if clutch else set())|({6} if brake else set())|set(fixed)
         self.active=np.array([i for i in range(m.size) if i not in excluded]);self.size=len(self.active)
         self.q=np.array(q)[self.active];self.v=np.array(v)[self.active]
 
@@ -70,7 +74,7 @@ class Sticking:
             r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing)
             acc[-1]+=alpha/(2*r**3)*v[6]**2
         full=w.evaluate(self.m,q,v,force);residual=full['mass']@(acc-full['acceleration'])
-        g=np.array([incidence(self.m,q,k) for k in self.kinds])
+        g=np.array([incidence(self.m,q,k) for k in self.kinds]+[np.eye(self.m.size)[i] for i in self.fixed])
         reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
         if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Sticking reaction residual')
         return dict(zip(self.kinds,map(float,reaction)))
@@ -88,14 +92,14 @@ class Sticking:
         bias=np.zeros(self.m.size)
         if self.clutch and not self.brake:
             r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing);bias[-1]=alpha/(2*r**3)*v[6]**2
-        if backend=='compiled' and self.m.cells>=8:
+        if backend=='compiled' and self.m.cells>=8 and not self.fixed:
             from scripts.arrow_mass_solve import kernel as arrow_solve
             columns=np.column_stack([incidence(self.m,q,k) for k in self.kinds]);response=arrow_solve(matrix,columns,self.m.cells)
             loads=np.linalg.solve(columns.T@response,columns.T@(bias-free))
             acceleration=(free+response@loads)[self.active]
         else:acceleration=np.linalg.solve(p.T@matrix@p,p.T@matrix@(free-bias))
         residual=matrix@(p@acceleration+bias-free)
-        g=np.array([incidence(self.m,q,k) for k in self.kinds]);reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
+        g=np.array([incidence(self.m,q,k) for k in self.kinds]+[np.eye(self.m.size)[i] for i in self.fixed]);reaction=np.linalg.lstsq(g.T,residual,rcond=None)[0]
         if np.linalg.norm(g.T@reaction-residual)>1e-7:raise ValueError('Projected reaction residual')
         return acceleration,dict(zip(self.kinds,map(float,reaction)))
 

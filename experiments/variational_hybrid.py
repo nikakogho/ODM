@@ -19,7 +19,7 @@ class Transition(Exception):
     def __init__(self,reason,indices=()):self.reason=reason;self.indices=tuple(indices)
 
 
-def system(m,s,environment=None):
+def system(m,s,environment=None,fixed=()):
     q=np.asarray(s.q);v=np.asarray(s.v);g=m.electrical.gear;c=g.circuit
     mesh=g.mesh_stiffness*(q[-2]/g.ratio-q[-1])+g.mesh_damping*(v[-2]/g.ratio-v[-1])
     f=np.zeros(m.mechanical.size);f[-2]=c.kt*s.circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=mesh-g.output_viscous*v[-1]
@@ -35,13 +35,18 @@ def system(m,s,environment=None):
     # Only two scalar friction ports act on this large mechanical system.
     # Their exact Schur mobility avoids full inverse/eigenvalue/least-squares
     # work at every mode check; the constrained drive still solves full motion.
-    response=arrow_solve(mass,incidence,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(mass,incidence)
+    if fixed:
+        ports.Sticking(m.mechanical,q,v,fixed=fixed)
+        active=np.array([i for i in range(m.mechanical.size) if i not in fixed]);block=mass[np.ix_(active,active)]
+        constrained=np.zeros_like(acc);constrained[active]=np.linalg.solve(block,(mass@acc)[active]);acc=constrained
+        response=np.zeros_like(incidence);response[active]=np.linalg.solve(block,incidence[active])
+    else:response=arrow_solve(mass,incidence,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(mass,incidence)
     mobility=incidence.T@response
     return mass,mobility,incidence,acc,target
 
 
-def select(m,s,caps,known_zero=(),exclude=(),environment=None):
-    mass,mobility,incidence,acc,target=system(m,s,environment)
+def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
+    mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     velocity=np.asarray(s.v);relative=incidence.T@velocity
     tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)
     relative=np.where(abs(relative)<=tolerance,0.,relative)
@@ -50,8 +55,8 @@ def select(m,s,caps,known_zero=(),exclude=(),environment=None):
     return row['modes']
 
 
-def fixed_check(m,s,caps,selected,environment=None):
-    mass,mobility,incidence,acc,target=system(m,s,environment)
+def fixed_check(m,s,caps,selected,environment=None,fixed=()):
+    mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     row=modes.fixed_mode(mobility,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),np.asarray(caps),np.asarray(caps),np.zeros(2),selected)
     if row is None:raise Transition('capacity')
     relative=incidence.T@np.asarray(s.v)
@@ -60,7 +65,7 @@ def fixed_check(m,s,caps,selected,environment=None):
     if reversed_ports:raise Transition('zero_slip',reversed_ports)
 
 
-def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None):
+def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None,fixed=()):
     selected=s.modes
     static=[i for i,mode in enumerate(selected) if mode==0]
     mode='both' if len(static)==2 else 'clutch' if static==[0] else 'brake' if static==[1] else 'free'
@@ -75,16 +80,20 @@ def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None
         return f,heat
     try:
         end=drive.step(m,replace(s.drive,mode=mode),dt,request=request,clutch_capacity=caps[0],brake_capacity=caps[1],
-                       isolated=isolated,method=method,friction=friction,environment=environment,_event_probe=event_probe)
+                       isolated=isolated,method=method,friction=friction,environment=environment,_event_probe=event_probe,fixed=fixed)
     except drive.CapacityTransition:raise Transition('capacity')
-    if not event_probe:fixed_check(m,end,caps,selected,environment)
+    if not event_probe:fixed_check(m,end,caps,selected,environment,fixed)
     return replace(s,drive=end)
 
 
-def project(m,s,indices):
+def project(m,s,indices,fixed=()):
     if not indices:return s
     q=np.asarray(s.drive.q);v=np.asarray(s.drive.v);matrix=mechanical.mass(m.mechanical,q);before=float(.5*v@matrix@v)
-    g=np.column_stack([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices]);response=arrow_solve(matrix,g,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(matrix,g)
+    g=np.column_stack([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices])
+    if fixed:
+        active=np.array([i for i in range(m.mechanical.size) if i not in fixed]);response=np.zeros_like(g)
+        response[active]=np.linalg.solve(matrix[np.ix_(active,active)],g[active])
+    else:response=arrow_solve(matrix,g,m.mechanical.cells) if m.mechanical.cells>=8 else np.linalg.solve(matrix,g)
     v=v-response@np.linalg.solve(g.T@response,g.T@v);work=float(.5*v@matrix@v-before)
     return replace(s,drive=replace(s.drive,v=tuple(map(float,v))),projection_work=s.projection_work+work)
 
@@ -92,12 +101,12 @@ def project(m,s,indices):
 def accounted(m,s):return drive.accounted(m,s.drive)-s.projection_work
 
 
-def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,method='rk4',event_tolerance=1e-10,environment=None):
+def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,method='rk4',event_tolerance=1e-10,environment=None,fixed=()):
     drive.validate(m,s.drive);finite(dt,'step',positive=True);finite(event_tolerance,'event tolerance',positive=True)
     for cap in (clutch_capacity,brake_capacity):finite(cap,'capacity',nonnegative=True)
     caps=(clutch_capacity,brake_capacity);end_time=s.drive.time+dt
     zeros=() if s.modes is None else tuple(i for i,mode in enumerate(s.modes) if mode==0)
-    chosen=select(m,s.drive,caps,known_zero=zeros,environment=environment)
+    chosen=select(m,s.drive,caps,known_zero=zeros,environment=environment,fixed=fixed)
     if s.modes is not None and chosen!=s.modes:
         s=replace(s,events=(*s.events,dict(time=s.drive.time,bracket_end=s.drive.time,reason='interval_reselection',before=s.modes,after=chosen)))
     s=replace(s,modes=chosen)
@@ -106,13 +115,13 @@ def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,
         # Never turn that roundoff into a larger integration step.
         remaining=min(dt,end_time-s.drive.time)
         if remaining<=0:return s
-        try:return trial(m,s,remaining,caps,request,isolated,method,environment=environment)
+        try:return trial(m,s,remaining,caps,request,isolated,method,environment=environment,fixed=fixed)
         except Transition as failure:
             low=0.;high=remaining;accepted=s;last=failure
             for _ in range(60):
                 if high-low<=min(event_tolerance,dt*1e-5):break
                 mid=(low+high)/2
-                try:accepted=trial(m,s,mid,caps,request,isolated,method,environment=environment);low=mid
+                try:accepted=trial(m,s,mid,caps,request,isolated,method,environment=environment,fixed=fixed);low=mid
                 except Transition as found:high=mid;last=found
             old=s.modes;zero={i for i,mode in enumerate(old) if mode==0}
             if last.reason=='zero_slip':zero.update(last.indices)
@@ -120,9 +129,9 @@ def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,
                 # The left bracket is still strictly inside the static domain:
                 # excluding its valid static mode would have no admissible answer.
                 # Advance only the bounded bracket width to the right-hand state.
-                accepted=trial(m,accepted,high-low,caps,request,isolated,method,event_probe=True,environment=environment)
-            accepted=project(m,accepted,tuple(sorted(zero)))
-            selected=select(m,accepted.drive,caps,known_zero=tuple(sorted(zero)),exclude=(old,) if last.reason=='capacity' else (),environment=environment)
+                accepted=trial(m,accepted,high-low,caps,request,isolated,method,event_probe=True,environment=environment,fixed=fixed)
+            accepted=project(m,accepted,tuple(sorted(zero)),fixed)
+            selected=select(m,accepted.drive,caps,known_zero=tuple(sorted(zero)),exclude=(old,) if last.reason=='capacity' else (),environment=environment,fixed=fixed)
             if selected==old and low<=event_tolerance:raise RuntimeError('Unresolved zero-time mode transition')
             event=dict(time=accepted.drive.time,bracket_start=s.drive.time+low,bracket_end=s.drive.time+high,reason=last.reason,before=old,after=selected)
             s=replace(accepted,modes=selected,events=(*s.events,event))

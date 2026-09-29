@@ -75,4 +75,23 @@ Compiled execution is the main path, uncompiled formulas the oracle. Its
 explicit-step cost triggers a method comparison before N05's longer motion;
 another unbounded tiny-step campaign is not the plan.
 
-N05–N18 remain open; N19–N22 retain their external-evidence dependencies.
+## N05 — supported useful motion, reduced checkpoint complete
+
+[Working report](n05-supported-motion.md). The common-state model now has an
+explicit guided vertical equilibrium and a stiff interval adapter checked
+against its small-step oracle. The carrier-feedback controller exposed a real
+oscillation/battery-trip counterexample; spool-coordinate damping corrects the
+nominal path. V2 completed about 0.506 m movement and brake transfer but missed
+the ten-second hold gate by 0.02 s. That failure is retained; the next run has a
+16 s horizon. The failed-preload case correctly inhibits movement. Weak-brake
+qualification and source-frozen refinement/restart/replay checks remain active.
+
+V3 and its finer run now pass the full 16 s mission, including 10.38 s of
+brake-only hold. Peak accepted-step/midpoint current is 48.644704 A. Weak-brake
+V2 completes as an expected unsafe descent, not a safe design pass. Both
+fresh-process resumes match the baseline final state exactly. The six-category
+seal in `work/n05-seal-v1` passes; 36 interval and seven additional focused tests
+pass. Actual-state replay geometry and displayed values were browser-checked.
+The earlier failures above remain in the repository. See the report for scope.
+
+N06–N18 remain open; N19–N22 retain their external-evidence dependencies.

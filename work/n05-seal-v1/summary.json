@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "checks": {
+    "case_outcomes": true,
+    "same_physics_sources": true,
+    "refinement": true,
+    "continuations": true,
+    "interval_tests": true,
+    "export_tests": true
+  },
+  "refinement": {
+    "passed": true,
+    "outputs": {
+      "person_position": {
+        "maximum_difference": 1.9599768856515265e-12,
+        "maximum_normalized_error": 9.799884428257633e-10,
+        "passed": true
+      },
+      "person_velocity": {
+        "maximum_difference": 1.1785504213171483e-11,
+        "maximum_normalized_error": 2.3571008426342965e-09,
+        "passed": true
+      },
+      "carrier_position": {
+        "maximum_difference": 1.7419399256368706e-12,
+        "maximum_normalized_error": 8.709699628184353e-10,
+        "passed": true
+      },
+      "carrier_velocity": {
+        "maximum_difference": 1.3755695801170864e-11,
+        "maximum_normalized_error": 2.751139160234173e-09,
+        "passed": true
+      },
+      "material_length": {
+        "maximum_difference": 1.1045386827390757e-11,
+        "maximum_normalized_error": 5.522693413695379e-09,
+        "passed": true
+      },
+      "material_velocity": {
+        "maximum_difference": 1.2030512697158713e-08,
+        "maximum_normalized_error": 2.4061025394317426e-06,
+        "passed": true
+      },
+      "current": {
+        "maximum_difference": 1.7098221150035897e-07,
+        "maximum_normalized_error": 8.549110575017949e-07,
+        "passed": true
+      },
+      "endpoint_tension": {
+        "maximum_difference": 3.9090969039534684e-07,
+        "maximum_normalized_error": 3.8643159224075186e-08,
+        "passed": true
+      },
+      "events": {
+        "passed": true,
+        "maximum_difference_s": 2.4772184303856193e-11
+      }
+    },
+    "scope": "N-output-v1 decision outputs using common-time saved-state interpolation plus event times; not cable-node spatial qualification"
+  },
+  "continuations": {
+    "n05-resume-preload-v1": {
+      "passed": true,
+      "differences": {
+        "q": 0.0,
+        "v": 0.0,
+        "circuit": 0.0
+      },
+      "same_topology": true,
+      "scope": "Separate-process continuation through source-bound controller/mechanical/electrical state"
+    },
+    "n05-resume-isolation-v1": {
+      "passed": true,
+      "differences": {
+        "q": 0.0,
+        "v": 0.0,
+        "circuit": 0.0
+      },
+      "same_topology": true,
+      "scope": "Separate-process continuation through source-bound controller/mechanical/electrical state"
+    }
+  },
+  "interval_tests": 36,
+  "additional_tests": 7,
+  "cases": [
+    "n05-nominal-v3",
+    "n05-nominal-refined-v1",
+    "n05-failed-preload-v2",
+    "n05-weak-brake-v2",
+    "n05-resume-preload-v1",
+    "n05-resume-isolation-v1"
+  ],
+  "scope": "N05 guided reduced vertical slice numerical/outcome seal. Browser QA recorded separately; no launch, free suspension, 3D cable qualification or hardware approval."
+}

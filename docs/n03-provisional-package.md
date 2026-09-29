@@ -1,6 +1,6 @@
 # N03 — explicit provisional package and ownership
 
-The direct-winding reference now has an editable 30-component package in
+The direct-winding reference now has an editable 28-component package in
 `work/n03-package-v3/package.json`, with an independent mass/COM/tensor audit
 and a fresh N02 rescreen using the changed masses. This is a conditional
 simulation package, not a fabrication-approved or ergonomically validated kit.
@@ -74,7 +74,7 @@ explicit per component. Edits recalculate aggregate COM/inertia and clearance
 diagnostics. Geometry-derived drum internals are separate from the box proxy;
 their full derivation/dependency checks belong in the N04 runtime adapter.
 
-All 30 prices are unquoted. No complete cost, cheapness or supplier-capability
+All 28 prices are unquoted. No complete cost, cheapness or supplier-capability
 claim is made. The remaining vendor packet needs exact revisions, drawings,
 fits, mass/inertia, speed/torque/energy/thermal duty, wear/delay curves, unit/setup
 cost and exclusions. Public data collection may continue; no supplier contact
