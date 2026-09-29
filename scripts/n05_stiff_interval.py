@@ -68,7 +68,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
-    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured'):raise ValueError('Explicit mechanical derivative method')
+    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1'):raise ValueError('Explicit numerical error scale')
     sample_times=np.asarray(sample_times,dtype=float)
@@ -99,7 +99,11 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         count('rates' if _rates_only else 'mechanics',t)
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)),_rates_only=_rates_only)
-    prepared=None;free_derivative=None
+    prepared=None;free_derivative=None;brake_derivative=None
+    if mechanical_jacobian=='brake-only-local':
+        from scripts import n09_brake_only_tangent as brake_tangent
+        if not isolated or command is not None or selected!=(2,0):raise ValueError('Open clutch, isolated drive and held brake required')
+        brake_derivative=brake_tangent.Prepared(m,env,start,fixed)
     if mechanical_jacobian in ('held','held-local','held-driven-local'):
         from scripts import n09_held_tangent as tangent
         if tangent.applicable(m,env,start,fixed):prepared=tangent.Prepared(m,env,start,fixed)
@@ -114,6 +118,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if not isolated or command is not None or selected not in ((0,0),(2,0)):raise ValueError('Held-material, no slipping clutch or active command required')
         free_derivative=pose_tangent.Derivative(m,env,start,fixed,caps)
     def derivative(t,z):
+        if brake_derivative is not None:
+            return brake_derivative.evaluate(m,env,finish(origin+z,t,check=False),fixed,initial_dump,before_contact=lambda:count('rates',t))
         if mechanical_jacobian=='held-driven-local':
             from scripts import n09_driven_held_block as driven
             def electrical(t,z):
@@ -210,7 +216,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
-        mechanical_jacobian='free' if free_derivative is not None else mechanical_jacobian if prepared is not None else 'finite',error_scale=error_scale,
+        mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None) else 'finite',error_scale=error_scale,
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
         heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,

@@ -1,0 +1,151 @@
+{
+  "histories": {
+    "checks": {
+      "person_position": {
+        "maximum": 7.557323896789647e-06,
+        "gate_ratio": 0.0037786619483948236,
+        "passed": true
+      },
+      "carrier_position": {
+        "maximum": 7.5560717375244835e-06,
+        "gate_ratio": 0.0037780358687622417,
+        "passed": true
+      },
+      "hook_position": {
+        "maximum": 1.0623852710291272e-08,
+        "gate_ratio": 5.311926355145636e-06,
+        "passed": true
+      },
+      "person_velocity": {
+        "maximum": 1.900250652837887e-07,
+        "gate_ratio": 3.800501305675774e-05,
+        "passed": true
+      },
+      "carrier_velocity": {
+        "maximum": 1.857245665454199e-07,
+        "gate_ratio": 3.714491330908398e-05,
+        "passed": true
+      },
+      "hook_velocity": {
+        "maximum": 3.780581066259966e-08,
+        "gate_ratio": 7.5611621325199325e-06,
+        "passed": true
+      },
+      "receiver_force": {
+        "maximum": 0.0010623879408313353,
+        "gate_ratio": 0.00010148391438078032,
+        "passed": true
+      },
+      "guide_force": {
+        "maximum": 0.08913031742123018,
+        "gate_ratio": 0.006482016563801196,
+        "passed": true
+      },
+      "strap0_force": {
+        "maximum": 9.031308140460615e-05,
+        "gate_ratio": 1.740483402058781e-05,
+        "passed": true
+      },
+      "strap1_force": {
+        "maximum": 9.031308140460615e-05,
+        "gate_ratio": 1.740483402058781e-05,
+        "passed": true
+      },
+      "current_A": {
+        "maximum": 7.412904089676431e-06,
+        "gate": 0.2,
+        "passed": true
+      },
+      "paid_length_m": {
+        "maximum": 2.283145228432204e-07,
+        "gate": 0.002,
+        "passed": true
+      },
+      "paid_rate_m_s": {
+        "maximum": 1.8723724196090252e-07,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_angle_rad": {
+        "maximum": 0.0002611642043095497,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_surface_speed_m_s": {
+        "maximum": 4.799914050113152e-06,
+        "gate": 0.005,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "scope": "Complete common-clock body, endpoint, material, guide and load-vector histories. Event/peak comparisons also required before qualification."
+  },
+  "event_sequence_passed": true,
+  "events": [
+    {
+      "event": "preload_pass",
+      "difference_s": 0.0,
+      "gate_s": 0.0001,
+      "passed": true
+    },
+    {
+      "event": "brake_zero_slip",
+      "difference_s": 3.137810900000204e-09,
+      "gate_s": 0.0001,
+      "passed": true
+    },
+    {
+      "event": "drive_isolated",
+      "difference_s": 0.0,
+      "gate_s": 0.0001,
+      "passed": true
+    }
+  ],
+  "peaks": {
+    "guide_force_norm_N": {
+      "difference": 0.034670453022499714,
+      "gate": 13.823557275459743,
+      "passed": true
+    },
+    "receiver_force_norm_N": {
+      "difference": 6.132381599854853e-05,
+      "gate": 10.498204089297632,
+      "passed": true
+    },
+    "current_A": {
+      "difference": 4.336811421978837e-06,
+      "gate": 0.2,
+      "passed": true
+    },
+    "person_speed_m_s": {
+      "difference": 9.424375046335198e-08,
+      "gate": 0.005,
+      "passed": true
+    },
+    "carrier_speed_m_s": {
+      "difference": 9.529950605741133e-08,
+      "gate": 0.005,
+      "passed": true
+    },
+    "material_rate_m_s": {
+      "difference": 9.815465654844369e-08,
+      "gate": 0.005,
+      "passed": true
+    },
+    "guide_surface_speed_m_s": {
+      "difference": 4.796060981693273e-06,
+      "gate": 0.005,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "scope": "Numerical history, event-time and accepted-step/midpoint peak comparison. No restart, physical route or full mission qualification.",
+  "inputs_and_sources": {
+    "C:\\Users\\nikak\\.codex\\worktrees\\n09-direct-exit\\ODM\\work\\n09-direct-space32-continuation-v1\\combined.json": "fc1dc5009f327d653f395c7cbeef5e2c88c152606ce97593ef977a750b7539fe",
+    "C:\\Users\\nikak\\.codex\\worktrees\\n09-direct-exit\\ODM\\work\\n09-direct-space48-continuation-v1\\combined.json": "1fcee6689dab9535059026e3db11e206d7a1130fe677d42c02bae36244512185",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_compare_saved_runs.py": "251dff159f0b0a0f9ced6ae79cc75035d2c9d86e4b6a851746e3782bb351aaa9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_retrieval_comparison.py": "ccd0e453e49a54e2d425888bccac9905fff9d5084e647738215174e9770e4f0c",
+    "work\\n09_routed_retrieval_campaign.py": "3220c8c32c865d404142b7307f10c15d901bd37c2917e74bcfef31f4d578c4ba"
+  },
+  "files_unchanged": true
+}
