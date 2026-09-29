@@ -9,7 +9,7 @@ from work.n09_route_development.route_clearance import segment_box
 
 def inspect(receipt):
     c=receipt['input'];m,e,s,report=a.build(c);mm=m.mechanical
-    if artifact_json.normalize(asdict(m))!=receipt['model']:raise ValueError('Receipt/model mismatch')
+    if artifact_json.normalize(asdict(m))!=artifact_json.normalize(receipt['model']):raise ValueError('Receipt/model mismatch')
     q=np.array(receipt['state']['drive']['q']);points=a.w.kinematics(mm,q)[3]
     P=np.array(report['carrier_principal_to_assembly']);R,_=a.w.rotation(q[3:6]);origin=np.array(report['carrier_origin_assembly_m'])
     moving=set(c['traverse']['moving_components']);hits=[];drums=[]

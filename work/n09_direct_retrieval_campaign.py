@@ -12,6 +12,17 @@ from work import n09_direct_probe as probe,n09_direct_clearance as clearance
 
 CASES=(('base16',16,1e-6),('time16',16,1e-7),('space32',32,1e-6),('space48',48,1e-6))
 
+
+def retain_then_screen(result,path):
+    """Persist physical output before a fallible geometric/reporting step."""
+    if path.exists():raise ValueError('Fresh raw trajectory required')
+    path.write_text(json.dumps(artifact_json.normalize(result),separators=(',',':'),allow_nan=False),encoding='utf-8')
+    crossings=[]
+    for frame in result['frames']:
+        screen=clearance.inspect(dict(input=result['input'],model=result['model'],state=dict(drive=dict(q=frame['q']))))
+        if not screen['static_route_screen_passed']:crossings.append(dict(time_s=frame['time_s'],screen=screen))
+    return crossings
+
 def sources():
     paths=[Path(__file__).resolve(),Path(clearance.__file__).resolve(),Path(clearance.drum.__file__).resolve(),Path(comparison.__file__).resolve()]
     return {**probe.sources(),**{p.relative_to(probe.initial.a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
@@ -34,11 +45,11 @@ def main():
                 preload=r['control']['released'],isolated=isolated,travel=abs(rise-.05)<=.01,hold_speed=isolated and r['peak_isolated_person_speed_m_s']<=.005)
             # Screen every saved 20 ms accepted boundary; this is not swept
             # continuous-time solid collision or a cable contact replacement.
-            crossings=[]
-            for frame in r['frames']:
-                screen=clearance.inspect(dict(input=r['input'],model=r['model'],state=dict(drive=dict(q=frame['q']))))
-                if not screen['static_route_screen_passed']:crossings.append(dict(time_s=frame['time_s'],screen=screen))
-            r['saved_frame_clearance_failures']=crossings;r['development_checks']['saved_frame_clearance']=not crossings
+            try:
+                crossings=retain_then_screen(r,args.output/(name+'-raw.json'))
+                r['saved_frame_clearance_failures']=crossings;r['development_checks']['saved_frame_clearance']=not crossings
+            except Exception as error:
+                r['postprocess_failure']=repr(error);r['development_checks']['saved_frame_clearance']=False
             r['development_passed']=all(r['development_checks'].values())
         else:r['development_passed']=False
         (args.output/(name+'.json')).write_text(json.dumps(artifact_json.normalize(r),separators=(',',':'),allow_nan=False),encoding='utf-8')
