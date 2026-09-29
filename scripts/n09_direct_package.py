@@ -24,25 +24,34 @@ def reference(contact_cells=16,free_span=8.):
             source=source,mass_basis='provisional-catalogue-and-geometry',rotation=np.eye(3).tolist());rows.append(row);return row
     for side,sign in [('left',-1),('right',1)]:
         center=np.array([sign*.20,0.,0.]);g=direct.geometry(r,free_span if side=='left' else .6)
+        transverse=np.array(g['incoming_direction']);transverse[1]=0.;transverse/=np.linalg.norm(transverse)
         for row in rows:
             if not row['name'].startswith(side+'_'):continue
             if row['group'] in ('motor','gear','limiter','drum','disc','interfaces','caliper','rope'):
                 row['center_m'][0]=center[0]
                 positions={'motor':.55,'gear':.415,'limiter':.30,'interfaces':.23,'disc':-.235,'caliper':-.235}
                 if row['group'] in positions:row['center_m'][1]=positions[row['group']]
-            elif row['group']=='launcher':row['center_m']=[center[0],.55,.15]
-            elif row['group']=='projectile':row['center_m']=[center[0],.75,.15]
+            elif row['group']=='launcher':
+                row['center_m']=(center+np.array([0.,.55,.15])+.25*transverse).tolist()
+                row['source']+='; fixed offset from retrieval path, not an assumed hollow cable conduit; launch alignment and envelope remain unqualified'
+            elif row['group']=='projectile':row['center_m']=(center+np.array([0.,.75,.15])+.25*transverse).tolist()
         G=center+g['guide_center'];axis=g['guide_axis']
         guide_rotation=np.column_stack((np.cross([0.,1.,0.],axis),[0.,1.,0.],axis)).tolist()
         block=add(side+'_guide_block','guide',.292,G,[.07,.10,.032],'60 mm sheave mass class; assumed profile, not exact rated product');block['rotation']=guide_rotation
         mount=add(side+'_guide_mount','guide_mount',.1,G+.03*axis,[.05,.08,.008],'Provisional plate and fastener allocation');mount['rotation']=guide_rotation
-        nut=add(side+'_traverse_nut','traverse_nut',.2,G+[.05,0.,.03],[.048,.04,.048],'Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed')
-        add(side+'_carriage','carriage',.25,G+[.03,0.,.03],[.08,.08,.025],'Provisional carriage/slide allocation; not strength-rated')
+        # Mount the carriage on the side of the sheave, not across its groove
+        # or the outgoing rope. All these owners translate with the same phase.
+        nut=add(side+'_traverse_nut','traverse_nut',.2,G+.12*axis,[.048,.04,.048],'Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed')
+        carriage=add(side+'_carriage','carriage',.25,G+.055*axis,[.08,.08,.025],'Side-mounted carriage/slide allocation; not strength-rated');carriage['rotation']=guide_rotation
         screw_mass=1.38*.50
         screw=add(side+'_traverse_screw','traverse_screw',screw_mass,[nut['center_m'][0],0.,nut['center_m'][2]],[.016,.50,.016],'16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification')
-        add(side+'_traverse_rails','traverse_rails',.65,[G[0],0.,G[2]+.06],[.06,.50,.02],'Provisional rail/support allocation')
-        add(side+'_traverse_bearings','traverse_bearings',.35,[nut['center_m'][0],-.25,nut['center_m'][2]],[.07,.54,.06],'Two supports combined envelope/mass; exact split and clearance pending')
-        add(side+'_traverse_belt_guard','traverse_transmission',.30,[center[0],.23,.10],[.20,.08,.22],'Provisional pulleys, belt and guard allocation; not massless')
+        railcenter=G+.09*axis;railcenter[1]=0.
+        rails=add(side+'_traverse_rails','traverse_rails',.65,railcenter,[.06,.50,.02],'Provisional side rail/support allocation');rails['rotation']=guide_rotation
+        for label,y in [('lower',-.26),('upper',.26)]:
+            add(side+'_traverse_bearing_'+label,'traverse_bearings',.175,[nut['center_m'][0],y,nut['center_m'][2]],[.05,.02,.05],'One of two allocated end-bearing blocks; rating and exact machining unconfirmed')
+        A=center+np.array([0.,.26,0.]);B=np.array([nut['center_m'][0],.26,nut['center_m'][2]]);delta=B-A;length=np.linalg.norm(delta);along=delta/length
+        transmission=add(side+'_traverse_belt_guard','traverse_transmission',.30,(A+B)/2,[length+.07,.04,.07],'Oriented belt/pulley/guard envelope with 35 mm radial allowance; not a detailed belt or strength rating')
+        transmission['rotation']=np.column_stack((along,[0.,1.,0.],np.cross(along,[0.,1.,0.]))).tolist()
         if side=='left':active=(center,g,screw_mass)
     center,g,screw_mass=active;c['package']=a.package.derived(c['package'])
     c['outlet_assembly_m']=(center+g['pickup']).tolist();c['gravity_m_s2']=[0.,-9.81,0.]

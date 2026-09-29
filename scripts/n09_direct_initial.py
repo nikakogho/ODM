@@ -68,7 +68,9 @@ def fixture(contact_cells=16,free_span=8.):
         active,K,_=held.mechanical_blocks(m,env,state.drive,fixed,guide_derivative='local')
         restricted=B[active];D=restricted.T@M[np.ix_(active,active)]@K@restricted
         q+=B@np.linalg.solve(D,-r)
-    residual=correction_history[-1]
+    force=env(q,v)[0];acc,M=compiled.evaluate_raw(params,q,v,force)
+    residual=float(max(abs(B.T@(M@acc))))
+    if residual>.001:raise RuntimeError(f'Corrected static force residual: {residual} N')
     state=replace(state,drive=replace(state.drive,q=tuple(q),v=tuple(v),mode='both',isolated=True),modes=(0,0))
     selected=a.h.select(m,state.drive,(120.,145.),known_zero=(0,1),environment=env,fixed=fixed)
     if selected!=(0,0):raise RuntimeError('Actual holding ports cannot support direct route')

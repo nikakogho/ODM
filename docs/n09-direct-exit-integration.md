@@ -117,3 +117,33 @@ actual provisional solid-layout error and must move to the side of the guide.
 Drum takeoff, an explicitly hollow launcher bore and the actual belt route
 need geometric resolution, not a blanket exclusion of their bounding boxes.
 No clearance pass or N09 completion is claimed from the equilibrium/hold.
+
+## Corrected static layout
+
+The carriage, nut and rails are now on the side of the sheave, the two screw
+bearing blocks have separate occupied envelopes, and the transmission guard
+is aligned with the actual shaft-to-shaft line. The launcher is fixed off the
+retrieval cable route. No unverified hollow pressure barrel or deployable
+hinge is invented to explain away an intersection. This increases the forward
+package footprint and leaves the actual launch alignment/cable path for the
+same-store launch join; neither launch nor compact packaging is accepted.
+
+`work/n09-direct-initial16-v4` passes the corrected 3D equilibrium, with maximum
+unlocked acceleration 2.695e-5 m/s2. `work/n09-direct-clearance-v3` has no cable
+crossing through the declared equipment boxes or explicit barrel/flange solids.
+The drum check uses the actual cylindrical barrel and end flanges, not their
+occupied bounding box; exact tangency at the takeoff is permitted only within
+1e-12 m roundoff. This is a single-state conservative route screen, not swept
+clearance, strength, other component/component fit, wound-rope contact or
+free-body guidance qualification.
+
+Twenty-seven source-frozen targeted tests pass with no skips in
+`work/n09-direct-support-tests-v1` (137.764 s including cold compilation).
+The before/after projection in `work/n09-direct-layout-figure-v2/layout.png`
+was rendered and inspected. The first figure's legend spacing issue is retained
+in V1 and corrected in V2; these figures are explanatory input geometry only.
+
+The loaded direct-route campaign is now active. Its prospective cases are
+16 contact elements, tighter-time 16, 32 and 48, each over the complete 6.2 s
+lift/stop/isolation window. The guide-angle gate stays at 0.005 rad. No pass is
+claimed before the saved trajectories and comparisons complete.
