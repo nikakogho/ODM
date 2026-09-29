@@ -288,3 +288,11 @@ before a runtime review stop. Neither reaches brake release or earns retrieval
 credit. Thirteen focused tests and a 0.1 s old/new method comparison complete.
 The retained-state conditioning diagnostic motivates a bounded exact-coordinate
 rescaling trial; the physical equations and acceptance limits remain unchanged.
+
+Exact coordinate rescaling did not complete BDF preload and is retained as an
+experimental branch. The existing Radau method completes the full 1.05 s
+preload/release probe with final energy discrepancy 9.32e-10 J and unchanged
+sources. A constraint-decoupling diagnostic rejects a suspected torque-leak
+cause. Continue with Radau into actual motion, not another BDF micro-benchmark.
+The source-frozen 50 mm retrieve/stop/hold campaign and its time/mesh comparisons
+are active; no useful-motion or physical-route pass is claimed yet.

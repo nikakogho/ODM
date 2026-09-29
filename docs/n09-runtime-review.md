@@ -131,3 +131,45 @@ Jacobian, events, dense observations and absolute tolerances consistently.
 The production default and all physical/output gates remain unchanged. Do not
 spend another campaign merely loosening cable stiffness or declaring a prefix
 to be a full preload/retrieve pass.
+
+### Outcome: choose the existing Radau method for driven preload
+
+Diagonal coordinate balancing reduces a representative Newton condition number
+from about 4.75e13 to 6.85e9, while transforming absolute tolerances, events and
+dense output consistently. Three algebra/error-weight/linear-solution tests pass.
+Nevertheless the BDF trajectory still reaches only 0.38 s before its review stop
+(712.5 s at the next completed outer boundary). This trial is retained under
+`work/n09-balanced-preload-v1`; it is not installed as a production default.
+
+An independent instantaneous decoupling check does **not** support blaming
+motor torque leaking through the constraints: sweeping -100 to +100 A changes
+the non-drive acceleration by only 2.28e-13 in the projected calculation and
+zero in the direct reduced calculation. The direct/projected instantaneous
+difference is 1.74e-6 at most. `work/n09-held-decoupling-v1` retains that rejected
+lead; no constrained-force rewrite was justified or installed.
+
+The already available Radau method, using the same live physical/electrical
+RHS and local held derivative, completes the full **1.05 s preload/release**
+probe in 45.1 s after warm-up. At 1.0 s actual brake reaction is near zero and
+the controller releases the brake. By 1.05 s the rope is retrieving at
+0.000321 m/s, guide spin is -0.01144 rad/s, and the final energy discrepancy
+is 9.32e-10 J. The tiny person displacement (1.29e-8 m) is explicitly not useful
+travel. Source and wrapper hashes remain unchanged. Its separate 0.1 s BDF
+comparison differs by 5.45e-8 in q, 3.65e-5 in v (mixed SI coordinates) and
+2.01e-8 in circuit states. Receipt: `work/n09-radau-preload-v1`.
+
+This demonstrates that changing physical stiffness/damping is not necessary
+to complete this preload. It is evidence about this solver/scenario, not a
+general proof of the exact source of every prior BDF failure. Stop polishing
+that BDF branch here. Continue with Radau for the actual motion checks.
+
+The next prospective campaign is three 6.2 s runs: 16 local cells, its tighter
+time tolerance, and 32 local cells, each with a 1,200 s review budget. It requests
+50 mm travel, service stop, load transfer and isolated hold, retaining all
+load vectors at a common 10 ms observation clock and peaks at accepted steps
+and their midpoints. The driver is `work/n09_routed_retrieval_campaign.py`.
+The first driver attempt was intentionally aborted when an observer closure
+bug was found before qualification; no result is credited. The extracted
+observer and vector/clock comparator have two passing regression tests before
+the fresh V2 campaign. Longer hold duty, event/peak comparisons, restarts,
+physical spooling and complete launch lifecycle remain separate obligations.
