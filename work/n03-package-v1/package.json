@@ -1,0 +1,1163 @@
+{
+  "schema": "n03-package-v1",
+  "name": "conditional-direct-winding",
+  "components": [
+    {
+      "name": "left_motor",
+      "group": "motor",
+      "mass_kg": 1.4,
+      "center_m": [
+        -0.15,
+        0.285,
+        0
+      ],
+      "dimensions_m": [
+        0.063,
+        0.1,
+        0.063
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_family",
+      "source": "Flipsky 63100 family; exact shaft/revision unconfirmed",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_gear",
+      "group": "gear",
+      "mass_kg": 4.5,
+      "center_m": [
+        -0.15,
+        0.16,
+        0
+      ],
+      "dimensions_m": [
+        0.09,
+        0.14,
+        0.09
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_limiter",
+      "group": "limiter",
+      "mass_kg": 2.48,
+      "center_m": [
+        -0.15,
+        0.02,
+        -0.16
+      ],
+      "dimensions_m": [
+        0.11,
+        0.08,
+        0.11
+      ],
+      "owner": "equipment",
+      "mass_basis": "historical_catalogue",
+      "source": "TL350-2 historical mass; off-axis packaging proxy, torque path requires layout review",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_drum",
+      "group": "drum",
+      "mass_kg": 0.4582986778983329,
+      "center_m": [
+        -0.15,
+        0,
+        0
+      ],
+      "dimensions_m": [
+        0.15,
+        0.126,
+        0.15
+      ],
+      "owner": "equipment",
+      "mass_basis": "geometry",
+      "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_disc",
+      "group": "disc",
+      "mass_kg": 1.0087075241043846,
+      "center_m": [
+        -0.15,
+        -0.075,
+        0
+      ],
+      "dimensions_m": [
+        0.2032,
+        0.0039624,
+        0.2032
+      ],
+      "owner": "equipment",
+      "mass_basis": "geometry",
+      "source": "Solid steel disc; no slots or unsubstantiated weight reduction",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_caliper_-0.145",
+      "group": "caliper",
+      "mass_kg": 2.49,
+      "center_m": [
+        -0.15,
+        -0.075,
+        -0.145
+      ],
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_caliper_0.145",
+      "group": "caliper",
+      "mass_kg": 2.49,
+      "center_m": [
+        -0.15,
+        -0.075,
+        0.145
+      ],
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_hub_bearings_disconnect",
+      "group": "interfaces",
+      "mass_kg": 0.75,
+      "center_m": [
+        -0.15,
+        0.075,
+        0
+      ],
+      "dimensions_m": [
+        0.1,
+        0.02,
+        0.1
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_launcher",
+      "group": "launcher",
+      "mass_kg": 0.55,
+      "center_m": [
+        -0.25,
+        0.1,
+        0.04
+      ],
+      "dimensions_m": [
+        0.06,
+        0.2,
+        0.06
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_projectile",
+      "group": "projectile",
+      "mass_kg": 0.45,
+      "center_m": [
+        -0.25,
+        -0.045,
+        0.04
+      ],
+      "dimensions_m": [
+        0.04,
+        0.09,
+        0.04
+      ],
+      "owner": "projectile",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "left_rope",
+      "group": "rope",
+      "mass_kg": 0.3,
+      "center_m": [
+        -0.15,
+        0,
+        0
+      ],
+      "dimensions_m": [
+        0.15,
+        0.12,
+        0.15
+      ],
+      "owner": "variable_rope",
+      "mass_basis": "allocated",
+      "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_motor",
+      "group": "motor",
+      "mass_kg": 1.4,
+      "center_m": [
+        0.15,
+        0.285,
+        0
+      ],
+      "dimensions_m": [
+        0.063,
+        0.1,
+        0.063
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_family",
+      "source": "Flipsky 63100 family; exact shaft/revision unconfirmed",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_gear",
+      "group": "gear",
+      "mass_kg": 4.5,
+      "center_m": [
+        0.15,
+        0.16,
+        0
+      ],
+      "dimensions_m": [
+        0.09,
+        0.14,
+        0.09
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_limiter",
+      "group": "limiter",
+      "mass_kg": 2.48,
+      "center_m": [
+        0.15,
+        0.02,
+        -0.16
+      ],
+      "dimensions_m": [
+        0.11,
+        0.08,
+        0.11
+      ],
+      "owner": "equipment",
+      "mass_basis": "historical_catalogue",
+      "source": "TL350-2 historical mass; off-axis packaging proxy, torque path requires layout review",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_drum",
+      "group": "drum",
+      "mass_kg": 0.4582986778983329,
+      "center_m": [
+        0.15,
+        0,
+        0
+      ],
+      "dimensions_m": [
+        0.15,
+        0.126,
+        0.15
+      ],
+      "owner": "equipment",
+      "mass_basis": "geometry",
+      "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_disc",
+      "group": "disc",
+      "mass_kg": 1.0087075241043846,
+      "center_m": [
+        0.15,
+        -0.075,
+        0
+      ],
+      "dimensions_m": [
+        0.2032,
+        0.0039624,
+        0.2032
+      ],
+      "owner": "equipment",
+      "mass_basis": "geometry",
+      "source": "Solid steel disc; no slots or unsubstantiated weight reduction",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_caliper_-0.145",
+      "group": "caliper",
+      "mass_kg": 2.49,
+      "center_m": [
+        0.15,
+        -0.075,
+        -0.145
+      ],
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_caliper_0.145",
+      "group": "caliper",
+      "mass_kg": 2.49,
+      "center_m": [
+        0.15,
+        -0.075,
+        0.145
+      ],
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "owner": "equipment",
+      "mass_basis": "published_class",
+      "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_hub_bearings_disconnect",
+      "group": "interfaces",
+      "mass_kg": 0.75,
+      "center_m": [
+        0.15,
+        0.075,
+        0
+      ],
+      "dimensions_m": [
+        0.1,
+        0.02,
+        0.1
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_launcher",
+      "group": "launcher",
+      "mass_kg": 0.55,
+      "center_m": [
+        0.25,
+        0.1,
+        0.04
+      ],
+      "dimensions_m": [
+        0.06,
+        0.2,
+        0.06
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_projectile",
+      "group": "projectile",
+      "mass_kg": 0.45,
+      "center_m": [
+        0.25,
+        -0.045,
+        0.04
+      ],
+      "dimensions_m": [
+        0.04,
+        0.09,
+        0.04
+      ],
+      "owner": "projectile",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "right_rope",
+      "group": "rope",
+      "mass_kg": 0.3,
+      "center_m": [
+        0.15,
+        0,
+        0
+      ],
+      "dimensions_m": [
+        0.15,
+        0.12,
+        0.15
+      ],
+      "owner": "variable_rope",
+      "mass_basis": "allocated",
+      "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "battery",
+      "group": "battery",
+      "mass_kg": 2.5,
+      "center_m": [
+        0,
+        0.22,
+        -0.2
+      ],
+      "dimensions_m": [
+        0.1,
+        0.14,
+        0.16
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "esc_cooling",
+      "group": "electrical",
+      "mass_kg": 0.8,
+      "center_m": [
+        0,
+        0.27,
+        0.15
+      ],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.06
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "frame_guards",
+      "group": "structure",
+      "mass_kg": 2.0,
+      "center_m": [
+        0,
+        0.09,
+        -0.04
+      ],
+      "dimensions_m": [
+        0.46,
+        0.02,
+        0.4
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "harness_connectors",
+      "group": "harness",
+      "mass_kg": 2.0,
+      "center_m": [
+        0,
+        0.0,
+        -0.28
+      ],
+      "dimensions_m": [
+        0.4,
+        0.12,
+        0.12
+      ],
+      "owner": "person_harness",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "brake_release_supply",
+      "group": "release",
+      "mass_kg": 1.0,
+      "center_m": [
+        0,
+        0.1,
+        0.19
+      ],
+      "dimensions_m": [
+        0.1,
+        0.14,
+        0.08
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "wiring_sensors_contactors_remote",
+      "group": "electrical",
+      "mass_kg": 1.2,
+      "center_m": [
+        0,
+        0.12,
+        -0.04
+      ],
+      "dimensions_m": [
+        0.1,
+        0.06,
+        0.1
+      ],
+      "owner": "equipment",
+      "mass_basis": "allocated",
+      "source": "Provisional engineering allocation; not measured",
+      "shape": "uniform_box_proxy",
+      "price": null,
+      "price_status": "unquoted",
+      "dimensions_status": "provisional",
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "architecture": {
+    "cable": "one winding drum per line through finite fairlead to projectile",
+    "torque_path": [
+      "motor",
+      "gearbox",
+      "limiter",
+      "synchronizing output disconnect",
+      "drum"
+    ],
+    "holding_path": [
+      "drum",
+      "disc",
+      "spring-applied calipers",
+      "frame",
+      "harness"
+    ],
+    "launch": {
+      "disconnect": "open",
+      "brake": "released with explicit drag",
+      "store": "same drum, no reset"
+    },
+    "capture": {
+      "disconnect": "synchronize before lock",
+      "brake": "actual ramp and heat"
+    },
+    "retrieve": {
+      "disconnect": "engaged",
+      "brake": "released or service stopping",
+      "store": "same drum, finite capacity"
+    },
+    "hold": {
+      "disconnect": "may open only after verified transfer",
+      "brake": "applied downstream of disconnect"
+    }
+  },
+  "drum": {
+    "core_radius_m": 0.04,
+    "width_m": 0.12,
+    "flange_radius_m": 0.075,
+    "rope_diameter_m": 0.005,
+    "hardware_mass_kg": 0.4582986778983329,
+    "hardware_spin_inertia_kg_m2": 0.00117708824250486,
+    "disc_mass_kg": 1.0087075241043846,
+    "disc_spin_inertia_kg_m2": 0.005206221970009478,
+    "shaft_axis": [
+      0,
+      1,
+      0
+    ],
+    "hardware_inertia_excludes": "hub/shaft/disconnect pending explicit allocation"
+  },
+  "sources": {
+    "motor": "https://flipsky.net/products/flipsky-sensored-outrunner-brushless-dc-motor-battle-hardened-63100-140kv-170kv-190kv-5500w",
+    "gear": "https://www.nbmito.com/product/straight-tooth-series/plf-series-planetary-gearbox.html",
+    "brake": "https://www.wcbranham.com/brakes-caliper-disc/pneumatic-spring-applied-brakes/pfs47-series/4004-0222"
+  },
+  "limitations": [
+    "Not a clearance-verified assembly; proxy envelopes and off-axis limiter require routing review",
+    "Launcher 500 J input is not demonstrated by the 0.55 kg-per-side allocation",
+    "Hub/shaft/disconnect inertia must be bounded before launch acceptance",
+    "No verified level-wind or dynamic brake duty",
+    "Exact motor shaft/flange variant unknown",
+    "All prices unquoted; no cheapness claim",
+    "Harness proxy is not a fitted harness"
+  ]
+}

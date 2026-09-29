@@ -38,4 +38,20 @@ its current 43.137 kg allocation explicitly misses that target. The physical
 load requirement and motor remain unchanged. Thirty-seven focused tests pass.
 The early omitted-storage-inertia result is retained as superseded, not a pass.
 
-N03–N18 remain open; N19–N22 retain their external-evidence dependencies.
+N02 checkpoint: `500a9d1`.
+
+## N03 — conditional package checkpoint
+
+[Package report](n03-provisional-package.md). The explicit reference currently
+weighs 45.854 kg and has a bulky 0.726 x 0.800 x 0.570 m proxy envelope. Mass
+ownership and nominal overlaps are audited; no compact/cheap hardware claim.
+Updated projectile/drum/launcher mass invalidates the old 15 m/s launch screen;
+a distinct 13 m/s candidate passes necessary bounds except mass. Physical launch
+force history, exact mechanical interfaces, level winding and pricing remain
+unqualified and must not be manufactured from assumptions.
+
+The conditional package is available to N04; final N03 acceptance remains open
+until its complete physical interface/inertia requirements are bounded. This
+is computer work, not a request for the user to perform a physical test.
+
+N04–N18 remain open; N19–N22 retain their external-evidence dependencies.

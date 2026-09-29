@@ -28,6 +28,8 @@ class Design:
     guide_drag_N:float=2.
     launcher_work_J:float=500.
     launch_speed_m_s:float=15.
+    launcher_mass_kg:float=.55
+    projectile_mass_kg:float=.45
 
 
 def inventory(d,caliper_mass):
@@ -36,7 +38,7 @@ def inventory(d,caliper_mass):
     return {'motors':2*1.4,'gearboxes':2*d.gear_mass_kg,'limiters':2*2.48,
         'calipers':2*d.calipers_per_drive*caliper_mass,'discs':2*disc,'spools_and_hubs':2*d.dry_spool_kg,
         'rope_20m_per_side':40*d.rope_density_kg_m,'battery':2.5,'esc_and_cooling':.8,
-        'frame_and_guards':2.,'harness_and_connectors':2.,'launchers_and_projectiles':2.,
+        'frame_and_guards':2.,'harness_and_connectors':2.,'launchers_and_projectiles':2*(d.launcher_mass_kg+d.projectile_mass_kg),
         'brake_release_supply':1.,'disconnects_and_bearings':1.5,'wiring_contactors_sensing_remote':1.2,
         'traction_and_tail_rollers':.8 if d.architecture=='traction_capstan' else 0.}
 
@@ -72,9 +74,9 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
         # This is an optimistic energy lower bound at each inventory slice, not
         # one fictitious transient with all rope simultaneously wound and flying.
         launch=launch_screen((Rotor('output-spool-and-disc',j,6500.),),(),'output-spool-and-disc',radius_m=radius,
-            projectile_mass_kg=.45,launcher_work_j=d.launcher_work_J,desired_line_speed_m_s=d.launch_speed_m_s,
+            projectile_mass_kg=d.projectile_mass_kg,launcher_work_j=d.launcher_work_J,desired_line_speed_m_s=d.launch_speed_m_s,
             travel_m=range_m,guide_drag_n=d.guide_drag_N,tail_tension_n=d.tail_launch_N)
-        grav=.45*9.81*h
+        grav=d.projectile_mass_kg*9.81*h
         # All paid line at projectile speed is a conservative kinetic envelope,
         # not a lower bound or a real predicted velocity profile.
         rope_kinetic=.5*d.rope_density_kg_m*deployed*d.launch_speed_m_s**2
