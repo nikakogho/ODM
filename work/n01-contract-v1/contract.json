@@ -1,0 +1,601 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "approved_date": "2026-09-29",
+    "scope": "Simulation only; engineered receivers; no purchasing, vendor messages or physical trials",
+    "fixed": {
+      "motor_count": 2,
+      "motor_kv_rpm_per_V": 140,
+      "motor_family": "Flipsky 63100",
+      "maximum_person_mass_kg": 120
+    },
+    "provisional": {
+      "person_masses_kg": [
+        60,
+        90,
+        120
+      ],
+      "equipment_budget_kg": 40,
+      "useful_line_m": 16,
+      "nominal_line_speed_m_s": 0.5,
+      "receiver_ranges_m": [
+        4,
+        8,
+        16
+      ],
+      "angles_from_vertical_deg": [
+        0,
+        30,
+        60
+      ],
+      "accelerations_m_s2": [
+        0,
+        0.5,
+        1
+      ],
+      "gear_ratios": [
+        16,
+        25,
+        40
+      ],
+      "bus_voltage_V": [
+        42,
+        50.4,
+        58.8
+      ],
+      "drive_efficiency": [
+        0.75,
+        0.85,
+        0.95
+      ],
+      "cable_EA_N": [
+        10000,
+        250000,
+        2500000
+      ],
+      "cable_density_kg_m": [
+        0.015,
+        0.03
+      ],
+      "cable_diameter_m": [
+        0.005
+      ],
+      "friction_coefficient": [
+        0.08,
+        0.16,
+        0.3
+      ],
+      "launcher_work_J": [
+        78.75,
+        200,
+        500
+      ],
+      "launch_speed_m_s": [
+        10,
+        15,
+        20
+      ],
+      "launch_guide_drag_N": [
+        0.5,
+        2,
+        5
+      ],
+      "launch_tail_force_N": [
+        0,
+        2,
+        40
+      ],
+      "price_ceiling": null,
+      "exact_bought_revisions_confirmed": false
+    },
+    "acceptance": {
+      "protocol": "N-output-v1; prospective engineering-output comparisons, not replacement of historical cable-node gates",
+      "position_absolute_m": 0.002,
+      "velocity_absolute_m_s": 0.005,
+      "angle_absolute_rad": 0.005,
+      "force_absolute_N": 2,
+      "force_relative": 0.005,
+      "current_absolute_A": 0.2,
+      "temperature_absolute_K": 0.5,
+      "event_time_absolute_s": 0.0001,
+      "energy_absolute_J": 1e-06,
+      "energy_relative": 1e-05,
+      "independent_reference_required": true,
+      "historical_failures_must_remain": true,
+      "engineering_limits": {
+        "final_position_error_m": 0.01,
+        "nominal_overshoot_m": 0.1,
+        "fault_descent_m": 0.15,
+        "hold_speed_m_s": 0.005
+      },
+      "note": "Numerical budgets are abs+relative where both exist; no physical safety claim. Component ratings remain candidate inputs, not thresholds adjusted to outcomes."
+    },
+    "budgets": {
+      "exploratory_case_wall_s": 600,
+      "investigation_wall_s": 1800,
+      "mission_runtime_target_s": 600,
+      "budget_failure_is_not_physics_failure": true
+    },
+    "scenarios": [
+      {
+        "id": "S01",
+        "name": "supported-preload-retrieve-stop-hold",
+        "lines": 1,
+        "travel_m": 0.5,
+        "hold_s": 10,
+        "support": "explicit wall/ground",
+        "expected": "nominal within declared limits",
+        "milestone": "N05"
+      },
+      {
+        "id": "S02",
+        "name": "launch-capture",
+        "lines": 1,
+        "range_m": 8,
+        "support": "explicit ground launch support",
+        "expected": "capture or recorded physical miss",
+        "milestone": "N06"
+      },
+      {
+        "id": "S03",
+        "name": "miss-no-load-transfer",
+        "lines": 1,
+        "range_m": 8,
+        "support": "same as S02",
+        "expected": "loading inhibited",
+        "milestone": "N06"
+      },
+      {
+        "id": "S04",
+        "name": "continuous-single-line",
+        "lines": 1,
+        "travel_m": 0.5,
+        "hold_s": 10,
+        "support": "declared contacts only",
+        "expected": "no state reset between phases",
+        "milestone": "N07"
+      },
+      {
+        "id": "S05",
+        "name": "free-suspended-retrieve-stop",
+        "lines": 1,
+        "travel_m": 0.5,
+        "hold_s": 10,
+        "support": "none except cable",
+        "expected": "nominal or retained design failure; no added brace",
+        "milestone": "N13"
+      },
+      {
+        "id": "S06",
+        "name": "dual-simultaneous",
+        "lines": 2,
+        "travel_m": 0.5,
+        "hold_s": 10,
+        "support": "declared contacts only",
+        "expected": "shared body and power",
+        "milestone": "N13"
+      },
+      {
+        "id": "S07",
+        "name": "dual-delayed-capture",
+        "lines": 2,
+        "capture_delay_s": 0.5,
+        "support": "declared contacts only",
+        "expected": "no assumed equal load split",
+        "milestone": "N13"
+      },
+      {
+        "id": "S08",
+        "name": "one-line-miss-or-loss",
+        "lines": 2,
+        "support": "declared contacts only",
+        "expected": "evaluate actual single-line load/failure",
+        "milestone": "N14"
+      },
+      {
+        "id": "S09",
+        "name": "long-line-operational-duty",
+        "lines": 2,
+        "initial_deployed_m": 16,
+        "retrieval_m": 8,
+        "line_speed_m_s": 0.5,
+        "hold_s": 60,
+        "support": "declared geometry",
+        "expected": "complete useful duty, not 16 m vertical-rise assumption",
+        "milestone": "N14"
+      },
+      {
+        "id": "S10",
+        "name": "slack-pickup-and-emergency-stop",
+        "lines": 1,
+        "slack_m": 0.1,
+        "support": "declared geometry",
+        "expected": "resolved peak force/impulse, no clipping",
+        "milestone": "N09"
+      },
+      {
+        "id": "S11",
+        "name": "power-and-command-loss",
+        "lines": 2,
+        "faults": [
+          "command loss",
+          "power disconnect",
+          "full battery regen",
+          "weak brake",
+          "slow brake"
+        ],
+        "support": "declared geometry",
+        "expected": "actual actuator response; retained hazardous outcomes",
+        "milestone": "N10"
+      },
+      {
+        "id": "S12",
+        "name": "sensor-and-compound-faults",
+        "lines": 2,
+        "faults": [
+          "common bias",
+          "dropout",
+          "jam plus power loss",
+          "one receiver loss plus delayed brake"
+        ],
+        "support": "declared geometry",
+        "expected": "coverage and missed detections explicit",
+        "milestone": "N14"
+      },
+      {
+        "id": "S13",
+        "name": "thermal-repeated-duty",
+        "lines": 2,
+        "cycles": 10,
+        "cooldown_s": 60,
+        "support": "same as S09",
+        "expected": "accumulated temperatures/current/energy; no reset",
+        "milestone": "N14"
+      },
+      {
+        "id": "S14",
+        "name": "geometry-fit-and-material-extrema",
+        "lines": 2,
+        "support": "declared geometry",
+        "expected": "60/90/120 kg and parameter extrema; invalid configurations rejected",
+        "milestone": "N11"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "C01",
+        "claim": "reduced supported-motion campaign only",
+        "status": "bounded historical evidence",
+        "report": "docs/e03-e07-checkpoint-status.md",
+        "entry": "simulation/scripts/run_e04_campaign.py",
+        "command": "python simulation/scripts/run_e04_campaign.py --stage E04 --only nominal --output {output}"
+      },
+      {
+        "id": "C02",
+        "claim": "physical-rotor launch/holding algebra only",
+        "status": "bounded historical evidence",
+        "report": "docs/r05-launch-routing-reconciliation.md",
+        "entry": "simulation/scripts/run_r05_routing.py",
+        "command": "python simulation/scripts/run_r05_routing.py --output {output}"
+      },
+      {
+        "id": "C03",
+        "claim": "quasistatic drivetrain bounds only",
+        "status": "bounded historical evidence",
+        "report": "docs/r31-market-screen-2026-09-16.md",
+        "entry": "scripts/run_drivetrain_feasibility_screen.py",
+        "command": "python -m scripts.run_drivetrain_feasibility_screen --output {output}"
+      },
+      {
+        "id": "C04",
+        "claim": "combined nominal brake/mass screen only",
+        "status": "conditional not BOM",
+        "report": "docs/r32-combined-caliper-envelope.md",
+        "entry": "scripts/run_combined_caliper_capacity.py",
+        "command": "python -m scripts.run_combined_caliper_capacity --output {output}"
+      },
+      {
+        "id": "C05",
+        "claim": "fixed-material 16-segment 100 ms retension temporal refinement only",
+        "status": "bounded historical evidence",
+        "report": "docs/r30-increment-refinement-diagnosis.md",
+        "entry": "scripts/run_resolved_cable_campaign.py",
+        "command": "python -m scripts.run_resolved_cable_campaign --increment-refined --output {output}"
+      },
+      {
+        "id": "C06",
+        "claim": "spatial cable qualification",
+        "status": "failed",
+        "report": "docs/r30-increment-refinement-diagnosis.md",
+        "entry": "scripts/resolved_cable_modes.py",
+        "command": "python -m scripts.resolved_cable_modes --meshes 64 128 --output {output}"
+      },
+      {
+        "id": "C07",
+        "claim": "data validation tooling not real measurements",
+        "status": "bounded historical evidence",
+        "report": "docs/r33-validation-protocol-draft.md",
+        "entry": "simulation/src/odm_sim/r33_analysis.py",
+        "command": "python -m unittest discover -s simulation/tests -p test_r33*.py"
+      }
+    ],
+    "external_claims": {
+      "hardware_ready": false,
+      "human_use_validated": false,
+      "arbitrary_wall_attachment": false,
+      "complete_system_qualified": false
+    }
+  },
+  "milestones": {
+    "N01": {
+      "name": "Freeze the mission, evidence inventory and acceptance contract",
+      "r_ids": [
+        "R29",
+        "R30",
+        "R32",
+        "R40"
+      ],
+      "status": "open"
+    },
+    "N02": {
+      "name": "Whole-device go/no-go bounds and architecture comparison",
+      "r_ids": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R14",
+        "R31",
+        "R32"
+      ],
+      "status": "open"
+    },
+    "N03": {
+      "name": "Select a simulation architecture and concrete provisional package",
+      "r_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R18",
+        "R21",
+        "R30",
+        "R31",
+        "R32"
+      ],
+      "status": "open"
+    },
+    "N04": {
+      "name": "One owned state, parameter contract and restartable runtime",
+      "r_ids": [
+        "R01",
+        "R12",
+        "R13",
+        "R22",
+        "R29",
+        "R30"
+      ],
+      "status": "open"
+    },
+    "N05": {
+      "name": "Geometry-consistent supported retrieve/stop/hold vertical slice",
+      "r_ids": [
+        "R06",
+        "R07",
+        "R08",
+        "R13",
+        "R19",
+        "R22",
+        "R24",
+        "R37"
+      ],
+      "status": "open"
+    },
+    "N06": {
+      "name": "Join launch, actual payout and receiver capture",
+      "r_ids": [
+        "R04",
+        "R05",
+        "R14",
+        "R15",
+        "R16",
+        "R22"
+      ],
+      "status": "open"
+    },
+    "N07": {
+      "name": "First continuous single-line launch-to-stop mission",
+      "r_ids": [
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R22",
+        "R25",
+        "R29",
+        "R37"
+      ],
+      "status": "open"
+    },
+    "N08": {
+      "name": "Decide exactly which cable detail changes engineering conclusions",
+      "r_ids": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R28",
+        "R29"
+      ],
+      "status": "open"
+    },
+    "N09": {
+      "name": "Qualified distributed 3D cable with moving material and guides",
+      "r_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "status": "open"
+    },
+    "N10": {
+      "name": "Complete physical drivetrain, power and thermal fault paths",
+      "r_ids": [
+        "R06",
+        "R07",
+        "R08",
+        "R18",
+        "R27"
+      ],
+      "status": "open"
+    },
+    "N11": {
+      "name": "Detailed body, harness, structure and environment join",
+      "r_ids": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R30",
+        "R32"
+      ],
+      "status": "open"
+    },
+    "N12": {
+      "name": "Measured-signal controls and actual fault responses",
+      "r_ids": [
+        "R22",
+        "R23",
+        "R24",
+        "R27"
+      ],
+      "status": "open"
+    },
+    "N13": {
+      "name": "Full-fidelity single- and dual-line missions",
+      "r_ids": [
+        "R25",
+        "R26",
+        "R29",
+        "R37"
+      ],
+      "status": "open"
+    },
+    "N14": {
+      "name": "Operational envelope, compound faults and endurance",
+      "r_ids": [
+        "R16",
+        "R24",
+        "R27",
+        "R28"
+      ],
+      "status": "open"
+    },
+    "N15": {
+      "name": "Whole-design feasibility and design choice revisited with dynamics",
+      "r_ids": [
+        "R18",
+        "R21",
+        "R30",
+        "R31",
+        "R32"
+      ],
+      "status": "open"
+    },
+    "N16": {
+      "name": "Independent integrated verification and runtime seal",
+      "r_ids": [
+        "R12",
+        "R13",
+        "R29"
+      ],
+      "status": "open"
+    },
+    "N17": {
+      "name": "Usable solver-backed 3D explorer and reproducible release",
+      "r_ids": [
+        "R30",
+        "R37",
+        "R38",
+        "R39"
+      ],
+      "status": "open"
+    },
+    "N18": {
+      "name": "Measurement-ready software completion and external handoff",
+      "r_ids": [
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R39",
+        "R40"
+      ],
+      "status": "open"
+    },
+    "N19": {
+      "name": "Acquire and qualify missing real evidence \u2014 external dependency",
+      "r_ids": [
+        "R34"
+      ],
+      "status": "open"
+    },
+    "N20": {
+      "name": "Calibrate and establish identifiability \u2014 computer work after N19",
+      "r_ids": [
+        "R35"
+      ],
+      "status": "open"
+    },
+    "N21": {
+      "name": "Held-out physical validation and discrepancy repair",
+      "r_ids": [
+        "R36"
+      ],
+      "status": "open"
+    },
+    "N22": {
+      "name": "Final R40 acceptance and calibrated release",
+      "r_ids": [
+        "R37",
+        "R38",
+        "R39",
+        "R40"
+      ],
+      "status": "open"
+    }
+  },
+  "manifest": {
+    "docs\\big-picture-roadmap-2026-09-24.md": "1e8c70cf1444c46b605b5c4e3de545566bd1dfd9b34b3fad84e6f48e3e91ff70",
+    "docs\\e03-e07-checkpoint-status.md": "4637b33f6ffa49ab84a3f39e7b5f3ae8a990dba87be6bb483405cd4ec882be73",
+    "docs\\r05-launch-routing-reconciliation.md": "f454c137d80dc6822ceb9556e6a75a1a0a6e880cd498ee9b19e0d960fe418540",
+    "docs\\r30-increment-refinement-diagnosis.md": "ce2f67a3c52231605600d7c256f10b7ff89a8fef78a5509517076705c5cea484",
+    "docs\\r31-market-screen-2026-09-16.md": "d5d590de55f9d7bf84be22c96902fc326277ba73e3a8a0429b25a6998f35716f",
+    "docs\\r32-combined-caliper-envelope.md": "4a307178c5a9cc52ccc1baaabb979fa04827b7bd02a1524678c0a69dab9c1dcf",
+    "docs\\r33-validation-protocol-draft.md": "59a1458e3ba476a05fea6113885524ce6e4215e34700573c25b4c8b0aa762c7b",
+    "scripts\\n_programme.py": "379901371d0a71cd6727e780c8e601fc59c52ea58b10917b65c20c233b9159ff",
+    "scripts\\resolved_cable_modes.py": "87ce1cd388336aa09be1cf79493ec64048900679dc802dfca84c33541bcb5171",
+    "scripts\\run_combined_caliper_capacity.py": "9b47f657a8b7e057372774abcc0ac34b26d21fb45f37a0ec5dae38af23510209",
+    "scripts\\run_drivetrain_feasibility_screen.py": "d452c15d53e5ad1b2dbacfefd070492e4c8b465708cf19353ded8cbe4cde53ab",
+    "scripts\\run_resolved_cable_campaign.py": "ccd2dfbf214534d2cdfe762ab5870ace4ba5990b7fd63ead5eeea5623f267967",
+    "simulation\\configs\\n-programme-v1.json": "38717b91be07e83fc568f553c01de13c6dcfec117d1b7285ae9adf3e08df4e63",
+    "simulation\\scripts\\run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "simulation\\scripts\\run_r05_routing.py": "c0d152b5d2151e30e2879fbefbd868e21bb9a6fd049d5cfd40a478467136ab82",
+    "simulation\\src\\odm_sim\\r33_analysis.py": "a195ecf089bb6f5af317def7294b0ce59068c2ce5efd3cca0f896de1b68d16d0"
+  },
+  "source_commit": "1fe4387a2b4dff1871cd77f503e4a21f974d0fa9",
+  "passed": true,
+  "scope": "Prospective contract audit, not simulation or parent R completion"
+}

@@ -2,7 +2,8 @@
 
 Planning audit: [24 September big-picture roadmap](big-picture-roadmap-2026-09-24.md)
 defines proposed N01–N22 execution milestones mapped to the existing R programme.
-It awaits approval and does not change the physical/numerical acceptance status below.
+Approved 29 September; [execution ledger](n-programme-progress.md) tracks the
+active programme. Approval does not change the physical/numerical acceptance status below.
 
 ## 24 September: energy-consistent resolved cable correction
 

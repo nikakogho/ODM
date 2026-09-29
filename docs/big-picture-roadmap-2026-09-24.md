@@ -1,7 +1,7 @@
 # Big-picture audit and executable roadmap — 24 September 2026
 
-Status: proposed execution order, awaiting the user's “go ahead”. This audit
-does not start the implementation programme. Source checkpoint: `aa15982`.
+Status: approved by the user's “go ahead” on 29 September 2026. Execution
+starts with N01; progress is in `n-programme-progress.md`. Audit source: `aa15982`.
 The N identifiers below are stable execution milestones, **not replacements
 for R01–R40**. Historical passes, failures and parent R obligations remain.
 Saying “through N07” means finish N01–N07, with evidence and a commit at each.
