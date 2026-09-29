@@ -55,3 +55,27 @@ not a human-only barrier or physical proof of failure.
 The unchanged supported refinement campaign and moving restart campaign
 continue. N09 is open; free-pose/contact/harness work remains an explicit
 integration obligation rather than being hidden behind this baseline pass.
+
+### Warm-start release diagnostic and independent wrench checks
+
+V2 explicitly evaluates the mechanical RHS before starting the unchanged
+120 s interval budget; all setup time is still reported. This removes the
+first-interval compilation failure, but does not solve the entire runtime
+problem. Nine 10 ms intervals are accepted with energy discrepancy at most
+1.514e-8 J. The next interval exhausts its integration budget after 48,151
+mechanical evaluations. Accepted end is 0.09 s of the requested 0.2 s; the
+case remains incomplete (`work/n09-direct-support-release-v2`). Total wall
+time including setup is 645.390 s. Do not extend the timeout blindly.
+
+The accepted prefix shows 5.186 rad/s carrier rotation-vector rate and
+0.423 m/s person speed. The logged carrier angle includes its nonzero initial
+principal-axis orientation and must not be read as an angle change from the
+upright assembly. A relative rotation must be computed from both orientation
+matrices for any user-facing tilt measurement. These are short-prefix model
+outputs, not a converged free-motion envelope or an eventual-stability verdict.
+
+Two independent tests in `test_n09_direct_free_momentum.py` pass in 88.096 s:
+actual package mass/kinetic/RHS parity against the independent reference with
+both body attitudes free, and total linear/angular momentum rate under gravity.
+They include the person, guide rotor, stored helix and phased carriage. This
+supports the wrench diagnosis without resolving the long-run numerical failure.

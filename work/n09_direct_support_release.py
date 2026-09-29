@@ -12,10 +12,18 @@ from scripts import n09_direct_checkpoint as cp,n05_stiff_interval as stiff,n09_
 
 
 def run(receipt,duration=.2,tolerance=1e-6):
+    setup_started=time.perf_counter()
     encoded=cp.from_initial_receipt(json.loads(receipt.read_text()))
     c,m,e,s,old_fixed,base,phase,control,report=cp.unpack(encoded)
     before={**cp.sources(),'work/n09_direct_support_release.py':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     start=s;began=time.perf_counter();failure=None;frames=[];intervals=[];peaks={};fixed=()
+    # Fresh checkpoint imports do not execute the compiled mechanical RHS.
+    # Compile/evaluate it explicitly before the unchanged per-interval budget;
+    # include all setup cost in the reported whole-case wall time.
+    warm_started=time.perf_counter()
+    y,rhs,_=cp.a.d.interval(m,s.drive,environment=e,fixed=fixed,isolated=True,clutch_capacity=120.,brake_capacity=145.)
+    rhs(y)
+    warm_wall=time.perf_counter()-warm_started
     def diagnostic(d):
         mm=m.mechanical;q=np.asarray(d.q);v=np.asarray(d.v)
         return dict(energy_error_J=abs(cp.a.energy(m,e,replace(s,drive=d))-base),
@@ -44,7 +52,7 @@ def run(receipt,duration=.2,tolerance=1e-6):
     return dict(completed=failure is None,failure=failure,duration_s=duration,accepted_end_s=s.drive.time,frames=frames,intervals=intervals,peaks=peaks,
         energy_gate_J=gate,energy_passed=peaks.get('energy_error_J',float('inf'))<=gate,sources=before,sources_unchanged=before==after,
         input_receipt_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest(),input=c,model=asdict(m),removed_support_indices=old_fixed,
-        full_free_body_qualified=False,scope=__doc__,wall_s=time.perf_counter()-began)
+        full_free_body_qualified=False,scope=__doc__,explicit_rhs_warmup_s=warm_wall,wall_s=time.perf_counter()-setup_started)
 
 
 if __name__=='__main__':
