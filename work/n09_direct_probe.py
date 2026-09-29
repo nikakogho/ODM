@@ -15,12 +15,13 @@ def sources():
     return {**initial.sources(),**{p.relative_to(initial.a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
-def run(cells=16,duration=6.2,tolerance=1e-6):
+def run(cells=16,duration=6.2,tolerance=1e-6,*,resume_context=None,on_boundary=None):
     samples=[];hold={'speed':0.};original_advance=stiff.advance;original_solve=stiff.solve_ivp
     def solve(fun,span,state,**kwargs):return original_solve(fun,span,state,**{**kwargs,'method':'Radau'})
     try:
         stiff.advance=observe.observer(original_advance,samples,hold);stiff.solve_ivp=solve
-        result=probe.run(duration,cells,tolerance,budget=1500.,fixture_factory=initial.fixture,source_factory=sources)
+        result=probe.run(duration,cells,tolerance,budget=1500.,fixture_factory=initial.fixture,source_factory=sources,
+            resume_context=resume_context,on_boundary=on_boundary)
     finally:stiff.advance=original_advance;stiff.solve_ivp=original_solve
     result.update(scope=__doc__,uniform_samples=samples,actual_solver='Radau',peak_isolated_person_speed_m_s=hold['speed'])
     return result
