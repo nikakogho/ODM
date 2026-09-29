@@ -136,3 +136,23 @@ refinement. Four isolated processes may run together, with BLAS/OMP each
 limited to one thread and the existing 1,500 s per-case review budget retained.
 The complete numerical comparison and each saved-frame clearance check remain
 mandatory; successful worker exit alone is never sufficient.
+
+### Free-body method checks and comparison-frame correction
+
+The existing initialized BDF method also fails the next 10 ms free-body
+interval within 120 s (`work/n09-free-method-probe-v1`). A prospective,
+explicitly opt-in unit-aware error allocation (`free-guide-v1`) keeps the
+same physical equations and end-to-end gates, but does not solve the stall
+at either tolerance 1e-6 or 1e-7 (`work/n09-free-scale-probe-v1`). All four
+method/stencil checks stall near absolute time 0.0966 s. No completed
+continuation or refinement agreement is claimed. Further tolerance retries
+are not the next action; retain trial states to inspect the local dynamics.
+
+The selected regression passes 24 tests without skips in 126.128 s
+(`work/n09-frame-and-error-scale-tests-v1`). The comparison postprocessor now
+undoes each declared numerical world translation before comparing absolute
+body/hook positions. It does not subtract measured displacements or align
+away a real motion error. This will be applied as a separately retained
+post-audit to the source-frozen V3 trajectory campaign; its original report
+is preserved. Nine targeted comparison/IO/observer tests pass in
+`work/n09-common-frame-comparison-tests-v1`.

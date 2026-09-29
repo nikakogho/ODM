@@ -70,7 +70,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
-    if error_scale not in ('uniform','held-guide-v1'):raise ValueError('Explicit numerical error scale')
+    if error_scale not in ('uniform','held-guide-v1','free-guide-v1'):raise ValueError('Explicit numerical error scale')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -156,6 +156,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if error_scale=='held-guide-v1':
         from scripts.n09_error_scales import held_guide
         absolute_tolerance=held_guide(m,env,start,fixed,origin,tolerance)
+    elif error_scale=='free-guide-v1':
+        from scripts.n09_free_error_scales import allocate
+        absolute_tolerance=allocate(m,env,start,fixed,origin,tolerance)
     solver=InitializedBDF if method=='BDF' else method
     solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=solver,rtol=tolerance,atol=absolute_tolerance,
         max_step=min(maximum_step,duration),dense_output=True,events=events,

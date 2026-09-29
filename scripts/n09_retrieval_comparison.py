@@ -24,6 +24,25 @@ def complete(run):
         if any(type(x) not in (int,float) or not math.isfinite(x) for x in outputs.values()):raise ValueError('Finite numeric output samples required')
 
 
+def assembly_frame(run):
+    """Undo a declared numerical origin translation for position comparisons.
+
+    Force/velocity components and orientations are unchanged by translation.
+    Do not modify the retained trajectory or align away an actual motion error.
+    """
+    shift=run.get('report',{}).get('world_translation_m',[0.,0.,0.])
+    if not isinstance(shift,(list,tuple)) or len(shift)!=3 or any(type(x) not in (int,float) or not math.isfinite(x) for x in shift):raise ValueError('Finite declared frame translation required')
+    result={**run,'uniform_samples':[]}
+    for sample in run['uniform_samples']:
+        output=dict(sample['outputs'])
+        for prefix in ('person_position','carrier_position','hook_position'):
+            for j in range(3):
+                key=prefix+'_'+str(j)
+                if key in output:output[key]-=shift[j]
+        result['uniform_samples'].append({**sample,'outputs':output})
+    return result
+
+
 def assess(A,B):
     complete(A);complete(B)
     if A['duration_s']!=B['duration_s']:raise ValueError('Matching complete durations required')
@@ -32,7 +51,7 @@ def assess(A,B):
         c=copy.deepcopy(run['input']);c['cable'].pop('cells',None);c['cable'].pop('partition',None)
         return c
     if physical_config(A)!=physical_config(B):raise ValueError('Refinement cannot change physical inputs')
-    histories=compare(A,B)
+    histories=compare(assembly_frame(A),assembly_frame(B))
     ea=A['events'];eb=B['events'];sequence=[e['event'] for e in ea]==[e['event'] for e in eb]
     events=[]
     if sequence:

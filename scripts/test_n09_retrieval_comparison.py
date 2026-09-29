@@ -34,6 +34,19 @@ class Tests(unittest.TestCase):
         r=self.fixture();r['uniform_samples'][1]['outputs']['extra']=0.
         with self.assertRaises(ValueError):q.complete(r)
 
+    def test_declared_frame_translation_is_undone_without_aligning_motion(self):
+        a=self.fixture();a['report']={'world_translation_m':[.2,-.3,.4]}
+        a['uniform_samples'][0]['outputs'].update(person_position_0=.5,carrier_position_1=.6,hook_position_2=.7,person_velocity_0=2.)
+        original=copy.deepcopy(a);b=q.assembly_frame(a)
+        self.assertEqual(a,original)
+        self.assertAlmostEqual(b['uniform_samples'][0]['outputs']['person_position_0'],.3)
+        self.assertAlmostEqual(b['uniform_samples'][0]['outputs']['carrier_position_1'],.9)
+        self.assertAlmostEqual(b['uniform_samples'][0]['outputs']['hook_position_2'],.3)
+        self.assertEqual(b['uniform_samples'][0]['outputs']['person_velocity_0'],2.)
+        for bad in ([0.,0.],[float('nan'),0.,0.],[True,0.,0.]):
+            a['report']['world_translation_m']=bad
+            with self.assertRaises(ValueError):q.assembly_frame(a)
+
     @patch.object(q,'compare',return_value={'passed':True})
     def test_changed_physics_or_sources_are_not_refinements(self,_):
         for defect in ('sources','campaign_sources','stiffness'):
