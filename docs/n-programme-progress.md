@@ -244,3 +244,9 @@ ports: 8/16 and 16/32 spatial comparisons plus a 16-element time refinement
 pass, with five focused fixture/comparison tests. It does not qualify routed
 reversal or the full mission. See `n09-capacity-reversal.md` for boundaries and
 reproduction commands. N09–N18 remain open; no external-only blocker is claimed.
+
+N09.8b completes straight payout/retrieval limiting cases: six full 0.2 s runs
+and four spatial/temporal comparisons pass under frozen sources. These are
+near-unloaded straight cases, not loaded routed motion. The routed person/
+strap/receiver initial equilibrium is now under explicit join verification;
+it is not a launch continuation or an N09 completion claim.

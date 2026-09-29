@@ -627,3 +627,22 @@ The historical nodal gate remains unpassed: spatially interpolated internal
 velocities still differ by 0.2366 m/s. The viscosity remains an assumed 20 N s.
 These results qualify this isolated endpoint/material slack probe, not the
 later local-mesh guide, launch, harness, or full distributed mission.
+
+### N09.8b — complete straight bidirectional transport limits
+
+`work/n09-bidirectional-v1` contains six complete 0.2 s runs: straight payout
+and retrieval, each at 16 and 32 cells plus a tighter-time 32-cell run.
+All four spatial/temporal endpoint/material comparisons pass with unchanged
+source receipts. The greatest sampled force-vector difference is 3.489e-6 N
+and greatest endpoint-speed difference 3.731e-10 m/s. These are near-unloaded
+straight limits, not loaded routed retrieval. No reversal is expected or
+claimed in these cases; the actual end-stop-induced reversal is separate.
+
+The whole-energy sum reports zero difference at floating-point resolution;
+that is not an assertion of mathematically exact time integration. The six
+wall times are 83.86, 192.06, 261.90, 36.53, 203.86 and 268.97 s, including
+differing cold setup and host contention. No cross-case speedup is inferred.
+Reproduce with `python -m work.n09_bidirectional_v1` in a fresh output directory.
+Existing uniform-transport effective-mass, velocity-map and independent-RHS
+tests support these limits; no new claim of full cable-node qualification is
+made. Routed transport, guide spatial qualification and mission joins remain.
