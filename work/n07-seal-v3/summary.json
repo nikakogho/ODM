@@ -1,0 +1,357 @@
+{
+  "passed": true,
+  "checks": {
+    "engineering": true,
+    "refinement": true,
+    "restarts": true,
+    "regression": true,
+    "miss": true
+  },
+  "engineering": {
+    "work\\n07-full-probe-v3": {
+      "mission": true,
+      "source_current": true,
+      "from_before_launch": true,
+      "overshoot": true,
+      "negligible_projection_work": true,
+      "launch_trace_integrity": true
+    },
+    "work\\n07-refined-v3": {
+      "mission": true,
+      "source_current": true,
+      "from_before_launch": true,
+      "overshoot": true,
+      "negligible_projection_work": true,
+      "launch_trace_integrity": true
+    }
+  },
+  "refinement": {
+    "passed": true,
+    "checks": {
+      "same_physics": {
+        "passed": true
+      },
+      "event_order": {
+        "passed": true
+      },
+      "event_time": {
+        "passed": true,
+        "maximum_difference": 2.4016344468691386e-12,
+        "maximum_normalized_error": 2.4016344468691386e-08
+      },
+      "peak_endpoint_tension_N": {
+        "passed": true,
+        "maximum_difference": 1.101840780393104e-06,
+        "maximum_normalized_error": 1.0589289846046295e-07
+      },
+      "peak_receiver_force_N": {
+        "passed": true,
+        "maximum_difference": 1.1421978115322418e-05,
+        "maximum_normalized_error": 1.0932609368546913e-06
+      },
+      "peak_hook_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 3.1353943608092294e-09,
+        "maximum_normalized_error": 6.270788721618459e-07
+      },
+      "peak_paid_length_m": {
+        "passed": true,
+        "maximum_difference": 3.182698549153429e-11,
+        "maximum_normalized_error": 1.5913492745767144e-08
+      },
+      "peak_stop_compression_m": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "peak_handover_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 4.021019311961638e-08,
+        "maximum_normalized_error": 8.042038623923276e-06
+      },
+      "peak_current_A": {
+        "passed": true,
+        "maximum_difference": 5.207268074514104e-07,
+        "maximum_normalized_error": 2.603634037257052e-06
+      },
+      "peak_hold_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 2.3921712375730986e-11,
+        "maximum_normalized_error": 4.784342475146197e-09
+      },
+      "preload_q_position": {
+        "passed": true,
+        "maximum_difference": 5.165645688975928e-12,
+        "maximum_normalized_error": 2.582822844487964e-09
+      },
+      "preload_v_position": {
+        "passed": true,
+        "maximum_difference": 3.161855000044511e-09,
+        "maximum_normalized_error": 6.323710000089022e-07
+      },
+      "preload_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "preload_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "preload_current": {
+        "passed": true,
+        "maximum_difference": 2.4764037768326697e-08,
+        "maximum_normalized_error": 1.2382018884163348e-07
+      },
+      "settle_q_position": {
+        "passed": true,
+        "maximum_difference": 2.1049828546892968e-11,
+        "maximum_normalized_error": 1.0524914273446484e-08
+      },
+      "settle_v_position": {
+        "passed": true,
+        "maximum_difference": 1.5790859869690976e-09,
+        "maximum_normalized_error": 3.1581719739381953e-07
+      },
+      "settle_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "settle_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "settle_current": {
+        "passed": true,
+        "maximum_difference": 2.4661127184799625e-07,
+        "maximum_normalized_error": 1.2330563592399812e-06
+      },
+      "lift_q_position": {
+        "passed": true,
+        "maximum_difference": 5.315292650465153e-11,
+        "maximum_normalized_error": 2.6576463252325766e-08
+      },
+      "lift_v_position": {
+        "passed": true,
+        "maximum_difference": 4.47758713158046e-09,
+        "maximum_normalized_error": 8.95517426316092e-07
+      },
+      "lift_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "lift_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "lift_current": {
+        "passed": true,
+        "maximum_difference": 1.0489912938282941e-08,
+        "maximum_normalized_error": 5.244956469141471e-08
+      },
+      "stop_q_position": {
+        "passed": true,
+        "maximum_difference": 4.5781739510530883e-11,
+        "maximum_normalized_error": 2.289086975526544e-08
+      },
+      "stop_v_position": {
+        "passed": true,
+        "maximum_difference": 2.0604584011207905e-11,
+        "maximum_normalized_error": 4.120916802241581e-09
+      },
+      "stop_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "stop_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "stop_current": {
+        "passed": true,
+        "maximum_difference": 3.5550584698285093e-10,
+        "maximum_normalized_error": 1.7775292349142546e-09
+      },
+      "brake_transfer_q_position": {
+        "passed": true,
+        "maximum_difference": 5.149006221394359e-11,
+        "maximum_normalized_error": 2.5745031106971794e-08
+      },
+      "brake_transfer_v_position": {
+        "passed": true,
+        "maximum_difference": 1.457212714210676e-13,
+        "maximum_normalized_error": 2.914425428421352e-11
+      },
+      "brake_transfer_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "brake_transfer_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "brake_transfer_current": {
+        "passed": true,
+        "maximum_difference": 1.4168222151056398e-11,
+        "maximum_normalized_error": 7.084111075528199e-11
+      },
+      "unload_q_position": {
+        "passed": true,
+        "maximum_difference": 5.1489791597081336e-11,
+        "maximum_normalized_error": 2.5744895798540668e-08
+      },
+      "unload_v_position": {
+        "passed": true,
+        "maximum_difference": 4.485704884794883e-14,
+        "maximum_normalized_error": 8.971409769589767e-12
+      },
+      "unload_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "unload_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "unload_current": {
+        "passed": true,
+        "maximum_difference": 3.225864020350855e-11,
+        "maximum_normalized_error": 1.6129320101754274e-10
+      },
+      "hold_q_position": {
+        "passed": true,
+        "maximum_difference": 5.147460235832568e-11,
+        "maximum_normalized_error": 2.573730117916284e-08
+      },
+      "hold_v_position": {
+        "passed": true,
+        "maximum_difference": 3.322143179041587e-14,
+        "maximum_normalized_error": 6.6442863580831735e-12
+      },
+      "hold_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "hold_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "hold_current": {
+        "passed": true,
+        "maximum_difference": 2.6929847241063953e-14,
+        "maximum_normalized_error": 1.3464923620531977e-13
+      },
+      "final-restart_q_position": {
+        "passed": true,
+        "maximum_difference": 5.1480819607263584e-11,
+        "maximum_normalized_error": 2.5740409803631792e-08
+      },
+      "final-restart_v_position": {
+        "passed": true,
+        "maximum_difference": 7.31597230442093e-14,
+        "maximum_normalized_error": 1.463194460884186e-11
+      },
+      "final-restart_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "final-restart_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "final-restart_current": {
+        "passed": true,
+        "maximum_difference": 2.2771170489538282e-14,
+        "maximum_normalized_error": 1.138558524476914e-13
+      }
+    },
+    "scope": "N-output-v1 boundary states, accepted-step/midpoint peaks and all lifecycle events; not spatial convergence or a proof of every continuous-time extremum"
+  },
+  "continuations": {
+    "work\\n07-resume-settle-v3": {
+      "passed": true,
+      "checks": {
+        "identity": {
+          "passed": true
+        },
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "controller": {
+          "passed": true
+        },
+        "full_state": {
+          "passed": true
+        }
+      }
+    },
+    "work\\n07-resume-hold-v3": {
+      "passed": true,
+      "checks": {
+        "identity": {
+          "passed": true
+        },
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "controller": {
+          "passed": true
+        },
+        "full_state": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "tests": 84,
+  "scope": "Reduced guided launch-to-lift witness; not free suspension, resolved slack, hardware feasibility or physical validation"
+}

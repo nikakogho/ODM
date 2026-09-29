@@ -110,4 +110,20 @@ profile is conditional, not a verified 1.5 kg launcher. Peak tension is about
 diagnostic failures and the immediate-engagement overload fix are retained.
 The final seven-case actual-state replay is `work/n06-replay-v3/replay.html`.
 
-N07–N18 remain open; N19–N22 retain their external-evidence dependencies.
+## N07 — continuous reduced single-line mission, checkpoint complete
+
+[Report](n07-continuous-mission.md). One recorded clock now runs from before
+launch through capture, approximately 2.204 m slack recovery, actual weight
+transfer, 0.496 m rise, stop, guarded isolation and 10.5 s brake-only hold.
+The first full run failed the hold-speed gate; a sustained low-motion handover
+guard fixes the controller without changing that acceptance limit. Peak hold
+speed is now 0.0002204 m/s, peak current 48.8295 A. The failed run is retained.
+
+`work/n07-seal-v3` passes: 84 focused tests, event/output refinement, two exact
+fresh-process restarts and missed-capture loading inhibition. Baseline and
+refined suffix wall times are 634.14 and 995.28 s including compilation;
+the launch prefix has its separate N06 refinement seal. The three-case replay
+was browser-checked and remains explicit about ideal guides and unresolved
+slack shape. N07 does not qualify the full-fidelity system.
+
+N08–N18 remain open; N19–N22 retain their external-evidence dependencies.
