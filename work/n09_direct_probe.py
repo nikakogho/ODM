@@ -12,7 +12,7 @@ from work import n09_routed_retrieval_campaign as observe
 
 def sources():
     paths=[Path(__file__).resolve(),Path(probe.__file__).resolve(),Path(observe.__file__).resolve(),Path(stiff.__file__).resolve(),Path(probe.lifecycle.__file__).resolve(),
-        *[initial.a.restart.ROOT/'scripts'/name for name in ('n09_free_error_scales.py','n09_free_pose_cable_tangent.py','n09_free_pose_structured.py','n09_brake_only_tangent.py')]]
+        *[initial.a.restart.ROOT/'scripts'/name for name in ('n09_free_error_scales.py','n09_free_pose_cable_tangent.py','n09_free_pose_structured.py','n09_brake_only_tangent.py','n09_brake_error_scales.py')]]
     return {**initial.sources(),**{p.relative_to(initial.a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 

@@ -15,11 +15,11 @@ from work import n09_routed_retrieval_campaign as observe,n09_direct_probe as pr
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--free-cells',type=int,default=4)
     p.add_argument('--ea',type=float,default=250000.);p.add_argument('--speed',type=float,default=1.);p.add_argument('--tolerance',type=float,default=1e-6)
-    p.add_argument('--duration',type=float,default=.4);args=p.parse_args()
+    p.add_argument('--duration',type=float,default=.4);p.add_argument('--error-scale',choices=['uniform','brake-guide-v1'],default='uniform');args=p.parse_args()
     if args.output.exists() or not 0<args.duration<=1 or not 0<args.speed<=2:raise ValueError('Fresh bounded wave probe required')
     args.output.mkdir();before=probe.sources();began=time.perf_counter()
     protocol=dict(scope=__doc__,free_cells=args.free_cells,contact_cells=16,ea_N=args.ea,initial_speed_m_s=args.speed,
-        duration_s=args.duration,tolerance=args.tolerance,maximum_step_s=.001,interval_s=.01,case_budget_s=600.,interval_budget_s=120.,
+        duration_s=args.duration,tolerance=args.tolerance,error_scale=args.error_scale,maximum_step_s=.001,interval_s=.01,case_budget_s=600.,interval_budget_s=120.,
         event_gate_s=.0001,energy_gate_rule='1e-6 + 1e-5 * max(1, added kinetic energy, generated heat)',sources=before,
         instrumentation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (args.output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8')
@@ -48,7 +48,7 @@ def main():
                 value=minimum(d)
                 return (-1e-14 if slack else 1e-14) if abs(d.time-now)<1e-14 and abs(value)<1e-12 else value
             s,row=advance(m,e,s,min(.01,args.duration-now),fixed=fixed,isolated=True,clutch_capacity=0.,brake_capacity=145.,tolerance=args.tolerance,
-                maximum_step=.001,mechanical_jacobian='brake-only-local',diagnostics=diagnostic,state_events=((name,root,direction),))
+                maximum_step=.001,mechanical_jacobian='brake-only-local',error_scale=args.error_scale,diagnostics=diagnostic,state_events=((name,root,direction),))
             intervals.append(row)
             for k,v in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),v)
             if row['event']:
