@@ -225,3 +225,11 @@ entry; corrected open-groove geometry retains the seam guard and passes eight
 focused tests. The corrected short loaded-guide disturbance is active, not
 qualified. The static guide figure is explicitly labelled as the earlier
 spherical diagnostic. N09–N18 remain open.
+
+N09.6f closes the canonical isolated slack-pickup spatial and temporal
+comparisons after an exactly equivalent scalar-energy audit optimization.
+The source-isolated qualification is preserved at `f2ea8375`: 25 tests and
+all three full trajectories pass, with unchanged sources. Endpoint spatial
+force error is 1.04039 N; temporal force error is 2.9592e-5 N. The old internal
+nodal failure remains, as do guide/route and full-mission obligations. Receipt:
+`work/n09-explicit-qualification-v13`; details in the working cable report.

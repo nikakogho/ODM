@@ -594,3 +594,36 @@ tested scalar kinetic integral can evaluate the identical energy in linear
 cost. A frozen-checkout V13 campaign first tests that equivalence, then reruns
 16/32 spatial and 32-element temporal cases under one unchanged source. It
 does not compare mismatched source receipts or relax accuracy limits.
+
+### N09.6f — complete source-matched slack qualification
+
+The V13 campaign completes all three 0.4 s cases and both comparisons. The
+exact qualification source is preserved as commit `f2ea8375`, based on
+`ac479e36`, in the `n09-slack-qualification` worktree. Reproduction command:
+`python -m work.n09_explicit_batch` from a fresh output directory at that
+revision. The receipt is copied unchanged to
+`work/n09-explicit-qualification-v13` in the main checkout.
+
+Twenty-five tests pass before the campaign; every case and comparison reports
+unchanged sources. The 16/32 spatial comparison gives endpoint-position
+4.5112e-5 m, endpoint-speed 0.00199414 m/s, vector-force 1.04039 N, and
+peak-force 0.0127419 N differences. The 32-element tighter-time comparison
+gives 8.7118e-10 m, 4.5952e-9 m/s, 2.9592e-5 N and 0.000154462 N respectively.
+Both pass the pre-existing N-output gates. All requested horizons complete;
+no truncated trajectory is credited. The finer run takes 495.42 s, with
+319,124 RHS calls and 18,946 accepted steps; its maximum energy error is
+1.5134e-9 J against 1.1e-5 J. Whole campaign wall time is 1,486.82 s.
+
+The scalar mechanical-energy audit replaces a dense mass-matrix construction
+with the identical kinetic integral. Independent dense/scalar tests cover
+seeded motion and both transport directions. Main-checkout tests additionally
+cover nonuniform partitions and guide spin. A paired operation benchmark
+(`work/n09-energy-audit-benchmark-v1`) measures approximately 169x less time
+for the 32-element **energy operation**, not a mission speedup; the maximum
+energy discrepancy is floating-point roundoff. No force law, material damping
+coefficient, integrator accuracy gate or output threshold is changed.
+
+The historical nodal gate remains unpassed: spatially interpolated internal
+velocities still differ by 0.2366 m/s. The viscosity remains an assumed 20 N s.
+These results qualify this isolated endpoint/material slack probe, not the
+later local-mesh guide, launch, harness, or full distributed mission.

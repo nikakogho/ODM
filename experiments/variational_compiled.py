@@ -29,6 +29,10 @@ def potential(model,q):return reference.potential(model,q)
 
 
 @njit(cache=False)
+def mechanical_energy(model,q,v):return reference.kinetic(model,q,v)+reference.potential(model,q)
+
+
+@njit(cache=False)
 def evaluate_raw(model,q,v,force):
     # Imported formula changes must never reuse a stale on-disk wrapper cache.
     # Derive the scalar kinetic integral and one directional matrix, avoiding

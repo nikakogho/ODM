@@ -1,0 +1,154 @@
+{
+  "checks": {
+    "space": {
+      "passed": true,
+      "checks": {
+        "endpoint_position_m": true,
+        "endpoint_velocity_m_s": true,
+        "paid_length_m": true,
+        "material_rate_m_s": true,
+        "endpoint_cable_force_N": true,
+        "peak_endpoint_cable_force_N": true
+      },
+      "errors": {
+        "endpoint_position_m": {
+          "maximum": 4.511171239136022e-05,
+          "maximum_budget_ratio": 0.02255585619568011
+        },
+        "endpoint_velocity_m_s": {
+          "maximum": 0.001994137528181027,
+          "maximum_budget_ratio": 0.3988275056362054
+        },
+        "paid_length_m": {
+          "maximum": 1.1253773076980167e-05,
+          "maximum_budget_ratio": 0.0056268865384900835
+        },
+        "material_rate_m_s": {
+          "maximum": 0.0005235038004398063,
+          "maximum_budget_ratio": 0.10470076008796125
+        },
+        "endpoint_cable_force_N": {
+          "maximum": 1.0403912719471122,
+          "maximum_budget_ratio": 0.5179732546579477
+        },
+        "peak_endpoint_cable_force_N": {
+          "maximum": 0.012741917445282525,
+          "maximum_budget_ratio": 0.005441681640586464
+        }
+      },
+      "events": {
+        "reversal": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        },
+        "capacity_boundary": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        },
+        "empty_boundary": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        }
+      },
+      "internal_diagnostic": {
+        "node_position_m": 0.005350972154722837,
+        "node_mesh_velocity_m_s": 0.23660078268849746
+      },
+      "meshes": [
+        16,
+        32
+      ],
+      "kind": "slack_pickup",
+      "scope": "Endpoint/material numerical comparison, not full mission or historical nodal gate"
+    },
+    "time": {
+      "passed": true,
+      "checks": {
+        "endpoint_position_m": true,
+        "endpoint_velocity_m_s": true,
+        "paid_length_m": true,
+        "material_rate_m_s": true,
+        "endpoint_cable_force_N": true,
+        "peak_endpoint_cable_force_N": true
+      },
+      "errors": {
+        "endpoint_position_m": {
+          "maximum": 8.711817787520091e-10,
+          "maximum_budget_ratio": 4.3559088937600454e-07
+        },
+        "endpoint_velocity_m_s": {
+          "maximum": 4.595220218916841e-09,
+          "maximum_budget_ratio": 9.190440437833683e-07
+        },
+        "paid_length_m": {
+          "maximum": 1.213340539152341e-11,
+          "maximum_budget_ratio": 6.066702695761705e-09
+        },
+        "material_rate_m_s": {
+          "maximum": 3.5456146907364428e-09,
+          "maximum_budget_ratio": 7.091229381472886e-07
+        },
+        "endpoint_cable_force_N": {
+          "maximum": 2.9592181401614295e-05,
+          "maximum_budget_ratio": 1.38211524938453e-05
+        },
+        "peak_endpoint_cable_force_N": {
+          "maximum": 0.00015446183653011758,
+          "maximum_budget_ratio": 6.59677017835525e-05
+        }
+      },
+      "events": {
+        "reversal": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        },
+        "capacity_boundary": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        },
+        "empty_boundary": {
+          "counts": [
+            0,
+            0
+          ],
+          "maximum_s": 0.0,
+          "passed": true
+        }
+      },
+      "internal_diagnostic": {
+        "node_position_m": 3.58674601304009e-07,
+        "node_mesh_velocity_m_s": 2.0344981970200076e-06
+      },
+      "meshes": [
+        32,
+        32
+      ],
+      "kind": "slack_pickup",
+      "scope": "Endpoint/material numerical comparison, not full mission or historical nodal gate"
+    }
+  },
+  "passed": true,
+  "wall_s": 1486.8248171000741,
+  "sources_unchanged": true,
+  "scope": "Endpoint/material slack-pickup comparison only; not historical nodal or full N09 qualification"
+}

@@ -71,7 +71,11 @@ def validate(m,s):
 def accounted(m,s):
     q=np.asarray(s.q);v=np.asarray(s.v);i,bus,ocv=s.circuit[:3];c=m.electrical.gear.circuit
     delta=q[-2]/m.electrical.gear.ratio-q[-1]
-    return float(.5*v@w.mass(m.mechanical,q)@v+w.potential(m.mechanical,q)+.5*m.electrical.gear.mesh_stiffness*delta**2
+    if m.numerical_backend=='compiled':
+        from . import variational_compiled as compiled
+        mechanical=compiled.mechanical_energy(compiled.parameters(m.mechanical),q,v)
+    else:mechanical=w.kinetic(m.mechanical,q,v)+w.potential(m.mechanical,q)
+    return float(mechanical+.5*m.electrical.gear.mesh_stiffness*delta**2
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat)
 
 
