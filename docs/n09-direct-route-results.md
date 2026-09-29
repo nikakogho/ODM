@@ -92,3 +92,30 @@ actual package mass/kinetic/RHS parity against the independent reference with
 both body attitudes free, and total linear/angular momentum rate under gravity.
 They include the person, guide rotor, stored helix and phased carriage. This
 supports the wrench diagnosis without resolving the long-run numerical failure.
+
+### Bounded numerical-method review
+
+The two smaller centered-Jacobian steps in
+`work/n09-free-derivative-probe-v1` both fail the unchanged 120 s interval
+budget from the accepted 0.09 s origin. Steps 1e-7 and 1e-8 reach trial
+times 0.006586 and 0.006934 s respectively within the requested next 0.01 s;
+neither produces an accepted continuation. Sources remain unchanged. This
+rules out simply repeating that stencil adjustment as a sufficient fix.
+An explicitly bounded comparison with the existing initialized BDF method
+is the next method diagnostic; it is not a new physical model.
+
+`work/n09-initial-residual-probe-v1` independently retains the full initial
+RHS before the fine-mesh gate rejects it. The 32/48 contact-cell maxima are
+1.545922e-4 and 2.818180e-4 m/s2. Their largest constrained force residuals
+are approximately 2.63e-9 and 3.23e-9 N on tiny cable elements. They are not
+an unbalanced person or a missed macroscopic support force. The original
+1e-4 m/s2 acceleration gate still fails.
+
+The bounded full-position Newton experiment
+`work/n09-initial-correction-probe-v1` includes all three cable coordinates,
+not just the initializer plane. Twelve additional corrections do not pass
+either mesh: best accelerations are 1.143824e-4 and 2.356317e-4 m/s2.
+Residual oscillation at this scale motivates an exactly translated,
+guide-centred coordinate-frame test to reduce cancellation, with unchanged
+physical geometry and unchanged acceptance limits. No fine-mesh pass is
+credited from these unsuccessful diagnostics.

@@ -333,3 +333,20 @@ credited. The retained corrected-layout 100 ms fresh-process hold restart
 passes a source-bound representation-corrected re-audit with exactly equal
 physical states. See `n09-retained-result-audit.md`; the original false-failure
 summary is retained. N09 and N10–N18 remain open.
+
+The direct V2 baseline and tighter temporal run complete the 6.2 s supported
+50 mm retrieve/stop/isolate/hold sequence. All seven development checks and
+the strict temporal comparison pass. Seven fresh-process near-boundary
+restarts and four actual phase-crossing restarts match the complete state,
+controller and event history exactly. These do not qualify long holds,
+free-body operation, launch integration, or spatial convergence. The 32-cell
+campaign fails its fresh equilibrium acceleration gate before integration.
+
+An external-wrench audit finds a 0.390 m COM/load-line offset and 659.8 N m
+moment masked by the supported fixture. Removing the supports yields only
+a 0.09 s accepted prefix of a requested 0.2 s case before a runtime review
+stop. Smaller derivative perturbations do not complete the next interval.
+Fine-mesh force residual diagnostics and a bounded full-3D Newton experiment
+identify coordinate-precision conditioning as the next initialization
+investigation. See `n09-direct-route-results.md` for the retained failures.
+All of this remains computer work; no external-only blocker is asserted.
