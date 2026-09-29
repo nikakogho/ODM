@@ -136,3 +136,21 @@ refinement. Four isolated processes may run together, with BLAS/OMP each
 limited to one thread and the existing 1,500 s per-case review budget retained.
 The complete numerical comparison and each saved-frame clearance check remain
 mandatory; successful worker exit alone is never sufficient.
+
+V3 baseline and tighter-time runs complete. The 32/48 cases stop at the
+unchanged 1,500 s whole-case review limit, at accepted times 6.04/4.54 s.
+Their raw states and failures remain retained. The slow cases are dominated
+by the finer numerical model, not a detected energy or actuator failure.
+To finish the already declared comparison, permit one exact-state continuation
+per case, with at most 1,500 s additional case work and 3,200 s total including
+explicit restart warmup. Per-interval budgets and all accuracy gates remain
+unchanged. This is a documented method/runtime review, not a practical-mission
+runtime pass. Further retries beyond this continuation require another review.
+
+`work/n09_continue_direct_campaign.py` binds the original source/input/model,
+complete state, energy origin, controller flags and event history. Its result
+must merge at exactly the saved boundary without resetting heat or erasing
+prior peak failures. Three focused combiner tests pass. The original failure,
+restart packet, continuation leg and combined report are retained separately.
+V1 lifecycle packets regenerate report metadata, so the source-bound original
+report's numerical world translation is explicitly carried alongside the packet.
