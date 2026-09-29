@@ -469,3 +469,58 @@ endpoint develops significant tension. This is a transition-integration
 limitation, not a successful 0.4 s pickup test. Complete looser-setting probes
 are being attempted against the same decision-output gates; no numerical or
 physical threshold has been relaxed to hide these failures.
+
+### Failure boundary versus later unqualified fall
+
+The complete 16-element release at tolerance 1e-7 takes 577.83 s; a halved
+maximum step plus smaller derivative probes takes 375.39 s and agrees in
+decision outputs (`work/n09-release16-step-jac-v8`). Nevertheless the 8/16
+**spatial** comparison fails: hook speed differs by 0.04110 m/s and receiver
+force history by 11.5126 N. The largest differences occur after 0.3 s, when
+the model has already crossed the declared fault-descent limit. A 32-element
+attempt remains incomplete at 0.09 s under its mechanics-call guard. None of
+these findings is a complete half-second spatial qualification.
+
+Only 54.50 s of the 577.83 s run's interval work occurred before 0.22 s.
+Most computation was spent on the later fall, where body/kit impact is not
+implemented. It is therefore useful to assess a **separate, explicitly bounded
+engineering question**, not silently shorten or relabel the original case.
+
+`n09_fault_boundary.py` removes both holding capacities and finds the exact
+solver root of the already-declared 0.15 m descent limit. It records an unsafe
+outcome and terminates there. At 8 and 16 elements the roots are respectively
+0.2117980412 and 0.2117980792 s. Their difference is 3.80e-8 s. Common-prefix
+histories through 0.21 s and terminal body/hook/material/current/vector-load
+outputs all pass the existing gates (`work/n09-fault-boundary-space-v8`).
+This is agreement on **failure**, not a safe stop; time refinement of this new
+root protocol and its independent checks are still required. Historical
+half-second comparisons stay failed/unqualified, and no impact claim is made.
+
+### Slack derivative diagnosis and branch-consistent candidate
+
+The 16-element slack pickup completes with a roughly 68.31 N endpoint peak.
+Combined time/derivative refinement agrees: endpoint-speed error 1.19e-9 m/s,
+force-history error 1.55e-6 N and peak error 0.000215 N
+(`work/n09-slack-pickup16-time-v8`). At 32 elements, neither looser tolerance
+alone nor smaller finite-difference probes completes within 600 s. Those
+attempts are retained, not discarded in favour of the coarse result.
+
+At the retained first failure state, position derivative probes cross the
+slack/taut or clipped-load branch in 9 columns at relative step 1e-6, 5 at
+1e-7, and none at 1e-8 (`work/n09-slack-branch-probe-v8`). That local fact
+motivates a better derivative, but smaller probes alone did not cure the run.
+
+`n09_free_tangent.py` is a guarded candidate for fixed-attitude, free-payout,
+isolated cases. It leaves the physical RHS, force law and heat law unchanged.
+For a Jacobian only, it freezes the cable's generalized force while numerically
+differentiating the remaining inertia/environment/electrical terms, then adds
+the analytic derivative of the current unilateral cable branch. It includes
+the material-length force, not just endpoint forces. The clipped-load branch
+can still have a nonzero material-coordinate force, which is retained.
+Every derivative mechanics evaluation remains counted in the interval/case
+budget. Unsupported states fall back to the existing finite derivative.
+
+The local force and derivative checks pass, including free payout, clipped
+load and full owned-RHS parity. A source-frozen focused regression and a fresh
+32-element slack trajectory are active. This candidate is not yet credited
+with a full-run accuracy or speedup result.
