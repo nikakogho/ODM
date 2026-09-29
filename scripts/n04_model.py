@@ -54,13 +54,17 @@ def component(row,doc):
     elif row['group']=='disc':
         radius=g['disc_diameter_m']/2;t=g['disc_thickness_m']
         tensor=np.diag([mass*(3*radius**2+t**2)/12,g['disc_spin_inertia_kg_m2'],mass*(3*radius**2+t**2)/12])
+    elif row['group']=='traverse_screw':
+        radius=dims[0]/2;length=dims[1]
+        if abs(dims[2]-dims[0])>1e-12:raise ValueError('Cylindrical traverse screw envelope required')
+        tensor=np.diag([mass*(3*radius**2+length**2)/12,.5*mass*radius**2,mass*(3*radius**2+length**2)/12])
     return mp.Component(mass,tuple(row['center_m']),tuple(map(tuple,tensor)),tuple(map(tuple,row['rotation'])))
 
 
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)-{'guide_rotor','rolling_guide'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -95,6 +99,29 @@ def build(config,backend='compiled'):
     jd=geometry['hardware_spin_inertia_kg_m2']+geometry['disc_spin_inertia_kg_m2']+rotors['output_interface_J_kg_m2']
     spin=jd+rotors['motor_J_kg_m2']+rotors['gear_and_limiter_J_kg_m2']
     carrier_tensor=np.asarray(dry.inertia_kg_m2)-spin*np.outer([0,1,0],[0,1,0])
+    single=c.get('single_layer');traverse=c.get('traverse');traverse_J=0.;traverse_ratio=1.;moving=None
+    if single is not None:
+        if not isinstance(single,dict) or set(single)!={'pitch_m','reserve_turns','radial_direction_assembly'}:raise ValueError('Exact single-layer inputs')
+        mp.positive_mass(single['pitch_m']);mp.positive_mass(single['reserve_turns'])
+    if traverse is not None:
+        if single is None or 'guide_rotor' not in c or 'rolling_guide' not in c:raise ValueError('Phased guide requires owned single-layer/guide geometry')
+        if not isinstance(traverse,dict) or set(traverse)!={'moving_components','rotating_component','rotating_inertia_kg_m2','screw_lead_m','drum_teeth','screw_teeth'}:raise ValueError('Exact traverse ownership/phase inputs')
+        names=traverse['moving_components']
+        if not isinstance(names,list) or not names or len(names)!=len(set(names)) or c['guide_rotor']['component_name'] not in names:raise ValueError('Unique moving mass owners including guide required')
+        moving_rows=[r for r in dry_rows if r['name'] in names]
+        if len(moving_rows)!=len(names) or any(r['owner']!='equipment' for r in moving_rows):raise ValueError('Moving mass ownership mismatch')
+        moving=mp.combine(component(r,doc) for r in moving_rows)
+        for name in ('drum_teeth','screw_teeth'):
+            if type(traverse[name]) is not int or traverse[name]<10:raise ValueError('Explicit positive integer pulley counts required')
+        traverse_ratio=traverse['drum_teeth']/traverse['screw_teeth']
+        if abs(mp.positive_mass(traverse['screw_lead_m'])*traverse_ratio-single['pitch_m'])>1e-12:raise ValueError('Screw transmission does not track winding pitch')
+        spinning=[r for r in dry_rows if r['name']==traverse['rotating_component'] and r['owner']=='equipment']
+        if len(spinning)!=1 or spinning[0]['name'] in names:raise ValueError('Separate rotating screw owner required')
+        rotor=spinning[0];rr=np.asarray(rotor['rotation']);own=rr@np.asarray(component(rotor,doc).inertia_kg_m2)@rr.T
+        if not np.allclose(rr@np.array([0.,1.,0.]),[0.,1.,0.],atol=1e-12,rtol=0):raise ValueError('Parallel traverse shaft required')
+        traverse_J=mp.positive_mass(traverse['rotating_inertia_kg_m2'])
+        if traverse_J>own[1,1]+1e-14:raise ValueError('Traverse rotor exceeds its inventoried axial inertia')
+        mp.inertia_tensor(own-traverse_J*np.outer([0,1,0],[0,1,0]));carrier_tensor-=traverse_J*np.outer([0,1,0],[0,1,0])
     guide_rotor=c.get('guide_rotor');guide_J=0.;guide_axis=np.array([0.,0.,1.])
     if guide_rotor is not None:
         if not isinstance(guide_rotor,dict) or set(guide_rotor)!={'component_name','axis_assembly','inertia_kg_m2'}:raise ValueError('Exact owned guide rotor inputs')
@@ -124,14 +151,24 @@ def build(config,backend='compiled'):
     # winding coordinate describes rope CENTRELINES, not that metal radius.
     barrel_surface=geometry['core_radius_m']+geometry['barrel_wall_m']
     first_rope_center=barrel_surface+geometry['rope_diameter_m']/2
+    winding_inputs={}
+    if single is not None:
+        winding_inputs=dict(winding_pitch=single['pitch_m'],winding_start_axial=-(geometry['width_m']-geometry['rope_diameter_m'])/2,
+            winding_radial=tuple(P.T@mp.array(single['radial_direction_assembly'],(3,))),winding_reference_length=rope['initial_length_m'],winding_reserve_turns=single['reserve_turns'])
+    if moving is not None:
+        rh=math.hypot(first_rope_center,single['pitch_m']/(2*math.pi))
+        winding_inputs.update(carriage_mass=moving.mass_kg,carriage_center=local(moving.center_m),
+            carriage_slope=tuple(P.T@np.array([0.,-single['pitch_m']/(2*math.pi*rh),0.])),carriage_reference_length=rope['initial_length_m'],
+            traverse_rotor_inertia=traverse_J,traverse_rotor_ratio=traverse_ratio)
     mm=w.Model(cells=rope['cells'],ea=rope['ea_N'],density=rope['density_kg_m'],hook_mass=get('projectile')['mass_kg'],
         dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=first_rope_center,
         width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
         drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
         drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
         gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments),
-        guide_axial_inertia=guide_J,guide_axis=tuple(P.T@guide_axis),**mesh_inputs)
+        guide_axial_inertia=guide_J,guide_axis=tuple(P.T@guide_axis),**mesh_inputs,**winding_inputs)
     maximum_radius=math.sqrt(mm.core_radius**2+mm.diameter**2*mm.total_length/(4*mm.width*mm.packing))
+    if single is not None:maximum_radius=mm.core_radius
     if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
     electrical=restart.restore(d.electrical.from_inputs(old_electrical()),c['electrical']);m=d.Model(mm,electrical,backend)
     straps=tuple(e.Spring(e.Point('upper',local(s['chassis_assembly_m'])),
@@ -159,12 +196,16 @@ def build(config,backend='compiled'):
         carrier_rigid_tensor_before_axial_split=np.asarray(dry.inertia_kg_m2).tolist(),
         explicit_axial_moments=dict(drum=jd,motor=mm.motor_axial_inertia,gear=mm.gear_axial_inertia),
         explicit_guide_rotor=guide_rotor,
+        explicit_traverse_rotor=dict(inertia_kg_m2=traverse_J,ratio=traverse_ratio,owner=None if traverse is None else traverse['rotating_component']),
+        moving_mass_owner=None if moving is None else dict(components=traverse['moving_components'],mass_kg=moving.mass_kg,reference_center_assembly_m=list(moving.center_m),rule='Replace reference rigid translation by phased translation; not additional total mass'),
         continuous_maximum_radius_m=maximum_radius,
         winding_geometry=dict(schema='rope-centreline-annulus-v2',barrel_inner_radius_m=geometry['core_radius_m'],
             barrel_surface_radius_m=barrel_surface,first_rope_centerline_radius_m=first_rope_center,
             interpretation='A centreline continuum, not a resolved physical layer/crossover or winding pattern'),
         scope='One active line, opposite projectile/rope stowed as rigid box proxies; rigid person plus real rest-length straps; provisional rotor/geometry inputs. No launch, receiver or useful movement qualified.')
+    if single is not None:report['winding_geometry'].update(schema='single-deposited-helix-v1',pitch_m=single['pitch_m'],material_radius_m=float(w.winding_radius(mm,rope['initial_length_m'])),reserve_turns=single['reserve_turns'],interpretation='Constrained no-slip deposited helix with exact material moments and moving takeoff; grip/prestrain not experimentally established')
     from simulation.src.odm_sim.e03_architecture import drum
+    report['winding_reduction_comparison_scope']='Alternative annulus/discrete-layer radius comparison only; selected winding law is winding_geometry.schema'
     report['winding_reduction_comparison']=[dict(stored_m=stored,
         annulus_radius_m=math.sqrt(mm.core_radius**2+mm.diameter**2*stored/(4*mm.width*mm.packing)),
         layer_radius_m=drum(barrel_surface,geometry['flange_radius_m'],mm.width,mm.diameter,1.1,stored,mm.density,jd)['radius_m']) for stored in (4.,8.,12.,16.,20.) if stored<=mm.total_length]

@@ -21,6 +21,7 @@ def sources():
     paths.append(ROOT/'scripts/n09_open_frame.py')
     paths.append(ROOT/'scripts/n09_driven_held_block.py')
     paths.append(ROOT/'scripts/n09_zero_slip_join.py')
+    paths.extend(ROOT/'scripts'/name for name in ('n09_helix_storage.py','n09_single_layer_storage.py','n09_phased_carriage.py'))
     paths.append(ROOT/'scripts/n09_viscosity_kernel.py')
     paths.append(ROOT/'scripts/n09_mesh_contract.py')
     paths.append(ROOT/'scripts/n09_rolling_guide.py')

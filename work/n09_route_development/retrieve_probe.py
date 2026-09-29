@@ -17,9 +17,12 @@ def sources():
     return {**initial.sources(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(__file__),Path(lifecycle.__file__),Path(stiff.__file__))}}
 
 
-def run(duration=1.05,cells=16,tolerance=1e-6,budget=600.,preload_derivative='held-driven-local'):
+def run(duration=1.05,cells=16,tolerance=1e-6,budget=600.,preload_derivative='held-driven-local',fixture_factory=None,source_factory=None):
     if not 0<duration<=16. or not 1e-8<=tolerance<=1e-6 or preload_derivative not in ('held','held-driven-local'):raise ValueError('Bounded explicit development settings')
-    before=sources();began=time.perf_counter();c,m,e,s,fixed,report=initial.fixture(cells,open_frame=True);mm=m.mechanical
+    provenance=sources if source_factory is None else source_factory
+    before=provenance();began=time.perf_counter()
+    c,m,e,s,fixed,report=initial.fixture(cells,open_frame=True) if fixture_factory is None else fixture_factory(cells)
+    mm=m.mechanical
     s=replace(s,drive=replace(s.drive,isolated=False));start=s;base=a.energy(m,e,s)
     loads=lifecycle.port_loads(m,e,s,fixed,(120.,145.));radius=a.d.ports.radius(mm,s.drive.q[6])
     control=dict(feed_force_N=float(loads[1]/radius),released=False,moving_mass_kg=mm.dry_mass+mm.person_mass,
@@ -73,7 +76,7 @@ def run(duration=1.05,cells=16,tolerance=1e-6,budget=600.,preload_derivative='he
         scope=__doc__,input=c,model=asdict(m),environment=asdict(e),initial_state=asdict(start),final_state=asdict(s),
         cells=cells,tolerance=tolerance,preload_derivative=preload_derivative,control=control,events=events,peaks=peaks,energy_gate_J=gate,
         energy_passed=peaks.get('energy_error_J',float('inf'))<=gate,frames=frames,intervals=intervals,
-        sources=before,sources_unchanged=before==sources(),report=report,wall_s=time.perf_counter()-began,
+        sources=before,sources_unchanged=before==provenance(),report=report,wall_s=time.perf_counter()-began,
         physical_route_qualified=False,mission_qualified=False)
 
 

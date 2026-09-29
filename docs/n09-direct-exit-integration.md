@@ -87,3 +87,63 @@ Stored-rope geometry is a constrained, deposited no-slip helix. These equations
 do not establish rope/barrel grip, winding prestrain, fatigue or friction from
 first principles. Such assumptions and their output sensitivity must remain
 visible during integration and the later validation handoff.
+
+## Owned-runtime checkpoint (29 September)
+
+The helix, moving takeoff, phased carriage and separate screw rotor are now
+wired into the shared reference and compiled dynamics, shaft ports, passive
+force kernels and moving finite-guide contact. No second dynamics solver was
+introduced. Independent mass/kinetic/acceleration/complex-derivative checks,
+guide force/work parity, package ownership/phase rejection and strict direct
+checkpoint tests pass. The existing N04/shaft regression also passes (16 tests).
+These test runs are targeted development checks, not a full release regression.
+
+`work/n09-direct-initial16-v1` retains the failed initial acceleration check.
+The corrected V2 initializer uses the existing held tangent to remove the
+remaining static residual rather than loosening the gate. It passes the full
+3D acceleration check at 3.483e-5 m/s2 and balances the 1,694.195 N weight to
+3.87e-11 N. The separate 100 ms hold (`work/n09-direct-hold16-v1`) passes with
+unchanged sources, no measurable drift and zero reported ledger discrepancy.
+Neither a long hold nor useful direct-route retrieval is claimed yet.
+
+This inventory is 52.701 kg equipment plus the specified 120 kg person.
+The moving group is 0.842 kg and is already included in the dry inventory;
+the phase correction replaces its rigid translation rather than adding mass.
+The 40 kg screening target fails, and every added part remains unquoted.
+
+The first saved-state occupied-envelope screen finds four crossings: drum,
+launcher, carriage plate and transmission guard. The carriage plate is an
+actual provisional solid-layout error and must move to the side of the guide.
+Drum takeoff, an explicitly hollow launcher bore and the actual belt route
+need geometric resolution, not a blanket exclusion of their bounding boxes.
+No clearance pass or N09 completion is claimed from the equilibrium/hold.
+
+## Corrected static layout
+
+The carriage, nut and rails are now on the side of the sheave, the two screw
+bearing blocks have separate occupied envelopes, and the transmission guard
+is aligned with the actual shaft-to-shaft line. The launcher is fixed off the
+retrieval cable route. No unverified hollow pressure barrel or deployable
+hinge is invented to explain away an intersection. This increases the forward
+package footprint and leaves the actual launch alignment/cable path for the
+same-store launch join; neither launch nor compact packaging is accepted.
+
+`work/n09-direct-initial16-v4` passes the corrected 3D equilibrium, with maximum
+unlocked acceleration 2.695e-5 m/s2. `work/n09-direct-clearance-v3` has no cable
+crossing through the declared equipment boxes or explicit barrel/flange solids.
+The drum check uses the actual cylindrical barrel and end flanges, not their
+occupied bounding box; exact tangency at the takeoff is permitted only within
+1e-12 m roundoff. This is a single-state conservative route screen, not swept
+clearance, strength, other component/component fit, wound-rope contact or
+free-body guidance qualification.
+
+Twenty-seven source-frozen targeted tests pass with no skips in
+`work/n09-direct-support-tests-v1` (137.764 s including cold compilation).
+The before/after projection in `work/n09-direct-layout-figure-v2/layout.png`
+was rendered and inspected. The first figure's legend spacing issue is retained
+in V1 and corrected in V2; these figures are explanatory input geometry only.
+
+The loaded direct-route campaign is now active. Its prospective cases are
+16 contact elements, tighter-time 16, 32 and 48, each over the complete 6.2 s
+lift/stop/isolation window. The guide-angle gate stays at 0.005 rad. No pass is
+claimed before the saved trajectories and comparisons complete.
