@@ -11,7 +11,7 @@ def compare(a,b):
         times=np.array([v['time_s'] for v in row['samples']])
         if len(times)<2 or not np.all(np.isfinite(times)) or times[0]!=0. or not np.all(np.diff(times)>0) or abs(times[-1]-row['duration_s'])>1e-12:raise ValueError('Complete strictly ordered shared timeline')
     ca,cb=copy.deepcopy(a['config']),copy.deepcopy(b['config']);ca['cable'].pop('cells');cb['cable'].pop('cells')
-    if ca!=cb or a['kind']!=b['kind'] or a['duration_s']!=b['duration_s'] or a['sources']!=b['sources']:raise ValueError('Same physical problem and source required')
+    if ca!=cb or a.get('constitutive')!=b.get('constitutive') or a['kind']!=b['kind'] or a['duration_s']!=b['duration_s'] or a['sources']!=b['sources']:raise ValueError('Same physical problem and source required')
     if [v['time_s'] for v in a['samples']]!=[v['time_s'] for v in b['samples']]:raise ValueError('Exact common sample times required')
     errors={};passes={}
     for key,budget,vector in (('endpoint_position_m',.002,True),('endpoint_velocity_m_s',.005,True),('paid_length_m',.002,False),('material_rate_m_s',.005,False),('endpoint_cable_force_N',2.,True)):

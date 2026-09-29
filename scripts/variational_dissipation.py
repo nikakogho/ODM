@@ -25,7 +25,7 @@ class Parameters:
 def quadrature_rule(order):return np.polynomial.legendre.leggauss(order)
 
 
-def evaluate(m,q,v,p,quadrature=4):
+def evaluate_reference(m,q,v,p,quadrature=4):
     if quadrature not in (2,4,8,16):raise ValueError('Explicit quadrature order required')
     if p.air_density==0 and p.strain_viscosity==0:return np.zeros(m.size),0.,0.
     q=np.asarray(q);v=np.asarray(v);_,_,_,points,maps=w.kinematics(m,q);force=np.zeros(m.size);air_heat=0.;strain_heat=0.;h=q[6]/m.cells
@@ -50,3 +50,12 @@ def evaluate(m,q,v,p,quadrature=4):
     velocity=maps[-1]@v;physical=-.5*p.air_density*p.hook_cd_area*np.linalg.norm(velocity)*velocity
     force+=maps[-1].T@physical;air_heat-=float(physical@velocity)
     return force,air_heat,strain_heat
+
+
+def evaluate(m,q,v,p,quadrature=4):
+    if quadrature not in (2,4,8,16):raise ValueError('Explicit quadrature order required')
+    if p.air_density==0 and p.strain_viscosity>0:
+        from scripts.n09_viscosity_kernel import evaluate as fast
+        force,heat=fast(m,q,v,p.strain_viscosity)
+        return force,0.,float(heat)
+    return evaluate_reference(m,q,v,p,quadrature)

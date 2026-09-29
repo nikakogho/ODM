@@ -67,5 +67,19 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):t.fixture(kind,n)
         with self.assertRaises(ValueError):t.run('straight_payout',4,duration=0.)
 
+    def test_pickup_differs_from_slack_translation(self):
+        _,m,env,s,_,_=t.fixture('slack_pickup',8)
+        hook=7+3*(m.mechanical.cells-1)
+        self.assertEqual(s.drive.v[6],-.5);np.testing.assert_array_equal(s.drive.v[hook:hook+3],0.)
+        _,_,_,translated,_,_=t.fixture('slack_retrieval',8)
+        self.assertEqual(translated.drive.v[hook],-.5)
+
+    def test_viscosity_is_explicit_physical_input(self):
+        _,m,env,s,_,_=t.fixture('curved_payout',4,viscosity=20.)
+        self.assertEqual(env.dissipation.strain_viscosity,20.)
+        for value in (-1.,float('nan'),101.):
+            with self.assertRaises(ValueError):t.fixture('curved_payout',4,viscosity=value)
+        with self.assertRaises(ValueError):t.run('curved_payout',4,jacobian_step=0.)
+
 
 if __name__=='__main__':unittest.main()

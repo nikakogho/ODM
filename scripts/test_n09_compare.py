@@ -23,6 +23,8 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):compare(a,b)
         a=fixture();b=copy.deepcopy(a);b['config']['cable']['ea']=1
         with self.assertRaises(ValueError):compare(a,b)
+        a=fixture();b=copy.deepcopy(a);b['constitutive']={'strain_viscosity_N_s':20.}
+        with self.assertRaises(ValueError):compare(a,b)
 
     def test_duplicate_clock_refused_even_if_shared(self):
         a=fixture();a['samples'][1]['time_s']=0.

@@ -1,0 +1,81 @@
+{
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09-fast-ports-jac6-v5\\n32-eta20-jac1e-06.json": "3355b9d3be91ebccdafb37cf998dd6278d93dd81b5855465df1eb0a6a2103bda",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09-fast-ports-jac6-v5\\n64-eta20-jac1e-06.json": "5f7eb6a19384da3095201c334f179f15b77aad060de2f31f1f16e56c0d00c897",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_plot.py": "ff8a50723d3f0ba7ab8032cc0171b6081545bc72f7c7480afc165b9d46a23715"
+  },
+  "comparison": {
+    "passed": true,
+    "checks": {
+      "endpoint_position_m": true,
+      "endpoint_velocity_m_s": true,
+      "paid_length_m": true,
+      "material_rate_m_s": true,
+      "endpoint_cable_force_N": true,
+      "peak_endpoint_cable_force_N": true
+    },
+    "errors": {
+      "endpoint_position_m": {
+        "maximum": 0.00010341448798199566,
+        "maximum_budget_ratio": 0.051707243990997825
+      },
+      "endpoint_velocity_m_s": {
+        "maximum": 0.0005238723618733384,
+        "maximum_budget_ratio": 0.10477447237466767
+      },
+      "paid_length_m": {
+        "maximum": 2.7577388003408032e-05,
+        "maximum_budget_ratio": 0.013788694001704016
+      },
+      "material_rate_m_s": {
+        "maximum": 0.00014105979160572435,
+        "maximum_budget_ratio": 0.02821195832114487
+      },
+      "endpoint_cable_force_N": {
+        "maximum": 0.10626263160079782,
+        "maximum_budget_ratio": 0.046037038471939906
+      },
+      "peak_endpoint_cable_force_N": {
+        "maximum": 0.08339468151935137,
+        "maximum_budget_ratio": 0.03223109331291478
+      }
+    },
+    "events": {
+      "reversal": {
+        "counts": [
+          0,
+          0
+        ],
+        "maximum_s": 0.0,
+        "passed": true
+      },
+      "capacity_boundary": {
+        "counts": [
+          0,
+          0
+        ],
+        "maximum_s": 0.0,
+        "passed": true
+      },
+      "empty_boundary": {
+        "counts": [
+          0,
+          0
+        ],
+        "maximum_s": 0.0,
+        "passed": true
+      }
+    },
+    "internal_diagnostic": {
+      "node_position_m": 0.0021184380386790394,
+      "node_mesh_velocity_m_s": 0.016091342515515392
+    },
+    "meshes": [
+      32,
+      64
+    ],
+    "kind": "curved_payout",
+    "scope": "Endpoint/material numerical comparison, not full mission or historical nodal gate"
+  },
+  "scope": "Saved-state diagnostic of one damped fixture; no hardware or full-N09 qualification"
+}

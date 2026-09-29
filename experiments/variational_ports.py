@@ -92,7 +92,16 @@ class Sticking:
         bias=np.zeros(self.m.size)
         if self.clutch and not self.brake:
             r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing);bias[-1]=alpha/(2*r**3)*v[6]**2
-        if backend=='compiled' and self.m.cells>=8 and not self.fixed:
+        global_locks=all(not 7<=i<7+3*self.m.cells for i in self.fixed)
+        if backend=='compiled' and self.m.cells>=16 and self.fixed and global_locks:
+            # Exact low-rank constraint projection avoids another large dense
+            # factorization when only bodies/ports are fixed. Cable-node guide
+            # locks retain the general reduced solve below.
+            from scripts.n09_constraint_solve import project
+            constraints=np.array([incidence(self.m,q,k) for k in self.kinds]+[np.eye(self.m.size)[i] for i in self.fixed])
+            full,_=project(matrix,free,constraints,bias,self.m.cells)
+            acceleration=(full-bias)[self.active]
+        elif backend=='compiled' and self.m.cells>=8 and not self.fixed:
             from scripts.arrow_mass_solve import kernel as arrow_solve
             columns=np.column_stack([incidence(self.m,q,k) for k in self.kinds]);response=arrow_solve(matrix,columns,self.m.cells)
             loads=np.linalg.solve(columns.T@response,columns.T@(bias-free))

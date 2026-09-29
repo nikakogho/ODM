@@ -97,3 +97,93 @@ Their modal/no-slip formulation is not silently substituted for our slack/slip
 problem. Next bounded decisions: test viscosity sensitivity, choose a local
 spatial treatment with unchanged uniform-mesh limits, and qualify actual
 compliant boundary transients before feeding loads into component selection.
+
+## N09.2 — bounded numerical/constitutive checkpoint
+
+The smaller finite-difference Jacobian scale is **not a successful fix** for
+the undamped case: both 16- and 32-cell 40 ms requests hit their 180 s review
+ceilings. Receipts are in `work/n09-jacobian-probe-v3`; no further blind sweep
+of derivative scales is justified.
+
+At the separately declared viscosity 20 N s, 8/16/32-cell curved runs complete.
+The 8/16 comparison still fails, while 16/32 passes endpoint/material gates
+(0.002085 m/s endpoint speed, 0.4866 N force-history difference). This is not
+two successive passing mesh comparisons. The 64-cell run hits its 300 s budget
+and remains incomplete. Damping has not been selected or measured. A passing
+damped case must never qualify an undamped case.
+
+The new `slack_pickup` fixture starts with a stationary tip and retrieving
+spool. It reaches nonzero tension, unlike the old slack-translation fixture.
+Its 8/16-cell comparison fails velocity (0.007294 m/s) and force history
+(2.934 N), despite close peak forces. It therefore remains unqualified.
+
+One avoidable runtime cost was isolated: fixing only the bodies still caused
+a second large dense mass factorization. The exact constraint-space projection
+uses the existing tridiagonal/Schur mass solve. Against the independent dense
+KKT system, acceleration differences are below 3e-15 in the benchmark. At 64
+cells, the projection operation alone is 15.35 times faster (not a whole-run
+speedup claim); 8 cells are slower, so the integration uses it from 16 cells
+and only when cable-node coordinates are not locked. General node guides retain
+the original method. The physical force laws, state, tolerances and mass matrix
+are unchanged. Full source-frozen runs and regression are active.
+
+The source manifest now includes this optimization. Prior N04–N07 restarts
+remain bound to their committed source state and must not be loaded by disabling
+source checks. A later integrated seal must generate current-source traces.
+
+An affine material-partition contract has also been tested independently:
+`zeta_i = a_i + b_i L`. It can keep short outlet elements fixed in reference
+length while the long free span grows. Its material-velocity correction is
+`(1-b(s))*Ldot*x_zeta`; reusing `1-i/N` would be wrong. This contract is **not
+yet integrated into the owned mechanics**, so it does not complete local
+refinement, contact or N09.
+
+### Completed results after profiling
+
+The original viscosity force/heat formula now also has a local compiled form,
+checked against the retained Python implementation in seeded rotating,
+transporting, loading and clipped-unloading states. This changes neither the
+constitutive law nor its coefficients. A still-air drag kernel is independently
+tested but is not yet selected by the runtime.
+
+Both 64-cell damped curved cases now finish inside 300 s, at 283.67 s and
+259.95 s for the two Jacobian scales. The same-source 16/32 and 32/64 endpoint/
+material comparisons pass. Finest differences are 0.0001034 m position,
+0.0005239 m/s velocity and 0.1063 N force history. The 32-cell tighter-time run
+also passes; endpoint force difference is 2.22e-8 N. This is not a temporal
+qualification of the 64-cell reference or a passed historical nodal gate.
+
+The final source-frozen checkpoint regression has **60 passing tests**, no
+skips, 61.41 s (`work/n09-checkpoint-regression-v5`). Earlier failures and
+incomplete cases remain. The force/energy port limits, local-mesh contract and
+source-bound restart checks must not be mistaken for a full mission qualification.
+
+[Actual saved cable shapes and force comparison](../work/n09-curved-figure-v5/curved-cable.png)
+were visually checked. They reveal a key validity limit: endpoint tension
+dies away within roughly 15 ms. Most of this 0.2 s fixture is then unloaded
+motion, not sustained curved motion under a 120 kg load. Therefore extending
+this same case for seconds is not the next useful qualification step. The
+actual loaded assembly, pickup, guide and reverse/capacity cases remain needed.
+
+### First loaded assembly stress test
+
+`work/n09-assembly-stop8-v2` uses the actual provisional 165.854 kg assembly,
+finite receiver, two harness straps and free cable nodes in all three axes.
+Carrier/person transverse/attitude guides remain. The initial disturbance is
+a 0.5 m/s downward body velocity while the drum is already held; it is **not**
+a simulated brake-engagement sequence. Over 0.5 s, peak receiver force is
+2441.54 N and each strap peaks near 1024.85 N. Sampled maximum downward motion
+is 0.05206 m. The body subsequently rebounds and still moves at -0.18288 m/s
+at the end: this is not a settled hold.
+
+Energy error is 5.83e-10 J, including accepted-step/midpoint audits. The gate
+uses initial elastic/kinetic storage and gravitational-work change, not the
+absolute gravitational datum or battery storage. The earlier 0.1 s V1 receipt
+used an unnecessarily datum-dependent scale; it is retained as a diagnostic,
+not the checkpoint energy contract. A translation-invariance test checks the
+corrected scale. Spatial/time qualification of these loads is still pending.
+
+Next internal work: sustained loaded sway/stop and true pickup/reversal/capacity
+with common-state restarts; local guide integration and route-based bending/
+torsion/self-contact checks; then distributed mission verification. N09 remains
+open, and no numerical or unknown-material issue here is a human-only blocker.

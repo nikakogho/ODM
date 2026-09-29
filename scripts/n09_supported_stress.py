@@ -1,0 +1,99 @@
+"""Distributed cable in the actual provisional supported assembly boundaries.
+
+Uses N05's hybrid interval mechanism, not an imposed end force or rigid
+receiver. Carrier/person transverse and attitude guides remain explicit.
+"""
+import argparse,hashlib,json,time
+from pathlib import Path
+from dataclasses import replace,asdict
+import numpy as np
+from scripts import n05_supported as initial,n05_stiff_interval as stiff,n04_model as a,artifact_json
+
+
+def fixture(kind,cells,ea=250000.,viscosity=20.):
+    if kind not in ('stop','sway','brake_release'):raise ValueError('Named assembly stress case')
+    if not np.isfinite(viscosity) or not 0<=viscosity<=100.:raise ValueError('Declared material viscosity')
+    c=initial.reference();c['input']['cable'].update(cells=cells,ea_N=ea)
+    m,env,s,locks,info=initial.initial(c);mm=m.mechanical
+    fixed=tuple(i for i in locks if not 7<=i<7+3*cells)
+    env=replace(env,dissipation=replace(env.dissipation,strain_viscosity=viscosity))
+    q=np.array(s.drive.q);v=np.array(s.drive.v)
+    if kind=='stop':
+        v[1]=-.5;v[mm.size-7]=-.5
+        for i in range(cells):v[8+3*i]=-.5*(1-(i+1)/cells)
+    if kind=='sway':
+        for i in range(cells):q[7+3*i]+=.01*np.sin(np.pi*(i+1)/cells)
+    s=replace(s,drive=replace(s.drive,q=tuple(q),v=tuple(v),isolated=True))
+    caps=(0.,0.) if kind=='brake_release' else (120.,145.)
+    return c,m,env,s,fixed,info,caps
+
+
+def sources():
+    paths=[Path(__file__),Path(initial.__file__),Path(stiff.__file__)]
+    return {**a.source_manifest(),**{p.relative_to(a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+
+
+def initial_energy_scale(m,env,s):
+    mm=m.mechanical;q=np.array(s.drive.q);zero_gravity=replace(mm,gravity=(0.,0.,0.))
+    elastic=a.w.potential(zero_gravity,q)
+    return max(1.,elastic+env.potential(q)+a.w.kinetic(mm,q,np.array(s.drive.v)))
+
+
+def run(kind,cells,*,duration=.5,tolerance=1e-8,maximum_step=.001,ea=250000.,viscosity=20.,budget=600.):
+    if not 0<duration<=2. or not 0<budget<=1800.:raise ValueError('Bounded assembly investigation')
+    source=sources();start=time.perf_counter();c,m,env,s,fixed,info,caps=fixture(kind,cells,ea,viscosity);mm=m.mechanical
+    base=a.energy(m,env,s);zero_gravity=replace(mm,gravity=(0.,0.,0.));q0=np.array(s.drive.q)
+    elastic0=a.w.potential(zero_gravity,q0);gravity0=a.w.potential(mm,q0)-elastic0
+    physical_scale=initial_energy_scale(m,env,s)
+    # Gauge-independent initial mechanical storage and changes in gravity work;
+    # neither chemical energy nor the arbitrary absolute gravitational datum.
+    gate=1e-6+1e-5*physical_scale;events=[];intervals=[];frames=[];failure=None;initial_s=s;peak={};worst=0.
+    def diagnostics(drive):
+        q=np.array(drive.q);v=np.array(drive.v);force,_,_=env.springs[-1].evaluate(mm,q,v)
+        row=dict(receiver_force_N=float(np.linalg.norm(force[7+3*(cells-1):7+3*cells])),person_speed_m_s=abs(float(v[mm.size-7])))
+        row['energy_error_J']=abs(float(a.energy(m,env,replace(s,drive=drive))-base))
+        for i,spring in enumerate(env.springs[:-1]):
+            f,_,_=spring.evaluate(mm,q,v);row[f'strap_{i}_force_N']=float(np.linalg.norm(f[mm.size-8:mm.size-5]))
+        return row
+    def frame():
+        return dict(time_s=s.drive.time,q=s.drive.q,v=s.drive.v,circuit=s.drive.circuit,modes=s.modes,
+            environment_heat_J=s.drive.environment_heat,brake_heat_J=s.drive.brake_heat,clutch_heat_J=s.drive.clutch_heat,
+            energy_error_J=float(a.energy(m,env,s)-base),outputs=diagnostics(s.drive))
+    frames.append(frame())
+    try:
+        while s.drive.time<duration-1e-11:
+            if time.perf_counter()-start>budget:raise RuntimeError('N09 assembly case review budget exceeded')
+            # Fixed common 10 ms output clock, independent of solver retries.
+            target=min(duration,(np.floor((s.drive.time+1e-10)/.01)+1)*.01)
+            previous=s.drive.time
+            s,row=stiff.advance(m,env,s,float(target-previous),fixed=fixed,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=True,
+                tolerance=tolerance,maximum_step=min(maximum_step,target-previous),diagnostics=diagnostics)
+            intervals.append(row);worst=max(worst,abs(a.energy(m,env,s)-base),row['accepted_midpoint_diagnostic_peaks']['energy_error_J'])
+            qq=np.array(s.drive.q);gravity=a.w.potential(mm,qq)-a.w.potential(zero_gravity,qq)
+            physical_scale=max(physical_scale,abs(gravity-gravity0));gate=1e-6+1e-5*physical_scale
+            for key,value in row['accepted_midpoint_diagnostic_peaks'].items():peak[key]=max(peak.get(key,0.),value)
+            if row['event']:
+                event=row['event'];events.append(dict(time_s=s.drive.time,name=event))
+                if event.startswith('bms_'):s=replace(s,drive=replace(s.drive,bms_open=True))
+                elif event.endswith('zero_slip'):s=a.h.project(m,s,(0 if event.startswith('clutch') else 1,),fixed)
+            if s.drive.time<=previous+1e-12:
+                dt=min(m.electrical.transfer.dt,duration-s.drive.time)
+                s=a.h.step(m,s,dt,environment=env,fixed=fixed,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=True)
+            frames.append(frame())
+    except Exception as error:failure=repr(error)
+    return dict(kind=kind,cells=cells,ea_N=ea,viscosity_N_s=viscosity,duration_s=duration,tolerance=tolerance,maximum_step_s=maximum_step,
+        completed=failure is None,failure=failure,conservation_pass=worst<=gate,energy_error_J=worst,energy_gate_J=gate,
+        person_descent_m=float(initial_s.drive.q[mm.size-7]-s.drive.q[mm.size-7]),peaks=peak,events=events,
+        accepted_end_s=s.drive.time,frames=frames,intervals=intervals,wall_s=time.perf_counter()-start,
+        input=c,model=asdict(m),environment=asdict(env),initial_state=asdict(initial_s),final_state=asdict(s),fixed_indices=fixed,
+        sources=source,sources_unchanged=source==sources(),scope='Distributed supported assembly stress test; no launch, free suspension, measurement or full-N09 claim')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--kind',choices=('stop','sway','brake_release'),required=True);p.add_argument('--cells',type=int,default=8)
+    p.add_argument('--duration',type=float,default=.5);p.add_argument('--tolerance',type=float,default=1e-8);p.add_argument('--maximum-step',type=float,default=.001);p.add_argument('--ea',type=float,default=250000.);p.add_argument('--viscosity',type=float,default=20.);p.add_argument('--budget',type=float,default=600.);args=p.parse_args()
+    if args.output.exists():raise ValueError('Fresh output required')
+    r=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,ea=args.ea,viscosity=args.viscosity,budget=args.budget)
+    args.output.mkdir(parents=True);(args.output/'summary.json').write_text(json.dumps(artifact_json.normalize(r),separators=(',',':'),allow_nan=False),encoding='utf-8')
+    print({k:v for k,v in r.items() if k not in ('frames','intervals','input','model','environment','initial_state','final_state','sources')},flush=True)
+    raise SystemExit(0 if r['completed'] and r['conservation_pass'] and r['sources_unchanged'] else 1)

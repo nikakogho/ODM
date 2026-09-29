@@ -147,3 +147,12 @@ not a physical failure or a human-only blocker. Stationary guide force/energy/
 friction ports and an independent circular-contact limit are tested. Twenty-nine
 focused tests pass. N09 is not complete; method/constitutive sensitivity and
 local guide resolution are next, followed by actual integrated qualification.
+
+N09.2 adds exact constraint/viscosity optimizations, with 60 source-frozen
+focused tests passing. The damped curved fixture now completes 64 elements;
+16/32 and 32/64 endpoint comparisons pass, as does 32-element time refinement.
+That fixture becomes unloaded early, so it is not sustained loaded-motion
+qualification. A 0.5 s, 8-element full-mass disturbance gives a preliminary
+2.442 kN receiver peak and ongoing body oscillation; its refinement remains
+active. Local guide integration, remaining transitions and the distributed
+mission are still open. See the working report for retained failures and limits.
