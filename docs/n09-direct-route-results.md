@@ -14,6 +14,19 @@ carriage, screw inertia and finite-guide contact. The installed equipment is
 52.701 kg plus the required 120 kg person. The 40 kg screening target still
 fails. The comparison campaign's finer time/space cases remain separate gates.
 
+The tighter-time 16-element run subsequently completes. Its strict saved-run
+audit passes common-clock histories, event order/time and accepted/midpoint
+peaks with identical physical inputs and sources
+(`work/n09-direct-time-strict-audit-v1`). The baseline's final rise is
+49.6084 mm, peak current 44.4782 A, and peak isolated person speed
+0.000289854 m/s. This is temporal, not spatial, qualification.
+
+The 32-element case fails before motion: maximum initial unlocked acceleration
+is 0.000154592 m/s2 against the unchanged 0.0001 gate. Its failed receipt and
+campaign summary are retained; the 48-element run is not attempted by that
+campaign after this prerequisite failure. Locating and correcting the residual
+is still computer work, not a physical-evidence blocker.
+
 `work/n09-direct-motion-figure-v1/motion.png` plots actual saved output and
 was visually inspected. Both body translations sideways and both attitudes
 are externally constrained; vertical body motion, rope motion and wheel

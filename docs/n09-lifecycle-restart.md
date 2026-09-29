@@ -44,3 +44,17 @@ The independently running mesh/time campaign remains unchanged in its frozen
 checkout. This control-flow refactor is a new source snapshot, not a retroactive
 source match for old receipts. N09 remains open until real dynamics witnesses
 and the other route/transport/slack/launch gates are complete.
+
+## Completed witnesses
+
+`work/n09-direct-lifecycle-restart-v1/summary.json` passes all seven fresh-
+process one-interval comparisons, with identical physical states, modes,
+controller memory and event history. Wall time is 1746.471 s including the
+continuous 6.2 s run and repeated cold processes. Sources remain unchanged.
+
+`work/n09-direct-phase-restarts-v1/summary.json` independently passes all four
+actual switch-crossing comparisons: release, braking, unloading and isolation.
+Every checked continuous-state difference is exactly zero, and discrete state,
+controller and events agree. Wall time is 724.211 s. These are numerical
+continuation witnesses; they do not establish hardware switching reliability,
+fault-state restart coverage or long-duration stability.

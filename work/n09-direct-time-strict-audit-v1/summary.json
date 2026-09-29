@@ -1,0 +1,151 @@
+{
+  "histories": {
+    "checks": {
+      "person_position": {
+        "maximum": 5.756506382681437e-14,
+        "gate_ratio": 2.8782531913407183e-11,
+        "passed": true
+      },
+      "carrier_position": {
+        "maximum": 5.881406472951767e-14,
+        "gate_ratio": 2.9407032364758834e-11,
+        "passed": true
+      },
+      "hook_position": {
+        "maximum": 1.2221335083439477e-12,
+        "gate_ratio": 6.110667541719739e-10,
+        "passed": true
+      },
+      "person_velocity": {
+        "maximum": 3.807016008862407e-13,
+        "gate_ratio": 7.614032017724814e-11,
+        "passed": true
+      },
+      "carrier_velocity": {
+        "maximum": 7.707730721034922e-12,
+        "gate_ratio": 1.5415461442069844e-09,
+        "passed": true
+      },
+      "hook_velocity": {
+        "maximum": 1.249280817065098e-09,
+        "gate_ratio": 2.498561634130196e-07,
+        "passed": true
+      },
+      "receiver_force": {
+        "maximum": 1.7165803261407662e-07,
+        "gate_ratio": 1.6361727786261288e-08,
+        "passed": true
+      },
+      "guide_force": {
+        "maximum": 1.8851121708720122e-06,
+        "gate_ratio": 1.3671614566940796e-07,
+        "passed": true
+      },
+      "strap0_force": {
+        "maximum": 7.271616996097052e-10,
+        "gate_ratio": 1.4016153624021616e-10,
+        "passed": true
+      },
+      "strap1_force": {
+        "maximum": 7.271616996097052e-10,
+        "gate_ratio": 1.4016153624021616e-10,
+        "passed": true
+      },
+      "current_A": {
+        "maximum": 1.8739250862154222e-07,
+        "gate": 0.2,
+        "passed": true
+      },
+      "paid_length_m": {
+        "maximum": 1.4024337247064977e-11,
+        "gate": 0.002,
+        "passed": true
+      },
+      "paid_rate_m_s": {
+        "maximum": 1.3678270570013917e-08,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_angle_rad": {
+        "maximum": 5.111067992447094e-10,
+        "gate": 0.005,
+        "passed": true
+      },
+      "guide_surface_speed_m_s": {
+        "maximum": 1.491563816381769e-08,
+        "gate": 0.005,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "scope": "Complete common-clock body, endpoint, material, guide and load-vector histories. Event/peak comparisons also required before qualification."
+  },
+  "event_sequence_passed": true,
+  "events": [
+    {
+      "event": "preload_pass",
+      "difference_s": 0.0,
+      "gate_s": 0.0001,
+      "passed": true
+    },
+    {
+      "event": "brake_zero_slip",
+      "difference_s": 2.6645352591003757e-15,
+      "gate_s": 0.0001,
+      "passed": true
+    },
+    {
+      "event": "drive_isolated",
+      "difference_s": 0.0,
+      "gate_s": 0.0001,
+      "passed": true
+    }
+  ],
+  "peaks": {
+    "guide_force_norm_N": {
+      "difference": 8.877991604094859e-07,
+      "gate": 13.82454113965521,
+      "passed": true
+    },
+    "receiver_force_norm_N": {
+      "difference": 3.5118296182190534e-07,
+      "gate": 10.498171404475244,
+      "passed": true
+    },
+    "current_A": {
+      "difference": 4.374811624074937e-08,
+      "gate": 0.2,
+      "passed": true
+    },
+    "person_speed_m_s": {
+      "difference": 8.154562788909026e-11,
+      "gate": 0.005,
+      "passed": true
+    },
+    "carrier_speed_m_s": {
+      "difference": 1.097686403578324e-09,
+      "gate": 0.005,
+      "passed": true
+    },
+    "material_rate_m_s": {
+      "difference": 1.3865469050688972e-09,
+      "gate": 0.005,
+      "passed": true
+    },
+    "guide_surface_speed_m_s": {
+      "difference": 1.0954337922863822e-09,
+      "gate": 0.005,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "scope": "Numerical history, event-time and accepted-step/midpoint peak comparison. No restart, physical route or full mission qualification.",
+  "inputs_and_sources": {
+    "work\\n09-direct-retrieval-campaign-v2\\base16.json": "0f9940f2e49883d7db7190e8a8b003574ea9ea1fd47c4cf515498847439b5bd7",
+    "work\\n09-direct-retrieval-campaign-v2\\time16.json": "0f0761745f334f248f42906e4429eeadff183ac9933ea5f86a20952316067517",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_compare_saved_runs.py": "251dff159f0b0a0f9ced6ae79cc75035d2c9d86e4b6a851746e3782bb351aaa9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_retrieval_comparison.py": "b258e3688043c66c79a5ccc64ca08daea94f294fbe2db80003f63aaee32ef7c6",
+    "work\\n09_routed_retrieval_campaign.py": "3220c8c32c865d404142b7307f10c15d901bd37c2917e74bcfef31f4d578c4ba"
+  },
+  "files_unchanged": true
+}
