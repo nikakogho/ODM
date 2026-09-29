@@ -11,7 +11,11 @@ from scripts import n09_direct_checkpoint as cp,n05_stiff_interval as stiff,n09_
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--derivative',choices=['held-pose-cable','held-pose-structured'],default='held-pose-cable');args=p.parse_args()
+    if args.derivative=='held-pose-structured':
+        from scripts import n09_free_pose_structured as tangent
+    else:
+        from scripts import n09_free_pose_cable_tangent as tangent
     if args.output.exists():raise ValueError('Fresh evidence required')
     args.output.mkdir();raw_path=Path('work/n09-direct-support-release-v2/raw.json');raw=json.loads(raw_path.read_text());initial=json.loads(Path('work/n09-direct-initial16-v4/summary.json').read_text());before=cp.sources()
     if not raw['sources_unchanged'] or any(raw['sources'].get(k)!=v for k,v in cp.a.source_manifest().items()):raise ValueError('Exact unchanged physical sources required')
@@ -25,7 +29,7 @@ def main():
     start=cp.a.restart.restore(cp.legacy.native_template(replace(template,modes=(0,0))),initial['state']);base=cp.a.energy(m,e,start)
     protocol=dict(sources=before,raw_sha256=hashlib.sha256(raw_path.read_bytes()).hexdigest(),jacobian_origin_s=.08,jacobian_step=1e-7,
         jacobian_entry_atol=1.,jacobian_entry_rtol=2e-4,jacobian_relative_norm_gate=1e-5,interval_origin_s=.09,duration_s=.01,
-        tolerances=[1e-6,1e-7],maximum_step_s=.001,per_interval_budget_s=120.,full_state_agreement_gate=1e-5,scope=__doc__)
+        tolerances=[1e-6,1e-7],maximum_step_s=.001,per_interval_budget_s=120.,full_state_agreement_gate=1e-5,derivative=args.derivative,scope=__doc__)
     (args.output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8')
     began=time.perf_counter();s=state(.08);y,rhs,_=cp.a.d.interval(m,s.drive,environment=e,fixed=(),isolated=True,clutch_capacity=120.,brake_capacity=145.,_event_probe=True);rhs(y)
     derivative=tangent.Derivative(m,e,s.drive,(),(120.,145.));z=np.zeros_like(y)
@@ -39,7 +43,7 @@ def main():
             began=time.perf_counter()
             try:
                 end,row=stiff.advance(m,e,s,.01,fixed=(),clutch_capacity=120.,brake_capacity=145.,isolated=True,tolerance=tol,maximum_step=.001,
-                    method='Radau',jacobian_step=1e-7,mechanical_jacobian='held-pose-cable',diagnostics=lambda d:dict(energy_error_J=abs(cp.a.energy(m,e,replace(s,drive=d))-base)))
+                    method='Radau',jacobian_step=1e-7,mechanical_jacobian=args.derivative,diagnostics=lambda d:dict(energy_error_J=abs(cp.a.energy(m,e,replace(s,drive=d))-base)))
                 error=abs(cp.a.energy(m,e,end)-base)
                 result=dict(completed=row['event'] is None and abs(end.drive.time-.1)<1e-10,interval=row,final_state=asdict(end),energy_error_J=error,energy_passed=error<=raw['energy_gate_J'])
             except Exception as error:result=dict(completed=False,failure=repr(error))
