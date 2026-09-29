@@ -4,7 +4,7 @@ The additional event/peak gates are the existing N-output-v1 limits. They
 supplement common-clock vector histories, not replace them. A matching peak
 does not establish peak timing; a matching event count does not establish order.
 """
-import math
+import copy,math
 from work.n09_routed_retrieval_campaign import compare
 
 
@@ -15,11 +15,23 @@ def complete(run):
     if not math.isfinite(end) or end<=0 or not math.isfinite(run['accepted_end_s']) or abs(run['accepted_end_s']-end)>1e-9:raise ValueError('Full duration required')
     if len(samples)!=round(end/.01)+1:raise ValueError('Complete 10 ms observation clock required')
     if any(not math.isfinite(s['time_s']) or abs(s['time_s']-i*.01)>1e-9 for i,s in enumerate(samples)):raise ValueError('Complete 10 ms observation clock required')
+    names=None
+    for sample in samples:
+        outputs=sample.get('outputs')
+        if not isinstance(outputs,dict) or not outputs:raise ValueError('Complete numeric output samples required')
+        if names is None:names=set(outputs)
+        if set(outputs)!=names:raise ValueError('Stable output schema required')
+        if any(type(x) not in (int,float) or not math.isfinite(x) for x in outputs.values()):raise ValueError('Finite numeric output samples required')
 
 
 def assess(A,B):
     complete(A);complete(B)
     if A['duration_s']!=B['duration_s']:raise ValueError('Matching complete durations required')
+    if A['sources']!=B['sources'] or A['campaign_sources']!=B['campaign_sources']:raise ValueError('Identical campaign and physical source snapshots required')
+    def physical_config(run):
+        c=copy.deepcopy(run['input']);c['cable'].pop('cells',None);c['cable'].pop('partition',None)
+        return c
+    if physical_config(A)!=physical_config(B):raise ValueError('Refinement cannot change physical inputs')
     histories=compare(A,B)
     ea=A['events'];eb=B['events'];sequence=[e['event'] for e in ea]==[e['event'] for e in eb]
     events=[]

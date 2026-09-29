@@ -322,3 +322,14 @@ hold restart passes; neither a long hold nor all-phase restart is claimed.
 Rather than refine the obsolete ideal inlet solely to polish wheel phase,
 the next physical-route fixture concentrates cable elements around the finite
 bend and must independently pass the unchanged guide-phase gate.
+
+The direct physical route is integrated with owned helix storage, moving
+takeoff/carriage, screw inertia and finite-guide work. Corrected static
+layout/equilibrium and 27 targeted source-frozen checks pass. Equipment is
+52.701 kg, so the provisional 40 kg target still fails. The first driven run
+lost its unsaved trajectory to a reporting type mismatch; the corrected V2
+campaign saves raw results first and is active. No driven-route pass is yet
+credited. The retained corrected-layout 100 ms fresh-process hold restart
+passes a source-bound representation-corrected re-audit with exactly equal
+physical states. See `n09-retained-result-audit.md`; the original false-failure
+summary is retained. N09 and N10–N18 remain open.

@@ -6,7 +6,8 @@ from scripts import n09_retrieval_comparison as q
 class Tests(unittest.TestCase):
     def fixture(self):
         r={k:True for k in ('completed','energy_passed','sources_unchanged','campaign_sources_unchanged','development_passed')}
-        r.update(duration_s=.02,accepted_end_s=.02,uniform_samples=[dict(time_s=i*.01) for i in range(3)],
+        r.update(duration_s=.02,accepted_end_s=.02,uniform_samples=[dict(time_s=i*.01,outputs={'current_A':1.}) for i in range(3)],
+            sources={'physics':'hash'},campaign_sources={'campaign':'hash'},input={'cable':{'cells':4,'ea_N':250000.}},
             events=[dict(event='brake_zero_slip',time_s=.012),dict(event='drive_isolated',time_s=.019)],
             peaks={k:1. for k in ('guide_force_norm_N','receiver_force_norm_N','current_A','person_speed_m_s',
                 'carrier_speed_m_s','material_rate_m_s','guide_surface_speed_m_s')})
@@ -25,6 +26,23 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):q.complete(r)
         r=self.fixture();r['uniform_samples'].pop(1)
         with self.assertRaises(ValueError):q.complete(r)
+
+    def test_nonfinite_scalar_inside_history_and_schema_drift_rejected(self):
+        for value in (float('nan'),float('inf'),True,'1'):
+            r=self.fixture();r['uniform_samples'][1]['outputs']['current_A']=value
+            with self.assertRaises(ValueError):q.complete(r)
+        r=self.fixture();r['uniform_samples'][1]['outputs']['extra']=0.
+        with self.assertRaises(ValueError):q.complete(r)
+
+    @patch.object(q,'compare',return_value={'passed':True})
+    def test_changed_physics_or_sources_are_not_refinements(self,_):
+        for defect in ('sources','campaign_sources','stiffness'):
+            a=self.fixture();b=copy.deepcopy(a)
+            if defect=='stiffness':b['input']['cable']['ea_N']*=2
+            else:b[defect]={}
+            with self.assertRaises(ValueError,msg=defect):q.assess(a,b)
+        b=copy.deepcopy(a);b['input']['cable']['cells']=8
+        self.assertTrue(q.assess(a,b)['passed'])
         r=self.fixture();r['uniform_samples'][1]['time_s']=float('nan')
         # Nonfinite clocks must not slip through comparisons against NaN.
         with self.assertRaises(ValueError):q.complete(r)
