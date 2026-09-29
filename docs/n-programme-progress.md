@@ -185,3 +185,11 @@ separate bounded accounting with the original shared wall limit. New load
 comparisons require vectors, not only magnitudes. The finer sway, release and
 slack-transition comparisons remain active. This is a runtime/verification
 checkpoint, not completion of N09 and not a human-only blocker.
+
+N09.6a completes the 16/32 loaded-sway spatial comparison and a 1e-7/1e-8
+temporal comparison with full load-vector checks. Both pass the declared
+decision-output limits. An even tighter run remains incomplete and retained.
+The body-attached guide force/work port passes 17 focused tests but is not yet
+an integrated, locally resolved mission route. Finer brake release and slack
+pickup remain numerically incomplete; local mesh, remaining transitions and
+distributed mission qualification are still open.

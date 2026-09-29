@@ -450,3 +450,22 @@ new component. Local spatial resolution remains necessary before a small
 loaded fairlead can be simulated credibly. The affine partition contract must
 be integrated consistently into kinetic mass, transport, strain, gravity,
 guide measure and passive ports; changing only segment lengths would be wrong.
+
+The 16-element sway temporal comparison now passes as well, using a complete
+1e-7 / 2 ms run against the complete 1e-8 / 1 ms run
+(`work/n09-sway-time7-8-v8`). Hook-speed difference is 7.80e-7 m/s and receiver
+vector difference 1.03e-4 N, far below the unchanged output gates. The coarser
+run completes in 80.39 s. This supports that tested integration setting, not
+arbitrarily looser tolerances. The attempted 1e-9 / 0.25 ms run remains an
+incomplete failure: 120 s interval limit at trial time 0.04679 s. It is not
+retroactively reclassified as a successful refinement.
+
+The V8 16-element brake-release run still fails its expensive-call guard at
+0.39 s accepted time, 474.36 s wall time, with 0.61073 m descent already
+observed. Conservation of the accepted prefix does not qualify the unfinished
+interval. The 32-element slack-pickup run also remains incomplete: 600.03 s
+wall time reaches only 0.191813 s, near the first local tautening, before the
+endpoint develops significant tension. This is a transition-integration
+limitation, not a successful 0.4 s pickup test. Complete looser-setting probes
+are being attempted against the same decision-output gates; no numerical or
+physical threshold has been relaxed to hide these failures.
