@@ -19,8 +19,8 @@ def sources():
     return {**a.source_manifest(),**{p.relative_to(a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
-def fixture(contact_cells=16,free_span=8.):
-    began=time.perf_counter();c=package.reference(contact_cells,free_span);m,env,state,report=a.build(c);mm=m.mechanical
+def fixture(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.):
+    began=time.perf_counter();c=package.reference(contact_cells,free_span,free_cells=free_cells,ea_N=ea_N);m,env,state,report=a.build(c);mm=m.mechanical
     q=np.asarray(state.drive.q).copy();v=np.zeros(mm.size);g=direct.geometry(route.Route(),free_span)
     center=np.array(next(row['center_m'] for row in c['package']['components'] if row['name']=='left_drum'))
     origin=center+g['pickup'];entry=center+g['guide_entry'];G=center+g['guide_center'];exit=center+g['guide_exit']

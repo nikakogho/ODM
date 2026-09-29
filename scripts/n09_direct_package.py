@@ -5,17 +5,19 @@ import numpy as np
 from scripts import n04_model as a,n09_single_layer_route as route,n09_direct_exit_route as direct,n09_rolling_guide as rolling,n09_mesh_contract as mesh,artifact_json
 
 
-def reference(contact_cells=16,free_span=8.):
+def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.):
     if contact_cells not in (8,16,32,48):raise ValueError('Declared direct-guide contact meshes required')
+    if type(free_cells) is not int or not 1<=free_cells<=40 or 4+contact_cells+free_cells>64:raise ValueError('Bounded independent free-span mesh required')
+    if type(ea_N) not in (float,int) or not np.isfinite(ea_N) or ea_N<=0:raise ValueError('Positive finite cable axial rigidity required')
     r=route.Route();c=a.reference();c['package']['drum']['width_m']=r.width
     # A local material window around the entire finite bend avoids spending
     # most contact cells on the preceding straight incoming span.
     L=free_span+direct.geometry(r,free_span)['internal_m']
-    offsets=np.r_[np.linspace(0.,.10,5),np.linspace(.10,.18,contact_cells+1)[1:],np.full(4,.18)]
-    fractions=np.r_[np.zeros(5+contact_cells),np.linspace(0.,1.,5)[1:]]
-    offsets[-4:]=.18*(1-fractions[-4:])
+    offsets=np.r_[np.linspace(0.,.10,5),np.linspace(.10,.18,contact_cells+1)[1:],np.full(free_cells,.18)]
+    fractions=np.r_[np.zeros(5+contact_cells),np.linspace(0.,1.,free_cells+1)[1:]]
+    offsets[-free_cells:]=.18*(1-fractions[-free_cells:])
     part=mesh.Partition(tuple(offsets),tuple(fractions),.6+direct.geometry(r,.6)['internal_m'],16.+direct.geometry(r,16.)['internal_m'])
-    c['cable'].update(cells=part.cells,partition=asdict(part),ea_N=250000.,initial_length_m=float(L),initial_stretch=1.,direction=[0.,1.,0.])
+    c['cable'].update(cells=part.cells,partition=asdict(part),ea_N=ea_N,initial_length_m=float(L),initial_stretch=1.,direction=[0.,1.,0.])
     rows=c['package']['components'];template=copy.deepcopy(rows[-1]);active=None
     for row in rows:
         if row['name']=='frame_guards':row.update(center_m=[0.,.47,0.],dimensions_m=[.60,.02,.50])
