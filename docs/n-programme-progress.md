@@ -136,3 +136,14 @@ energy. Missing harness/current/capture outputs are explicitly unassessed.
 This is a decision checkpoint, not a distributed-system qualification.
 
 N09–N18 remain open; N19–N22 retain their external-evidence dependencies.
+
+## N09 — distributed cable, active diagnostic checkpoint N09.1
+
+[Working report](n09-distributed-cable.md). Moving-material straight/curved/slack
+fixtures use the same N04 physical RHS. The 8/16 curved spatial comparison fails
+although a 16-cell temporal comparison passes endpoint outputs. The 32-cell
+case hits its 600 s budget at 0.0278 s; this is an incomplete numerical run,
+not a physical failure or a human-only blocker. Stationary guide force/energy/
+friction ports and an independent circular-contact limit are tested. Twenty-nine
+focused tests pass. N09 is not complete; method/constitutive sensitivity and
+local guide resolution are next, followed by actual integrated qualification.

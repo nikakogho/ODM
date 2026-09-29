@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checks": {
+    "endpoint_position_m": true,
+    "endpoint_velocity_m_s": true,
+    "paid_length_m": true,
+    "material_rate_m_s": true,
+    "endpoint_cable_force_N": true,
+    "peak_endpoint_cable_force_N": true
+  },
+  "errors": {
+    "endpoint_position_m": {
+      "maximum": 2.103724616232979e-07,
+      "maximum_budget_ratio": 0.00010518623081164895
+    },
+    "endpoint_velocity_m_s": {
+      "maximum": 1.1318478991458113e-06,
+      "maximum_budget_ratio": 0.00022636957982916225
+    },
+    "paid_length_m": {
+      "maximum": 3.184671371059267e-08,
+      "maximum_budget_ratio": 1.5923356855296333e-05
+    },
+    "material_rate_m_s": {
+      "maximum": 3.277457025774311e-07,
+      "maximum_budget_ratio": 6.554914051548622e-05
+    },
+    "endpoint_cable_force_N": {
+      "maximum": 0.0023916932934712823,
+      "maximum_budget_ratio": 0.0011936771662300139
+    },
+    "peak_endpoint_cable_force_N": {
+      "maximum": 0.0,
+      "maximum_budget_ratio": 0.0
+    }
+  },
+  "events": {
+    "reversal": {
+      "counts": [
+        0,
+        0
+      ],
+      "maximum_s": 0.0,
+      "passed": true
+    },
+    "capacity_boundary": {
+      "counts": [
+        0,
+        0
+      ],
+      "maximum_s": 0.0,
+      "passed": true
+    },
+    "empty_boundary": {
+      "counts": [
+        0,
+        0
+      ],
+      "maximum_s": 0.0,
+      "passed": true
+    }
+  },
+  "internal_diagnostic": {
+    "node_position_m": 7.569392225179278e-05,
+    "node_mesh_velocity_m_s": 0.040190704782165354
+  },
+  "meshes": [
+    16,
+    16
+  ],
+  "kind": "curved_payout",
+  "scope": "Endpoint/material numerical comparison, not full mission or historical nodal gate"
+}
