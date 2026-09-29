@@ -119,3 +119,20 @@ Residual oscillation at this scale motivates an exactly translated,
 guide-centred coordinate-frame test to reduce cancellation, with unchanged
 physical geometry and unchanged acceptance limits. No fine-mesh pass is
 credited from these unsuccessful diagnostics.
+
+The guide-centred frame experiment then passes both unchanged acceleration
+gates after one full-position Newton correction: 32 cells 2.644201e-5 m/s2,
+48 cells 3.543388e-5 m/s2 (`work/n09-initial-frame-probe-v1`). The integrated
+initializer reproduces those values, and the 16-cell value is 2.695287e-5.
+All three fresh source-bound receipts complete in
+`work/n09-initial-residual-probe-v2`. All world-position coordinates and world
+spring endpoints move together; body-local dimensions, attitudes and physical
+forces are not changed. Four tests pass for force/heat/mass covariance,
+gravitational energy-origin shift, round-trip coordinates and invalid inputs.
+
+This resolves initialization, not spatial trajectory qualification. A fresh
+four-case V3 campaign uses that source snapshot for both meshes and time
+refinement. Four isolated processes may run together, with BLAS/OMP each
+limited to one thread and the existing 1,500 s per-case review budget retained.
+The complete numerical comparison and each saved-frame clearance check remain
+mandatory; successful worker exit alone is never sufficient.

@@ -29,12 +29,13 @@ def sources():
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--case',choices=[c[0] for c in CASES]);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh campaign required')
     args.output.mkdir(parents=True);before=sources();began=time.perf_counter()
-    (args.output/'protocol.json').write_text(artifact_json.dumps(dict(cases=CASES,duration_s=6.2,per_case_budget_s=1500.,sources=before,scope=__doc__)),encoding='utf-8')
+    cases=CASES if args.case is None else tuple(c for c in CASES if c[0]==args.case)
+    (args.output/'protocol.json').write_text(artifact_json.dumps(dict(cases=cases,duration_s=6.2,per_case_budget_s=1500.,sources=before,scope=__doc__)),encoding='utf-8')
     results={};failure=None
-    for name,cells,tol in CASES:
+    for name,cells,tol in cases:
         print(dict(start_case=name,wall_s=time.perf_counter()-began),flush=True)
         try:r=probe.run(cells,6.2,tol)
         except Exception as error:r=dict(completed=False,failure=repr(error))
