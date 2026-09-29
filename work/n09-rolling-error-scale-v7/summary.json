@@ -1,0 +1,56 @@
+{
+  "method": {
+    "passed": true,
+    "errors": {
+      "position": {
+        "maximum": 0.0,
+        "maximum_budget_ratio": 0.0,
+        "passed": true
+      },
+      "velocity": {
+        "maximum": 0.0,
+        "maximum_budget_ratio": 0.0,
+        "passed": true
+      },
+      "force": {
+        "maximum": 0.00642203919212448,
+        "maximum_budget_ratio": 0.00047785633294057433,
+        "passed": true
+      },
+      "angle": {
+        "maximum": 1.2760719052135332e-09,
+        "maximum_budget_ratio": 2.5521438104270664e-07,
+        "passed": true
+      },
+      "surface_speed": {
+        "maximum": 2.412998131009407e-07,
+        "maximum_budget_ratio": 4.825996262018814e-05,
+        "passed": true
+      },
+      "material_length": {
+        "maximum": 0.0,
+        "maximum_budget_ratio": 0.0,
+        "passed": true
+      },
+      "material_speed": {
+        "maximum": 0.0,
+        "maximum_budget_ratio": 0.0,
+        "passed": true
+      },
+      "peak_guide_load_N": {
+        "maximum": 0.0006490043060694006,
+        "maximum_budget_ratio": 4.709637815506209e-05,
+        "passed": true
+      }
+    },
+    "scope": "Rolling-guide decision-output comparison only; full vectors reconstructed from retained states; no historical nodal or mission qualification"
+  },
+  "space": {
+    "passed": false,
+    "failure": "ValueError('Complete conservative source-frozen runs required')"
+  },
+  "time": {
+    "passed": false,
+    "failure": "ValueError('Complete conservative source-frozen runs required')"
+  }
+}

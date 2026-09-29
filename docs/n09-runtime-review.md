@@ -35,3 +35,23 @@ unbought shafts/layout or using a larger bend is a legitimate architecture
 alternative, but not a free substitution into old passing traces. It needs
 its own mass/tensor, packaging, spool tangent, fleet-angle and launcher route
 checks. A faster numerical result alone does not select physical hardware.
+
+## V7 result: useful coarse agreement, not the fine-mesh solution
+
+The error vector is now an explicit `held-guide-v1` opt-in; the default remains
+`uniform`. Fourteen regression checks pass. At 16 local elements the uniform
+and scaled complete 5 ms traces agree: force-vector difference 0.006422 N,
+surface-speed difference 2.413e-7 m/s, peak-force difference 0.0006490 N.
+They take 162.92 and 117.86 s in the same process, with differing host load.
+Both 32-element settings still exhaust 120 s in the first interval, at trial
+times 0.152785 and 0.125426 ms, with no accepted audited interval. V7 is not
+a spatial or temporal fine-mesh pass (`work/n09-rolling-error-scale-v7`).
+
+Next bounded derivative question: full contact coordinate probes repeat the
+whole guide quadrature for each coordinate. A local point derivative can be
+assembled through the exact affine point/velocity maps in the held-attitude,
+held-material scope. It must retain guide torque lever-arm derivatives and
+compare with the full-port derivative, including a translating carrier.
+The candidate is `n09_rolling_tangent`; its first independent full-port parity
+and passive velocity-Jacobian check passes. It is not yet an active solver
+choice or a trajectory result.

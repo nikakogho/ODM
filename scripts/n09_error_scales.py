@@ -1,7 +1,8 @@
 """Prospective solver-error units for a held loaded-guide investigation.
 
 This changes numerical error allocation, never force laws or acceptance gates.
-Not wired into the main interval adapter until a source-matched test campaign.
+Explicit opt-in in the common interval adapter; not a default or a qualified
+general-purpose allocation. Source-matched comparisons remain required.
 """
 import numpy as np
 from scripts import n09_held_tangent as tangent,n09_rolling_guide as rolling

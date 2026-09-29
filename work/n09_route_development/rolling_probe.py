@@ -8,12 +8,13 @@ from pathlib import Path
 from dataclasses import asdict,replace
 import numpy as np
 from scipy.optimize import root
-from scripts import n04_model as a,n09_mesh_contract as mesh,n09_rolling_guide as rolling,n05_stiff_interval as stiff,artifact_json
+from scripts import n04_model as a,n09_mesh_contract as mesh,n09_rolling_guide as rolling,n05_stiff_interval as stiff,artifact_json,n09_error_scales as scales
 
 
 def sources():
     return {**a.source_manifest(),str(Path(__file__).resolve()):hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'scripts/n05_stiff_interval.py':hashlib.sha256(Path(stiff.__file__).read_bytes()).hexdigest()}
+        'scripts/n05_stiff_interval.py':hashlib.sha256(Path(stiff.__file__).read_bytes()).hexdigest(),
+        'scripts/n09_error_scales.py':hashlib.sha256(Path(scales.__file__).read_bytes()).hexdigest()}
 
 
 def fixture(local_cells=16,free_cells=4,order=16):
@@ -61,7 +62,7 @@ def fixture(local_cells=16,free_cells=4,order=16):
     return c,m,env,state,fixed,report
 
 
-def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.0001,order=16,method='BDF',mechanical_jacobian='held',interval_duration=.001):
+def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.0001,order=16,method='BDF',mechanical_jacobian='held',interval_duration=.001,error_scale='uniform'):
     if not 0<duration<=.1 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.001:raise ValueError('Bounded guide disturbance required')
     if not 0<interval_duration<=.005:raise ValueError('Bounded independently audited interval')
     source=sources();began=time.perf_counter();c,m,env,state,fixed,report=fixture(local_cells,free_cells,order);mm=m.mechanical
@@ -86,14 +87,14 @@ def run(local_cells=8,free_cells=4,duration=.005,tolerance=1e-8,maximum_step=.00
             samples=clock[(clock>now+1e-12)&(clock<=now+dt+1e-12)]-now
             samples=np.clip(samples,0.,dt)
             state,row=stiff.advance(m,env,state,dt,fixed=fixed,clutch_capacity=120.,brake_capacity=145.,isolated=True,tolerance=tolerance,
-                maximum_step=min(maximum_step,dt),diagnostics=diagnostics,sample_times=samples,on_sample=save,method=method,mechanical_jacobian=mechanical_jacobian)
+                maximum_step=min(maximum_step,dt),diagnostics=diagnostics,sample_times=samples,on_sample=save,method=method,mechanical_jacobian=mechanical_jacobian,error_scale=error_scale)
             intervals.append(row);worst=max(worst,row['accepted_midpoint_diagnostic_peaks']['energy_error_J'])
             for k,value in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),value)
             if row['event']:raise RuntimeError('Unqualified shaft transition in guide disturbance: '+row['event'])
     except Exception as error:failure=repr(error)
     return dict(completed=failure is None,passed=failure is None and worst<=gate,failure=failure,energy_error_J=worst,energy_gate_J=gate,
         accepted_end_s=state.drive.time,duration_s=duration,local_cells=local_cells,free_cells=free_cells,quadrature_order=order,
-        tolerance=tolerance,maximum_step_s=maximum_step,interval_duration_s=interval_duration,method=method,mechanical_jacobian=mechanical_jacobian,cold_rhs_setup_wall_s=warm,wall_s=time.perf_counter()-began,peaks=peaks,frames=rows,intervals=intervals,
+        tolerance=tolerance,maximum_step_s=maximum_step,interval_duration_s=interval_duration,method=method,mechanical_jacobian=mechanical_jacobian,error_scale=error_scale,cold_rhs_setup_wall_s=warm,wall_s=time.perf_counter()-began,peaks=peaks,frames=rows,intervals=intervals,
         input=c,model=asdict(m),environment=asdict(env),initial_state=asdict(initial),final_state=asdict(state),package=report,
         sources=source,sources_unchanged=source==sources(),scope='Fixed-body loaded-guide spin disturbance; not a routed retrieval or launch mission')
 

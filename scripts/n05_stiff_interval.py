@@ -63,11 +63,12 @@ All attempts share the existing 120-second interval review budget.
         return end,row
 
 
-def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau',ledger_method='global',heat_error_limit=1e-7,wall_budget=120.,mechanical_jacobian='finite',_budget=None):
+def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau',ledger_method='global',heat_error_limit=1e-7,wall_budget=120.,mechanical_jacobian='finite',error_scale='uniform',_budget=None):
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
     if mechanical_jacobian not in ('finite','held','free'):raise ValueError('Explicit mechanical derivative method')
+    if error_scale not in ('uniform','held-guide-v1'):raise ValueError('Explicit numerical error scale')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -138,7 +139,11 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         value=(origin+change)[2*n+1]-circuit.dump_voltage
         return value if initial_dump else -value
     dump_event.terminal=True;dump_event.direction=-1;events.append(dump_event);names.append('dump_switch')
-    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=tolerance*.01,
+    absolute_tolerance=tolerance*.01
+    if error_scale=='held-guide-v1':
+        from scripts.n09_error_scales import held_guide
+        absolute_tolerance=held_guide(m,env,start,fixed,origin,tolerance)
+    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=method,rtol=tolerance,atol=absolute_tolerance,
         max_step=min(maximum_step,duration),dense_output=True,events=events,
         jac=derivative)
     if not solution.success:raise RuntimeError(solution.message)
@@ -182,7 +187,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
-        mechanical_jacobian='free' if free_derivative is not None else 'held' if prepared is not None else 'finite',
+        mechanical_jacobian='free' if free_derivative is not None else 'held' if prepared is not None else 'finite',error_scale=error_scale,
+        absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
         heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)
