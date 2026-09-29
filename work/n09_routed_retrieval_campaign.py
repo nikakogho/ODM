@@ -62,13 +62,13 @@ def observer(original_advance,samples,hold):
 
 
 def main():
-    out=Path('work/n09-routed-retrieval-campaign-v2')
+    out=Path('work/n09-routed-retrieval-campaign-v3')
     if out.exists():raise ValueError('Fresh output required')
     prerequisite=json.loads(Path('work/n09-radau-preload-v1/join.json').read_text())
     if not prerequisite['completed'] or not prerequisite['energy_passed'] or not prerequisite['sources_unchanged']:raise ValueError('Completed preload/release prerequisite required')
     out.mkdir();source={**probe.sources(),__file__:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()};original_solve=stiff.solve_ivp;original_advance=stiff.advance;all_results=[]
     with (out/'tests.log').open('w',encoding='utf-8') as log:
-        tested=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('scripts.test_n09_routed_observer'))
+        tested=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(['scripts.test_n09_routed_observer','scripts.test_n09_zero_slip_join']))
     if not tested.wasSuccessful() or tested.skipped:raise RuntimeError('Observer/comparison regression failed')
     def solve(fun,span,state,**kwargs):return original_solve(fun,span,state,**{**kwargs,'method':'Radau'})
     try:

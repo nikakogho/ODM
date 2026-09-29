@@ -100,6 +100,21 @@ for claiming qualified motion; a held equilibrium cannot waive them.
 
 ## J3 — same-route launch and lifecycle joins
 
+### J2 development event repair (29 September)
+
+The first corrected-radius Radau retrieval reaches 50.38 mm person rise, but
+stops at brake zero-slip (5.020001591878707 s) because the inherited explicit
+post-event hop is unresolved for the local cable mesh. Energy and source checks
+pass; stopping, isolation and holding do not yet complete. Receipt:
+`work/n09-routed-retrieval-campaign-v2` (retained, not a pass).
+
+The zero-slip join now uses a same-time, accounted projection of all existing
+held ports plus the new zero-slip port, followed by capacity-admissible mode
+selection. Two direct event tests and two observer tests pass. Insufficient
+capacity is not forced to hold, and the explicit stability guard is unchanged.
+The V3 full trajectory and comparisons must validate actual continuation.
+This repair does not qualify capacity-release roots or the ideal spool inlet.
+
 Make the finite launcher's loaded geometry agree with the routed cable and
 actual material inventory. The current N06 straight uniform initialization is
 not valid for a locally refined bent route. Adapt that initializer explicitly,

@@ -8,7 +8,7 @@ import argparse,hashlib,time
 from pathlib import Path
 from dataclasses import asdict,replace
 import numpy as np
-from scripts import n05_stiff_interval as stiff,n05_mission as lifecycle,artifact_json
+from scripts import n05_stiff_interval as stiff,n05_mission as lifecycle,artifact_json,n09_zero_slip_join
 from work.n09_route_development import supported_initial as initial
 a=initial.a
 
@@ -59,10 +59,10 @@ def run(duration=1.05,cells=16,tolerance=1e-6,budget=600.,preload_derivative='he
                 event=row['event'];events.append(dict(time_s=s.drive.time,event=event))
                 if event.startswith('bms_'):s=replace(s,drive=replace(s.drive,bms_open=True));raise RuntimeError('Electrical trip in nominal development probe')
                 if event.endswith('zero_slip'):
-                    index=0 if event.startswith('clutch') else 1;s=a.h.project(m,s,(index,),fixed)
-                    modes=list(s.modes);modes[index]=0;s=replace(s,modes=tuple(modes),drive=replace(s.drive,mode=lifecycle.mode_name(modes)))
-                epsilon=min(m.electrical.transfer.dt,duration-s.drive.time)
-                if epsilon>1e-12:s=a.h.step(m,s,epsilon,environment=e,fixed=fixed,request=command(s.drive),clutch_capacity=clutch,brake_capacity=brake,isolated=isolated)
+                    s=n09_zero_slip_join.join(m,e,s,event,(clutch,brake),fixed)
+                else:
+                    epsilon=min(m.electrical.transfer.dt,duration-s.drive.time)
+                    if epsilon>1e-12:s=a.h.step(m,s,epsilon,environment=e,fixed=fixed,request=command(s.drive),clutch_capacity=clutch,brake_capacity=brake,isolated=isolated)
             save()
             if int(s.drive.time*5)>last_progress:
                 last_progress=int(s.drive.time*5);print(dict(time_s=s.drive.time,outputs=frames[-1]['outputs'],wall_s=time.perf_counter()-began),flush=True)

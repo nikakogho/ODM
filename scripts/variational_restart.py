@@ -20,6 +20,7 @@ def sources():
     paths.append(ROOT/'scripts/n09_initialized_bdf.py')
     paths.append(ROOT/'scripts/n09_open_frame.py')
     paths.append(ROOT/'scripts/n09_driven_held_block.py')
+    paths.append(ROOT/'scripts/n09_zero_slip_join.py')
     paths.append(ROOT/'scripts/n09_viscosity_kernel.py')
     paths.append(ROOT/'scripts/n09_mesh_contract.py')
     paths.append(ROOT/'scripts/n09_rolling_guide.py')
