@@ -85,3 +85,22 @@ The next N11 sequence is therefore:
 N09 supported cable qualification can continue in parallel with this design
 dependency. The failed 0.09 s old free-release prefix remains a retained stress
 test; passing it is not a prerequisite for accepting a different mounting.
+
+## Body/package proxy screen
+
+`work/n11-body-package-screen-v1` checks the actual supported equilibrium
+using oriented-box separating axes. It finds intersections between the
+declared body box and `battery`, `left_caliper_-0.145`, and
+`right_caliper_-0.145`. Both original carrier strap endpoints are inside that
+body box. Separated/overlapping-box limits and rigid-transform covariance pass.
+This rejects the present proxies as a clearance-complete wearable layout;
+an occupied-box intersection is not proof that detailed manufactured solids
+or a measured human surface intersect. Resolve it using declared geometry,
+not a blanket exemption or an unexplained narrower body.
+
+Potential changes are battery relocation, greater lateral caliper clearance,
+and an explicitly external yoke/backplate with routed straps. Any move changes
+COM, tensor, component clearance and required moments, so it must regenerate
+the package and equilibrium and repeat affected dynamics. Simply moving the
+body farther behind the pack may clear a box while worsening the load-line
+offset; this is not adopted as an automatic fix.
