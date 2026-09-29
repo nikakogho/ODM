@@ -90,7 +90,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     locked=None
     if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
-    def rhs(y,request_override=None):
+    def rhs(y,request_override=None,*,_rates_only=False):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
         q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
         r=float(ports.radius(m.mechanical,q[6]));e=legacy(m,s,q,v,circuit)
@@ -111,7 +111,11 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(heat)!=2:raise ValueError('Friction force/heat dimensions')
             for value in heat:finite(float(value),'friction heat rate',nonnegative=True)
             f+=extra
-        if locked is None:
+        if _rates_only:
+            # Heat/electrical ports depend on state, not acceleration. Reuse
+            # their exact expressions without an unnecessary mass solve.
+            acc=np.zeros(n);reactions={}
+        elif locked is None:
             reactions={}
             if m.numerical_backend=='reference':acc=w.evaluate(m.mechanical,q,v,f)['acceleration']
             else:
@@ -122,7 +126,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             for kind,value in reactions.items():
                 limit=clutch_capacity if kind=='clutch' else brake_capacity
                 if not _event_probe and abs(value)>limit+1e-10:raise CapacityTransition(kind)
-        rhs.last_reactions=reactions
+        if not _rates_only:rhs.last_reactions=reactions
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
@@ -135,6 +139,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
+    rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[2*n+3:]
     return y,rhs,finish
 
 

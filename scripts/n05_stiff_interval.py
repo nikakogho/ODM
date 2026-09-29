@@ -8,11 +8,44 @@ from dataclasses import replace
 import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import n04_model as a,physical_increment_jacobian as jac,passive_rate_quadrature as quadrature
+from scripts import n09_ledger_quadrature as global_quadrature
 
 
-def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau'):
+class HeatConsistencyError(RuntimeError):
+    def __init__(self,correction,limit,tolerance,calls,nfev,njev):
+        super().__init__(f'Independent heat quadrature disagrees with stiff solver: error={correction:.12g} J, limit={limit:.12g} J')
+        self.audit=dict(accepted=False,heat_error_J=correction,heat_limit_J=limit,tolerance=tolerance,calls=calls,nfev=nfev,njev=njev)
+
+
+def advance(m,env,state,duration,*,heat_refinements=1,**kwargs):
+    """Retry only heat inconsistency, preserving the original requested gate.
+
+Rejected attempts never advance physical state or invoke sample callbacks.
+All attempts share the existing 120-second interval review budget.
+"""
+    if type(heat_refinements) is not int or not 0<=heat_refinements<=2:raise ValueError('Bounded heat refinement count')
+    requested=kwargs.get('tolerance',1e-8);limit=10*requested;began=time.perf_counter();attempts=[]
+    for attempt in range(heat_refinements+1):
+        tolerance=requested*10.**(-attempt)
+        if tolerance<1e-11:raise RuntimeError('Heat refinement exceeds declared solver tolerance range')
+        remaining=120-(time.perf_counter()-began)
+        if remaining<=0:raise RuntimeError('Combined stiff-interval retry review budget exceeded')
+        try:
+            end,row=_advance(m,env,state,duration,**{**kwargs,'tolerance':tolerance},heat_error_limit=limit,wall_budget=remaining)
+        except HeatConsistencyError as error:
+            attempts.append(error.audit)
+            if attempt==heat_refinements:raise
+            continue
+        row['accepted_attempt_calls']=row['calls'];row['calls']+=sum(a['calls'] for a in attempts)
+        row['numerical_attempts']=[*attempts,dict(accepted=True,tolerance=tolerance,heat_limit_J=limit,heat_error_J=row['heat_quadrature_correction_J'])]
+        row['requested_tolerance']=requested;row['elapsed_s']=time.perf_counter()-began
+        return end,row
+
+
+def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau',ledger_method='global',heat_error_limit=1e-7,wall_budget=120.):
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
+    if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -31,11 +64,11 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
         return f,heat
     origin,physical,finish=a.d.interval(m,start,request=request,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=isolated,
         friction=friction,environment=env,_event_probe=True,fixed=fixed)
-    began=time.perf_counter();calls=0;n=physical.coordinate_count
+    began=time.perf_counter();calls=0;ledger_calls=0;n=physical.coordinate_count;phase='integration'
     def rhs(t,change):
         nonlocal calls
         calls+=1
-        if calls>100000 or time.perf_counter()-began>120:raise RuntimeError('Stiff interval review budget exceeded')
+        if calls>100000 or time.perf_counter()-began>wall_budget:raise RuntimeError(f'Stiff interval review budget exceeded: phase={phase}, calls={calls}, trial_time={t}')
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)))
     events=[];names=[]
@@ -72,12 +105,21 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
     heat_indices=np.r_[np.arange(2*n+3,2*n+10),np.arange(len(origin)-3,len(origin))]
-    ledger=np.zeros(len(heat_indices))
-    for left,right in zip(solution.t[:-1],solution.t[1:]):
-        if right==left:continue  # Terminal event at the initial state: zero work.
-        ledger+=quadrature.integrate(lambda t:rhs(t,solution.sol(t))[heat_indices],float(left),float(right),tuple(range(len(heat_indices))),atol=1e-11*(right-left)/max(elapsed,1e-30))
+    ledger=np.zeros(len(heat_indices));quadrature_info={};phase='heat_quadrature'
+    def rates(t):
+        nonlocal calls,ledger_calls
+        calls+=1;ledger_calls+=1
+        if calls>100000 or time.perf_counter()-began>wall_budget:raise RuntimeError(f'Stiff interval review budget exceeded: phase={phase}, calls={calls}, trial_time={t}')
+        actual=origin+solution.sol(t)
+        return physical.ledger_rates(actual,request_override=None if command is None else command(finish(actual,t,check=False)))
+    if elapsed and ledger_method=='global':
+        ledger,quadrature_info=global_quadrature.integrate_segments(rates,np.unique(solution.t),tuple(range(len(heat_indices))),atol=1e-11)
+    elif elapsed:
+        for left,right in zip(solution.t[:-1],solution.t[1:]):
+            if right==left:continue
+            ledger+=quadrature.integrate(rates,float(left),float(right),tuple(range(len(heat_indices))),atol=1e-11*(right-left)/elapsed)
     correction=float(np.max(abs((origin[heat_indices]+ledger)-final[heat_indices])))
-    if correction>10*tolerance:raise RuntimeError('Independent heat quadrature disagrees with stiff solver')
+    if correction>heat_error_limit:raise HeatConsistencyError(correction,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     final[heat_indices]=origin[heat_indices]+ledger;end=replace(state,drive=finish(final,elapsed),modes=selected)
     event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
     if event is None:a.h.fixed_check(m,end.drive,caps,selected,env,fixed)
@@ -101,6 +143,6 @@ def advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brak
             on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
-        heat_quadrature_correction_J=correction,energy_error_J=after-before,selected_modes=selected,
+        heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)

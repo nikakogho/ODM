@@ -166,3 +166,13 @@ still running. Twenty-eight focused tests pass. An analytical held-case tangent
 is locally tested but its failed performance trial remains experimental.
 The independent vertical reference and remaining loaded/transition cases are
 active; N09–N18 are not complete and no human-only blocker has been established.
+
+N09.4 verifies the straight held-drum case against an independent consistent-mass
+vertical reference and its tighter-time solution. The 3D/reference receiver
+history differs by 2.50e-5 N. A released-holding-path case at 8 elements completes
+and passes time refinement, but predicts unsafe descent (1.063 m in 0.5 s).
+Its 16-element refinement remains open. Passive heat quadrature now shares a
+global interval budget; state-rate evaluation avoids an unnecessary mass solve.
+Heat-inconsistency retries refine the same state against an unchanged requested
+limit. Twenty-four focused tests pass. Sway performance remains unqualified;
+all historical incomplete runs and heat failures are retained. N09 is still open.

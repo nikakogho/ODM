@@ -266,3 +266,88 @@ the carrier/person attitude/transverse guides are still present. Refinement,
 brake-release cases and the independent straight-case reference are active.
 No complete loaded-case qualification, full-N09 seal or free-body stability
 claim follows from these results.
+
+## N09.4 — independent held-case reference and passive-ledger repair (active)
+
+The held-drum disturbance has an independent 1D invariant: body attitudes and
+transverse coordinates are fixed, the line starts straight, and its material
+length is held. `n09_vertical_reference` constructs its consistent mass directly
+from line elements, wound mass, carrier, hook and person. It uses the actual
+3D strap lengths projected onto vertical motion, including their tension-only
+branch. It does not call the variational acceleration/projection RHS to solve.
+Shared initialization/parameters and shared output reporting are declared.
+
+The first prototype was aborted without a result; its receipt is retained.
+Using element strain increments relative to the initial geometry avoids
+reconstructing small strain changes by subtracting large absolute positions.
+The 16-element reference completes 0.5 s at tolerances 1e-10 and 1e-11, in
+88.52 and 80.85 s including compilation/initialization/audits. Both have maximum
+energy error 2.33e-10 J. Their force-history difference is 2.02e-9 N; peak-force
+sampling difference is 0.000395 N. Three unit tests check independent vertical
+accelerations against the 3D equations, the tangent and invalid settings.
+
+At the committed V4 source state, the 3D BDF result passes against that tighter
+independent reference (`work/n09-assembly-reference16-v4`): receiver-history
+difference 2.50e-5 N, person-velocity difference 8.52e-9 m/s. Together with the
+8/16 spatial check, this supplies a bounded held-case verification witness.
+It does not cure every tight-tolerance/runtime failure or qualify payout, sway,
+free-body motion, a brake-engagement sequence or all N09 regimes.
+
+### Heat quadrature and runtime ownership
+
+The first released-brake cases hit the old quadrature's locally divided
+absolute budget: a roughly 1e-15 J estimated error was compared with a roughly
+3e-19 J budget on a nanosecond leaf. The new positive-weight piecewise rule
+retains one **global 1e-11 J absolute budget plus the existing relative budget**
+over an accepted integration interval. It refines the largest estimated error
+without imposing uniform error per unit time. An endpoint-aware Simpson
+comparison detects a near-edge corner missed by two interior-only Gauss rules;
+the regression retains that counterexample. These are estimates, not rigorous
+quadrature bounds. Negative passive rates and exhausted budgets still fail.
+
+Heat evaluation now reuses the exact electrical/environment/friction rate
+expressions without solving for mechanical acceleration, which they do not
+depend on. The actual motion RHS is unchanged. Tests check exact rate parity,
+unchanged reaction state, identical motion with old/new ledger integration,
+polynomials, corners, interval splitting and failure rejection. Eighteen
+source-frozen focused tests pass (`work/n09-ledger-regression-v5`). The source
+manifest now also records the quadrature and Jacobian helpers; earlier restarts
+remain bound to their old sources, not silently migrated.
+
+The revised quadrature exposes an independent-heat disagreement in the BDF
+release runs. Those are retained failures. Radau with 10 ms intervals completes
+the 8-element release over 0.5 s without weakening either heat or energy checks:
+1.11e-7 J maximum energy error. The person falls 1.063 m and reaches 4.945 m/s
+downwards. The saved 10 ms frames bracket crossing of the 0.15 m fault-descent
+limit between 0.21 and 0.22 s; this is a sampled bracket, not a precise event
+root. This is an **unsafe simulated outcome with both holding paths removed**.
+Body/kit contact is not yet represented, so the late fall trace is not a human
+impact prediction. Its mesh/time refinements are active.
+
+The 8-element release time comparison now passes (`work/n09-release8-time-v5`):
+person-velocity difference 6.33e-9 m/s, material-rate difference 5.14e-8 m/s,
+receiver-history difference 5.32e-8 N. The 16-element Radau run rejects the
+second interval. An exact-source same-state diagnosis finds a heat discrepancy
+of 1.2441e-7 J at solver tolerance 1e-8, falling to 1.0257e-8 J at 1e-9.
+The old code simultaneously tightened its consistency limit from 1e-7 to 1e-8
+J, so both attempts were rejected. The 1e-10 attempt exhausts its time budget.
+
+The adapter now retries a heat discrepancy from the **same original state**
+with tighter integration, while retaining the original requested consistency
+limit. For an outer 1e-8 request that limit stays 1e-7 J on every attempt; it
+is never enlarged after seeing the result. The default permits one retry,
+both attempts share the 120 s interval time budget, and accepted/rejected
+attempts are recorded. Other failures are not retried or swallowed. No sample
+callback runs on a rejected attempt. Twenty-four source-frozen focused tests
+pass, including fixed-limit/same-state/exhaustion checks and the independent
+reference tests (`work/n09-ledger-retry-regression-v6`). Full 16-element release
+is being rerun with that policy; it is not yet qualified.
+
+The ledger-rate optimization does not establish a full-run speedup: the V5
+16-element sway trial still exhausts its case budget, reaching only 0.65 s in
+642.59 s. Rebuilding numerical Jacobians remains dominant. Further exact port
+and derivative optimizations are diagnostic candidates, not promoted results.
+
+[Saved loaded outcomes](../work/n09-loaded-figure-v5/loaded-outcomes.png) were
+visually checked. The graphic explicitly distinguishes the two starting
+conditions and does not present them as a controlled A/B experiment.
