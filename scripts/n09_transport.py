@@ -3,7 +3,7 @@ import argparse,hashlib,json,time
 from dataclasses import replace,asdict
 from pathlib import Path
 import numpy as np
-from scipy.integrate import solve_ivp,Radau
+from scipy.integrate import solve_ivp,Radau,DOP853
 from scripts import n04_model as a,physical_increment_jacobian as jac,artifact_json,n09_guide_contact as guide,n09_free_tangent as tangent
 
 KINDS=('straight_payout','straight_retrieval','curved_payout','curved_retrieval','slack_retrieval','slack_pickup','guide_payout','guide_retrieval')
@@ -40,10 +40,12 @@ def sources():
     return {**a.source_manifest(),**{p.relative_to(a.restart.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
-def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backend='compiled',viscosity=0.,jacobian_step=1e-6,mechanical_jacobian='finite'):
+def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backend='compiled',viscosity=0.,jacobian_step=1e-6,mechanical_jacobian='finite',integration_method='Radau'):
     if not 0<duration<=2 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.01 or not 0<budget<=1800.:raise ValueError('Declared bounded investigation required')
     if not 1e-8<=jacobian_step<=1e-3:raise ValueError('Declared physical Jacobian scale')
     if mechanical_jacobian not in ('finite','free'):raise ValueError('Explicit mechanical derivative method')
+    if integration_method not in ('Radau','DOP853'):raise ValueError('Explicit transport integration method')
+    if integration_method=='DOP853' and (maximum_step>.0001 or mechanical_jacobian!='finite'):raise ValueError('DOP853 requires bounded maximum step and no unused Jacobian override')
     source=sources();config,m,env,state,fixed,report=fixture(kind,n,backend,viscosity);mm=m.mechanical
     origin,physical,finish=a.d.interval(m,state.drive,isolated=True,clutch_capacity=0.,brake_capacity=0.,environment=env,fixed=fixed)
     prepared=tangent.Derivative(m,env,state.drive,fixed) if mechanical_jacobian=='free' and tangent.applicable(m,env,state.drive,fixed) else None
@@ -76,9 +78,14 @@ def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backen
         return physical(origin+z)
     def derivative(t,z):
         return prepared.evaluate(t,z,origin,jacobian_step,before_call=count_evaluation) if prepared is not None else jac.evaluate(rhs,t,z,origin,relative_step=jacobian_step)
-    class Audited(Radau):
+    class Audited(Radau if integration_method=='Radau' else DOP853):
+        def dense_output(self):
+            # Reuse the same polynomial for the midpoint, roots and output
+            # clock. DOP853 otherwise repeats its extra dense-stage RHS calls.
+            if getattr(self,'_audit_dense',None) is None:self._audit_dense=super().dense_output()
+            return self._audit_dense
         def step(self):
-            old=self.t;message=super().step()
+            old=self.t;self._audit_dense=None;message=super().step()
             if self.status!='failed':
                 audit(self.t,self.y,True)
                 if self.t>old:audit((old+self.t)/2,self.dense_output()((old+self.t)/2))
@@ -90,14 +97,15 @@ def run(kind,n,*,duration=.2,tolerance=1e-8,maximum_step=.001,budget=600.,backen
         def empty(t,z):return finish(origin+z,t,check=False).q[6]-.01
         capacity.terminal=True;empty.terminal=True;capacity.direction=-1;empty.direction=-1
         sol=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=Audited,rtol=tolerance,atol=tolerance*.01,
-            max_step=maximum_step,t_eval=np.linspace(0.,duration,101),jac=derivative,events=(reversal,capacity,empty))
+            max_step=maximum_step,t_eval=np.linspace(0.,duration,101),events=(reversal,capacity,empty),
+            **(dict(jac=derivative) if integration_method=='Radau' else {}))
         if not sol.success:raise RuntimeError(sol.message)
         rows=[audit(t,z) for t,z in zip(sol.t,sol.y.T)];solver=dict(nfev=sol.nfev,njev=sol.njev,nlu=sol.nlu,
             events={name:values.tolist() for name,values in zip(('reversal','capacity_boundary','empty_boundary'),sol.t_events)})
         if sol.status==1:failure='Inventory boundary reached: diagnostic terminates without modelling a mechanical stop'
     except Exception as error:failure=repr(error)
     return dict(kind=kind,cells=n,duration_s=duration,tolerance=tolerance,maximum_step_s=maximum_step,jacobian_step=jacobian_step,
-        mechanical_jacobian='free' if prepared is not None else 'finite',
+        mechanical_jacobian='not_used' if integration_method=='DOP853' else 'free' if prepared is not None else 'finite',integration_method=integration_method,
         constitutive=dict(strain_viscosity_N_s=viscosity,status='provisional sensitivity, not measured'),
         backend=backend,completed=failure is None,failure=failure,passed=failure is None and worst<=gate,
         energy_gate_J=gate,energy_error_J=worst,peak_segment_tension_N=peakforce,peak_endpoint_cable_force_N=peakport,peak_mesh_velocity_m_s=peakvelocity,
@@ -110,9 +118,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--kind',choices=KINDS,required=True)
     p.add_argument('--cells',type=int,default=8);p.add_argument('--duration',type=float,default=.2);p.add_argument('--tolerance',type=float,default=1e-8)
     p.add_argument('--maximum-step',type=float,default=.001);p.add_argument('--budget',type=float,default=600.);p.add_argument('--backend',choices=('compiled','reference'),default='compiled')
-    p.add_argument('--viscosity',type=float,default=0.);p.add_argument('--jacobian-step',type=float,default=1e-6);p.add_argument('--mechanical-jacobian',choices=('finite','free'),default='finite');args=p.parse_args()
+    p.add_argument('--viscosity',type=float,default=0.);p.add_argument('--jacobian-step',type=float,default=1e-6);p.add_argument('--mechanical-jacobian',choices=('finite','free'),default='finite');p.add_argument('--method',choices=('Radau','DOP853'),default='Radau');args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh output required')
-    result=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,budget=args.budget,backend=args.backend,viscosity=args.viscosity,jacobian_step=args.jacobian_step,mechanical_jacobian=args.mechanical_jacobian)
+    result=run(args.kind,args.cells,duration=args.duration,tolerance=args.tolerance,maximum_step=args.maximum_step,budget=args.budget,backend=args.backend,viscosity=args.viscosity,jacobian_step=args.jacobian_step,mechanical_jacobian=args.mechanical_jacobian,integration_method=args.method)
     args.output.mkdir(parents=True);(args.output/'summary.json').write_text(json.dumps(artifact_json.normalize(result),separators=(',',':'),allow_nan=False),encoding='utf-8')
     print({k:v for k,v in result.items() if k not in ('samples','last_accepted','config','model','package','sources')},flush=True)
     raise SystemExit(0 if result['passed'] and result['sources_unchanged'] else 1)

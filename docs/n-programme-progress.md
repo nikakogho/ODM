@@ -202,3 +202,10 @@ N09.6d adds a branch-consistent free-payout derivative with 30 focused tests
 passing; finer slack/runtime trials remain active. No constitutive law or
 acceptance threshold has been softened. The local-mesh integration contract
 is documented, not implemented. N09–N18 are still open.
+
+N09.6e adds an explicit DOP853 method without changing the physical RHS. A
+32-element diagnostic slack pickup completes with conservation, and 29 focused
+tests pass. Canonical spatial/temporal comparisons remain open after 600 s
+runtime limits on the concurrently busy host. A documented 1,200 s comparison
+budget and isolated source checkout permit qualification alongside local-mesh
+integration. This does not close N09 or any historical failed nodal gate.

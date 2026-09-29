@@ -6,6 +6,15 @@ from experiments import variational_winding as w,variational_ports as ports
 
 
 class Tests(unittest.TestCase):
+    def test_explicit_option_matches_owned_implicit_limit_and_is_bounded(self):
+        x=t.run('straight_payout',1,duration=.0001,maximum_step=.00005)
+        y=t.run('straight_payout',1,duration=.0001,maximum_step=.00005,integration_method='DOP853')
+        self.assertTrue(y['passed']);self.assertEqual(y['mechanical_jacobian'],'not_used');self.assertEqual(y['solver']['njev'],0)
+        for a,b in zip(x['samples'],y['samples']):
+            np.testing.assert_allclose(a['q'],b['q'],atol=1e-8,rtol=0);np.testing.assert_allclose(a['v'],b['v'],atol=1e-8,rtol=0)
+        with self.assertRaises(ValueError):t.run('straight_payout',1,integration_method='DOP853',maximum_step=.001)
+        with self.assertRaises(ValueError):t.run('straight_payout',1,integration_method='DOP853',maximum_step=.00005,mechanical_jacobian='free')
+
     def test_fixture_ownership_support_and_material_rate(self):
         for kind in t.KINDS:
             config,m,env,state,locks,report=t.fixture(kind,4)

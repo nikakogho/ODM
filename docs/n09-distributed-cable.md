@@ -544,3 +544,35 @@ unilateral material law and accepted/midpoint energy/force audits. It does not
 use Jacobians. This tests whether the implicit method is the source of poor
 slack-transition runtime; it is not another physical simulator or a material
 regularization. No result or speedup is credited before completion/refinement.
+
+### N09.6e — explicit method completes fine-mesh slack; comparisons remain open
+
+The separately labelled DOP853 trial completes the full 0.4 s, 32-element
+slack pickup in 404.49 s including setup. Energy error is 1.223e-8 J against
+1.1e-5 J; endpoint peak is 68.2953 N. It uses precisely the existing physical
+RHS and viscosity 20 N s, not a smoothed unilateral law. The free-Jacobian
+implicit attempt remains incomplete at its 600 s budget, as does the finer
+32-element failure-boundary attempt (0.14 s accepted, no boundary outcome).
+
+The method is now an explicit `--method DOP853` choice in `n09_transport`,
+with a bounded maximum step and no unused Jacobian override. Dense output is
+cached per accepted step, retaining the same midpoint/root/output polynomial.
+Twenty-nine focused source-frozen tests pass in 70.21 s
+(`work/n09-explicit-regression-v11`), including short explicit/implicit parity.
+The canonical 16-element run completes in 303.65 s. On the concurrently busy
+host, canonical 32-element and tighter-time attempts hit 600 s at respectively
+0.398564 s and an earlier transition state. They remain **incomplete**; neither
+their prefix nor the successful experimental run closes the requested comparison.
+
+Runtime review: increasing the allowance for two source-frozen comparison runs
+to 1,200 s each is justified by a completed same-equation 404 s trial and the
+nearly complete canonical baseline, not by relaxing output accuracy. Run them
+sequentially in a frozen checkout while local-mesh development continues. Include
+wall times and host contention; claim no speedup from these incomparable loads.
+
+Method review used the [MoorDyn troubleshooting documentation](https://moordyn.readthedocs.io/en/latest/troubleshooting.html)
+and [pinned Line.cpp](https://raw.githubusercontent.com/FloatingArrayDesign/MoorDyn/319ff99771cffb835fea4423306a0849692afd53/source/Line.cpp).
+MoorDyn distinguishes numerical segment damping from physical damping; its
+elastic/slack and damping implementation is not the same law as this model.
+No mesh-dependent damping or constitutive substitution was adopted to obtain a
+pass. Our coefficient remains provisional and unmeasured.
