@@ -94,13 +94,23 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     locked=None
     if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
-    def rhs(y,request_override=None,*,_rates_only=False):
+    def electrical_values(y,request_override=None):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
         q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
         r=float(ports.radius(m.mechanical,q[6]));e=legacy(m,s,q,v,circuit)
         demand=request if request_override is None else request_override
         finite(demand,'request')
-        output,de=port(e,float(v[-1]*r),r,demand);g=m.electrical.gear;c=g.circuit
+        output,de=port(e,float(v[-1]*r),r,demand)
+        return q,v,r,e,circuit,output,de
+    def electrical_rates(y,request_override=None):
+        # The exact same electrical port, without unrelated environment force
+        # and heat evaluation. Used only for derivative assembly/verification.
+        *_,de=electrical_values(y,request_override)
+        return np.array((de[0],de[3],de[4],*de[5:12]))
+    def rhs(y,request_override=None,*,_rates_only=False):
+        zz=y[:n];uu=y[n:2*n]
+        q,v,r,e,circuit,output,de=electrical_values(y,request_override)
+        g=m.electrical.gear;c=g.circuit
         mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
         f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
         heat=(0.,0.)
@@ -143,6 +153,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
+    rhs.electrical_rates=electrical_rates
     rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[2*n+3:]
     return y,rhs,finish
 

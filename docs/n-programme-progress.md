@@ -281,3 +281,10 @@ The 8 m-inventory static torque estimate rises from 79.58 to 87.09 N m; affected
 old assembly mission receipts are not automatically requalified. The geometry
 report now identifies the centreline-annulus version explicitly. The V1 summary
 reporting failure and source-verified recovery are retained in its receipt.
+
+The corrected-geometry driven probe remains incomplete: the original derivative
+reaches 0.26 s, and the exact electrical/local-contact derivative reaches 0.34 s
+before a runtime review stop. Neither reaches brake release or earns retrieval
+credit. Thirteen focused tests and a 0.1 s old/new method comparison complete.
+The retained-state conditioning diagnostic motivates a bounded exact-coordinate
+rescaling trial; the physical equations and acceptance limits remain unchanged.

@@ -91,3 +91,43 @@ paired operation benchmark supports its stated ratio. Receipts:
 This closes the short held-guide disturbance comparison, not flowing material,
 guide retention/escape, spool routing or a practical full mission. Proceed to
 those engineering joins rather than repeatedly tightening this passing probe.
+
+## Driven preload join: retained long-run failure
+
+The corrected-radius/open-frame actual-current probe reuses the N05 preload
+controller and real shaft ports. Its inlet remains the explicitly idealized
+fairlead; it is not a physical level-wind or launch-to-retrieve mission.
+`work/n09-routed-retrieve-probe-v1` stops at 0.26 s before brake release, with
+a stiff-interval runtime limit. It must not be called successful retrieval.
+
+The exact electrical-rate port is now exposed separately from unrelated
+environment force/heat evaluation. `held-driven-local` combines that identical
+electrical/controller derivative with the existing local held-guide mechanical
+blocks. It omits the one-way environment-heat derivative only from Newton's
+matrix; all heat remains in the RHS and independent quadrature. Its use outside
+the held, fixed-attitude domain rejects. Thirteen focused tests pass, including
+exact electrical-rate equality against the full RHS under seeded perturbations,
+physical Jacobian parity, mapping/restart checks and isolated-port guards.
+
+The 0.1 s old/new preload comparison completes under unchanged sources. Its
+maximum full-coordinate differences are 1.94e-8 in q and 3.83e-6 in v (mixed
+SI coordinates, not separate force/position qualification), and the circuit
+state difference is 2.02e-8. This is supporting method evidence, not a complete
+trajectory gate. The longer run reaches only 0.34 s within the 600 s case-review
+budget (616.4 s at its next outer boundary), still before brake release.
+Receipt: `work/n09-driven-preload-v2`; reproduce with
+`python -m work.n09_driven_preload_v2` at its recorded sources and fresh output.
+
+A retained-state conditioning diagnostic finds Newton-matrix condition numbers
+around 2.8e13–5.2e13 for representative coefficients 0.1–10 ms. Simple mass-
+diagonal scaling alone does not resolve them. The local physical eigenvalues
+include approximately -7.91e8 /s and oscillatory frequencies up to 1.15e5 /s;
+the tiny positive real maximum (~2.6e-5 /s) is not evidence of fast physical
+instability. Receipt: `work/n09-preload-conditioning-v1`. This is a local
+diagnostic, not proof of the sole cause or of nonlinear stability.
+
+Next bounded trial: exact diagonal coordinate scaling, transforming RHS,
+Jacobian, events, dense observations and absolute tolerances consistently.
+The production default and all physical/output gates remain unchanged. Do not
+spend another campaign merely loosening cable stiffness or declaring a prefix
+to be a full preload/retrieve pass.

@@ -68,7 +68,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
-    if mechanical_jacobian not in ('finite','held','held-local','free'):raise ValueError('Explicit mechanical derivative method')
+    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1'):raise ValueError('Explicit numerical error scale')
     sample_times=np.asarray(sample_times,dtype=float)
@@ -100,14 +100,21 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)),_rates_only=_rates_only)
     prepared=None;free_derivative=None
-    if mechanical_jacobian in ('held','held-local'):
+    if mechanical_jacobian in ('held','held-local','held-driven-local'):
         from scripts import n09_held_tangent as tangent
         if tangent.applicable(m,env,start,fixed):prepared=tangent.Prepared(m,env,start,fixed)
         if mechanical_jacobian=='held-local' and prepared is None:raise ValueError('Held-local derivative scope not satisfied')
+        if mechanical_jacobian=='held-driven-local' and prepared is None:raise ValueError('Driven held derivative scope not satisfied')
     if mechanical_jacobian=='free' and isolated and command is None and caps==(0.,0.):
         from scripts import n09_free_tangent as free_tangent
         if free_tangent.applicable(m,env,start,fixed):free_derivative=free_tangent.Derivative(m,env,start,fixed)
     def derivative(t,z):
+        if mechanical_jacobian=='held-driven-local':
+            from scripts import n09_driven_held_block as driven
+            def electrical(t,z):
+                count('rates',t);actual=origin+z
+                return physical.electrical_rates(actual,request_override=None if command is None else command(finish(actual,t,check=False)))
+            return driven.evaluate(m,env,finish(origin+z,t,check=False),fixed,prepared,t,z,origin,electrical,jacobian_step,before_contact=lambda:count('rates',t))
         if mechanical_jacobian=='held-local':
             from scripts import n09_held_block as block
             return block.evaluate(m,env,finish(origin+z,t,check=False),fixed,prepared,initial_dump,before_contact=lambda:count('rates',t))
