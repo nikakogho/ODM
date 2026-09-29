@@ -1,0 +1,1224 @@
+{
+  "reports": [
+    {
+      "campaign": "work\\n08-output-campaign-v2",
+      "numerical_campaign_pass": true,
+      "decisions": [
+        {
+          "kind": "abrupt_stop",
+          "decision": "reduced model adequate for these tested endpoint outputs only",
+          "coarse_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 7.858176193087374e-10,
+                "maximum_normalized_error": 3.929088096543687e-07
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 1.921038905727812e-08,
+                "maximum_normalized_error": 3.842077811455624e-06
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.001618038778360642,
+                "maximum_normalized_error": 0.0003651776874085855
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.0012265420359653945,
+                "maximum_normalized_error": 7.824816098308376e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0,
+                "maximum_normalized_error": 0.0
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 3.1724670179755776e-06,
+              "node_position_m_interpolated_difference": 1.7038346449282926e-06,
+              "node_velocity_m_s_interpolated_difference": 4.760887938914937e-05
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.729209136991372e-11,
+                "maximum_normalized_error": 8.64604568495686e-09
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 1.0443546472060916e-08,
+                "maximum_normalized_error": 2.0887092944121832e-06
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.003107418704871634,
+                "maximum_normalized_error": 0.0007180765778538449
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.00017816579611462657,
+                "maximum_normalized_error": 1.1364731785450265e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0,
+                "maximum_normalized_error": 0.0
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 1.7604776303414837e-06,
+              "node_position_m_interpolated_difference": 5.9037244870552286e-08,
+              "node_velocity_m_s_interpolated_difference": 4.6700874659966196e-05
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 4.747570392371614e-12,
+                "maximum_normalized_error": 2.373785196185807e-09
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 3.506268830832937e-09,
+                "maximum_normalized_error": 7.012537661665874e-07
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.001159244664677317,
+                "maximum_normalized_error": 0.0002627799038701912
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.0004965736620761163,
+                "maximum_normalized_error": 3.167513468074195e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0,
+                "maximum_normalized_error": 0.0
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 5.783036840512068e-07,
+              "node_position_m_interpolated_difference": 1.7519118600262118e-08,
+              "node_velocity_m_s_interpolated_difference": 1.6084582708797424e-05
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 2.8449465006019636e-16,
+                  "maximum_normalized_error": 1.4224732503009818e-13
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 5.384581669432009e-15,
+                  "maximum_normalized_error": 1.0769163338864018e-12
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 4.218918547849171e-10,
+                  "maximum_normalized_error": 8.788919480173401e-11
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 1.1095835361629725e-10,
+                  "maximum_normalized_error": 7.078670929454151e-12
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 0.0,
+                  "maximum_normalized_error": 0.0
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 7.617018127348274e-12,
+                "node_position_m_interpolated_difference": 8.881784197001252e-16,
+                "node_velocity_m_s_interpolated_difference": 1.1372625063899022e-11
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 8.604228440844963e-16,
+                  "maximum_normalized_error": 4.3021142204224816e-13
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.176836406102666e-14,
+                  "maximum_normalized_error": 2.353672812205332e-12
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 1.6167405192391016e-09,
+                  "maximum_normalized_error": 2.9721628680519795e-10
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 8.531565072189551e-07,
+                  "maximum_normalized_error": 5.442775359095017e-08
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 0.0,
+                  "maximum_normalized_error": 0.0
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 7.275957614183426e-12,
+                "node_position_m_interpolated_difference": 1.7763568394002505e-15,
+                "node_velocity_m_s_interpolated_difference": 5.128628077777364e-11
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        },
+        {
+          "kind": "asymmetric_pull",
+          "decision": "reduced model adequate for these tested endpoint outputs only",
+          "coarse_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.181388726827873e-05,
+                "maximum_normalized_error": 0.005906943634139365
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0002797785377047413,
+                "maximum_normalized_error": 0.05595570754094826
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.01805482445173498,
+                "maximum_normalized_error": 0.005020022747642499
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.0001624209048713965,
+                "maximum_normalized_error": 4.513004118297949e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 4.059662428679278e-05,
+                "maximum_normalized_error": 0.008119324857358556
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.00026442441559160093,
+              "node_position_m_interpolated_difference": 0.003618320189813005,
+              "node_velocity_m_s_interpolated_difference": 0.007000679791640542
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 3.692622670760826e-07,
+                "maximum_normalized_error": 0.0001846311335380413
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 3.371659381322641e-05,
+                "maximum_normalized_error": 0.006743318762645282
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.003454689960510261,
+                "maximum_normalized_error": 0.0009610755846015827
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 2.9841007744835224e-06,
+                "maximum_normalized_error": 8.291581716920874e-07
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 1.2161180996672627e-06,
+                "maximum_normalized_error": 0.00024322361993345254
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 2.6973274975680918e-05,
+              "node_position_m_interpolated_difference": 6.16397525681395e-05,
+              "node_velocity_m_s_interpolated_difference": 0.0013123813106371747
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.0297489346482813e-07,
+                "maximum_normalized_error": 5.1487446732414065e-05
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 1.1353213326754945e-05,
+                "maximum_normalized_error": 0.002270642665350989
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.001271144211625933,
+                "maximum_normalized_error": 0.0003534350284663119
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 7.987235903783585e-07,
+                "maximum_normalized_error": 2.2193224849978732e-07
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 1.0356895258079035e-07,
+                "maximum_normalized_error": 2.071379051615807e-05
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 9.082570659857478e-06,
+              "node_position_m_interpolated_difference": 1.571219983521542e-05,
+              "node_velocity_m_s_interpolated_difference": 0.0005138402240301354
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 1.3593711225510004e-14,
+                  "maximum_normalized_error": 6.7968556127550015e-12
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.2468528190150583e-13,
+                  "maximum_normalized_error": 2.4937056380301166e-11
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 1.3493320522807456e-10,
+                  "maximum_normalized_error": 3.752459261489447e-11
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 9.663381206337363e-13,
+                  "maximum_normalized_error": 2.685053934887694e-13
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.2256862191861728e-13,
+                  "maximum_normalized_error": 2.4513724383723456e-11
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 2.5768809743153427e-13,
+                "node_position_m_interpolated_difference": 1.3593711225510004e-14,
+                "node_velocity_m_s_interpolated_difference": 4.668181244290429e-12
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 8.881784197001252e-16,
+                  "maximum_normalized_error": 4.440892098500626e-13
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.407195330453001e-14,
+                  "maximum_normalized_error": 4.814390660906002e-12
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 3.685918739148251e-10,
+                  "maximum_normalized_error": 1.0241870266322995e-10
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 4.5929482439532876e-11,
+                  "maximum_normalized_error": 1.2761903422332671e-11
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 7.216449660063518e-16,
+                  "maximum_normalized_error": 1.4432899320127035e-13
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 2.6848856496896856e-13,
+                "node_position_m_interpolated_difference": 1.0175362097255202e-15,
+                "node_velocity_m_s_interpolated_difference": 1.1135935336793104e-11
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        },
+        {
+          "kind": "long_line_launch",
+          "decision": "inconclusive: detailed reference not qualified for these outputs",
+          "coarse_vs_32": {
+            "passed": false,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 0.0012343249120956301,
+                "maximum_normalized_error": 0.6171624560478151
+              },
+              "endpoint_velocity_m_s": {
+                "passed": false,
+                "maximum_difference": 0.06830030936820108,
+                "maximum_normalized_error": 13.660061873640217
+              },
+              "endpoint_force_N": {
+                "passed": false,
+                "maximum_difference": 24.210616687668903,
+                "maximum_normalized_error": 6.108200347422442
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 11.230986985326581,
+                "maximum_normalized_error": 0.9027428065876766
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0002259804899356621,
+                "maximum_normalized_error": 0.04519609798713242
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.05464024749455021,
+              "node_position_m_interpolated_difference": 0.008663161414391496,
+              "node_velocity_m_s_interpolated_difference": 0.5721163729608225
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": false,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 6.44939911573772e-05,
+                "maximum_normalized_error": 0.0322469955786886
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.00376243290803302,
+                "maximum_normalized_error": 0.752486581606604
+              },
+              "endpoint_force_N": {
+                "passed": false,
+                "maximum_difference": 3.9885315492824702,
+                "maximum_normalized_error": 1.3826649969971136
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.3812144658654688,
+                "maximum_normalized_error": 0.03063651768946484
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 6.438402819664013e-06,
+                "maximum_normalized_error": 0.0012876805639328026
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.003009946326429258,
+              "node_position_m_interpolated_difference": 0.0008583055686788299,
+              "node_velocity_m_s_interpolated_difference": 0.05310455258304003
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.7945564030341643e-05,
+                "maximum_normalized_error": 0.008972782015170822
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0010632169988653573,
+                "maximum_normalized_error": 0.21264339977307145
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 1.8066323700998907,
+                "maximum_normalized_error": 0.6829247116217785
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.10854524494470752,
+                "maximum_normalized_error": 0.009866944088574355
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 1.7210980097770445e-06,
+                "maximum_normalized_error": 0.0003442196019554089
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.0008505735990844698,
+              "node_position_m_interpolated_difference": 0.0003232348718924527,
+              "node_velocity_m_s_interpolated_difference": 0.023562228594837364
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 4.25384172331178e-10,
+                  "maximum_normalized_error": 2.12692086165589e-07
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.5906075507009518e-08,
+                  "maximum_normalized_error": 5.181215101401904e-06
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 3.292484507255722e-09,
+                  "maximum_normalized_error": 1.1849531655359035e-09
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 0.0035648182188197097,
+                  "maximum_normalized_error": 0.0002865321279719216
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 8.426870312661094e-13,
+                  "maximum_normalized_error": 1.685374062532219e-10
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 2.0724865379406765e-08,
+                "node_position_m_interpolated_difference": 2.9706981763411022e-08,
+                "node_velocity_m_s_interpolated_difference": 1.8090978102236477e-06
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 1.5625545302100363e-10,
+                  "maximum_normalized_error": 7.812772651050182e-08
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 9.514891985418217e-09,
+                  "maximum_normalized_error": 1.9029783970836434e-06
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 1.266926119569689e-09,
+                  "maximum_normalized_error": 3.9343418586534666e-10
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 0.0009115543384723424,
+                  "maximum_normalized_error": 7.327039212796842e-05
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.0471623568264476e-12,
+                  "maximum_normalized_error": 2.0943247136528953e-10
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 7.61193774678759e-09,
+                "node_position_m_interpolated_difference": 5.613017073358151e-08,
+                "node_velocity_m_s_interpolated_difference": 3.4048650707774186e-06
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        },
+        {
+          "kind": "sag",
+          "decision": "reduced model adequate for these tested endpoint outputs only",
+          "coarse_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.042256720638178e-05,
+                "maximum_normalized_error": 0.00521128360319089
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 8.791886276477224e-05,
+                "maximum_normalized_error": 0.017583772552954447
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.021394967506998482,
+                "maximum_normalized_error": 0.005941581713768211
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.021404187364169047,
+                "maximum_normalized_error": 0.00594414124707123
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 8.813429504102114e-05,
+                "maximum_normalized_error": 0.017626859008204227
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 9.465345036077117e-05,
+              "node_position_m_interpolated_difference": 0.003514373477175479,
+              "node_velocity_m_s_interpolated_difference": 0.001
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.4179234413391282e-07,
+                "maximum_normalized_error": 7.089617206695641e-05
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 2.024291056313909e-05,
+                "maximum_normalized_error": 0.004048582112627818
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.026217063222799875,
+                "maximum_normalized_error": 0.007284521130842082
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.00011925917920052598,
+                "maximum_normalized_error": 3.313621669770129e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 7.818654675883341e-07,
+                "maximum_normalized_error": 0.00015637309351766682
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 1.6194328575659097e-05,
+              "node_position_m_interpolated_difference": 5.5503796509612525e-05,
+              "node_velocity_m_s_interpolated_difference": 0.00043034915398570045
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 3.4735031586728896e-08,
+                "maximum_normalized_error": 1.736751579336445e-05
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 5.40286906809956e-06,
+                "maximum_normalized_error": 0.001080573813619912
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.006909013196966769,
+                "maximum_normalized_error": 0.0019187348275680792
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 4.571701191480315e-05,
+                "maximum_normalized_error": 1.2702491560996053e-05
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 1.838144975367396e-07,
+                "maximum_normalized_error": 3.676289950734792e-05
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 4.322294728893135e-06,
+              "node_position_m_interpolated_difference": 1.387787356498657e-05,
+              "node_velocity_m_s_interpolated_difference": 0.00011322150699453714
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 2.220446049250313e-16,
+                  "maximum_normalized_error": 1.1102230246251565e-13
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.4439589131455744e-15,
+                  "maximum_normalized_error": 4.887917826291149e-13
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 2.504844451372462e-11,
+                  "maximum_normalized_error": 6.960026103949499e-12
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 6.64101264646888e-07,
+                  "maximum_normalized_error": 1.8442707809649892e-07
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.7416762436727193e-17,
+                  "maximum_normalized_error": 5.483352487345439e-15
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 3.351670454371864e-13,
+                "node_position_m_interpolated_difference": 9.930136612989092e-16,
+                "node_velocity_m_s_interpolated_difference": 6.119992042662782e-13
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 9.117125650826287e-21,
+                  "maximum_normalized_error": 4.558562825413143e-18
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.4342851934930674e-15,
+                  "maximum_normalized_error": 2.868570386986135e-13
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 3.3073211334399344e-11,
+                  "maximum_normalized_error": 9.184802260802403e-12
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 2.273725954182737e-07,
+                  "maximum_normalized_error": 6.317557409422193e-08
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 6.456423937151179e-17,
+                  "maximum_normalized_error": 1.2912847874302358e-14
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 4.3031213255220087e-13,
+                "node_position_m_interpolated_difference": 1.0175362097255202e-15,
+                "node_velocity_m_s_interpolated_difference": 8.630408799064546e-13
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        },
+        {
+          "kind": "slack_pickup",
+          "decision": "reduced model adequate for these tested endpoint outputs only",
+          "coarse_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 1.9958817843779286e-05,
+                "maximum_normalized_error": 0.009979408921889643
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0003024493663674743,
+                "maximum_normalized_error": 0.060489873273494865
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.24205295318234477,
+                "maximum_normalized_error": 0.11481191170577128
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.12675515120952952,
+                "maximum_normalized_error": 0.05583988315720483
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 8.870954849144429e-07,
+                "maximum_normalized_error": 0.00017741909698288857
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.00024195949309424591,
+              "node_position_m_interpolated_difference": 0.00039531078245591544,
+              "node_velocity_m_s_interpolated_difference": 0.005423084286481333
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 2.1362819788706133e-06,
+                "maximum_normalized_error": 0.0010681409894353067
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 2.158035678323511e-05,
+                "maximum_normalized_error": 0.004316071356647022
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.031155738186406268,
+                "maximum_normalized_error": 0.01484390206906836
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.0011180320054293702,
+                "maximum_normalized_error": 0.0004884289850811317
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 6.889951508805281e-08,
+                "maximum_normalized_error": 1.3779903017610562e-05
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 1.726428542658809e-05,
+              "node_position_m_interpolated_difference": 5.386811744978459e-05,
+              "node_velocity_m_s_interpolated_difference": 0.0005721314365144115
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 6.019610800933606e-07,
+                "maximum_normalized_error": 0.0003009805400466803
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 6.0882364690817425e-06,
+                "maximum_normalized_error": 0.0012176472938163485
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.004387321408657385,
+                "maximum_normalized_error": 0.00200551328132055
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.0010601629125943646,
+                "maximum_normalized_error": 0.0004670372178327743
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 1.6610067421745506e-08,
+                "maximum_normalized_error": 3.322013484349101e-06
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 4.870589176197981e-06,
+              "node_position_m_interpolated_difference": 2.5166008666310802e-05,
+              "node_velocity_m_s_interpolated_difference": 0.00025665435882130105
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 4.813927034774679e-13,
+                  "maximum_normalized_error": 2.4069635173873394e-10
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 4.707967349304454e-11,
+                  "maximum_normalized_error": 9.415934698608908e-09
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 2.1152700924176315e-08,
+                  "maximum_normalized_error": 1.0078035035483164e-08
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 9.483053780456885e-06,
+                  "maximum_normalized_error": 4.142823753320108e-06
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.251194022862002e-13,
+                  "maximum_normalized_error": 4.502388045724004e-11
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 3.9550624873676415e-11,
+                "node_position_m_interpolated_difference": 1.602726618088468e-09,
+                "node_velocity_m_s_interpolated_difference": 1.6346354880791836e-08
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 1.2358114531707542e-11,
+                  "maximum_normalized_error": 6.179057265853771e-09
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 1.2549883354751046e-10,
+                  "maximum_normalized_error": 2.509976670950209e-08
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 6.172123079295488e-08,
+                  "maximum_normalized_error": 2.719062302663407e-08
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 8.583017645946711e-06,
+                  "maximum_normalized_error": 3.781106241849654e-06
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 6.816586184399398e-11,
+                  "maximum_normalized_error": 1.3633172368798796e-08
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 1.0039968856290216e-10,
+                "node_position_m_interpolated_difference": 1.792035408954007e-09,
+                "node_velocity_m_s_interpolated_difference": 1.8277013014156296e-08
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        },
+        {
+          "kind": "support_loss",
+          "decision": "detail required for at least one endpoint output; scope remains this fixed-material subcase",
+          "coarse_vs_32": {
+            "passed": false,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 0.00016458012447881178,
+                "maximum_normalized_error": 0.08229006223940588
+              },
+              "endpoint_velocity_m_s": {
+                "passed": false,
+                "maximum_difference": 0.0052099463584087,
+                "maximum_normalized_error": 1.04198927168174
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.40654195323453285,
+                "maximum_normalized_error": 0.11290467406968278
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.15030502910627774,
+                "maximum_normalized_error": 0.04172720315745375
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.003857190336281846,
+                "maximum_normalized_error": 0.7714380672563692
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.0049687425765709585,
+              "node_position_m_interpolated_difference": 0.0035001363563079116,
+              "node_velocity_m_s_interpolated_difference": 0.12498885248337237
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_8_vs_16": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 9.026656327453313e-06,
+                "maximum_normalized_error": 0.004513328163726656
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.0009214059115758943,
+                "maximum_normalized_error": 0.18428118231517887
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.2644615946803279,
+                "maximum_normalized_error": 0.0743256300444977
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.05179917810687584,
+                "maximum_normalized_error": 0.014380378547255258
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 0.00023509305363589306,
+                "maximum_normalized_error": 0.04701861072717861
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.0007371247293566723,
+              "node_position_m_interpolated_difference": 0.00026066056626863616,
+              "node_velocity_m_s_interpolated_difference": 0.04256839231740326
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "mesh_16_vs_32": {
+            "passed": true,
+            "checks": {
+              "endpoint_position_m": {
+                "passed": true,
+                "maximum_difference": 2.549880431197007e-06,
+                "maximum_normalized_error": 0.0012749402155985035
+              },
+              "endpoint_velocity_m_s": {
+                "passed": true,
+                "maximum_difference": 0.00039462278916105943,
+                "maximum_normalized_error": 0.07892455783221189
+              },
+              "endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.13020018413657805,
+                "maximum_normalized_error": 0.036157085818752877
+              },
+              "peak_endpoint_force_N": {
+                "passed": true,
+                "maximum_difference": 0.002795703071058142,
+                "maximum_normalized_error": 0.0007761341766646721
+              },
+              "peak_endpoint_speed_m_s": {
+                "passed": true,
+                "maximum_difference": 5.148417144695827e-05,
+                "maximum_normalized_error": 0.010296834289391654
+              }
+            },
+            "diagnostics": {
+              "impulse_difference_N_s": 0.00031569823119891906,
+              "node_position_m_interpolated_difference": 0.00011681793273746348,
+              "node_velocity_m_s_interpolated_difference": 0.023637708529843107
+            },
+            "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+          },
+          "temporal": {
+            "16": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 2.9023790102081025e-15,
+                  "maximum_normalized_error": 1.4511895051040512e-12
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 5.329103940434915e-13,
+                  "maximum_normalized_error": 1.065820788086983e-10
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 8.254604803369373e-09,
+                  "maximum_normalized_error": 2.3158531944338618e-09
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 1.530452209408395e-09,
+                  "maximum_normalized_error": 4.248809136376572e-10
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 5.773159728050814e-14,
+                  "maximum_normalized_error": 1.1546319456101628e-11
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 5.991038315587029e-13,
+                "node_position_m_interpolated_difference": 1.0310738718936458e-14,
+                "node_velocity_m_s_interpolated_difference": 2.3765024601791735e-10
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            },
+            "32": {
+              "passed": true,
+              "checks": {
+                "endpoint_position_m": {
+                  "passed": true,
+                  "maximum_difference": 2.817430187029739e-15,
+                  "maximum_normalized_error": 1.4087150935148695e-12
+                },
+                "endpoint_velocity_m_s": {
+                  "passed": true,
+                  "maximum_difference": 5.858926455304071e-13,
+                  "maximum_normalized_error": 1.1717852910608142e-10
+                },
+                "endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 8.931342048717711e-09,
+                  "maximum_normalized_error": 2.50600067031016e-09
+                },
+                "peak_endpoint_force_N": {
+                  "passed": true,
+                  "maximum_difference": 2.603836151138239e-06,
+                  "maximum_normalized_error": 7.228686912248397e-07
+                },
+                "peak_endpoint_speed_m_s": {
+                  "passed": true,
+                  "maximum_difference": 2.3669954885008337e-13,
+                  "maximum_normalized_error": 4.7339909770016675e-11
+                }
+              },
+              "diagnostics": {
+                "impulse_difference_N_s": 1.5229636567763794e-12,
+                "node_position_m_interpolated_difference": 7.305782100964283e-15,
+                "node_velocity_m_s_interpolated_difference": 2.9775796064687496e-10
+              },
+              "scope": "Common sampled endpoint histories and independently sampled peaks; not every continuous-time difference, internal-node qualification or missing component outputs"
+            }
+          },
+          "unassessed": [
+            "motor current",
+            "body orientation",
+            "harness force",
+            "capture outcome",
+            "payout/retrieval",
+            "3D slack-loop contact",
+            "lifecycle event convergence"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\abrupt_stop-1.json": "a9b0ffff14a9186dda75aa91bb6cbb4df8a64d917a2ee369f1d06a7c1df08af4",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\abrupt_stop-16.json": "72e200f0cff6e1807e0d569f097e8ebfe36dfb8df81ab339c78da1996863b677",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\abrupt_stop-32.json": "1e1ee1dfce1a2dfdde0d282fb1ff2ca21412ff6ca752552111e945bfc9cc92ef",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\abrupt_stop-8.json": "320ab4f2b2c374a0bafb919de504223590a451bdcc52fb2db3e5879e20393f6e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\asymmetric_pull-1.json": "70ac3cb2b88bfc25ffce311e42890f2619a1563e07768929d8b6c12e1fd388b7",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\asymmetric_pull-16.json": "8bb33d07d2bf3ee279848cf65c89a00d11a024706fe1576ffeeb144f9f946d67",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\asymmetric_pull-32.json": "1877e7df4b99c37e42ab8a45c9962bc9d21d2f24d7729dad907793a1b96a9d55",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\asymmetric_pull-8.json": "56fe501175eb199d83c081c45a26c7bb55d42df7743ab95fa85ffea015cf6ae2",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\long_line_launch-1.json": "88aa3ebadc04a19c5bb85f2c0fb26122a7d9ae9b9c43011a14b352d120a50aab",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\long_line_launch-16.json": "747195acfc2d7568838ab52429f54ef62be1373b37b5e904959a6eb7f4c3bef6",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\long_line_launch-32.json": "0c807507ccc95d5616b8e191f49552013b20a2c89564735bd9480c0fdbb24da3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\long_line_launch-8.json": "47120a0e6c069101dc876020b031086ff16d3b379a6c928675140ce22fb87b8e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\sag-1.json": "fcda2b011c1957452313918ec94ace2e5db7393504e0152e51f9b6757ac9ee98",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\sag-16.json": "0cf3a4a54b81e855621c62701a43369717640f48e1e15700e0f9f70b8dc042bf",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\sag-32.json": "0254a3c5dcf8898f2f254ccd2179069400b00bb62a0c32113d2b222d18ae5d02",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\sag-8.json": "0019abf873c4ee51de9d5b511dc9a956e072e41efeb55c9dcd588805c396b4b9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\slack_pickup-1.json": "4b0dcd521f56ca7e714ad2cca97ea3ae8526faaa499c962e517ed68988fd7fbe",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\slack_pickup-16.json": "ff3ecef7d127f8df608d6c70d4fe5004870261b09ec82229c880d63ad4421966",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\slack_pickup-32.json": "c09a0eb6e553a1d0c49ab5f11f2b1039092dcfe85d6c45ab42d9bf6d5f3b3fc3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\slack_pickup-8.json": "3d76dad35b73fb042656d4c42286a87e8927d35d7555167966f3bbfd653971e6",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\summary.json": "f5afebbd1120bb6941a40794e8ab311cf26ababb48f647a84ce63aa07110f272",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\support_loss-1.json": "b3c1a5575b60301d4c13e95712b39c1e80d401e78372a11f07436c4bb9f13c7b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\support_loss-16.json": "b18b10500b6a35d9ca5ff8f1a437c5f6dbbb3340e38c170f9ccc9f18e422c10a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\support_loss-32.json": "7eea7b3120a23e136a15d939bef476a92071f0c8e2579d313883c5e062c8624b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-output-campaign-v2\\support_loss-8.json": "b8fb74c0295d29bdc116a765d74a515a6036252026f3ff58edd3fac2531f93ce",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\abrupt_stop-16.json": "33c3388675250599f3a5cfc866e06993ffe9db14ed1abaf878d3ff91dbd441e8",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\abrupt_stop-32.json": "3a6b2858b937abccd870fc30dad29088fcc577f7a78c7028acae5a2cb3118ee0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\asymmetric_pull-16.json": "8f120be0ebbc5f56a90de406c7769aa4db5ef4fe610e2aff8ac619717d4d0118",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\asymmetric_pull-32.json": "52425d160ee0c188d7e15fb9e2e1a4da710a2591ed4aebb7e9f82ae04566e6d5",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\long_line_launch-16.json": "fba7ac931b07ba4c07645563dbc72647962797da89c5ba2f5cfda43f27cf0c7c",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\long_line_launch-32.json": "b60e909a103ee5477892bfc5190b20eca79a46c02d8aec6777fde7aeb0064dcc",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\sag-16.json": "04087207de3b187bb36fe97287c914272efd10a5f105ed63fcb85a83353ce9f0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\sag-32.json": "a850f54fb3867c63244a2a34bbd57302835510da382ce995e5737531efe9bc35",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\slack_pickup-16.json": "34b253c624502dd782a752e77b09d21236ca39a6adb80693a09656456c66f801",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\slack_pickup-32.json": "b75dda2e34c8b27b5287a85a0687f490403c59e78d457077e4de7d6b25ee4cde",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\summary.json": "0f6c304cb20adc53714774cf4aa42f53e27d0f2c6fed7070c8b109aefdd95920",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\support_loss-16.json": "8ae78c7347b413079f22c5eecdc17c9889c80cd0b571620cd54356dd08a1591b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n08-time-refined-v2\\support_loss-32.json": "58d38cb20ffbc623947f6774aa7f7f7b0316b4deb07bec7b7a290a105fe292f8",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n08_decision.py": "65bf8b412adbb05f5cbb34e7f15d746ed7b7f3c85edc5731609272cbd184d71c"
+  },
+  "historical_nodal_velocity_gate": "still failed; not replaced by N-output-v1",
+  "complete_system_qualified": false,
+  "scope": "Fidelity decisions for explicitly isolated subcases; no closure of N09 or R40"
+}

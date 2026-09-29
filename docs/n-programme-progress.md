@@ -126,4 +126,13 @@ the launch prefix has its separate N06 refinement seal. The three-case replay
 was browser-checked and remains explicit about ideal guides and unresolved
 slack shape. N07 does not qualify the full-fidelity system.
 
-N08–N18 remain open; N19–N22 retain their external-evidence dependencies.
+## N08 — cable-detail decision, assessment checkpoint complete
+
+[Report](n08-cable-detail-decision.md). The source-bound seal covers 192 cases,
+13 temporal comparisons and 38 focused tests. Nominal reduced endpoint results
+are adequate for four tested subcases, but launch and support loss need detail.
+Stiff-stop forces remain spatially and temporally unqualified despite conserved
+energy. Missing harness/current/capture outputs are explicitly unassessed.
+This is a decision checkpoint, not a distributed-system qualification.
+
+N09–N18 remain open; N19–N22 retain their external-evidence dependencies.
