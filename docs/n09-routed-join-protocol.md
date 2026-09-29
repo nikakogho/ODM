@@ -56,6 +56,27 @@ every accepted state/time matches a zero-initialized control exactly.
 This diagnoses this warning mechanism; it does not excuse arbitrary numerical
 warnings or replace checking actual accepted states.
 
+## Explicit geometry gaps before calling J2 a physical route
+
+The saved-state conservative screen (`work/n09-routed-clearance-v2`, with
+reconstructed-model equality and current geometry-source hashes) finds an
+inflated-box intersection with `frame_guards`. That component is a coarse
+occupied-envelope/mass proxy, not a specified solid plate; the result requires
+an explicit aperture/open-frame layout and swept-clearance check, not an
+automatic assertion of collision or an invisible collision exemption.
+
+The configured outlet is 80 mm axially from the drum centre (drum half-width
+60 mm) and 100 mm radially from it, versus a 48.798 mm continuous-annulus
+radius at this state. It is therefore still a simplified fairlead boundary,
+not the actual wound-rope tangent. The path from spool to that boundary,
+fleet-angle/level-wind motion, relevant guide masses/reactions and changing
+effective radius must be reconciled before claiming a complete physical route.
+The current static solution establishes force balance for its declared model,
+not manufactured geometry. Fix these joins in the selected layout or compare
+a reoriented layout; do not simply lengthen the existing passing trace and
+call it a fully realized machine. This is computer/design work, not a human-only
+blocker and not a waiver of N09/N03 obligations.
+
 ## J2 — hold, disturbance and actual guided retrieval
 
 First integrate an undisturbed hold to expose bad initialization or persistent
