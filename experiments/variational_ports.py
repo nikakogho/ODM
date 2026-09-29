@@ -4,8 +4,7 @@ from . import variational_winding as w
 
 
 def radius(m,length):
-    alpha=m.diameter**2/(4*m.width*m.packing)
-    return np.sqrt(m.core_radius**2+alpha*(m.total_length-length))
+    return w.winding_radius(m,length)
 
 
 def incidence(m,q,kind):
@@ -71,7 +70,7 @@ class Sticking:
     def reactions(self,z,u,force=None):
         q=self.expand(z);p=self.mapping(z);v=p@u;acc=p@self.evaluate(z,u,force)
         if self.clutch and not self.brake:
-            r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing)
+            r=radius(self.m,q[6]);alpha=w.radius_alpha(self.m)
             acc[-1]+=alpha/(2*r**3)*v[6]**2
         full=w.evaluate(self.m,q,v,force);residual=full['mass']@(acc-full['acceleration'])
         g=np.array([incidence(self.m,q,k) for k in self.kinds]+[np.eye(self.m.size)[i] for i in self.fixed])
@@ -91,7 +90,7 @@ class Sticking:
         else:raise ValueError('Known numerical backend required')
         bias=np.zeros(self.m.size)
         if self.clutch and not self.brake:
-            r=radius(self.m,q[6]);alpha=self.m.diameter**2/(4*self.m.width*self.m.packing);bias[-1]=alpha/(2*r**3)*v[6]**2
+            r=radius(self.m,q[6]);alpha=w.radius_alpha(self.m);bias[-1]=alpha/(2*r**3)*v[6]**2
         few_locks=len(self.fixed)+len(self.kinds)<=24
         if backend=='compiled' and self.m.cells>=16 and self.fixed and few_locks:
             # Exact low-rank constraint projection avoids another large dense

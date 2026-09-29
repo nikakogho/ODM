@@ -54,7 +54,9 @@ def evaluate_reference(m,q,v,g,order=16):
     w.validate(m,q,v);q=np.asarray(q);v=np.asarray(v);force=np.zeros(m.size);heat=energy=0.
     reaction=np.zeros(3);moment=np.zeros(3);peak=0.;contact_torque=0.;active_samples=0
     r,j=w.rotation(q[3:6]);axis=r@np.asarray(m.guide_axis)
-    center,J=e.point(m,q,e.Point('upper',g.center));omega=np.zeros((3,m.size));omega[:,3:6]=j
+    moving_center=tuple(np.asarray(g.center)+np.asarray(m.carriage_slope)*(q[6]-m.carriage_reference_length))
+    center,J=e.point(m,q,e.Point('upper',moving_center));J[:,6]+=r@np.asarray(m.carriage_slope)
+    omega=np.zeros((3,m.size));omega[:,3:6]=j
     spin=omega.copy();spin[:,m.guide_index]+=axis
     points,maps=w.kinematics(m,q)[3:];nodes,weights=quadrature_rule(order)
     for i in range(m.cells):

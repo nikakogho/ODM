@@ -30,7 +30,7 @@ def system(m,s,environment=None,fixed=()):
     else:
         row=mechanical.evaluate(m.mechanical,q,v,f);acc=row['acceleration'];mass=row['mass']
     incidence=np.column_stack([ports.incidence(m.mechanical,q,kind) for kind in ('clutch','brake')])
-    r=ports.radius(m.mechanical,q[6]);alpha=m.mechanical.diameter**2/(4*m.mechanical.width*m.mechanical.packing)
+    r=ports.radius(m.mechanical,q[6]);alpha=mechanical.radius_alpha(m.mechanical)
     target=alpha/(2*r**3)*v[6]**2*np.array((1.,-1.))
     # Only two scalar friction ports act on this large mechanical system.
     # Their exact Schur mobility avoids full inverse/eigenvalue/least-squares

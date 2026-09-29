@@ -24,7 +24,7 @@ def local(delta,relative,axis,g,rope_radius):
 @njit(cache=False)
 def kernel(m,q,v,g,nodes,weights,step):
     K=np.zeros((m.size,m.size));C=np.zeros_like(K);R,_=w.rotation(q[3:6]);axis=R@np.asarray(m.guide_axis)
-    center=q[:3]+R@np.asarray(g.center);point=q[:3]+R@np.asarray(m.outlet);velocity=v[:3]
+    center=q[:3]+R@(np.asarray(g.center)+np.asarray(m.carriage_slope)*(q[6]-m.carriage_reference_length));point=q[:3]+R@w.outlet_local(m,q[6]);velocity=v[:3]
     spin=v[m.guide_index]
     for i in range(m.cells):
         endstart=7+3*i;end=q[endstart:endstart+3];endvelocity=v[endstart:endstart+3];h,_,_=w.reference_element(m,q[6],i)

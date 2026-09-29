@@ -16,7 +16,7 @@ def parameters(model):
     return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size','guide_index') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 
 
-for name in ('reference_element','skew','rotation','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
+for name in ('reference_element','skew','rotation','winding_radius','radius_alpha','outlet_slope','outlet_local','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
     register_jitable(getattr(reference,name))
 
 
@@ -52,8 +52,8 @@ def evaluate_raw(model,q,v,force):
         z=q.astype(np.complex128);z[i]+=1j*eps
         grad[i]=reference.kinetic(model,z,vc).imag/eps
         du[i]=reference.potential(model,z).imag/eps
-    r,j=reference.rotation(q[3:6]);omega=j@v[3:6];arm=r@np.asarray(model.outlet)
-    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm);gravity=np.asarray(model.gravity)
+    r,j=reference.rotation(q[3:6]);omega=j@v[3:6];arm=r@reference.outlet_local(model,q[6])
+    point=q[:3]+arm;velocity=v[:3]+np.cross(omega,arm)+r@reference.outlet_slope(model)*v[6];gravity=np.asarray(model.gravity)
     for i in range(model.cells):
         h,hp,b=reference.reference_element(model,q[6],i)
         start=7+3*i;end=q[start:start+3];end_velocity=v[start:start+3];edge=end-point
