@@ -16,6 +16,7 @@ class Schedule:
     brake_return_s: float = .2
     unload_s: float = .3
     hold_s: float = .7
+    release_wait_s: float = .2
 
     def __post_init__(self):
         for name,value in vars(self).items():
@@ -27,7 +28,7 @@ class Schedule:
     @property
     def release(self):return self.start_s+.2
     @property
-    def motion_start(self):return self.start_s+.4
+    def motion_start(self):return self.release+self.release_wait_s
     @property
     def motion_end(self):return self.motion_start+self.motion_duration_s
     @property

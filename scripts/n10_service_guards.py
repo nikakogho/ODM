@@ -6,7 +6,13 @@ from experiments import variational_electrical as d,variational_ports as ports
 
 def release_ready(m,state):
     """10 micrometre numerical clearance is not a manufactured clearance rating."""
-    s=state.drive;capacity=d.capacity_limits(m,s.thermal_energy,(120.,None),s.pneumatic_state)[1]
+    s=state.drive;capacity=d.capacity_limits(m,s.thermal_energy,(120.,None),s.pneumatic_state,s.bank_state)[1]
+    if m.caliper_bank is not None:
+        p=m.caliper_bank;clearance=min(s.bank_state[7+8*i] for i in p.active_calipers)
+        margins=d.bank_law.pressure_margins(p,s.bank_state)
+        pressures=[float(p.maximum_gauge_pressure_Pa-margins[i+1]) for i in p.active_calipers]
+        checks=dict(pad_clearance=clearance>=1e-5,release_pressure=min(pressures)>=p.minimum_release_gauge_pressure_Pa,pressure_boundary=bool(min(margins)>0.),zero_capacity=capacity==0.,open_brake_mode=state.modes[1]==2)
+        return dict(passed=all(checks.values()),checks=checks,clearance_m=clearance,capacity_Nm=capacity,active_chamber_gauge_Pa=pressures)
     checks=dict(pad_clearance=s.pneumatic_state[4]>=1e-5,zero_capacity=capacity==0.,open_brake_mode=state.modes[1]==2)
     return dict(passed=all(checks.values()),checks=checks,clearance_m=s.pneumatic_state[4],capacity_Nm=capacity)
 
@@ -15,7 +21,7 @@ def holding_ready(m,env,state,fixed):
     """Counterfactual disconnect reaction check without changing actual state."""
     s=state.drive;q=np.asarray(s.q);v=np.asarray(s.v)
     slip=float(ports.incidence(m.mechanical,q,'brake')@v)
-    capacity=d.capacity_limits(m,s.thermal_energy,(0.,None),s.pneumatic_state)[1]
+    capacity=d.capacity_limits(m,s.thermal_energy,(0.,None),s.pneumatic_state,s.bank_state)[1]
     checks=dict(brake_mode=state.modes[1]==0,stationary=abs(slip)<1e-8,capacity=capacity>0.)
     reaction=None;failure=None
     if all(checks.values()):

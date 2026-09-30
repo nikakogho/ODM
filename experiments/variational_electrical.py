@@ -18,6 +18,7 @@ from scripts import n10_valves as valve_law
 from scripts import n10_dump as dump_law
 from scripts import n10_inverter as inverter_law
 from scripts import n10_internal_piston_port as piston_law,n10_piston_dynamics as piston_dynamics
+from scripts import n10_caliper_bank as bank_law
 
 
 @dataclass(frozen=True)
@@ -33,8 +34,10 @@ class Model:
     dump: dump_law.Parameters | None = None
     inverter: inverter_law.Parameters | None = None
     pneumatic_mount: piston_law.Pistons | None = None
+    caliper_bank: bank_law.Parameters | None = None
 
     def __post_init__(self):
+        if self.caliper_bank is not None and (not isinstance(self.caliper_bank,bank_law.Parameters) or self.pneumatic is not None or self.valves is not None or self.pneumatic_mount is not None):raise ValueError('Caliper bank replaces the aggregate pneumatic and valve owners')
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
         if self.mesh_contact is not None and not isinstance(self.mesh_contact,mesh_law.Parameters):raise ValueError('Explicit mesh contact parameters required')
         if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
@@ -54,6 +57,9 @@ class Model:
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
             raise ValueError('Single physical motor and gear rotor inertias must match')
+
+    @property
+    def physical_brake(self):return self.pneumatic is not None or self.caliper_bank is not None
 
 
 @dataclass(frozen=True)
@@ -77,6 +83,9 @@ class State:
     valve_state: tuple = ()
     dump_state: dump_law.State | None = None
     inverter_state: inverter_law.State | None = None
+    bank_state: tuple = ()
+    bank_controls: tuple = ()
+    bank_regulator_fault: str = 'healthy'
 
 
 class CapacityTransition(ValueError):
@@ -105,6 +114,9 @@ def initial(m,*,mode='free',**kwargs):
     if m.inverter is not None:
         from dataclasses import replace
         result=replace(result,inverter_state=inverter_law.State())
+    if m.caliper_bank is not None:
+        from dataclasses import replace
+        result=replace(result,bank_state=tuple(map(float,bank_law.initial(m.caliper_bank,bank_gravity(m,q)))),bank_controls=(pneumatic_law.Control(),)*m.caliper_bank.supply.count)
     validate(m,result);return result
 
 
@@ -129,6 +141,11 @@ def validate(m,s):
         pneumatic_law.gas(pneumatic_plant(m,s.q),s.pneumatic_state)
         if m.pneumatic_mount is not None and s.pneumatic_control.leakage_area:raise ValueError('Moving sealed reference forbids unowned leakage momentum')
     if not isinstance(s.valve_state,tuple):raise ValueError('Immutable owned valve state required')
+    if m.caliper_bank is None:
+        if s.bank_state or s.bank_controls or s.bank_regulator_fault!='healthy':raise ValueError('Bank state requires its physical owner')
+    else:
+        if not isinstance(s.bank_state,tuple) or not isinstance(s.bank_controls,tuple) or s.bank_regulator_fault not in ('healthy','open','closed'):raise ValueError('Immutable complete bank states and fault required')
+        bank_law.validate(m.caliper_bank,s.bank_state,s.bank_controls)
     if m.valves is None:
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
     else:valve_law.validate(s.valve_state)
@@ -154,7 +171,8 @@ def accounted(m,s):
         _,_,dK,dV=piston_law.correction(m.pneumatic_mount,q[3:6],v[:6],[x],[pv],m.mechanical.gravity)
         pneumatic+=dK+dV-.5*m.pneumatic.plant.piston_mass*pv*pv
     pilot_heat=0. if m.valves is None else s.valve_state[2]
-    return float(mechanical+pneumatic+pilot_heat+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
+    bank=0. if m.caliper_bank is None else bank_law.accounted(m.caliper_bank,s.bank_state,bank_gravity(m,q))
+    return float(mechanical+pneumatic+pilot_heat+bank+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat+sum(s.drive_loss_heat))
 
 
@@ -194,11 +212,19 @@ def pneumatic_plant(m,q):
 
 
 def supported_pneumatic(m,fixed):
+    if m.caliper_bank is not None and not set(range(6))<=set(fixed):raise ValueError('Finite-flow caliper bank currently requires fixed housing')
     if m.pneumatic is not None and m.pneumatic_mount is None and not set(range(6))<=set(fixed):raise ValueError('Pneumatic moving-mass join currently requires fixed housing')
 
 
-def capacity_limits(m,stored,caps,pneumatic=()):
-    if m.pneumatic is not None:
+def bank_gravity(m,q):
+    R,_=w.rotation(np.asarray(q)[3:6]);return np.asarray(m.caliper_bank.piston_axes_local)@R.T@np.asarray(m.mechanical.gravity)
+
+
+def capacity_limits(m,stored,caps,pneumatic=(),bank=()):
+    if m.caliper_bank is not None:
+        if caps[1] is not None:raise ValueError('Bank brake torque is physical; use brake_capacity=None')
+        caps=(caps[0],bank_law.capacity(m.caliper_bank,bank))
+    elif m.pneumatic is not None:
         if caps[1] is not None:raise ValueError('Pneumatic brake torque is physical; use brake_capacity=None and explicit valve control')
         if len(pneumatic)!=10:raise ValueError('Complete pneumatic capacity state required')
         pad=pneumatic_law.contacts(m.pneumatic.plant,*pneumatic[4:6])[0]
@@ -217,7 +243,11 @@ def activation_margin(m,s,caps,index):
     None means the command/configuration cannot regain capacity this interval.
     """
     margins=[]
-    if index==1 and m.pneumatic is not None:
+    if index==1 and m.caliper_bank is not None:
+        b=m.caliper_bank;p=b.supply.caliper
+        if b.friction_coefficient==0:return None
+        margins.append(min(max(s.bank_state[7+8*i],s.bank_state[7+8*i]+p.pad_damping*s.bank_state[8+8*i]/p.pad_stiffness)/p.stop_position for i in b.active_calipers))
+    elif index==1 and m.pneumatic is not None:
         if m.pneumatic.friction_coefficient==0:return None
         p=m.pneumatic.plant;x,v=s.pneumatic_state[4:6]
         margins.append(max(x,x+p.pad_damping*v/p.pad_stiffness)/p.stop_position)
@@ -238,7 +268,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     validate(m,s);finite(request,'request')
     supported_pneumatic(m,fixed)
     finite(clutch_capacity,'clutch capacity',nonnegative=True)
-    if m.pneumatic is None:finite(brake_capacity,'brake capacity',nonnegative=True)
+    if not m.physical_brake:finite(brake_capacity,'brake capacity',nonnegative=True)
     elif brake_capacity is not None:raise ValueError('Pneumatic brake requires brake_capacity=None')
     isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool:raise ValueError('Isolation boolean required')
@@ -258,6 +288,8 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     thermal_count=0 if m.thermal is None else len(thermal_law.NAMES)
     pneumatic_start=heat_end+2*thermal_count
     pneumatic_end=pneumatic_start+(10 if m.pneumatic is not None else 0)
+    valve_end=pneumatic_end+(3 if m.valves is not None else 0)
+    bank_start=valve_end
     plant=None if m.pneumatic is None else pneumatic_plant(m,s.q)
     def electrical_values(y,request_override=None):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
@@ -273,6 +305,9 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if m.valves is not None:
             valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]))[1]
             de=list(de);de[3]-=valve['bus_current_A']/m.electrical.gear.circuit.bus_capacity
+        if m.caliper_bank is not None:
+            power=bank_law.pilot_power(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]))
+            de=list(de);de[3]-=power/(float(circuit[1])*m.electrical.gear.circuit.bus_capacity)
         return q,v,r,e,circuit,output,de
     def electrical_rates(y,request_override=None):
         # The exact same electrical port, without unrelated environment force
@@ -308,7 +343,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
                 acc=np.linalg.solve(condensed.mass,condensed.load);full_acc=acc;reactions={}
             else:acc,full_acc,reactions=piston_dynamics.constrained(condensed,locked,zz,uu)
             gas_rates[5]=condensed.recover_acceleration(full_acc)[0]
-            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end])
+            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end],y[bank_start:])
             for kind,value in reactions.items():
                 if not _event_probe and abs(value)>limits[0 if kind=='clutch' else 1]+1e-10:raise CapacityTransition(kind)
         elif _rates_only:
@@ -323,7 +358,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
                 acc=compiled.evaluate_raw(compiled.parameters(m.mechanical),q,v,f)[0]
         else:
             acc,reactions=locked.response(zz,uu,f,m.numerical_backend)
-            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end])
+            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end],y[bank_start:])
             for kind,value in reactions.items():
                 limit=limits[0] if kind=='clutch' else limits[1]
                 if not _event_probe and abs(value)>limit+1e-10:raise CapacityTransition(kind)
@@ -336,13 +371,14 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
             result=np.concatenate((result,stored,cooling))
         if plant is not None:result=np.concatenate((result,gas_rates,valve_rates))
+        if m.caliper_bank is not None:result=np.concatenate((result,bank_law.evaluate(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]),bank_gravity(m,q),s.bank_regulator_fault)[0]))
         return result
-    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state))
+    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state,s.bank_state))
     def finish(final,elapsed,check=True):
         z=final[:n];u=final[n:2*n]
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
         heats=final[2*n+10:heat_end]
-        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:])))
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:valve_end])),bank_state=tuple(map(float,final[bank_start:])),bank_controls=s.bank_controls,bank_regulator_fault=s.bank_regulator_fault)
         if dump_state is not None:
             from dataclasses import replace
             result=replace(result,dump_state=dump_state)
@@ -368,8 +404,8 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     rhs.inverter_state=inverter_state
     rhs.thermal_start=heat_end
     rhs.electrical_rates=electrical_rates
-    rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,len(y))]
-    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())
+    rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,valve_end),np.array([],dtype=int) if m.caliper_bank is None else bank_start+bank_law.ledgers(m.caliper_bank)]
+    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())+(tuple(range(len(rhs.ledger_indices)-m.caliper_bank.supply.count,len(rhs.ledger_indices))) if m.caliper_bank is not None else ())
     rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[rhs.ledger_indices]
     rhs.derivative_scales=np.ones_like(y)
     if plant is not None:
@@ -377,6 +413,11 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         rhs.derivative_scales[pneumatic_start+np.array([0,2,6])]=.001 # kg
         rhs.derivative_scales[pneumatic_start+4]=.001 # m
         rhs.derivative_scales[pneumatic_start+5]=.1 # m/s
+    if m.caliper_bank is not None:
+        b=m.caliper_bank
+        rhs.derivative_scales[bank_start+np.array([0,2]+[j for i in range(b.supply.count) for j in (5+8*i,9+8*i)])]=.001
+        rhs.derivative_scales[bank_start+np.array([7+8*i for i in range(b.supply.count)])]=.001
+        rhs.derivative_scales[bank_start+np.array([8+8*i for i in range(b.supply.count)])]=.1
     def derivative_steps(actual,relative_step):
         steps=relative_step*np.maximum(rhs.derivative_scales,np.abs(actual))
         if plant is not None:

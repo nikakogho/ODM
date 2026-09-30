@@ -24,6 +24,15 @@ with explicit output-scale error units completes the pair in 406.696 s.
 neither short held-state motion nor component reference tests close them.
 No human-only blocker has been reached.
 
+The supported four-caliper bank now joins the common circuit, physical brake
+capacity, event roots, pressure stops, heat/mass accounting and exact restart.
+The stowed side's calipers never add active-disc torque. A 52-test runtime
+checkpoint and a later 44-test service-adapter checkpoint pass with unchanged
+sources. A custom pressure-bound restart bug was found and repaired with
+non-default-value coverage. The full 0.4 m bank service run is underway, not
+yet a qualified mission. Free-moving gas/bank mechanics and the complete
+inventory remain open. See [bank integration](n10-caliper-bank-integration.md).
+
 30 September actuator/air update: the old unregulated supply does **not** meet
 the catalogue release pressure during the three numerically passing cycles.
 A finite regulated supported reference keeps four independent calipers above

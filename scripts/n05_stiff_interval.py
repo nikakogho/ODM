@@ -72,9 +72,10 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
-    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.pneumatic is not None or m.dump is not None or m.inverter is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.physical_brake or m.dump is not None or m.inverter is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
     if m.dump is not None and state.drive.circuit[1]>=m.electrical.gear.circuit.maximum_bus_voltage:raise ValueError('Cannot advance a retained bus-overvoltage boundary')
-    if (m.thermal is not None or m.pneumatic is not None) and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for N10 capacity changes')
+    if m.caliper_bank is not None and min(a.d.bank_law.pressure_margins(m.caliper_bank,state.drive.bank_state))<=1e-6:raise ValueError('Cannot advance a retained caliper-bank pressure boundary')
+    if (m.thermal is not None or m.physical_brake) and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for N10 capacity changes')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -89,7 +90,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     mode='both' if len(static)==2 else 'clutch' if static==(0,) else 'brake' if static==(1,) else 'free'
     start=replace(state.drive,mode=mode)
     def friction(q,v,stage):
-        actual_caps=a.d.capacity_limits(m,stage.thermal_energy,caps,stage.pneumatic_state)
+        actual_caps=a.d.capacity_limits(m,stage.thermal_energy,caps,stage.pneumatic_state,stage.bank_state)
         f=np.zeros(m.mechanical.size);heat=np.zeros(2)
         for i,kind in enumerate(('clutch','brake')):
             if selected[i] in (-1,1):
@@ -142,13 +143,20 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if mechanical_jacobian=='held-pose-structured':return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time),before_rate=lambda time:count('rates',time))
         if free_derivative is not None:return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time))
         if prepared is None:
-            if m.pneumatic is not None:return jac.evaluate(rhs,t,z,origin,jacobian_step,absolute_steps=physical.derivative_steps(origin+z,jacobian_step))
+            if m.physical_brake:return jac.evaluate(rhs,t,z,origin,jacobian_step,absolute_steps=physical.derivative_steps(origin+z,jacobian_step))
             return jac.evaluate(rhs,t,z,origin,jacobian_step)
         result=jac.evaluate(lambda t,x:rhs(t,x,_rates_only=True),t,z,origin,jacobian_step)
         drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared,before_contact=lambda:count('rates',t))
         result[n:2*n,:n]=K;result[n:2*n,n:2*n]=C;result[n:2*n,2*n]=prepared.current_column
         return result
     events=[];names=[]
+    if m.caliper_bank is not None:
+        for i in range(m.caliper_bank.supply.count+1):
+            def pressure_event(t,change,i=i):
+                stage=finish(origin+change,t,check=False)
+                return a.d.bank_law.pressure_margins(m.caliper_bank,stage.bank_state)[i]
+            pressure_event.terminal=True;pressure_event.direction=-1;events.append(pressure_event)
+            names.append('bank_manifold_overpressure' if i==0 else f'bank_caliper_{i-1}_overpressure')
     # Optional lifecycle roots use the same dense physical state, not replay
     # interpolation. The caller owns the event transition and its energy.
     for name,callback,direction in state_events:
@@ -159,7 +167,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if selected[i]==0:
             def event(t,change,kind=kind,i=i):
                 rhs(t,change);stage=finish(origin+change,t,check=False)
-                return a.d.capacity_limits(m,stage.thermal_energy,caps,stage.pneumatic_state)[i]-abs(physical.last_reactions[kind])
+                return a.d.capacity_limits(m,stage.thermal_energy,caps,stage.pneumatic_state,stage.bank_state)[i]-abs(physical.last_reactions[kind])
         elif selected[i] in (-1,1):
             def event(t,change,kind=kind,i=i):
                 s=finish(origin+change,t,check=False);value=selected[i]*float(a.d.ports.incidence(m.mechanical,np.asarray(s.q),kind)@np.asarray(s.v))
@@ -315,6 +323,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if m.pneumatic is not None:
         pneumatic_mass_error=abs(sum(end.drive.pneumatic_state[i]-start.pneumatic_state[i] for i in (0,2,6)))
         if pneumatic_mass_error>1e-10:raise RuntimeError('Pneumatic mass balance failed')
+    if m.caliper_bank is not None:
+        pneumatic_mass_error=abs(a.d.bank_law.mass_accounted(m.caliper_bank,end.drive.bank_state)-a.d.bank_law.mass_accounted(m.caliper_bank,start.bank_state))
+        if pneumatic_mass_error>1e-10:raise RuntimeError('Caliper-bank mass balance failed')
     if event is None:a.h.fixed_check(m,end.drive,caps,selected,env,fixed)
     before=a.energy(m,env,state);after=a.energy(m,env,end)
     sampled=[finish(origin+z,float(t),check=False) for t,z in zip(solution.t,solution.y.T)]

@@ -1,0 +1,66 @@
+# Independent calipers in the common runtime
+
+Status: integration in progress, not N10 completion or hardware qualification.
+
+Checkpoint evidence: `work/n10-bank-runtime-tests-v1` passes 52 selected new/
+legacy tests (210.959 s). After the service join and custom-pressure restart
+repair, `work/n10-bank-service-tests-v1` passes 44 selected runtime, command,
+guard, schedule and PI tests (143.274 s). Both receipts have unchanged sources
+within their runs; they are different source snapshots, not a combined suite.
+The standalone 17-test service/runtime/legacy-guard check also passes. The
+full service campaign is still running and is not credited by these tests.
+
+## Ownership and domain
+
+The supported bank replaces the old aggregate piston and valve. It contains
+one finite tank, one manifold, regulator opening, four independent gas/piston
+records and four finite valves. There is **no battery in the bank**: pilot
+power draws from the common electrical bus. Only the active disc's two
+calipers contribute braking capacity; the stowed side still owns its air,
+power and heat when commanded.
+
+Housing position and orientation must be fixed for this finite-flow join.
+The sealed moving single-piston join remains separately tested. Neither
+permits omission of gas momentum in a free-body finite-flow mission.
+
+Pressure guards stop at the configured caliper inlet/manifold or individual
+chamber maximum (default 100 psi gauge from the PFS47 drawing). The separately
+rated high-pressure tank is not compared with the caliper limit. A stop is
+not a relief mechanism, burst prediction or safe outcome. Checking chambers
+alone misses an excessive inlet while valves are shut.
+
+## Next common service campaign: prospective contract
+
+Reuse the existing supported 120 kg point-payload bench, compliant cable,
+physical circuit/loss/thermal state, sampled-integral reference controller,
+stiff solver and friction-event joins. No second solver or new exact-state
+controller. The housing support and one-cell cable reduction stay explicit.
+This is not a 120 kg wearer plus the complete moving equipment.
+
+1. Bind four individual PFS47-derived caliper laws; retain the former 0.35
+   friction assumption rather than gain extra torque from the bank's default.
+2. Preload before release. Require each active caliper's clearance and at least
+   85 psi chamber pressure, zero actual capacity and the open brake mode.
+   Reserve a declared one-second release interval for finite filling; do not
+   precharge chambers or erase the regulator transient to meet old timing.
+3. Run the unchanged 0.4 m / 1.5 s motion, 0.9 s settling, actual holding-margin
+   and isolation guards, and full 0.7 s isolated hold. Retain the transfer
+   allowance and actual clocks. The clutch is still ideal and separately open.
+4. Stop at inlet/chamber overpressure or bus overvoltage; failed release
+   inhibits movement. Do not retry a retained physical limit as nominal.
+5. Preserve global physical energy (1e-5 J), gas mass (1e-10 kg), 100 A current,
+   5 mm final position, 0.01 m/s final payload speed and 1 mm hold-drift gates.
+   Require the existing 10 ms stop-window and a complete output time grid.
+6. Qualify normal and tight time runs (1e-7 and 1e-8), mechanical event brackets
+   (1e-8 and 5e-9 s), and a saved-state/controller-memory replay. Numerical
+   agreement and successful service remain separate verdicts.
+
+First run a single nominal direction before duplicating long campaigns.
+Use the existing 1800 s case review ceiling; a failure prompts diagnosis, not
+automatic repeated runs. Carry the actual final state into retrieval/reuse
+only after the first pair and restart pass. Then test independent blocked
+exhaust, unequal calipers, shared-bus loss, depleted supply and protection.
+
+The complete package inventory, finite clutch, moving bank/flow, relief join,
+wear/endurance and final coupled missions remain open. Historical passes are
+not retroactively evidence for the new bank.
