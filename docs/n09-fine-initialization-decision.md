@@ -70,4 +70,28 @@ gate fails, preserve the failure and review the contact representation,
 conditioning and declared engineering question before another campaign.
 Even a passing result cannot close transport/slack/long-duration/joint/keeper
 or mission-runtime requirements. The disturbed output campaign is underway
-at this checkpoint and has no credited final verdict yet.
+at the earlier checkpoint. Its final verdict is now retained below.
+
+## Completed output investigation and bounded follow-up
+
+The three disturbed runs complete in 2679.205 s with unchanged sources and
+accepted energy checks. Overall qualification **fails**: the 1e-6 to 3e-7
+pair has 0.00532478 m/s internal-node rate discrepancy against 0.005. Every
+other temporal check passes; the 3e-7 to 1e-7 pair passes all checks (node
+rate error 0.000696883 m/s). The original gate is not relaxed.
+
+A separately labelled saved-data diagnostic compares 100 to 196 cells.
+All engineering output discrepancies are within their original limits:
+yaw rate 0.00157699 rad/s, guide force 0.268458 N, receiver force 0.006293 N,
+position 2.48e-6 m. Internal spatial node-rate discrepancy remains 0.042933
+m/s. This diagnostic is **not qualified**, because the required successive
+temporal ladder failed. It does establish a useful reason for one additional
+time run, unlike blindly refining a spatially failing output.
+
+Prospective follow-up: reuse the source-verified 3e-7 and 1e-7 histories;
+run exactly one 3e-8 history with a 1800 s total review ceiling (including
+preparation). Require both adjacent comparisons, original energy/force/output
+limits, and original spatial limits. Retain the failed earlier ladder and
+instantaneous initialization gate separately. If this fails, stop tolerance
+campaigns for this fixture and review representation/runtime. Passing cannot
+close the spatial internal-velocity, slack, transport, joint or keeper work.
