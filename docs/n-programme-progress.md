@@ -413,3 +413,11 @@ of member material and 1.80435 mm ideal-clamp deflection. Thirteen focused
 tests pass after correcting an explicitly retained absolute-vs-body-relative
 geometry assertion; the package builder moves the body 0.184675 mm. Actual
 joints, installed inventory, full load path and moving fit remain open.
+
+The ideal untrimmed frame material is now owned in a new actual N04 package,
+using four nonoverlapping wall boxes per hollow member. Three focused mass/
+inertia/ownership checks pass. Equipment reaches 57.16144 kg (177.16144 kg
+with the 120 kg person), still excluding unresolved fittings/trim corrections.
+The unchanged body/strap inputs now leave a 4.72 N m two-line pitch imbalance;
+the necessary single-vertical-line rigid-tilt screen is about 51.3 degrees.
+This is not a fitted-person pose or a new dynamic/fresh-equilibrium pass.
