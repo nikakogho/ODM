@@ -10,6 +10,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import artifact_json
 from work import n10_wall_charging_screen as base
+from work import n10_active_bank as active_bank
 
 
 def ready(p,y):
@@ -26,25 +27,29 @@ def parameters(inlet_area):
     return replace(p,supply=replace(p.supply,caliper=replace(p.supply.caliper,supply_area=inlet_area)))
 
 
-def probe(p,charge_s,release_s,tol,step,budget_s=90.):
+def probe(p,charge_s,release_s,tol,step,budget_s=90.,active_subspace=False):
     if any(not math.isfinite(v) or v<=0 for v in (charge_s,release_s)):raise ValueError('Positive finite declared durations required')
     began=time.perf_counter();gravity=np.zeros(4);initial=base.bank.initial(p,gravity);y=initial.copy()
-    closed=base.closed.Closed(p);phases=[];samples=[];failure=None
+    closed=base.closed.Closed(p);active=active_bank.Active(p) if active_subspace else None
+    phases=[];samples=[];failure=None;last_call=None;calls=0
     for start,end,release,label in ((0.,charge_s,False,'charge'),(charge_s,charge_s+release_s,True,'release')):
         controls=tuple(base.bank.supply.gas.Control(release=release and i in p.active_calipers) for i in range(p.supply.count))
-        lift=(lambda z:z) if release else closed.expand
-        reduced=y if release else closed.compress(y)
+        reduced_law=active if release else closed
+        lift=(lambda z:z) if reduced_law is None else reduced_law.expand
+        reduced=y if reduced_law is None else reduced_law.compress(y)
         def rhs(t,z):
+            nonlocal last_call,calls
+            last_call=float(t);calls+=1
             if time.perf_counter()-began>budget_s:raise RuntimeError('Arming case budget')
-            if release:return base.bank.evaluate(p,z,controls,50.,gravity)[0]
-            return closed.evaluate(z,controls,50.,gravity,'healthy')[0]
+            if reduced_law is None:return base.bank.evaluate(p,z,controls,50.,gravity)[0]
+            return reduced_law.evaluate(z,controls,50.,gravity,'healthy')[0]
         def boundary(t,z):return min(base.bank.pressure_margins(p,lift(z)))
         boundary.terminal=True;boundary.direction=-1
         try:
             sol=solve_ivp(rhs,(start,end),reduced,method='Radau',rtol=tol,atol=tol*1e-3,max_step=step,
-                jac=lambda t,z:base.jacobian(rhs,t,z,p,None if release else closed.indices),events=boundary,dense_output=True)
+                jac=lambda t,z:base.jacobian(rhs,t,z,p,None if reduced_law is None else reduced_law.indices),events=boundary,dense_output=True)
             if not sol.success:raise RuntimeError(sol.message)
-        except Exception as exc:return dict(error=repr(exc),completed_phases=phases,samples=samples,failed_phase=label,elapsed_s=time.perf_counter()-began)
+        except Exception as exc:return dict(error=repr(exc),completed_phases=phases,samples=samples,failed_phase=label,last_internal_call_s=last_call,rhs_calls=calls,elapsed_s=time.perf_counter()-began)
         times=np.unique(np.r_[sol.t,np.arange(start,sol.t[-1],.005),sol.t[-1]])
         for t,z in zip(times,sol.sol(times).T):
             full=lift(z);checks=ready(p,full)
@@ -66,20 +71,20 @@ def probe(p,charge_s,release_s,tol,step,budget_s=90.):
         final_readiness=ready(p,y))
 
 
-def run(output,charge_s,release_s,inlet_area=1e-6,budget_s=90.):
+def run(output,charge_s,release_s,inlet_area=1e-6,budget_s=90.,active_subspace=False):
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
-    files=[__file__,base.__file__,base.bank.__file__,base.bank.supply.__file__,base.bank.supply.gas.__file__,base.bank.valves.__file__,base.bank.relief_port.__file__,base.bank.wall_port.__file__,base.closed.__file__,base.symmetry.__file__,base.old_reference.__file__,artifact_json.__file__,'scripts/n10_viscous_restriction.py']
+    files=[__file__,active_bank.__file__,base.__file__,base.bank.__file__,base.bank.supply.__file__,base.bank.supply.gas.__file__,base.bank.valves.__file__,base.bank.relief_port.__file__,base.bank.wall_port.__file__,base.closed.__file__,base.symmetry.__file__,base.old_reference.__file__,artifact_json.__file__,'scripts/n10_viscous_restriction.py']
     manifest=lambda:{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
     if budget_s not in (90.,180.):raise ValueError('Declared bounded investigation budget required')
     sources=manifest();p=parameters(inlet_area)
-    protocol=dict(scope=__doc__,charge_s=charge_s,release_s=release_s,parameters=asdict(p),sources=sources,
+    protocol=dict(scope=__doc__,charge_s=charge_s,release_s=release_s,parameters=asdict(p),sources=sources,active_subspace=active_subspace,
         budget_per_case_s=budget_s,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],energy_gate_J=1e-5,mass_gate_kg=1e-10,
         sampled_temperature_pair_K=.05,sampled_all_gas_screen_K=373.15,readiness_last_window_s=.5,
         uncertainty='Effective wall properties, chamber dead volume and restrictions are unmeasured hypotheses; caliper gas rating unknown.')
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');rows=[]
     for tol,step in zip(protocol['tolerances'],protocol['maximum_steps_s']):
-        row=probe(p,charge_s,release_s,tol,step,budget_s);rows.append(row)
+        row=probe(p,charge_s,release_s,tol,step,budget_s,active_subspace);rows.append(row)
         (output/f'{tol:g}.json').write_text(artifact_json.dumps(row),encoding='utf-8')
         print({k:v for k,v in row.items() if k not in ('phases','samples','initial','final')},flush=True)
         if 'error' in row:break
@@ -93,4 +98,5 @@ def run(output,charge_s,release_s,inlet_area=1e-6,budget_s=90.):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--charge-s',type=float,required=True);p.add_argument('--release-s',type=float,required=True)
     p.add_argument('--inlet-area',type=float,default=1e-6);p.add_argument('--budget-s',type=float,choices=(90.,180.),default=90.)
-    a=p.parse_args();run(a.output,a.charge_s,a.release_s,a.inlet_area,a.budget_s)
+    p.add_argument('--active-subspace',action='store_true')
+    a=p.parse_args();run(a.output,a.charge_s,a.release_s,a.inlet_area,a.budget_s,a.active_subspace)

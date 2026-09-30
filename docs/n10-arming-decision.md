@@ -54,6 +54,35 @@ Do not promote the baseline alone. The next bounded method check uses the
 exact stationary inactive-caliper / identical active-caliper subspace, while
 continuing to evaluate the full bank law and retain every physical ledger.
 
+## Conditional arming candidate retained
+
+The exact active-state reduction completes both restricted-inlet runs in
+159.995 s (`work/n10-arming-active-subspace-v1`) with unchanged sources. The
+full bank still has all four calipers and their individual ledgers: inactive
+calipers remain analytically stationary, active calipers have identical
+commands/state and are reconstructed without averaging. Any changed inactive
+state, active asymmetry or nonzero axial gravity is rejected. Seven focused
+reduction/arming/comparison checks pass in 1.080 s, including corrupted-input
+negative controls. A separate full-state baseline comparison passes all
+declared gates, including actual physical-law hashes and readiness timing.
+
+The tight result reaches sampled readiness at **10.34 s**, holds it throughout
+the final half-second, and has sampled gas peaks of **369.790 K manifold** and
+**344.127 K active chambers**. Mass/energy and time-refinement gates pass;
+the conservative 373.15 K all-gas screen passes. This supplies a conditional
+model candidate: 3 s charge, 10 s release wait, 1e-7 m2 effective supply-only
+inlet area per caliper. It does not restore the old 1.2 s readiness target.
+
+The full-state tighter timeout remains a failure. Exact-subspace qualification
+applies only to its invariant input class, not asymmetric or faulty operation.
+The next join is the common finite-battery service cycle with these explicit
+timings and inlet parameters; application, transfer, faults and repeated duty
+are not supplied by this arming experiment. No bought part is changed.
+
+The saved-data pressure/temperature figure was rendered and visually checked:
+`work/n10-arming-tradeoff-figure-v2/arming-tradeoff.png`. It compares actual
+component traces, not an animated or inferred full-machine trajectory.
+
 The first arming harness invocation failed immediately because its closed-bank
 adapter omitted the explicit regulator-fault argument. Its failed receipt and
 exact source are retained at commit `ab5f172c`; no simulation interval was

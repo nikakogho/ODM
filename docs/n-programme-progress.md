@@ -10,8 +10,12 @@ fails the actual two-caliper release guard at 1.2 s (254.015 kPa gauge versus
 586.054 kPa required; 105.586 Nm capacity still applied). The energy/current
 prefix checks pass, not the full mission. A separate paired 3 s charge / 3 s
 release component screen reaches readiness at about 4.43 s but peaks at
-401.461 K chamber gas and fails the conservative thermal screen. Slower
-caliper-inlet filling is the next bounded candidate, not a claimed remedy.
+401.461 K chamber gas and fails the conservative thermal screen. A 10x smaller
+caliper inlet plus a 3 s charge / 10 s release wait now passes paired component
+readiness/temperature/numerical gates in its exact invariant subspace, agrees
+with the completed full-state baseline, and reaches readiness at about 10.34 s.
+It remains a conditional component candidate, not a complete service cycle;
+the tighter unreduced timeout and old timing failure remain retained.
 See [arming decision and uncertainty](n10-arming-decision.md).
 
 N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
