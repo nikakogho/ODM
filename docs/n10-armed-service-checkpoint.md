@@ -45,6 +45,8 @@ temperature, but neither may be assumed harmless. Therefore “temperature
 checks pass” must not be expanded into a complete thermal/hardware claim.
 Finite caliper-body heat storage is being joined separately; exhaust cooling,
 seal response, moisture and actual assembly limits remain explicit questions.
+The [public seal-temperature audit](n10-seal-temperature-boundary.md) confirms
+that a seal material family is not an assembly-specific low-temperature rating.
 
 ## Retained reporting failure
 
