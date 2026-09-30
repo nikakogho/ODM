@@ -353,3 +353,19 @@ All single-run checks pass with unchanged sources. The paired refinement and
 fresh-process adaptive-tail restart remain separate, ongoing qualifications.
 The earlier one-shot transfer failure remains unchanged. See
 [continuous-cycle contract](n10-continuous-cycle-contract.md).
+
+### Sealed sink campaign: two successful cases, two failed designs
+
+`work/n10-sink-campaign-v1` is now sealed: all four temporal comparisons pass,
+sources unchanged, 3,442.948 s campaign wall time (healthy normal reused).
+Healthy and full-battery/working-dump missions complete. Full-battery/open-dump
+and full-battery/initially-overheated-dump both reach the 80 V model-domain
+terminal at approximately 1.267410639 s, before stopping/holding. Their paired
+terminal-time disagreements are 1.068e-9 s and 1.648e-9 s. Numerical agreement
+on those failed missions must never be presented as safe fault handling.
+
+The next design question is whether two electrically independent dump branches,
+each able to absorb the declared supported descent, can tolerate one unavailable
+branch. This is distinct from claiming that a slower mechanical brake can
+always save a very small DC bus capacitor. A whole-bank outage and common-mode
+control/thermal failures remain separate counterexamples.
