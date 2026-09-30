@@ -152,3 +152,31 @@ regulator's assumed maximum area is still a key uncertainty: a relief that
 handles this model's inlet can fail against a higher real failed-open flow.
 The relief must also join finite valves, battery, hardware inventory and free-
 body exhaust mechanics; none of those is inferred from this supported screen.
+
+## Finite valves and finite electrical supply
+
+`work/n10-actuated-supply-reference-v1` completes healthy, one blocked exhaust
+and actual battery-disconnection pairs in 850.42 s. Each owns one finite bus,
+one battery, four valve-area states/pilot-heat records and the independent gas
+bank. Thirteen focused tests pass (`work/n10-actuated-supply-tests-v1`). The
+largest energy residual is 1.79e-7 J against 1e-5; all mass and paired state
+gates pass with unchanged sources. This is still a supported actuator reference,
+not yet a person/disc mission or a relief-integrated test.
+
+Healthy release-window minima are 632.842, 633.255 and 632.778 kPa gauge; all
+exceed 586.054 kPa. A blocked exhaust still leaves its pad force at zero while
+the other three apply. Numerical agreement has not repaired that fault.
+
+With release still commanded, battery disconnection at 1.0 s does **not** erase
+the 0.01 F bus's energy. The first 10 ms-grid sample below 24 V is 2.09 s;
+all four pads first exceed the diagnostic 1 kN level at 2.59 s. Final bus
+voltage approaches the assumed 20 V pilot dropout. Both time tolerances agree
+on those sampled observations. They are not precisely localized switching
+times or proof of adequate stopping torque. Loss of battery connection, loss
+of control power, and an explicit brake-apply command must remain distinct.
+The holding/load-transfer controller cannot rely on instantaneous application.
+
+The common-runtime bank join must consume that runtime's actual bus power,
+not bring this reference's separate battery along. Only the active disc's
+calipers contribute braking torque. The remaining joins are specified in
+[next actuator joins](n10-next-actuator-joins.md).
