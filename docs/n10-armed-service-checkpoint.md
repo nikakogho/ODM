@@ -61,12 +61,22 @@ reporting did **not** succeed; physical completion and reviewed acceptance are
 separate recorded outcomes. The original failed reporting code stays frozen
 through the paired campaign so the repeat uses identical physical sources.
 
-## Qualification still running
+## Completed temporal and restart checkpoint
 
-The fresh 1e-8 repeat and actual isolated-tail replay have started. Motion/
-settling replay and the full temporal comparison are also required. Until
-these pass, this is a reviewed **single run**, not a numerically qualified pair.
-The old failed prefixes and weaker thermal/arming candidates remain failed.
+The fresh 1e-8 repeat completes the physical cycle in 3729.303 s (excluding
+setup). It retains the same final wrapper reporting failure; the independent
+immutable-input review passes. All 25 temporal comparison checks pass across
+1685 scheduled observations, including every bank state and controller memory.
+Maximum paid-length disagreement is 1.29e-11 m, paid-speed disagreement
+1.30e-8 m/s, chamber-pressure disagreement 4.36e-5 Pa and event-time
+disagreement 1.72e-9 s. These are numerical agreement, not measurement accuracy.
+
+Receipts: `work/n10-armed-bidirectional-service-tight-review-v1` and
+`work/n10-armed-bidirectional-time-comparison-v1`. Together with the exact
+motion and hold replays below, this seals the declared supported service
+checkpoint. It does not close N10, thermal suitability, endurance or free-body
+integration. The old failed prefixes and weaker thermal/arming candidates
+remain failed. No further tolerance-only baseline mission is planned.
 
 The actual trace was rendered and inspected in
 `work/n10-armed-bidirectional-service-figure-v2/service-trace.png`. V1's legend

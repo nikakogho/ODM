@@ -5,6 +5,29 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### Approved four-step focus, 30 September evening
+
+The user requests completion and a report after these four steps, not the
+entire N11-N18 programme in this segment:
+
+1. Seal the already-running brake checkpoint. The original restricted-air
+   normal/tight pair, independent reviews and exact motion/hold replays now
+   pass; wrapper reporting fails separately and is retained. The finite-body
+   version completes its first cycle; its tight repeat and replays are running.
+2. Reassess the actual updated whole package, including mass, torque, launch
+   inertia and support needs; change unbought candidates only with evidence.
+3. Run a continuous reduced mission for that coherent package, including
+   equipment and body/harness reactions, explicitly distinguishing supported
+   and free motion. A failed mission is a design finding, not completion by
+   relabeling an old package trace.
+4. Address physical detail that can change those mission conclusions: finite
+   clutch engagement, moving air ownership and the required cable model.
+
+Each step gets a separate evidence-backed checkpoint. No numerical gate is
+relaxed and no physical testing or supplier contact is authorized. The local
+fine-cable method investigation is parked after failed bounded alternatives;
+another tolerance-only retry is not the next action.
+
 The fresh restricted-air **bidirectional full service run now completes** at
 16.84 s: +0.400615 m payout/lowering, motor stop, actual brake takeover,
 electrical isolation and a full 0.7 s hold. Its original physical checks and
