@@ -13,7 +13,8 @@ entire N11-N18 programme in this segment:
 1. Seal the already-running brake checkpoint. The original restricted-air
    normal/tight pair, independent reviews and exact motion/hold replays now
    pass; wrapper reporting fails separately and is retained. The finite-body
-   version completes its first cycle; its tight repeat and replays are running.
+   finite-body version also passes both complete runs, the full-state temporal
+   comparison and exact motion/hold replays (`7167718f`, isolated checkout).
 2. Reassess the actual updated whole package, including mass, torque, launch
    inertia and support needs; change unbought candidates only with evidence.
 3. Run a continuous reduced mission for that coherent package, including
@@ -28,32 +29,29 @@ relaxed and no physical testing or supplier contact is authorized. The local
 fine-cable method investigation is parked after failed bounded alternatives;
 another tolerance-only retry is not the next action.
 
-The fresh restricted-air **bidirectional full service run now completes** at
-16.84 s: +0.400615 m payout/lowering, motor stop, actual brake takeover,
-electrical isolation and a full 0.7 s hold. Its original physical checks and
-separate source-bound pressure/temperature review pass. The frozen wrapper's
-known scalar-capacity reporting error remains a reporting failure. A fresh
-tighter repeat is underway; both hold and motion/controller-memory replays
-match exactly, but no temporal pair is yet credited. Venting also reaches
-220.761 K chamber gas, outside any verified
-low-temperature assembly claim. See [completed single-run checkpoint](n10-armed-service-checkpoint.md).
+Step 1 is sealed at its stated supported-bench scope. Both the original
+ambient-body and new finite-body restricted-air cycles complete 16.84 s,
++0.400615 m lowering, motor stop, brake takeover, electrical isolation and
+0.7 s hold. Both normal/tighter pairs and exact motion/hold replays pass.
+The original wrapper reporting failure remains retained; the finite-body
+wrapper is corrected and passes its physical and reporting checks.
 
-Finite independent caliper-body heat storage is joined in the isolated
-`n10-finite-caliper-bodies` checkout at `8877c1c1`; its 36 runtime checks and
-25 service/input checks pass on their separate source snapshots. The first
-full finite-body service is running while the main physical campaign remains
-frozen. It is not yet promoted or credited as an endurance result;
-see [the thermal join](n10-finite-caliper-body-join.md).
+The finite-body checkpoint is `7167718f` in
+`C:/Users/nikak/.codex/worktrees/n10-finite-caliper-bodies/ODM`, built on
+runtime `8877c1c1` and replay `57f9f6f6`. Its 24 temporal comparisons include
+all 60 bank states and controller memory. Normal/tight runs take 2504.300 /
+3473.518 s excluding setup; they are not an isolated speed benchmark.
+Promotion is deferred while the main package missions keep physical sources
+frozen. There is no endurance, complete wearable or hardware qualification.
 
-Both the full isolated hold and motion/settling saved-state replays now match
-exactly, including controller memory for the latter. The first hold replay's
-floating-point interval-clock mismatch remains failed; restoring the original
-absolute sample clock resolves it with an actual complete replay, not a looser
-equality criterion. The finite-body integration is checkpointed separately at
-`8877c1c1` in the isolated `n10-finite-caliper-bodies` checkout; 36 runtime checks
-and 25 service/input checks pass on their named snapshots. Its first complete
-service cycle is now running. Neither its completion nor main-branch promotion
-is yet credited.
+Step 2 retains the 66.743 kg incomplete package as a diagnostic candidate,
+not a cheap/light final design. Its initial body review found battery/torso
+overlap. Checkpoint `8f16f4c4` relocates only that battery and preserves all
+mass, person geometry and straps, with 0.04 m minimum static box projection
+clearance. The two earlier suffixes were stopped with explicit receipts.
+The corrected source-bound launch passes; step 3's supported/free continuous
+suffixes are now running. Finite engagement/air/route joins remain step 4,
+not silently credited by this sealed-air one-cell diagnostic.
 
 The [seal-temperature audit](n10-seal-temperature-boundary.md) finds no usable
 assembly-specific cold-transient rating in the checked public information.
