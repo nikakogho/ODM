@@ -13,6 +13,9 @@ def parts(member,template,density=2700.):
     width=mp.positive_mass(member['outer_width_m']);wall=mp.positive_mass(member['wall_m']);rho=mp.positive_mass(density)
     if wall>=width/2:raise ValueError('Hollow positive inner section required')
     axis=(b-a)/length;reference=np.eye(3)[np.argmin(abs(axis))];second=np.cross(reference,axis);second/=np.linalg.norm(second)
+    if 'cross_axis_m' in member:
+        second=mp.array(member['cross_axis_m'],(3,))
+        if abs(second@axis)>1e-12 or abs(np.linalg.norm(second)-1)>1e-12:raise ValueError('Unit perpendicular tube cross-axis required')
     rotation=np.column_stack((axis,second,np.cross(axis,second)));mp.rotation_matrix(rotation);center=(a+b)/2
     rows=[]
     for name,offset,dim in [('top',[0,0,(width-wall)/2],[length,width,wall]),('bottom',[0,0,-(width-wall)/2],[length,width,wall]),

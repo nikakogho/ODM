@@ -45,6 +45,7 @@ def principal(tensor):
 def component(row,doc):
     """Geometry-derived axial moments replace the matching box approximation."""
     mass=row['mass_kg'];dims=row['dimensions_m'];tensor=mp.box_inertia(mass,dims)
+    if row['shape']=='uniform_annulus_y':tensor=mp.annulus_y_inertia(mass,dims,row['bore_diameter_m'])
     g=doc['drum']
     if row['group']=='drum':
         core=g['core_radius_m'];outer=core+g['barrel_wall_m'];flange=g['flange_radius_m'];width=g['width_m'];t=g['flange_thickness_m']

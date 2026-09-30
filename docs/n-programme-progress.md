@@ -486,3 +486,12 @@ retain the 120 mm outward / 50 mm side candidate; the projecting shaft needs
 an explicit 40 mm setback to avoid the guide. The updated shoulder/yoke/
 keeper inventory and actual loaded yaw equilibrium are the next integration
 join, not evidence already supplied by that geometry screen.
+
+The provisional swivel package now owns bearing/shaft/yoke/support material:
+55.21448 kg equipment, including 1.01510 kg active yawing mass. A real 1 mm
+bearing/brace intrusion was removed by a 5 mm brace offset change. Fifteen
+assembly poses have no unintended envelope hits after analytic cylindrical
+separation checks; 40 named joint-envelope issues remain unresolved. Twenty-two
+focused checks pass with unchanged sources. This is not a complete BOM,
+manufactured clearance, fresh loaded equilibrium or N09 completion. See
+[owned swivel package](n09-swivel-owned-package.md).

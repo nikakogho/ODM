@@ -112,7 +112,8 @@ def audit(doc):
     for r in rows:
         if r['owner'] not in allowed or not r['source']:raise ValueError('Ownership/provenance')
         mass=mp.positive_mass(r['mass_kg']);dim=mp.array(r['dimensions_m'],(3,));center=mp.array(r['center_m'],(3,));rot=mp.rotation_matrix(r['rotation'])
-        inertia=mp.box_inertia(mass,dim);parts.append(mp.Component(mass,center,inertia,rot))
+        inertia=mp.annulus_y_inertia(mass,dim,r['bore_diameter_m']) if r['shape']=='uniform_annulus_y' else mp.box_inertia(mass,dim)
+        parts.append(mp.Component(mass,center,inertia,rot))
         owners[r['owner']]=owners.get(r['owner'],0.)+mass
         ext=np.abs(rot)@(dim/2);bounds.append((center-ext,center+ext))
     full=mp.combine(parts);lo=np.min([b[0] for b in bounds],axis=0);hi=np.max([b[1] for b in bounds],axis=0)

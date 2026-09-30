@@ -31,12 +31,16 @@ def run(width=.02,strap_halfwidth=.025,rail_halfspan=.22,rear_offset=.18,package
         unresolved_incident_pairs=sum(x['incident'] for x in rows),frame=r,input=config,statics=h)
 
 
+def sources():
+    paths=[Path(x.__file__) for x in (distance,frame,mount,frame.beam,frame.geometry)]+[Path(__file__),Path('work/n11_layout_candidates.py'),Path('work/n11_body_package_screen.py')]
+    return {**mount.a.source_manifest(),**{str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in paths}}
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--rail-halfspan',type=float,default=.22)
     p.add_argument('--rear-offset',type=float,default=.18);p.add_argument('--package-widen',type=float,default=.16);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh clearance audit required')
-    args.output.mkdir();paths=[Path(x.__file__) for x in (distance,frame,mount,frame.beam,frame.geometry)]+[Path(__file__),Path('work/n11_layout_candidates.py'),Path('work/n11_body_package_screen.py')]
-    def sources():return {**mount.a.source_manifest(),**{str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in paths}}
+    args.output.mkdir()
     before=sources()
     result=run(rail_halfspan=args.rail_halfspan,rear_offset=args.rear_offset,package_widen=args.package_widen);result.update(sources=before,sources_unchanged=before==sources())
     (args.output/'summary.json').write_text(artifact_json.dumps(result),encoding='utf-8')

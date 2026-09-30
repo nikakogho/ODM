@@ -73,6 +73,15 @@ def box_inertia(mass, dimensions):
     return inertia_tensor(np.diag(mass/12*(squared.sum()-squared)))
 
 
+def annulus_y_inertia(mass,dimensions,bore_diameter):
+    """Uniform annular cylinder, symmetry axis local Y; full SI dimensions."""
+    mass=positive_mass(mass);dim=array(dimensions,(3,));bore=positive_mass(bore_diameter)
+    if min(dim)<=0 or abs(dim[0]-dim[2])>1e-12 or bore>=dim[0]:raise ValueError('Positive annulus with matching outer diameters and open bore')
+    radii=(dim[0]**2+bore**2)/4
+    transverse=mass*(3*radii+dim[1]**2)/12;axial=.5*mass*radii
+    return inertia_tensor(np.diag([transverse,axial,transverse]))
+
+
 @dataclass(frozen=True)
 class Component:
     mass_kg: float

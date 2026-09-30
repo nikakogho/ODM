@@ -1,0 +1,38 @@
+test_annulus_independent_ring_and_solid_bounds (scripts.test_n09_swivel_package.SwivelPackage.test_annulus_independent_ring_and_solid_bounds) ... ok
+test_inventory_mass_and_bearing_split_owned_once (scripts.test_n09_swivel_package.SwivelPackage.test_inventory_mass_and_bearing_split_owned_once) ... ok
+test_inventory_reconstructs_true_annular_tensor (scripts.test_n09_swivel_package.SwivelPackage.test_inventory_reconstructs_true_annular_tensor) ... ok
+test_phased_yaw_package_uniform_translation_and_initial_positive_mass (scripts.test_n09_swivel_package.SwivelPackage.test_phased_yaw_package_uniform_translation_and_initial_positive_mass) ... ok
+test_square_tube_cross_axis_is_not_arbitrarily_twisted (scripts.test_n09_swivel_package.SwivelPackage.test_square_tube_cross_axis_is_not_arbitrarily_twisted) ... ok
+test_actual_package_owns_material_once_without_refitting_person (scripts.test_n11_tube_inventory.Tests.test_actual_package_owns_material_once_without_refitting_person) ... ERROR
+test_four_walls_match_hollow_section_mass_and_inertia (scripts.test_n11_tube_inventory.Tests.test_four_walls_match_hollow_section_mass_and_inertia) ... ok
+test_invalid_or_mismatched_member_rejected (scripts.test_n11_tube_inventory.Tests.test_invalid_or_mismatched_member_rejected) ... ok
+test_duplicate_rejected (scripts.test_n03_package.Tests.test_duplicate_rejected) ... ok
+test_edit_recomputes (scripts.test_n03_package.Tests.test_edit_recomputes) ... ok
+test_finite_geometry_required (scripts.test_n03_package.Tests.test_finite_geometry_required) ... ok
+test_impossible_geometry_rejected (scripts.test_n03_package.Tests.test_impossible_geometry_rejected) ... ok
+test_inertia_bound_includes_box_corners (scripts.test_n03_package.Tests.test_inertia_bound_includes_box_corners) ... ok
+test_mass_ownership (scripts.test_n03_package.Tests.test_mass_ownership) ... ok
+test_no_fake_package_approval (scripts.test_n03_package.Tests.test_no_fake_package_approval) ... ok
+test_nonphysical_mass_rejected (scripts.test_n03_package.Tests.test_nonphysical_mass_rejected) ... ok
+test_nonzero_interface_inertia_changes_launch_decision (scripts.test_n03_package.Tests.test_nonzero_interface_inertia_changes_launch_decision) ... ok
+test_proxy_clearances (scripts.test_n03_package.Tests.test_proxy_clearances) ... ok
+test_recomputed_screen_mass (scripts.test_n03_package.Tests.test_recomputed_screen_mass) ... ok
+test_reflection (scripts.test_n03_package.Tests.test_reflection) ... ok
+test_stale_geometry_rejected_and_rederived (scripts.test_n03_package.Tests.test_stale_geometry_rejected_and_rederived) ... ok
+
+======================================================================
+ERROR: test_actual_package_owns_material_once_without_refitting_person (scripts.test_n11_tube_inventory.Tests.test_actual_package_owns_material_once_without_refitting_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n11_tube_inventory.py", line 22, in test_actual_package_owns_material_once_without_refitting_person
+    c,r=owned.build(saved)
+        ~~~~~~~~~~~^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\work\n11_owned_mount_package.py", line 19, in build
+    if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=digest:raise ValueError('Saved geometry source changed: '+name)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Saved geometry source changed: experiments/variational_compiled.py
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.293s
+
+FAILED (errors=1)
