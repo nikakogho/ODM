@@ -27,3 +27,9 @@ actual switch events. If this degraded equivalent fails, retain it and review
 branch resistance or available descent envelope without changing fixed user
 requirements. Do not infer independent-channel transient behavior from a
 single equivalent switch; that join requires separate state ownership later.
+
+The first full normal run completes all 4 s and all declared single-run gates,
+874.463 s wall. Dump heat is 318.923 J and chemical consumption 616.503 J.
+This is an actual switched 4-ohm result, not the previous 2-ohm result scaled
+algebraically. Refinement remains running; no paired or hardware-redundancy
+claim is made at this checkpoint.

@@ -145,3 +145,22 @@ inner restart envelope. Original history and source receipts stay unchanged;
 this is a new controller following a completed parent, not replaying the old
 history with new code. Seven helper checks pass; actual handoff integration
 and physical continuation are still required.
+
+## Hot-brake pair and bounded waiting counterexample
+
+The explicitly initialized half-capacity hot-brake case completes at both
+tolerances (528.643 / 759.889 s wall), and its 401-sample comparison passes.
+Maximum paid-length discrepancy is 1.414e-11 m, current 5.684e-7 A and event
+time 5.273e-11 s. The 100,000 J initial thermal offset is retained; the fade
+curve/temperature are provisional sensitivity inputs, not PFS duty ratings.
+Both runs use the archived pre-absolute-epoch generator at `9704137`.
+
+The unchanged re-engagement guard remains unavailable at every 10 ms sampled
+check during the full two-second physical wait. `work/n10-reengagement-wait-v1`
+completes the waiting experiment in 187.467 s with unchanged sources and no
+energy failure, but **does not pass readiness**. At 10 s relative clutch speed
+is 0.003675282 rad/s. Its sampled gear velocity changes sign, so this is
+backlash/rotor oscillation, not simple monotone coasting. Sampling may miss
+brief zero crossings; that is not a justification for assuming a finite-time
+real clutch could engage there. The next meaningful issue is synchronization
+and finite actuator behavior, not resetting speed or repeatedly adding waits.
