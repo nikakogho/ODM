@@ -150,3 +150,40 @@ case, retain the 120 s per-interval budget, and record setup separately. Old
 and unextended missions retain their 1800 s ceiling. This is a declared
 accounting change, not an accuracy relaxation or a completed-parent waiver.
 The failed prefix will not be silently resumed as a completed service cycle.
+
+## Reporting-schema defect caught during the fresh campaign
+
+The added pressure-window checker assumed `capacity_Nm` was a two-element
+port pair. Actual `run_n10_service.observe` records the scalar **brake** capacity.
+Its synthetic unit fixtures used the wrong schema. Replaying the checker on
+the committed earlier bank-service observations reproduces `TypeError`; the
+physics integrator and its saved capacity are not wrong.
+
+Do not alter the producing sources mid-campaign or discard the useful physical
+trace. The frozen wrapper will fail its final reporting step if it reaches an
+authorized motion window. Its inner cycle saves an original physical receipt
+first. `work/n10_wall_service_review.py` separately reviews that unchanged
+receipt using `scripts/n10_scalar_release_window.py`, records input/source
+hashes, and writes a fresh review directory. It never overwrites history or
+turns failed integration/completion into a pass. Both normal and refined runs
+must receive this same review; the original pressure, clearance, capacity,
+mode, sample-clock and maximum-pressure thresholds are unchanged.
+
+The review also makes the previously merely reported vessel-temperature and
+conservative all-gas-temperature screens explicit acceptance checks. No known
+caliper temperature rating is invented. Five checks on actual historical
+observation records pass, including all interior failure mutations, malformed
+capacities, exact thermal reconstruction and preservation of the failed prefix:
+`work/n10-scalar-release-window-tests-v1` (1.604 s, unchanged sources).
+
+The current physical campaign is still in progress. No completed mission,
+temporal comparison or final reporting success is credited here.
+
+Replay preparation also found that the old isolated-tail helper silently
+used finite Jacobians rather than the saved fixed-bank setting, and the motion
+replayer rejected the source-bound wrapper's extra dependencies. The helpers
+now preserve saved settings and require every core/controller dependency plus
+exact hashes for all wrapper extras; no changed physical source is accepted.
+Eight focused contract/legacy tests pass in 0.988 s, including missing, changed,
+duplicate and outside-repository source rejection. Receipt:
+`work/n10-replay-contract-tests-v1`. Actual mission replay remains to be run.

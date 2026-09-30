@@ -8,15 +8,16 @@ import time
 from scripts import run_n10_sink_service as service
 
 
-def tail(m,env,state,*,end_s,fixed,tolerance):
+def tail(m,env,state,*,end_s,fixed,tolerance,mechanical_jacobian='finite'):
     if not state.drive.isolated or not state.drive.time<end_s or tolerance not in (1e-7,1e-8):
         raise ValueError('Actual isolated state and later finite endpoint required')
+    if mechanical_jacobian not in ('finite','fixed-bank'):raise ValueError('Qualified Jacobian method required')
     start=state.drive.time;intervals=[]
     while state.drive.time<end_s-1e-12:
         now=state.drive.time
         state,row=service.core.stiff.advance(m,env,state,min(end_s,now+.01)-now,fixed=fixed,
             command=lambda s:0.,clutch_capacity=0.,brake_capacity=None,isolated=True,
-            tolerance=tolerance,maximum_step=.001)
+            tolerance=tolerance,maximum_step=.001,mechanical_jacobian=mechanical_jacobian)
         intervals.append(row)
         if row['event'] and row['event'].startswith(('brake_','clutch_')):
             state,_=service.core.events.transition(m,env,state,row['event'],caps=(0.,None),fixed=fixed,

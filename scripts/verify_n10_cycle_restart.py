@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
-from scripts import continue_n10_service_cycle as cycle,verify_n10_sink_restart as held
+from scripts import continue_n10_service_cycle as cycle,verify_n10_sink_restart as held,n10_replay_contract as contract
 
 
 def validate(doc,cp):
@@ -31,11 +31,12 @@ def run(directory,output):
         raise ValueError('Actual isolation state required')
     if abs(energy+cp['initial_thermal_offset_J']-cp['physical_energy_reference_J'])>1e-8:
         raise ValueError('Unbroken energy origin required')
-    final,result=held.tail(m,env,state,end_s=transfer.completion,fixed=tuple(cp['fixed']),tolerance=cp['tolerance'])
+    jacobian=contract.settings(doc,cp)
+    final,result=held.tail(m,env,state,end_s=transfer.completion,fixed=tuple(cp['fixed']),tolerance=cp['tolerance'],mechanical_jacobian=jacobian)
     exact=cycle.core.restart.canonical(asdict(final))==cycle.core.restart.canonical(doc['final'])
     result.update(passed=exact and before==cycle.sources(),exact_uninterrupted_match=exact,sources_unchanged=before==cycle.sources(),
         elapsed_s=time.perf_counter()-began,source_manifest=before,initial_thermal_offset_J=cp['initial_thermal_offset_J'],accepted_historical_controller_sources=historical,
-        evidence_manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths,Path(__file__),Path(held.__file__))},
+        mechanical_jacobian=jacobian,evidence_manifest={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths,Path(__file__),Path(held.__file__),Path(contract.__file__))},
         scope='Fresh-process isolated tail at actual adaptive completion; exact all-state endpoint. Not every-phase replay, endurance or physical qualification.')
     output.mkdir(parents=True);(output/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False),encoding='utf-8')
     print({k:v for k,v in result.items() if k not in ('source_manifest','evidence_manifest')},flush=True);return result
