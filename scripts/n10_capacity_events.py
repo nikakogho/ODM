@@ -14,15 +14,15 @@ def mode_name(modes):
 
 
 def transition(m,env,state,event,*,caps,fixed,request=0.,isolated=True,bracket_s=1e-8):
-    if event not in ('clutch_capacity','brake_capacity','clutch_zero_slip','brake_zero_slip'):raise ValueError('Explicit mechanical port event required')
+    if event not in ('clutch_capacity','brake_capacity','clutch_zero_slip','brake_zero_slip','clutch_activation','brake_activation'):raise ValueError('Explicit mechanical port event required')
     if not 0<bracket_s<=1e-7:raise ValueError('Bounded right-hand event bracket required')
     if state.modes is None:raise ValueError('Actual pre-event modes required')
     old=state.modes;start=state.drive.time;zeros=tuple(i for i,k in enumerate(old) if k==0)
     before=h.accounted(m,state)+env.potential(state.drive.q)
-    if event.endswith('_capacity'):
+    if event.endswith(('_capacity','_activation')):
         state=h.trial(m,state,bracket_s,caps,request,isolated,'rk4',event_probe=True,environment=env,fixed=fixed)
         chosen=h.select(m,state.drive,caps,known_zero=zeros,exclude=(old,),environment=env,fixed=fixed)
-        reason='capacity'
+        reason='capacity_activation' if event.endswith('_activation') else 'capacity'
     else:
         index=0 if event.startswith('clutch') else 1
         zeros=tuple(sorted(set((*zeros,index))))

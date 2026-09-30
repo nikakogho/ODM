@@ -25,31 +25,36 @@ def run(output,tolerance=1e-7,bracket=1e-8,blocked=False):
     output.mkdir(parents=True);began=time.perf_counter()
     files=[Path(__file__),Path(events.__file__),Path(stiff.__file__)]
     sources={**restart.sources(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
-    m,env,state,fixed=fixture();initial=state;base=h.accounted(m,state);frames=[];intervals=[];joins=[];failure=None
-    def record(s):
+    m,env,state,fixed=fixture();initial=state;base=h.accounted(m,state);frames=[];samples=[];intervals=[];joins=[];failure=None
+    grid=np.arange(351,dtype=float)*.001
+    def record(s,kind='interval',target=None):
         row=pneu.evaluate(d.pneumatic_plant(m,s.drive.q),s.drive.pneumatic_state,s.drive.pneumatic_control)[1]
-        frames.append(dict(time_s=s.drive.time,paid_length_m=s.drive.q[6],payload_down_m=s.drive.q[7],payload_speed_m_s=s.drive.v[7],
+        (frames if target is None else target).append(dict(kind=kind,time_s=s.drive.time,paid_length_m=s.drive.q[6],payload_down_m=s.drive.q[7],payload_speed_m_s=s.drive.v[7],
                            brake_torque_Nm=d.capacity_limits(m,s.drive.thermal_energy,(0.,None),s.drive.pneumatic_state)[1],
                            energy_error_J=h.accounted(m,s)-base,brake_heat_J=s.drive.brake_heat,modes=s.modes,**row))
     record(state)
+    record(state,'sample',samples)
     try:
         for stop,control in ((.06,pneu.Control(release=True)),(.35,pneu.Control(release=True,powered=False,exhaust_blocked=blocked))):
             state=replace(state,drive=replace(state.drive,pneumatic_control=control))
             while state.drive.time<stop-1e-12:
                 if time.perf_counter()-began>600:raise RuntimeError('Bounded supported campaign review budget')
                 dt=min(.01,stop-state.drive.time)
-                state,row=stiff.advance(m,env,state,dt,fixed=fixed,clutch_capacity=0.,brake_capacity=None,isolated=True,tolerance=tolerance,maximum_step=.0005)
-                intervals.append(row);record(state)
+                times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=state.drive.time-1e-12)&(grid<=state.drive.time+dt+1e-12)]-state.drive.time,0.,dt)
+                state,row=stiff.advance(m,env,state,dt,fixed=fixed,clutch_capacity=0.,brake_capacity=None,isolated=True,tolerance=tolerance,maximum_step=.0005,
+                    sample_times=times,on_sample=lambda s:record(s,'sample',samples))
+                intervals.append(row);record(state,'before_'+row['event'] if row['event'] else 'interval')
                 if row['event']:
                     if len(joins)>=20:raise RuntimeError('Bounded event count exceeded')
                     state,join=events.transition(m,env,state,row['event'],caps=(0.,None),fixed=fixed,bracket_s=bracket)
-                    joins.append(join);record(state)
-        if max(abs(r['energy_error_J']) for r in frames)>1e-5:raise RuntimeError('Global 1e-5 J energy gate failed')
+                    joins.append(join);record(state,'after_'+row['event'])
+        if len(samples)!=len(grid) or max(abs(s['time_s']-t) for s,t in zip(samples,grid))>1e-12:raise RuntimeError('Complete uniform physical-time sampling required')
+        if max(abs(r['energy_error_J']) for r in (*frames,*samples))>1e-5:raise RuntimeError('Global 1e-5 J energy gate failed')
     except Exception as error:failure=repr(error)
     after={**restart.sources(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
     summary=dict(completed=failure is None,failure=failure,elapsed_s=time.perf_counter()-began,sources=sources,sources_unchanged=sources==after,
                  tolerance=tolerance,event_bracket_s=bracket,exhaust_blocked=blocked,model=asdict(m),initial_state=asdict(initial),final_state=asdict(state),
-                 frames=frames,intervals=intervals,joins=joins,
+                 frames=frames,samples=samples,comparison_protocol='n10-pneumatic-dense-v1',intervals=intervals,joins=joins,
                  scope='Fixed winch housing with actual 120 kg point payload and one compliant cable cell. Not wearer/harness/receiver dynamics; provisional pneumatic plant, no valve delay, measured flow or thermal ratings.')
     (output/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf-8')
     print(json.dumps({k:v for k,v in summary.items() if k in ('completed','failure','elapsed_s','sources_unchanged')}))

@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "checks": {
+    "event_time_s": true,
+    "time_s": true,
+    "paid_length_m": true,
+    "payload_down_m": true,
+    "payload_speed_m_s": true,
+    "brake_heat_J": true,
+    "chamber_pressure_Pa": true,
+    "reservoir_pressure_Pa": true,
+    "chamber_temperature_K": true,
+    "reservoir_temperature_K": true,
+    "pad_force_N_force_budget_fraction": true,
+    "brake_torque_Nm_force_budget_fraction": true,
+    "final_current_A": true,
+    "final_circuit_energy_counters_J": true
+  },
+  "errors": {
+    "event_time_s": {
+      "error": 5.063450866926722e-09,
+      "limit": 1e-06
+    },
+    "time_s": {
+      "error": 5.063450866926722e-09,
+      "limit": 1e-06
+    },
+    "paid_length_m": {
+      "error": 1.2535903426424966e-09,
+      "limit": 1e-05
+    },
+    "payload_down_m": {
+      "error": 1.1544221134585086e-09,
+      "limit": 1e-05
+    },
+    "payload_speed_m_s": {
+      "error": 4.900610159341845e-08,
+      "limit": 0.0001
+    },
+    "brake_heat_J": {
+      "error": 5.666628588585354e-08,
+      "limit": 0.0001
+    },
+    "chamber_pressure_Pa": {
+      "error": 0.040478763985447586,
+      "limit": 50.0
+    },
+    "reservoir_pressure_Pa": {
+      "error": 0.0018060741713270545,
+      "limit": 50.0
+    },
+    "chamber_temperature_K": {
+      "error": 4.322708321069513e-06,
+      "limit": 0.01
+    },
+    "reservoir_temperature_K": {
+      "error": 2.2713231828674907e-07,
+      "limit": 0.01
+    },
+    "pad_force_N_force_budget_fraction": {
+      "error": 0.003022749204945888,
+      "limit": 1.0
+    },
+    "brake_torque_Nm_force_budget_fraction": {
+      "error": 0.0013694424396347696,
+      "limit": 1.0
+    },
+    "final_current_A": {
+      "error": 4.512522950593294e-18,
+      "limit": 0.01
+    },
+    "final_circuit_energy_counters_J": {
+      "error": 1.441156764050893e-36,
+      "limit": 0.0001
+    }
+  },
+  "discontinuous_onset_diagnostics": [
+    {
+      "time_s": 0.06809885204782826,
+      "left_raw_pad_N": 4.936921304902113,
+      "right_raw_pad_N": 0.0
+    }
+  ],
+  "scope": "Uniform 1 ms physical-state samples, smooth event fields and right-side contact brackets. Raw force exactly at discontinuous onset is retained but not a pointwise convergence claim. No spatial, settling, safety or full-system qualification.",
+  "inputs": {
+    "work\\n10-supported-pneumatic-v3\\summary.json": "6df7a1ed703d503f2333d15b3001905a9f3501406a060f44583f00a5892e668c",
+    "work\\n10-supported-pneumatic-refined-v3\\summary.json": "a39f8ebdfa8cee25ef56e75f30e55340d980f5494e35ba944ff48beb06a16aeb"
+  },
+  "comparison_source": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\compare_n10_supported_pneumatic.py": "8de8ab39702714e5e750218df90e8320df57684bda040c3256050bf00da81d54"
+  }
+}

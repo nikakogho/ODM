@@ -1,4 +1,33 @@
-# N10D.2c continuous supported bench — retained failed implementation
+# N10D.2c continuous supported bench — corrected scoped checkpoint
+
+The corrected v3 normal and blocked-exhaust cases both complete, and each passes
+its normal/refined **dense-v1** comparison. See the [prospective correction and
+comparison protocol](n10-capacity-recovery-protocol.md). The failures below stay
+retained; neither the v1 mode defect nor the v2 raw-onset-force comparison is
+retroactively passed.
+
+The corrected normal case recaptures the drum at 0.070032048 s after detecting
+capacity restoration at 0.068098852 s. Final payout is 9.1894 mm. The payload
+still oscillates (final velocity -0.08090 m/s); holding the drum is not settling
+the payload. With blocked exhaust the payload travels 456.48 mm downward and
+is still descending at 2.96805 m/s at 0.35 s. Brake capacity is only 5.161 Nm.
+This is a **device-failure outcome** despite a successful numerical solve.
+
+Normal/refined runs take 173.314/251.992 s; blocked/refined take
+191.106/290.214 s. All retain unchanged source manifests and 351 physical
+common-clock samples. Maximum paired payload-speed discrepancy is 4.91e-8 m/s
+normal and 1.75e-7 m/s blocked; event discrepancy is below 5.07 ns. Pointwise
+force exactly at a discontinuous contact-onset root is explicitly not claimed;
+post-contact brackets and all common-clock forces pass unchanged force limits.
+
+The `work/n10-capacity-recovery-tests-v2` receipt has 56 focused passing checks,
+no failures/errors/skips, 92.549 s. It includes the first independent valve-lag
+primitive tests, but **not** a common-runtime valve/pilot-power integration.
+The figure [motion and braking](../work/n10-supported-pneumatic-figure-v3/motion-and-braking.png)
+uses these saved v3 states and was visually inspected. Nothing here closes N09,
+moving-carrier coupling, the remaining N10 duties/faults, or physical validation.
+
+## Historical failures and their evidence
 
 **Do not treat the v1 continuous traces as qualified physical trajectories.**
 They exposed a missing capacity-recovery event described below. Numerical

@@ -25,5 +25,19 @@ class Tests(unittest.TestCase):
             other=copy.deepcopy(row);other[key]=value
             with self.assertRaises(ValueError):c.compare(row,other)
 
+    def test_dense_protocol_retains_discontinuous_root_but_requires_right_side(self):
+        row=fixture();row['comparison_protocol']='n10-pneumatic-dense-v1'
+        row['samples']=[{**row['frames'][0],'time_s':i*.001,'kind':'sample'} for i in range(351)]
+        row['frames']=[{**row['frames'][0],'kind':kind,'piston_position_m':-1e-19,'time_s':.06} for kind in ('before_brake_activation','after_brake_activation')]
+        row['frames'][0]['pad_force_N']=5.
+        other=copy.deepcopy(row);other['frames'][0]['pad_force_N']=0.;other['frames'][0]['piston_position_m']=1e-19
+        report=c.compare(row,other);self.assertTrue(report['passed']);self.assertEqual(len(report['discontinuous_onset_diagnostics']),1)
+        other['samples'][100]['pad_force_N']+=100.
+        self.assertFalse(c.compare(row,other)['passed'])
+        other=copy.deepcopy(row);other['frames'][1]['kind']='interval'
+        with self.assertRaises(ValueError):c.compare(row,other)
+        other=copy.deepcopy(row);other['samples'].pop()
+        with self.assertRaises(ValueError):c.compare(row,other)
+
 
 if __name__=='__main__':unittest.main()

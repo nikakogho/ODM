@@ -52,6 +52,13 @@ common runtime under an enforced fixed-housing boundary. Forty-six focused
 checks pass in `work/n10-pneumatic-join-tests-v1`, including exact restart and
 released motion versus pressure-free holding. Continuous phase/event handling,
 valve delay/pilot power, wear and moving-carrier coupling remain open.
+N10D.2c now has corrected continuous supported pressure/brake/payload traces.
+Capacity activation and physical derivative scales are repaired; 56 focused
+checks pass. Normal and blocked-exhaust cases both pass paired temporal checks
+under the declared dense-v1 protocol, preserving raw discontinuous-root force
+diagnostics. The blocked exhaust produces continued descent (2.968 m/s at
+0.35 s), not a safe-stop pass. See [the scoped bench report](n10-supported-pneumatic-bench.md).
+Finite valve response/pilot-power coupling is next; N10 overall stays open.
 
 ## N01 — mission and acceptance contract
 

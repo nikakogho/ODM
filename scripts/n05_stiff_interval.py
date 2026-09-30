@@ -139,7 +139,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             return block.evaluate(m,env,finish(origin+z,t,check=False),fixed,prepared,initial_dump,before_contact=lambda:count('rates',t))
         if mechanical_jacobian=='held-pose-structured':return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time),before_rate=lambda time:count('rates',time))
         if free_derivative is not None:return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time))
-        if prepared is None:return jac.evaluate(rhs,t,z,origin,jacobian_step)
+        if prepared is None:
+            if m.pneumatic is not None:return jac.evaluate(rhs,t,z,origin,jacobian_step,characteristic_scales=physical.derivative_scales)
+            return jac.evaluate(rhs,t,z,origin,jacobian_step)
         result=jac.evaluate(lambda t,x:rhs(t,x,_rates_only=True),t,z,origin,jacobian_step)
         drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared,before_contact=lambda:count('rates',t))
         result[n:2*n,:n]=K;result[n:2*n,n:2*n]=C;result[n:2*n,2*n]=prepared.current_column
@@ -160,8 +162,16 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             def event(t,change,kind=kind,i=i):
                 s=finish(origin+change,t,check=False);value=selected[i]*float(a.d.ports.incidence(m.mechanical,np.asarray(s.q),kind)@np.asarray(s.v))
                 return max(value,1e-14) if t==0 else value
+        elif selected[i]==2 and a.d.activation_margin(m,start,caps,i) is not None:
+            def event(t,change,i=i):
+                stage=finish(origin+change,t,check=False)
+                value=a.d.activation_margin(m,stage,caps,i)
+                # An exactly flat cutoff has no capacity: only a genuinely
+                # negative margin activates. Avoid a root at every flat zero.
+                return max(value,1e-14) if t==0 or value==0 else value
         else:continue
-        event.terminal=True;event.direction=-1;events.append(event);names.append(kind+'_capacity' if selected[i]==0 else kind+'_zero_slip')
+        event.terminal=True;event.direction=-1;events.append(event)
+        names.append(kind+('_capacity' if selected[i]==0 else '_activation' if selected[i]==2 else '_zero_slip'))
     circuit=m.electrical.gear.circuit
     if not isolated and not start.bms_open:
         for name,sign,limit in (('bms_discharge',1.,circuit.discharge_limit),('bms_charge',-1.,circuit.charge_limit)):

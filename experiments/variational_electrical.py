@@ -165,6 +165,26 @@ def capacity_limits(m,stored,caps,pneumatic=()):
     return float(caps[0]*scale[6]),float(caps[1]*scale[7])
 
 
+def activation_margin(m,s,caps,index):
+    """Signed physical onset surface: positive unavailable, negative active.
+
+    Unlike clipped torque, this crosses zero rather than remaining flat over
+    free travel or thermal shutdown. No arbitrary torque cutoff is introduced.
+    None means the command/configuration cannot regain capacity this interval.
+    """
+    margins=[]
+    if index==1 and m.pneumatic is not None:
+        if m.pneumatic.friction_coefficient==0:return None
+        p=m.pneumatic.plant;x,v=s.pneumatic_state[4:6]
+        margins.append(max(x,x+p.pad_damping*v/p.pad_stiffness)/p.stop_position)
+    elif caps[index]==0:return None
+    if m.thermal is not None:
+        node=6+index;p=m.thermal
+        temperature=thermal_law.temperatures(p,s.thermal_energy)[node]
+        margins.append((temperature-p.shutdown_K[node])/(p.shutdown_K[node]-p.derate_K[node]))
+    return max(margins) if margins else None
+
+
 def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,state_friction=None,environment=None,_event_probe=False,fixed=()):
     """One physical RHS/coordinate map shared by explicit and stiff solvers.
 
@@ -264,6 +284,12 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,len(y))]
     rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))
     rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[rhs.ledger_indices]
+    rhs.derivative_scales=np.ones_like(y)
+    if plant is not None:
+        # Physical characteristic units, not looser integration tolerances.
+        rhs.derivative_scales[pneumatic_start+np.array([0,2,6])]=.001 # kg
+        rhs.derivative_scales[pneumatic_start+4]=.001 # m
+        rhs.derivative_scales[pneumatic_start+5]=.1 # m/s
     return y,rhs,finish
 
 

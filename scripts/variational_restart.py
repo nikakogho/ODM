@@ -133,7 +133,7 @@ def unpack(text):
     for event in raw['events']:
         required={'time','bracket_end','reason','before','after'}
         if not isinstance(event,dict) or not required<=set(event) or set(event)-required-{'bracket_start'}:raise ValueError('Exact event record required')
-        if event['reason'] not in ('interval_reselection','capacity','zero_slip'):raise ValueError('Known event reason')
+        if event['reason'] not in ('interval_reselection','capacity','capacity_activation','zero_slip'):raise ValueError('Known event reason')
         for key in ('time','bracket_end','bracket_start'):
             if key in event and (type(event[key]) not in (int,float) or not np.isfinite(event[key]) or event[key]<0):raise ValueError('Finite event times')
         for key in ('before','after'):

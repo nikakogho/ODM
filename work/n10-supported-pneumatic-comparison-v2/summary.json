@@ -1,0 +1,82 @@
+{
+  "passed": false,
+  "checks": {
+    "event_time_s": true,
+    "time_s": true,
+    "paid_length_m": true,
+    "payload_down_m": true,
+    "payload_speed_m_s": true,
+    "brake_heat_J": true,
+    "chamber_pressure_Pa": true,
+    "reservoir_pressure_Pa": true,
+    "chamber_temperature_K": true,
+    "reservoir_temperature_K": true,
+    "pad_force_N_force_budget_fraction": false,
+    "brake_torque_Nm_force_budget_fraction": false,
+    "final_current_A": true,
+    "final_circuit_energy_counters_J": true
+  },
+  "errors": {
+    "event_time_s": {
+      "error": 5.063450866926722e-09,
+      "limit": 1e-06
+    },
+    "time_s": {
+      "error": 5.063450866926722e-09,
+      "limit": 1e-06
+    },
+    "paid_length_m": {
+      "error": 1.2535903426424966e-09,
+      "limit": 1e-05
+    },
+    "payload_down_m": {
+      "error": 1.1544221134585086e-09,
+      "limit": 1e-05
+    },
+    "payload_speed_m_s": {
+      "error": 4.900610159341845e-08,
+      "limit": 0.0001
+    },
+    "brake_heat_J": {
+      "error": 5.666628588585354e-08,
+      "limit": 0.0001
+    },
+    "chamber_pressure_Pa": {
+      "error": 0.040478763985447586,
+      "limit": 50.0
+    },
+    "reservoir_pressure_Pa": {
+      "error": 0.0018060741713270545,
+      "limit": 50.0
+    },
+    "chamber_temperature_K": {
+      "error": 4.322708321069513e-06,
+      "limit": 0.01
+    },
+    "reservoir_temperature_K": {
+      "error": 2.2713231828674907e-07,
+      "limit": 0.01
+    },
+    "pad_force_N_force_budget_fraction": {
+      "error": 2.4383656046936744,
+      "limit": 1.0
+    },
+    "brake_torque_Nm_force_budget_fraction": {
+      "error": 1.1046719055543353,
+      "limit": 1.0
+    },
+    "final_current_A": {
+      "error": 4.512522950593294e-18,
+      "limit": 0.01
+    },
+    "final_circuit_energy_counters_J": {
+      "error": 1.441156764050893e-36,
+      "limit": 0.0001
+    }
+  },
+  "scope": "Matched saved interval/event states and exact endpoint/event sequence only. Not a dense uniform-clock or spatial convergence test, settling, safety or full-system qualification.",
+  "inputs": {
+    "work\\n10-supported-pneumatic-v2\\summary.json": "d205a2c52c5bd2da7fe5fc0fb994be5d3738777b58a3621f47ca557ff6992b3f",
+    "work\\n10-supported-pneumatic-refined-v2\\summary.json": "a78a8ee2e78e25b5313efad25a0b37ee68415b37de2a2bb6222d1c5fa132360b"
+  }
+}

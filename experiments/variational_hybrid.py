@@ -60,6 +60,8 @@ def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
 
 def fixed_check(m,s,caps,selected,environment=None,fixed=()):
     caps=drive.capacity_limits(m,s.thermal_energy,caps,s.pneumatic_state)
+    recovered=tuple(i for i,k in enumerate(selected) if k==2 and caps[i]>0)
+    if recovered:raise Transition('capacity_activation',recovered)
     mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     row=modes.fixed_mode(mobility,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),np.asarray(caps),np.asarray(caps),np.zeros(2),selected)
     if row is None:raise Transition('capacity')
@@ -130,13 +132,13 @@ def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,
                 except Transition as found:high=mid;last=found
             old=s.modes;zero={i for i,mode in enumerate(old) if mode==0}
             if last.reason=='zero_slip':zero.update(last.indices)
-            if last.reason=='capacity':
+            if last.reason in ('capacity','capacity_activation'):
                 # The left bracket is still strictly inside the static domain:
                 # excluding its valid static mode would have no admissible answer.
                 # Advance only the bounded bracket width to the right-hand state.
                 accepted=trial(m,accepted,high-low,caps,request,isolated,method,event_probe=True,environment=environment,fixed=fixed)
             accepted=project(m,accepted,tuple(sorted(zero)),fixed)
-            selected=select(m,accepted.drive,caps,known_zero=tuple(sorted(zero)),exclude=(old,) if last.reason=='capacity' else (),environment=environment,fixed=fixed)
+            selected=select(m,accepted.drive,caps,known_zero=tuple(sorted(zero)),exclude=(old,) if last.reason in ('capacity','capacity_activation') else (),environment=environment,fixed=fixed)
             if selected==old and low<=event_tolerance:raise RuntimeError('Unresolved zero-time mode transition')
             event=dict(time=accepted.drive.time,bracket_start=s.drive.time+low,bracket_end=s.drive.time+high,reason=last.reason,before=old,after=selected)
             s=replace(accepted,modes=selected,events=(*s.events,event))
