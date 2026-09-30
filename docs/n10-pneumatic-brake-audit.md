@@ -103,3 +103,33 @@ mass/reaction absent from the shared mechanics. The next supported-housing join
 must enforce that boundary; N11/N13 must own or justify a bounded reduction of
 the internal moving mass. Regulator/refill, valve delays/pilot power, the actual
 release-supply mass/geometry and the common friction/thermal join remain open.
+
+## D.2b supported common-runtime join
+
+The optional `pneumatic` configuration now joins aggregate gas/piston states to
+the electrical/mechanical RHS. Pad force sets actual brake torque through an
+explicit friction coefficient and effective radius; thermal fade follows that
+physical capacity. The old caller-specified torque must be `None` in this mode.
+Valve commands are explicit, separate from motor isolation, and survive restart.
+An aggregate of two identical calipers scales their chambers, moving parts and
+parallel restrictions but retains one reservoir. It does not represent unequal
+caliper faults or two independent pressure histories.
+
+The moving-mass boundary is enforced: all six carrier/housing coordinates must
+be fixed. Piston gravity is projected from the declared local axis and fixed
+carrier orientation. Gas/piston energy enters accounting once. Three signed
+pneumatic energy exports enter independent quadrature; exported mass is checked
+separately and is never treated as joules. Internal piston damping/gas thermal
+exchange remain in the pneumatic ledger; the nine thermal nodes own drivetrain
+friction heating, not a newly claimed detailed caliper thermal network.
+
+Initial focused checks cover pressure-derived holding versus released motion,
+gravity/aggregate ownership, state mapping, source-bound restart and strict
+rejection of unsupported free-housing use or phantom torque commands. Continuous
+release/stop lifecycle, valve delays/pilot power, wear evolution and full-body
+reaction coupling are still open. The stored figure
+[`pressure-and-pad-force.png`](../work/n10-pneumatic-figure-v1/pressure-and-pad-force.png)
+shows the original reference-v1 pressure/force traces, not this newer join.
+
+Receipt: `work/n10-pneumatic-join-tests-v1`, 46 focused checks, no failures,
+errors or skips, unchanged sources. This is a supported join checkpoint only.

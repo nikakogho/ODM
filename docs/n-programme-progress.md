@@ -47,6 +47,11 @@ scenarios. It is not yet the shared cable runtime. Fresh manufacturer evidence
 also excludes treating the selected PFS calipers as continuous service brakes;
 see [the actuation audit](n10-pneumatic-brake-audit.md). Routine service stopping
 must use the motor/regen/dump path or a separately qualified service brake.
+N10D.2b joins the pneumatic states and pressure-derived brake torque to the
+common runtime under an enforced fixed-housing boundary. Forty-six focused
+checks pass in `work/n10-pneumatic-join-tests-v1`, including exact restart and
+released motion versus pressure-free holding. Continuous phase/event handling,
+valve delay/pilot power, wear and moving-carrier coupling remain open.
 
 ## N01 — mission and acceptance contract
 

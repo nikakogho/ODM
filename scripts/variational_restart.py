@@ -30,6 +30,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_drive_loss.py')
     paths.append(ROOT/'scripts/n10_mesh.py')
     paths.append(ROOT/'scripts/n10_thermal.py')
+    paths.append(ROOT/'scripts/n10_pneumatic.py')
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
@@ -44,7 +45,7 @@ def restore(template,data):
     if isinstance(template,d.Model):
         expected={f.name for f in fields(template)}
         if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact drive model fields required')
-        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters(),'thermal':d.thermal_law.Parameters()}
+        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters(),'thermal':d.thermal_law.Parameters(),'pneumatic':d.pneumatic_law.Brake()}
         return d.Model(**{k:(None if data[k] is None else restore(optional[k],data[k])) if k in optional else restore(getattr(template,k),data[k]) for k in expected})
     if isinstance(template,w.Model):
         expected={f.name for f in fields(template)}
@@ -71,21 +72,27 @@ def restore(template,data):
     return data
 
 
-def commands(rows):
+def commands(rows,model=None):
     if not isinstance(rows,list) or not rows:raise ValueError('Complete command schedule required')
     previous=-1.
+    pneumatic=model is not None and model.pneumatic is not None
     for row in rows:
-        if not isinstance(row,dict) or set(row)!={'time','request','clutch_capacity','brake_capacity','isolated'}:raise ValueError('Exact command fields required')
-        for k in ('time','request','clutch_capacity','brake_capacity'):
+        required={'time','request','clutch_capacity','brake_capacity','isolated'}|({'pneumatic_control'} if pneumatic else set())
+        if not isinstance(row,dict) or set(row)!=required:raise ValueError('Exact command fields required')
+        if pneumatic:
+            if row['brake_capacity'] is not None:raise ValueError('Pneumatic schedule cannot prescribe phantom brake torque')
+            restore(d.pneumatic_law.Control(),row['pneumatic_control'])
+        for k in (('time','request','clutch_capacity') if pneumatic else ('time','request','clutch_capacity','brake_capacity')):
             if type(row[k]) not in (int,float) or not np.isfinite(row[k]):raise ValueError('Finite command required')
-        if row['time']<=previous or row['time']<0 or min(row['clutch_capacity'],row['brake_capacity'])<0 or type(row['isolated']) is not bool:raise ValueError('Ordered physical command schedule required')
+        capacities=(row['clutch_capacity'],) if pneumatic else (row['clutch_capacity'],row['brake_capacity'])
+        if row['time']<=previous or row['time']<0 or min(capacities)<0 or type(row['isolated']) is not bool:raise ValueError('Ordered physical command schedule required')
         previous=row['time']
     if rows[0]['time']!=0:raise ValueError('Initial command at zero required')
     return rows
 
 
 def pack(model,environment,state,schedule,*,dt,energy_reference):
-    d.validate(model,state.drive);commands(schedule)
+    d.validate(model,state.drive);commands(schedule,model)
     if environment.mechanical!=model.mechanical:raise ValueError('Shared mechanical parameter ownership required')
     if not np.isfinite(dt) or not 0<dt<=model.electrical.transfer.dt:raise ValueError('Bounded dt required')
     payload=dict(schema='variational-restart-v3',parameter_status='provisional-not-measured',model=asdict(model),springs=[asdict(s) for s in environment.springs],dissipation=asdict(environment.dissipation),bending=asdict(environment.bending),self_contact=asdict(environment.self_contact),state=asdict(state),schedule=schedule,dt=dt,energy_reference=energy_reference,sources=sources(),runtime=runtime())
@@ -135,7 +142,7 @@ def unpack(text):
         if not previous<=event['time']<=drive.time or event['bracket_end']<event['time']:raise ValueError('Event ordering')
         event={**event,'before':tuple(event['before']),'after':tuple(event['after'])};events.append(event);previous=event['time']
     state=h.State(drive,None if modes is None else tuple(modes),raw['projection_work'],tuple(events))
-    commands(p['schedule'])
+    commands(p['schedule'],model)
     if type(p['dt']) not in (float,int) or not 0<p['dt']<=model.electrical.transfer.dt:raise ValueError('Bounded dt')
     if type(p['energy_reference']) not in (float,int) or not np.isfinite(p['energy_reference']):raise ValueError('Persistent finite energy reference')
     return model,environment,state,p['schedule'],p['dt'],p['energy_reference']

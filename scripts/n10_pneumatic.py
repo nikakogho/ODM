@@ -5,7 +5,7 @@ non-adhesive stops and explicit exported mass/energy. Unknown dead volume,
 flow area, spring curve and piston travel are sensitivity parameters. No
 regulator, refill, valve-coil power or valve-delay qualification is implied.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass,field,replace
 import math
 import numpy as np
 
@@ -36,13 +36,17 @@ class Parameters:
     ambient_temperature: float = 298.15
     gas_constant: float = 287.05
     gamma: float = 1.4
+    piston_gravity: float = 0.
 
     def __post_init__(self):
         nonnegative={'piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance'}
         for key,value in vars(self).items():
+            if key=='piston_gravity':
+                if type(value) not in (int,float) or not math.isfinite(value):raise ValueError('Finite piston gravity required')
+                continue
             if type(value) not in (int,float) or not math.isfinite(value) or (value<0 if key in nonnegative else value<=0):raise ValueError('Finite physical pneumatic parameter required')
         if self.gamma<=1:raise ValueError('Gas gamma must exceed one')
-        closed=-self.spring_preload/(self.spring_stiffness+self.pad_stiffness)
+        closed=(self.piston_mass*self.piston_gravity-self.spring_preload)/(self.spring_stiffness+self.pad_stiffness)
         if self.dead_volume+self.piston_area*closed<=0:raise ValueError('Positive closed chamber volume required')
 
     @property
@@ -75,7 +79,7 @@ def mass_flow(p,upstream_pressure,upstream_temperature,downstream_pressure,area)
 
 def initial(p,reservoir_gauge_pressure=85*6894.757293):
     if not math.isfinite(reservoir_gauge_pressure) or reservoir_gauge_pressure<0:raise ValueError('Finite nonnegative charge pressure required')
-    x=-p.spring_preload/(p.spring_stiffness+p.pad_stiffness)
+    x=(p.piston_mass*p.piston_gravity-p.spring_preload)/(p.spring_stiffness+p.pad_stiffness)
     mr=(p.ambient_pressure+reservoir_gauge_pressure)*p.reservoir_volume/(p.gas_constant*p.ambient_temperature)
     mc=p.ambient_pressure*(p.dead_volume+p.piston_area*x)/(p.gas_constant*p.ambient_temperature)
     return np.array((mr,mr*p.cv*p.ambient_temperature,mc,mc*p.cv*p.ambient_temperature,x,0.,0.,0.,0.,0.))
@@ -101,7 +105,7 @@ def contacts(p,x,v):
 
 def accounted(p,state):
     y=np.asarray(state);x,v=y[4:6]
-    stored=p.spring_preload*x+.5*p.spring_stiffness*x*x+.5*p.piston_mass*v*v
+    stored=(p.spring_preload-p.piston_mass*p.piston_gravity)*x+.5*p.spring_stiffness*x*x+.5*p.piston_mass*v*v
     stored+=.5*p.pad_stiffness*min(0.,x)**2+.5*p.stop_stiffness*max(0.,x-p.stop_position)**2
     return float(y[1]+y[3]+stored+sum(y[7:]))
 
@@ -119,10 +123,34 @@ def evaluate(p,state,control):
     qr=p.reservoir_conductance*(p.ambient_temperature-tr)
     qc=p.chamber_conductance*(p.ambient_temperature-tc)
     pad,stop,contact_heat=contacts(p,x,v)
-    force=(pc-p.ambient_pressure)*p.piston_area-p.spring_preload-p.spring_stiffness*x-p.piston_damping*v+pad-stop
+    force=(pc-p.ambient_pressure)*p.piston_area-p.spring_preload-p.spring_stiffness*x-p.piston_damping*v+pad-stop+p.piston_mass*p.piston_gravity
     advected=supply*p.cp*tr
     rates=np.array((-supply,-advected+qr,supply-vent,advected-enthalpy-pc*p.piston_area*v+qc,
                     v,force/p.piston_mass,vent,enthalpy,p.ambient_pressure*p.piston_area*v,
                     -qr-qc+p.piston_damping*v*v+contact_heat))
     return rates,dict(reservoir_pressure_Pa=pr,chamber_pressure_Pa=pc,reservoir_temperature_K=tr,chamber_temperature_K=tc,
                       pad_force_N=pad,supply_flow_kg_s=supply,vent_flow_kg_s=vent,piston_position_m=x)
+
+
+@dataclass(frozen=True)
+class Brake:
+    # Plant represents the aggregate active calipers and their ONE reservoir.
+    plant: Parameters = field(default_factory=Parameters)
+    friction_coefficient: float = .45
+    braking_radius_m: float = .079502
+    initial_charge_Pa: float = 85*6894.757293
+    piston_axis_local: tuple = (0.,1.,0.)
+
+    def __post_init__(self):
+        if not isinstance(self.plant,Parameters):raise ValueError('Explicit aggregate pneumatic plant required')
+        for key in ('friction_coefficient','braking_radius_m','initial_charge_Pa'):
+            v=getattr(self,key)
+            if type(v) not in (int,float) or not math.isfinite(v) or v<0 or (key=='braking_radius_m' and v==0):raise ValueError('Physical brake port required')
+        if self.friction_coefficient>1:raise ValueError('Bounded friction coefficient required')
+        if not isinstance(self.piston_axis_local,tuple) or len(self.piston_axis_local)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in self.piston_axis_local) or abs(np.linalg.norm(self.piston_axis_local)-1)>1e-10:raise ValueError('Explicit unit piston axis required')
+
+
+def aggregate(p,count):
+    if type(count) is not int or not 1<=count<=4:raise ValueError('Bounded identical caliper count required')
+    names=('dead_volume','piston_area','piston_mass','spring_preload','spring_stiffness','piston_damping','pad_stiffness','pad_damping','stop_stiffness','stop_damping','supply_area','vent_area','chamber_conductance')
+    return replace(p,**{name:getattr(p,name)*count for name in names})

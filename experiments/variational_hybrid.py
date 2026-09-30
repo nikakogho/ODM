@@ -20,6 +20,7 @@ class Transition(Exception):
 
 
 def system(m,s,environment=None,fixed=()):
+    drive.supported_pneumatic(m,fixed)
     q=np.asarray(s.q);v=np.asarray(s.v);g=m.electrical.gear;c=g.circuit
     mesh=drive.mesh_port(m,q,v)['torque']
     f=np.zeros(m.mechanical.size);f[-2]=c.kt*s.circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=mesh-g.output_viscous*v[-1]
@@ -47,7 +48,7 @@ def system(m,s,environment=None,fixed=()):
 
 
 def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
-    caps=drive.capacity_limits(m,s.thermal_energy,caps)
+    caps=drive.capacity_limits(m,s.thermal_energy,caps,s.pneumatic_state)
     mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     velocity=np.asarray(s.v);relative=incidence.T@velocity
     tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)
@@ -58,7 +59,7 @@ def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
 
 
 def fixed_check(m,s,caps,selected,environment=None,fixed=()):
-    caps=drive.capacity_limits(m,s.thermal_energy,caps)
+    caps=drive.capacity_limits(m,s.thermal_energy,caps,s.pneumatic_state)
     mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     row=modes.fixed_mode(mobility,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),np.asarray(caps),np.asarray(caps),np.zeros(2),selected)
     if row is None:raise Transition('capacity')
@@ -73,7 +74,7 @@ def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None
     static=[i for i,mode in enumerate(selected) if mode==0]
     mode='both' if len(static)==2 else 'clutch' if static==[0] else 'brake' if static==[1] else 'free'
     def friction(q,v,state):
-        actual_caps=drive.capacity_limits(m,state.thermal_energy,caps)
+        actual_caps=drive.capacity_limits(m,state.thermal_energy,caps,state.pneumatic_state)
         f=np.zeros(m.mechanical.size);heat=np.zeros(2)
         for i,kind in enumerate(('clutch','brake')):
             if selected[i] not in (-1,1):continue
@@ -107,7 +108,7 @@ def accounted(m,s):return drive.accounted(m,s.drive)-s.projection_work
 
 def step(m,s,dt,*,clutch_capacity=0.,brake_capacity=0.,request=0.,isolated=None,method='rk4',event_tolerance=1e-10,environment=None,fixed=()):
     drive.validate(m,s.drive);finite(dt,'step',positive=True);finite(event_tolerance,'event tolerance',positive=True)
-    for cap in (clutch_capacity,brake_capacity):finite(cap,'capacity',nonnegative=True)
+    for cap in ((clutch_capacity,) if m.pneumatic is not None else (clutch_capacity,brake_capacity)):finite(cap,'capacity',nonnegative=True)
     caps=(clutch_capacity,brake_capacity);end_time=s.drive.time+dt
     zeros=() if s.modes is None else tuple(i for i,mode in enumerate(s.modes) if mode==0)
     chosen=select(m,s.drive,caps,known_zero=zeros,environment=environment,fixed=fixed)
