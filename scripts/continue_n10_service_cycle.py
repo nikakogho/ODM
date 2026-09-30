@@ -12,6 +12,7 @@ import time
 import numpy as np
 from scripts import run_n10_sink_service as source,n10_transfer_timing as transfer_timing,run_n10_conditioned_service as conditioned
 from scripts import n10_absolute_schedule as absolute,n10_completed_parent_provenance as provenance
+from scripts import n10_pi_control as pi
 
 core=source.core
 
@@ -24,7 +25,7 @@ def progress(before,after,row,join,zero_count):
 
 
 def sources():
-    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__)}}
+    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__,pi.__file__)}}
 
 
 def load(checkpoint):
@@ -59,11 +60,12 @@ def reengage(m,env,state,fixed):
     return replace(state,drive=replace(state.drive,isolated=False)),check
 
 
-def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None):
+def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None,controller='loss-inverse'):
     began=time.perf_counter()
     if output.exists():raise ValueError('Fresh cycle output required')
     if travel not in (-.4,.4) or tolerance not in (1e-7,1e-8) or not 0<budget_s<=1800:
         raise ValueError('Declared cycle direction and numerical budget required')
+    if controller not in ('loss-inverse','integral'):raise ValueError('Explicit controller candidate required')
     if checkpoint is not None:
         if initial_variant is not None:raise ValueError('No physical variant change across a running cycle')
         m,env,prior,cp,input_hash=load(checkpoint);fixed=tuple(cp['fixed'])
@@ -88,8 +90,12 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
     preload=None;release_check=None;stop_check=None;holding_check=None
     frames=[];samples=[];intervals=[];joins=[];checkpoints=[];holding_checks=[];failure=None;terminal=None;last_progress=-1;zero_count=0
     grid=profile.start_s+np.arange(round((transfer.deadline-profile.start_s)/.01)+1)*.01
-    def command(s):return transfer.command(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2,
-        motion_authorized=motion,loss_fraction=loss_fraction)
+    parameters=pi.Parameters();memory=pi.Memory(profile.start_s);sample_index=0;controller_samples=[];unload_force=None
+    def command(s):
+        mass=m.mechanical.hook_mass+m.mechanical.density/2
+        if controller=='integral':return pi.command(parameters,memory,profile,s,length=length,travel=travel,mass=mass,
+            motion_authorized=motion,unload_at=transfer.unload_at_s,unload_force=unload_force)
+        return transfer.command(s,length=length,travel=travel,mass=mass,motion_authorized=motion,loss_fraction=loss_fraction)
     def record(kind,sample=None):
         actual=state if sample is None else sample
         row=dict(kind=kind,energy_error_J=core.h.accounted(m,actual)+env.potential(actual.drive.q)+offset-energy,**core.observe(m,actual,command))
@@ -104,6 +110,9 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             source_manifest=manifest,tolerance=tolerance,initial_thermal_offset_J=offset,physical_energy_reference_J=energy,
             parent_checkpoint_sha256=input_hash,cycle_index=cp.get('cycle_index',0)+1,controller_loss_fraction=loss_fraction,
             initial_variant=initial_variant,transfer=asdict(transfer),completion_time_s=transfer.completion,
+            controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
+            controller_memory=asdict(memory) if controller=='integral' else None,controller_sample_index=sample_index,
+            controller_unload_force_N=unload_force,
             accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]))
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
@@ -112,6 +121,12 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         while state.drive.time<transfer.completion-1e-12:
             now=state.drive.time
             if time.perf_counter()-began>budget_s:raise RuntimeError('Continuous cycle review budget')
+            if controller=='integral' and now>=profile.start_s+sample_index*parameters.sample_s-1e-12:
+                tick=profile.start_s+sample_index*parameters.sample_s
+                if abs(now-tick)>1e-10:raise RuntimeError('Controller clock skipped')
+                target=profile.target(float(tick),length,travel if motion else 0.)[0]
+                memory=memory.update(parameters,float(tick),state.drive.q[6]-target,active=motion and now<profile.motor_stop-1e-12)
+                controller_samples.append(asdict(memory));sample_index+=1
             if now>=profile.release-1e-12 and preload is None:
                 y,rhs,_=core.d.interval(m,state.drive,request=command(state.drive),clutch_capacity=120.,brake_capacity=None,fixed=fixed,environment=env)
                 rhs(y);preload=float(rhs.last_reactions.get('brake',float('inf')));save('preload')
@@ -123,7 +138,9 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
                 if not stop_check['sampled_window_passed']:raise RuntimeError('Motor stop unsettled; brake vent inhibited')
             if now>=profile.unload_start-1e-12 and not unload and now<=transfer.last_unload+1e-12:
                 holding_check=core.guards.holding_ready(m,env,state,fixed);holding_checks.append(dict(time_s=now,**holding_check))
+                before_unload=command(state.drive)
                 transfer=transfer.authorize(now,holding_check['passed']);unload=transfer.unload_at_s is not None
+                if unload and controller=='integral':unload_force=before_unload
                 if len(holding_checks)==1:save('unload-start')
                 if unload:save('unload-authorized')
             if now>=transfer.isolation_request-1e-12 and unload and not isolated:
@@ -134,6 +151,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             release=profile.release-1e-12<=now<profile.motor_stop-1e-12 and (release_check is None or motion)
             state=replace(state,drive=replace(state.drive,pneumatic_control=replace(state.drive.pneumatic_control,release=release)))
             end=min(transfer.completion,now+.01,*[b for b in (*boundaries,transfer.isolation_request) if b>now+1e-12])
+            if controller=='integral':end=min(end,profile.start_s+sample_index*parameters.sample_s)
             times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
             caps=(0. if isolated else 120.,None)
             state,row=core.stiff.advance(m,env,state,end-now,fixed=fixed,command=command,clutch_capacity=caps[0],brake_capacity=None,
@@ -163,6 +181,8 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         profile=asdict(profile),travel_m=travel,tolerance=tolerance,start_s=profile.start_s,end_s=state.drive.time,elapsed_s=time.perf_counter()-began,
         frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=None if checkpoint is None else str(checkpoint),parent_checkpoint_sha256=input_hash,
         transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
+        controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
+        controller_memory=asdict(memory) if controller=='integral' else None,controller_samples=controller_samples,controller_unload_force_N=unload_force,
         initial_thermal_offset_J=offset,physical_energy_reference_J=energy,cycle_index=cp.get('cycle_index',0)+1,hardware_safe=False,
         accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]),
         scope='Guarded supported service cycle with actual transfer clocks. Existing checkpoint retains clock/stores; explicit fresh variant is a separate experiment. Ideal clutch, exact-state control; not endurance or hardware qualification.')
@@ -171,4 +191,5 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('checkpoint',type=Path,nargs='?');p.add_argument('--output',type=Path,required=True);p.add_argument('--travel',type=float,choices=(-.4,.4),default=-.4);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7);p.add_argument('--initial-variant',choices=conditioned.VARIANTS)
-    a=p.parse_args();raise SystemExit(0 if run(a.checkpoint,a.output,travel=a.travel,tolerance=a.tolerance,initial_variant=a.initial_variant)['passed'] else 1)
+    p.add_argument('--controller',choices=('loss-inverse','integral'),default='loss-inverse')
+    a=p.parse_args();raise SystemExit(0 if run(a.checkpoint,a.output,travel=a.travel,tolerance=a.tolerance,initial_variant=a.initial_variant,controller=a.controller)['passed'] else 1)

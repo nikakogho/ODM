@@ -1,0 +1,35 @@
+# N10 bounded integral controller candidate
+
+The retained zero- and double-loss-estimate cases fail the unchanged motor-stop
+gate before brake transfer (`n10-uncompensated-adaptive-v1`,
+`n10-double-loss-adaptive-v1`). Inverting a guessed velocity-dependent loss law
+is not a robust default: it creates a tracking bias when underestimated and
+can create negative effective damping when overestimated.
+
+The candidate uses the existing gravity/trajectory feedforward and position/
+velocity feedback, plus a bounded integral correction sampled every 10 ms.
+It does not use a gearbox-loss estimate. Physical loss, current, backlash,
+thermal and actuator states are unchanged. Integral gain is 4000 N/(m s),
+bound +/-200 N; proportional/derivative gains stay 4000 N/m and 1000 N s/m.
+The integral freezes outside authorized motion/settling. This clamp is not
+a general saturation-aware antiwindup claim. Actual-current gates remain.
+At authorized unloading, the actual force request is retained and smoothly
+ramped to zero, avoiding a feedback-to-feedforward discontinuity.
+
+`work/n10-integral-screen-v2` retains all 24 collapsed point-mass trials.
+Only the 4000 gain passes every direction/loss combination (actual fractions
+0/0.06/0.12). This is a candidate-selection screen, not elastic drivetrain
+qualification. The prior V1 tool failure is retained. The default `Parameters`
+changed only after this screen to the selected gain; the screen's hash records
+the exact source at its execution, not a claim that it is still current.
+
+First full-plant question: does this policy complete the same 120 kg, +/-0.4 m
+service motions with original stop, current, energy and hold gates? Run one
+normal descent before paying for refinement/retrieval. Budget 1800 s per run,
+including compilation; unchanged 120 s per-interval budget. No source editing
+of physical dependencies while running. Normal/refined passing pairs and
+controller-memory restart evidence are required before promotion.
+
+Feedback still observes exact state; sampled integral memory alone does not
+complete N12 sensors/control qualification. The clutch is still ideal, and
+re-engagement/synchronization remains a separate unresolved issue.

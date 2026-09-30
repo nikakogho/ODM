@@ -45,25 +45,36 @@ def run(input_path,output):
         def remaining(u):
             if time.perf_counter()-began>300:raise RuntimeError('Exponential diagnostic 300 s budget')
             return rhs(base+u)-A@u
-        cases=[]
+        eigen=np.linalg.eigvals(A)
+        result['linearization']=dict(maximum_eigenvalue_real=float(max(eigen.real)),minimum_eigenvalue_real=float(min(eigen.real)),
+            maximum_eigenvalue_imag=float(max(abs(eigen.imag))),initial_remainder_norm=float(np.linalg.norm(remaining(u0))))
+        cases=[];result['cases']=cases
         for h in (.001,.0005,.00025):
             ops=operators(A,h);u=u0.copy();history=[];calls=0;maximum_energy=0.;maximum_brake=0.
-            for k in range(round(.02/h)+1):
-                t=k*h;drive=finish(base+u,t,check=False);state=replace(start,drive=drive)
-                error=abs(a.energy(m,e,state)-energy);maximum_energy=max(maximum_energy,error)
-                rhs(base+u);maximum_brake=max(maximum_brake,abs(float(rhs.last_reactions.get('brake',float('inf')))))
-                history.append(dict(time_s=t,q=drive.q,v=drive.v,energy_error_J=error,environment_heat_J=drive.environment_heat))
-                if not np.all(np.isfinite(u)) or error>1e-3:raise RuntimeError('Diagnostic blowup/1 mJ investigation guard')
-                if k<round(.02/h):u=step(A,ops,u,remaining);calls+=2
-            cases.append(dict(step_s=h,history=history,maximum_energy_error_J=maximum_energy,maximum_sampled_brake_Nm=maximum_brake,rhs_remainder_calls=calls))
+            case=dict(step_s=h,history=history,completed=False);cases.append(case)
+            try:
+                for k in range(round(.02/h)+1):
+                    t=k*h;drive=finish(base+u,t,check=False);state=replace(start,drive=drive)
+                    error=abs(a.energy(m,e,state)-energy);maximum_energy=max(maximum_energy,error)
+                    rhs(base+u);maximum_brake=max(maximum_brake,abs(float(rhs.last_reactions.get('brake',float('inf')))))
+                    history.append(dict(time_s=t,q=drive.q,v=drive.v,energy_error_J=error,environment_heat_J=drive.environment_heat))
+                    if not np.all(np.isfinite(u)) or error>1e-3:raise RuntimeError('Diagnostic blowup/1 mJ investigation guard')
+                    if k<round(.02/h):u=step(A,ops,u,remaining);calls+=2
+                case['completed']=True
+            except Exception as error:case['failure']=repr(error)
+            case.update(maximum_energy_error_J=maximum_energy,maximum_sampled_brake_Nm=maximum_brake,rhs_remainder_calls=calls)
+            print(dict(step_s=h,completed=case['completed'],last_time_s=history[-1]['time_s'] if history else None,energy_error_J=maximum_energy),flush=True)
+            if time.perf_counter()-began>300:break
         comparisons=[]
         for coarse,fine in zip(cases,cases[1:]):
+            if not coarse['completed'] or not fine['completed']:
+                comparisons.append(dict(passed=False,reason='Incomplete declared step experiment'));continue
             x=coarse['history'];y=fine['history'][::2]
             qe=float(max(np.max(abs(np.array(r['q'])-s['q'])) for r,s in zip(x,y)))
             ve=float(max(np.max(abs(np.array(r['v'])-s['v'])) for r,s in zip(x,y)))
             comparisons.append(dict(max_coordinate_error=qe,max_rate_error=ve,passed=qe<=1e-5 and ve<=1e-3))
         result.update(cases=cases,comparisons=comparisons,initial_energy_J=energy,
-            passed=all(c['passed'] for c in comparisons) and all(c['maximum_energy_error_J']<=1e-6 and c['maximum_sampled_brake_Nm']<=145 for c in cases),
+            passed=len(cases)==3 and all(c['passed'] for c in comparisons) and all(c['completed'] and c['maximum_energy_error_J']<=1e-6 and c['maximum_sampled_brake_Nm']<=145 for c in cases),
             unqualified=['independent dense heat quadrature','between-sample capacity events','nonlinear contact transitions','spatial refinement','moving material'])
     except Exception as error:result['failure']=repr(error)
     result.update(elapsed_s=time.perf_counter()-began,sources_unchanged=before==sources());result['passed'] &= result['sources_unchanged']

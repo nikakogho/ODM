@@ -56,3 +56,22 @@ operator/refinement tool checks pass, which does not repair the actual loaded
 failure. The runner failed to retain the intermediate trajectory at that guard,
 so the next action is to preserve failure-state diagnostics and all three
 already-declared step sizes, not claim a speedup from an incomplete result.
+
+The retained V2 run fails on the first step at all three declared sizes
+(`work/n09-swivel-exponential-v2`, 146.506 s). Accounted-energy errors are
+5.457, 2.716 and 1.355 mJ at 1/0.5/0.25 ms. The dominant term is an explicit
+heat increment during unresolved initial sliding; mechanical energy also
+increases, so overwriting the heat ledger would not repair the method.
+The initial yaw energy is only 0.407 mJ. The rest-state linearization has a
+decay rate as large as 1.349e9 /s, and the imposed impulse is outside its
+small-slip regime. This frozen-linear/explicit-remainder method is parked.
+
+One bounded alternative will test fully implicit two-stage Radau IIA
+collocation, retaining the full nonlinear RHS and all heat states. This is
+a restricted held-state diagnostic, not a second general-purpose simulator.
+Use 1/0.5/0.25 ms steps over the same 20 ms and the same energy/output gates;
+require nonlinear-stage convergence, analytical stiff-limit tests, and retain
+every incomplete case. Budget: 300 s including preparation. The question is
+whether implicit nonlinear stage treatment resolves the initial sliding layer
+without accepting an explicit heat overshoot. No event or spatial qualification
+is granted by this test, and no default runtime is changed.
