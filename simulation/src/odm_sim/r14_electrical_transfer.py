@@ -66,7 +66,7 @@ def accounted(m,s):
             +.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.electrical[5:12]))
 
 
-def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law=None,dump_override=None,permit_overvoltage_trial=False):
+def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law=None,dump_override=None,permit_overvoltage_trial=False,unpowered_diode=None):
     """Stage force/RHS callback with step-frozen switching, reusable by joins.
 
     Caller owns a common-stage integrator and must obey the model timestep
@@ -77,6 +77,10 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law
     if type(isolated) is not bool or type(bms_open) is not bool:raise ValueError('Boolean electrical switches required')
     if dump_override is not None and type(dump_override) is not bool:raise ValueError('Explicit dump branch required')
     if type(permit_overvoltage_trial) is not bool:raise ValueError('Explicit event-trial permission required')
+    if unpowered_diode is not None:
+        if not isinstance(unpowered_diode,tuple) or len(unpowered_diode)!=3 or type(unpowered_diode[2]) is not int or unpowered_diode[2] not in (-1,0,1):raise ValueError('Explicit diode voltage resistance and branch required')
+        finite(unpowered_diode[0],'diode forward voltage',nonnegative=True);finite(unpowered_diode[1],'diode resistance',positive=True)
+        if duty_override is not None:raise ValueError('No powered duty override during gate loss')
     if not isinstance(electrical,tuple) or len(electrical)!=13:raise ValueError('Complete electrical state required')
     for n,value in enumerate(electrical):finite(value,'electrical port state',nonnegative=5<=n<12)
     if not c.empty_voltage<=electrical[4]<=c.full_voltage or not 0<electrical[3]<c.maximum_bus_voltage:
@@ -104,11 +108,15 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law
         duty=max(-1.,min(1.,(c.kt*wm+(c.motor_resistance+c.esc_resistance)*demand+m.current_gain*(demand-i))/v)) if duty_override is None else duty_override
         ib=(ocv-v)/c.battery_resistance if connected else 0.
         resistance=c.snubber_resistance if isolated else c.esc_resistance
-        di=((0. if isolated else duty*v)-(c.motor_resistance+resistance)*i-c.kt*wm)/c.inductance
+        drop=0.;diode_sign=0;blocked=False
+        if not isolated and unpowered_diode is not None:
+            drop,resistance,diode_sign=unpowered_diode;duty=-diode_sign;blocked=diode_sign==0
+        di=((0. if isolated else duty*v)-(c.motor_resistance+resistance)*i-c.kt*wm-drop*diode_sign)/c.inductance
+        if blocked or (diode_sign and i==0 and diode_sign*di<0):di=0.
         dw=(c.kt*i-torque/g.ratio-c.viscous*wm)/c.inertia
         dv=(ib-(0. if isolated else duty*i)-(v/c.dump_resistance if dump else 0.))/c.bus_capacity
         heats=(c.motor_resistance*i*i+c.viscous*wm*wm,
-               0. if isolated else c.esc_resistance*i*i,c.battery_resistance*ib*ib,
+               0. if isolated or blocked else resistance*i*i+drop*max(0.,diode_sign*i),c.battery_resistance*ib*ib,
                v*v/c.dump_resistance if dump else 0.,c.snubber_resistance*i*i if isolated else 0.,
                mesh_heat,g.output_viscous*wo*wo)
         housing=-c.kt*i+c.viscous*wm+g.output_viscous*wo+torque*(1/g.ratio-1)

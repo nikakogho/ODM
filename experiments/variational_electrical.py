@@ -16,6 +16,7 @@ from scripts import n10_thermal as thermal_law
 from scripts import n10_pneumatic as pneumatic_law
 from scripts import n10_valves as valve_law
 from scripts import n10_dump as dump_law
+from scripts import n10_inverter as inverter_law
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,7 @@ class Model:
     pneumatic: pneumatic_law.Brake | None = None
     valves: valve_law.Parameters | None = None
     dump: dump_law.Parameters | None = None
+    inverter: inverter_law.Parameters | None = None
 
     def __post_init__(self):
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
@@ -37,6 +39,7 @@ class Model:
         if self.pneumatic is not None and not isinstance(self.pneumatic,pneumatic_law.Brake):raise ValueError('Explicit pneumatic brake required')
         if self.valves is not None and (not isinstance(self.valves,valve_law.Parameters) or self.pneumatic is None):raise ValueError('Valve model requires its pneumatic plant')
         if self.dump is not None and (not isinstance(self.dump,dump_law.Parameters) or self.dump.off_voltage_V>=self.electrical.gear.circuit.dump_voltage):raise ValueError('Explicit ordered dump hysteresis required')
+        if self.inverter is not None and not isinstance(self.inverter,inverter_law.Parameters):raise ValueError('Explicit passive inverter parameters required')
         if self.drive_loss is not None and (self.drive_loss.traverse_coulomb_Nm or self.drive_loss.traverse_viscous_Nm_s) and not self.mechanical.traverse_rotor_inertia:raise ValueError('Traverse losses require an owned phased rotor')
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
@@ -63,6 +66,7 @@ class State:
     pneumatic_control: pneumatic_law.Control | None = None
     valve_state: tuple = ()
     dump_state: dump_law.State | None = None
+    inverter_state: inverter_law.State | None = None
 
 
 class CapacityTransition(ValueError):
@@ -88,6 +92,9 @@ def initial(m,*,mode='free',**kwargs):
     if m.dump is not None:
         from dataclasses import replace
         result=replace(result,dump_state=dump_law.State())
+    if m.inverter is not None:
+        from dataclasses import replace
+        result=replace(result,inverter_state=inverter_law.State())
     validate(m,result);return result
 
 
@@ -115,6 +122,7 @@ def validate(m,s):
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
     else:valve_law.validate(s.valve_state)
     if (m.dump is None and s.dump_state is not None) or (m.dump is not None and not isinstance(s.dump_state,dump_law.State)):raise ValueError('Owned dump switch memory required')
+    if (m.inverter is None and s.inverter_state is not None) or (m.inverter is not None and not isinstance(s.inverter_state,inverter_law.State)):raise ValueError('Owned inverter control/diode state required')
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
     bus_valid=0<s.circuit[1]<c.maximum_bus_voltage or (m.dump is not None and s.circuit[1]==c.maximum_bus_voltage)
@@ -221,8 +229,10 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     old=tuple(map(float,legacy(m,s)))
     law=None if m.mesh_contact is None else lambda delta,rate:mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,rate)
     dump_state=None if m.dump is None else dump_law.select(m.dump,s.dump_state,s.circuit[1],m.electrical.gear.circuit.dump_voltage)
+    inverter_state=None if m.inverter is None else inverter_law.select(m.inverter,s.inverter_state,s.circuit[0],s.circuit[1],m.electrical.gear.circuit.kt*s.v[-2],isolated)
+    diode=None if inverter_state is None or inverter_state.powered or isolated else (m.inverter.forward_drop_V,m.inverter.resistance_ohm,inverter_state.diode_sign)
     port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open,mesh_law=law,
-        dump_override=None if dump_state is None else dump_state.active,permit_overvoltage_trial=m.dump is not None and _event_probe)
+        dump_override=None if dump_state is None else dump_state.active,permit_overvoltage_trial=m.dump is not None and _event_probe,unpowered_diode=diode)
     locked=None
     if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
@@ -308,11 +318,21 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if dump_state is not None:
             from dataclasses import replace
             result=replace(result,dump_state=dump_state)
-        if check:validate(m,result)
+        if inverter_state is not None:
+            from dataclasses import replace
+            result=replace(result,inverter_state=inverter_state)
+        if check:
+            validate(m,result)
+            if diode is not None:
+                sign=diode[2]
+                if sign and sign*result.circuit[0]<0:raise ValueError('Diode current reversal requires a localized event')
+                gap=abs(m.electrical.gear.circuit.kt*result.v[-2])-result.circuit[1]-diode[0]
+                if sign==0 and gap>64*np.finfo(float).eps*max(1.,result.circuit[1]):raise ValueError('Diode turn-on requires a localized event')
         return result
     rhs.coordinate_count=n
     rhs.bms_open=opened
     rhs.dump_state=dump_state
+    rhs.inverter_state=inverter_state
     rhs.electrical_rates=electrical_rates
     rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,len(y))]
     rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())

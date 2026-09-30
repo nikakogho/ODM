@@ -71,7 +71,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
-    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.pneumatic is not None or m.dump is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.pneumatic is not None or m.dump is not None or m.inverter is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
     if m.dump is not None and state.drive.circuit[1]>=m.electrical.gear.circuit.maximum_bus_voltage:raise ValueError('Cannot advance a retained bus-overvoltage boundary')
     if (m.thermal is not None or m.pneumatic is not None) and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for N10 capacity changes')
     sample_times=np.asarray(sample_times,dtype=float)
@@ -174,6 +174,24 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         event.terminal=True;event.direction=-1;events.append(event)
         names.append(kind+('_capacity' if selected[i]==0 else '_activation' if selected[i]==2 else '_zero_slip'))
     circuit=m.electrical.gear.circuit
+    if m.inverter is not None and not physical.inverter_state.powered and not isolated:
+        sign=physical.inverter_state.diode_sign
+        if sign:
+            def diode_event(t,change):
+                y=origin+change;value=sign*y[2*n]
+                if value!=0:return value
+                if t==0:return 1e-14
+                stage=finish(y,t,check=False)
+                gap=y[2*n+1]+m.inverter.forward_drop_V+sign*circuit.kt*stage.v[-2]
+                return -gap/m.inverter.resistance_ohm if gap>0 else 1e-14
+            name='diode_zero_current'
+        else:
+            def diode_event(t,change):
+                y=origin+change;stage=finish(y,t,check=False)
+                value=y[2*n+1]+m.inverter.forward_drop_V-abs(circuit.kt*stage.v[-2])
+                return 1e-14 if value==0 else value
+            name='diode_turn_on'
+        diode_event.terminal=True;diode_event.direction=-1;events.append(diode_event);names.append(name)
     if not isolated and not physical.bms_open:
         for name,sign,limit in (('bms_discharge',1.,circuit.discharge_limit),('bms_charge',-1.,circuit.charge_limit)):
             def event(t,change,sign=sign,limit=limit):
@@ -214,6 +232,15 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
     event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
     boundary_correction=0.
+    if event=='diode_zero_current':
+        old_current=float(final[2*n])
+        if abs(old_current)>1e-6 or .5*circuit.inductance*old_current**2>1e-12:raise RuntimeError('Diode current root insufficiently localized')
+        boundary_correction=-.5*circuit.inductance*old_current**2;final[2*n]=0.
+    if event=='diode_turn_on':
+        stage=finish(final,elapsed,check=False);boundary=abs(circuit.kt*stage.v[-2])-m.inverter.forward_drop_V
+        old_bus=float(final[2*n+1])
+        if abs(old_bus-boundary)>64*np.finfo(float).eps*max(1.,boundary):raise RuntimeError('Diode voltage onset insufficiently localized')
+        boundary_correction=.5*circuit.bus_capacity*(boundary-old_bus)*(boundary+old_bus);final[2*n+1]=boundary
     if event in ('bms_full','bms_empty'):
         boundary=circuit.full_voltage if event=='bms_full' else circuit.empty_voltage
         old_ocv=float(final[2*n+2])
@@ -248,6 +275,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         end=replace(end,drive=replace(end.drive,bms_open=True))
     if event in ('dump_on','dump_off'):
         end=replace(end,drive=replace(end.drive,dump_state=replace(end.drive.dump_state,active=event=='dump_on')))
+    if event in ('diode_zero_current','diode_turn_on'):
+        sign=0 if event=='diode_zero_current' else -1 if end.drive.v[-2]>0 else 1
+        end=replace(end,drive=replace(end.drive,inverter_state=replace(end.drive.inverter_state,diode_sign=sign)))
     thermal_error=float(np.max(abs(a.d.thermal_balance(m,end.drive)-a.d.thermal_balance(m,start)),initial=0.))
     if thermal_error>heat_error_limit:raise HeatConsistencyError(thermal_error,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     pneumatic_mass_error=0.

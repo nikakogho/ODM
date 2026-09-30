@@ -76,6 +76,13 @@ rotor-driven on/off events, retained overvoltage terminal states and restart.
 The 80 V test stop is a reference model-domain limit, not a bought-controller
 rating. Diode behavior after inverter-control power loss, dump thermal trips,
 wear and service-duty integration remain open.
+N10D.2f.2 now distinguishes powered zero command, passive diode conduction
+after inverter-control loss, and isolated-phase snubber behavior. Forty-one
+selected checks pass in `work/n10-inverter-join-tests-v1` (94.406 s, sources
+unchanged). Actual rotor regeneration can charge the bus with gate power lost;
+the bridge blocks once current extinguishes unless back-EMF triggers conduction.
+See [the inverter contract](n10-inverter-loss-contract.md). Dump thermal trips
+are next; these reduced witnesses still do not close N10 or qualify a VESC.
 
 ## N01 — mission and acceptance contract
 
