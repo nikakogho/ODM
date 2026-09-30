@@ -14,6 +14,16 @@ runtime protection, full mission, pressure-vessel qualification, or a claim
 that the larger volume cures stuck-closed relief. The 200 mL common-runtime
 campaign tests nominal, slow, small and closed relief separately.
 
+The shared-runtime campaign is now complete: eight runs in 455.394 s, with
+unchanged sources and every paired endpoint/event/energy/mass check passing.
+Only the nominal 200 mL / 16 mm2 / 5 ms case survives the full 100 ms fault
+window. The 20 ms valve, 8 mm2 port and stuck-closed relief fail at 9.597,
+12.567 and 8.563 ms after fault respectively. These are reproduced physical
+rejections, not protected stops. Receipt: `work/n10-common-relief-200ml-v1`.
+Five adversarial comparison tests also pass: changed gas mass, mode, pressure,
+thermal store, relief opening and exported mass cannot be accepted by the
+new paired comparison (`work/n10-common-relief-comparison-tests-v1`).
+
 ## Market feasibility and additional constraints
 
 Primary Festo datasheets accessed 30 September 2026 provide concrete buffer

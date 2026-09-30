@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "case": "nominal",
+      "numerically_valid": true,
+      "survived": true,
+      "event": null,
+      "event_time_error_s": 0.0,
+      "bank_endpoint_max_difference": {
+        "checks": {
+          "q": {
+            "error": 8.970980633796511e-20,
+            "gate": 1e-05,
+            "passed": true
+          },
+          "v": {
+            "error": 1.3800409436046763e-17,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "circuit": {
+            "error": 1.0470074444021766e-21,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "thermal_energy": {
+            "error": 2.4317806920398373e-39,
+            "gate": 0.001,
+            "passed": true
+          },
+          "thermal_export": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "drive_loss_heat": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "bank": {
+            "max_normalized_error": 0.00012312375474721193,
+            "passed": true
+          },
+          "modes": {
+            "passed": true
+          },
+          "pressure": {
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "case": "slow",
+      "numerically_valid": true,
+      "survived": false,
+      "event": "bank_manifold_overpressure",
+      "event_time_error_s": 1.1721798531816319e-10,
+      "bank_endpoint_max_difference": {
+        "checks": {
+          "q": {
+            "error": 4.5730242263852897e-20,
+            "gate": 1e-05,
+            "passed": true
+          },
+          "v": {
+            "error": 9.334625789793784e-18,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "circuit": {
+            "error": 3.602511338403964e-21,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "thermal_energy": {
+            "error": 1.0578660369005012e-39,
+            "gate": 0.001,
+            "passed": true
+          },
+          "thermal_export": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "drive_loss_heat": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "bank": {
+            "max_normalized_error": 0.0006471045310707524,
+            "passed": true
+          },
+          "modes": {
+            "passed": true
+          },
+          "pressure": {
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "case": "small",
+      "numerically_valid": true,
+      "survived": false,
+      "event": "bank_manifold_overpressure",
+      "event_time_error_s": 1.6859288964887753e-10,
+      "bank_endpoint_max_difference": {
+        "checks": {
+          "q": {
+            "error": 4.720033690222031e-20,
+            "gate": 1e-05,
+            "passed": true
+          },
+          "v": {
+            "error": 1.070010567131978e-17,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "circuit": {
+            "error": 6.167030864086951e-21,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "thermal_energy": {
+            "error": 1.1014178379046392e-39,
+            "gate": 0.001,
+            "passed": true
+          },
+          "thermal_export": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "drive_loss_heat": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "bank": {
+            "max_normalized_error": 0.004068873460383315,
+            "passed": true
+          },
+          "modes": {
+            "passed": true
+          },
+          "pressure": {
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "case": "closed",
+      "numerically_valid": true,
+      "survived": false,
+      "event": "bank_manifold_overpressure",
+      "event_time_error_s": 7.907491328396077e-11,
+      "bank_endpoint_max_difference": {
+        "checks": {
+          "q": {
+            "error": 4.5218194381407624e-20,
+            "gate": 1e-05,
+            "passed": true
+          },
+          "v": {
+            "error": 7.678871983126309e-17,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "circuit": {
+            "error": 1.014905625093056e-22,
+            "gate": 0.0001,
+            "passed": true
+          },
+          "thermal_energy": {
+            "error": 1.0426968343390784e-39,
+            "gate": 0.001,
+            "passed": true
+          },
+          "thermal_export": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "drive_loss_heat": {
+            "error": 0.0,
+            "gate": 0.001,
+            "passed": true
+          },
+          "bank": {
+            "max_normalized_error": 5.2835504860127e-05,
+            "passed": true
+          },
+          "modes": {
+            "passed": true
+          },
+          "pressure": {
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    }
+  ],
+  "sources_unchanged": true,
+  "elapsed_s": 455.3941976998467,
+  "passed": true,
+  "scope": "Fresh supported 120 kg held-load regulator failure in the shared runtime.\n\nAll four supply valves remain closed. Charge for 0.2 s, then fail the\nregulator open for 0.1 s without resetting any physical store. Pressure\ntermination is a failed device outcome, never a successful protection claim.\n",
+  "hardware_qualified": false
+}
