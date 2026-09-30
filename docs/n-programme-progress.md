@@ -13,7 +13,7 @@ entire N11-N18 programme in this segment:
 1. Seal the already-running brake checkpoint. The original restricted-air
    normal/tight pair, independent reviews and exact motion/hold replays now
    pass; wrapper reporting fails separately and is retained. The finite-body
-   finite-body version also passes both complete runs, the full-state temporal
+   version also passes both complete runs, the full-state temporal
    comparison and exact motion/hold replays (`7167718f`, isolated checkout).
 2. Reassess the actual updated whole package, including mass, torque, launch
    inertia and support needs; change unbought candidates only with evidence.
@@ -49,9 +49,14 @@ not a cheap/light final design. Its initial body review found battery/torso
 overlap. Checkpoint `8f16f4c4` relocates only that battery and preserves all
 mass, person geometry and straps, with 0.04 m minimum static box projection
 clearance. The two earlier suffixes were stopped with explicit receipts.
-The corrected source-bound launch passes; step 3's supported/free continuous
-suffixes are now running. Finite engagement/air/route joins remain step 4,
-not silently credited by this sealed-air one-cell diagnostic.
+The corrected source-bound launch passes. Step 3's supported suffix completes
+0.495549 m rise and a full isolated hold. Its free branch intersects the body
+proxy within 0.10 s of guide release; tighter/half-step replay reproduces the
+counterexample. Checkpoint `fb8d66fa` retains that failure and the actual
+438 N lateral / 608 Nm carrier-restraint reactions hidden by the guides.
+Finite engagement/air/route joins remain step 4, not silently credited by
+this sealed-air one-cell diagnostic. Suspension/contact is the immediate
+computer-side gate. See [the four-step report](n10-four-step-report.md).
 
 The [seal-temperature audit](n10-seal-temperature-boundary.md) finds no usable
 assembly-specific cold-transient rating in the checked public information.

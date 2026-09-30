@@ -27,6 +27,7 @@ def run(output):
             if f.exists():files.append(f)
     result=dict(scope=__doc__,checks=checks,reduced_checkpoint_passed=all(checks.values()),supported_refinement=ref,
         replays=replay,engineering=eng,launch_tolerance_pair=launch_pair,launch_maximum_step_was_not_halved=True,
+        mission_refinement_shares_same_launch_prefix=True,
         input_hashes={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},tool_sources=sources,
         free_mission_passed=False,complete_actuator_join=False,whole_device_qualified=False,hardware_qualified=False,
         limits='Explicitly supported one-cell/sealed-air/ideal-actuator witness plus verified free-body geometry rejection. Not N09/N10/N11 completion or final machine feasibility.')
