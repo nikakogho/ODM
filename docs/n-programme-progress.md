@@ -457,3 +457,14 @@ Relocation screens find conditional housing-clear layouts; the nominal-only
 displacement survives the sampled 0.6–16 m / +/-60-degree housing screen.
 The replacement mount, pivot, retainer, belt alignment, owned dynamics and
 full route remain absent; none of this is a new qualified machine.
+
+The bearing-supported pivot screen rejects the first ball-bearing comparator
+at the 5000 N stress coordinates and all 36 initial compact needle-bearing
+layouts for drum/guide envelope conflicts. A bounded further relocation finds
+joint guide/pivot-clear sampled layouts at 120 mm outward / 50 mm side shift,
+with 60 mm near-bearing distance and spacing. Bearings plus uniform shaft
+and housing subtotal 0.85355 kg per pivot; connections and retention remain
+additional. The declared static bearing ratio passes, but does not qualify
+shaft/fatigue/assembly loads or dynamics. Eight focused tests pass; the
+catalogue-source HTML/PDF retrieval limitation is explicitly retained.
+No complete replacement mount, newly owned dynamic package or N09 seal yet.

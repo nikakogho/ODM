@@ -59,3 +59,56 @@ cable partition, mass moments, ownership and equilibrium have not been rebuilt.
 The original machine and trajectories remain unchanged. Ten focused
 geometry/event/toy-oracle checks pass at `work/n09-layout-oracle-regression-v1`;
 the whole-travel screen is a separate geometric receipt.
+
+## Bearing-supported pivot screen (30 September)
+
+The first simple arrangement uses two NSK 6305CM radial bearings and a
+separate NSK 51105 thrust bearing. With 80 mm radial-support spacing, the
+declared static-rating/load ratio of two passes the 1700/3500 N equal-tension
+coordinates, but fails all 5000 N coordinates. The uniform shaft/housing plus
+bearings already weigh 1.21052 kg per pivot, before retention and connections.
+This is a rejected higher-load comparator, not a selected assembly.
+
+A more compact comparator uses two Schaeffler NA4905-XL radial needle
+bearings with inner rings and one 51105 thrust bearing. The indexed
+[manufacturer table](https://medias-at.schaeffler.com/en/p/pdf/382401?timezone=UTC&unit=Metric)
+gives 25/42/17 mm, 0.09 kg and 31,500 N radial static rating for that exact
+needle-bearing variant. The direct document download returned HTML, not a
+PDF: no drawing/render was verified. This source limitation is recorded in
+`work/n09-swivel-bearing-sources-v1/source-status.md`. The thrust comparator
+is from [NSK](https://www.nsk.com/my-en/engineering/51105-apn.html).
+
+The compact screen declares 1700, 3500 and 5000 N equal line tensions and
+80/90/100-degree bends. These are stress coordinates, not new mission limits.
+Support reactions come from force and moment equilibrium; the radial
+bearings are assumed axially floating, with a separate thrust load path.
+The ratio of two is an explicit screening hypothesis, not a certification
+factor or fatigue/shaft/whole-device approval.
+
+All 36 initial compact layouts fail occupied-envelope checks. Near bearings
+12/40 mm behind the entry overlap the guide envelope; 60 mm avoids that
+conflict but its housing overlaps the drum. Merely installing larger-rated
+bearings is therefore not a solution. Evidence:
+`work/n09-compact-swivel-screen-v1`, 78.09 s.
+
+The subsequent bounded relocation keeps the near bearing 60 mm behind the
+entry, uses 60 mm bearing spacing and a 50 mm OD housing. It checks six
+free lengths and 25 steering angles for eight layouts (1200 sampled poses).
+An outward shift of **120 mm**, plus 50 mm carriage-side displacement,
+clears the sampled guide and pivot envelopes; 80/100 mm shifts do not.
+The 140 mm and 75 mm-side alternatives also clear. The minimum radial
+rating/load ratio is about 2.49 at the declared stress points. Bearings,
+uniform hollow steel shaft and uniform aluminum housing subtotal **0.85355 kg
+per pivot**, excluding shoulders, end plates, fasteners, yoke/keeper and
+carriage connection. Nominal shaft stress is reported, not judged against an
+unselected material/allowable. Evidence:
+`work/n09-swivel-pivot-relocation-v1`, 32.13 s. Eight focused statics,
+counterexample, dimensional and input-preservation tests pass in 0.72 s.
+
+This supersedes the 40 mm housing-only relocation as the smallest sampled
+joint guide/pivot candidate. It is still not a complete mount or valid runtime
+configuration. The belt transmission needs realignment, the cable route and
+material partition need rebuilding, and added mass must be owned exactly once.
+Oscillatory friction/fretting, bearing fits, neck/flange/shaft fatigue, keeper
+geometry, continuous swept volume and dynamic yaw remain open. The next join
+must use finite-mass yaw kinematics, not ideal instantaneous alignment.
