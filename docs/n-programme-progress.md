@@ -3,6 +3,21 @@
 Approved 29 September 2026. Stable scope and gates are in
 [the roadmap](big-picture-roadmap-2026-09-24.md). No external action is authorized.
 
+## Current integration boundary
+
+N09 is active; N10–N18 are not complete. N01–N08 have the scoped checkpoints
+described below, including reduced rather than final distributed missions.
+Historical package masses and passes below belong to their named snapshots.
+
+The latest swivel candidate is **55.21448 kg of provisional equipment**, with
+120 kg person, one active line and the other stowed. Its supported equilibrium
+and local conservative stability pass; no disturbed yaw interval has yet been
+accepted. The upright one-line pose requires **805.452 N m external support
+moment**, so it is not a free-suspended equilibrium. Joint/keeper completion,
+slack/re-tension, longer motion and the launch-to-retrieval join remain open.
+The active numerical investigation retains failed runs and unchanged physical
+laws. No human-only blocker has been reached.
+
 ## N01 — mission and acceptance contract
 
 The machine-readable contract is `simulation/configs/n-programme-v1.json`.

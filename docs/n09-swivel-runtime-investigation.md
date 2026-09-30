@@ -34,6 +34,25 @@ The next bounded question is whether evaluating the constrained supported
 response directly can avoid computing discarded free-body accelerations while
 retaining exact yaw inertia and the full material/brake reaction.
 
+That direct response is now checked in
+`work/n09-swivel-jacobian-probe-v2/verification.json`: full acceleration differs
+by at most 2.33e-10 and brake reaction by at most 2.85e-14 N m in four states.
+The variable mass is solved anew; the reaction retains kinetic, potential and
+mass-rate material derivatives. Eleven focused checks pass in
+`work/n09-swivel-newton-tests-v2`, including nested-hook rejection/cleanup and
+segment-clipped bore checks. The static shaft's smallest sampled centreline/
+rope-radius clearance is 2.275 mm, not a slack clearance guarantee.
+
+The original uniform-error impulse still fails: 120 s, 34,952 mechanics calls,
+51 Newton matrices / 18,411 force-only calls, internal trial time 3.75406 ms.
+Again there is no accepted interval or heat audit. This optimization is not
+an accepted motion result. The numerical test uses 1e-9 absolute local velocity
+error for metre/second and radian/second entries alike. The earlier forensic
+result identifies short-cell velocity errors, while the existing yawless
+held-guide allocation uses separate state units. A distinct prospective
+allocation comparison may test that difference, but must retain the original
+failure and all end-to-end position/rate/force/energy gates.
+
 ## Whole-machine and rope-path checks
 
 `work/n09-swivel-external-balance-v2` finds the supported upright pose needs
