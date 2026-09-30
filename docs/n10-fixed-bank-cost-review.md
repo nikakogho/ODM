@@ -42,3 +42,20 @@ methods run against identical current sources. Its initial, preloaded and
 late-release inputs are all supported/held states; released/moving coverage
 will still be required before applying the optimization to a full service run.
 The interval report must identify `fixed-bank`, not silently report `finite`.
+
+`work/n10-fixed-bank-benchmark-v1` completes all three matched intervals in
+529.853 s total, including initialization, with unchanged sources. All end-
+state arrays match exactly, as do events/modes; mass and energy gates pass.
+The preloaded pair takes 8.772/4.720 s (full/partitioned), and the late-release
+pair 9.275/6.705 s. The initial 89.102/9.076 s pair is affected by first-use
+setup and is **not** a defensible 9.8x steady-state speedup. Host contention
+also limits generalization of these wall-clock costs.
+
+This is useful but not sufficient: held states are covered, released/moving
+intervals are not yet. Nor does the measured cost justify blindly running a
+13 s arming plus movement cycle with 10 ms solver restarts. The next bounded
+question is batching intervals while the integral controller is inactive,
+preserving every 10 ms observation/memory tick and the same command function.
+Motion-active sampling and all physical event boundaries must remain intact.
+This may remove redundant restarts, not lower the control rate or discard
+state/history. Validate the batch against the unbatched common trajectory.
