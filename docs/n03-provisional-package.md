@@ -1,5 +1,11 @@
 # N03 — explicit provisional package and ownership
 
+**30 September audit correction:** the historical launch-work sums below
+combine peaks from potentially different times and cannot generally be called
+necessary bounds. Rejections based only on that interpretation are withdrawn;
+launch feasibility remains unresolved. See [the exact counterexample and
+current package audit](n10-launch-mass-rescreen-audit.md).
+
 The direct-winding reference now has an editable 28-component package in
 `work/n03-package-v3/package.json`, with an independent mass/COM/tensor audit
 and a fresh N02 rescreen using the changed masses. This is a conditional

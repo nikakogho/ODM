@@ -1,5 +1,11 @@
 # N02 — common physical-architecture screen
 
+**30 September audit correction:** the launch-energy sum below is not a
+general necessary bound for an initial speed followed by a later height.
+Its historical values remain, but must not independently reject a candidate.
+See [the phase-specific counterexample and current mass audit](n10-launch-mass-rescreen-audit.md).
+This does not qualify launch or invalidate unrelated load screens.
+
 Decision: continue to N03 with direct winding as the **conditional reference**,
 and retain traction plus rotating storage as a comparator. This is a simulation
 choice, not a purchased BOM or a finding that the device is cheap or safe.
