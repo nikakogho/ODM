@@ -1,0 +1,3522 @@
+{
+  "scope": "Saved-state contact/friction diagnosis; no altered physical trajectory.\n\nCompare 8/16/32 contact integration at identical physical coordinates. Separate\nelastic and friction yaw torque, rather than inferring contact accuracy from\nsmall net owner-force differences. This is not a dynamic mesh acceptance.\n",
+  "completed": true,
+  "passed": true,
+  "cases": [
+    {
+      "cells": 16,
+      "comparisons": [
+        {
+          "orders": [
+            8,
+            16
+          ],
+          "errors": {
+            "yaw_torque_Nm": 0.002543733485548927,
+            "elastic_yaw_torque_Nm": 1.084235635554669e-05,
+            "friction_yaw_torque_Nm": 0.0025437334855462623,
+            "heat_W": 0.002543733485549815,
+            "potential_J": 9.448125140920638e-06
+          }
+        },
+        {
+          "orders": [
+            16,
+            32
+          ],
+          "errors": {
+            "yaw_torque_Nm": 0.0007366911176438506,
+            "elastic_yaw_torque_Nm": 3.1331520011445256e-06,
+            "friction_yaw_torque_Nm": 0.0007366911176474034,
+            "heat_W": 0.0007366911176482915,
+            "potential_J": 2.4351984708737007e-06
+          }
+        }
+      ],
+      "observations": [
+        {
+          "time_s": 0.0,
+          "yaw_rate": 1.0,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -5.627550817760335,
+              "elastic_yaw_torque_Nm": -0.0030000000033311674,
+              "friction_yaw_torque_Nm": -5.6245508177570045,
+              "owner_force_N": [
+                -54.3144622399411,
+                1676.5966678857455,
+                -1777.041589628646
+              ],
+              "heat_W": 5.6275508177570055,
+              "potential_J": 0.7962027385126973,
+              "penetration_m": 0.0007543484287086968,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -5.625007084274786,
+              "elastic_yaw_torque_Nm": -0.0030000000033277466,
+              "friction_yaw_torque_Nm": -5.622007084271458,
+              "owner_force_N": [
+                -54.29317281120852,
+                1676.176630119253,
+                -1776.6625880713846
+              ],
+              "heat_W": 5.625007084271456,
+              "potential_J": 0.796212184499365,
+              "penetration_m": 0.0007655951535852162,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -5.6242703931571425,
+              "elastic_yaw_torque_Nm": -0.003000000003331246,
+              "friction_yaw_torque_Nm": -5.621270393153811,
+              "owner_force_N": [
+                -54.28772938310244,
+                1676.0415433653775,
+                -1776.5536174108088
+              ],
+              "heat_W": 5.624270393153807,
+              "potential_J": 0.7962146190613502,
+              "penetration_m": 0.0007686536073338245,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.001,
+          "yaw_rate": 0.9428369432194921,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.058547644938896214,
+              "elastic_yaw_torque_Nm": -0.003003044552316487,
+              "friction_yaw_torque_Nm": -0.055544600386579726,
+              "owner_force_N": [
+                -518.5315812611198,
+                1676.598028501995,
+                -1629.2670940642577
+              ],
+              "heat_W": 0.0029795511677720254,
+              "potential_J": 0.7962027594317387,
+              "penetration_m": 0.000754348428055633,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.05826588231161465,
+              "elastic_yaw_torque_Nm": -0.0030027142430135217,
+              "friction_yaw_torque_Nm": -0.055263168068601126,
+              "owner_force_N": [
+                -518.4282820550205,
+                1676.177981018013,
+                -1628.9141962472502
+              ],
+              "heat_W": 0.0029785392917364966,
+              "potential_J": 0.7962122053655761,
+              "penetration_m": 0.0007655951530457818,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.05818449311321139,
+              "elastic_yaw_torque_Nm": -0.0030026187883432955,
+              "friction_yaw_torque_Nm": -0.055181874324868097,
+              "owner_force_N": [
+                -518.3986407378806,
+                1676.0428915620616,
+                -1628.8129277839416
+              ],
+              "heat_W": 0.0029782473129277044,
+              "potential_J": 0.7962146399113088,
+              "penetration_m": 0.0007686536068543881,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.002,
+          "yaw_rate": 0.8643120118521603,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.10440088440542312,
+              "elastic_yaw_torque_Nm": -0.003005402402503198,
+              "friction_yaw_torque_Nm": -0.10139548200291992,
+              "owner_force_N": [
+                -518.6070464256239,
+                1676.60067080271,
+                -1629.243536516472
+              ],
+              "heat_W": 0.0031573599023379693,
+              "potential_J": 0.7962028569253995,
+              "penetration_m": 0.0007543484313538111,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.10389259142127683,
+              "elastic_yaw_torque_Nm": -0.00300462067474124,
+              "friction_yaw_torque_Nm": -0.10088797074653559,
+              "owner_force_N": [
+                -518.510307504792,
+                1676.180602684537,
+                -1628.8885569996128
+              ],
+              "heat_W": 0.003154022588132326,
+              "potential_J": 0.7962123027078479,
+              "penetration_m": 0.0007655951563532552,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.10374576546360587,
+              "elastic_yaw_torque_Nm": -0.0030043947677753013,
+              "friction_yaw_torque_Nm": -0.10074137069583057,
+              "owner_force_N": [
+                -518.4825487474852,
+                1676.0455077106842,
+                -1628.7866913957155
+              ],
+              "heat_W": 0.0031530596213455403,
+              "potential_J": 0.796214737206117,
+              "penetration_m": 0.0007686536101663502,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.003,
+          "yaw_rate": 0.689233784213471,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.14391391135003195,
+              "elastic_yaw_torque_Nm": -0.0030181848111625518,
+              "friction_yaw_torque_Nm": -0.1408957265388694,
+              "owner_force_N": [
+                -518.6550741956337,
+                1676.6001683019938,
+                -1629.2237112933435
+              ],
+              "heat_W": 0.0031510962761296477,
+              "potential_J": 0.796202812033813,
+              "penetration_m": 0.0007543484235445757,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.14322183035707597,
+              "elastic_yaw_torque_Nm": -0.0030163592455410013,
+              "friction_yaw_torque_Nm": -0.14020547111153497,
+              "owner_force_N": [
+                -518.5636440696804,
+                1676.1800682977628,
+                -1628.867061541579
+              ],
+              "heat_W": 0.0031448113555720115,
+              "potential_J": 0.7962122581440004,
+              "penetration_m": 0.0007655951483177095,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.1430219107700229,
+              "elastic_yaw_torque_Nm": -0.003015831688353533,
+              "friction_yaw_torque_Nm": -0.14000607908166937,
+              "owner_force_N": [
+                -518.537408560924,
+                1676.044962730455,
+                -1628.7647177289086
+              ],
+              "heat_W": 0.003142997902933191,
+              "potential_J": 0.7962146927494451,
+              "penetration_m": 0.0007686536020124262,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.004,
+          "yaw_rate": 0.509838940479985,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.18385166070990042,
+              "elastic_yaw_torque_Nm": -0.0030313060838861295,
+              "friction_yaw_torque_Nm": -0.18082035462601428,
+              "owner_force_N": [
+                -518.400843258221,
+                1676.6014483312038,
+                -1629.3042256656138
+              ],
+              "heat_W": 0.0034113477652285085,
+              "potential_J": 0.7962028534299496,
+              "penetration_m": 0.0007543484367158874,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.18298058449356866,
+              "elastic_yaw_torque_Nm": -0.0030284249599099727,
+              "friction_yaw_torque_Nm": -0.17995215953365867,
+              "owner_force_N": [
+                -518.3146477622829,
+                1676.1813225665464,
+                -1628.9459178554598
+              ],
+              "heat_W": 0.0034011669637298942,
+              "potential_J": 0.7962122993752748,
+              "penetration_m": 0.0007655951612781555,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.18272895132733685,
+              "elastic_yaw_torque_Nm": -0.0030275923693469657,
+              "friction_yaw_torque_Nm": -0.1797013589579899,
+              "owner_force_N": [
+                -518.2899166545556,
+                1676.0462095106948,
+                -1628.8430982507812
+              ],
+              "heat_W": 0.003398229450775651,
+              "potential_J": 0.7962147339332332,
+              "penetration_m": 0.000768653614862841,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.005,
+          "yaw_rate": 0.2585398883000454,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.19494252885014868,
+              "elastic_yaw_torque_Nm": -0.003056242342876974,
+              "friction_yaw_torque_Nm": -0.1918862865072717,
+              "owner_force_N": [
+                -518.661265193075,
+                1676.6024044103901,
+                -1629.2169725944216
+              ],
+              "heat_W": 0.0029238425145264764,
+              "potential_J": 0.7962027162044559,
+              "penetration_m": 0.0007543484271300143,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.19403276215338802,
+              "elastic_yaw_torque_Nm": -0.003051857328222846,
+              "friction_yaw_torque_Nm": -0.19098090482516517,
+              "owner_force_N": [
+                -518.5761098937957,
+                1676.1822431096443,
+                -1628.8583377715374
+              ],
+              "heat_W": 0.002912706428118415,
+              "potential_J": 0.7962121624300534,
+              "penetration_m": 0.0007655951516923386,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.19376995003284905,
+              "elastic_yaw_torque_Nm": -0.0030505901555135427,
+              "friction_yaw_torque_Nm": -0.19071935987733551,
+              "owner_force_N": [
+                -518.5516750068024,
+                1676.0471175999091,
+                -1628.755426509271
+              ],
+              "heat_W": 0.0029094932894078163,
+              "potential_J": 0.7962145970873419,
+              "penetration_m": 0.0007686536052798852,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.006,
+          "yaw_rate": 0.03222473669526124,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.20457649208773887,
+              "elastic_yaw_torque_Nm": -0.0030694397189235324,
+              "friction_yaw_torque_Nm": -0.20150705236881533,
+              "owner_force_N": [
+                -518.5803173225612,
+                1676.6023336427281,
+                -1629.2450125554287
+              ],
+              "heat_W": 0.002595274730376904,
+              "potential_J": 0.7962028172355478,
+              "penetration_m": 0.0007543484328130067,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.20363335489048295,
+              "elastic_yaw_torque_Nm": -0.003063738075085683,
+              "friction_yaw_torque_Nm": -0.20056961681539728,
+              "owner_force_N": [
+                -518.4961453630387,
+                1676.182172274407,
+                -1628.8860717766554
+              ],
+              "heat_W": 0.0025832733216734883,
+              "potential_J": 0.7962122628762384,
+              "penetration_m": 0.0007655951588222086,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.20336090052978628,
+              "elastic_yaw_torque_Nm": -0.0030620904405983113,
+              "friction_yaw_torque_Nm": -0.20029881008918798,
+              "owner_force_N": [
+                -518.4719935027415,
+                1676.0470476011983,
+                -1628.783073424183
+              ],
+              "heat_W": 0.0025798105137352094,
+              "potential_J": 0.7962146973560305,
+              "penetration_m": 0.0007686536131768108,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.007,
+          "yaw_rate": -0.22931621673603897,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.19167477628073828,
+              "elastic_yaw_torque_Nm": 0.0008932483423028377,
+              "friction_yaw_torque_Nm": -0.19256802462304112,
+              "owner_force_N": [
+                -518.6556955290196,
+                1676.600857321977,
+                -1629.2170308313805
+              ],
+              "heat_W": 0.002727378596690989,
+              "potential_J": 0.7962027014329589,
+              "penetration_m": 0.0007543483974247673,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.19078430809551153,
+              "elastic_yaw_torque_Nm": 0.0009005053880669243,
+              "friction_yaw_torque_Nm": -0.19168481348357846,
+              "owner_force_N": [
+                -518.5699820969562,
+                1676.1807034444098,
+                -1628.858588845706
+              ],
+              "heat_W": 0.0027168179253191874,
+              "potential_J": 0.7962121472172797,
+              "penetration_m": 0.0007655951242759712,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.19052707192992485,
+              "elastic_yaw_torque_Nm": 0.0009026024673228067,
+              "friction_yaw_torque_Nm": -0.19142967439724765,
+              "owner_force_N": [
+                -518.5453874870807,
+                1676.0455788671586,
+                -1628.75573554105
+              ],
+              "heat_W": 0.0027137707967804367,
+              "potential_J": 0.7962145817552606,
+              "penetration_m": 0.0007686535790811383,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.008,
+          "yaw_rate": -0.4336291554607832,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.17791455223494343,
+              "elastic_yaw_torque_Nm": 0.0008727978029028386,
+              "friction_yaw_torque_Nm": -0.17878735003784627,
+              "owner_force_N": [
+                -518.5098258311709,
+                1676.6000920074714,
+                -1629.2668574565498
+              ],
+              "heat_W": 0.0028859100481730612,
+              "potential_J": 0.7962027241657016,
+              "penetration_m": 0.0007543483788590027,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1770968513127178,
+              "elastic_yaw_torque_Nm": 0.0008812167727548989,
+              "friction_yaw_torque_Nm": -0.1779780680854727,
+              "owner_force_N": [
+                -518.4220443375651,
+                1676.1799502427707,
+                -1628.9090703207644
+              ],
+              "heat_W": 0.0028771390761528123,
+              "potential_J": 0.7962121694648764,
+              "penetration_m": 0.0007655951074761554,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.1768606366136021,
+              "elastic_yaw_torque_Nm": 0.0008836496083756305,
+              "friction_yaw_torque_Nm": -0.17774428622197774,
+              "owner_force_N": [
+                -518.3968574502201,
+                1676.0448304298732,
+                -1628.8064045789954
+              ],
+              "heat_W": 0.0028746082865883336,
+              "potential_J": 0.7962146038510662,
+              "penetration_m": 0.0007686535632210529,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.009000000000000001,
+          "yaw_rate": -0.6462769598507117,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.13439746939351574,
+              "elastic_yaw_torque_Nm": 0.000851462463897029,
+              "friction_yaw_torque_Nm": -0.13524893185741277,
+              "owner_force_N": [
+                -518.9239482480882,
+                1676.59743107282,
+                -1629.1343407967947
+              ],
+              "heat_W": 0.0026485702716768584,
+              "potential_J": 0.796202576581725,
+              "penetration_m": 0.0007543483286361777,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1337978838228267,
+              "elastic_yaw_torque_Nm": 0.0008610789398640817,
+              "friction_yaw_torque_Nm": -0.1346589627626908,
+              "owner_force_N": [
+                -518.8297393250189,
+                1676.1773409374434,
+                -1628.7785890149132
+              ],
+              "heat_W": 0.0026440269949780312,
+              "potential_J": 0.7962120219449927,
+              "penetration_m": 0.0007655950574729413,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.13362467693547744,
+              "elastic_yaw_torque_Nm": 0.0008638578005418884,
+              "friction_yaw_torque_Nm": -0.13448853473601932,
+              "owner_force_N": [
+                -518.8027041937661,
+                1676.042234965667,
+                -1628.6765090474198
+              ],
+              "heat_W": 0.0026427159898048604,
+              "potential_J": 0.7962144563578096,
+              "penetration_m": 0.0007686535133416916,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.01,
+          "yaw_rate": -0.7759680356429024,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.1079929105274091,
+              "elastic_yaw_torque_Nm": 0.0008412572805789958,
+              "friction_yaw_torque_Nm": -0.1088341678079881,
+              "owner_force_N": [
+                -518.5503029258491,
+                1676.5979809012417,
+                -1629.2574302955236
+              ],
+              "heat_W": 0.002702664763685093,
+              "potential_J": 0.7962024878721705,
+              "penetration_m": 0.0007543482963071238,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.10752921868693123,
+              "elastic_yaw_torque_Nm": 0.0008515322744825865,
+              "friction_yaw_torque_Nm": -0.10838075096141382,
+              "owner_force_N": [
+                -518.4522466437746,
+                1676.1778997998788,
+                -1628.9028919531636
+              ],
+              "heat_W": 0.0027000118706756544,
+              "potential_J": 0.7962119330708021,
+              "penetration_m": 0.0007655950259554236,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.10739526257273056,
+              "elastic_yaw_torque_Nm": 0.0008545014604430653,
+              "friction_yaw_torque_Nm": -0.10824976403317363,
+              "owner_force_N": [
+                -518.4241101214252,
+                1676.0427983615696,
+                -1628.8011576523043
+              ],
+              "heat_W": 0.0026992462967311798,
+              "potential_J": 0.7962143674202636,
+              "penetration_m": 0.0007686534822594195,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.011,
+          "yaw_rate": -0.8924226005627773,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.05282176674195263,
+              "elastic_yaw_torque_Nm": 0.0008325731755054349,
+              "friction_yaw_torque_Nm": -0.05365433991745806,
+              "owner_force_N": [
+                -518.8489661467084,
+                1676.5955364970387,
+                -1629.162471580522
+              ],
+              "heat_W": 0.0026651584630104593,
+              "potential_J": 0.7962023234846075,
+              "penetration_m": 0.0007543482536600085,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.05264243004993454,
+              "elastic_yaw_torque_Nm": 0.0008434155318609816,
+              "friction_yaw_torque_Nm": -0.05348584558179552,
+              "owner_force_N": [
+                -518.7425658273744,
+                1676.1755136771603,
+                -1628.81058010922
+              ],
+              "heat_W": 0.002664797015765067,
+              "potential_J": 0.7962117688900993,
+              "penetration_m": 0.0007655949814883807,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.052590608038846326,
+              "elastic_yaw_torque_Nm": 0.0008465486838621261,
+              "friction_yaw_torque_Nm": -0.053437156722708455,
+              "owner_force_N": [
+                -518.7120312341282,
+                1676.0404289082653,
+                -1628.7096058239167
+              ],
+              "heat_W": 0.002664692669353896,
+              "potential_J": 0.7962142033008923,
+              "penetration_m": 0.0007686534368366597,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.012,
+          "yaw_rate": -0.9115226325229362,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.010189363918321308,
+              "elastic_yaw_torque_Nm": 0.0008320789779549358,
+              "friction_yaw_torque_Nm": -0.011021442896276244,
+              "owner_force_N": [
+                -518.6709132754837,
+                1676.5964438472802,
+                -1629.221476535604
+              ],
+              "heat_W": 0.002672228432172367,
+              "potential_J": 0.7962020277115298,
+              "penetration_m": 0.0007543482317999017,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.010228126438988391,
+              "elastic_yaw_torque_Nm": 0.0008428887120206338,
+              "friction_yaw_torque_Nm": -0.011071015151009025,
+              "owner_force_N": [
+                -518.5582115995653,
+                1676.1764063369305,
+                -1628.871569520363
+              ],
+              "heat_W": 0.0026721969834311013,
+              "potential_J": 0.7962114735992457,
+              "penetration_m": 0.0007655949577158388,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.010239301721814788,
+              "elastic_yaw_torque_Nm": 0.000846012513843726,
+              "friction_yaw_torque_Nm": -0.011085314235658514,
+              "owner_force_N": [
+                -518.5258687042892,
+                1676.0413187055894,
+                -1628.7711614832897
+              ],
+              "heat_W": 0.0026721879110699867,
+              "potential_J": 0.7962139081400914,
+              "penetration_m": 0.000768653412056835,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.013000000000000001,
+          "yaw_rate": -0.9092017145134839,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.04883326641606103,
+              "elastic_yaw_torque_Nm": 0.0008333320101201352,
+              "friction_yaw_torque_Nm": 0.0479999344059409,
+              "owner_force_N": [
+                -518.9768073877964,
+                1676.597591838285,
+                -1629.1251827499684
+              ],
+              "heat_W": 0.002974894050477844,
+              "potential_J": 0.7962018522260079,
+              "penetration_m": 0.0007543482208143108,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.048495171500817814,
+              "elastic_yaw_torque_Nm": 0.0008439796584412615,
+              "friction_yaw_torque_Nm": 0.04765119184237655,
+              "owner_force_N": [
+                -518.8553204503795,
+                1676.1775740618773,
+                -1628.77806129383
+              ],
+              "heat_W": 0.0029733348145767635,
+              "potential_J": 0.7962112983471779,
+              "penetration_m": 0.0007655949431665887,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.048397531708561,
+              "elastic_yaw_torque_Nm": 0.000847056653284124,
+              "friction_yaw_torque_Nm": 0.047550475055276875,
+              "owner_force_N": [
+                -518.8204523937645,
+                1676.0424926051344,
+                -1628.678452559409
+              ],
+              "heat_W": 0.002972884980892003,
+              "potential_J": 0.7962137329523857,
+              "penetration_m": 0.0007686533956250536,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.014,
+          "yaw_rate": -0.810683122674884,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.07805639976027692,
+              "elastic_yaw_torque_Nm": 0.0008429379688631327,
+              "friction_yaw_torque_Nm": 0.07721346179141379,
+              "owner_force_N": [
+                -518.4733758776704,
+                1676.5983603005218,
+                -1629.28500648166
+              ],
+              "heat_W": 0.002917112461817757,
+              "potential_J": 0.796201460343333,
+              "penetration_m": 0.0007543482252356458,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.07757928456402818,
+              "elastic_yaw_torque_Nm": 0.0008528392928404721,
+              "friction_yaw_torque_Nm": 0.07672644527118772,
+              "owner_force_N": [
+                -518.3479779662566,
+                1676.1783087626955,
+                -1628.9391141367141
+              ],
+              "heat_W": 0.0029140440721430773,
+              "potential_J": 0.796210907303075,
+              "penetration_m": 0.0007655949438575653,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.07744148169564263,
+              "elastic_yaw_torque_Nm": 0.0008557006888120751,
+              "friction_yaw_torque_Nm": 0.07658578100683056,
+              "owner_force_N": [
+                -518.311990596574,
+                1676.043218020242,
+                -1628.8398538846259
+              ],
+              "heat_W": 0.0029131587961293893,
+              "potential_J": 0.7962133421498495,
+              "penetration_m": 0.0007686533943424944,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.015,
+          "yaw_rate": -0.6980803203693032,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.13589332662273093,
+              "elastic_yaw_torque_Nm": 0.0008540356089355172,
+              "friction_yaw_torque_Nm": 0.13503929101379541,
+              "owner_force_N": [
+                -519.0103991017361,
+                1676.6010940992487,
+                -1629.1145222949951
+              ],
+              "heat_W": 0.0034861814227933824,
+              "potential_J": 0.7962013702059377,
+              "penetration_m": 0.0007543482423029778,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.13514341063497484,
+              "elastic_yaw_torque_Nm": 0.0008631142095164111,
+              "friction_yaw_torque_Nm": 0.13428029642545844,
+              "owner_force_N": [
+                -518.8769694243049,
+                1676.1810226117973,
+                -1628.771189379568
+              ],
+              "heat_W": 0.003478518655684354,
+              "potential_J": 0.7962108172373463,
+              "penetration_m": 0.0007655949575910898,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.13492679553820097,
+              "elastic_yaw_torque_Nm": 0.0008657378634950312,
+              "friction_yaw_torque_Nm": 0.13406105767470594,
+              "owner_force_N": [
+                -518.8386721644013,
+                1676.0459266248909,
+                -1628.6726647336436
+              ],
+              "heat_W": 0.003476307794880766,
+              "potential_J": 0.7962132521013299,
+              "penetration_m": 0.0007686534063100986,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.016,
+          "yaw_rate": -0.504429331618662,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.15220076140811667,
+              "elastic_yaw_torque_Nm": 0.0008760286969275628,
+              "friction_yaw_torque_Nm": 0.1513247327111891,
+              "owner_force_N": [
+                -518.5502393421136,
+                1676.601480411389,
+                -1629.2582384920922
+              ],
+              "heat_W": 0.0031658979303997915,
+              "potential_J": 0.7962009651938861,
+              "penetration_m": 0.0007543482613780613,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.1513860860029033,
+              "elastic_yaw_torque_Nm": 0.000883785266339351,
+              "friction_yaw_torque_Nm": 0.15050230073656395,
+              "owner_force_N": [
+                -518.4150472673288,
+                1676.1813713240267,
+                -1628.9154535973614
+              ],
+              "heat_W": 0.0031568237394985167,
+              "potential_J": 0.7962104131111378,
+              "penetration_m": 0.0007655949730250224,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.1511507538760243,
+              "elastic_yaw_torque_Nm": 0.0008860269021879175,
+              "friction_yaw_torque_Nm": 0.1502647269738364,
+              "owner_force_N": [
+                -518.3762473428466,
+                1676.0462635998333,
+                -1628.8170831205493
+              ],
+              "heat_W": 0.003154205587027273,
+              "potential_J": 0.7962128482409899,
+              "penetration_m": 0.000768653419815324,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.017,
+          "yaw_rate": -0.3169525145553385,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.1838368009675005,
+              "elastic_yaw_torque_Nm": 0.0008965920514046265,
+              "friction_yaw_torque_Nm": 0.18294020891609586,
+              "owner_force_N": [
+                -518.8617693207314,
+                1676.6031878411843,
+                -1629.1597919368219
+              ],
+              "heat_W": 0.0033792351332247467,
+              "potential_J": 0.7962010226968406,
+              "penetration_m": 0.0007543482836973325,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.18288847670778352,
+              "elastic_yaw_torque_Nm": 0.0009030871380902347,
+              "friction_yaw_torque_Nm": 0.1819853895696933,
+              "owner_force_N": [
+                -518.7226518153831,
+                1676.1830544128647,
+                -1628.8182717375757
+              ],
+              "heat_W": 0.0033667488839357676,
+              "potential_J": 0.7962104702657581,
+              "penetration_m": 0.0007655949947119427,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.1826145254416701,
+              "elastic_yaw_torque_Nm": 0.0009049642023538002,
+              "friction_yaw_torque_Nm": 0.18170956123931628,
+              "owner_force_N": [
+                -518.6827231853032,
+                1676.047940221628,
+                -1628.7202658823815
+              ],
+              "heat_W": 0.003363146256621955,
+              "potential_J": 0.7962129052898411,
+              "penetration_m": 0.0007686534411631973,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.018000000000000002,
+          "yaw_rate": -0.07460000473341899,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.17865816272284107,
+              "elastic_yaw_torque_Nm": 0.0009269159552862103,
+              "friction_yaw_torque_Nm": 0.17773124676755486,
+              "owner_force_N": [
+                -518.417660145326,
+                1676.6028525351915,
+                -1629.298037302651
+              ],
+              "heat_W": 0.0025660024088961287,
+              "potential_J": 0.7962007425025925,
+              "penetration_m": 0.0007543482919682943,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.17774628025140107,
+              "elastic_yaw_torque_Nm": 0.0009318115555298405,
+              "friction_yaw_torque_Nm": 0.17681446869587122,
+              "owner_force_N": [
+                -518.2797002308334,
+                1676.182706483488,
+                -1628.956139539984
+              ],
+              "heat_W": 0.002554564364364531,
+              "potential_J": 0.7962101906277335,
+              "penetration_m": 0.0007655950015760737,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.17748285532335117,
+              "elastic_yaw_torque_Nm": 0.0009332263815372578,
+              "friction_yaw_torque_Nm": 0.17654962894181392,
+              "owner_force_N": [
+                -518.2401073754367,
+                1676.0475871178432,
+                -1628.8580236802886
+              ],
+              "heat_W": 0.0025512641172669597,
+              "potential_J": 0.7962126258262043,
+              "penetration_m": 0.0007686534472814658,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.019,
+          "yaw_rate": 0.13125012624958865,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.19131035941817853,
+              "elastic_yaw_torque_Nm": -0.003046975050747662,
+              "friction_yaw_torque_Nm": 0.1943573344689262,
+              "owner_force_N": [
+                -518.9942536581199,
+                1676.6021195426854,
+                -1629.115691600782
+              ],
+              "heat_W": 0.003074206077069304,
+              "potential_J": 0.7962009392586371,
+              "penetration_m": 0.0007543482881691569,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.19033480924134424,
+              "elastic_yaw_torque_Nm": -0.003043432960300618,
+              "friction_yaw_torque_Nm": 0.19337824220164487,
+              "owner_force_N": [
+                -518.8543303171925,
+                1676.1819629231454,
+                -1628.77444170139
+              ],
+              "heat_W": 0.003061021272360982,
+              "potential_J": 0.7962103867043572,
+              "penetration_m": 0.0007655950007489361,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.1900529872777113,
+              "elastic_yaw_torque_Nm": -0.0030424093023851658,
+              "friction_yaw_torque_Nm": 0.19309539658009647,
+              "owner_force_N": [
+                -518.8141700890433,
+                1676.0468411918278,
+                -1628.6765150243114
+              ],
+              "heat_W": 0.0030572170445211703,
+              "potential_J": 0.7962128216993097,
+              "penetration_m": 0.0007686534480242414,
+              "active_samples": 152
+            }
+          ]
+        },
+        {
+          "time_s": 0.02,
+          "yaw_rate": 0.36037370380981437,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.1534617652995486,
+              "elastic_yaw_torque_Nm": -0.00301491260906549,
+              "friction_yaw_torque_Nm": 0.1564766779086141,
+              "owner_force_N": [
+                -518.2791308272797,
+                1676.600562728372,
+                -1629.3413414885817
+              ],
+              "heat_W": 0.0025970096117359674,
+              "potential_J": 0.796200791018408,
+              "penetration_m": 0.0007543482671082957,
+              "active_samples": 38
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.1526714391002008,
+              "elastic_yaw_torque_Nm": -0.0030128656439124364,
+              "friction_yaw_torque_Nm": 0.15568430474411324,
+              "owner_force_N": [
+                -518.1447172648229,
+                1676.1804339519392,
+                -1628.9983267994019
+              ],
+              "heat_W": 0.0025886217963789287,
+              "potential_J": 0.7962102386698556,
+              "penetration_m": 0.0007655949806134961,
+              "active_samples": 76
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.1524431349597564,
+              "elastic_yaw_torque_Nm": -0.003012274065059611,
+              "friction_yaw_torque_Nm": 0.155455409024816,
+              "owner_force_N": [
+                -518.1061441241932,
+                1676.0453187577248,
+                -1628.899892126773
+              ],
+              "heat_W": 0.002586201602117176,
+              "potential_J": 0.796212673736191,
+              "penetration_m": 0.0007686534283810793,
+              "active_samples": 152
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cells": 28,
+      "comparisons": [
+        {
+          "orders": [
+            8,
+            16
+          ],
+          "errors": {
+            "yaw_torque_Nm": 0.0003261851903227364,
+            "elastic_yaw_torque_Nm": 1.976375981298066e-06,
+            "friction_yaw_torque_Nm": 0.00032555287608812544,
+            "heat_W": 0.00023805838382529032,
+            "potential_J": 2.757858267199431e-06
+          }
+        },
+        {
+          "orders": [
+            16,
+            32
+          ],
+          "errors": {
+            "yaw_torque_Nm": 0.00012129629544599396,
+            "elastic_yaw_torque_Nm": 1.1318792656114102e-06,
+            "friction_yaw_torque_Nm": 0.00012129629544599396,
+            "heat_W": 0.00012129629545043485,
+            "potential_J": 3.371459709189395e-07
+          }
+        }
+      ],
+      "observations": [
+        {
+          "time_s": 0.0,
+          "yaw_rate": 1.0,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -5.653468201382282,
+              "elastic_yaw_torque_Nm": -0.0030000000000242073,
+              "friction_yaw_torque_Nm": -5.650468201382258,
+              "owner_force_N": [
+                -55.121540546383045,
+                1674.8019713641856,
+                -1776.4532650172157
+              ],
+              "heat_W": 5.653468201382259,
+              "potential_J": 0.7579823225134378,
+              "penetration_m": 0.0006545445676336462,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -5.653230142998463,
+              "elastic_yaw_torque_Nm": -0.003000000000026251,
+              "friction_yaw_torque_Nm": -5.650230142998437,
+              "owner_force_N": [
+                -55.10323822888871,
+                1674.970451674417,
+                -1776.3980957743017
+              ],
+              "heat_W": 5.653230142998433,
+              "potential_J": 0.7579795653362614,
+              "penetration_m": 0.0006572764655968246,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -5.653351439293909,
+              "elastic_yaw_torque_Nm": -0.003000000000026313,
+              "friction_yaw_torque_Nm": -5.650351439293883,
+              "owner_force_N": [
+                -55.10770071733296,
+                1674.9403701558422,
+                -1776.4201220218233
+              ],
+              "heat_W": 5.653351439293884,
+              "potential_J": 0.7579799021867609,
+              "penetration_m": 0.0006580013973497569,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.001,
+          "yaw_rate": 0.9557827779235577,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.037348082496661876,
+              "elastic_yaw_torque_Nm": -0.0030045875840108032,
+              "friction_yaw_torque_Nm": -0.034343494912651075,
+              "owner_force_N": [
+                -519.0875393698246,
+                1674.8037918976308,
+                -1628.7596195351507
+              ],
+              "heat_W": 0.0030009624839452795,
+              "potential_J": 0.7579823457154852,
+              "penetration_m": 0.0006545445678234145,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.03722736556197855,
+              "elastic_yaw_torque_Nm": -0.003004600867582096,
+              "friction_yaw_torque_Nm": -0.03422276469439646,
+              "owner_force_N": [
+                -519.0740518053575,
+                1674.9722719776814,
+                -1628.702921863775
+              ],
+              "heat_W": 0.0030019272379045686,
+              "potential_J": 0.7579795885595154,
+              "penetration_m": 0.0006572764657839804,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.037225723819991216,
+              "elastic_yaw_torque_Nm": -0.0030046505991328173,
+              "friction_yaw_torque_Nm": -0.0342210732208584,
+              "owner_force_N": [
+                -519.080797347342,
+                1674.9421907475967,
+                -1628.724220728528
+              ],
+              "heat_W": 0.003001760937543145,
+              "potential_J": 0.757979925406525,
+              "penetration_m": 0.0006580013975355388,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.002,
+          "yaw_rate": 0.8504745722685266,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.11845993362319342,
+              "elastic_yaw_torque_Nm": -0.003021544638071136,
+              "friction_yaw_torque_Nm": -0.11543838898512228,
+              "owner_force_N": [
+                -518.090207819358,
+                1674.804934818986,
+                -1629.07471444058
+              ],
+              "heat_W": 0.004519561217947414,
+              "potential_J": 0.7579824676903049,
+              "penetration_m": 0.0006545445674154677,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.11817658383517186,
+              "elastic_yaw_torque_Nm": -0.003021577713018205,
+              "friction_yaw_torque_Nm": -0.11515500612215365,
+              "owner_force_N": [
+                -518.0811949815771,
+                1674.9734064526283,
+                -1629.0166087282869
+              ],
+              "heat_W": 0.004517077863002967,
+              "potential_J": 0.7579797105106844,
+              "penetration_m": 0.0006572764653678775,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.11821559126662955,
+              "elastic_yaw_torque_Nm": -0.003021749065120032,
+              "friction_yaw_torque_Nm": -0.11519384220150951,
+              "owner_force_N": [
+                -518.0867819143782,
+                1674.9433320599703,
+                -1629.038262401554
+              ],
+              "heat_W": 0.0045169333078358045,
+              "potential_J": 0.7579800473744508,
+              "penetration_m": 0.0006580013971151444,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.003,
+          "yaw_rate": 0.7007236967087955,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.1625824730923732,
+              "elastic_yaw_torque_Nm": -0.0030522272189745384,
+              "friction_yaw_torque_Nm": -0.15953024587339865,
+              "owner_force_N": [
+                -517.9890121313076,
+                1674.806230481194,
+                -1629.1052254579947
+              ],
+              "heat_W": 0.005883320804266445,
+              "potential_J": 0.7579826124345469,
+              "penetration_m": 0.0006545445667806673,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.16241939622935334,
+              "elastic_yaw_torque_Nm": -0.0030521471920527494,
+              "friction_yaw_torque_Nm": -0.1593672490373006,
+              "owner_force_N": [
+                -517.9769847106581,
+                1674.9746822626573,
+                -1629.0481088695344
+              ],
+              "heat_W": 0.005886393117105266,
+              "potential_J": 0.7579798551903737,
+              "penetration_m": 0.0006572764648017249,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.16252131543028414,
+              "elastic_yaw_torque_Nm": -0.0030524515342724946,
+              "friction_yaw_torque_Nm": -0.15946886389601164,
+              "owner_force_N": [
+                -517.9805833402669,
+                1674.9446117722857,
+                -1629.0703675531468
+              ],
+              "heat_W": 0.005890642954560786,
+              "potential_J": 0.7579801920873857,
+              "penetration_m": 0.0006580013965853107,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.004,
+          "yaw_rate": 0.49947965258277993,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.16156968354955173,
+              "elastic_yaw_torque_Nm": -0.003108074926540756,
+              "friction_yaw_torque_Nm": -0.15846160862301098,
+              "owner_force_N": [
+                -518.942556325431,
+                1674.8056637030447,
+                -1628.8002298361205
+              ],
+              "heat_W": 0.004521634718003299,
+              "potential_J": 0.7579827020001706,
+              "penetration_m": 0.0006545445671902253,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.16144065496513008,
+              "elastic_yaw_torque_Nm": -0.003107712760033815,
+              "friction_yaw_torque_Nm": -0.15833294220509625,
+              "owner_force_N": [
+                -518.9293356491758,
+                1674.9740983760712,
+                -1628.7435506997497
+              ],
+              "heat_W": 0.004520877488457488,
+              "potential_J": 0.7579799445959249,
+              "penetration_m": 0.0006572764654374029,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.16152707514082743,
+              "elastic_yaw_torque_Nm": -0.0031081638616451066,
+              "friction_yaw_torque_Nm": -0.1584189112791823,
+              "owner_force_N": [
+                -518.9334132773574,
+                1674.9440353282966,
+                -1628.7656212858626
+              ],
+              "heat_W": 0.004523465342238324,
+              "potential_J": 0.7579802815486995,
+              "penetration_m": 0.0006580013973403699,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.005,
+          "yaw_rate": 0.2625184747789945,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.18890312372932716,
+              "elastic_yaw_torque_Nm": -0.0031864651961724,
+              "friction_yaw_torque_Nm": -0.18571665853315475,
+              "owner_force_N": [
+                -518.6822198644566,
+                1674.807323806738,
+                -1628.8792967559168
+              ],
+              "heat_W": 0.004779758910673159,
+              "potential_J": 0.7579829489099066,
+              "penetration_m": 0.0006545445671124008,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.18857693853900442,
+              "elastic_yaw_torque_Nm": -0.0031858328819378027,
+              "friction_yaw_torque_Nm": -0.18539110565706662,
+              "owner_force_N": [
+                -518.6751227526049,
+                1674.9757342890634,
+                -1628.8207672800352
+              ],
+              "heat_W": 0.004772997912625455,
+              "potential_J": 0.7579801912989437,
+              "penetration_m": 0.0006572764657278524,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.18864337836110717,
+              "elastic_yaw_torque_Nm": -0.003186469956401501,
+              "friction_yaw_torque_Nm": -0.18545690840470566,
+              "owner_force_N": [
+                -518.6797582838576,
+                1674.945684194111,
+                -1628.8425994904653
+              ],
+              "heat_W": 0.004773446475231814,
+              "potential_J": 0.7579805283378133,
+              "penetration_m": 0.0006580013978251199,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.006,
+          "yaw_rate": 0.023491635306633146,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.21832493233200087,
+              "elastic_yaw_torque_Nm": -0.0032178207560626566,
+              "friction_yaw_torque_Nm": -0.2151071115759382,
+              "owner_force_N": [
+                -517.9759417077315,
+                1674.8076242372322,
+                -1629.1024180288155
+              ],
+              "heat_W": 0.005603065599418858,
+              "potential_J": 0.7579832193449747,
+              "penetration_m": 0.00065454455997085,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.21815943539929822,
+              "elastic_yaw_torque_Nm": -0.003216952822548997,
+              "friction_yaw_torque_Nm": -0.21494248257674922,
+              "owner_force_N": [
+                -517.9640418239528,
+                1674.9760173250181,
+                -1629.0454766636806
+              ],
+              "heat_W": 0.0055983413545621355,
+              "potential_J": 0.7579804616432995,
+              "penetration_m": 0.0006572764588492479,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.21825037958521223,
+              "elastic_yaw_torque_Nm": -0.0032177612960073926,
+              "friction_yaw_torque_Nm": -0.21503261828920484,
+              "owner_force_N": [
+                -517.9679214711884,
+                1674.9459735196895,
+                -1629.0674951309522
+              ],
+              "heat_W": 0.0056015259411409295,
+              "potential_J": 0.757980798742512,
+              "penetration_m": 0.000658001391085273,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.007,
+          "yaw_rate": -0.20769039111906273,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.18538959362855023,
+              "elastic_yaw_torque_Nm": 0.0006869080574065935,
+              "friction_yaw_torque_Nm": -0.18607650168595682,
+              "owner_force_N": [
+                -518.6466880764209,
+                1674.8062184262599,
+                -1628.890936911797
+              ],
+              "heat_W": 0.0035345816324654526,
+              "potential_J": 0.7579831708042375,
+              "penetration_m": 0.0006545445394769474,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.18525927878610107,
+              "elastic_yaw_torque_Nm": 0.0006880996041728814,
+              "friction_yaw_torque_Nm": -0.18594737839027395,
+              "owner_force_N": [
+                -518.6338356052894,
+                1674.9746114795198,
+                -1628.8343237831873
+              ],
+              "heat_W": 0.0035367049610118364,
+              "potential_J": 0.7579804130423979,
+              "penetration_m": 0.000657276438366623,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.18535179603576793,
+              "elastic_yaw_torque_Nm": 0.0006871686610099028,
+              "friction_yaw_torque_Nm": -0.18603896469677783,
+              "owner_force_N": [
+                -518.6376500356122,
+                1674.9445658972588,
+                -1628.856348646941
+              ],
+              "heat_W": 0.00353969882053638,
+              "potential_J": 0.7579807501617227,
+              "penetration_m": 0.0006580013706089616,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.008,
+          "yaw_rate": -0.43331657928919354,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.15203650140731956,
+              "elastic_yaw_torque_Nm": 0.0006378611419845764,
+              "friction_yaw_torque_Nm": -0.15267436254930414,
+              "owner_force_N": [
+                -519.0851980937217,
+                1674.8042105194174,
+                -1628.7514190701725
+              ],
+              "heat_W": 0.002471526085589918,
+              "potential_J": 0.7579830731264757,
+              "penetration_m": 0.0006545445066371157,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.15177473991599008,
+              "elastic_yaw_torque_Nm": 0.0006393536404490337,
+              "friction_yaw_torque_Nm": -0.15241409355643912,
+              "owner_force_N": [
+                -519.0759204435651,
+                1674.972603309329,
+                -1628.69370832673
+              ],
+              "heat_W": 0.002471887323270269,
+              "potential_J": 0.7579803152682085,
+              "penetration_m": 0.0006572764052866303,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.15179261529154725,
+              "elastic_yaw_torque_Nm": 0.000638319675245626,
+              "friction_yaw_torque_Nm": -0.15243093496679289,
+              "owner_force_N": [
+                -519.0820308538864,
+                1674.94255546848,
+                -1628.7149925371073
+              ],
+              "heat_W": 0.0024714405661977875,
+              "potential_J": 0.7579806524141794,
+              "penetration_m": 0.0006580013374031068,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.009000000000000001,
+          "yaw_rate": -0.6240236689894585,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.14841841006684647,
+              "elastic_yaw_torque_Nm": 0.0006110823069243802,
+              "friction_yaw_torque_Nm": -0.14902949237377086,
+              "owner_force_N": [
+                -518.3073230731691,
+                1674.8033013008887,
+                -1628.9982964507808
+              ],
+              "heat_W": 0.002835668729359761,
+              "potential_J": 0.7579829270607961,
+              "penetration_m": 0.0006545444668154539,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1481730530538885,
+              "elastic_yaw_torque_Nm": 0.0006127372476429512,
+              "friction_yaw_torque_Nm": -0.14878579030153147,
+              "owner_force_N": [
+                -518.2976766812645,
+                1674.9717013517775,
+                -1628.9406900299841
+              ],
+              "heat_W": 0.002836710128518022,
+              "potential_J": 0.7579801692517381,
+              "penetration_m": 0.0006572763647171129,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.14818474986558766,
+              "elastic_yaw_torque_Nm": 0.0006116239269538235,
+              "friction_yaw_torque_Nm": -0.1487963737925415,
+              "owner_force_N": [
+                -518.3039560699709,
+                1674.9416530770566,
+                -1628.9619265062909
+              ],
+              "heat_W": 0.0028362517726751918,
+              "potential_J": 0.7579805063858814,
+              "penetration_m": 0.0006580012964400627,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.01,
+          "yaw_rate": -0.762531674022919,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.11028338524013097,
+              "elastic_yaw_torque_Nm": 0.000598985042207591,
+              "friction_yaw_torque_Nm": -0.11088237028233856,
+              "owner_force_N": [
+                -518.3123040828918,
+                1674.8027747036072,
+                -1629.0004222640869
+              ],
+              "heat_W": 0.0025537662909436813,
+              "potential_J": 0.7579824051517462,
+              "penetration_m": 0.0006545444248438625,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.11028053623666609,
+              "elastic_yaw_torque_Nm": 0.0006007913101388055,
+              "friction_yaw_torque_Nm": -0.1108813275468049,
+              "owner_force_N": [
+                -518.2952133904977,
+                1674.971203253785,
+                -1628.9450757254117
+              ],
+              "heat_W": 0.002554875357996935,
+              "potential_J": 0.7579796475376651,
+              "penetration_m": 0.0006572763212959374,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.11031748732628256,
+              "elastic_yaw_torque_Nm": 0.0005996594308731941,
+              "friction_yaw_torque_Nm": -0.11091714675715576,
+              "owner_force_N": [
+                -518.3007727075252,
+                1674.9411427828686,
+                -1628.9666059235901
+              ],
+              "heat_W": 0.0025551538109372302,
+              "potential_J": 0.757979984583123,
+              "penetration_m": 0.0006580012522550255,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.011,
+          "yaw_rate": -0.8581910591996919,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.039414374732506544,
+              "elastic_yaw_torque_Nm": 0.0005937160357190646,
+              "friction_yaw_torque_Nm": -0.04000809076822561,
+              "owner_force_N": [
+                -519.1208853285752,
+                1674.8010481280621,
+                -1628.7462519863736
+              ],
+              "heat_W": 0.0029104607237517904,
+              "potential_J": 0.7579818114982921,
+              "penetration_m": 0.0006545443868872089,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.03942558805590118,
+              "elastic_yaw_torque_Nm": 0.0005956789739432265,
+              "friction_yaw_torque_Nm": -0.040021267029844404,
+              "owner_force_N": [
+                -519.1031154519486,
+                1674.969501626377,
+                -1628.691025331387
+              ],
+              "heat_W": 0.002911064664762972,
+              "potential_J": 0.7579790540421948,
+              "penetration_m": 0.00065727628137,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.039393211071787976,
+              "elastic_yaw_torque_Nm": 0.0005945798732730173,
+              "friction_yaw_torque_Nm": -0.03998779094506099,
+              "owner_force_N": [
+                -519.1108115847983,
+                1674.9394274933122,
+                -1628.7119497041654
+              ],
+              "heat_W": 0.0029113280455311088,
+              "potential_J": 0.7579793910014725,
+              "penetration_m": 0.0006580012112907916,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.012,
+          "yaw_rate": -0.9025857703054841,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.0030179213756583332,
+              "elastic_yaw_torque_Nm": 0.0005955097036157916,
+              "friction_yaw_torque_Nm": -0.003613431079274125,
+              "owner_force_N": [
+                -518.7937666499064,
+                1674.801436491561,
+                -1628.851164179278
+              ],
+              "heat_W": 0.0036315661250890543,
+              "potential_J": 0.7579813293117547,
+              "penetration_m": 0.0006545443606649826,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.0030823199898855303,
+              "elastic_yaw_torque_Nm": 0.0005974860795970897,
+              "friction_yaw_torque_Nm": -0.00367980606948262,
+              "owner_force_N": [
+                -518.7741584190811,
+                1674.969904168964,
+                -1628.7964360471963
+              ],
+              "heat_W": 0.003637843995997276,
+              "potential_J": 0.7579785720216083,
+              "penetration_m": 0.0006572762529061559,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.0030018127238332993,
+              "elastic_yaw_torque_Nm": 0.0005964388171192572,
+              "friction_yaw_torque_Nm": -0.0035982515409525564,
+              "owner_force_N": [
+                -518.7833478728779,
+                1674.939824339439,
+                -1628.8169448018723
+              ],
+              "heat_W": 0.0036396089993313866,
+              "potential_J": 0.7579789089055315,
+              "penetration_m": 0.0006580011816445278,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.013000000000000001,
+          "yaw_rate": -0.877886592666462,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.023494040447635183,
+              "elastic_yaw_torque_Nm": 0.0006110370479822094,
+              "friction_yaw_torque_Nm": 0.022883003399652973,
+              "owner_force_N": [
+                -518.1729995562789,
+                1674.802350303678,
+                -1629.0495848943692
+              ],
+              "heat_W": 0.003984339431821243,
+              "potential_J": 0.7579807484217411,
+              "penetration_m": 0.0006545443508932278,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.023416781449527125,
+              "elastic_yaw_torque_Nm": 0.0006129116993747411,
+              "friction_yaw_torque_Nm": 0.022803869750152382,
+              "owner_force_N": [
+                -518.1528601701323,
+                1674.970834172046,
+                -1628.9949148892554
+              ],
+              "heat_W": 0.003984245494835902,
+              "potential_J": 0.757977991349209,
+              "penetration_m": 0.0006572762408713706,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.023478639388674758,
+              "elastic_yaw_torque_Nm": 0.0006119604532019833,
+              "friction_yaw_torque_Nm": 0.022866678935472774,
+              "owner_force_N": [
+                -518.1615350600293,
+                1674.9407463248904,
+                -1629.0156642022057
+              ],
+              "heat_W": 0.003985380438040488,
+              "potential_J": 0.7579783281303625,
+              "penetration_m": 0.0006580011684154108,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.014,
+          "yaw_rate": -0.7972024567642565,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.08759990773925266,
+              "elastic_yaw_torque_Nm": 0.0006485570345382444,
+              "friction_yaw_torque_Nm": 0.08695135070471442,
+              "owner_force_N": [
+                -518.7758895350071,
+                1674.8038194132323,
+                -1628.8580355450008
+              ],
+              "heat_W": 0.005980796590157483,
+              "potential_J": 0.75798030009913,
+              "penetration_m": 0.0006545443579346701,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.08742764485210278,
+              "elastic_yaw_torque_Nm": 0.0006503231491207045,
+              "friction_yaw_torque_Nm": 0.08677732170298207,
+              "owner_force_N": [
+                -518.7528260560421,
+                1674.9723091547914,
+                -1628.8042198400008
+              ],
+              "heat_W": 0.005975692509242233,
+              "potential_J": 0.7579775431342116,
+              "penetration_m": 0.0006572762459673745,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.08750101197062904,
+              "elastic_yaw_torque_Nm": 0.0006495339454818151,
+              "friction_yaw_torque_Nm": 0.08685147802514723,
+              "owner_force_N": [
+                -518.7618692543891,
+                1674.9422174191757,
+                -1628.8249005480736
+              ],
+              "heat_W": 0.005977440940194421,
+              "potential_J": 0.7579778798562767,
+              "penetration_m": 0.0006580011724840547,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.015,
+          "yaw_rate": -0.6772618587191632,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.13584869780538983,
+              "elastic_yaw_torque_Nm": 0.0007033540739089157,
+              "friction_yaw_torque_Nm": 0.1351453437314809,
+              "owner_force_N": [
+                -519.0749696029993,
+                1674.8054261862255,
+                -1628.7632026255917
+              ],
+              "heat_W": 0.008079162452091853,
+              "potential_J": 0.75798015442607,
+              "penetration_m": 0.0006545443782940269,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.13568038456641815,
+              "elastic_yaw_torque_Nm": 0.0007049277841563915,
+              "friction_yaw_torque_Nm": 0.13497545678226175,
+              "owner_force_N": [
+                -519.0517786624811,
+                1674.973908668363,
+                -1628.709409110312
+              ],
+              "heat_W": 0.00807622791106844,
+              "potential_J": 0.7579773975077299,
+              "penetration_m": 0.0006572762650202254,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.13577993870069843,
+              "elastic_yaw_torque_Nm": 0.0007043194001023641,
+              "friction_yaw_torque_Nm": 0.13507561930059606,
+              "owner_force_N": [
+                -519.0616490793176,
+                1674.9438184346257,
+                -1628.729836600331
+              ],
+              "heat_W": 0.008080534687359286,
+              "potential_J": 0.7579777342139672,
+              "penetration_m": 0.0006580011908462935,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.016,
+          "yaw_rate": -0.5111628800287609,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.14031994345245152,
+              "elastic_yaw_torque_Nm": 0.0007854698292898835,
+              "friction_yaw_torque_Nm": 0.13953447362316165,
+              "owner_force_N": [
+                -518.306100136457,
+                1674.80630199254,
+                -1629.00677527302
+              ],
+              "heat_W": 0.006641320636906913,
+              "potential_J": 0.7579801258096696,
+              "penetration_m": 0.0006545444055619347,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.14015998150080994,
+              "elastic_yaw_torque_Nm": 0.0007866973446325623,
+              "friction_yaw_torque_Nm": 0.13937328415617736,
+              "owner_force_N": [
+                -518.2830545503213,
+                1674.9747824199678,
+                -1628.9529274311153
+              ],
+              "heat_W": 0.006639019740563676,
+              "potential_J": 0.757977368907223,
+              "penetration_m": 0.0006572762918957515,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.14025700194869783,
+              "elastic_yaw_torque_Nm": 0.0007862786012935079,
+              "friction_yaw_torque_Nm": 0.13947072334740432,
+              "owner_force_N": [
+                -518.2928694075924,
+                1674.9446928205775,
+                -1628.9733806985255
+              ],
+              "heat_W": 0.006642876700042344,
+              "potential_J": 0.7579777056025216,
+              "penetration_m": 0.0006580012175134804,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.017,
+          "yaw_rate": -0.3071528181953827,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.16061263886833044,
+              "elastic_yaw_torque_Nm": 0.000894995880337066,
+              "friction_yaw_torque_Nm": 0.15971764298799337,
+              "owner_force_N": [
+                -518.3193084033492,
+                1674.8074151061978,
+                -1629.0001252166935
+              ],
+              "heat_W": 0.00633718348029242,
+              "potential_J": 0.7579803660954931,
+              "penetration_m": 0.000654544431905899,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.16040857610390102,
+              "elastic_yaw_torque_Nm": 0.0008958597291194794,
+              "friction_yaw_torque_Nm": 0.15951271637478154,
+              "owner_force_N": [
+                -518.2949491286863,
+                1674.975884130546,
+                -1628.9467551309056
+              ],
+              "heat_W": 0.0063293321025533165,
+              "potential_J": 0.7579776090539343,
+              "penetration_m": 0.0006572763188994334,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.16049276133406684,
+              "elastic_yaw_torque_Nm": 0.0008956659547719207,
+              "friction_yaw_torque_Nm": 0.15959709537929492,
+              "owner_force_N": [
+                -518.30436952868,
+                1674.9458018147664,
+                -1628.9672935055617
+              ],
+              "heat_W": 0.006331765114914312,
+              "potential_J": 0.7579779458058079,
+              "penetration_m": 0.0006580012448642659,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.018000000000000002,
+          "yaw_rate": -0.09541903250565575,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.19190093630875737,
+              "elastic_yaw_torque_Nm": 0.000992812001415675,
+              "friction_yaw_torque_Nm": 0.1909081243073417,
+              "owner_force_N": [
+                -518.9938179915752,
+                1674.8075947501936,
+                -1628.7841315019396
+              ],
+              "heat_W": 0.007301093683866793,
+              "potential_J": 0.7579807852925304,
+              "penetration_m": 0.0006545444482631815,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.19170907305787244,
+              "elastic_yaw_torque_Nm": 0.0009933658335768735,
+              "friction_yaw_torque_Nm": 0.19071570722429557,
+              "owner_force_N": [
+                -518.9698500276733,
+                1674.9760438258631,
+                -1628.7307175118854
+              ],
+              "heat_W": 0.007293093994576961,
+              "potential_J": 0.7579780281160415,
+              "penetration_m": 0.0006572763368291464,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.1918020750138303,
+              "elastic_yaw_torque_Nm": 0.0009933868014635073,
+              "friction_yaw_torque_Nm": 0.19080868821236677,
+              "owner_force_N": [
+                -518.9795177724188,
+                1674.9459718184478,
+                -1628.75111558857
+              ],
+              "heat_W": 0.007296546110702766,
+              "potential_J": 0.7579783649431684,
+              "penetration_m": 0.0006580012636233769,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.019,
+          "yaw_rate": 0.11215229064126453,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.17210001016057325,
+              "elastic_yaw_torque_Nm": -0.0029264082079397753,
+              "friction_yaw_torque_Nm": 0.17502641836851301,
+              "owner_force_N": [
+                -518.5904542407445,
+                1674.8070865094235,
+                -1628.912878467288
+              ],
+              "heat_W": 0.004963150506639424,
+              "potential_J": 0.7579810195971282,
+              "penetration_m": 0.000654544447558016,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.17194789614825395,
+              "elastic_yaw_torque_Nm": -0.0029262143138673383,
+              "friction_yaw_torque_Nm": 0.17487411046212128,
+              "owner_force_N": [
+                -518.5676199779955,
+                1674.9755308259753,
+                -1628.8591349696821
+              ],
+              "heat_W": 0.004960745669731796,
+              "potential_J": 0.7579782623705981,
+              "penetration_m": 0.0006572763383067457,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.17204066635719575,
+              "elastic_yaw_torque_Nm": -0.002926029939084183,
+              "friction_yaw_torque_Nm": 0.17496669629627995,
+              "owner_force_N": [
+                -518.5772858771434,
+                1674.9454588797666,
+                -1628.8795132968312
+              ],
+              "heat_W": 0.00496404797434704,
+              "potential_J": 0.7579785992219048,
+              "penetration_m": 0.0006580012662533413,
+              "active_samples": 331
+            }
+          ]
+        },
+        {
+          "time_s": 0.02,
+          "yaw_rate": 0.31688452457967275,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.14047587659862482,
+              "elastic_yaw_torque_Nm": -0.002856014375302025,
+              "friction_yaw_torque_Nm": 0.14333189097392685,
+              "owner_force_N": [
+                -518.0425065744956,
+                1674.8051544182924,
+                -1629.0868153113752
+              ],
+              "heat_W": 0.0030473730663724986,
+              "potential_J": 0.7579812806075982,
+              "penetration_m": 0.000654544429266975,
+              "active_samples": 82
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.14031727198588229,
+              "elastic_yaw_torque_Nm": -0.0028561782439428776,
+              "friction_yaw_torque_Nm": 0.14317345022982517,
+              "owner_force_N": [
+                -518.0195429582859,
+                1674.9735991459042,
+                -1629.0331752433297
+              ],
+              "heat_W": 0.0030438520714372004,
+              "potential_J": 0.7579785232539678,
+              "penetration_m": 0.0006572763224127571,
+              "active_samples": 166
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.14037669149137003,
+              "elastic_yaw_torque_Nm": -0.002855857884977972,
+              "friction_yaw_torque_Nm": 0.143232549376348,
+              "owner_force_N": [
+                -518.0281903809557,
+                1674.9435278980516,
+                -1629.0538405610287
+              ],
+              "heat_W": 0.003044844722138571,
+              "potential_J": 0.7579788601568767,
+              "penetration_m": 0.000658001251625667,
+              "active_samples": 331
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cells": 52,
+      "comparisons": [
+        {
+          "orders": [
+            8,
+            16
+          ],
+          "errors": {
+            "yaw_torque_Nm": 0.0005592175257698173,
+            "elastic_yaw_torque_Nm": 7.837515955205548e-06,
+            "friction_yaw_torque_Nm": 0.0005592175257715937,
+            "heat_W": 0.0005592175257724818,
+            "potential_J": 6.133737940894335e-07
+          }
+        },
+        {
+          "orders": [
+            16,
+            32
+          ],
+          "errors": {
+            "yaw_torque_Nm": 9.57137994790358e-05,
+            "elastic_yaw_torque_Nm": 1.3185930123277637e-06,
+            "friction_yaw_torque_Nm": 9.571379947992398e-05,
+            "heat_W": 9.571379948436487e-05,
+            "potential_J": 6.645138228567049e-08
+          }
+        }
+      ],
+      "observations": [
+        {
+          "time_s": 0.0,
+          "yaw_rate": 1.0,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -5.663742354014351,
+              "elastic_yaw_torque_Nm": -0.003000000000132033,
+              "friction_yaw_torque_Nm": -5.660742354014219,
+              "owner_force_N": [
+                -55.153116912820295,
+                1674.73299239452,
+                -1776.286297112396
+              ],
+              "heat_W": 5.663742354014218,
+              "potential_J": 0.7541948964367138,
+              "penetration_m": 0.0006298987971069098,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -5.664301571540121,
+              "elastic_yaw_torque_Nm": -0.003000000000131027,
+              "friction_yaw_torque_Nm": -5.66130157153999,
+              "owner_force_N": [
+                -55.16097154955235,
+                1674.7401338886746,
+                -1776.3719657031259
+              ],
+              "heat_W": 5.6643015715399905,
+              "potential_J": 0.7541955081164398,
+              "penetration_m": 0.0006305781741923317,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -5.664205857740642,
+              "elastic_yaw_torque_Nm": -0.0030000000001313165,
+              "friction_yaw_torque_Nm": -5.66120585774051,
+              "owner_force_N": [
+                -55.1571384123115,
+                1674.7659105136122,
+                -1776.3544887331254
+              ],
+              "heat_W": 5.664205857740506,
+              "potential_J": 0.7541954419930834,
+              "penetration_m": 0.0006307576587646232,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.001,
+          "yaw_rate": 0.9604811922800994,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.0595429138152582,
+              "elastic_yaw_torque_Nm": -0.003006595726684915,
+              "friction_yaw_torque_Nm": -0.05653631808857328,
+              "owner_force_N": [
+                -518.372813744812,
+                1674.7350286662247,
+                -1628.8299611046045
+              ],
+              "heat_W": 0.0038726132696833785,
+              "potential_J": 0.7541949362149909,
+              "penetration_m": 0.0006298987972650056,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.06002384517822901,
+              "elastic_yaw_torque_Nm": -0.003007414890720355,
+              "friction_yaw_torque_Nm": -0.05701643028750865,
+              "owner_force_N": [
+                -518.3840485842635,
+                1674.7421727236879,
+                -1628.914552961406
+              ],
+              "heat_W": 0.0038961987648795833,
+              "potential_J": 0.7541955479216281,
+              "penetration_m": 0.0006305781743488454,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.059942964818459094,
+              "elastic_yaw_torque_Nm": -0.003007281430878479,
+              "friction_yaw_torque_Nm": -0.056935683387580614,
+              "owner_force_N": [
+                -518.3811212802142,
+                1674.767949521239,
+                -1628.8967884445854
+              ],
+              "heat_W": 0.0038923795834586057,
+              "potential_J": 0.7541954817974829,
+              "penetration_m": 0.0006307576589203074,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.002,
+          "yaw_rate": 0.8570274207054193,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.10951735210645867,
+              "elastic_yaw_torque_Nm": -0.0030388817970127577,
+              "friction_yaw_torque_Nm": -0.10647847030944592,
+              "owner_force_N": [
+                -518.2938942210618,
+                1674.7362824537588,
+                -1628.854177865712
+              ],
+              "heat_W": 0.0055256521445085326,
+              "potential_J": 0.7541950861723563,
+              "penetration_m": 0.0006298987966394261,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.11004697127522244,
+              "elastic_yaw_torque_Nm": -0.0030409316541141268,
+              "friction_yaw_torque_Nm": -0.10700603962110831,
+              "owner_force_N": [
+                -518.3037248649154,
+                1674.7434297324112,
+                -1628.9392396827348
+              ],
+              "heat_W": 0.005569742657965544,
+              "potential_J": 0.7541956980550888,
+              "penetration_m": 0.0006305781737216941,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.10995678548589873,
+              "elastic_yaw_torque_Nm": -0.0030405934885938965,
+              "friction_yaw_torque_Nm": -0.10691619199730483,
+              "owner_force_N": [
+                -518.3010269764433,
+                1674.7692052528585,
+                -1628.9214016611945
+              ],
+              "heat_W": 0.005562519021224222,
+              "potential_J": 0.754195631900965,
+              "penetration_m": 0.0006307576582923271,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.003,
+          "yaw_rate": 0.7011265868365886,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.14744994339952014,
+              "elastic_yaw_torque_Nm": -0.0031077553300792806,
+              "friction_yaw_torque_Nm": -0.14434218806944085,
+              "owner_force_N": [
+                -518.347872955257,
+                1674.7368109541928,
+                -1628.8343431028848
+              ],
+              "heat_W": 0.006218574579380793,
+              "potential_J": 0.7541952955409897,
+              "penetration_m": 0.0006298987955415229,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.14798584751376911,
+              "elastic_yaw_torque_Nm": -0.0031112354887849487,
+              "friction_yaw_torque_Nm": -0.14487461202498417,
+              "owner_force_N": [
+                -518.3575377385421,
+                1674.743961993297,
+                -1628.9195109492216
+              ],
+              "heat_W": 0.006267332547154088,
+              "potential_J": 0.7541959077651031,
+              "penetration_m": 0.0006305781726940335,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.14789442637894942,
+              "elastic_yaw_torque_Nm": -0.00311065725058501,
+              "friction_yaw_torque_Nm": -0.1447837691283644,
+              "owner_force_N": [
+                -518.3549064226635,
+                1674.7697338388368,
+                -1628.9016500918829
+              ],
+              "heat_W": 0.006259306344988294,
+              "potential_J": 0.7541958415451829,
+              "penetration_m": 0.0006307576573017794,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.004,
+          "yaw_rate": 0.5035377227882878,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.1779502617307694,
+              "elastic_yaw_torque_Nm": -0.0031972194105333762,
+              "friction_yaw_torque_Nm": -0.174753042320236,
+              "owner_force_N": [
+                -518.329020474091,
+                1674.7373496354267,
+                -1628.8372302399775
+              ],
+              "heat_W": 0.006061260841504638,
+              "potential_J": 0.7541954611060916,
+              "penetration_m": 0.0006298987937280744,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1784757497936338,
+              "elastic_yaw_torque_Nm": -0.003202160509393982,
+              "friction_yaw_torque_Nm": -0.1752735892842398,
+              "owner_force_N": [
+                -518.3390176140337,
+                1674.7445084631388,
+                -1628.9223636899055
+              ],
+              "heat_W": 0.006100901698612381,
+              "potential_J": 0.7541960737608775,
+              "penetration_m": 0.0006305781711194148,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.17838612719278846,
+              "elastic_yaw_torque_Nm": -0.003201336384760297,
+              "friction_yaw_torque_Nm": -0.17518479080802815,
+              "owner_force_N": [
+                -518.3363523847123,
+                1674.7702745333795,
+                -1628.9045114917067
+              ],
+              "heat_W": 0.006094321654341962,
+              "potential_J": 0.7541960074544847,
+              "penetration_m": 0.0006307576558533061,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.005,
+          "yaw_rate": 0.27717489597730793,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.19588670443214437,
+              "elastic_yaw_torque_Nm": -0.0032825466229531855,
+              "friction_yaw_torque_Nm": -0.19260415780919118,
+              "owner_force_N": [
+                -518.3496161226793,
+                1674.7385674360642,
+                -1628.8291833416256
+              ],
+              "heat_W": 0.004958380690726743,
+              "potential_J": 0.7541955361124789,
+              "penetration_m": 0.0006298987892124261,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1964110650275355,
+              "elastic_yaw_torque_Nm": -0.0032887315530757237,
+              "friction_yaw_torque_Nm": -0.19312233347445978,
+              "owner_force_N": [
+                -518.3596748907822,
+                1674.745724199237,
+                -1628.9143606174907
+              ],
+              "heat_W": 0.0049960007969525305,
+              "potential_J": 0.7541961491533116,
+              "penetration_m": 0.0006305781669535802,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.19632189215529505,
+              "elastic_yaw_torque_Nm": -0.0032876973908569818,
+              "friction_yaw_torque_Nm": -0.19303419476443806,
+              "owner_force_N": [
+                -518.3569912477261,
+                1674.7714871243807,
+                -1628.8965128471978
+              ],
+              "heat_W": 0.004989800957320859,
+              "potential_J": 0.7541960827713131,
+              "penetration_m": 0.0006307576518722266,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.006,
+          "yaw_rate": 0.03697413110155873,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.20151586184055456,
+              "elastic_yaw_torque_Nm": -0.0033465130132342893,
+              "friction_yaw_torque_Nm": -0.19816934882732026,
+              "owner_force_N": [
+                -518.3720665157847,
+                1674.7386858854966,
+                -1628.8210426483017
+              ],
+              "heat_W": 0.003529173362539372,
+              "potential_J": 0.75419551248446,
+              "penetration_m": 0.0006298987787075375,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.20200598054602553,
+              "elastic_yaw_torque_Nm": -0.003353611784847856,
+              "friction_yaw_torque_Nm": -0.19865236876117767,
+              "owner_force_N": [
+                -518.3831437970373,
+                1674.7458428259154,
+                -1628.9059412254617
+              ],
+              "heat_W": 0.0035539226957653157,
+              "potential_J": 0.7541961257830778,
+              "penetration_m": 0.0006305781567131469,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.20192297019793087,
+              "elastic_yaw_torque_Nm": -0.003352422496920051,
+              "friction_yaw_torque_Nm": -0.19857054770101082,
+              "owner_force_N": [
+                -518.3803049348064,
+                1674.7716033013428,
+                -1628.8881412786052
+              ],
+              "heat_W": 0.003549843676954275,
+              "potential_J": 0.7541960593506216,
+              "penetration_m": 0.0006307576417715079,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.007,
+          "yaw_rate": -0.1979367729608072,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.19124659963673865,
+              "elastic_yaw_torque_Nm": 0.0006011050427594542,
+              "friction_yaw_torque_Nm": -0.1918477046794981,
+              "owner_force_N": [
+                -518.3787738454978,
+                1674.7373960698203,
+                -1628.8179972678809
+              ],
+              "heat_W": 0.0029657330724100687,
+              "potential_J": 0.7541953467879806,
+              "penetration_m": 0.0006298987607329678,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.19168700638760477,
+              "elastic_yaw_torque_Nm": 0.000593453235805171,
+              "friction_yaw_torque_Nm": -0.19228045962340995,
+              "owner_force_N": [
+                -518.3913256175534,
+                1674.744551765146,
+                -1628.9024419008927
+              ],
+              "heat_W": 0.002981577958738358,
+              "potential_J": 0.7541959601617747,
+              "penetration_m": 0.000630578138741717,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.19161297259505847,
+              "elastic_yaw_torque_Nm": 0.0005947376630058845,
+              "friction_yaw_torque_Nm": -0.19220771025806435,
+              "owner_force_N": [
+                -518.3882056114265,
+                1674.7703109504391,
+                -1628.8847307217172
+              ],
+              "heat_W": 0.0029789857747653833,
+              "potential_J": 0.7541958937103924,
+              "penetration_m": 0.0006307576238018474,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.008,
+          "yaw_rate": -0.41620087475533885,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.1729666567926524,
+              "elastic_yaw_torque_Nm": 0.0005671652895736466,
+              "friction_yaw_torque_Nm": -0.17353382208222606,
+              "owner_force_N": [
+                -518.397818833252,
+                1674.7358337922242,
+                -1628.8121777116073
+              ],
+              "heat_W": 0.0027011186492304565,
+              "potential_J": 0.7541950318369767,
+              "penetration_m": 0.0006298987375366791,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.1732973949620141,
+              "elastic_yaw_torque_Nm": 0.0005593277736184411,
+              "friction_yaw_torque_Nm": -0.17385672273563255,
+              "owner_force_N": [
+                -518.413617924286,
+                1674.7429866988225,
+                -1628.8955729451857
+              ],
+              "heat_W": 0.002707979376275248,
+              "potential_J": 0.7541956450733983,
+              "penetration_m": 0.0006305781152280226,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.17324242662484077,
+              "elastic_yaw_torque_Nm": 0.0005606463666307689,
+              "friction_yaw_torque_Nm": -0.17380307299147155,
+              "owner_force_N": [
+                -518.4099073866421,
+                1674.76874637929,
+                -1628.8780498033284
+              ],
+              "heat_W": 0.0027068680030270277,
+              "potential_J": 0.7541955786424345,
+              "penetration_m": 0.0006307576001206966,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.009000000000000001,
+          "yaw_rate": -0.6048990499214727,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.14452521006884234,
+              "elastic_yaw_torque_Nm": 0.0005446794768964717,
+              "friction_yaw_torque_Nm": -0.1450698895457388,
+              "owner_force_N": [
+                -518.4065205365514,
+                1674.7347692074209,
+                -1628.8112777624683
+              ],
+              "heat_W": 0.0026975493065324757,
+              "potential_J": 0.7541946309872533,
+              "penetration_m": 0.0006298987122237434,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.14466345045103135,
+              "elastic_yaw_torque_Nm": 0.0005370026940904179,
+              "friction_yaw_torque_Nm": -0.14520045314512176,
+              "owner_force_N": [
+                -518.4279940591183,
+                1674.7419166069694,
+                -1628.8928242808101
+              ],
+              "heat_W": 0.002698468041386272,
+              "potential_J": 0.7541952438946343,
+              "penetration_m": 0.0006305780892834185,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.14464100011035652,
+              "elastic_yaw_torque_Nm": 0.000538297845248567,
+              "friction_yaw_torque_Nm": -0.14517929795560508,
+              "owner_force_N": [
+                -518.4233354144914,
+                1674.767679144179,
+                -1628.8756031840717
+              ],
+              "heat_W": 0.002698322405630142,
+              "potential_J": 0.7541951775230822,
+              "penetration_m": 0.0006307575738426822,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.01,
+          "yaw_rate": -0.7526609102232991,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.10771688551984884,
+              "elastic_yaw_torque_Nm": 0.0005308129643403154,
+              "friction_yaw_torque_Nm": -0.10824769848418916,
+              "owner_force_N": [
+                -518.4078316985385,
+                1674.7336634599696,
+                -1628.813115098397
+              ],
+              "heat_W": 0.0029846895455453745,
+              "potential_J": 0.7541942119245928,
+              "penetration_m": 0.0006298986868567571,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.10761738897565544,
+              "elastic_yaw_torque_Nm": 0.0005236270897806387,
+              "friction_yaw_torque_Nm": -0.10814101606543608,
+              "owner_force_N": [
+                -518.4363238181106,
+                1674.7408077429857,
+                -1628.8923635697377
+              ],
+              "heat_W": 0.0029853303360826535,
+              "potential_J": 0.7541948243754121,
+              "penetration_m": 0.0006305780630123463,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.10763472257403799,
+              "elastic_yaw_torque_Nm": 0.0005248435482057166,
+              "friction_yaw_torque_Nm": -0.1081595661222437,
+              "owner_force_N": [
+                -518.4304594991813,
+                1674.7665742522415,
+                -1628.8755267654262
+              ],
+              "heat_W": 0.002985217019128174,
+              "potential_J": 0.754194758089676,
+              "penetration_m": 0.0006307575470943494,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.011,
+          "yaw_rate": -0.8506602341540528,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.06488257995482635,
+              "elastic_yaw_torque_Nm": 0.0005279395546946039,
+              "friction_yaw_torque_Nm": -0.06541051950952095,
+              "owner_force_N": [
+                -518.4093590106845,
+                1674.7325881287668,
+                -1628.8144140951642
+              ],
+              "heat_W": 0.003568950883436596,
+              "potential_J": 0.7541938105604026,
+              "penetration_m": 0.0006298986639533175,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.0645981649210832,
+              "elastic_yaw_torque_Nm": 0.0005215670079006351,
+              "friction_yaw_torque_Nm": -0.06511973192898383,
+              "owner_force_N": [
+                -518.4432983777037,
+                1674.739738285079,
+                -1628.8918479563274
+              ],
+              "heat_W": 0.003574438610153217,
+              "potential_J": 0.7541944225115829,
+              "penetration_m": 0.0006305780390374583,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.06464668337346398,
+              "elastic_yaw_torque_Nm": 0.0005226502544365915,
+              "friction_yaw_torque_Nm": -0.06516933362790057,
+              "owner_force_N": [
+                -518.4364861793472,
+                1674.7655073804128,
+                -1628.8753149565819
+              ],
+              "heat_W": 0.003573509927797012,
+              "potential_J": 0.754194356319203,
+              "penetration_m": 0.0006307575225537993,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.012,
+          "yaw_rate": -0.8935774475699609,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": -0.019106466602569528,
+              "elastic_yaw_torque_Nm": 0.0005442897337355553,
+              "friction_yaw_torque_Nm": -0.019650756336305083,
+              "owner_force_N": [
+                -518.4047802665343,
+                1674.7324002635103,
+                -1628.8173947125667
+              ],
+              "heat_W": 0.004376750658263963,
+              "potential_J": 0.7541934855923113,
+              "penetration_m": 0.0006298986472812059,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": -0.018717811861281297,
+              "elastic_yaw_torque_Nm": 0.0005390417578590486,
+              "friction_yaw_torque_Nm": -0.019256853619140347,
+              "owner_force_N": [
+                -518.4417753069215,
+                1674.7395613911242,
+                -1628.893774605279
+              ],
+              "heat_W": 0.004388872415351085,
+              "potential_J": 0.7541940970977505,
+              "penetration_m": 0.0006305780212891902,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": -0.01878420818211122,
+              "elastic_yaw_torque_Nm": 0.0005399385480963225,
+              "friction_yaw_torque_Nm": -0.01932414673020754,
+              "owner_force_N": [
+                -518.4344110102558,
+                1674.7653318052267,
+                -1628.8774207417787
+              ],
+              "heat_W": 0.004386822309040336,
+              "potential_J": 0.7541940309887172,
+              "penetration_m": 0.0006307575042373502,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.013000000000000001,
+          "yaw_rate": -0.8797972275674627,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.026732961596284292,
+              "elastic_yaw_torque_Nm": 0.0005903831267636806,
+              "friction_yaw_torque_Nm": 0.026142578469520613,
+              "owner_force_N": [
+                -518.3991058823299,
+                1674.733332180921,
+                -1628.8205111213088
+              ],
+              "heat_W": 0.005207670137132253,
+              "potential_J": 0.7541933126119359,
+              "penetration_m": 0.0006298986391664887,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.027173044685100508,
+              "elastic_yaw_torque_Nm": 0.0005865428013532505,
+              "friction_yaw_torque_Nm": 0.026586501883747258,
+              "owner_force_N": [
+                -518.4375990405401,
+                1674.7405026414938,
+                -1628.8963524113656
+              ],
+              "heat_W": 0.005225677066453209,
+              "potential_J": 0.7541939238140551,
+              "penetration_m": 0.0006305780122743214,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.027097691349500123,
+              "elastic_yaw_torque_Nm": 0.0005872042192518042,
+              "friction_yaw_torque_Nm": 0.02651048713024832,
+              "owner_force_N": [
+                -518.4299499639019,
+                1674.7662739942873,
+                -1628.8800924778088
+              ],
+              "heat_W": 0.005222624076436987,
+              "potential_J": 0.7541938577635372,
+              "penetration_m": 0.0006307574947471742,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.014,
+          "yaw_rate": -0.8112127823667654,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.06970395784515901,
+              "elastic_yaw_torque_Nm": 0.0006701850863431308,
+              "friction_yaw_torque_Nm": 0.06903377275881588,
+              "owner_force_N": [
+                -518.3881706183519,
+                1674.7346658746312,
+                -1628.824387826554
+              ],
+              "heat_W": 0.005757981258732723,
+              "potential_J": 0.7541933152052236,
+              "penetration_m": 0.0006298986382069507,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.07016512910343609,
+              "elastic_yaw_torque_Nm": 0.0006679542988619344,
+              "friction_yaw_torque_Nm": 0.06949717480457415,
+              "owner_force_N": [
+                -518.4272649717745,
+                1674.7418414496392,
+                -1628.9000095653043
+              ],
+              "heat_W": 0.005779337564970614,
+              "potential_J": 0.7541939263042075,
+              "penetration_m": 0.0006305780107549396,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.07008606563530782,
+              "elastic_yaw_torque_Nm": 0.000668345061678479,
+              "friction_yaw_torque_Nm": 0.06941772057362934,
+              "owner_force_N": [
+                -518.4194997423715,
+                1674.767613258798,
+                -1628.8837885551047
+              ],
+              "heat_W": 0.005775708122578906,
+              "potential_J": 0.7541938602759503,
+              "penetration_m": 0.0006307574929321365,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.015,
+          "yaw_rate": -0.6931988294734891,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.10714897394035167,
+              "elastic_yaw_torque_Nm": 0.0007740847110829824,
+              "friction_yaw_torque_Nm": 0.10637488922926869,
+              "owner_force_N": [
+                -518.3716732622789,
+                1674.7359393455129,
+                -1628.8289306825302
+              ],
+              "heat_W": 0.005834260806483502,
+              "potential_J": 0.7541934313786405,
+              "penetration_m": 0.0006298986407024718,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.10761275234943629,
+              "elastic_yaw_torque_Nm": 0.0007735229230520708,
+              "friction_yaw_torque_Nm": 0.10683922942638423,
+              "owner_force_N": [
+                -518.4108431532864,
+                1674.7431174343035,
+                -1628.904535285714
+              ],
+              "heat_W": 0.005855801921738062,
+              "potential_J": 0.7541940425688572,
+              "penetration_m": 0.0006305780131387758,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.10753320111986472,
+              "elastic_yaw_torque_Nm": 0.0007736320354430153,
+              "friction_yaw_torque_Nm": 0.1067595690844217,
+              "owner_force_N": [
+                -518.403029723265,
+                1674.7688884125057,
+                -1628.8883301819917
+              ],
+              "heat_W": 0.005852133816946143,
+              "potential_J": 0.7541939765251271,
+              "penetration_m": 0.0006307574952569678,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.016,
+          "yaw_rate": -0.5339237599165123,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.1370155571017846,
+              "elastic_yaw_torque_Nm": 0.000884623834185112,
+              "friction_yaw_torque_Nm": 0.13613093326759948,
+              "owner_force_N": [
+                -518.3553429090263,
+                1674.7372025890618,
+                -1628.8329770044813
+              ],
+              "heat_W": 0.0054504567686253355,
+              "potential_J": 0.7541935821428651,
+              "penetration_m": 0.0006298986432155484,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.13746650189612347,
+              "elastic_yaw_torque_Nm": 0.0008856376665836983,
+              "friction_yaw_torque_Nm": 0.13658086422953977,
+              "owner_force_N": [
+                -518.3941395966115,
+                1674.744381790586,
+                -1628.9087333893963
+              ],
+              "heat_W": 0.0054694171774711895,
+              "potential_J": 0.754194193559216,
+              "penetration_m": 0.0006305780159878995,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.13738913501376454,
+              "elastic_yaw_torque_Nm": 0.0008854802996951102,
+              "friction_yaw_torque_Nm": 0.13650365471406942,
+              "owner_force_N": [
+                -518.3863739314089,
+                1674.770150870572,
+                -1628.8925125288636
+              ],
+              "heat_W": 0.005466180150814941,
+              "potential_J": 0.7541941274730891,
+              "penetration_m": 0.0006307574982835607,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.017,
+          "yaw_rate": -0.3438631761480688,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.1574944798088048,
+              "elastic_yaw_torque_Nm": 0.0009858618198017024,
+              "friction_yaw_torque_Nm": 0.1565086179890031,
+              "owner_force_N": [
+                -518.333463312168,
+                1674.738235258146,
+                -1628.8388855450546
+              ],
+              "heat_W": 0.004685832933765044,
+              "potential_J": 0.7541937206371183,
+              "penetration_m": 0.0006298986432599954,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.15791221163076516,
+              "elastic_yaw_torque_Nm": 0.0009882332103867766,
+              "friction_yaw_torque_Nm": 0.1569239784203784,
+              "owner_force_N": [
+                -518.3712833376335,
+                1674.745413333613,
+                -1628.9149991630666
+              ],
+              "heat_W": 0.0047001503322623575,
+              "potential_J": 0.7541943323365463,
+              "penetration_m": 0.0006305780166929085,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.15784047798428405,
+              "elastic_yaw_torque_Nm": 0.0009878458055088892,
+              "friction_yaw_torque_Nm": 0.15685263217877515,
+              "owner_force_N": [
+                -518.3636822540362,
+                1674.771180549561,
+                -1628.8987245418602
+              ],
+              "heat_W": 0.0046976932913638325,
+              "potential_J": 0.754194266197437,
+              "penetration_m": 0.0006307574993374399,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.018000000000000002,
+          "yaw_rate": -0.13531371572281414,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.16746616127111885,
+              "elastic_yaw_torque_Nm": 0.0010680715516674228,
+              "friction_yaw_torque_Nm": 0.16639808971945144,
+              "owner_force_N": [
+                -518.3079554194239,
+                1674.7384542069124,
+                -1628.846002871534
+              ],
+              "heat_W": 0.003670818579744445,
+              "potential_J": 0.7541938114190923,
+              "penetration_m": 0.0006298986389903448,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.16781882779694635,
+              "elastic_yaw_torque_Nm": 0.0010715031270587406,
+              "friction_yaw_torque_Nm": 0.1667473246698876,
+              "owner_force_N": [
+                -518.3438567939049,
+                1674.745629197311,
+                -1628.9227744074333
+              ],
+              "heat_W": 0.0036794799103346447,
+              "potential_J": 0.7541944233826511,
+              "penetration_m": 0.0006305780132254113,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.16775802978061888,
+              "elastic_yaw_torque_Nm": 0.0010709355202845982,
+              "friction_yaw_torque_Nm": 0.1666870942603343,
+              "owner_force_N": [
+                -518.3365783639191,
+                1674.7713949238039,
+                -1628.9063952049364
+              ],
+              "heat_W": 0.0036779746253622395,
+              "potential_J": 0.754194357193608,
+              "penetration_m": 0.0006307574962936351,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.019,
+          "yaw_rate": 0.07670494968767116,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.16254296641479915,
+              "elastic_yaw_torque_Nm": -0.0028695186593253124,
+              "friction_yaw_torque_Nm": 0.16541248507412445,
+              "owner_force_N": [
+                -518.2841052929512,
+                1674.7377570869983,
+                -1628.8528104164109
+              ],
+              "heat_W": 0.0028746343890934923,
+              "potential_J": 0.7541938235152578,
+              "penetration_m": 0.0006298986294890803,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.16278180630215897,
+              "elastic_yaw_torque_Nm": -0.0028653587651570073,
+              "friction_yaw_torque_Nm": 0.16564716506731597,
+              "owner_force_N": [
+                -518.3166451288678,
+                1674.7449270762672,
+                -1628.9306899529636
+              ],
+              "heat_W": 0.002877955761245321,
+              "potential_J": 0.754194435662191,
+              "penetration_m": 0.0006305780045059175,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.16273999213363893,
+              "elastic_yaw_torque_Nm": -0.002866051017059209,
+              "friction_yaw_torque_Nm": 0.16560604315069813,
+              "owner_force_N": [
+                -518.3099215393682,
+                1674.7706919447166,
+                -1628.9141321586221
+              ],
+              "heat_W": 0.002877352971368185,
+              "potential_J": 0.754194369437064,
+              "penetration_m": 0.0006307574879871234,
+              "active_samples": 661
+            }
+          ]
+        },
+        {
+          "time_s": 0.02,
+          "yaw_rate": 0.2775988072563387,
+          "orders": [
+            {
+              "order": 8,
+              "yaw_torque_Nm": 0.1509918926885128,
+              "elastic_yaw_torque_Nm": -0.0028230655383276702,
+              "friction_yaw_torque_Nm": 0.15381495822684046,
+              "owner_force_N": [
+                -518.26367346235,
+                1674.7364769155827,
+                -1628.8590684531882
+              ],
+              "heat_W": 0.0026538642190054866,
+              "potential_J": 0.7541937468782286,
+              "penetration_m": 0.000629898614876731,
+              "active_samples": 165
+            },
+            {
+              "order": 16,
+              "yaw_torque_Nm": 0.15106418814203587,
+              "elastic_yaw_torque_Nm": -0.002818512652147043,
+              "friction_yaw_torque_Nm": 0.15388270079418293,
+              "owner_force_N": [
+                -518.2912923446783,
+                1674.74364034557,
+                -1628.9385361463978
+              ],
+              "heat_W": 0.0026540106251681105,
+              "potential_J": 0.7541943590909911,
+              "penetration_m": 0.0006305779905464101,
+              "active_samples": 330
+            },
+            {
+              "order": 32,
+              "yaw_torque_Nm": 0.15105008479880397,
+              "elastic_yaw_torque_Nm": -0.002819273515080117,
+              "friction_yaw_torque_Nm": 0.1538693583138841,
+              "owner_force_N": [
+                -518.2853834312216,
+                1674.7694052389163,
+                -1628.9217172748647
+              ],
+              "heat_W": 0.002653958125347919,
+              "potential_J": 0.7541942928506222,
+              "penetration_m": 0.0006307574743725415,
+              "active_samples": 661
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget_s": 300,
+  "sources": {
+    "experiments/benchmark_variational_compiled.py": "8bbfaca12b0e1756c4136251cc25a6c4b970d2cef3eef9fcc242b8bd6393fbee",
+    "experiments/run_harness_fixture.py": "42ba21c07e2bbc72de160bba9c0b861bad84c058ad442795323a96e047fcf687",
+    "experiments/run_rotating_lifecycle.py": "b458e4c1fddcf020a9388a8c1c48f906b160343139488be9146cd49995959ba3",
+    "experiments/run_variational_checks.py": "7332550359dd172a739c9a51485622ebecf4a5b46d1046729a8102eae93e2c64",
+    "experiments/run_variational_tests.py": "777164f9ecc34ffef5335ae3e0b1a85fcd34f3c53a7ed07466b8303e84e6f384",
+    "experiments/test_variational_articulation.py": "4d35bfeae5e6671be30e3201b674e8738ed7e02382f27ed168fd3d06efcb7867",
+    "experiments/test_variational_capture.py": "05354b4c796974797da7418d47b3a4e83286a7a401193038b632ab5911b355a9",
+    "experiments/test_variational_compiled.py": "1592118e166fb793dd4ce083eea49cc9303e68c8b9c040f7b1fb9d98af721dd5",
+    "experiments/test_variational_electrical.py": "e5807da56df9498c8f7718203d376fdb34d747a558d83d8a61f3cae528dbada1",
+    "experiments/test_variational_environment.py": "9a68229f7d57a72230dba969caf788fa7fb6175f7ae6d92413f1e816f9b457de",
+    "experiments/test_variational_harness.py": "4c0b5dc62867f9b0f2f60a8ed2d5b81be48b65337b829695c12edc0132091227",
+    "experiments/test_variational_hybrid.py": "7287026c84dfe5c90ac3db71d16dd7676ad30483b94313ef0ef7697483bda002",
+    "experiments/test_variational_midpoint.py": "3525bd6dc6583fc0e4738fd8b77535754b39859bca87366d03d30aeb6b810d8e",
+    "experiments/test_variational_ports.py": "4986ec39d26cdb78d0dbdb43906756586d9885237e2c8e0157ab18b48519646f",
+    "experiments/test_variational_supervisor.py": "604c8af83f44751edb53738fa748cee66d03734f776162c0a7a5ba7a898f137c",
+    "experiments/test_variational_winding.py": "e2e0f5f4a11da3c23f2abc455f030a1e5d710161702c35a38cfcbef48c1db8a6",
+    "experiments/variational_capture.py": "a34a00b37ec4e2945919be5e9d9e334d4ce7edc6678c68120bec9888e1940a55",
+    "experiments/variational_compiled.py": "b8f562842134b4e3b2754dfaf271aec8993868c8b5604762a5b7c3292b48b124",
+    "experiments/variational_electrical.py": "4a1afaa9b387ea8a694c7229c03db48bd1926c7dbbf7143ca96c01e3dd6a2133",
+    "experiments/variational_environment.py": "3453b848d589350335edb658a6aca3603f90e7a9f33b371d4517f766abcc77e2",
+    "experiments/variational_hybrid.py": "30b901ec5137fa80c26707b048477471b079d6fd2584b58607e527032318ccf8",
+    "experiments/variational_midpoint.py": "b9793c5e7bf254999031a6f9b4110f06fb518727496b849e370d9af936e2b43c",
+    "experiments/variational_ports.py": "3efe383be711d095cdce662335efd7044fd4ca120ecb986f4a1a32a3d6d0e92b",
+    "experiments/variational_supervisor.py": "b640df6485578e261006192eac9312cc4d9af280369467e8e5e1685571a25463",
+    "experiments/variational_winding.py": "f318314bfd44b3970c2ef9fd7d00c51791b7872ce2ee526c07d4d4db9f6aabb9",
+    "scripts/arrow_mass_solve.py": "d7d594f16119aad697a258580b255cc6482a6aecada1120e21613d08fb099bcc",
+    "scripts/cable_bending.py": "e8546d70e6324fbaaa587d5fe100440751257b75d740ce72555bc8bd777d3cde",
+    "scripts/cable_self_contact.py": "f90bc3e3ca5aac15bf0f985da901b6cf5554d2b5707b3227153e8fe2326213c7",
+    "scripts/n09_air_kernel.py": "cd167626ba811eb6e03cf958f8b151c25bf67cf1676c6f4e2628bd54e8628798",
+    "scripts/n09_constraint_solve.py": "1298da2fceac8c25d1d66960214f5992b934a97549057762d7736eb81e59d8a3",
+    "scripts/n09_driven_held_block.py": "8b931d0f24663923f1c8097a00d3af00d546aacedc5ffc176694353a592ac48a",
+    "scripts/n09_error_scales.py": "d0029ac3ba893cb379f38b7552197a7f42117255b1f6cfeae62ca12a6094e1a9",
+    "scripts/n09_free_tangent.py": "0d1a5ea48fc17246c3d5fc92dfac77a0a2cf83c0b2f1f2774869e68379883850",
+    "scripts/n09_guide_profile.py": "196234e0449d9876709685a7e8379d1c99ca9810e0b0aaaaba3466b9c0f0c75f",
+    "scripts/n09_held_block.py": "7271399233124e78dbb93b02afcc0983865a64c1a3a6b03e7144240b5d1c99e0",
+    "scripts/n09_held_tangent.py": "654332f57b0be0d1a519f8fa3467721a5a899d3c5ccfdcac09e8959ce37961e4",
+    "scripts/n09_helix_storage.py": "1120f50308c42e82409bd0f83bdab5bc87131235a20a8f9d41a32cb77cfd92b8",
+    "scripts/n09_initialized_bdf.py": "6d84daa7c908463cc5b79ebff1d12ded2336da22a15d2844fafb64cc273d4751",
+    "scripts/n09_ledger_quadrature.py": "347e399ea5c420bbb16f586c6940c0d48e25d96878cb602a6faf7488c987e35d",
+    "scripts/n09_mesh_contract.py": "860bf0560a8b19cc2f90dd6a20ec3ebc8ae700e7fed5e252b41290a6c84c0308",
+    "scripts/n09_open_frame.py": "35a7f2fb83e2d2a29e9c434f3c061cb07ab99d11a37b309a845b50627bd81b90",
+    "scripts/n09_phased_carriage.py": "9ec396982ea6770f86faa21eca97889c95c80da03063d4843c812b3ed3bd5b37",
+    "scripts/n09_rolling_guide.py": "728a65ce57d66fbae071356c6ce69b35156c93c7da78fde56788f24ac1290a3d",
+    "scripts/n09_rolling_guide_kernel.py": "aa910efa1ed8a6b9c96926b5cb2370532c1e2d429dc7130fc07130c70995ea71",
+    "scripts/n09_rolling_tangent.py": "283bfefb12601e1cdd25a44f83c0d04e8309ad3be84649c0de6ff978658bbc2e",
+    "scripts/n09_single_layer_storage.py": "8739ee17f8cee3e5865e5e7b85e755016947872e66d802dee87131490191e4bb",
+    "scripts/n09_spring_kernel.py": "6c14c7e355207ce2299ccc7683c3e3aaf799c3e4ef8294a5ce1715db9ec700cb",
+    "scripts/n09_swivel_body.py": "c0ec430e910900755200ec0af16e2a8cb86ecb982db67c2aee8141a1bb841f9b",
+    "scripts/n09_viscosity_kernel.py": "05b51e38745c368ce5758938bc2a449a0c24e520be542930051bb7e05cb8ce3c",
+    "scripts/n09_zero_slip_join.py": "ab779de5e6d84918db08c2d1508609ee9477565727b2776af0ac417e8092bf67",
+    "scripts/n10_drive_loss.py": "dde31d8dc5fc41dd46bea675ac3f50c8c1801beff1f3663718e5a6d4a2bd0507",
+    "scripts/n10_dump.py": "25296af808123cb63a69b5a6a78a477f4f9f84851eddb1d825b35c04c3c8639b",
+    "scripts/n10_inverter.py": "8788b5fa6e31e52b4cc2e8232f978216a3050a407611c9f70a3a3ae22ac7f9fc",
+    "scripts/n10_mesh.py": "b5ee51f5ed7799a4219073011fb1dd1047c03cda8098825cdbe1cd2990aa9412",
+    "scripts/n10_pneumatic.py": "9b70e02c3e5de6695e2bbd4d13427822877c4eee0169f9c3a36a4cea6a7ad8df",
+    "scripts/n10_thermal.py": "c0f72cf0aec32eb8fd5ee2ac791480fb17da65f454b39bb111b0e2c6b4a6822b",
+    "scripts/n10_valves.py": "a987f88ade4ca87df170c63a886450089974a6ab2c33a79532d73d0b303dd493",
+    "scripts/n10_viscous_restriction.py": "70156c5ac3d76463efd16538c232fd8c17d530e40247fa31681af0c672708f09",
+    "scripts/passive_rate_quadrature.py": "3c884a5b822fe3c0fe0ae4dd78e43cd1dd6312296fe5c33a61b61eaf1010c8e5",
+    "scripts/physical_increment_jacobian.py": "75bd21a211ea45ff1c03ac99f0a47a4ed6ed1a1e68058e4674ee28caed487e53",
+    "scripts/sparse_winding_mass.py": "5aea614b8b76c5e1b6eba31358ffe8a948b18b47e8cbe13cb03ada1739773218",
+    "scripts/variational_dissipation.py": "602903cb6369ad14e82e56fc18df2d1423b1866c8429b0536d90101b9f06c829",
+    "scripts/variational_restart.py": "89eead377dbe6a0c345c24e8771342abafe3f8665d07c2b20b3ed6c6858a2109",
+    "simulation/src/odm_sim/__init__.py": "bf8a159a5e88dad5ededbaaebfd458861bbe4c628506a28691f6baccf3e79100",
+    "simulation/src/odm_sim/anchor_a1_launch.py": "b7ea13bdce54efa0f843c615342e7be9684615ca71dee13ad81971592a67955b",
+    "simulation/src/odm_sim/anchor_a2_trajectory.py": "106926656a72762830cda726a746d202d8a2db1d9a476e74d03ea01265887b39",
+    "simulation/src/odm_sim/anchor_a3_contact.py": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+    "simulation/src/odm_sim/anchor_a4_control.py": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+    "simulation/src/odm_sim/anchor_a5_dual_projectile_3d.py": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+    "simulation/src/odm_sim/anchor_a5b_continuous_capture_3d.py": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+    "simulation/src/odm_sim/cable_component.py": "1bdf318cfd394549a3f6ebeb7c5637f7d87a7589d8deddfcf4b41e311192d082",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "simulation/src/odm_sim/e03_architecture.py": "4fc8def76c6b7e0b54b9cbe329eacec8a6598616aca89d264a8ab925171f2a32",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/src/odm_sim/integration_i1.py": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+    "simulation/src/odm_sim/integration_i2_braced_hold_3d.py": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+    "simulation/src/odm_sim/integration_i2_motion_geometry_3d.py": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869",
+    "simulation/src/odm_sim/integration_i2_supported_ascent_3d.py": "46dcb52660d9800f3ca4b9d75032778a8dee5bf53b5823c7475b56ea9f7804c3",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "simulation/src/odm_sim/measurement_record.py": "f71ca8d572ac80f1baf4e31098e581760f5617948fb041c4f1e59eb7b0c77d17",
+    "simulation/src/odm_sim/r01_passive_world.py": "cc6a4694124f906d17be52be4c4761e5cd5ae5a3943ceedb567a7b6be3473c74",
+    "simulation/src/odm_sim/r02_finite_guide.py": "05f50ba463612dc0bf7e4729f02c11ee1d64591170d99c368e632bd03141bef0",
+    "simulation/src/odm_sim/r03_friction.py": "789a84912f08e58fcc20e3518fb01c120dbbd7293862faf28e7d9406ca92fb7f",
+    "simulation/src/odm_sim/r04_termination.py": "f70996093e7984fa07df76d87c53dc155c98909f0a9bad2547cc2cc1f0b441d1",
+    "simulation/src/odm_sim/r05_reel.py": "3433470a61ec2f9bcd41d000b603eb3ae97cdbf367f0cc6e0ce9764e49e2fe35",
+    "simulation/src/odm_sim/r05_routing.py": "88a811ca38531257a0643acbb5c486c5947f5f547511d959ce3218ec9ac41c36",
+    "simulation/src/odm_sim/r06_drive.py": "2e0cd13050480de3073ed7255b32e4339801ee0d94be10058be27065c4d42af1",
+    "simulation/src/odm_sim/r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+    "simulation/src/odm_sim/r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "simulation/src/odm_sim/r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+    "simulation/src/odm_sim/r09_slack_cable.py": "d775b526538f39b7fa7c16bed11616e583dcc1aff336a9be79e5396eea80ab12",
+    "simulation/src/odm_sim/r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146",
+    "simulation/src/odm_sim/r11_spatial_cable.py": "d713fd9cfac811ba3a158c30fa15b90b9d1324c168994fce2da1ce1098006121",
+    "simulation/src/odm_sim/r11_torsion.py": "3cb16d187b3841c680fa4c9d7f520545fb107c0ed2dde023fa34bd2ec45a9cd4",
+    "simulation/src/odm_sim/r12_contact_events.py": "36a716ea0e31bd791a8bc013084d08dc14d6f51611e15982e9371a2dbcbc2201",
+    "simulation/src/odm_sim/r12_linear_block.py": "0a943f45d7bcd545eefc0bfb7b5cc58509a4985843b3ca2d57d455fdd1f0454c",
+    "simulation/src/odm_sim/r12_subcycling.py": "d73fa14ddb2adda72a939196ca65f4213c294ed8b4a2cf60b30746364ff99d16",
+    "simulation/src/odm_sim/r13_adaptive_trial.py": "62af8a2dd4c34df603ffdc3d6a4fefef86fc8cce37bcdb0eb89581b12f64cc32",
+    "simulation/src/odm_sim/r13_ale_lagrange.py": "e0032dfda8f371aee7964e9934a80092e04710e352a1bfc9752016c1d743edca",
+    "simulation/src/odm_sim/r13_arc_material.py": "3b7597f8d079c9e65ae1ae60328d6e17494172ce1c00d9108a44e469e66dd817",
+    "simulation/src/odm_sim/r13_articulated_hybrid.py": "802e267bf87b8be3ebe58792454dd3648ee5d502b46893f60beb4cc6dd9361a7",
+    "simulation/src/odm_sim/r13_articulated_material.py": "720feb442276f9c14281953e10326384ae7b39e27f33c95a66edf329f7ff96ed",
+    "simulation/src/odm_sim/r13_body_cable.py": "6aa437c6573e67660b8b0332cc0b1251a255f38ab37913bfce851bb8a1a32163",
+    "simulation/src/odm_sim/r13_capstan_helix.py": "1e231086f352f60c3f56ecce6730f94612153751b84dfc91dfe3db428c119f53",
+    "simulation/src/odm_sim/r13_common_assembly.py": "24ce5b35348017e56ca0cd8d5e49e45bc1e0387c2c8fda43ad028fd4a0aa4b1f",
+    "simulation/src/odm_sim/r13_compiled_hermite.py": "7f920e1ab0dab7c233fd575e9d63697a83a53925d5068c99f1a9a04ca26d5367",
+    "simulation/src/odm_sim/r13_contact_mobility.py": "e4b9ae8a79751a15dfe32fb909a4a4a911766438b629bd8c159b56731e211380",
+    "simulation/src/odm_sim/r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab",
+    "simulation/src/odm_sim/r13_coulomb_traction.py": "57bbbed33996f3de521cc6ef1a9a1548e4ea69113fcd1d355c5ce7f24bd02b35",
+    "simulation/src/odm_sim/r13_drive_world.py": "e1552ee8b0a0140d7e15de7f8a6c18ea5344b6f340d679d7814b7c18590ceb89",
+    "simulation/src/odm_sim/r13_electrical_port.py": "06a95061f585e8bfea1e6e3da7580ca4272d2490a1d37bab8302a0c606e25265",
+    "simulation/src/odm_sim/r13_finite_inventory.py": "a88d169364301272eb107e97305fdb34eff2244413a13eb4e7166fb5d4977324",
+    "simulation/src/odm_sim/r13_fixed_material_engine.py": "c24abccc5ebbd2eac6dddea1f8fb3bff767408522a5d49cfbc2601a7a7e2e7f4",
+    "simulation/src/odm_sim/r13_hermite_span.py": "87319af44c02fa7ef1231b00cfe9a7653ff0927ebba210412c4a9400a523873b",
+    "simulation/src/odm_sim/r13_hybrid_restart.py": "84d1f397f2a48386d93b1ee7c2699bc1e1576cd284434a05b632bf465d43a7e1",
+    "simulation/src/odm_sim/r13_hybrid_traction.py": "10f86ce23cf7dfdcb8fb09306d99e8496e9d670c35018bfb5b764eca538742bd",
+    "simulation/src/odm_sim/r13_inventory_contact.py": "e1650dc4e55d6999db080fec4c0e7128f6dd306b525b07e5fea0ed454525f572",
+    "simulation/src/odm_sim/r13_inventory_impact.py": "f6a5c0112e1443f5065b41cd6d911969a088941bd7ce20f4911fe64ee58d1a31",
+    "simulation/src/odm_sim/r13_inventory_limits.py": "b235cbe477dba1ebf2f6e3a7f6b3cd033e7421e5f3d6fe595ac2f06e7bc32d8c",
+    "simulation/src/odm_sim/r13_penalty_contact.py": "d7e3a279ba48f48184f049eb66253a3b44b2423e631e4cf8bd98f95a4ab916fa",
+    "simulation/src/odm_sim/r13_positive_clutch_reference.py": "590959ec6b6f4d990c24000cd16a730b571be9e1a3747fd9255c0cabfe751f32",
+    "simulation/src/odm_sim/r13_power_topology.py": "c28e62c22c5e6daa661b88ee1cb044cef2f6d4d364e864280a69872d439981a4",
+    "simulation/src/odm_sim/r13_powered_material.py": "136f46fdbd2a828b8551cb1dc620925328e609cf6ba148c93662f84a9301aa26",
+    "simulation/src/odm_sim/r13_reference_solver.py": "aa2ac4aee6813c34da15c80cd9f117fd9eb8edeb358966d7a5809ab738f3bb69",
+    "simulation/src/odm_sim/r13_reporting.py": "bf50920a43ced4f6a0f779390611bada9d17b48bf0007c7a6a16038d1f867bd0",
+    "simulation/src/odm_sim/r13_rotor_carrier.py": "e1a7100e01effed08b5369e167a77de224e8d344f1626c260b66ca03a2427152",
+    "simulation/src/odm_sim/r13_sliding_traction.py": "f3e1f28ab4ec6e96ae42d41a22fe01a235b1fd580e3b659ee35caa51397658a3",
+    "simulation/src/odm_sim/r13_spatial_ale.py": "a7cd12aa517af84eb789c194b0ebb131c59bf5d06873f106daaad6ee0865c21f",
+    "simulation/src/odm_sim/r13_static_traction.py": "01ea912e7fbba93b89e41f2848a3907c6fccd38d910372d99c68e44fbb89f2c1",
+    "simulation/src/odm_sim/r13_storage_chain.py": "df5b773bd6ef9ebc844bcad45648cb28a8f48003a359c55af0a2ab4bffb9cdd5",
+    "simulation/src/odm_sim/r13_support_boundary.py": "00881960c214e92081bcc18c27fed6f5a163f21cfdea13081e0f47c86cdeb4cd",
+    "simulation/src/odm_sim/r13_switched_material.py": "0fc44c93cec20f50b2aedca9d5b66e918e660475f2e05685e9b07daca542b8f1",
+    "simulation/src/odm_sim/r13_taut_quadrature.py": "c690dc3af60632981d69e738bdeaaaed67115d56e01080eb32cfed3558a2d316",
+    "simulation/src/odm_sim/r13_world_hybrid.py": "651a99aeb473023625fdbdf623500192fcb21ea3bdb82c7971cd70dac4b8d15b",
+    "simulation/src/odm_sim/r13_world_orientation.py": "4b21c5397f461f64a105bcf28d54f1b78e75d65f3db5e51205bd5d255ae6e590",
+    "simulation/src/odm_sim/r13_wound_geometry.py": "7af81cfca3f5a4562cea81c326090e8bdfe5a7eefdc6de3091bb3982f5603e0b",
+    "simulation/src/odm_sim/r14_electrical_transfer.py": "1811fd6944fd8c89d9bcacd73c89418e757132bd31f7caeecf88ca97e10d4f15",
+    "simulation/src/odm_sim/r14_transfer_1d.py": "da94be3795d28c953a9e34961622cfe4fccdb45368bbcfcbd67b56c4fe8d01fd",
+    "simulation/src/odm_sim/r24_control.py": "af441fa3531291c07338742ff38feb43b6d5b6ed5a29391cea23e3a88a205624",
+    "simulation/src/odm_sim/r30_winding_inputs.py": "6eafb5756e67b73ed5948b47a07e5775ffa7ae5ab150ccd4513c4b5481878ac7",
+    "simulation/src/odm_sim/r33_analysis.py": "a195ecf089bb6f5af317def7294b0ce59068c2ce5efd3cca0f896de1b68d16d0",
+    "simulation/src/odm_sim/r38_explorer.py": "570c93511b72f29479ea295b7d4bf19d6920a5fbd223a1080c46a1c9566e6a65",
+    "simulation/src/odm_sim/stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+    "simulation/src/odm_sim/stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+    "simulation/src/odm_sim/stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7",
+    "simulation/src/odm_sim/stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+    "simulation/src/odm_sim/stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb",
+    "simulation/src/odm_sim/stage04_architecture.py": "30596ad6a3b11998b18a9d6a6416d2dfaef596ce599a5312d1c01511b9d70deb",
+    "simulation/src/odm_sim/stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+    "simulation/src/odm_sim/stage04_sizing.py": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+    "simulation/src/odm_sim/stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+    "simulation/src/odm_sim/stage06_two_cable_2d.py": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+    "simulation/src/odm_sim/stage07_articulated_body_2d.py": "63ccfd2e5c5215a12055f555fa1ea9fddd07501727d5a766c7397a91ec43de2b",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation/src/odm_sim/stage08b_coupled_dual_winch_3d.py": "b12064555c982247780d21d8cf00a4008780119a5d89ea44c50cf59ab13cd943",
+    "simulation/src/odm_sim/stage09a_harness_geometry_3d.py": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105",
+    "simulation/src/odm_sim/stage09b0_strap_contact_benchmarks.py": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+    "simulation/src/odm_sim/stage09b1_routed_static_harness_3d.py": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+    "simulation/src/odm_sim/stage09b2_static_yoke_hardware_3d.py": "750d14443dacc24f348dbdba1e16364c52463d4d64f0cc77d4b7bf616c2a4154",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation/src/odm_sim/stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "simulation/src/odm_sim/stage11a_environment_structure_contacts.py": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+    "simulation/src/odm_sim/stage11b_sensing_fault_supervision.py": "5b8ffd3798b253783cff47b0ae633ba166f2d203332a423deab0d88d40d7c010",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+    "simulation/src/odm_sim/stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+    "simulation/src/odm_sim/stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "simulation/src/odm_sim/stage12a3_guide_boundary.py": "48af554d0a44c6f28712f07b0f13a87b8fc5f25fcf3c520c1e7f5095d48ab7ce",
+    "simulation/src/odm_sim/stage12a3_joined_cable.py": "9271156fa181899408c16ea0dc14276935964914746ae1f91e8199ae92b93cfa",
+    "simulation/src/odm_sim/stage12a3_storage.py": "646f83ad28bc7689a9570c804919b25631dbe093b63962f3bb9d76ca84d61ade",
+    "simulation/src/odm_sim/stage12a3_transport.py": "7b82bc26ad2c21c5ef4f7a2c6ce77e0bfbc079b339c4c11a0ea71d718eccd3a2",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage12a_supported_kernel.py": "b24f955c0001dbdbbedd32c9dd266b8264413abf50b1352c8156deba1dbb1b77",
+    "simulation/src/odm_sim/stage_a6_detailed_attachment_uncertainty.py": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+    "simulation/src/odm_sim/svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44",
+    "work/r11_self_contact.py": "83b8ae2de7c232670ccbc739f4c1d860359b21c524f4a82d679d45cea83ea0d7",
+    "scripts/n04_model.py": "339e30fb4aa19c0c890dcb29a5302c3394e812df10a2257d1ec4b9b0904df7a8",
+    "scripts/n04_runtime.py": "ccd0950cdcd5a4c4b719b1f9808544d726b9c5f1c615109a67867bd1bac0b71f",
+    "scripts/n03_package.py": "f1a9c8fb80f471cde80de2ad72be5f39ced7b62c83ebd02d9ee48eea476679c0",
+    "scripts/n02_feasibility.py": "b7d77f3d30b7ad78c370f8c20a359316a224bf59875d7b9b4befab362feff193",
+    "scripts/mass_properties.py": "684f6cb8ee54f753eec8fe540d39712d56dfd40179a61298fc8730bbde951901",
+    "work/n09_swivel_loaded_initial.py": "408e8a73cb595c3606991ab75f6e03cbedc7392776f6c4125562771d7dc8a4ef",
+    "scripts/n09_swivel_package.py": "bcff0d1c520f27192126f0b1cdb6a9d40c016db2cff2c8deb4f1d6e2ca99a50d",
+    "scripts/n09_direct_package.py": "3d19796fd28ce142546e250a4625849a4ef6e98d09c468401fea80b3b9c17293",
+    "scripts/n09_direct_exit_route.py": "9e63d28419a675d0cfd793ade20fe2422b73dd1f1962cf4b403067b61925294e",
+    "scripts/n11_tube_inventory.py": "44b9e73d5ab651fb0ed6cba9e8c4531482b38e8d9fc447b544e07f8004d391be",
+    "scripts/n09_equilibrium_frame.py": "115db9a0767541cc4b0539a93c6cce021d73a325df4afb6114bac9e76e518f22",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_swivel_contact_quadrature.py": "fad8d55f96dfdce700f88e811ac40d5532f3e287c0b07aad6534a167f1b4f5b1"
+  },
+  "inputs": {
+    "work\\n09-swivel-spatial-motion-v2\\16-1e-08.json": "e1585c03fc75bb5e72a95a5d3a539625ea0e851e7a1efb539a8465db31f3f811",
+    "work\\n09-swivel-output-units-v4\\probe-1e-08.json": "e16156cdbbf57735b74ad842b7741dd098b3f8347d1ddc4eccc52ec446eb99df",
+    "work\\n09-local-fine-candidate-v1\\52-1e-08.json": "5f202562c4bc143035851b0882020cab219b6db838e47f1e227d0fea67408b61",
+    "work\\n09-swivel-spatial-static-v1\\16.json": "0febeba4d4e7c0d28bc98a950c9b119e763425f9ba25dc961fe948c4ff829c95",
+    "work\\n09-swivel-spatial-static-v1\\28.json": "ee51a45ec96c2ba7736385fa65d4b1b4e19e6705387b15a670e9c2622f73f90a",
+    "work\\n09-swivel-spatial-static-v1\\52.json": "c3775b8d05dd10dd38f4335629146c0db5ea63b5393d07f5c9c4028809b1902d"
+  },
+  "sources_unchanged": true,
+  "elapsed_s": 15.036474399967119
+}

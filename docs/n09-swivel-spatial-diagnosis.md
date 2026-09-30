@@ -34,3 +34,35 @@ Next inspect nonlinear contact/friction quadrature and contact state at the
 saved physical samples before another expensive mesh sweep. Do not change
 friction, soften the guide, damp away motion or loosen acceptance solely to
 obtain a pass. Neither this diagnostic nor the local Newton speedup closes N09.
+
+The saved-state contact quadrature diagnosis now completes
+(`work/n09-swivel-contact-quadrature-v1`). On the 52-cell trajectory, 16-to-32
+quadrature changes total yaw torque by at most 9.57e-5 Nm and elastic yaw
+torque by 1.32e-6 Nm. This is evidence about those saved states, not a proof
+that reintegrated trajectories agree. Together with the modal result it
+justifies one actual higher-spatial-resolution probe before changing methods.
+
+The first 100-cell launch is rejected by the old admitted input size, before
+any physical evolution. An explicit extension now admits up to 256 cells and
+64/128 local contact cells. Nine focused old/new tests pass. Reuse of the
+52-cell comparison prefix is allowed only through a pinned source verifier:
+the three relevant files must differ from `1f05d4bc` by the exact named input-
+bound edits, with all physical equations otherwise unchanged. Arbitrary stale
+sources are rejected. `work/n09-swivel-next-mesh-v2` is the new 100-cell
+temporal/spatial probe; its 300 s interval and 1800 s total budgets are explicit
+cost allowances, not changed accuracy or physical acceptance thresholds.
+
+The v2 attempt failed during first-interval heat quadrature after 300.02 s,
+with no accepted physical interval. V3 moves cold compilation outside the
+interval budget (but inside the total 1800 s budget), without advancing state.
+It completes the normal 100-cell 20 ms trajectory. The tighter 1e-8 run then
+fails its 300 s first-interval budget at internal trial time 2.332 ms; no tight
+interval is accepted. Total v3 runtime is 862.13 s with unchanged sources.
+Therefore no 52-to-100 spatial pass, or even 100-cell time-refinement pass, is
+claimed. The retained `energy_passed` field for the unfinished tight trajectory
+is vacuous at its initial state and must be read with `completed=false`.
+
+Further blind mesh growth is not justified by this result. The next cable
+investigation must target the nonlinear contact/friction error or improve the
+same-equation response cost with independent equivalence checks. N10's owned
+moving-actuator join proceeds independently; N09 is still required before N13.

@@ -6,8 +6,8 @@ from scripts import n04_model as a,n09_single_layer_route as route,n09_direct_ex
 
 
 def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.,outward_shift=0.,side_shift=0.):
-    if contact_cells not in (8,16,32,48):raise ValueError('Declared direct-guide contact meshes required')
-    if type(free_cells) is not int or not 1<=free_cells<=40 or 4+contact_cells+free_cells>64:raise ValueError('Bounded independent free-span mesh required')
+    if contact_cells not in (8,16,32,48,64,128):raise ValueError('Declared direct-guide contact meshes required')
+    if type(free_cells) is not int or not 1<=free_cells<=128 or 4+contact_cells+free_cells>256:raise ValueError('Bounded independent free-span mesh required')
     if type(ea_N) not in (float,int) or not np.isfinite(ea_N) or ea_N<=0:raise ValueError('Positive finite cable axial rigidity required')
     if not np.isfinite(outward_shift+side_shift) or min(outward_shift,side_shift)<0:raise ValueError('Finite nonnegative provisional guide/traverse relocation')
     r=route.Route();c=a.reference();c['package']['drum']['width_m']=r.width

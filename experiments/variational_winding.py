@@ -62,7 +62,7 @@ class Model:
     swivel_inertia: tuple = (0.,0.,0.,0.,0.,0.,0.,0.,0.)
 
     def __post_init__(self):
-        if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
+        if type(self.cells) is not int or not 1<=self.cells<=256:raise ValueError('Bounded reference mesh required')
         for k,v in vars(self).items():
             if k=='cells' or k.startswith('mesh_'):continue
             if k=='swivel_inertia':
