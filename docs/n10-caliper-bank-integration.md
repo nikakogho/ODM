@@ -8,7 +8,27 @@ repair, `work/n10-bank-service-tests-v1` passes 44 selected runtime, command,
 guard, schedule and PI tests (143.274 s). Both receipts have unchanged sources
 within their runs; they are different source snapshots, not a combined suite.
 The standalone 17-test service/runtime/legacy-guard check also passes. The
-full service campaign is still running and is not credited by these tests.
+first full service campaign now passes; its tighter pair/replay are running
+and are not credited by these tests.
+
+## First complete supported service result
+
+`work/n10-bank-service-normal-v1` passes all declared gates at 1e-7 tolerance
+with unchanged sources (1011.612 s wall time). Actual motion is 0.400605 m.
+Unloading is authorized at 4.02 s, isolation at 4.32 s and completion at
+5.02 s, preserving the full 0.7 s hold. Peak current is 42.168 A, maximum
+recorded energy error 4.78e-9 J and maximum interval air-mass imbalance
+2.78e-17 kg. Final payload speed is 0.000953 m/s; final active-disc capacity
+is 251.956 Nm. These are outputs of the assumed supported plant, not ratings.
+
+This is a normal-run result pending temporal comparison and fresh-process
+replay. The 1e-8 case and isolated-tail replay are running. The extended
+comparison retains every independent bank state and both tank/manifold plus
+all chamber pressures; 11 comparison/legacy tests pass in 0.414 s, including
+deliberate stowed-side-state and pressure corruptions. Limits were declared
+before the tight run; pressure comparison remains 50 Pa and valve fractions
+1e-5, with mass 1e-8 kg, gas/export energy 0.001 J, piston position 1e-6 m
+and piston speed 1e-4 m/s for the full-state bank comparison.
 
 ## Ownership and domain
 

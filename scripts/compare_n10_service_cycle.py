@@ -45,6 +45,16 @@ def compare(a,b):
         end_clock=abs(a['end_s']-b['end_s'])<=1e-4,
         discrete_samples=all(r['modes']==s['modes'] and r['isolated']==s['isolated'] for r,s in zip(a['samples'][:n],b['samples'][:n])))
     memory_error=None
+    bank_errors=None;bank_limits=None
+    if a['model'].get('caliper_bank') is not None:
+        count=a['model']['caliper_bank']['supply']['count']
+        # Mass kg, energy J, opening fractions; each independent chamber keeps
+        # its own x/v/export channels. No stowed-side or gas state is omitted.
+        bank_limits=np.r_[[1e-8,.001,1e-8,.001,1e-5],np.tile([1e-8,.001,1e-6,1e-4,1e-8,.001,.001,.001],count),.001,np.tile([1e-5,1e-5,.001],count)]
+        x,y=[np.asarray([r['bank_state'] for r in d['samples'][:n]]+[d['frames'][-1]['bank_state']],dtype=float) for d in (a,b)]
+        if x.shape!=y.shape or x.shape!=(n+1,len(bank_limits)) or not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):raise ValueError('Complete finite independent bank observations required')
+        if any(r['bank_controls']!=s['bank_controls'] for r,s in zip(a['samples'][:n],b['samples'][:n])):raise ValueError('Identical per-caliper commands required')
+        bank_errors=np.max(abs(x-y),axis=0);checks['complete_bank_state']=bool(np.all(bank_errors<=bank_limits))
     if a.get('controller')=='integral':
         x,y=a['controller_samples'],b['controller_samples'];count=min(len(x),len(y))
         if count==0 or any(abs(r['time_s']-s['time_s'])>1e-12 for r,s in zip(x[:count],y[:count])):raise ValueError('Matching sampled controller clocks required')
@@ -52,6 +62,7 @@ def compare(a,b):
         checks['controller_memory']=memory_error<=.001
     return dict(passed=all(checks.values()),checks=checks,errors=errors,end_errors=end_errors,event_time_error_s=event_error,
         phase_time_errors_s=phase_errors,common_samples=n,controller_memory_error_N=memory_error,hardware_safe=False,
+        bank_state_errors=None if bank_errors is None else bank_errors.tolist(),bank_state_limits=None if bank_limits is None else bank_limits.tolist(),
         scope='Temporal agreement of the same actual-state service-cycle experiment. A continuation pair shares its unchanged source-bound parent; it does not independently rerun that prefix.')
 
 

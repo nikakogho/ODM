@@ -16,7 +16,14 @@ LIMITS={**common.LIMITS,'reservoir_pressure_Pa':50.,'chamber_pressure_Pa':50.}
 
 
 def values(rows,key):
-    result=np.asarray([(r['gas'] if key.endswith('_pressure_Pa') else r)[key] for r in rows],dtype=float)
+    def value(r):
+        if 'bank' not in r:return (r['gas'] if key.endswith('_pressure_Pa') else r)[key]
+        if key=='reservoir_pressure_Pa':return [r['bank']['tank_pressure_Pa'],r['bank']['manifold_pressure_Pa']]
+        if key=='chamber_pressure_Pa':return [c['chamber_pressure_Pa'] for c in r['bank']['calipers']]
+        if key=='valve_fractions':
+            n=len(r['bank']['calipers']);return np.asarray(r['bank_state'][6+8*n:]).reshape(n,3)[:,:2]
+        return r[key]
+    result=np.asarray([value(r) for r in rows],dtype=float)
     if not np.all(np.isfinite(result)):raise ValueError('Finite physical observations required')
     return result
 
