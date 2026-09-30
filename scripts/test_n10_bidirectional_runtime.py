@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
 
     def test_parameterized_law_matches_separate_delta_oracle(self):
         m,s,fixed=self.datum();p=m.caliper_bank.supply.caliper;c=gas.Control(release=True)
-        for chamber in bank.supply.chambers(m.caliper_bank.supply,s.bank_state):
+        for chamber in bank.supply.chambers(m.caliper_bank.supply,s.bank_state[:m.caliper_bank.air_size]):
             a,ma=gas.evaluate(p,chamber,c,flow_fractions=(.4,.3))
             b,mb=oracle.evaluate(gas.evaluate,replace(p,bidirectional_supply=False),chamber,c,flow_fractions=(.4,.3))
             np.testing.assert_allclose(a,b,rtol=1e-13,atol=1e-10)
@@ -37,7 +37,7 @@ class Tests(unittest.TestCase):
         eps=1e-8
         derivative=(d.accounted(m,finish(y+eps*rate,0.,check=False))-d.accounted(m,finish(y-eps*rate,0.,check=False)))/(2*eps)
         self.assertAlmostEqual(derivative,0.,delta=2e-4)
-        p=m.caliper_bank.supply.caliper;z=bank.supply.chambers(m.caliper_bank.supply,s.bank_state)[0]
+        p=m.caliper_bank.supply.caliper;z=bank.supply.chambers(m.caliper_bank.supply,s.bank_state[:m.caliper_bank.air_size])[0]
         steps=gas.derivative_steps(p,z,gas.Control(release=True),np.ones(10))
         self.assertLess(steps[1],1.);self.assertLess(steps[3],1.)
 
