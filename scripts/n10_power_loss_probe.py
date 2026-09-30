@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import numpy as np
 from scripts import run_n10_service as service
 
 
@@ -42,24 +43,27 @@ def load(path):
 
 def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget_s=600.):
     if output.exists():raise ValueError('Fresh diagnostic output required')
-    if case not in CASES or tolerance not in (1e-7,1e-8) or not .8<end_s<=1.5 or not 0<budget_s<=1200:
+    if case not in CASES or tolerance not in (1e-7,1e-8) or not .8<end_s<=1.5 or abs(end_s/.01-round(end_s/.01))>1e-10 or not 0<budget_s<=1200:
         raise ValueError('Declared bounded diagnostic settings required')
     m,env,state,saved,input_hash=load(checkpoint)
     output.mkdir(parents=True);began=time.perf_counter();initial=state
     source={**service.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     energy=service.h.accounted(m,state)+env.potential(state.drive.q)
-    fixed=tuple(saved['fixed']);frames=[];intervals=[];joins=[];injected=False;failure=None;terminal=None;fault_join=None
+    fixed=tuple(saved['fixed']);frames=[];samples=[];intervals=[];joins=[];injected=False;failure=None;terminal=None;fault_join=None
+    grid=.4+np.arange(round((end_s-.4)/.01)+1)*.01
     def command(s):
         # Powered control continues the original reference. A disabled inverter
         # physically ignores that request; pilot-only loss need not disable it.
         return service.policy.force(s,length=saved['length'],travel=saved['travel'],
             mass=m.mechanical.hook_mass+m.mechanical.density/2,motion_authorized=True,unload_authorized=False)
-    def record(kind):
-        entry=dict(kind=kind,energy_error_J=service.h.accounted(m,state)+env.potential(state.drive.q)-energy,
-                   **service.observe(m,state,command))
-        frames.append(entry)
-        with (output/'observations.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(entry,allow_nan=False)+'\n')
-    record('initial')
+    def record(kind,sample=None):
+        actual=state if sample is None else sample
+        entry=dict(kind=kind,energy_error_J=service.h.accounted(m,actual)+env.potential(actual.drive.q)-energy,
+                   **service.observe(m,actual,command))
+        (frames if sample is None else samples).append(entry)
+        with (output/'observations.jsonl').open('a',encoding='utf-8') as f:
+            f.write(json.dumps(dict(channel='frames' if sample is None else 'samples',observation=entry),allow_nan=False)+'\n')
+    record('initial');record('sample',state)
     try:
         while state.drive.time<end_s-1e-12:
             now=state.drive.time
@@ -68,8 +72,10 @@ def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget
                 before=asdict(state);state=inject(state,case);injected=True
                 fault_join=dict(time_s=now,before=before,after=asdict(state));record('fault_injected')
             end=min(end_s,now+.01,.8 if now<.8-1e-12 else end_s)
+            times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
             state,row=service.stiff.advance(m,env,state,end-now,fixed=fixed,command=command,
-                clutch_capacity=120.,brake_capacity=None,isolated=False,tolerance=tolerance,maximum_step=.001)
+                clutch_capacity=120.,brake_capacity=None,isolated=False,tolerance=tolerance,maximum_step=.001,
+                sample_times=times,on_sample=lambda sample:record('sample',sample))
             intervals.append(row);record(row['event'] or 'interval')
             if row['event']=='bus_overvoltage':terminal=row['event'];break
             if row['event'] and row['event'].startswith(('brake_','clutch_')):
@@ -81,10 +87,11 @@ def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget
     except Exception as error:failure=repr(error)
     report=dict(case=case,tolerance=tolerance,initial=asdict(initial),final=asdict(state),
         model=asdict(m),checkpoint=str(checkpoint),checkpoint_sha256=input_hash,
-        injected=injected,fault_join=fault_join,frames=frames,intervals=intervals,joins=joins,
+        injected=injected,fault_join=fault_join,frames=frames,samples=samples,intervals=intervals,joins=joins,
         source_manifest=source,sources_unchanged=source=={**service.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
         failure=failure,terminal=terminal,elapsed_s=time.perf_counter()-began,
-        completed=bool(failure is None and terminal is None and abs(state.drive.time-end_s)<1e-10),
+        complete_samples=service.complete_grid(samples,grid),
+        completed=bool(failure is None and terminal is None and abs(state.drive.time-end_s)<1e-10 and service.complete_grid(samples,grid)),
         hardware_safe=False,scope='Supported point-load continuation from 0.4 s; fault at 0.8 s. Diagnostic actual power loss, not a complete mission or safety qualification.')
     (output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
     print({k:report[k] for k in ('case','completed','failure','terminal','elapsed_s','sources_unchanged')},flush=True)

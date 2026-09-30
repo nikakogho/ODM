@@ -153,6 +153,17 @@ rejects three drop-in comparators against the old mass/inertia/speed/torque
 allocations; seven focused tests pass. This is a real package uncertainty,
 not permission to continue treating the ideal disconnect as qualified.
 
+Both nominal retrieve/descend pairs and both fresh-process phase/held-tail
+restart checks pass at the supported service scope. No-release and slow-
+release fault pairs also pass their separate inhibition responses; blocked
+exhaust refinement is finishing. A combined inverter/pilot loss exposes a
+connected-battery diode-event closure defect, reproduced by a new small test.
+The pilot-only case completes but leaves elastic payload oscillation despite
+locked drum; an independent closed-form check reproduces it. Details and the
+pending minimal numerical repair are in [the diode investigation](n10-diode-event-investigation.md).
+These results do not close physical clutch choice, fault duty, moving housing,
+N09 dynamics, N10 as a whole, or the later integration/release milestones.
+
 ## N01 — mission and acceptance contract
 
 The machine-readable contract is `simulation/configs/n-programme-v1.json`.

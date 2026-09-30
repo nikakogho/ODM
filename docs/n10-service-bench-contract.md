@@ -259,3 +259,20 @@ duty for a holding caliper. Normal descent also completes in 297.126 s with
 101.774293 mm payout, 42.308080 A peak and 5.938e-9 J maximum energy discrepancy;
 its refined comparison remains pending. Slow-release inhibition now also
 passes its full paired fault-response comparison.
+
+The nominal campaign is now sealed: all four direction/tolerance runs and
+both comparisons pass, sources unchanged, 1,831.716 s total wall time.
+Descent's maximum paid-length disagreement is 1.558e-11 m and event-time
+disagreement 2.323e-10 s. Two fresh-process descent restarts also pass:
+141.560/145.580 s, all ten checkpoint probes and the exact uninterrupted
+2.30-to-3 s held tail (70 intervals). See `work/n10-descent-restarts-v1`.
+
+This completes E.1's declared supported service verification, not N10 overall.
+The ideal clutch, moving housing, physical actuator choice, long duty,
+temperature/wear extremes and broader electrical faults remain obligations.
+
+The three pneumatic-fault pairs are also sealed: six 3 s runs, three passing
+response/time comparisons, sources unchanged, 2,009.503 s total. Blocked exhaust
+retains motor support and refuses unloading/isolation at both tolerances.
+That is a conditional support response while power remains, not independent
+holding or protection against a second power failure.

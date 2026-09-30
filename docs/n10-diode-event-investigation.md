@@ -28,3 +28,32 @@ existing diode/battery/dump tests and the retained local failure. Afterwards,
 repeat the combined-loss continuation at both tolerances. The first failure
 and this test gap remain in the record. The parallel pilot-only probe does
 not enter the unpowered inverter branch and can be assessed independently.
+
+## Separate pilot-only result and independent mechanical check
+
+`work/n10-pilot-power-loss-v1` completes the 0.4-to-1.3 s diagnostic in
+257.854 s with unchanged sources. Power is removed from the brake pilot at
+0.8 s, while the inverter remains powered. The brake locks at 0.907775 s;
+by 1.3 s it has generated 0.794130 J friction heat and the controller still
+draws approximately -45.77 A actual motor current. The payload remains in
+motion at -0.181154 m/s even though the drum is held. This is not a safe-stop
+or nominal mission pass, and routine rated brake duty is not established.
+
+The saved environment explicitly has zero air density and strain viscosity.
+For this taut straight one-cell, fixed-length boundary, the independent scalar
+equation has inertia `m + rho*L/3`, gravity mass `m + rho*L/2`, and stiffness
+`EA/L`. Its closed-form oscillation matches all 41 held-tail observations:
+maximum position error 2.89e-15 m and velocity error 1.344e-13 m/s. Frequency is
+7.43045 Hz, displacement amplitude 3.89413 mm and speed amplitude 0.181805 m/s.
+This diagnoses behavior of the declared undamped model, not numerical
+instability or measured behavior of an actual rope. It does not authorize
+inserting convenient damping to claim a stop.
+
+The oracle and its three elementary checks are in
+`scripts/n10_held_payload_oracle.py`, `work/n10-held-payload-oracle-v1`, and
+`work/n10-held-payload-oracle-tests-v2`. Its first artifact attempt selected
+both sides of a zero-time event by clock alone and rejected the
+pre-event slipping row; selection now starts at the actual post-event row.
+Power-loss probes now request a full 91-point actual-time grid for future
+refinement. Seven focused sampling/injection/comparison checks pass; their
+synthetic orchestration fixtures are not new physical simulation evidence.

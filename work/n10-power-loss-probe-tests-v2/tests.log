@@ -1,0 +1,18 @@
+test_bad_case_rejected (scripts.test_n10_power_loss_probe.PowerLoss.test_bad_case_rejected) ... ok
+test_control_is_exact_noop (scripts.test_n10_power_loss_probe.PowerLoss.test_control_is_exact_noop) ... ok
+test_diagnostic_samples_are_requested_at_actual_common_times (scripts.test_n10_power_loss_probe.PowerLoss.test_diagnostic_samples_are_requested_at_actual_common_times) ... FAIL
+test_only_supply_flags_change (scripts.test_n10_power_loss_probe.PowerLoss.test_only_supply_flags_change) ... ok
+
+======================================================================
+FAIL: test_diagnostic_samples_are_requested_at_actual_common_times (scripts.test_n10_power_loss_probe.PowerLoss.test_diagnostic_samples_are_requested_at_actual_common_times)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_power_loss_probe.py", line 39, in test_diagnostic_samples_are_requested_at_actual_common_times
+    self.assertTrue(result['complete_samples']);self.assertTrue(result['completed'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+FAILED (failures=1)
