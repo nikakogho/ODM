@@ -33,3 +33,9 @@ The scalar oracle requires fixed origin/lateral coordinates, no damping,
 springs, bending or contact, and uninterrupted held material length. It cannot
 justify free-body, routed, finite-node or moving-housing claims. The separate
 N09 and full fault-stop qualifications remain open.
+
+Saved-state figure: `work/n10-post-loss-figure-v2/post-loss-slack.png`, rendered
+and visually inspected. It plots actual 10 ms motion/tension observations;
+shading uses independently calculated post-lock slack intervals. The earlier
+v1 figure is retained but v2 moves event labels clear of the data. No extension
+of the simulated trace or fabricated smooth trajectory is shown.

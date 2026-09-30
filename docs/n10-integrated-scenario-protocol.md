@@ -153,3 +153,24 @@ original generated-heat convention. Cooling or subsequently generated heat
 is not added twice. The failed v1 test receipt is retained. Short real hot-state
 integration, all initial-condition restarts and no-false-completion checks are
 part of the tool tests; full trajectories still need their own evidence.
+
+### Retained first faster-descent result
+
+`work/n10-sink-healthy-v1` stops at the guarded 2.3 s motor-stop check, not at
+the requested 3.5 s endpoint. It takes 379.955 s including compilation, with
+unchanged sources. Position error is +2.827 mm, paid speed -0.01575 m/s and
+payload speed -0.01732 m/s; the latter two fail the 0.01 m/s gate. Brake vent
+is inhibited. Peak observed paid speed is 0.51351 m/s (above the 0.5 m/s
+command peak); peak actual current 42.8728 A; maximum sampled energy residual
+3.96e-9 J. This is a retained controller/timing failure, not numerical failure
+or a qualified descent. The run does regenerate, reaching sampled battery
+charging current 6.86649 A, although the whole prefix still consumes 84.99 J.
+
+Before another full run, `scripts/n10_sink_settle_probe.py` continues the exact
+source-bound failure state with powered position hold and the brake released.
+No time, current, pressure, cable state or heat is reset. It asks when all
+actual 10 ms observations over 0.2 s meet the original position/speed gates.
+Two checks reject a quiet endpoint preceded by motion, missing clocks, gaps
+and nonfinite values. A new settling allowance will be based on this bounded
+suffix, then rechecked from a fresh initial state. This is not permission to
+relax stop limits or apply the holding caliper while moving.
