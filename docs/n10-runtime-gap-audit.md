@@ -1,7 +1,8 @@
 # N10 runtime gap audit — ahead-of-integration work
 
-N10 is not complete. The N09 direct-route campaign is source-frozen and is
-not changed by this audit or the new, unconnected loss primitive.
+N10 is not complete. The historical N09 direct-route evidence retains its
+original source snapshots. Current core changes invalidate old restart sources;
+old evidence is not rewritten or presented as a current-runtime pass.
 
 ## Already owned in the selected runtime
 
@@ -42,6 +43,7 @@ Existing N05/N06/N07 reduced witnesses and the N09 direct geometry differ.
    repeated thermal duty and actual descent/stop outcomes. No heat reset at
    a phase boundary; restart every added state and thermal/actuator memory.
 
-The next code integration should occur only after the running N09 source
-snapshot finishes. Parameter-law checks in this file do not advance N09 or
-authorize physical testing, ordering, or unsupported human-use claims.
+The N09 bounded comparisons have finished. N10A now joins the loss primitive
+to actual forces, selection, heat and restart; see
+[the integration checkpoints](n10-common-runtime-checkpoints.md). The remaining
+items stay open. No physical testing, ordering or human-use claim is authorized.

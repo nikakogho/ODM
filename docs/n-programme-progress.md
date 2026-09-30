@@ -24,6 +24,12 @@ return to those failed gates before integrated release. This is an explicit
 execution-order adjustment, not a relaxed physical or numerical acceptance.
 No human-only blocker has been reached.
 
+N10A now has an opt-in common-runtime shaft/traverse loss join, separate heat
+owners and exact restart. Twenty-nine focused checks pass in the source-bound
+`work/n10-drive-loss-tests-v1` receipt, including reduced stiff-interval time
+refinement. This does not close N10: backlash, thermal and actuator/fault joins
+follow [the N10 checkpoints](n10-common-runtime-checkpoints.md).
+
 ## N01 — mission and acceptance contract
 
 The machine-readable contract is `simulation/configs/n-programme-v1.json`.

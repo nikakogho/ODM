@@ -71,6 +71,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
+    if m.drive_loss is not None and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('Drive-loss layout currently requires full finite derivative and uniform error scale')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -185,7 +186,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         jac=derivative)
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
-    heat_indices=np.r_[np.arange(2*n+3,2*n+10),np.arange(len(origin)-3,len(origin))]
+    heat_indices=np.arange(2*n+3,len(origin))
     ledger=np.zeros(len(heat_indices));quadrature_info={};phase='heat_quadrature'
     def rates(t):
         nonlocal calls,ledger_calls

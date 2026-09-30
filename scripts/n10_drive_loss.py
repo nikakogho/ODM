@@ -1,6 +1,6 @@
 """Passive shaft/traverse loss primitive for the N10 common-runtime join.
 
-Not yet wired into the current N09 campaign. Assumed loss coefficients need
+Opt-in common electrical/hybrid runtime join. Assumed loss coefficients need
 sensitivity and later calibration; they are not manufacturer efficiency maps.
 Gear output and phased traverse remain separate physical ports even with the
 motor disconnected. This law gives no static self-locking or holding credit.

@@ -10,6 +10,7 @@ from scipy.optimize import root
 from . import variational_winding as w,variational_ports as ports
 from simulation.src.odm_sim import r14_electrical_transfer as electrical
 from simulation.src.odm_sim.stage12a2_energy_ports import finite
+from scripts import n10_drive_loss as losses
 
 
 @dataclass(frozen=True)
@@ -17,8 +18,11 @@ class Model:
     mechanical: w.Model
     electrical: electrical.Model
     numerical_backend: str = 'reference'
+    drive_loss: losses.Parameters | None = None
 
     def __post_init__(self):
+        if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
+        if self.drive_loss is not None and (self.drive_loss.traverse_coulomb_Nm or self.drive_loss.traverse_viscous_Nm_s) and not self.mechanical.traverse_rotor_inertia:raise ValueError('Traverse losses require an owned phased rotor')
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
             raise ValueError('Single physical motor and gear rotor inertias must match')
@@ -37,6 +41,7 @@ class State:
     clutch_heat: float = 0.
     brake_heat: float = 0.
     environment_heat: float = 0.
+    drive_loss_heat: tuple = (0.,0.)
 
 
 class CapacityTransition(ValueError):
@@ -63,6 +68,9 @@ def validate(m,s):
     w.validate(m.mechanical,s.q,s.v);finite(s.time,'time',nonnegative=True)
     finite(s.clutch_heat,'clutch heat',nonnegative=True);finite(s.brake_heat,'brake heat',nonnegative=True)
     finite(s.environment_heat,'environment heat',nonnegative=True)
+    if not isinstance(s.drive_loss_heat,tuple) or len(s.drive_loss_heat)!=2:raise ValueError('Separate gearbox and traverse heat required')
+    for value in s.drive_loss_heat:finite(value,'drive loss heat',nonnegative=True)
+    if m.drive_loss is None and any(s.drive_loss_heat):raise ValueError('Loss history requires its physical model')
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
     if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
@@ -76,7 +84,23 @@ def accounted(m,s):
         mechanical=compiled.mechanical_energy(compiled.parameters(m.mechanical),q,v)
     else:mechanical=w.kinetic(m.mechanical,q,v)+w.potential(m.mechanical,q)
     return float(mechanical+.5*m.electrical.gear.mesh_stiffness*delta**2
-                 +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat)
+                 +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat+sum(s.drive_loss_heat))
+
+
+def loss_ports(m,q,v):
+    """Relative shaft torques and matching heat, including motor isolation.
+
+    The material/shaft phase derivative is not the vertical-travel radius.
+    Relative coordinates already own the opposite housing reaction.
+    """
+    f=np.zeros(m.mechanical.size)
+    if m.drive_loss is None:return f,()
+    g=m.electrical.gear;mm=m.mechanical
+    mesh=g.mesh_stiffness*(q[-2]/g.ratio-q[-1])+g.mesh_damping*(v[-2]/g.ratio-v[-1])
+    phase=mm.traverse_rotor_ratio/float(w.winding_radius(mm,q[6]))
+    row=losses.evaluate(m.drive_loss,float(mesh),float(v[-1]),float(phase*v[6]))
+    f[-1]=row['gear_torque_Nm'];f[6]=phase*row['traverse_torque_Nm']
+    return f,(row['gear_heat_W'],row['traverse_heat_W'])
 
 
 def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,environment=None,_event_probe=False,fixed=()):
@@ -113,6 +137,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         g=m.electrical.gear;c=g.circuit
         mesh=g.mesh_stiffness*e[2]+g.mesh_damping*(v[-2]/g.ratio-v[-1])
         f=np.zeros(m.mechanical.size);f[-2]=c.kt*circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=output*r
+        loss_force,loss_heat=loss_ports(m,q,v);f+=loss_force
         heat=(0.,0.)
         environment_heat=0.
         if environment is not None:
@@ -144,12 +169,13 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
-        return np.concatenate((uu,acc,dc,heat,(environment_heat,)))
-    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat)))
+        return np.concatenate((uu,acc,dc,heat,(environment_heat,),loss_heat))
+    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else ()))
     def finish(final,elapsed,check=True):
         z=final[:n];u=final[n:2*n]
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
-        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,float(final[-3]),float(final[-2]),float(final[-1]))
+        heats=final[2*n+10:]
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.))
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
