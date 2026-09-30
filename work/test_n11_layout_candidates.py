@@ -30,13 +30,19 @@ class Tests(unittest.TestCase):
         c,exit=layout.candidate(reverse=True,widen=.10,relocate=True,outboard=True,balance_body=True)
         self.assertEqual({r['component'] for r in layout.inspect(c,exit)['body_proxy_intersections']},{'left_disc','right_disc'})
 
+    def test_ideal_eight_node_body_ports_balance_without_claiming_mount_structure(self):
+        from work import n11_eight_branch_mount as mount
+        c,r=mount.build();self.assertTrue(r['passed']);self.assertEqual(len(c['straps']),8)
+        self.assertFalse(r['structural_inventory_complete']);self.assertFalse(r['full_free_equilibrium']);self.assertFalse(r['body_contact_qualified'])
+        for left,right in zip(r['branches'][:4],r['branches'][4:]):self.assertAlmostEqual(left['tension_N'],right['tension_N'],places=9)
+
 
 if __name__=='__main__':
     import argparse,hashlib,json,time
     from pathlib import Path
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh test evidence required')
-    args.output.mkdir();paths=[Path(__file__),Path(layout.__file__),Path('work/n11_body_package_screen.py')]
+    args.output.mkdir();paths=[Path(__file__),Path(layout.__file__),Path('work/n11_body_package_screen.py'),Path('work/n11_eight_branch_mount.py'),Path('scripts/n09_direct_package.py')]
     sources=lambda:{**layout.a.source_manifest(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     before=sources();began=time.perf_counter()
     with (args.output/'tests.log').open('w',encoding='utf-8') as log:r=unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))

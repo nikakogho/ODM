@@ -52,3 +52,21 @@ repeat guide retention, structural, clearance and dynamic checks. No hidden
 angular constraint or automatic equal line split is permitted. The current
 two point straps remain in the candidate input only as an explicit unresolved
 placeholder, not as a newly accepted harness.
+
+## Eight-branch port reuse check
+
+`work/n11-eight-branch-mount-v2` applies the existing Stage 9B-1 nonnegative
+wrench solver to eight ideal body-fixed attachment nodes in the current
+variational state. All forces are tensile (approximately 108–184 N), and
+rest lengths are sized once then fixed in the normal input schema. The person
+force/moment residual is below 3e-11, total internal force/moment cancel, and
+the elastic body tangent is locally restoring **with the carrier fixed**.
+This verifies compatibility of the reused load-sharing law and current ports.
+
+It does not supply the rigid members connecting those eyes to the machine,
+resolve strap/equipment intersections, distribute forces through real webbing
+around skin, or prove free suspension. The ideal eyes may occupy equipment
+envelopes; routing and actual members must precede acceptance of this mounting.
+Do not add its mathematical pass to a hardware-feasibility tally. It is the
+port-level starting point for the actual N11 structure/contact join, not an
+alternative finished wearable design.

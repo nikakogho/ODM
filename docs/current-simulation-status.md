@@ -5,6 +5,37 @@ defines proposed N01–N22 execution milestones mapped to the existing R program
 Approved 29 September; [execution ledger](n-programme-progress.md) tracks the
 active programme. Approval does not change the physical/numerical acceptance status below.
 
+## 30 September: supported direct route and mounting redesign
+
+The owned single-layer store, moving guide/carriage and screw inertia are now
+integrated in the supported 50 mm retrieval. Its time and successive 16/32/48
+guide-contact-window comparisons pass. Original fine-case runtime failures
+remain retained separately from their reviewed exact-state continuations.
+A further ten seconds of brake-only holding and its time refinement pass.
+These are source-bound numerical witnesses, not physical validation.
+
+Independent 4/8/16 **free-span** refinements now complete a 0.4 s supported
+unloading/reloading disturbance and both spatial comparisons pass; its tighter
+time run is still active. The cable remains taut in that case. Stronger-slack
+and 810 kN public-class rigidity dynamics are separate active probes, not
+credited results. The 810 kN fresh equilibrium passes the unchanged gate.
+See [direct-route results](n09-direct-route-results.md).
+
+The old free-release fixture is not a finished harness: two collinear straps
+cannot balance its 471.7 N m carrier mounting moment. Its body box also
+intersects the battery/calipers. Early N11 layout changes remove the screened
+body/equipment intersections and reduce the approximate two-line weight moment,
+but increase equipment mass to 53.15 kg before unfinished mounting inventory.
+Single-line upright balance remains unresolved. See
+[mounting audit](n11-mount-load-path-audit.md) and
+[layout candidates](n11-layout-candidates.md).
+
+N09 is still open; N10–N18 are not complete. Launch/retrieval continuity with
+the detailed physical route, routed slack/reversal/capacity, representative
+free-body harness dynamics, complete thermal/fault/control joins and full duty
+remain computer work. No external-only blocker or full-system pass is asserted.
+The older dated sections below retain their original source-specific limits.
+
 ## 29 September: N09 integration and corrected winding geometry
 
 N01–N08 have checkpoint evidence; N09 remains open. The short rolling-guide

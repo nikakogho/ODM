@@ -226,3 +226,33 @@ force, current and guide-phase comparison passes. Evidence:
 hold, not hot-brake endurance, capacity loss, free-body stability or 16 m duty.
 The imported source-identical *physical* model and state are checked; the
 new numerical method means this is not labelled an identical-source replay.
+
+### Free-span unloading and public-class stiffness
+
+`n09_direct_package.reference` and the fresh initializer now accept independent
+`free_cells` and `ea_N` inputs. Three new input-contract tests, together with
+the three brake-only derivative tests, pass. Guide-contact resolution is no
+longer silently presented as long-span resolution. The first 4/8-cell, 1 m/s
+upward-velocity perturbations retain whole-case runtime stops at 0.31/0.28 s;
+neither reaches its requested 0.4 s horizon. Both remain taut and energy-valid.
+
+A separately named, opt-in `brake-guide-v1` numerical allocation uses physical
+units: at tolerance 1e-6, positions/angles 1e-8, ordinary speeds 1e-6 and guide
+spin 1e-3 rad/s. The latter is 3e-5 m/s at the 30 mm rim. This changes local
+solver effort, not force laws, physical damping or the end-to-end output gates.
+Its scope/refinement test passes. V2 completes the full 0.4 s at 4/8/16 free
+cells in 322.14/326.61/345.00 s including setup. Both spatial comparisons pass.
+The complete retained V1 prefixes also agree under the existing output gates;
+those prefix checks do not relabel the old whole-case failures.
+
+Seven strict comparator tests pass. The V2 tighter-time 8-cell case is still
+active. A 1.5 m/s perturbation and an 810 kN material case are separate probes
+aimed at actual unloading into slack; none is a launch or commanded manoeuvre.
+The impulse's added kinetic energy is explicitly included in its initial
+energy reference. A 145 N m brake capacity event terminates as a physical
+outcome rather than silently increasing the brake rating.
+
+The fresh 16-contact/8-free-cell equilibrium at EA=810 kN completes in 105.77 s;
+maximum unlocked acceleration is 7.53e-5 m/s² against 1e-4. The published
+stiffness class is documented in `n09-rope-public-input-review.md`; it is not
+measured rope identity, cyclic behavior, calibration or a load rating.
