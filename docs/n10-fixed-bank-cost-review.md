@@ -96,3 +96,36 @@ benefit does not justify making further batching refinement the critical path.
 Park 50 ms batching and reject it in the service driver for now. The next
 whole service candidate uses the original **10 ms** interval/control timing
 and the checked fixed-bank derivative, with the existing 1800 s cycle budget.
+
+## Bounded Jacobian warm-start diagnostic
+
+While that frozen service run executes, a separate diagnostic asks whether
+reusing the previous Radau Jacobian for only the next interval's first Newton
+request removes enough restart cost. Later derivative requests always evaluate
+the current Jacobian; event/failure/topology changes clear the cache. This is
+not a physical state cache, new ODE or lowered convergence/energy threshold.
+
+`work/n10-jacobian-reuse-benchmark-v1` completes two 100 ms common-runtime
+comparisons (held releasing and synthetic released/moving), each using ten
+original 10 ms intervals. All endpoint/event/energy/mass checks pass, unchanged
+sources, 213.855 s total including cold initialization. A separate exact-clock
+history check covers all eleven saved clocks with no interpolation; every
+declared state gate passes. It detects an intentionally corrupted interior
+velocity even when endpoints remain unchanged. Five focused helper/history
+tests pass in 0.673 s (`work/n10-jacobian-reuse-tests-v2`).
+
+Exclude the first interval from **both** methods before interpreting cost:
+held costs are 16.835/14.154 s fresh/reused; moving costs are 23.627/21.229 s.
+That is about 16% and 10% lower elapsed time in this small sample, not the
+misleading 7.5x ratio produced by comparing cold setup with warm execution.
+These cases contain no physical mode event, so actual event-branch reuse is
+not qualified just because a mocked cache-invalidation check passes.
+
+**Decision: park the optimization, not a new service default.** Its modest
+benefit does not remove the duration-driven full-cycle cost problem. Do not
+add another optimization campaign to the critical path. Retain original
+10 ms intervals and fresh fixed-bank Jacobians for the current candidate.
+If the 1800 s run expires before its 13 s arming phase ends, retain the failed
+prefix and review a duration-scaled campaign budget explicitly. That is a
+runtime-accounting decision, not permission to relax physical or numerical
+acceptance or resume a failed prefix as a completed parent mission.

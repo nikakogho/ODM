@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "name": "held_releasing",
+      "checks": {
+        "q": true,
+        "v": true,
+        "circuit": true,
+        "bank_state": true,
+        "thermal_energy": true,
+        "thermal_export": true
+      },
+      "errors": {
+        "q": 2.609024107869118e-15,
+        "v": 5.142553050063725e-13,
+        "circuit": 7.105427357601002e-15,
+        "bank_state": 1.6342482922482304e-13,
+        "thermal_energy": 7.105427357601002e-15,
+        "thermal_export": 2.1337098754514727e-16
+      },
+      "clocks": 11,
+      "post_first_interval_seconds": [
+        16.83451250055805,
+        14.154002399882302
+      ],
+      "post_first_interval_speed_ratio": 1.189381775200069,
+      "passed": true
+    },
+    {
+      "name": "synthetic_released_moving",
+      "checks": {
+        "q": true,
+        "v": true,
+        "circuit": true,
+        "bank_state": true,
+        "thermal_energy": true,
+        "thermal_export": true
+      },
+      "errors": {
+        "q": 1.865174681370263e-14,
+        "v": 9.052314453583676e-12,
+        "circuit": 3.552713678800501e-14,
+        "bank_state": 1.604050461690374e-13,
+        "thermal_energy": 3.4849900742983664e-13,
+        "thermal_export": 3.400058012914542e-16
+      },
+      "clocks": 11,
+      "post_first_interval_seconds": [
+        23.626519999932498,
+        21.228631399339065
+      ],
+      "post_first_interval_speed_ratio": 1.1129554023283899,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Read-only common-clock verification of the bounded warm-start diagnostic.",
+  "decision": "Diagnostic only. Modest measured warm-running benefit; do not enable in service or extend scope from endpoint agreement alone.",
+  "input_sha256": "73e144caa5b080de6be207ca58254c71b7d98d048c3e9b469e7ce13c96bdb468",
+  "source_sha256": "a7d343436fe3e964fd9c2d719748c956c54dedc7e3ef42f9338904b906dd9e56"
+}
