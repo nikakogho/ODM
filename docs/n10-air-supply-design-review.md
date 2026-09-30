@@ -70,3 +70,45 @@ For the regulated candidate, own one upstream reservoir, one downstream
 manifold, independent chambers and finite regulator/valve response; retain
 mass/enthalpy and fail-open/exhaust-blocked/low-supply outcomes. The moving
 housing proof is separate from this supported supply reference.
+
+## Finite regulated reference checkpoint
+
+`python -m scripts.run_n10_regulated_supply --output <fresh-folder>` now
+advances one finite high-pressure reservoir, one manifold and four independently
+moving caliper chambers. The candidate uses 4 L actual volume (the 5 L size at
+the conservative -20% volume assumption), 14 bar initial gauge and a 6.35 bar
+regulated target. The regulator's 2 ms area response and flow coefficients are
+explicit modelling assumptions, **not measured Festo performance**. Branch
+valves remain ideal commanded switches in this particular reference.
+
+`work/n10-regulated-supply-reference-v2` completes six trajectories in 269.74 s:
+healthy, one blocked exhaust, and regulator fail-open, each at 1e-7 and 1e-8.
+All paired numerical checks pass with unchanged sources: energy error below
+9.47e-8 J (gate 1e-5 J), mass error below 4.31e-16 kg (gate 1e-10 kg), paired
+state and event gates. The earlier v1 serialization failure is retained.
+
+- Healthy: three 1.5 s release / 1.5 s apply cycles; release-window minimum
+  gauge pressures 632.864, 633.351 and 632.927 kPa exceed the 586.054 kPa
+  catalogue release condition. Final pad force is 4557.88 N per caliper.
+- Blocked exhaust: that caliper ends with **zero pad force**; the other three
+  apply. Passing release-pressure and numerical checks does not make this a
+  fault-safe brake assembly. The fault is not repaired by the regulator.
+- Regulator fail-open: the trajectory terminates at the caliper's 100 psi
+  maximum. It is a failed design case, not a simulated protected continuation.
+
+These are supported actuator-only traces, not a moving person/disc, repeated
+mission endurance, calibrated regulator or joined finite-bus valve result.
+Relief capacity/response, independent exhaust/load-path redundancy, valve lag,
+actual usable reservoir endurance and updated mass/packaging remain open.
+
+## Internal-mass integration preparation
+
+The owned piston port replaces the piston's frozen point contribution in the
+existing inventory instead of adding its mass twice. Six new condensation
+checks and nine existing piston/supply checks pass in
+`work/n10-internal-condensation-tests-v1` (15 tests, 0.43 s). Independent full
+mass-matrix/saddle solves check acceleration, constrained acceleration and
+impulse recovery. Internal piston velocity must change during a housing
+impulse; projecting only the outer velocity violates internal momentum.
+Nonzero-target impulse work is signed work, not automatically dissipated heat.
+This port is preparation for the common runtime, not an already-completed join.
