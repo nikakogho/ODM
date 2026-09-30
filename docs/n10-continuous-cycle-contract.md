@@ -110,3 +110,38 @@ The chain audit now additionally checks each final checkpoint's integrity and
 exact final-state match, and requires every occurrence of a source hash to
 match rather than overwriting an earlier mismatch. The V2 real audit remains
 passing with the same physical numbers.
+
+## Retrieval pair and next-cycle inhibition
+
+The continuous 4-to-8 s retrieval refinement completes in 911.884 s. Its paired
+comparison passes all outputs, modes, actual phase clocks and endpoint:
+maximum paid-length discrepancy 6.914e-12 m, current 3.287e-7 A, event time
+1.903e-10 s. A fresh-process isolated 7.30-to-8.00 s replay exactly matches
+the uninterrupted final state (150.111 s, 70 intervals). This seals the declared
+second cycle, not repeated endurance.
+
+The attempted return descent is inhibited before movement. At the real 8 s
+parent endpoint, relative clutch speed is 0.013861693 rad/s, above the declared
+0.001 rad/s engagement guard; current, mesh, brake capacity and power checks
+pass. `work/n10-continuous-return-v1/rejection.json` records the observed CLI
+rejection; it is not a trajectory receipt. Residual rotor velocity is not reset
+and the speed threshold is not raised. A two-second maximum physical held-wait
+probe, 10 ms guard checks and a 600 s wall budget, tests whether the existing
+plant can become admissible before another cycle. That result remains pending.
+
+The off-grid epoch correction is prepared separately as `n10_absolute_schedule`.
+Its first translation test detects a floating-point boundary-side error in
+the inherited command switch. The correction evaluates command phase relative
+to the actual epoch and maps only values within eight floating-point ulps of
+the three command boundaries to the boundary. No physical state/time changes;
+a point 1e-7 s before the switch still uses the previous branch. Thirteen
+translation/legacy/timing checks pass (`work/n10-absolute-schedule-tests-v2`).
+It is not yet installed in the running physical driver.
+
+For installation, `n10_completed_parent_provenance` prepares a narrow completed-
+controller handoff: only the exact generator hash archived at `9704137` may
+differ. Every physical model/runtime source must still match, including the
+inner restart envelope. Original history and source receipts stay unchanged;
+this is a new controller following a completed parent, not replaying the old
+history with new code. Seven helper checks pass; actual handoff integration
+and physical continuation are still required.
