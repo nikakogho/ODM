@@ -222,3 +222,30 @@ integration test exercises the complete-grid report-writing path, while
 correctly keeping its full-mission flag false. Seventeen focused tests pass
 in `work/n10-service-report-tests-v1` (2.512 s, sources unchanged). Fresh
 full nominal and fault campaigns must supply the actual qualification.
+
+## First sealed guarded retrieval and restart
+
+`work/n10-guarded-service-campaign-v2/retrieve` completes all 301 physical
+samples through 3 s and passes the declared single-run gates in 495.025 s
+including compilation. Final paid-length change is -0.100232571 m; peak actual
+current is 45.197676 A and maximum reported energy discrepancy is 4.541e-9 J.
+The holding guard precedes motor unloading. Isolation occurs at 2.31 s,
+not at the 2.30 s request: the earlier mesh-torque check refuses it.
+
+Two fresh processes load all ten checkpoints and execute short continuations.
+Each additionally reruns the entire isolated 2.31-to-3 s tail (69 intervals).
+Both exactly match the uninterrupted final state and each other, recorded in
+`work/n10-service-restarts-v1`; wall times are 162.666/160.847 s. The scope is
+not a full-mission replay starting from every phase checkpoint. The tighter
+full retrieval and the opposite-direction pair remain pending at this update.
+
+The saved-state plot is `work/n10-service-figure-v3/motion.png`, rendered and
+visually inspected. The payload retains small elastic oscillations while
+the paid length is held. This is not evidence of a fully settled body or a
+free-wearer simulation; the bench's endpoint-speed gate is 0.01 m/s.
+
+The no-release fault pair completes and passes its separate response/time
+comparison: no commanded movement is authorized, then brake holding and drive
+isolation occur. Its nominal mission flag remains false. Those artifacts are
+under `work/n10-fault-service-campaign-v1/no_release*`; slow-release and blocked
+exhaust are still running, so the overall fault campaign is not sealed yet.

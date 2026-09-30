@@ -1,0 +1,59 @@
+# N10 disconnect: real-part compatibility screen
+
+30 September 2026. This is a decision checkpoint, not a selected replacement.
+The current supported service runtime still has ideal commanded 120 Nm clutch
+capacity; the output disconnect is not yet physically qualified.
+
+The public [Miki Pulley 101 specifications](https://www.mikipulley.co.jp/en/electromagnetic-clutches-brakes/onclutches/flange/101)
+provide friction-clutch torque, inertia, mass, power and response data. The
+80 Nm size is below the current 120 Nm capacity assumption. The 160 Nm size
+weighs 9.3 kg, consumes 45 W at its nominal coil condition, and lists 0.13 s
+torque decay. Its smaller rotating half has 0.0137 kg m2 inertia. Dynamic torque
+is specified at 100 rpm relative speed, not every slip speed or thermal duty.
+
+The [546 tooth-clutch specifications](https://www.mikipulley.co.jp/en/electromagnetic-clutches-brakes/onclutches/tooth/546)
+offer a 250 Nm comparator at 3.9 kg, 0.00185 kg m2 for its smaller rotating half
+and 1,500 rpm maximum rotation. Its 0.09/0.08 s pickup/release values are
+unloaded stationary references. Tooth engagement needs speed and alignment
+conditions; this is not a friction synchronizer or torque limiter.
+
+## Reproducible necessary bounds
+
+`python -m scripts.n10_disconnect_screen --output FRESH_DIRECTORY`
+
+The input file is `simulation/configs/n10-disconnect-comparators.json`.
+Eighteen pointwise cases cover three parts, 13/15 m/s line speeds and
+0.04/0.05695392875/0.075 m radii. They are deliberately not a changing-radius
+trajectory. Tests independently check rpm, kinetic energy, radius scaling,
+invalid inputs, artifact serialization and the distinction between screening
+and feasibility. Seven tests pass in `work/n10-disconnect-screen-tests-v1`.
+Results are in `work/n10-disconnect-screen-v1`.
+
+None is a drop-in replacement for the old 0.75 kg total hub/bearing/disconnect
+allocation and 0.00075 kg m2 retained interface inertia. At 10 m/s and 50 mm
+radius, the large friction comparator's smaller half alone stores 274 J,
+259 J above the old interface assumption. Two clutches add at least 17.1 kg
+against the old two interface allocations, before replacement supports/hubs.
+The tooth comparator already exceeds 1,500 rpm at 13 m/s even at 75 mm radius.
+
+These failures reject those **drop-in substitutions**, not every possible
+machine. The smaller rotating-half assumption is optimistic: actual mounting,
+hubs, bearings, open drag, balance, residual coupling and shaft loads can worsen
+the result. Catalogue timings are not first-order time constants and must not
+be silently substituted as such. No price or cheapness claim is supported.
+
+## Next decision
+
+Keep the current service bench explicitly conditional while finishing its
+guard/fault verification. Before closing D.2, compare a speed-rated low-inertia
+output dog/tooth disconnect with a separately accounted synchronizer, versus
+a complete friction-clutch package. Include physical engagement permissives,
+loaded release behavior, actuator supply/stored energy, retained launch inertia,
+new mass/geometry and power-loss behavior. A custom mechanism is a candidate,
+not a measured rating or a reason to omit these checks. Re-run affected launch
+and whole-device bounds before promoting it to the reference package. Moving
+the disconnect upstream is not a free fix: it retains gearbox inertia during
+launch and changes the previously tested topology.
+
+No runtime/model source was changed by this screen; the current frozen service
+campaigns remain attributable to their own model. N09, N10 and N18 remain open.

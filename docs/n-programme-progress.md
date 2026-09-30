@@ -142,6 +142,17 @@ selected tests now pass. Release and pre-unload holding guards are integrated;
 source-frozen full retrieve/descend pairs and saved parameter-sensitivity
 evidence are underway. Neither this hold nor the selected tests close N10.
 
+The guarded retrieval completes 3 s with all 301 samples and single-run
+gates passing. Two independent fresh processes load ten phase checkpoints
+and exactly reproduce the complete isolated tail's final state. The tighter
+retrieval and descent pair remain underway. The no-release fault pair passes
+its distinct response/time-comparison gates; nominal retrieval remains false
+for that inhibited case. [Service evidence](n10-service-bench-contract.md).
+The new [catalogue disconnect screen](n10-disconnect-hardware-screen.md)
+rejects three drop-in comparators against the old mass/inertia/speed/torque
+allocations; seven focused tests pass. This is a real package uncertainty,
+not permission to continue treating the ideal disconnect as qualified.
+
 ## N01 — mission and acceptance contract
 
 The machine-readable contract is `simulation/configs/n-programme-v1.json`.

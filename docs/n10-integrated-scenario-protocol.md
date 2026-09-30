@@ -23,6 +23,25 @@ are **safe modeled stop**, **continued motor support**, **inhibited operation**,
 or **failed support/domain limit**; successful numerical integration is a
 separate field. No hardware safety claim follows from the first label.
 
+### Bounded E.2c continuation probe
+
+`scripts/n10_power_loss_probe.py` starts from the source-bound nominal
+0.4 s motion checkpoint and continues to 1.3 s. At exactly 0.8 s it changes
+only inverter-control and/or pneumatic-pilot power flags. It retains the
+mechanical clutch, continuous current, pressure, valve opening, rotor/body
+state and all accumulated stores/heat. Four declared cases distinguish control,
+pilot loss, inverter loss and combined loss. Three focused tests check the
+injection's exact state preservation and reject undeclared cases.
+
+This first 600 s/case bounded experiment asks whether the existing component
+joins can physically continue through loss during loaded motion, and records
+brake slip, current and any terminal bus event. It is not a successful stop
+criterion, long hold or a calibrated emergency-braking rating. The current
+holding caliper's catalogue duty limitation remains. A completed diagnostic
+must receive temporal comparison and a physical load/heat/outcome assessment
+before broader fault qualification; a budget/domain failure is retained.
+Subsequent extension cannot reset the state at 1.3 s or erase post-fault motion.
+
 Every run records which actuator commands change, when, and whether an
 initial condition differs. Failed release is injected before scheduled motion;
 loss during motion uses the same initialized mission prefix. Faults never
