@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "tolerance": 1e-07,
+      "checks": {
+        "inlet_terminal": true,
+        "actual_terminal": true,
+        "inlet_root": true,
+        "chambers_below_limit": true,
+        "energy": true,
+        "mass": true
+      },
+      "passed": true,
+      "pressure_margins_Pa": [
+        -1.1641532182693481e-10,
+        54051.103916814434,
+        54051.10391681432,
+        689475.7293,
+        689475.7293
+      ],
+      "energy_error_J": 3.14321368932724e-09,
+      "mass_error_kg": 0.0
+    },
+    {
+      "tolerance": 1e-08,
+      "checks": {
+        "inlet_terminal": true,
+        "actual_terminal": true,
+        "inlet_root": true,
+        "chambers_below_limit": true,
+        "energy": true,
+        "mass": true
+      },
+      "passed": true,
+      "pressure_margins_Pa": [
+        -1.1641532182693481e-10,
+        54051.10390082467,
+        54051.10390082467,
+        689475.7293,
+        689475.7293
+      ],
+      "energy_error_J": 2.6775524020195007e-09,
+      "mass_error_kg": 0.0
+    }
+  ],
+  "event_time_error_s": 1.91580085129317e-12,
+  "sources_unchanged": true,
+  "elapsed_s": 77.8016965999268,
+  "scope": "Short common-runtime inlet fault from a real charged service checkpoint.\n\nRetain the motor request for 20 ms; inject only regulator-fail-open. This is\nnot a continuing service-controller mission or a protected safe outcome.\n",
+  "physical_outcome": "Unprotected inlet overpressure; rejected device outcome"
+}

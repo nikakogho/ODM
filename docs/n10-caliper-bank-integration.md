@@ -56,6 +56,23 @@ refilling/resetting between directions, not endurance or a complete wearable
 mission. Each tolerance of the return shares the same normal parent, rather
 than independently reproducing its earlier prefix.
 
+## Common-runtime unprotected inlet fault
+
+`work/n10-bank-inlet-fault-v1` starts from the actual charged 1.2 s checkpoint,
+retains all mechanical/electrical/gas stores and the instantaneous motor
+request, and changes only the regulator fault. Both time tolerances stop at
+`bank_manifold_overpressure` at 1.203686856 s, agreeing within 1.92e-12 s.
+The active chambers are still about 54.05 kPa below their pressure limit;
+chamber-only protection would miss this failure. Energy error is below
+3.15e-9 J, accounted air-mass change is zero and sources are unchanged.
+The paired diagnostic takes 77.802 s. The injected fault does not reset state.
+
+This is a verified **rejected device outcome** and a 20 ms requested,
+constant-motor-request probe, not a full service-controller or safe-stop
+mission. Its purpose is to retain the common-runtime counterexample before
+joining physical relief, not to terminate a failed trajectory and call the
+device protected.
+
 The source-bound four-panel figure in `work/n10-bank-service-figure-v3` was
 rendered and visually inspected. It shows actual saved motion, each caliper's
 pressure plus manifold/inlet pressure, active-disc capacity and motor current, with explicit fixed-housing
