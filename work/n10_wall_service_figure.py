@@ -48,7 +48,7 @@ def run(source,output):
     ax=axes[1,0];ax.plot(t,c['vessel_max_K'],color=orange,label='Hotter vessel gas')
     ax.plot(t,c['active_gas_max_K'],color=blue,label='Hotter active chamber gas')
     ax.axhline(373.15,color=red,ls='--',label='Vessel upper limit / chamber screen')
-    ax.set_ylabel('Gas temperature (K)');ax.legend(fontsize=9,loc='lower right')
+    ax.set_ylabel('Gas temperature (K)');ax.legend(fontsize=9,loc='lower left')
     ax=axes[1,1];ax.plot(t,c['motor_current_A'],color=blue);ax.set_ylabel('Motor current (A)')
     ax.set_title('Current is not battery current',loc='left',fontsize=11)
     isolation=d['transfer'].get('isolated_at_s')

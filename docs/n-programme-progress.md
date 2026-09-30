@@ -5,6 +5,21 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+The fresh restricted-air **bidirectional full service run now completes** at
+16.84 s: +0.400615 m payout/lowering, motor stop, actual brake takeover,
+electrical isolation and a full 0.7 s hold. Its original physical checks and
+separate source-bound pressure/temperature review pass. The frozen wrapper's
+known scalar-capacity reporting error remains a reporting failure. A fresh
+tighter repeat and exact hold replay are underway; no temporal pair is yet
+credited. Venting also reaches 220.761 K chamber gas, outside any verified
+low-temperature assembly claim. See [completed single-run checkpoint](n10-armed-service-checkpoint.md).
+
+Finite independent caliper-body heat storage has a prepared conservative port
+with 11 passing selected checks. Its common-runtime integration is being
+developed and tested in an isolated checkout while the main physical campaign
+remains frozen. It is not yet promoted or credited as an endurance result;
+see [the thermal join](n10-finite-caliper-body-join.md).
+
 Latest N10 arming evidence: restricted air at the existing service timing
 fails the actual two-caliper release guard at 1.2 s (254.015 kPa gauge versus
 586.054 kPa required; 105.586 Nm capacity still applied). The energy/current

@@ -1,0 +1,72 @@
+# Restricted-air full service: completed single-run checkpoint
+
+30 September 2026. This is a **fixed-housing, 120 kg point-load service bench**,
+with one-cell cable, ideal clutch and exact-state feedback. It is not the
+66.743 kg equipment package with a free wearer and does not close N10.
+
+## Completed physical result
+
+`work/n10-armed-bidirectional-service-v1/summary.json` completes all original
+physical gates at 16.84 s. The explicit candidate uses bidirectional caliper
+inlets, 1e-7 m2 inlet area, a 3 s charging phase and 10 s release wait. The
+same owned gas, wall, electrical and mechanical states continue throughout.
+
+| Output | Result |
+|---|---:|
+| Commanded paid-line change | +0.4 m, payout/lowering |
+| Actual final paid-line change | +0.400615344 m |
+| Motion authorization | 13.0 s |
+| Motor-stop check | 15.4 s |
+| Actual unload authorization | 15.84 s |
+| Actual electrical isolation | 16.14 s |
+| Completed isolated hold | 0.7 s |
+| Pre-motion creep | 0.1274 mm, not zeroed |
+| Maximum sampled energy residual | 7.22e-9 J |
+| Cycle-driver wall time | 2554.437 s, excluding fixture setup |
+
+The separate immutable-input review in
+`work/n10-armed-bidirectional-service-review-v1` also passes. All 241 scheduled
+10 ms observations from motion start through motor stop retain zero brake
+capacity, open mode, at least 2.001 mm pad clearance and at least 629.970 kPa
+active-chamber gauge pressure. The maximum sampled inlet/chamber gauge pressure
+in that window is 634.141 kPa, below the 689.476 kPa boundary. These are sampled
+screens, not guaranteed continuous extrema or product qualification.
+
+## Temperature boundary matters
+
+The vessel gases remain within the declared 263.15–373.15 K range; maximum
+manifold gas temperature is 369.790 K. The all-gas **upper** screen passes,
+with maximum active chamber gas temperature 344.127 K.
+
+However, venting cools the modeled active chamber gas to **220.761 K
+(-52.389 C)**. No verified lower seal/assembly temperature rating was included
+in those gates. A short gas transient is not the same as the body or seal
+temperature, but neither may be assumed harmless. Therefore “temperature
+checks pass” must not be expanded into a complete thermal/hardware claim.
+Finite caliper-body heat storage is being joined separately; exhaust cooling,
+seal response, moisture and actual assembly limits remain explicit questions.
+
+## Retained reporting failure
+
+After saving the complete physical result, the frozen wrapper exits with code
+1 from its known capacity-schema error in `n10_service_pressure_window.py`:
+`TypeError: object of type 'float' has no len()`.
+
+The actual observation is scalar brake capacity. The separately tested reviewer
+uses that schema, verifies every physical source hash and adds the explicit
+pressure/temperature checks without modifying the original receipt. Wrapper
+reporting did **not** succeed; physical completion and reviewed acceptance are
+separate recorded outcomes. The original failed reporting code stays frozen
+through the paired campaign so the repeat uses identical physical sources.
+
+## Qualification still running
+
+The fresh 1e-8 repeat and actual isolated-tail replay have started. Motion/
+settling replay and the full temporal comparison are also required. Until
+these pass, this is a reviewed **single run**, not a numerically qualified pair.
+The old failed prefixes and weaker thermal/arming candidates remain failed.
+
+The actual trace was rendered and inspected in
+`work/n10-armed-bidirectional-service-figure-v2/service-trace.png`. V1's legend
+partially obscured the cold exhaust minimum; v2 moves it clear of that result.
+The figure does not animate a failed solver prefix or represent a free wearer.
