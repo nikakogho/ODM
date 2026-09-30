@@ -60,12 +60,12 @@ def fixture(scenario='nominal'):
 def observe(m,state,command):
     if m.caliper_bank is not None:
         s=state.drive;p=m.caliper_bank
-        _,meta=d.bank_law.evaluate(p,s.bank_state,s.bank_controls,s.circuit[1],d.bank_gravity(m,s.q),s.bank_regulator_fault)
+        _,meta=d.bank_law.evaluate(p,s.bank_state,s.bank_controls,s.circuit[1],d.bank_gravity(m,s.q),s.bank_regulator_fault,s.bank_relief_fault)
         return dict(time_s=s.time,paid_length_m=s.q[6],payload_down_m=s.q[7],payload_speed_m_s=s.v[7],paid_speed_m_s=s.v[6],
             current_A=s.circuit[0],bus_V=s.circuit[1],ocv_V=s.circuit[2],circuit_heat_J=s.circuit[3:],brake_heat_J=s.brake_heat,
             clutch_heat_J=s.clutch_heat,drive_loss_heat_J=s.drive_loss_heat,thermal_energy_J=s.thermal_energy,thermal_export_J=s.thermal_export,
             capacity_Nm=d.capacity_limits(m,s.thermal_energy,(120.,None),bank=s.bank_state)[1],request_N=command(s),modes=state.modes,
-            isolated=s.isolated,bank=meta,bank_state=s.bank_state,bank_controls=[asdict(c) for c in s.bank_controls],
+            isolated=s.isolated,bank=meta,bank_state=s.bank_state,bank_controls=[asdict(c) for c in s.bank_controls],bank_regulator_fault=s.bank_regulator_fault,bank_relief_fault=s.bank_relief_fault,
             dump=asdict(s.dump_state),inverter=asdict(s.inverter_state),pilot_heat_J=sum(s.bank_state[p.air_size+3*i+2] for i in range(p.supply.count)))
     s=state.drive;valve=d.valve_law.evaluate(m.valves,s.valve_state,s.pneumatic_control,s.circuit[1])[1]
     gas=pneu.evaluate(d.pneumatic_plant(m,s.q),s.pneumatic_state,s.pneumatic_control,flow_fractions=valve['flow_fractions'])[1]

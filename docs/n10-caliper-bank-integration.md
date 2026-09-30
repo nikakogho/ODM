@@ -82,6 +82,17 @@ labels/legends were visually checked after the inlet channel was added.
 
 ## Ownership and domain
 
+The optional finite relief port now joins the same common-runtime manifold.
+It adds opening, exported mass and exported enthalpy only; no duplicate tank,
+gas store or electrical supply. Healthy, stuck-open and stuck-closed states
+are explicit restart/command fields. Disabled relief preserves the prior
+bank law exactly. The selected 31-test integration regression passes in
+86.184 s with unchanged sources (`work/n10-common-relief-tests-v1`). Tests
+cover shared RHS/energy/mass, ledger indices, actual restart, fault ownership
+and a short refined common-runtime interval. This is not yet a protected
+regulator-failure mission. The next fresh-state campaign tests that outcome
+with every inlet/chamber pressure root active, without rewriting old states.
+
 The supported bank replaces the old aggregate piston and valve. It contains
 one finite tank, one manifold, regulator opening, four independent gas/piston
 records and four finite valves. There is **no battery in the bank**: pilot

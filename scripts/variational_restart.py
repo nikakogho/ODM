@@ -36,7 +36,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_dump.py')
     paths.append(ROOT/'scripts/n10_inverter.py')
     paths.extend(ROOT/'scripts'/name for name in ('n10_internal_piston_port.py','n10_internal_condensation.py','n10_piston_dynamics.py'))
-    paths.extend(ROOT/'scripts'/name for name in ('n10_caliper_bank.py','n10_regulated_supply.py'))
+    paths.extend(ROOT/'scripts'/name for name in ('n10_caliper_bank.py','n10_regulated_supply.py','n10_relief_port.py'))
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
@@ -52,8 +52,9 @@ def restore(template,data):
         if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact caliper-bank parameter fields required')
         supply=restore(template.supply,data['supply']);k=supply.count
         if not isinstance(data['active_calipers'],list):raise ValueError('Explicit active caliper list required')
-        special={'supply','valves','active_calipers','piston_axes_local'}
-        return d.bank_law.Parameters(supply=supply,valves=restore(template.valves,data['valves']),active_calipers=tuple(data['active_calipers']),piston_axes_local=restore(((0.,1.,0.),)*k,data['piston_axes_local']),**{key:restore(getattr(template,key),data[key]) for key in data if key not in special})
+        special={'supply','valves','active_calipers','piston_axes_local','relief'}
+        relief=None if data['relief'] is None else restore(d.bank_law.relief_port.Parameters(),data['relief'])
+        return d.bank_law.Parameters(supply=supply,valves=restore(template.valves,data['valves']),active_calipers=tuple(data['active_calipers']),piston_axes_local=restore(((0.,1.,0.),)*k,data['piston_axes_local']),relief=relief,**{key:restore(getattr(template,key),data[key]) for key in data if key not in special})
     if isinstance(template,d.dump_law.Parameters):
         if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact dump parameter fields required')
         return d.dump_law.Parameters(**data)
@@ -98,6 +99,7 @@ def commands(rows,model=None):
         required={'time','request','clutch_capacity','brake_capacity','isolated'}|({'pneumatic_control'} if pneumatic else set())|({'dump_fault'} if model is not None and model.dump is not None else set())
         if model is not None and model.inverter is not None:required.add('inverter_powered')
         if bank:required.update(('bank_controls','bank_regulator_fault'))
+        if bank and model.caliper_bank.relief is not None:required.add('bank_relief_fault')
         if not isinstance(row,dict) or set(row)!=required:raise ValueError('Exact command fields required')
         if 'dump_fault' in row and row['dump_fault'] not in ('none','open','short'):raise ValueError('Explicit dump fault schedule required')
         if 'inverter_powered' in row and type(row['inverter_powered']) is not bool:raise ValueError('Explicit inverter control-power schedule required')
@@ -107,6 +109,7 @@ def commands(rows,model=None):
         if bank:
             if row['brake_capacity'] is not None or not isinstance(row['bank_controls'],list) or len(row['bank_controls'])!=model.caliper_bank.supply.count or row['bank_regulator_fault'] not in ('healthy','open','closed'):raise ValueError('Complete physical bank schedule required')
             for control in row['bank_controls']:restore(d.pneumatic_law.Control(),control)
+            if model.caliper_bank.relief is not None and row['bank_relief_fault'] not in ('healthy','open','closed'):raise ValueError('Explicit relief fault schedule required')
         for k in (('time','request','clutch_capacity') if pneumatic or bank else ('time','request','clutch_capacity','brake_capacity')):
             if type(row[k]) not in (int,float) or not np.isfinite(row[k]):raise ValueError('Finite command required')
         capacities=(row['clutch_capacity'],) if pneumatic or bank else (row['clutch_capacity'],row['brake_capacity'])

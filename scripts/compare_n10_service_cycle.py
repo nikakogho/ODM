@@ -51,9 +51,11 @@ def compare(a,b):
         # Mass kg, energy J, opening fractions; each independent chamber keeps
         # its own x/v/export channels. No stowed-side or gas state is omitted.
         bank_limits=np.r_[[1e-8,.001,1e-8,.001,1e-5],np.tile([1e-8,.001,1e-6,1e-4,1e-8,.001,.001,.001],count),.001,np.tile([1e-5,1e-5,.001],count)]
+        if a['model']['caliper_bank'].get('relief') is not None:bank_limits=np.r_[bank_limits,1e-5,1e-8,.001]
         x,y=[np.asarray([r['bank_state'] for r in d['samples'][:n]]+[d['frames'][-1]['bank_state']],dtype=float) for d in (a,b)]
         if x.shape!=y.shape or x.shape!=(n+1,len(bank_limits)) or not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):raise ValueError('Complete finite independent bank observations required')
         if any(r['bank_controls']!=s['bank_controls'] for r,s in zip(a['samples'][:n],b['samples'][:n])):raise ValueError('Identical per-caliper commands required')
+        if any(r.get(k,'healthy')!=s.get(k,'healthy') for r,s in zip(a['samples'][:n],b['samples'][:n]) for k in ('bank_regulator_fault','bank_relief_fault')):raise ValueError('Identical bank fault histories required')
         bank_errors=np.max(abs(x-y),axis=0);checks['complete_bank_state']=bool(np.all(bank_errors<=bank_limits))
     if a.get('controller')=='integral':
         x,y=a['controller_samples'],b['controller_samples'];count=min(len(x),len(y))

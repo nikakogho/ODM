@@ -15,7 +15,10 @@ def release(model,state,value):
 
 
 def commands(model,state):
-    if model.caliper_bank is not None:return dict(bank_controls=[asdict(c) for c in state.bank_controls],bank_regulator_fault=state.bank_regulator_fault)
+    if model.caliper_bank is not None:
+        result=dict(bank_controls=[asdict(c) for c in state.bank_controls],bank_regulator_fault=state.bank_regulator_fault)
+        if model.caliper_bank.relief is not None:result['bank_relief_fault']=state.bank_relief_fault
+        return result
     return dict(pneumatic_control=asdict(state.pneumatic_control))
 
 

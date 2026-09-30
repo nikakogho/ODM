@@ -21,7 +21,7 @@ def values(rows,key):
         if key=='reservoir_pressure_Pa':return [r['bank']['tank_pressure_Pa'],r['bank']['manifold_pressure_Pa']]
         if key=='chamber_pressure_Pa':return [c['chamber_pressure_Pa'] for c in r['bank']['calipers']]
         if key=='valve_fractions':
-            n=len(r['bank']['calipers']);return np.asarray(r['bank_state'][6+8*n:]).reshape(n,3)[:,:2]
+            n=len(r['bank']['calipers']);return np.asarray(r['bank_state'][6+8*n:6+11*n]).reshape(n,3)[:,:2]
         return r[key]
     result=np.asarray([value(r) for r in rows],dtype=float)
     if not np.all(np.isfinite(result)):raise ValueError('Finite physical observations required')

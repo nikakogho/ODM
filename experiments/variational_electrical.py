@@ -86,6 +86,7 @@ class State:
     bank_state: tuple = ()
     bank_controls: tuple = ()
     bank_regulator_fault: str = 'healthy'
+    bank_relief_fault: str = 'healthy'
 
 
 class CapacityTransition(ValueError):
@@ -142,10 +143,11 @@ def validate(m,s):
         if m.pneumatic_mount is not None and s.pneumatic_control.leakage_area:raise ValueError('Moving sealed reference forbids unowned leakage momentum')
     if not isinstance(s.valve_state,tuple):raise ValueError('Immutable owned valve state required')
     if m.caliper_bank is None:
-        if s.bank_state or s.bank_controls or s.bank_regulator_fault!='healthy':raise ValueError('Bank state requires its physical owner')
+        if s.bank_state or s.bank_controls or s.bank_regulator_fault!='healthy' or s.bank_relief_fault!='healthy':raise ValueError('Bank state requires its physical owner')
     else:
         if not isinstance(s.bank_state,tuple) or not isinstance(s.bank_controls,tuple) or s.bank_regulator_fault not in ('healthy','open','closed'):raise ValueError('Immutable complete bank states and fault required')
         bank_law.validate(m.caliper_bank,s.bank_state,s.bank_controls)
+        if s.bank_relief_fault not in ('healthy','open','closed') or (m.caliper_bank.relief is None and s.bank_relief_fault!='healthy'):raise ValueError('Explicit relief fault requires its physical owner')
     if m.valves is None:
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
     else:valve_law.validate(s.valve_state)
@@ -371,14 +373,14 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
             result=np.concatenate((result,stored,cooling))
         if plant is not None:result=np.concatenate((result,gas_rates,valve_rates))
-        if m.caliper_bank is not None:result=np.concatenate((result,bank_law.evaluate(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]),bank_gravity(m,q),s.bank_regulator_fault)[0]))
+        if m.caliper_bank is not None:result=np.concatenate((result,bank_law.evaluate(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]),bank_gravity(m,q),s.bank_regulator_fault,s.bank_relief_fault)[0]))
         return result
     y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state,s.bank_state))
     def finish(final,elapsed,check=True):
         z=final[:n];u=final[n:2*n]
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
         heats=final[2*n+10:heat_end]
-        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:valve_end])),bank_state=tuple(map(float,final[bank_start:])),bank_controls=s.bank_controls,bank_regulator_fault=s.bank_regulator_fault)
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:valve_end])),bank_state=tuple(map(float,final[bank_start:])),bank_controls=s.bank_controls,bank_regulator_fault=s.bank_regulator_fault,bank_relief_fault=s.bank_relief_fault)
         if dump_state is not None:
             from dataclasses import replace
             result=replace(result,dump_state=dump_state)
@@ -405,7 +407,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     rhs.thermal_start=heat_end
     rhs.electrical_rates=electrical_rates
     rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,valve_end),np.array([],dtype=int) if m.caliper_bank is None else bank_start+bank_law.ledgers(m.caliper_bank)]
-    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())+(tuple(range(len(rhs.ledger_indices)-m.caliper_bank.supply.count,len(rhs.ledger_indices))) if m.caliper_bank is not None else ())
+    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())+(tuple(len(rhs.ledger_indices)-len(bank_law.ledgers(m.caliper_bank))+i for i in bank_law.positive_ledgers(m.caliper_bank)) if m.caliper_bank is not None else ())
     rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[rhs.ledger_indices]
     rhs.derivative_scales=np.ones_like(y)
     if plant is not None:
@@ -418,6 +420,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         rhs.derivative_scales[bank_start+np.array([0,2]+[j for i in range(b.supply.count) for j in (5+8*i,9+8*i)])]=.001
         rhs.derivative_scales[bank_start+np.array([7+8*i for i in range(b.supply.count)])]=.001
         rhs.derivative_scales[bank_start+np.array([8+8*i for i in range(b.supply.count)])]=.1
+        if b.relief is not None:rhs.derivative_scales[bank_start+b.size-2]=.001
     def derivative_steps(actual,relative_step):
         steps=relative_step*np.maximum(rhs.derivative_scales,np.abs(actual))
         if plant is not None:
