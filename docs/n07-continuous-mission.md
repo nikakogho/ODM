@@ -28,10 +28,34 @@ The first free branch expires its interval budget during cold compilation
 before any physical advancement. It is retained as failed, not a physical
 instability. The separate warmup helper evaluates the unchanged RHS without
 advancing the state, records setup cost, and preserves the 120 s physical
-interval budget. The first warmed retry is running. Body/equipment review
+interval budget. Body/equipment review
 uses actual saved poses and oriented box proxies; seven focused support/
 geometry-review checks pass. Overlaps will flag missing geometry/contact
 physics rather than inventing a contact force after the fact.
+
+### Geometry defect found before mission completion
+
+The initial recorded-body review found the original battery box overlapping
+the rigid torso proxy by a 0.125 m separating-axis projection margin. Both
+running suffixes were deliberately stopped; their termination receipts identify
+the last durable join checkpoint. Neither is a completed supported or free
+mission. The tighter original launch also retains a cold-compilation interval
+timeout before advancement; there is no useful reason to repeat that layout.
+
+A bounded search moves **only the battery**, from `[0, 0.22, -0.20]` to
+`[0, 0.30, 0]` m in assembly coordinates. It preserves the person, every strap,
+all masses and all other components. Of 126 positions, 31 clear the body and
+every other rigid equipment box by at least 0.01 m; the minimum-translation
+choice has minimum projection clearance 0.04 m. This does not supply mounts,
+wire routing, dynamic clearance or fitted human geometry.
+
+Evidence: `work/n10-battery-layout-v1`, two selected layout tests, and five
+selected initial-body/review tests in `work/n10-relocated-preflight-tests-v1`.
+The latter also verifies that the old battery overlap is still rejected.
+The corrected launch requires this initial preflight, compiles its unchanged
+RHS without advancing the physical state, then retains the original 120 s
+interval budget. Its new launch and mission results must be assessed on their
+own source-bound artifacts; they cannot inherit the original layout's pass.
 
 ## Historical reduced checkpoint
 

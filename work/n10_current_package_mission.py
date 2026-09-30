@@ -42,11 +42,11 @@ def prepare(doc,geometry):
     return c,mission.reference(),contract
 
 
-def run(output):
+def run(output,package_path=decision.PACKAGE):
     if output.exists():raise ValueError('Fresh mission-input output required')
-    paths=(decision.PACKAGE,decision.GEOMETRY,Path(__file__),Path(decision.__file__))
+    paths=(package_path,decision.GEOMETRY,Path(__file__),Path(decision.__file__))
     sources={**launch.sources(),**{str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
-    doc=json.loads(decision.PACKAGE.read_bytes());geometry=json.loads(decision.GEOMETRY.read_bytes())
+    doc=json.loads(package_path.read_bytes());geometry=json.loads(decision.GEOMETRY.read_bytes())
     c,mc,contract=prepare(doc,geometry);contract['source_manifest']=sources
     contract['sources_unchanged']=all(hashlib.sha256((Path(k) if Path(k).is_absolute() else a.restart.ROOT/k).read_bytes()).hexdigest()==v for k,v in sources.items())
     output.mkdir(parents=True)
@@ -56,4 +56,4 @@ def run(output):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);run(p.parse_args().output)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--package',type=Path,default=decision.PACKAGE);x=p.parse_args();run(x.output,x.package)
