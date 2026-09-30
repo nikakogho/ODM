@@ -155,14 +155,30 @@ not permission to continue treating the ideal disconnect as qualified.
 
 Both nominal retrieve/descend pairs and both fresh-process phase/held-tail
 restart checks pass at the supported service scope. No-release and slow-
-release fault pairs also pass their separate inhibition responses; blocked
-exhaust refinement is finishing. A combined inverter/pilot loss exposes a
+release fault pairs also pass their separate inhibition responses; the blocked
+exhaust pair now also passes its retained-motor-support response and refinement.
+A combined inverter/pilot loss exposed a
 connected-battery diode-event closure defect, reproduced by a new small test.
 The pilot-only case completes but leaves elastic payload oscillation despite
 locked drum; an independent closed-form check reproduces it. Details and the
-pending minimal numerical repair are in [the diode investigation](n10-diode-event-investigation.md).
+minimal numerical repair are in [the diode investigation](n10-diode-event-investigation.md).
+The diode event now captures its own branch sign instead of a subsequently
+overwritten battery-loop variable. The 149 tests in 39 selected N10 modules pass, with no
+skips and unchanged sources, in `work/n10-all-selected-tests-v1` (266.532 s).
+This is the selected N10 suite, not a whole-project regression. A fresh-prefix
+four-case power-loss campaign is checking the repaired integrated response.
 These results do not close physical clutch choice, fault duty, moving housing,
 N09 dynamics, N10 as a whole, or the later integration/release milestones.
+
+The fresh combined-loss pair now completes and passes temporal comparison:
+maximum downward displacement after loss 46.49 mm, observed peak payload speed
+0.6015 m/s, drum recapture at 0.959874 s, and 42.21 J added brake heat. The
+payload is still oscillating at 1.3 s; this is **not a settled-stop result**.
+Other power-state pairs remain in progress. The nominal slow descent consumes
+379.85 J of chemical energy and generates zero dump heat, so E.2d needs a
+genuinely regenerative profile. Its prospective 0.4 m / 1.5 s motion is defined
+in [the integrated protocol](n10-integrated-scenario-protocol.md), with eight
+scenario-selection/timing tests passing; no such trajectory is yet credited.
 
 ## N01 — mission and acceptance contract
 

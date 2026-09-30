@@ -98,3 +98,45 @@ generic solver or unbounded cable-tolerance campaign is not authorized by E.
 Before N10 completion, resolve its remaining model joins and qualify the
 actual provisional package. Before N13/N16, return to N09's failed dynamic
 guide/slack cases. N18 cannot be claimed while either remains open.
+
+## E.2d prospective sink-stress profile
+
+The qualified 0.1 m / 1 s nominal descent is a poor sink stress: its actual
+receipt consumes 379.845 J chemical energy, dissipates 455.313 J motor heat
+and 30.335 J ESC heat, and generates zero dump heat. Sampled battery current
+ranges from -0.002246 to +5.99491 A (positive discharge). Therefore changing
+only the dump switch in that run would not test sustained regenerated power.
+These figures belong to `work/n10-guarded-service-campaign-v2/descend`.
+
+Prospective replacement stress profile: same supported 120 kg fixture and
+initial paid length, 0.4 m descent over 1.5 s using the same quintic reference;
+peak commanded line speed 0.5 m/s. Retain 0.2 s release, 0.4 s motion start,
+0.4 s settling allowance, 0.2 s brake-return check interval, 0.3 s unloading
+and 0.7 s isolated hold. Total 3.5 s. Actual guards, not these scheduled times,
+authorize motion, unloading and isolation. The larger motion must pass a
+healthy nominal run before using its fault outcomes as joined evidence.
+
+`scripts/n10_service_schedule.py` makes timing explicit and uses an absolute
+cycle epoch without resetting physical state. It is not integrated yet.
+The default schedule reproduces the old controller over 301 clocks and all
+release/unload permission combinations. Derivative, peak-speed, continuity,
+epoch-translation and invalid-duration tests also pass.
+
+`scripts/n10_regen_scenario_screen.py` uses actual provisional circuit/gear
+coefficients in an independent constant-radius steady-lowering balance. Its
+24 points cover 120/175.21448 kg, three radii and four speeds. This selects a
+test, not a validated trajectory. The 175 kg points are separate whole-mass
+bounds, not a hidden change to the supported fixture. Traverse, compliance,
+acceleration, thermal feedback and battery dynamics are omitted explicitly.
+Four checks cover lossless power, complete included loss partition, direction
+change and invalid domains. Receipts: `work/n10-regen-scenario-screen-v1`
+and `work/n10-sink-scenario-tools-tests-v1` (eight tests, no skips).
+
+After the healthy profile, run full initial battery with healthy dump, open
+dump, and initially hot/tripped dump. Full battery is an initial operating
+condition, not a discontinuous mid-run OCV reset. Hot-dump stored energy must
+be included in the initial ledger, not injected without work accounting.
+Keep actual BMS, bus, thermal and brake events. No bus clamp, current reset,
+automatic safe-stop assertion or invented controller fault response. Compare
+terminal events as well as completed trajectories at both tolerances; an
+overvoltage terminal is a retained model-domain failure, never a pass.
