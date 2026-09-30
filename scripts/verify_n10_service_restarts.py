@@ -1,0 +1,60 @@
+"""Fresh-process, exact-state short continuation probes at service checkpoints."""
+import argparse,json,hashlib,subprocess,sys,time
+from pathlib import Path
+from dataclasses import replace,asdict
+import numpy as np
+from scripts import run_n10_service as service
+
+
+def worker(directory,output):
+    if output.exists():raise ValueError('Fresh restart receipt required')
+    summary=json.loads((directory/'summary.json').read_bytes())
+    if not summary['passed']:raise ValueError('A passing full service trace is required')
+    rows=[];began=time.perf_counter()
+    for name in summary['checkpoints']:
+        path=directory/name;raw=path.read_bytes();saved=json.loads(raw)
+        for file,digest in saved['source_manifest'].items():
+            p=Path(file);p=p if p.is_absolute() else service.restart.ROOT/p
+            if not p.resolve().is_relative_to(service.restart.ROOT) or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:raise ValueError('Checkpoint source mismatch')
+        m,env,state,commands,dt,energy=service.restart.unpack(service.restart.canonical(saved['runtime']))
+        if not np.isfinite(saved['length']) or saved['travel'] not in (-.1,.1):raise ValueError('Declared controller target required')
+        now=state.drive.time;isolated=saved['isolated']
+        if now>=.2-1e-12 and (saved['preload'] is None or abs(saved['preload'])>=5.):raise ValueError('Release requires passed preload')
+        if now>=1.8-1e-12:
+            stop=saved['stop_check']
+            if stop is None or abs(stop['position_error_m'])>=.005 or max(abs(stop['paid_speed_m_s']),abs(stop['payload_speed_m_s']))>=.01:raise ValueError('Brake application requires passed motor stop')
+        if now>=2.3-1e-12 and not isolated:
+            torque=service.d.mesh_port(m,np.asarray(state.drive.q),np.asarray(state.drive.v))['torque']
+            isolated=abs(state.drive.circuit[0])<1. and abs(torque)<1.
+        state=replace(state,drive=replace(state.drive,isolated=isolated,pneumatic_control=service.pneu.Control(release=.2-1e-12<=now<1.8-1e-12)))
+        def command(s):
+            force=service.demand(s,length=saved['length'],travel=saved['travel'],mass=m.mechanical.hook_mass+m.mechanical.density/2)
+            return service.control.compensate(force,float(s.v[-1])) if .2<=s.time<2. else force
+        end,receipt=service.stiff.advance(m,env,state,2e-6,fixed=tuple(saved['fixed']),command=command,clutch_capacity=0. if isolated else 120.,brake_capacity=None,
+            isolated=isolated,tolerance=saved['tolerance'],maximum_step=1e-6)
+        if not receipt['completed_interval'] or abs(receipt['energy_error_J'])>1e-6:raise ValueError('Fresh continuation probe failed')
+        rows.append(dict(checkpoint=name,input_sha256=hashlib.sha256(raw).hexdigest(),time_s=now,continued_state=asdict(end),energy_error_J=receipt['energy_error_J']))
+    result=dict(passed=True,rows=rows,elapsed_s=time.perf_counter()-began,verification_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        scope='Exact checkpoint load and 2 microsecond next-phase continuation; not a second complete mission replay.')
+    output.write_text(service.restart.canonical(result),encoding='utf-8')
+
+
+def run(directory,output):
+    if output.exists():raise ValueError('Fresh output directory required')
+    output.mkdir(parents=True);results=[]
+    for index in (1,2):
+        path=output/f'fresh-{index}.json'
+        child=subprocess.run([sys.executable,'-m','scripts.verify_n10_service_restarts',str(directory),'--output',str(path),'--worker'],capture_output=True,text=True,timeout=600)
+        (output/f'fresh-{index}.log').write_text(child.stdout+child.stderr,encoding='utf-8')
+        if child.returncode:raise RuntimeError('Fresh continuation process failed; see retained log')
+        results.append(json.loads(path.read_bytes()))
+    exact=results[0]['rows']==results[1]['rows']
+    report=dict(passed=exact,exact_fresh_process_match=exact,checkpoints=len(results[0]['rows']),process_wall_s=[r['elapsed_s'] for r in results],
+        source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),scope=results[0]['scope'])
+    (output/'summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8');print(report,flush=True);return report
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--worker',action='store_true');args=p.parse_args()
+    if args.worker:worker(args.directory,args.output)
+    else:raise SystemExit(0 if run(args.directory,args.output)['passed'] else 1)

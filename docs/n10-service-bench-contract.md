@@ -117,3 +117,43 @@ was only 0.000901 Pa above ambient. The fixed relative internal-energy
 perturbation crosses a much larger pressure range, smearing the square-root
 orifice derivative. This is a specific derivative-resolution hypothesis, not
 a justification to change the physical flow law or loosen the energy gates.
+
+## Corrected controller attempt and exhaust-flow cancellation
+
+`work/n10-service-retrieve-corrected-v1` reached 2.86 s, but is a failed,
+incomplete mission. The actual motor-stop guard at 1.8 s passed: material
+position error -0.8673 mm, material speed 7.8595 mm/s, payload speed
+7.7295 mm/s. Guarded isolation subsequently occurred and the drum stayed
+within the position/hold gates. Peak current was 45.1977 A and cumulative
+energy discrepancy stayed below 4.424e-9 J over accepted states. The next
+interval exhausted independent ledger quadrature refinement, after 631.052 s
+total run time; only 287 of 301 common-clock samples exist. No final pass.
+
+The chamber was only 2.012 micro-Pa above ambient. The isentropic nozzle
+formula evaluated `r^(2/gamma) - r^((gamma+1)/gamma)`, subtracting nearly
+equal quantities. The retained next-interval diagnostic reproduces the
+quadrature failure with the reference backend, isolating the problem from
+compiled mechanics. The exhaust-enthalpy rate has spurious second differences
+up to 5.57e-7 W on its 1,001-point inspection grid.
+
+The bounded correction factors the *same* expression as
+`exp(2/gamma * log(r)) * -expm1((gamma-1)/gamma * log(r))`, using `log1p`
+on the pressure difference. There is no pressure deadband, flow clipping,
+heat reset or tolerance relaxation. Independent 80-digit Decimal checks cover
+choked/subsonic flow, three pressure scales/gammas, and a one-ULP positive
+pressure difference. A fresh diagnostic at the retained physical state
+completes the previously failing 10 ms interval in 0.638 s; exhaust-rate
+second differences fall to 2.58e-8 W. That local result is not authorization
+to reuse a cross-source checkpoint as a qualified mission. Full normal and
+refined runs start from the original initial state.
+
+The corrected observer also uses the actual lagged valve fractions when
+reporting gas flow. Earlier service artifacts reported instantaneous-command
+flow diagnostics; their integrated pressure/state dynamics did use actual
+valve lag. Old artifacts remain untouched and are not relabelled.
+
+Prospective comparison and restart tools are `compare_n10_service.py` and
+`verify_n10_service_restarts.py`. The latter checks two independent fresh
+processes loading all phase checkpoints and taking a 2 microsecond
+continuation; that is not a second full mission replay. Qualified full-cycle
+restart equivalence remains a separate obligation.

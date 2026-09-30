@@ -73,8 +73,15 @@ def mass_flow(p,upstream_pressure,upstream_temperature,downstream_pressure,area)
     """Isentropic nozzle-equivalent flow; area includes discharge coefficient."""
     if any(not math.isfinite(x) or x<=0 for x in (upstream_pressure,upstream_temperature,downstream_pressure)) or not math.isfinite(area) or area<0:raise ValueError('Positive absolute gas inputs required')
     if upstream_pressure<=downstream_pressure or area==0:return 0.
-    g=p.gamma;ratio=max(downstream_pressure/upstream_pressure,(2/(g+1))**(g/(g-1)))
-    return area*upstream_pressure/math.sqrt(p.gas_constant*upstream_temperature)*math.sqrt(max(0.,2*g/(g-1)*(ratio**(2/g)-ratio**((g+1)/g))))
+    g=p.gamma;critical=(2/(g+1))**(g/(g-1))
+    # Same isentropic law: r^(2/g) * (1 - r^((g-1)/g)).
+    # Difference-of-powers loses the exhaust flow near pressure equality.
+    # Preserve the pressure difference before forming log(r); no deadband,
+    # pressure clipping or finite-flow cutoff is introduced.
+    log_ratio=(math.log(critical) if downstream_pressure<=critical*upstream_pressure
+               else math.log1p(-(upstream_pressure-downstream_pressure)/upstream_pressure))
+    difference=math.exp(2/g*log_ratio)*(-math.expm1((g-1)/g*log_ratio))
+    return area*upstream_pressure/math.sqrt(p.gas_constant*upstream_temperature)*math.sqrt(2*g/(g-1)*difference)
 
 
 def initial(p,reservoir_gauge_pressure=85*6894.757293):

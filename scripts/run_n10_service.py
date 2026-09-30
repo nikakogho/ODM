@@ -6,6 +6,7 @@ import numpy as np
 from experiments import variational_electrical as d,variational_hybrid as h
 from scripts import run_n10_supported_pneumatic as base,n10_capacity_events as events,n05_stiff_interval as stiff,variational_restart as restart
 from scripts import n10_dump as dump,n10_inverter as inverter,n10_pneumatic as pneu,n10_worn_brake as worn,disc_caliper_screen as catalogue
+from scripts import n10_service_control as control
 
 
 def smooth(u):
@@ -26,7 +27,7 @@ def demand(s,*,length,travel,mass):
 
 
 def sources():
-    paths=[Path(__file__),Path(base.__file__),Path(stiff.__file__),Path(events.__file__),Path(worn.__file__),Path(catalogue.__file__),Path('simulation/configs/pfs47-catalogue-screen.json')]
+    paths=[Path(__file__),Path(base.__file__),Path(stiff.__file__),Path(events.__file__),Path(worn.__file__),Path(catalogue.__file__),Path(control.__file__),Path('simulation/configs/pfs47-catalogue-screen.json')]
     return {**restart.sources(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
@@ -45,25 +46,35 @@ def fixture():
     return m,env,h.State(replace(s,mode='both'),chosen),fixed,wear
 
 
+def observe(m,state,command):
+    s=state.drive;valve=d.valve_law.evaluate(m.valves,s.valve_state,s.pneumatic_control,s.circuit[1])[1]
+    gas=pneu.evaluate(d.pneumatic_plant(m,s.q),s.pneumatic_state,s.pneumatic_control,flow_fractions=valve['flow_fractions'])[1]
+    return dict(time_s=s.time,paid_length_m=s.q[6],payload_down_m=s.q[7],payload_speed_m_s=s.v[7],paid_speed_m_s=s.v[6],
+        current_A=s.circuit[0],bus_V=s.circuit[1],ocv_V=s.circuit[2],circuit_heat_J=s.circuit[3:],brake_heat_J=s.brake_heat,
+        clutch_heat_J=s.clutch_heat,drive_loss_heat_J=s.drive_loss_heat,thermal_energy_J=s.thermal_energy,thermal_export_J=s.thermal_export,
+        capacity_Nm=d.capacity_limits(m,s.thermal_energy,(120.,None),s.pneumatic_state)[1],request_N=command(s),modes=state.modes,
+        isolated=s.isolated,gas=gas,dump=asdict(s.dump_state),inverter=asdict(s.inverter_state),
+        pilot_heat_J=s.valve_state[2],valve_fractions=s.valve_state[:2],pneumatic_state=s.pneumatic_state)
+
+
 def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
     if output.exists():raise ValueError('Fresh output required')
     if travel not in (-.1,.1) or not 0<duration<=3. or tolerance not in (1e-7,1e-8):raise ValueError('Declared service bench settings required')
     output.mkdir(parents=True);manifest=sources();began=time.perf_counter()
     m,env,state,fixed,wear=fixture();initial=state;energy=h.accounted(m,state);length=state.drive.q[6]
-    command=lambda s:demand(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2)
-    frames=[];intervals=[];joins=[];checkpoints=[];failure=None;preload=None;isolated=False;isolation_length=None
-    def record(kind):
-        s=state.drive;gas=pneu.evaluate(d.pneumatic_plant(m,s.q),s.pneumatic_state,s.pneumatic_control)[1]
-        frames.append(dict(time_s=s.time,kind=kind,paid_length_m=s.q[6],payload_down_m=s.q[7],payload_speed_m_s=s.v[7],paid_speed_m_s=s.v[6],
-            current_A=s.circuit[0],bus_V=s.circuit[1],ocv_V=s.circuit[2],circuit_heat_J=s.circuit[3:],brake_heat_J=s.brake_heat,
-            clutch_heat_J=s.clutch_heat,drive_loss_heat_J=s.drive_loss_heat,thermal_energy_J=s.thermal_energy,thermal_export_J=s.thermal_export,
-            capacity_Nm=d.capacity_limits(m,s.thermal_energy,(120.,None),s.pneumatic_state)[1],request_N=command(s),modes=state.modes,
-            energy_error_J=h.accounted(m,state)-energy,isolated=isolated,gas=gas,dump=asdict(s.dump_state),inverter=asdict(s.inverter_state)))
+    def command(s):
+        force=demand(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2)
+        return control.compensate(force,float(s.v[-1])) if .2<=s.time<2. else force
+    frames=[];samples=[];intervals=[];joins=[];checkpoints=[];failure=None;preload=None;stop_check=None;isolated=False;isolation_length=None;phase_checkpoints=set()
+    grid=np.arange(round(duration/.01)+1)*.01
+    def record(kind,sample=None,destination=None):
+        observed=state if sample is None else sample
+        (frames if destination is None else destination).append(dict(kind=kind,energy_error_J=h.accounted(m,observed)-energy,**observe(m,observed,command)))
     def checkpoint(name):
         s=state.drive;commands=[dict(time=0.,request=command(s),clutch_capacity=0. if isolated else 120.,brake_capacity=None,isolated=isolated,pneumatic_control=asdict(s.pneumatic_control),dump_fault=s.dump_state.fault,inverter_powered=s.inverter_state.powered)]
-        payload=dict(runtime=restart.pack(m,env,state,commands,dt=1e-6,energy_reference=energy),length=length,travel=travel,preload=preload,isolated=isolated,isolation_length=isolation_length,source_manifest=manifest)
+        payload=dict(runtime=restart.pack(m,env,state,commands,dt=1e-6,energy_reference=energy),length=length,travel=travel,preload=preload,stop_check=stop_check,isolated=isolated,isolation_length=isolation_length,fixed=fixed,tolerance=tolerance,source_manifest=manifest)
         path=output/(name+'.json');path.write_text(restart.canonical(payload),encoding='utf-8');checkpoints.append(path.name)
-    record('initial');last_progress=-1
+    record('initial');record('sample',state,samples);last_progress=-1
     try:
         while state.drive.time<duration-1e-12:
             if time.perf_counter()-began>budget:raise RuntimeError('Service bench 10-minute review budget')
@@ -73,6 +84,12 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
                 rhs(y);preload=float(rhs.last_reactions.get('brake',float('inf')))
                 checkpoint('preload')
                 if abs(preload)>=5.:raise RuntimeError('Preload did not unload brake')
+            if now>=1.8-1e-12 and stop_check is None:
+                stop_check=dict(position_error_m=state.drive.q[6]-length-travel,paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7])
+                checkpoint('motor-stop')
+                if abs(stop_check['position_error_m'])>=.005 or max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))>=.01:raise RuntimeError('Motor stop did not settle; holding-brake vent inhibited')
+            for boundary,name in ((.4,'motion-start'),(1.4,'motion-end'),(2.,'unload-start'),(2.3,'isolation-request')):
+                if abs(now-boundary)<1e-12 and name not in phase_checkpoints:checkpoint(name);phase_checkpoints.add(name)
             if now>=2.3-1e-12 and not isolated:
                 torque=d.mesh_port(m,np.asarray(state.drive.q),np.asarray(state.drive.v))['torque']
                 if abs(state.drive.circuit[0])<1. and abs(torque)<1.:
@@ -81,7 +98,9 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
             state=replace(state,drive=replace(state.drive,pneumatic_control=pneu.Control(release=release)))
             caps=(0. if isolated else 120.,None)
             end=min(duration,now+.01,*[x for x in (.2,.4,1.4,1.8,2.,2.3) if x>now+1e-12])
-            state,row=stiff.advance(m,env,state,end-now,fixed=fixed,command=command,clutch_capacity=caps[0],brake_capacity=None,isolated=isolated,tolerance=tolerance,maximum_step=.001)
+            times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
+            state,row=stiff.advance(m,env,state,end-now,fixed=fixed,command=command,clutch_capacity=caps[0],brake_capacity=None,isolated=isolated,tolerance=tolerance,maximum_step=.001,
+                sample_times=times,on_sample=lambda sample:record('sample',sample,samples))
             intervals.append(row);record(row['event'] or 'interval')
             if row['event']=='bus_overvoltage':raise RuntimeError('Terminal bus overvoltage')
             if row['event'] and row['event'].startswith(('brake_','clutch_')):
@@ -95,13 +114,15 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
     except Exception as error:
         failure=repr(error)
         checkpoint('failure')
-    peaks=dict(current_A=max((r['accepted_midpoint_peak_current_A'] for r in intervals),default=0.),energy_J=max(abs(f['energy_error_J']) for f in frames))
+    peaks=dict(current_A=max((r['accepted_midpoint_peak_current_A'] for r in intervals),default=0.),energy_J=max(abs(f['energy_error_J']) for f in (*frames,*samples)))
     final=frames[-1]
     checks=dict(completed=failure is None and duration==3.,preload=preload is not None and abs(preload)<5.,isolated=isolated,
         position=abs(final['paid_length_m']-length-travel)<.005,final_payload_speed=abs(final['payload_speed_m_s'])<.01,
-        hold_drift=isolated and abs(final['paid_length_m']-isolation_length)<.001,current=peaks['current_A']<=100.,energy=peaks['energy_J']<=1e-5,sources_unchanged=manifest==sources())
+        hold_drift=isolated and abs(final['paid_length_m']-isolation_length)<.001,current=peaks['current_A']<=100.,energy=peaks['energy_J']<=1e-5,sources_unchanged=manifest==sources(),
+        motor_stop=stop_check is not None and abs(stop_check['position_error_m'])<.005 and max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))<.01,
+        complete_samples=len(samples)==len(grid) and max(abs(f['time_s']-t) for f,t in zip(samples,grid))<1e-12)
     report=dict(checks=checks,passed=all(checks.values()),failure=failure,duration_s=state.drive.time,elapsed_s=time.perf_counter()-began,travel_m=travel,tolerance=tolerance,
-        peaks=peaks,source_manifest=manifest,model=asdict(m),initial=asdict(initial),final=asdict(state),wear=wear,preload_Nm=preload,frames=frames,intervals=intervals,joins=joins,checkpoints=checkpoints,
+        peaks=peaks,source_manifest=manifest,model=asdict(m),initial=asdict(initial),final=asdict(state),wear=wear,preload_Nm=preload,stop_check=stop_check,frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,
         scope='Fixed-housing 120 kg point-payload one-cell service bench; exact-state reference controller and provisional actuation. Not free wearer, distributed guide/slack or physical qualification.')
     (output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
     print({k:report[k] for k in ('checks','passed','failure','duration_s','elapsed_s','peaks')},flush=True)

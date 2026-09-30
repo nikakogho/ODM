@@ -37,5 +37,13 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(a.demand(replace(s,time=.2),length=s.q[6],travel=-.1,mass=120.),-120.*9.81)
         self.assertEqual(a.demand(replace(s,time=2.3),length=s.q[6],travel=-.1,mass=120.),0.)
 
+    def test_observed_flow_uses_actual_valve_lag_not_command(self):
+        m,env,state,fixed,_=a.fixture()
+        state=replace(state,drive=replace(state.drive,pneumatic_control=a.pneu.Control(release=True)))
+        observed=a.observe(m,state,lambda s:0.)
+        self.assertEqual(observed['gas']['supply_flow_kg_s'],0.)
+        instantaneous=a.pneu.evaluate(a.d.pneumatic_plant(m,state.drive.q),state.drive.pneumatic_state,state.drive.pneumatic_control)[1]
+        self.assertGreater(instantaneous['supply_flow_kg_s'],0.)
+
 
 if __name__=='__main__':unittest.main()

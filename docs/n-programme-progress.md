@@ -111,6 +111,16 @@ integration tolerance, with matching mechanical endpoints; refined comparison
 also passes. An earlier equality-boundary regression remains recorded, not
 hidden. [Derivative report](n10-pressure-derivative-contract.md). Corrected
 full service motion and its temporal/restart checks are next; N10 stays open.
+N10E.1b adds actual motor-stop inhibition, corrected loss compensation,
+301-point physical-time observations and phase checkpoints. The first corrected
+run reaches 2.86 s with stop/transfer/position gates satisfied, but fails ledger
+quadrature and is retained as incomplete. The cause is floating-point
+cancellation in the near-equal-pressure nozzle expression. An algebraically
+equivalent stable expression passes independent 80-digit checks and the failed
+local interval, without changed physics or gates. Forty-five selected tests
+pass in `work/n10-nozzle-precision-tests-v1` (71.505 s, unchanged sources).
+Fresh full normal/refined missions and executable phase-restart qualification
+are ongoing; the new comparison/restart tools alone are not evidence of a pass.
 
 ## N01 — mission and acceptance contract
 
