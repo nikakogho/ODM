@@ -29,7 +29,7 @@ This does not yet establish temporal or spatial convergence of the complete
 duty, wear, an independently rated holding system, or safe human suspension.
 The supports remain visible model boundaries; this is not free-wearable motion.
 
-## Qualification in progress
+## Complete temporal comparison, spatial qualification still open
 
 `work/n09_capacity_campaign.py` repeats the whole 0.4 s disturbance from the
 same original, already-impulsed initial state at 1e-6 and 1e-7 tolerances.
@@ -51,3 +51,36 @@ selected tests in 113.07 s with unchanged sources. It covers capacity-root
 guards, no-hop state continuity, rejected deficient comparisons, the existing
 zero-slip join, supported-equilibrium/explicit-reference checks, and independent
 heat quadrature. This is not a full-suite or physical-validation claim.
+
+The full baseline completes in 543.91 s excluding shared warmup. The tighter
+case retains a whole-case review stop at 0.2600000000 s after 625.97 s; the
+check is between accepted intervals, so it can overrun the 600 s review
+threshold by the final bounded interval. It remains energy-valid but is not
+a complete or temporally qualified result. Campaign cost is 1310.54 s,
+including 125.02 s shared warmup and saving/postprocessing.
+
+One additional exact-state suffix, using the unchanged campaign integration
+function and at most 600 s integration time plus separately measured warmup,
+is reviewed to finish this full-trajectory comparison. This is justified by
+the completed baseline's actual release/recapture outcome, not an indefinite
+solver-method sweep. The original timeout is retained. The join checks the
+complete physical state, unchanged model/sources/tolerance, and complete
+uniform observation clock; a conservative sum of prefix/suffix energy
+errors retains the original whole-case energy gate. A further timeout does
+not silently authorize more budget or constitute a pass.
+
+That reviewed suffix now completes. `work/n09-capacity-time-continuation-v1`
+retains the raw suffix, exact-state join and strict baseline comparison. The
+complete tighter trace reaches 0.4 s; its capacity release is at
+0.346275234658 s and recapture at 0.372343292826 s. Maximum event disagreement
+is 5.19e-9 s against the unchanged 1e-4 s gate. All common-clock body,
+endpoint, material, guide, current, load-vector and peak comparisons pass.
+The conservative joined energy bound also passes the original whole-case
+gate. This is temporal qualification of this supported 810 kN case only.
+
+Suffix integration takes 358.95 s. The continuation report accounts for
+1110.39 s across the tighter prefix, additional warmup and suffix; the
+original campaign's shared warmup/baseline are separately retained. This is
+not a practical full-mission runtime result. No timeout has been erased.
+Spatial refinement of this slip case, actual routed slack/re-tension and
+full mission integration remain open.

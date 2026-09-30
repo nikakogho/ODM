@@ -421,3 +421,13 @@ with the 120 kg person), still excluding unresolved fittings/trim corrections.
 The unchanged body/strap inputs now leave a 4.72 N m two-line pitch imbalance;
 the necessary single-vertical-line rigid-tilt screen is about 51.3 degrees.
 This is not a fitted-person pose or a new dynamic/fresh-equilibrium pass.
+
+The complete supported 810 kN release/slip/recapture case now passes its
+tighter-time common-clock, event, peak and energy comparisons after one
+reviewed exact-state continuation. The original timeout remains retained;
+spatial qualification of this case is still open. Supported off-axis static
+states converge through 25 degrees but increasingly load the guide corner
+and rim. Both direct initialization and incremental continuation fail at
+30 degrees; this is not evidence of either physical retention or escape.
+N09 remains open, with actual slack/re-tension and guide architecture still
+material uncertainties. No external-only blocker has been reached.
