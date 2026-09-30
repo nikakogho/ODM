@@ -174,11 +174,19 @@ The fresh combined-loss pair now completes and passes temporal comparison:
 maximum downward displacement after loss 46.49 mm, observed peak payload speed
 0.6015 m/s, drum recapture at 0.959874 s, and 42.21 J added brake heat. The
 payload is still oscillating at 1.3 s; this is **not a settled-stop result**.
-Other power-state pairs remain in progress. The nominal slow descent consumes
+All four power-state pairs are now sealed (eight runs, 1,932.705 s total):
+inverter-only loss descends 0.70758 m and is still moving at 2.29826 m/s,
+violating the provisional 0.15 m fault-descent screen. See
+[the campaign and required interlock](n10-power-loss-campaign.md).
+The nominal slow descent consumes
 379.85 J of chemical energy and generates zero dump heat, so E.2d needs a
 genuinely regenerative profile. Its prospective 0.4 m / 1.5 s motion is defined
 in [the integrated protocol](n10-integrated-scenario-protocol.md), with eight
 scenario-selection/timing tests passing; no such trajectory is yet credited.
+Its first full attempt regenerates but fails the motor-stop speed guard at
+2.3 s. The original stopping limits remain, brake vent is inhibited, and an
+exact-state settling suffix is running before another full attempt. This is
+not an N10 completion or a newly discovered external-only dependency.
 
 ## N01 — mission and acceptance contract
 
