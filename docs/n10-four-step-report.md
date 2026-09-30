@@ -145,5 +145,13 @@ The supported numerical pair shares the identical retained-launch prefix;
 launch has a separate tolerance pair whose maximum step was not halved.
 This is not two independently refined complete launch-to-hold trajectories.
 
+The completed seal is `work/n10-current-package-seal-v1/summary.json`.
+All nine seal checks pass. The supported tighter run completes at 35.18 s,
+with 0.495549139683 m rise versus 0.495549139242 m in the normal run.
+Full suffix refinement passes; both motion-to-hold and hold-only restarts
+reproduce the final physical state and controller exactly. This seals the
+reduced supported witness and the retained free-body rejection, not a working
+free-body machine or the open joins in step 4.
+
 No supplier contact, purchase, hardware test, real-person safety approval or
 arbitrary-wall attachment claim is part of this checkpoint.

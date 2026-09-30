@@ -2,6 +2,13 @@
 
 ## Current-inventory follow-up, 30 September evening
 
+Completed numerical seal: `work/n10-current-package-seal-v1/summary.json`.
+All nine checks pass, including supported 1e-7/1e-8 tolerance and 2/1 ms
+maximum-step comparison to 35.18 s and exact motion/hold replay endpoints.
+The 0.495549 m supported rise is reproducible. The free-body geometry failure
+is preserved, not converted to a full-machine pass. Both suffixes use the
+same normal launch prefix; launch has its own tolerance-only comparison.
+
 The historical checkpoint below does not qualify the changed 66.743 kg
 package. A new explicit reduced adapter retains that original complete listed
 inventory plus the 120 kg person, including the distinct clutch input/output

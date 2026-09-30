@@ -1,0 +1,492 @@
+{
+  "scope": "Seal the current reduced supported witness while retaining the failed free-body result.",
+  "checks": {
+    "supported_runs": true,
+    "supported_refinement": true,
+    "same_physical_replays": true,
+    "engineering": true,
+    "initial_and_supported_body_clearance": true,
+    "focused_regression": true,
+    "free_rejection_prefix_refined": true,
+    "free_mission_not_promoted": true,
+    "launch_tolerance_pair": true
+  },
+  "reduced_checkpoint_passed": true,
+  "supported_refinement": {
+    "passed": true,
+    "checks": {
+      "same_physics": {
+        "passed": true
+      },
+      "event_order": {
+        "passed": true
+      },
+      "event_time": {
+        "passed": true,
+        "maximum_difference": 3.609557097661309e-12,
+        "maximum_normalized_error": 3.609557097661309e-08
+      },
+      "peak_endpoint_tension_N": {
+        "passed": true,
+        "maximum_difference": 8.973934200184885e-07,
+        "maximum_normalized_error": 7.826137050372543e-08
+      },
+      "peak_receiver_force_N": {
+        "passed": true,
+        "maximum_difference": 3.019370069523575e-07,
+        "maximum_normalized_error": 2.6234851763114956e-08
+      },
+      "peak_hook_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 1.3745000970732946e-09,
+        "maximum_normalized_error": 2.749000194146589e-07
+      },
+      "peak_paid_length_m": {
+        "passed": true,
+        "maximum_difference": 1.0178524689763435e-12,
+        "maximum_normalized_error": 5.089262344881718e-10
+      },
+      "peak_stop_compression_m": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "peak_handover_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 2.8088080750166e-09,
+        "maximum_normalized_error": 5.6176161500332e-07
+      },
+      "peak_current_A": {
+        "passed": true,
+        "maximum_difference": 1.2218146139275632e-07,
+        "maximum_normalized_error": 6.109073069637816e-07
+      },
+      "peak_hold_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 9.209976260370761e-13,
+        "maximum_normalized_error": 1.8419952520741523e-10
+      },
+      "preload_q_position": {
+        "passed": true,
+        "maximum_difference": 8.203215884350357e-12,
+        "maximum_normalized_error": 4.101607942175178e-09
+      },
+      "preload_v_position": {
+        "passed": true,
+        "maximum_difference": 4.780073933896567e-09,
+        "maximum_normalized_error": 9.560147867793134e-07
+      },
+      "preload_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "preload_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "preload_current": {
+        "passed": true,
+        "maximum_difference": 3.6249368257079695e-08,
+        "maximum_normalized_error": 1.8124684128539847e-07
+      },
+      "settle_q_position": {
+        "passed": true,
+        "maximum_difference": 1.2409129279689068e-11,
+        "maximum_normalized_error": 6.204564639844534e-09
+      },
+      "settle_v_position": {
+        "passed": true,
+        "maximum_difference": 2.395176412761657e-08,
+        "maximum_normalized_error": 4.790352825523314e-06
+      },
+      "settle_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "settle_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "settle_current": {
+        "passed": true,
+        "maximum_difference": 2.2001179900144052e-07,
+        "maximum_normalized_error": 1.1000589950072026e-06
+      },
+      "lift_q_position": {
+        "passed": true,
+        "maximum_difference": 6.814098729712725e-10,
+        "maximum_normalized_error": 3.4070493648563627e-07
+      },
+      "lift_v_position": {
+        "passed": true,
+        "maximum_difference": 2.7168382034110233e-09,
+        "maximum_normalized_error": 5.433676406822047e-07
+      },
+      "lift_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "lift_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "lift_current": {
+        "passed": true,
+        "maximum_difference": 6.061990376338144e-08,
+        "maximum_normalized_error": 3.030995188169072e-07
+      },
+      "stop_q_position": {
+        "passed": true,
+        "maximum_difference": 4.979003875860144e-10,
+        "maximum_normalized_error": 2.489501937930072e-07
+      },
+      "stop_v_position": {
+        "passed": true,
+        "maximum_difference": 3.1271794216636284e-09,
+        "maximum_normalized_error": 6.254358843327257e-07
+      },
+      "stop_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "stop_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "stop_current": {
+        "passed": true,
+        "maximum_difference": 9.712873350053997e-08,
+        "maximum_normalized_error": 4.856436675026998e-07
+      },
+      "brake_transfer_q_position": {
+        "passed": true,
+        "maximum_difference": 4.411102594303884e-10,
+        "maximum_normalized_error": 2.205551297151942e-07
+      },
+      "brake_transfer_v_position": {
+        "passed": true,
+        "maximum_difference": 1.4558007577214482e-12,
+        "maximum_normalized_error": 2.9116015154428965e-10
+      },
+      "brake_transfer_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "brake_transfer_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "brake_transfer_current": {
+        "passed": true,
+        "maximum_difference": 9.092815389522002e-11,
+        "maximum_normalized_error": 4.546407694761001e-10
+      },
+      "unload_q_position": {
+        "passed": true,
+        "maximum_difference": 4.410928289289018e-10,
+        "maximum_normalized_error": 2.205464144644509e-07
+      },
+      "unload_v_position": {
+        "passed": true,
+        "maximum_difference": 1.595835009277069e-13,
+        "maximum_normalized_error": 3.191670018554138e-11
+      },
+      "unload_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "unload_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "unload_current": {
+        "passed": true,
+        "maximum_difference": 9.5077723472059e-11,
+        "maximum_normalized_error": 4.75388617360295e-10
+      },
+      "hold_q_position": {
+        "passed": true,
+        "maximum_difference": 4.411466400511266e-10,
+        "maximum_normalized_error": 2.205733200255633e-07
+      },
+      "hold_v_position": {
+        "passed": true,
+        "maximum_difference": 1.5967804335714764e-13,
+        "maximum_normalized_error": 3.193560867142953e-11
+      },
+      "hold_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "hold_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "hold_current": {
+        "passed": true,
+        "maximum_difference": 2.5666968550552838e-14,
+        "maximum_normalized_error": 1.283348427527642e-13
+      },
+      "final-restart_q_position": {
+        "passed": true,
+        "maximum_difference": 4.411272874760286e-10,
+        "maximum_normalized_error": 2.205636437380143e-07
+      },
+      "final-restart_v_position": {
+        "passed": true,
+        "maximum_difference": 6.672358724021075e-14,
+        "maximum_normalized_error": 1.3344717448042151e-11
+      },
+      "final-restart_q_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "final-restart_v_angle": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "final-restart_current": {
+        "passed": true,
+        "maximum_difference": 8.259133119861384e-13,
+        "maximum_normalized_error": 4.1295665599306916e-12
+      }
+    },
+    "scope": "N-output-v1 boundary states, accepted-step/midpoint peaks and all lifecycle events; not spatial convergence or a proof of every continuous-time extremum"
+  },
+  "replays": {
+    "n10-relocated-hold-replay-v1": {
+      "passed": true,
+      "checks": {
+        "identity": {
+          "passed": true
+        },
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "controller": {
+          "passed": true
+        },
+        "full_state": {
+          "passed": true
+        }
+      }
+    },
+    "n10-relocated-motion-replay-v1": {
+      "passed": true,
+      "checks": {
+        "identity": {
+          "passed": true
+        },
+        "q": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "v": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "circuit": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "clock": {
+          "passed": true,
+          "maximum_difference": 0.0,
+          "maximum_normalized_error": 0.0
+        },
+        "controller": {
+          "passed": true
+        },
+        "full_state": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "engineering": {
+    "n10-relocated-supported-v1": {
+      "mission": true,
+      "source_current": true,
+      "from_before_launch": true,
+      "overshoot": true,
+      "negligible_projection_work": true,
+      "launch_trace_integrity": true
+    },
+    "n10-relocated-supported-tight-v1": {
+      "mission": true,
+      "source_current": true,
+      "from_before_launch": true,
+      "overshoot": true,
+      "negligible_projection_work": true,
+      "launch_trace_integrity": true
+    }
+  },
+  "launch_tolerance_pair": {
+    "passed": true,
+    "checks": {
+      "peak_endpoint_tension_N": {
+        "passed": true,
+        "maximum_difference": 0.29378046612146136,
+        "maximum_normalized_error": 0.012904385277459823
+      },
+      "peak_receiver_force_N": {
+        "passed": true,
+        "maximum_difference": 0.0011330138025869019,
+        "maximum_normalized_error": 0.00023627068088275479
+      },
+      "peak_hook_speed_m_s": {
+        "passed": true,
+        "maximum_difference": 8.398217380367612e-05,
+        "maximum_normalized_error": 0.016796434760735224
+      },
+      "peak_paid_length_m": {
+        "passed": true,
+        "maximum_difference": 1.0534695913833048e-05,
+        "maximum_normalized_error": 0.005267347956916524
+      },
+      "peak_stop_compression_m": {
+        "passed": true,
+        "maximum_difference": 0.0,
+        "maximum_normalized_error": 0.0
+      },
+      "events": {
+        "passed": true,
+        "maximum_difference": 7.238779928808725e-07,
+        "maximum_normalized_error": 0.007238779928808725
+      },
+      "launch_exit-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 2.8472822433123213e-08,
+        "maximum_normalized_error": 1.4236411216561606e-05
+      },
+      "launch_exit-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 6.0115258015969175e-06,
+        "maximum_normalized_error": 0.0012023051603193835
+      },
+      "launch_exit-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 5.286673167312461e-19,
+        "maximum_normalized_error": 2.6433365836562307e-18
+      },
+      "receiver_plane-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 1.0497633969208664e-05,
+        "maximum_normalized_error": 0.005248816984604332
+      },
+      "receiver_plane-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 1.287746629152764e-05,
+        "maximum_normalized_error": 0.002575493258305528
+      },
+      "receiver_plane-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 2.259304160093869e-20,
+        "maximum_normalized_error": 1.1296520800469344e-19
+      },
+      "keeper-boundary.json_position": {
+        "passed": true,
+        "maximum_difference": 1.0501872369061971e-05,
+        "maximum_normalized_error": 0.005250936184530985
+      },
+      "keeper-boundary.json_velocity": {
+        "passed": true,
+        "maximum_difference": 3.141026521547019e-06,
+        "maximum_normalized_error": 0.0006282053043094038
+      },
+      "keeper-boundary.json_current": {
+        "passed": true,
+        "maximum_difference": 8.34582202885484e-20,
+        "maximum_normalized_error": 4.1729110144274203e-19
+      },
+      "final-restart.json_position": {
+        "passed": true,
+        "maximum_difference": 1.0534695913833048e-05,
+        "maximum_normalized_error": 0.005267347956916524
+      },
+      "final-restart.json_velocity": {
+        "passed": true,
+        "maximum_difference": 1.3143100981017248e-13,
+        "maximum_normalized_error": 2.6286201962034496e-11
+      },
+      "final-restart.json_current": {
+        "passed": true,
+        "maximum_difference": 7.629979501953275e-19,
+        "maximum_normalized_error": 3.814989750976638e-18
+      }
+    },
+    "scope": "N-output-v1 event-boundary states and accepted-step/midpoint peaks. No claim of mesh-converged cable shape or all continuous-time extrema."
+  },
+  "launch_maximum_step_was_not_halved": true,
+  "mission_refinement_shares_same_launch_prefix": true,
+  "input_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-v1\\summary.json": "83e89f016b868df358f0d5b21afc35b9921999f41956a5ad20d13da609a29455",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-tight-v1\\summary.json": "7dc58d2c97d56584d6eb90005d8b673138559c85045bc2be7c7f19bec13ac631",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-current-mission-regression-v2\\summary.json": "d89d69831fbcea097e0d6fb6cd960e6a170b074361af52f36db4b68fead84116",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-released-prefix-check-v1\\summary.json": "59cfe00b05085a26c449b01ecf0c08c5ced52f38eeff43e0260fe6e780e587fb",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-body-review-v1\\summary.json": "7c259e686dab2deba76852e332da6345075e32455cbdd11d15293b1de57d3b56",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-free-v1\\summary.json": "4d4cdc586e24f5a072f2fa64d7732f3903e2a96a885cedd9fef746fc4b685a6a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-hold-replay-v1\\summary.json": "e9f9ead5725c8ae1c88e80339d2124746a6c3c69f72b9d35acc6e72298f81e45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-hold-replay-v1\\config.json": "3e7690a8a6b26a28613aae59015b5739fe2a0489c8be815c6eea38c1d4d3da9a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-hold-replay-v1\\final-restart.json": "e54166380ee33066136355b4b1df12b677d6f7eb3830eb22564986ddbd6a1d0e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-motion-replay-v1\\summary.json": "bfa3a7549f2e7d100a147bd04a4afbef123b9958f5ed3ec9cf3faff2dc2474fb",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-motion-replay-v1\\config.json": "3e7690a8a6b26a28613aae59015b5739fe2a0489c8be815c6eea38c1d4d3da9a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-motion-replay-v1\\final-restart.json": "e54166380ee33066136355b4b1df12b677d6f7eb3830eb22564986ddbd6a1d0e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-v1\\config.json": "491f308e6e7f00226bf7c5aa8846ca502e0a9320dff0684c936ed04d68afd126",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-v1\\final-restart.json": "e54166380ee33066136355b4b1df12b677d6f7eb3830eb22564986ddbd6a1d0e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-tight-v1\\config.json": "491f308e6e7f00226bf7c5aa8846ca502e0a9320dff0684c936ed04d68afd126",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-supported-tight-v1\\final-restart.json": "2de82cffd2227f3fce8afc92d502cef68480ebb51f37a354e165879f0513c110",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-v1\\summary.json": "06b9c1f8b075662a03a97ac59affaf3f3be19dbb1cc2e6c4b15c62209061d42e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-v1\\config.json": "9f547687a6e4c4f1036e44f8703436bf05aa064553aa7b4473fccac4ac84d113",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-v1\\final-restart.json": "97767543a512af4c987aa74bf9927665e410e1dcdca800ca7aed9cabbb9e3e70",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-tight-v1\\summary.json": "d73a62c6a7e5a5276dc6195535223846fddd4b6a2d1458a1a7de3a747a26da0f",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-tight-v1\\config.json": "9f547687a6e4c4f1036e44f8703436bf05aa064553aa7b4473fccac4ac84d113",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-launch-tight-v1\\final-restart.json": "ad3675c9d0c30e944c1d843f35c50bf0dd7180db256f52b2dfb4d16c52ba90d4"
+  },
+  "tool_sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n06_seal.py": "eea672c4287a2d3956a417d4f8369145a958b53b1229f5426e5fb5b7ebfe91d6",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n07_seal.py": "e39394ea59f293ceeede2487b27e36f562d4e3e10da5c6b1481bc1f723b8d864",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_current_package_seal.py": "33056695feb70d323ba793ceba8b27e86ca97b96b72f826fdbed1f69a0344e23"
+  },
+  "free_mission_passed": false,
+  "complete_actuator_join": false,
+  "whole_device_qualified": false,
+  "hardware_qualified": false,
+  "limits": "Explicitly supported one-cell/sealed-air/ideal-actuator witness plus verified free-body geometry rejection. Not N09/N10/N11 completion or final machine feasibility."
+}

@@ -58,6 +58,12 @@ Finite engagement/air/route joins remain step 4, not silently credited by
 this sealed-air one-cell diagnostic. Suspension/contact is the immediate
 computer-side gate. See [the four-step report](n10-four-step-report.md).
 
+The current reduced package is now sealed in
+`work/n10-current-package-seal-v1/summary.json`: nine checks pass, including
+the complete supported tighter suffix and exact motion/hold replays. Both
+supported runs finish at 35.18 s with 0.495549 m rise. The free-body rejection
+is explicitly retained; this seal does not complete the physical joins.
+
 The [seal-temperature audit](n10-seal-temperature-boundary.md) finds no usable
 assembly-specific cold-transient rating in the checked public information.
 Bulk-body heat storage does not identify the local seal's temperature or
