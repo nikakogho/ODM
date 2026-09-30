@@ -14,7 +14,7 @@ def applicable(m,env,state,fixed):
     mm=m.mechanical
     base=env.base if type(env) is rolling.Environment else env
     rotations={3,4,5,*range(mm.size-5,mm.size-2)}
-    return (state.mode=='both' and mm.person_mass>0 and mm.lower_mass==0
+    return (state.mode=='both' and mm.person_mass>0 and mm.lower_mass==0 and not mm.swivel_mass
         and rotations.issubset(fixed) and type(base) is e.Environment
         and base.dissipation.air_density==0 and vars(base.bending)==vars(e.bending.Parameters())
         and vars(base.self_contact)==vars(e.self_contact.Parameters()))

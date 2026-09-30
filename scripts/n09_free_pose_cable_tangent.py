@@ -39,7 +39,7 @@ def blocks(m,env,q,v):
 
 def applicable(m,env,state,fixed):
     base=env.base if type(env) is rolling.Environment else env
-    return state.mode in ('both','brake') and m.mechanical.lower_mass==0 and type(base) is e.Environment
+    return state.mode in ('both','brake') and m.mechanical.lower_mass==0 and not m.mechanical.swivel_mass and type(base) is e.Environment
 
 
 class Derivative:

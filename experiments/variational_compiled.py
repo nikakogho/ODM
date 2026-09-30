@@ -8,12 +8,12 @@ from . import variational_winding as reference
 from scripts.arrow_mass_solve import kernel as arrow_solve
 from scripts.sparse_winding_mass import mass as sparse_mass
 
-Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size','guide_index'))
+Parameters=namedtuple('Parameters',tuple(reference.Model.__dataclass_fields__)+('size','guide_index','swivel_index'))
 
 
 @lru_cache(maxsize=128)
 def parameters(model):
-    return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size','guide_index') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
+    return Parameters(*(np.asarray(getattr(model,k),dtype=float) if k.startswith('mesh_') else int(getattr(model,k)) if k in ('cells','size','guide_index','swivel_index') else tuple(map(float,getattr(model,k))) if isinstance(getattr(model,k),tuple) else float(getattr(model,k)) for k in Parameters._fields))
 
 
 for name in ('reference_element','skew','rotation','winding_radius','radius_alpha','outlet_slope','outlet_local','kinematics','lower_kinematics','person_kinematics','mass','potential','kinetic'):
@@ -42,12 +42,13 @@ def evaluate_raw(model,q,v,force):
     # Only rotation and material length need complex differentiation. Free
     # position gradients are local element expressions; angle phases are cyclic.
     count=7 if model.lower_mass else 4
-    indices=np.empty(count+(3 if model.person_mass else 0),dtype=np.int64)
+    indices=np.empty(count+(3 if model.person_mass else 0)+(1 if model.swivel_mass else 0),dtype=np.int64)
     for i in range(4):indices[i]=3+i
     if model.lower_mass:
         for i in range(3):indices[4+i]=7+3*model.cells+i
     if model.person_mass:
         for i in range(3):indices[count+i]=model.size-5+i
+    if model.swivel_mass:indices[-1]=model.swivel_index
     for i in indices:
         z=q.astype(np.complex128);z[i]+=1j*eps
         grad[i]=reference.kinetic(model,z,vc).imag/eps

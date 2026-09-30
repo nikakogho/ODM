@@ -3,6 +3,7 @@ import numpy as np
 from numba.extending import register_jitable
 from experiments import variational_winding as w
 from scripts import n09_single_layer_storage as single_storage,n09_phased_carriage as carriage
+from scripts import n09_swivel_body as swivel
 
 
 @register_jitable
@@ -21,6 +22,7 @@ def mass(m,q):
     mapping=np.zeros((3,6),dtype=q.dtype);mapping[:,:3]=identity;mapping[:,3:6]=-w.skew(r@np.asarray(m.drum_center,dtype=q.dtype))@j;add(result,np.arange(6),mapping,rope_mass*identity)
     if m.winding_pitch:result[:7,:7]+=single_storage.mass(q[:7],m.total_length,m.core_radius,m.winding_pitch,m.winding_start_axial,np.asarray(m.axis),np.asarray(m.winding_radial),np.asarray(m.drum_center),m.density)
     if m.carriage_mass:result[:7,:7]+=carriage.delta_mass(q[:7],np.asarray(m.carriage_center),np.asarray(m.carriage_slope),m.carriage_reference_length,m.carriage_mass)
+    if m.swivel_mass:result+=swivel.delta_mass(m,q)
     for which in range(3):
         index=6 if which==0 else size-2 if which==1 else size-1;coefficient=m.drum_axial_inertia+axial if which==0 else m.motor_axial_inertia if which==1 else m.gear_axial_inertia
         indices=np.array((3,4,5,index));port=np.zeros(4,dtype=q.dtype);port[:3]=axis@j;port[3]=1/radius if which==0 else 1.
@@ -32,7 +34,7 @@ def mass(m,q):
             for b in range(4):result[indices[a],indices[b]]+=m.traverse_rotor_inertia*port[a]*port[b]
     if m.guide_axial_inertia:
         indices=np.array((3,4,5,m.guide_index));port=np.zeros(4,dtype=q.dtype)
-        port[:3]=(r@np.asarray(m.guide_axis,dtype=q.dtype))@j;port[3]=1.
+        port[:3]=(r@swivel.spin_axis(m,q))@j;port[3]=1.
         for a in range(4):
             for b in range(4):result[indices[a],indices[b]]+=m.guide_axial_inertia*port[a]*port[b]
     if m.person_mass:

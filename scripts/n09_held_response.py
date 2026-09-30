@@ -12,7 +12,7 @@ from experiments import variational_winding as w,variational_compiled as compile
 
 def applicable(system):
     m=system.m
-    return system.brake and not system.clutch and m.lower_mass==0 and {3,4,5,*range(m.size-5,m.size-2)}.issubset(system.fixed) and m.person_mass>0
+    return system.brake and not system.clutch and m.lower_mass==0 and not m.swivel_mass and {3,4,5,*range(m.size-5,m.size-2)}.issubset(system.fixed) and m.person_mass>0
 
 
 @njit(cache=False)

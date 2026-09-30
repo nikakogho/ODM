@@ -26,6 +26,7 @@ def sources():
     paths.append(ROOT/'scripts/n09_mesh_contract.py')
     paths.append(ROOT/'scripts/n09_rolling_guide.py')
     paths.append(ROOT/'scripts/n09_rolling_guide_kernel.py')
+    paths.append(ROOT/'scripts/n09_swivel_body.py')
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))

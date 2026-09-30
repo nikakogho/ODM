@@ -1,0 +1,51 @@
+{
+  "scope": "Ten-second finite-mass yaw limit against an independent pendulum period.\n\nAll other generalized coordinates are explicitly supported and stationary;\nrope-guide contact is absent in this limiting case. The restricted machine\nmass and potential generate the ODE. This is not the loaded routed mission.\n",
+  "inertia_kg_m2": 0.000545572,
+  "analytic_period_s": 0.5172632731672455,
+  "torque_check_max_error_Nm": 4.163336342344337e-17,
+  "cases": [
+    {
+      "tolerance": 1e-07,
+      "maximum_step_s": 0.025863163658362276,
+      "completed": true,
+      "calls": 5852,
+      "steps": 390,
+      "cycles_measured": 19,
+      "max_period_error_s": 3.340216991887246e-12,
+      "max_energy_error_J": 1.3258200093346773e-11,
+      "period_gate_s": 1e-05,
+      "energy_gate_J": 1e-06,
+      "passed": true,
+      "wall_s": 0.5192123001907021
+    },
+    {
+      "tolerance": 1e-09,
+      "maximum_step_s": 0.012931581829181138,
+      "completed": true,
+      "calls": 11642,
+      "steps": 776,
+      "cycles_measured": 19,
+      "max_period_error_s": 1.3877787807814457e-14,
+      "max_energy_error_J": 4.4048098502003086e-14,
+      "period_gate_s": 1e-05,
+      "energy_gate_J": 1e-06,
+      "passed": true,
+      "wall_s": 0.9252736000344157
+    }
+  ],
+  "comparison": {
+    "angle_error_rad": 3.2448710385324375e-10,
+    "rate_error_rad_s": 3.7323557577906286e-09,
+    "angle_gate_rad": 1e-05,
+    "rate_gate_rad_s": 0.0001,
+    "passed": true
+  },
+  "passed": true,
+  "wall_s": 1.44968879991211,
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_swivel_dynamic_oracle.py": "1b51228b95e2678dd6576067df0ca13d9b3c7ac9fdd69724f51ca1447f5acccd",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\experiments\\variational_winding.py": "f318314bfd44b3970c2ef9fd7d00c51791b7872ce2ee526c07d4d4db9f6aabb9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_swivel_body.py": "c0ec430e910900755200ec0af16e2a8cb86ecb982db67c2aee8141a1bb841f9b"
+  },
+  "routed_motion_qualified": false
+}

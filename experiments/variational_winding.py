@@ -8,6 +8,7 @@ has no mass; no friction, contact, electrical circuit or articulated body yet.
 from dataclasses import dataclass
 import numpy as np
 from scripts import n09_single_layer_storage as single_storage,n09_phased_carriage as carriage
+from scripts import n09_swivel_body as swivel
 
 
 @dataclass(frozen=True)
@@ -54,16 +55,24 @@ class Model:
     carriage_reference_length: float = 1.
     traverse_rotor_inertia: float = 0.
     traverse_rotor_ratio: float = 1.
+    swivel_mass: float = 0.
+    swivel_center: tuple = (0.,0.,0.)
+    swivel_pivot: tuple = (0.,0.,0.)
+    swivel_axis: tuple = (1.,0.,0.)
+    swivel_inertia: tuple = (0.,0.,0.,0.,0.,0.,0.,0.,0.)
 
     def __post_init__(self):
         if type(self.cells) is not int or not 1<=self.cells<=64:raise ValueError('Bounded reference mesh required')
         for k,v in vars(self).items():
             if k=='cells' or k.startswith('mesh_'):continue
+            if k=='swivel_inertia':
+                if not isinstance(v,tuple) or len(v)!=9 or not np.all(np.isfinite(v)):raise ValueError('Finite flattened swivel tensor required')
+                continue
             if isinstance(v,tuple):
                 if len(v)!=3 or not np.all(np.isfinite(v)):raise ValueError('Spatial model input')
             elif k=='winding_start_axial':
                 if type(v) not in (int,float) or not np.isfinite(v):raise ValueError('Finite winding start required')
-            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass','guide_axial_inertia','winding_pitch','winding_reserve_turns','carriage_mass','traverse_rotor_inertia') else v<=0):raise ValueError('Finite model input in physical domain required')
+            elif type(v) not in (int,float) or not np.isfinite(v) or (v<0 if k in ('lower_mass','joint_stiffness','person_mass','guide_axial_inertia','winding_pitch','winding_reserve_turns','carriage_mass','traverse_rotor_inertia','swivel_mass') else v<=0):raise ValueError('Finite model input in physical domain required')
         if min(self.dry_inertia)<=0 or self.packing>1 or abs(np.linalg.norm(self.axis)-1)>1e-12:raise ValueError('Inertia, packing or axis')
         for inertia in (self.dry_inertia,self.lower_inertia,self.person_inertia):
             if min(inertia)<=0 or 2*max(inertia)>sum(inertia):raise ValueError('Physical principal inertia required')
@@ -83,12 +92,21 @@ class Model:
             if np.max(abs(np.asarray(self.outlet)-expected))>1e-10:raise ValueError('Single-layer takeoff must match actual helix geometry')
         elif self.winding_reserve_turns:raise ValueError('Reserve turns require a single-layer winding law')
         if self.carriage_mass>=self.dry_mass or (not self.carriage_mass and any(self.carriage_slope)):raise ValueError('Moving mass must have exactly one dry-inventory owner')
+        if self.swivel_mass:
+            I=np.asarray(self.swivel_inertia).reshape(3,3)
+            if not self.guide_axial_inertia or self.swivel_mass>=self.dry_mass or (self.carriage_mass and self.swivel_mass>self.carriage_mass):raise ValueError('Swivel must be a subset of inventoried moving mass with an owned sheave spin')
+            if abs(np.linalg.norm(self.swivel_axis)-1)>1e-12 or abs(np.asarray(self.swivel_axis)@self.guide_axis)>1e-12:raise ValueError('Unit swivel axis perpendicular to sheave spin required')
+            if not np.allclose(I,I.T,atol=1e-14,rtol=0) or min(np.linalg.eigvalsh(I))<=0:raise ValueError('Positive symmetric residual swivel tensor required')
+        elif any(self.swivel_inertia):raise ValueError('Swivel inertia without mass owner')
 
     @property
-    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)+(1 if self.guide_axial_inertia else 0)
+    def size(self):return 9+3*self.cells+(3 if self.lower_mass else 0)+(6 if self.person_mass else 0)+(1 if self.guide_axial_inertia else 0)+(1 if self.swivel_mass else 0)
 
     @property
     def guide_index(self):return 7+3*self.cells+(3 if self.lower_mass else 0) if self.guide_axial_inertia else -1
+
+    @property
+    def swivel_index(self):return self.guide_index+1 if self.swivel_mass else -1
 
 
 def skew(v):
@@ -176,6 +194,7 @@ def mass(m,q):
     result=m.dry_mass*origin.T@origin+rope_mass*center.T@center+omega.T@inertia@omega
     if m.winding_pitch:result[:7,:7]+=single_storage.mass(q[:7],m.total_length,m.core_radius,m.winding_pitch,m.winding_start_axial,np.asarray(m.axis),np.asarray(m.winding_radial),np.asarray(m.drum_center),m.density)
     if m.carriage_mass:result[:7,:7]+=carriage.delta_mass(q[:7],np.asarray(m.carriage_center),np.asarray(m.carriage_slope),m.carriage_reference_length,m.carriage_mass)
+    if m.swivel_mass:result+=swivel.delta_mass(m,q)
     if m.person_mass:
         pr,po,pc,pv=person_kinematics(m,q)
         result+=m.person_mass*pv.T@pv+po.T@(pr@np.diag(np.asarray(m.person_inertia,dtype=q.dtype))@pr.T)@po
@@ -188,7 +207,7 @@ def mass(m,q):
     port=axis@omega;port[m.size-2]+=1.;result+=m.motor_axial_inertia*np.outer(port,port)
     port=axis@omega;port[m.size-1]+=1.;result+=m.gear_axial_inertia*np.outer(port,port)
     if m.guide_axial_inertia:
-        port=(r@np.asarray(m.guide_axis,dtype=q.dtype))@omega;port[m.guide_index]+=1.
+        port=(r@swivel.spin_axis(m,q))@omega;port[m.guide_index]+=1.
         result+=m.guide_axial_inertia*np.outer(port,port)
     for i in range(m.cells):
         h,hp,b=reference_element(m,length,i)
@@ -215,6 +234,7 @@ def potential(m,q):
         moment-=m.density*(m.total_length-q[6])*(q[:3]+r@np.asarray(m.drum_center,dtype=q.dtype))
         value+=single_storage.potential(q[:7],m.total_length,m.core_radius,m.winding_pitch,m.winding_start_axial,np.asarray(m.axis),np.asarray(m.winding_radial),np.asarray(m.drum_center),m.density,np.asarray(m.gravity))
     if m.carriage_mass:value+=carriage.delta_potential(q[:7],np.asarray(m.carriage_center),np.asarray(m.carriage_slope),m.carriage_reference_length,m.carriage_mass,np.asarray(m.gravity))
+    if m.swivel_mass:value+=swivel.delta_potential(m,q)
     if m.person_mass:moment+=m.person_mass*q[m.size-8:m.size-5]
     for i in range(m.cells):
         h,_,_=reference_element(m,q[6],i)
@@ -238,6 +258,7 @@ def kinetic(m,q,v):
     value=.5*m.dry_mass*(v[:3]@v[:3])+.5*np.sum(np.asarray(m.dry_inertia,dtype=q.dtype)*local_omega**2)
     if m.winding_pitch:value+=single_storage.kinetic(q[:7],v[:7],m.total_length,m.core_radius,m.winding_pitch,m.winding_start_axial,np.asarray(m.axis),np.asarray(m.winding_radial),np.asarray(m.drum_center),m.density)
     if m.carriage_mass:value+=carriage.delta_kinetic(q[:7],v[:7],np.asarray(m.carriage_center),np.asarray(m.carriage_slope),m.carriage_reference_length,m.carriage_mass)
+    if m.swivel_mass:value+=swivel.delta_kinetic(m,q,v)
     if m.person_mass:
         index=m.size-8;pr,pj=rotation(q[index+3:index+6]);pomega=pr.T@pj@v[index+3:index+6]
         value+=.5*m.person_mass*(v[index:index+3]@v[index:index+3])+.5*np.sum(np.asarray(m.person_inertia,dtype=q.dtype)*pomega**2)
@@ -246,7 +267,7 @@ def kinetic(m,q,v):
     value+=.5*(m.drum_axial_inertia+jr)*(omega@axis+v[6]/radius)**2
     if m.traverse_rotor_inertia:value+=.5*m.traverse_rotor_inertia*(omega@axis+m.traverse_rotor_ratio*v[6]/radius)**2
     value+=.5*m.motor_axial_inertia*(omega@axis+v[-2])**2+.5*m.gear_axial_inertia*(omega@axis+v[-1])**2
-    if m.guide_axial_inertia:value+=.5*m.guide_axial_inertia*(omega@(r@np.asarray(m.guide_axis,dtype=q.dtype))+v[m.guide_index])**2
+    if m.guide_axial_inertia:value+=.5*m.guide_axial_inertia*(omega@(r@swivel.spin_axis(m,q))+v[m.guide_index])**2
     if m.lower_mass:
         index=7+3*m.cells;lr,lj=rotation(q[index:index+3]);lo=lj@v[index:index+3]
         lv=v[:3]+np.cross(omega,r@np.asarray(m.upper_joint,dtype=q.dtype))-np.cross(lo,lr@np.asarray(m.lower_joint,dtype=q.dtype))

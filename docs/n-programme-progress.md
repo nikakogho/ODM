@@ -468,3 +468,13 @@ additional. The declared static bearing ratio passes, but does not qualify
 shaft/fatigue/assembly loads or dynamics. Eight focused tests pass; the
 catalogue-source HTML/PDF retrieval limitation is explicitly retained.
 No complete replacement mount, newly owned dynamic package or N09 seal yet.
+
+Finite-mass yaw is now integrated into the common variational mass/potential,
+compiled derivatives, rolling-guide force/work/heat, N04 component ownership
+and restart contract. The old constant-mass and restricted structured shortcuts
+reject yaw. Thirty-eight focused new/legacy checks pass with unchanged sources;
+a 10-second supported pendulum limit agrees with the independent nonlinear
+period across 19 cycles and step/tolerance refinement. These verify the new
+state, not retention or the relocated hardware mission. The actual route,
+replacement bracket/keeper, fresh loaded equilibrium and slack qualification
+remain open. Details: [yaw integration](n09-swivel-runtime.md).

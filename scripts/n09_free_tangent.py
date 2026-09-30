@@ -13,7 +13,7 @@ from scripts import n04_model as a,physical_increment_jacobian as numerical
 def applicable(m,env,drive,fixed):
     mm=m.mechanical;rotations={3,4,5}
     if mm.person_mass:rotations.update(range(mm.size-5,mm.size-2))
-    return drive.mode=='free' and not mm.lower_mass and rotations.issubset(fixed) and type(env) is e.Environment
+    return drive.mode=='free' and not mm.lower_mass and not mm.swivel_mass and rotations.issubset(fixed) and type(env) is e.Environment
 
 
 def cable_port(m,env,q,v,derivatives=True):

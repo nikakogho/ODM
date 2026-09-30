@@ -64,7 +64,7 @@ def component(row,doc):
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -160,13 +160,29 @@ def build(config,backend='compiled'):
         winding_inputs.update(carriage_mass=moving.mass_kg,carriage_center=local(moving.center_m),
             carriage_slope=tuple(P.T@np.array([0.,-single['pitch_m']/(2*math.pi*rh),0.])),carriage_reference_length=rope['initial_length_m'],
             traverse_rotor_inertia=traverse_J,traverse_rotor_ratio=traverse_ratio)
+    swivel_inputs={};swivel_config=c.get('swivel');swivel_owner=None
+    if swivel_config is not None:
+        if not isinstance(swivel_config,dict) or set(swivel_config)!={'components','pivot_assembly_m','axis_assembly','initial_yaw_rad'}:raise ValueError('Exact swivel ownership and geometry inputs')
+        names=swivel_config['components']
+        if not isinstance(names,list) or not names or len(set(names))!=len(names) or not guide_J or guide_rotor['component_name'] not in names or 'rolling_guide' not in c:raise ValueError('Owned guide and unique swivel components required')
+        swrows=[r for r in dry_rows if r['name'] in names]
+        if len(swrows)!=len(names) or any(r['owner']!='equipment' for r in swrows):raise ValueError('Swivel mass ownership mismatch')
+        if moving is not None and not set(names).issubset(traverse['moving_components']):raise ValueError('Every swivel owner must share the carriage phase')
+        if any(r['group'] in ('motor','gear','limiter','drum','disc','interfaces','traverse_screw') for r in swrows):raise ValueError('Existing drivetrain rotors cannot also be swivel owners')
+        swivel_owner=mp.combine(component(r,doc) for r in swrows)
+        tensor=np.asarray(swivel_owner.inertia_kg_m2)-guide_J*np.outer(guide_axis,guide_axis);mp.inertia_tensor(tensor)
+        ax=mp.array(swivel_config['axis_assembly'],(3,));pivot=mp.array(swivel_config['pivot_assembly_m'],(3,))
+        yaw=swivel_config['initial_yaw_rad']
+        if type(yaw) not in (int,float) or not np.isfinite(yaw) or abs(yaw)>=np.pi:raise ValueError('Finite initial swivel angle inside declared chart')
+        swivel_inputs=dict(swivel_mass=swivel_owner.mass_kg,swivel_center=local(swivel_owner.center_m),swivel_pivot=local(pivot),
+            swivel_axis=tuple(P.T@ax),swivel_inertia=tuple((P.T@tensor@P).ravel()))
     mm=w.Model(cells=rope['cells'],ea=rope['ea_N'],density=rope['density_kg_m'],hook_mass=get('projectile')['mass_kg'],
         dry_mass=dry.mass_kg,dry_inertia=tuple(moments),total_length=rope['total_length_m'],core_radius=first_rope_center,
         width=geometry['width_m'],diameter=geometry['rope_diameter_m'],packing=rope['packing'],
         drum_axial_inertia=jd,motor_axial_inertia=rotors['motor_J_kg_m2'],gear_axial_inertia=rotors['gear_and_limiter_J_kg_m2'],
         drum_center=local(get('drum')['center_m']),outlet=local(c['outlet_assembly_m']),axis=tuple(P.T@np.array([0.,1.,0.])),
         gravity=gravity,person_mass=body.mass_kg,person_inertia=tuple(body_moments),
-        guide_axial_inertia=guide_J,guide_axis=tuple(P.T@guide_axis),**mesh_inputs,**winding_inputs)
+        guide_axial_inertia=guide_J,guide_axis=tuple(P.T@guide_axis),**mesh_inputs,**winding_inputs,**swivel_inputs)
     maximum_radius=math.sqrt(mm.core_radius**2+mm.diameter**2*mm.total_length/(4*mm.width*mm.packing))
     if single is not None:maximum_radius=mm.core_radius
     if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
@@ -178,11 +194,14 @@ def build(config,backend='compiled'):
     if 'rolling_guide' in c:
         from scripts import n09_rolling_guide as rolling
         raw=c['rolling_guide']
-        if not isinstance(raw,dict) or set(raw)!=(set(rolling.Guide.__dataclass_fields__)-{'center'})|{'center_assembly_m','quadrature_order'}:raise ValueError('Exact rolling-guide configuration')
+        expected=(set(rolling.Guide.__dataclass_fields__)-{'center'})|{'center_assembly_m','quadrature_order'}
+        optional={'swivel_viscous','swivel_coulomb','swivel_speed_regularization'} if swivel_config is None else set()
+        if not isinstance(raw,dict) or set(raw)-expected or (expected-optional)-set(raw):raise ValueError('Exact rolling-guide configuration; swivel friction must be explicit for swivel inputs')
         g=rolling.Guide(center=local(raw['center_assembly_m']),**{k:v for k,v in raw.items() if k not in ('center_assembly_m','quadrature_order')})
         env=rolling.Environment(env,g,raw['quadrature_order'])
     q,v=w.initial(mm,length=rope['initial_length_m'],stretch=rope['initial_stretch'])
     q[:3]=origin;q[3:6]=Rotation.from_matrix(P).as_rotvec()
+    if swivel_config is not None:q[mm.swivel_index]=swivel_config['initial_yaw_rad']
     for i,knot in enumerate(w.reference_knots(mm,rope['initial_length_m'])[1:]):q[7+3*i:10+3*i]=np.asarray(c['outlet_assembly_m'])+knot*rope['initial_stretch']*direction
     q[mm.size-8:mm.size-5]=body.center_m;q[mm.size-5:mm.size-2]=Rotation.from_matrix(B).as_rotvec()
     state=h.State(replace(d.initial(m,length=rope['initial_length_m']),q=tuple(q),v=tuple(v)))
@@ -196,6 +215,7 @@ def build(config,backend='compiled'):
         carrier_rigid_tensor_before_axial_split=np.asarray(dry.inertia_kg_m2).tolist(),
         explicit_axial_moments=dict(drum=jd,motor=mm.motor_axial_inertia,gear=mm.gear_axial_inertia),
         explicit_guide_rotor=guide_rotor,
+        explicit_swivel=None if swivel_owner is None else dict(components=swivel_config['components'],mass_kg=swivel_owner.mass_kg,reference_center_assembly_m=list(swivel_owner.center_m),rule='Replace phased reference translation and rigid residual tensor by finite-mass yaw; sheave axial spin remains owned separately'),
         explicit_traverse_rotor=dict(inertia_kg_m2=traverse_J,ratio=traverse_ratio,owner=None if traverse is None else traverse['rotating_component']),
         moving_mass_owner=None if moving is None else dict(components=traverse['moving_components'],mass_kg=moving.mass_kg,reference_center_assembly_m=list(moving.center_m),rule='Replace reference rigid translation by phased translation; not additional total mass'),
         continuous_maximum_radius_m=maximum_radius,

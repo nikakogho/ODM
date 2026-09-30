@@ -1,0 +1,49 @@
+{
+  "scope": "Ten-second finite-mass yaw limit against an independent pendulum period.\n\nAll other generalized coordinates are explicitly supported and stationary;\nrope-guide contact is absent in this limiting case. The restricted machine\nmass and potential generate the ODE. This is not the loaded routed mission.\n",
+  "inertia_kg_m2": 0.000545572,
+  "analytic_period_s": 0.5172632731672455,
+  "torque_check_max_error_Nm": 4.163336342344337e-17,
+  "cases": [
+    {
+      "tolerance": 1e-07,
+      "completed": true,
+      "calls": 5852,
+      "steps": 390,
+      "cycles_measured": 19,
+      "max_period_error_s": 3.340216991887246e-12,
+      "max_energy_error_J": 1.3258200093346773e-11,
+      "period_gate_s": 1e-05,
+      "energy_gate_J": 1e-06,
+      "passed": true,
+      "wall_s": 0.5200489999260753
+    },
+    {
+      "tolerance": 1e-09,
+      "completed": true,
+      "calls": 5852,
+      "steps": 390,
+      "cycles_measured": 19,
+      "max_period_error_s": 3.3349989436715077e-12,
+      "max_energy_error_J": 1.3319845226789084e-11,
+      "period_gate_s": 1e-05,
+      "energy_gate_J": 1e-06,
+      "passed": true,
+      "wall_s": 0.5204114001244307
+    }
+  ],
+  "comparison": {
+    "angle_error_rad": 1.380029424069562e-10,
+    "rate_error_rad_s": 2.8498874371507554e-09,
+    "angle_gate_rad": 1e-05,
+    "rate_gate_rad_s": 0.0001,
+    "passed": true
+  },
+  "passed": true,
+  "wall_s": 1.0473529000300914,
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09_swivel_dynamic_oracle.py": "dd5b360571d99e0770ca6be04aa70e6e70243c504ab4bf7e0f76ed4e162daf56",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\experiments\\variational_winding.py": "f318314bfd44b3970c2ef9fd7d00c51791b7872ce2ee526c07d4d4db9f6aabb9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n09_swivel_body.py": "c0ec430e910900755200ec0af16e2a8cb86ecb982db67c2aee8141a1bb841f9b"
+  },
+  "routed_motion_qualified": false
+}
