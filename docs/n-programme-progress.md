@@ -543,3 +543,8 @@ unit motion trial still times out at internal 10.341 ms of 20 ms with no
 accepted heat audit. Twelve focused checks pass. An existing-BDF loaded-
 transient comparison and +/-30-degree local stability/clearance audit are
 underway. [Off-axis checkpoint](n09-swivel-offaxis-checkpoint.md).
+
+The off-axis audit is now complete: all nine saved rope paths clear the added
+hollow pivot/yoke/brace material, and both +/-30-degree states pass the local
+stiffness/refinement/independent energy-curvature gates. This supports the
+static swivel design, not the still-unqualified motion, keeper or joints.

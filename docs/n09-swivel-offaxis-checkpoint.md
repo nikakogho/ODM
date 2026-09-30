@@ -26,8 +26,11 @@ solver. The actual receiver rotation and solved yaw are different quantities.
 No continuum of angles is qualified from nine points.
 
 Total runtime is 127.65 s, including 120.11 s first compilation. Sources were
-unchanged. Local stability at +/-30 degrees and rope/added-hardware clearances
-are being checked separately; this checkpoint alone does not establish them.
+unchanged. `work/n09-swivel-offaxis-audit-v1` subsequently checks the actual
+saved rope against the added hollow pivot, yoke and brace material: all nine
+poses clear. Both +/-30-degree equilibria also pass local stiffness symmetry,
+derivative refinement and independent potential-curvature checks. This is
+finite sampled clearance and supported local stability, not continuous motion.
 The keeper, actual joints, free-body attitude and dynamic retention remain open.
 
 ## Dynamic boundary remains unchanged
