@@ -112,3 +112,37 @@ evaluations. It produces no accepted interval or heat audit; the tighter
 case is not attempted. This is a rejected alternative, not a new default.
 The unused comparator's nested state access was corrected after inspection;
 that reporting fix cannot change the retained failed integration.
+
+## Individual short-cell events: genuine branch chatter remains
+
+`work/n09-slack-cell-events-v1` explicitly locates every cell's zero-strain
+crossing, including the short guide-window cells omitted by the free-span
+event. It restarts the unchanged ODE without state projection, retaining the
+same numerical allocation and independent heat gate. One shared 120 s
+budget covers the entire requested 10 ms, not 120 s for every tiny event.
+
+The run accepts an energy-valid prefix through 0.07606422953 s, then reaches
+the declared 100-event chatter limit. Maximum accounted-energy error is
+5.49e-7 J against the original 0.001934 J gate. Total cost is 245.59 s,
+including 126.72 s warmup. This is not a completed 10 ms interval, re-tension
+or temporal comparison. Two focused closure/direction/no-state-nudge tests
+pass. The retained event history confirms many repeated short-cell switches,
+some only nanoseconds apart; it does not establish those switches as measured
+rope behaviour or prove they survive refinement.
+
+## Tiny-extension analytic oracle: simple error-allocation explanation fails
+
+`work/n09-weak-cell-oracle-v1` isolates one 5 mm element with the same
+tension-only Kelvin-Voigt activation/clipping structure. A 75 mg effective
+mass and 0.0001 N applied load give a 2e-12 m static extension. Exact
+free-flight followed by the admissible overdamped recovery supplies an
+independent solution, not another integration run used as ground truth.
+
+Both the current-style error allocation and a much stricter allocation
+complete in under 0.02 s. Their maximum extension errors are 2.23e-14 m and
+7.43e-17 m; neither develops late negative-extension samples. Thus a tiny
+extension and coarse nominal absolute tolerance alone do **not** reproduce
+the routed chatter. This rules out using that simple story to justify
+another full-route tolerance sweep. Coupled geometry, constitutive branch
+interaction and spatial representation remain unresolved. Two analytic
+initial/terminal/event-continuity tests pass as part of the focused regression.

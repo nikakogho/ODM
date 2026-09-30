@@ -446,3 +446,14 @@ no tighter case is attempted and no physics parameter is tuned to compensate.
 The next useful work is an explicit retained/aligned guide load path and a
 different, justified slack representation question, not repeated implicit
 solver tuning. N09–N18 remain open; no human-only dependency is asserted.
+
+Explicit short-cell slack events also reach a declared 100-event chatter
+limit; their energy-valid prefix is not re-tension qualification. A tiny-
+extension analytic toy does not reproduce the chatter, so another blind
+tolerance sweep is not justified. The incoming-tangent swivel candidate
+aligns geometrically but collides with the original drum/carriage proxies.
+Relocation screens find conditional housing-clear layouts; the nominal-only
+20 mm shift fails at 0.6 m free span, while 40 mm outward / 50 mm side
+displacement survives the sampled 0.6–16 m / +/-60-degree housing screen.
+The replacement mount, pivot, retainer, belt alignment, owned dynamics and
+full route remain absent; none of this is a new qualified machine.

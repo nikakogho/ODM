@@ -1,0 +1,61 @@
+{
+  "scope": "Independent weakly tensioned Kelvin-Voigt toy with analytic recovery.\n\nSame tension-only activation/clipped viscous law as the rope, but one\ntranslational mass and constant applied load. Tests whether numerical error\nallocation alone can corrupt a tiny-extension equilibrium. Not the coupled\ncable, no source changes or permission to waive failed routed simulations.\n",
+  "parameters": {
+    "mass_kg": 7.5e-05,
+    "stiffness_N_m": 50000000.0,
+    "damping_N_s_m": 4000.0,
+    "force_N": 0.0001,
+    "x0_m": 4e-12,
+    "v0_m_s": -0.0001,
+    "duration_s": 0.001
+  },
+  "equilibrium_extension_m": 2e-12,
+  "analytic_return_time_s": 0.00014995998932764064,
+  "analytic_active_branch_admissible": true,
+  "cases": [
+    {
+      "name": "existing-allocation",
+      "rtol": 1e-06,
+      "atol": [
+        1e-08,
+        1e-06
+      ],
+      "completed": true,
+      "steps": 36,
+      "maximum_extension_error_m": 2.2326528446580076e-14,
+      "maximum_speed_error_m_s": 1.338366667323592e-07,
+      "final_extension_m": 1.9999964030219043e-12,
+      "final_speed_m_s": 4.4972769160555885e-14,
+      "final_extension_error_m": 5.541463497666688e-19,
+      "final_equilibrium_relative_error": 1.7984890478098082e-06,
+      "late_negative_samples": 0,
+      "failure": null,
+      "calls": 773,
+      "last_trial_time_s": 0.001,
+      "wall_s": 0.014029900077730417
+    },
+    {
+      "name": "branch-resolved",
+      "rtol": 1e-09,
+      "atol": [
+        1e-14,
+        1e-10
+      ],
+      "completed": true,
+      "steps": 78,
+      "maximum_extension_error_m": 7.425333208550464e-17,
+      "maximum_speed_error_m_s": 1.1283561163198876e-11,
+      "final_extension_m": 1.999996946449921e-12,
+      "final_speed_m_s": 3.817832612713785e-14,
+      "final_extension_error_m": 1.0718332939339721e-20,
+      "final_equilibrium_relative_error": 1.5267750393961437e-06,
+      "late_negative_samples": 0,
+      "failure": null,
+      "calls": 1051,
+      "last_trial_time_s": 0.001,
+      "wall_s": 0.01916159992106259
+    }
+  ],
+  "script_sha256": "40de97f9449b5e3bb7dc9ca2a26a7a8a7c2ea3374fd282d62d4f78eb1ac176bc",
+  "routed_slack_qualified": false
+}
