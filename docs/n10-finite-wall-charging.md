@@ -125,3 +125,20 @@ being mistaken for the last wall-energy states. Nine selected fault/service
 comparison tests pass in 2.843 s. Their retained initial test failure was an
 opening test accidentally applied to a newly appended wall slot, not a physical
 simulation failure. Changed model parameters cannot be paired as one experiment.
+
+## Restricted-flow charging candidate
+
+All three separately declared restricted-flow pairs complete in **26.988 s**
+with unchanged sources (`work/n10-wall-restricted-charging-v1`). Every energy,
+mass, phase-clock, per-state and sampled-temperature refinement check passes.
+The 0.05 W/K case still fails temperature. The 0.5 and 5 W/K cases pass the
+373.15 K sampled gas screen and survive the 0.1 s failed-regulator interval.
+This uses a permanent tenfold reduction in maximum flow area, not a magical
+controller acting after the regulator fails. Effective wall capacity remains
+only 10% of dry mass times the explicit assumed heat capacity.
+
+These are conditional **charging candidates**. They have not demonstrated
+release speed, full cycles, an actual restriction coefficient/thermal response,
+free-body gas mechanics, endurance or hardware suitability. The next test
+must restore finite caliper release/application, with no reset of gas or wall
+states; inadequate release pressure is a design rejection, not a numerical bug.
