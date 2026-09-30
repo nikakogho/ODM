@@ -171,6 +171,20 @@ handles this model's inlet can fail against a higher real failed-open flow.
 The relief must also join finite valves, battery, hardware inventory and free-
 body exhaust mechanics; none of those is inferred from this supported screen.
 
+### Corrected pressure-event replay
+
+`work/n10-relief-all-pressure-events-v1` reruns the same five paired cases with
+separate terminal roots for the inlet and each chamber. All numerical pairs,
+energy and mass checks pass with unchanged sources in 4.580 s; eight focused
+tests pass (`work/n10-relief-pressure-tests-v1`). There is no pressure clamp.
+The physical outcomes differ: only nominal completes. Its peak accepted-knot/
+saved inlet pressure is 678.012 kPa, higher than the 677.810 kPa at the old
+1 ms samples. Slow/small/undersized/closed terminate at the inlet limit at
+1.004593874 / 1.005114729 / 1.004356565 / 1.004304614 s, respectively. Paired
+event times agree within 1.49e-10 s. The nominal scenario is evidence for this
+specified supported relief law only, not unknown hardware or all fault timings.
+The old receipts and source versions remain unchanged in git history.
+
 ## Finite valves and finite electrical supply
 
 `work/n10-actuated-supply-reference-v1` completes healthy, one blocked exhaust
