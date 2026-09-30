@@ -46,9 +46,10 @@ See [moving-actuator contract](n10-moving-actuator-contract.md).
 N09's 100-cell normal trajectory completes, while its first tight attempt
 times out. Its saved normal yaw-rate discrepancy versus 52 cells is 0.006305
 rad/s, compared with the unchanged 0.005 gate; this diagnostic is not a pass.
-One cost-reviewed tight retry (750 s/interval, 1800 s total) is underway after
-checking that the new disabled actuator path preserves the old cable RHS.
-The accuracy/energy/force gates remain unchanged. N09 is not closed.
+The cost-reviewed tight retry completes in 794.46 s: time refinement passes,
+but the 52-to-100 spatial yaw-rate error remains 0.006306 rad/s, above 0.005.
+The disabled actuator path preserves the old cable RHS in explicit parity
+checks. Accuracy/energy/force gates remain unchanged. N09 is not closed.
 
 Latest N10 checkpoint: revised 0.4 m healthy and full-battery descents both
 pass paired temporal qualification. The actual continuous retrieval from

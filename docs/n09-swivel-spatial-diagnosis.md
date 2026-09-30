@@ -66,3 +66,26 @@ Further blind mesh growth is not justified by this result. The next cable
 investigation must target the nonlinear contact/friction error or improve the
 same-equation response cost with independent equivalence checks. N10's owned
 moving-actuator join proceeds independently; N09 is still required before N13.
+
+## Reviewed tight 100-cell result
+
+The saved normal 52/100 yaw-rate discrepancy drops to 0.006305 rad/s, giving
+a concrete reason to finish its time check. The tight-only recovery therefore
+allows 750 s per interval and 1800 s total, reusing the complete normal trace.
+It first compares the disabled optional moving-piston path against the old
+`ef4369bc` electrical/hybrid implementation: full RHS is bitwise identical at
+three actual disturbed poses, and the mode mass/mobility/acceleration agrees.
+Other reused physical sources remain pinned; no active actuator is introduced.
+
+`work/n09-swivel-tight-recovery-v1` completes in 794.46 s with unchanged
+sources. The 100-cell time pair passes all declared outputs, heat/energy and
+internal node/rate time checks. Maximum yaw-rate time difference is 4.63e-6
+rad/s. The 52-to-100 spatial comparison **still fails** at 0.006306 rad/s
+against 0.005. All other declared engineering spatial outputs pass, including
+0.327 N guide-force and 0.0134 N receiver-force differences. Internal node-rate
+spatial discrepancy remains 0.0536 m/s, reported separately and not passed.
+
+This is improved evidence, not N09 completion. The next refinement must be
+cost-reviewed using the now-measured work and aimed at deciding the remaining
+spatial discrepancy. No wider yaw tolerance or invented numerical damping is
+authorized by the proximity of this result to the gate.
