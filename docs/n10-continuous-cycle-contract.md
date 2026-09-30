@@ -98,3 +98,15 @@ absolute epoch while retaining grid-aligned *relative durations*, test time
 translation, and preserve source provenance. Never round the physical clock.
 This does not affect the completed healthy 4-to-8 s run, but prevents claiming
 general adaptive repeated duty yet.
+
+The adaptive worn-pad refinement now also passes (759.655 s). Its comparison
+passes all outputs, final endpoint, mode sequence and actual phase clocks over
+415 common samples: maximum paid-length discrepancy 4.170e-11 m, current
+5.279e-7 A, event time 5.418e-10 s, and transfer time 3.833e-10 s. Thus the
+bounded retry fixes the retained one-shot timing failure in this declared
+worn-pad plant; it does not restore insufficient initial holding capacity.
+
+The chain audit now additionally checks each final checkpoint's integrity and
+exact final-state match, and requires every occurrence of a source hash to
+match rather than overwriting an earlier mismatch. The V2 real audit remains
+passing with the same physical numbers.

@@ -50,10 +50,16 @@ def audit(docs,parent_hashes):
 def run(directories,output):
     if output.exists():raise ValueError('Fresh chain audit receipt required')
     docs=[json.loads((p/'summary.json').read_bytes()) for p in directories]
-    hashes=[hashlib.sha256((p/'final.json').read_bytes()).hexdigest() for p in directories]
+    hashes=[]
+    for p,d in zip(directories,docs):
+        raw=(p/'final.json').read_bytes();cp=json.loads(raw);runtime=cp['runtime']
+        canonical=json.dumps(runtime['payload'],sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+        if hashlib.sha256(canonical).hexdigest()!=runtime['sha256'] or runtime['payload']['state']!=d['final'] or cp['source_manifest']!=d['source_manifest']:
+            raise ValueError('Actual integrity-checked final checkpoint required')
+        hashes.append(hashlib.sha256(raw).hexdigest())
     result=audit(docs,hashes);current={}
     for d in docs:
-        for name,digest in d['source_manifest'].items():current[name]=Path(name).is_file() and hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest
+        for name,digest in d['source_manifest'].items():current[name]=current.get(name,True) and Path(name).is_file() and hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest
     result.update(source_files_current=current,inputs={str(p/name):hashlib.sha256((p/name).read_bytes()).hexdigest() for p in directories for name in ('summary.json','final.json')},
         audit_sources={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(__file__),Path(thermal.__file__))})
     result['passed'] &= all(current.values());output.mkdir(parents=True)

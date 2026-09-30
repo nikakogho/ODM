@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from scripts import audit_n10_cycle_chain as a
 
 
@@ -28,6 +29,15 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):a.audit(d,h)
         d,h=self.chain();d[1]['physical_energy_reference_J']+=1.
         with self.assertRaises(ValueError):a.audit(d,h)
+
+    def test_corrupt_final_checkpoint_is_rejected(self):
+        source=Path('work/n10-sink-healthy-v2')
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root);case=root/'case';case.mkdir()
+            (case/'summary.json').write_bytes((source/'summary.json').read_bytes())
+            cp=json.loads((source/'final.json').read_bytes());cp['runtime']['payload']['state']['drive']['time']+=1.
+            (case/'final.json').write_text(json.dumps(cp),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'integrity-checked'):a.run([case],root/'output')
 
 
 if __name__=='__main__':unittest.main()
