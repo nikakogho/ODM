@@ -1,10 +1,32 @@
 from dataclasses import replace,asdict
-import json,unittest
+import io,json,tempfile,unittest
+from contextlib import redirect_stdout
+from pathlib import Path
 import numpy as np
 from scripts import run_n10_service as a
 
 
 class Tests(unittest.TestCase):
+    def test_complete_grid_flag_is_native_serializable_and_rejects_bad_clock(self):
+        grid=np.arange(301)*.01;samples=[dict(time_s=float(t)) for t in grid]
+        flag=a.complete_grid(samples,grid);self.assertIs(flag,True)
+        self.assertEqual(json.loads(json.dumps({'complete_samples':flag})),{'complete_samples':True})
+        self.assertIs(a.complete_grid(samples[:-1],grid),False)
+        for index in (0,100,300):
+            broken=[r.copy() for r in samples];broken[index]['time_s']=float('nan')
+            self.assertIs(a.complete_grid(broken,grid),False)
+        self.assertIs(a.complete_grid([],[]),False)
+
+    def test_actual_short_trace_and_complete_grid_report_are_saved(self):
+        with tempfile.TemporaryDirectory() as root,redirect_stdout(io.StringIO()):
+            output=Path(root)/'short';report=a.run(output,duration=.01)
+            saved=json.loads((output/'summary.json').read_bytes())
+            observations=[json.loads(line) for line in (output/'observations.jsonl').read_text().splitlines()]
+        self.assertTrue(saved['checks']['complete_samples']);self.assertFalse(saved['passed'])
+        self.assertFalse(saved['checks']['completed'])  # This is NOT a full mission.
+        self.assertIsNone(saved['failure']);self.assertEqual(saved['duration_s'],.01)
+        self.assertEqual(len([r for r in observations if r['channel']=='samples']),2)
+
     def test_target_has_smooth_stationary_endpoints_both_directions(self):
         for travel in (-.1,.1):
             for time,position in ((0.,1.),(.4,1.),(1.4,1.+travel),(3.,1.+travel)):

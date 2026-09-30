@@ -25,7 +25,7 @@ def held_tail(m,env,state,fixed,tolerance):
 def worker(directory,output):
     if output.exists():raise ValueError('Fresh restart receipt required')
     summary=json.loads((directory/'summary.json').read_bytes())
-    if not summary['passed']:raise ValueError('A passing full service trace is required')
+    if not summary['passed'] or summary.get('scenario')!='nominal':raise ValueError('A passing full nominal service trace is required')
     rows=[];began=time.perf_counter();tail=None
     for name in summary['checkpoints']:
         path=directory/name;raw=path.read_bytes();saved=json.loads(raw)
@@ -39,13 +39,14 @@ def worker(directory,output):
         if now>=1.8-1e-12:
             stop=saved['stop_check']
             if stop is None or abs(stop['position_error_m'])>=.005 or max(abs(stop['paid_speed_m_s']),abs(stop['payload_speed_m_s']))>=.01:raise ValueError('Brake application requires passed motor stop')
-        if now>=2.3-1e-12 and not isolated:
-            torque=service.d.mesh_port(m,np.asarray(state.drive.q),np.asarray(state.drive.v))['torque']
-            isolated=abs(state.drive.circuit[0])<1. and abs(torque)<1.
+        if now>=.4-1e-12 and (not saved['motion_authorized'] or not saved['release_check']['passed']):raise ValueError('Nominal motion requires passed actual release')
+        if now>=2.-1e-12 and (not saved['unload_authorized'] or not saved['holding_check']['passed']):raise ValueError('Motor unloading requires independent brake holding')
+        if now>=2.3-1e-12 and saved['unload_authorized'] and not isolated:
+            isolated=service.guards.isolation_ready(m,env,state,tuple(saved['fixed']))['passed']
         state=replace(state,drive=replace(state.drive,isolated=isolated,pneumatic_control=service.pneu.Control(release=.2-1e-12<=now<1.8-1e-12)))
         def command(s):
-            force=service.demand(s,length=saved['length'],travel=saved['travel'],mass=m.mechanical.hook_mass+m.mechanical.density/2)
-            return service.control.compensate(force,float(s.v[-1])) if .2<=s.time<2. else force
+            return service.policy.force(s,length=saved['length'],travel=saved['travel'],mass=m.mechanical.hook_mass+m.mechanical.density/2,
+                motion_authorized=saved['motion_authorized'],unload_authorized=saved['unload_authorized'])
         end,receipt=service.stiff.advance(m,env,state,2e-6,fixed=tuple(saved['fixed']),command=command,clutch_capacity=0. if isolated else 120.,brake_capacity=None,
             isolated=isolated,tolerance=saved['tolerance'],maximum_step=1e-6)
         if not receipt['completed_interval'] or abs(receipt['energy_error_J'])>1e-6:raise ValueError('Fresh continuation probe failed')

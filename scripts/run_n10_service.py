@@ -12,6 +12,11 @@ from scripts import n10_service_guards as guards,n10_service_policy as policy
 SCENARIOS=('nominal','no_release','slow_release','blocked_exhaust')
 
 
+def complete_grid(samples,grid):
+    actual=np.asarray([r['time_s'] for r in samples],dtype=float);expected=np.asarray(grid,dtype=float)
+    return bool(actual.size>0 and actual.shape==expected.shape and np.all(np.isfinite(actual)) and np.all(np.isfinite(expected)) and np.max(abs(actual-expected))<1e-12)
+
+
 def smooth(u):
     u=max(0.,min(1.,u));return 10*u**3-15*u**4+6*u**5
 
@@ -75,7 +80,10 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=1200.,scenario='no
     grid=np.arange(round(duration/.01)+1)*.01
     def record(kind,sample=None,destination=None):
         observed=state if sample is None else sample
-        (frames if destination is None else destination).append(dict(kind=kind,energy_error_J=h.accounted(m,observed)-energy,**observe(m,observed,command)))
+        entry=dict(kind=kind,energy_error_J=h.accounted(m,observed)-energy,**observe(m,observed,command))
+        (frames if destination is None else destination).append(entry)
+        with (output/'observations.jsonl').open('a',encoding='utf-8') as stream:
+            stream.write(json.dumps(dict(channel='frames' if destination is None else 'samples',observation=entry),allow_nan=False)+'\n')
     def checkpoint(name):
         s=state.drive;commands=[dict(time=0.,request=command(s),clutch_capacity=0. if isolated else 120.,brake_capacity=None,isolated=isolated,pneumatic_control=asdict(s.pneumatic_control),dump_fault=s.dump_state.fault,inverter_powered=s.inverter_state.powered)]
         payload=dict(runtime=restart.pack(m,env,state,commands,dt=1e-6,energy_reference=energy),length=length,travel=travel,preload=preload,stop_check=stop_check,isolated=isolated,isolation_length=isolation_length,fixed=fixed,tolerance=tolerance,source_manifest=manifest,
@@ -131,7 +139,7 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=1200.,scenario='no
         position=abs(final['paid_length_m']-length-travel)<.005,final_payload_speed=abs(final['payload_speed_m_s'])<.01,
         hold_drift=isolated and abs(final['paid_length_m']-isolation_length)<.001,current=peaks['current_A']<=100.,energy=peaks['energy_J']<=1e-5,sources_unchanged=manifest==sources(),
         motor_stop=stop_check is not None and abs(stop_check['position_error_m'])<.005 and max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))<.01,
-        complete_samples=len(samples)==len(grid) and max(abs(f['time_s']-t) for f,t in zip(samples,grid))<1e-12,
+        complete_samples=complete_grid(samples,grid),
         release_confirmed=motion_authorized,holding_confirmed=unload_authorized)
     peak_unintended=max(abs(f['paid_length_m']-length) for f in (*frames,*samples))
     if scenario=='nominal':expected_response=all(checks.values());outcome='brake_only_hold' if expected_response else 'incomplete_or_failed_nominal'

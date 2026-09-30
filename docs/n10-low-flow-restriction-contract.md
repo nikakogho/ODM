@@ -109,3 +109,11 @@ smallest positive floating-point value, including representable subnormal
 flows. `work/n10-guarded-viscous-tests-v1`: 42 selected checks pass, 54.989 s,
 zero failures/errors/skips and unchanged sources. The new full mission pairs
 and corrected sensitivity export are running at this checkpoint.
+
+The corrected `work/n10-restriction-sensitivity-v2` campaign is sealed:
+27 cases pass, sources unchanged, 238.215 s wall. Release clearance ranges
+from 56.30495 to 56.36452 ms and return/holding threshold from 104.70917 to
+104.96599 ms. Maximum gas energy discrepancy is 6.390e-9 J and mass discrepancy
+5.552e-17 kg. The slowest threshold case's refined timing differs by less than
+6.852e-13 s. Only that case is refined, not all 27. The fixed-50-V component
+screen does not qualify the actual shared battery or payload mission.

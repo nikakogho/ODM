@@ -206,3 +206,19 @@ budget. Its 1.8 s stop has +2.495 mm position error and -8.982 mm/s payload
 speed, and peak current is 42.3081 A, but it is not a complete mission.
 The proposed next physical-model revision is specified separately in
 [the low-flow contract](n10-low-flow-restriction-contract.md).
+
+## Guarded campaign artifact repair
+
+The first guarded viscous retrieval reaches its final 3 s checkpoint, but the
+campaign is unsealed: the completed-grid flag was a NumPy Boolean and final
+JSON writing failed. All phase/final checkpoints are retained in
+`work/n10-guarded-service-campaign-v1`; the full observation history was lost,
+so no time-comparison pass is inferred from that endpoint. Remaining campaign
+cases were not run.
+
+Complete-grid validation now returns a native Boolean, explicitly rejects
+nonfinite clocks, and saves every observation incrementally. A real 10 ms
+integration test exercises the complete-grid report-writing path, while
+correctly keeping its full-mission flag false. Seventeen focused tests pass
+in `work/n10-service-report-tests-v1` (2.512 s, sources unchanged). Fresh
+full nominal and fault campaigns must supply the actual qualification.
