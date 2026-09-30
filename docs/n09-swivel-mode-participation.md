@@ -176,3 +176,21 @@ review budget. This does not refine the shared straight-inlet cells or qualify
 transport/slack. V1 fails before physics because a bare configuration template
 omits the receiver spring; V2 reconstructs the exact supported fixture and
 checks its inputs/model before strict restoration. The failed attempt remains.
+
+V2 independently time-qualifies the 16-cell case but the 52-cell normal run
+hits the unchanged 120 s interval limit at internal 0.604 ms, with no accepted
+interval or heat audit. The full spatial screen therefore fails; static
+agreement and the middle-mesh dynamic pass do not substitute for it.
+
+The subsequent warmed cost audit measures mean RHS/Jacobian time at
+0.00244/0.568 s for 28 cells and 0.00432/1.815 s for 52 cells. The Newton
+matrix is the expensive operation. Before another run, the next candidate
+reuses the same finite-probe stencil but evaluates only the two incident guide
+elements for each cable-node column; global carrier/yaw/guide columns still
+use the whole force. Physical evolution remains in the unchanged full RHS.
+Three locality/element-assembly/hook-restoration tests pass, including both
+yaw directions and end nodes. Require full matrix equivalence at three loaded
+poses before the 52-cell pair, then reuse the already accepted 16/28 traces
+for the spatial comparison. The 1800 s review budget and output/heat gates
+stay unchanged. Sources: `work/n09-fine-mesh-cost-v1`,
+`work/n09-local-contact-tests-v1`; no adoption claimed yet.

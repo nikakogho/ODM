@@ -38,17 +38,23 @@ so these are not repaired by resetting rotor speed. Zero/double gearbox-loss
 estimates both fail motor-stop tracking. A sampled integral controller with
 actual reflected-inertia feedforward now passes the full descent temporal
 pair and an exact fresh-process physical/controller-memory motion replay.
-Continuous retrieval and true plant-loss endpoint descents now pass single-run
-gates; their refined comparisons and third-cycle readiness remain in progress. The
+Continuous retrieval, the third consecutive cycle and true plant-loss endpoint
+descents now pass refined comparisons. Loss-bound retrieval pairs remain in
+progress. No new synchronization hardware is selected for the normal cycle. The
 earlier integral attempt that omitted rotor inertia failed stopping and stays
 retained. N09's explicit-remainder and fixed-step implicit candidates fail;
 the existing adaptive solver's accepted 20 ms heat-audited pair also passes
-the declared force comparison. A small output synchronizing brake
+the declared force comparison and a 0.2 s continuation with exact restart.
+Static 16/28/52-cell comparisons pass; dynamic 52-cell refinement times out,
+so moving spatial qualification remains open. A small output synchronizing brake
 passes an independent new-design reference; it is an unselected fallback,
 not a silently added physical component or a common-runtime qualification.
 A no-new-part comparator also passes independently: retain the existing clutch
 for 0.5 s after electrical isolation before opening. Shorter 0.1/0.3 s holds
 fail; this is not yet joined into the common service runtime.
+A separately owned mounted-piston mechanics reference now passes energy,
+momentum, time and restart checks with a sealed gas chamber and moving housing.
+It is not yet the operating pneumatic/brake or common-device join.
 See [continuous cycles](n10-continuous-cycle-contract.md) and
 [integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
 Both the 20 ms and 100 ms assumed inverter-loss-

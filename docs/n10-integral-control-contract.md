@@ -126,3 +126,16 @@ and 1.325e-7 A current discrepancy. Its refined run took 628.661 s. The zero-
 loss pair remains in progress. No extra synchronization hardware is selected:
 the corrected normal cycle no longer exhibits the old failed third-cycle
 entry. Finite-actuator and fault sequencing still require explicit joins.
+
+The third-cycle refined run and pair pass (579.508 s wall for refinement):
+paid-length discrepancy 1.375e-11 m, current 1.734e-7 A, memory 1.642e-8 N.
+This establishes three consecutive supported cycles through 12 s, not endurance.
+The true-zero-loss descent pair also passes (659.633 s refined), with
+1.891e-11 m paid-length and 1.109e-7 A current discrepancy. Both loss-bound
+retrieval pairs are now scheduled using unchanged controllers and fresh
+declared fixtures, completing the direction-by-loss screen rather than
+assuming descent bounds cover lifting.
+
+The saved-state plot `work/n10-three-cycle-figure-v3/three-cycles.png` has
+explicit all-state parent-continuity checks and source/input hashes. It shows
+paid line and actual current, not a fabricated full-person 3D animation.
