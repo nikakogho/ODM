@@ -25,12 +25,21 @@ execution-order adjustment, not a relaxed physical or numerical acceptance.
 No human-only blocker has been reached.
 
 Latest N10 checkpoint: revised 0.4 m healthy and full-battery descents both
-pass paired temporal qualification. An actual continuous retrieval from the
-healthy 4.0 s endpoint passes through 8.0 s without resetting state; its
-refinement is running. Adaptive worn-brake transfer passes its first full
-mission and an exact fresh-process delayed-hold restart; refinement and hot-
-brake checks remain ongoing. The open-dump pair agrees on terminal overvoltage
-at 1.2674 s, which remains a mission failure. Hot-dump qualification is running.
+pass paired temporal qualification. The actual continuous retrieval from
+4.0 to 8.0 s now also passes refinement and an exact fresh-process hold replay.
+Adaptive worn-brake and half-capacity hot-brake pairs pass; the delayed worn
+hold has an exact replay. The open/hot-dump pairs agree on terminal overvoltage
+at 1.2674 s, which remains a mission failure. One surviving 4-ohm dump branch
+passes a conditional full-battery service pair, not full independent redundancy.
+An attempted third cycle is inhibited by residual output-gear motion; both
+passive waiting and zero-terminal-voltage motor damping fail the declared
+two-second readiness window. A coast reference agrees with the full plant,
+so these are not repaired by resetting rotor speed. Zero/double gearbox-loss
+estimates both fail motor-stop tracking. A moderate sampled integral candidate
+passes a collapsed screening study and is entering full-plant testing; it is
+not qualified yet. The first trial hit cold compilation at t=0, not a physical
+control failure. N09's explicit-remainder exponential method fails its energy
+guard; a bounded fully implicit held-yaw diagnostic is now being tested.
 See [continuous cycles](n10-continuous-cycle-contract.md) and
 [integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
 Both the 20 ms and 100 ms assumed inverter-loss-

@@ -27,6 +27,8 @@ def compare(a,b):
     for key in ('model','prior','initial','profile','travel_m','source_manifest','parent_checkpoint_sha256','initial_thermal_offset_J','physical_energy_reference_J','cycle_index','initial_variant','controller_loss_fraction'):
         if a[key]!=b[key]:raise ValueError('Identical physical/controller experiment required: '+key)
     if (a['tolerance'],b['tolerance'])!=(1e-7,1e-8):raise ValueError('Declared normal/refined tolerance pair required')
+    if a.get('controller','loss-inverse')!=b.get('controller','loss-inverse') or a.get('controller_parameters')!=b.get('controller_parameters'):
+        raise ValueError('Identical controller policy and parameters required')
     n=min(len(a['samples']),len(b['samples']));errors={};end_errors={}
     for key in common.LIMITS:
         x,y=common.values(a['samples'][:n],key),common.values(b['samples'][:n],key)
@@ -41,8 +43,14 @@ def compare(a,b):
     checks.update(event_sequence=same,event_time=same and event_error<=1e-4,phase_clocks=max(phase_errors.values())<=1e-4,
         end_clock=abs(a['end_s']-b['end_s'])<=1e-4,
         discrete_samples=all(r['modes']==s['modes'] and r['isolated']==s['isolated'] for r,s in zip(a['samples'][:n],b['samples'][:n])))
+    memory_error=None
+    if a.get('controller')=='integral':
+        x,y=a['controller_samples'],b['controller_samples'];count=min(len(x),len(y))
+        if count==0 or any(abs(r['time_s']-s['time_s'])>1e-12 for r,s in zip(x[:count],y[:count])):raise ValueError('Matching sampled controller clocks required')
+        memory_error=max(abs(r['integral_N']-s['integral_N']) for r,s in zip(x[:count],y[:count]))
+        checks['controller_memory']=memory_error<=.001
     return dict(passed=all(checks.values()),checks=checks,errors=errors,end_errors=end_errors,event_time_error_s=event_error,
-        phase_time_errors_s=phase_errors,common_samples=n,hardware_safe=False,
+        phase_time_errors_s=phase_errors,common_samples=n,controller_memory_error_N=memory_error,hardware_safe=False,
         scope='Temporal agreement of the same actual-state service-cycle experiment. A continuation pair shares its unchanged source-bound parent; it does not independently rerun that prefix.')
 
 

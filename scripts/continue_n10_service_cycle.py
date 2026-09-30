@@ -117,7 +117,14 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
     boundaries=(profile.release,profile.motion_start,profile.motion_end,profile.motor_stop,profile.unload_start,profile.isolation_request)
+    preparation_s=0.
     try:
+        # Compile the exact initial mechanical RHS without advancing or changing
+        # state. Preparation still belongs to the total wall budget, but is not
+        # an integration interval with a fictitious t=0 performance failure.
+        prepare_began=time.perf_counter()
+        y,physical,_=core.d.interval(m,state.drive,request=command(state.drive),clutch_capacity=120.,brake_capacity=None,fixed=fixed,environment=env)
+        physical(y);preparation_s=time.perf_counter()-prepare_began
         while state.drive.time<transfer.completion-1e-12:
             now=state.drive.time
             if time.perf_counter()-began>budget_s:raise RuntimeError('Continuous cycle review budget')
@@ -179,6 +186,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         energy=max(abs(r['energy_error_J']) for r in rows)<=1e-5,current=max((r['accepted_midpoint_peak_current_A'] for r in intervals),default=0.)<=100.,sources_unchanged=manifest==sources())
     result=dict(passed=all(checks.values()),checks=checks,failure=failure,terminal=terminal,model=asdict(m),prior=asdict(prior),initial=asdict(initial),final=asdict(state),engagement=engagement,
         profile=asdict(profile),travel_m=travel,tolerance=tolerance,start_s=profile.start_s,end_s=state.drive.time,elapsed_s=time.perf_counter()-began,
+        preparation_s=preparation_s,
         frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=None if checkpoint is None else str(checkpoint),parent_checkpoint_sha256=input_hash,
         transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
         controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,

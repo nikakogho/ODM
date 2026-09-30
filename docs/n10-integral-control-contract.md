@@ -30,6 +30,14 @@ including compilation; unchanged 120 s per-interval budget. No source editing
 of physical dependencies while running. Normal/refined passing pairs and
 controller-memory restart evidence are required before promotion.
 
+The first full-plant attempt fails at t=0 before any motion: initial JIT
+compilation takes the first interval beyond its 120 s computational budget
+(`work/n10-pi-descent-v1`, 154.301 s overall). No conclusion about control
+performance follows. The next runner explicitly prepares the exact initial
+RHS without advancing physical state, reports that preparation separately,
+and still includes it in the 1800 s total budget. The integration interval
+budget and every physical/numerical acceptance gate stay unchanged.
+
 Feedback still observes exact state; sampled integral memory alone does not
 complete N12 sensors/control qualification. The clutch is still ideal, and
 re-engagement/synchronization remains a separate unresolved issue.
