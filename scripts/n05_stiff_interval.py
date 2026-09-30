@@ -354,7 +354,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
             on_sample(sample)
     return end,dict(event=event,completed_interval=event is None,duration_s=elapsed,calls=calls,steps=len(solution.t)-1,
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
-        mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None) else 'finite',error_scale=error_scale,
+        mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None or bank_columns is not None) else 'finite',error_scale=error_scale,
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
         heat_quadrature_correction_J=correction,thermal_partition_error_J=thermal_error,pneumatic_mass_error_kg=pneumatic_mass_error,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
         electrical_boundary_correction_J=boundary_correction,

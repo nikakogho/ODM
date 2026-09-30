@@ -4,16 +4,16 @@ from types import SimpleNamespace
 import unittest
 import numpy as np
 from scripts import n10_fixed_bank_jacobian as block,physical_increment_jacobian as full
-from scripts.test_n10_bank_runtime import Tests as Fixture
+from scripts import test_n10_bank_runtime as fixture_module
 from experiments import variational_electrical as d,variational_ports as ports
 
 
 class Tests(unittest.TestCase):
     def test_full_matrix_parity_with_active_capacity_and_thermal_fade(self):
-        m,s,fixed=Fixture().fixture()
+        m,s,fixed=fixture_module.Tests().fixture()
         m=replace(m,thermal=d.thermal_law.Parameters())
         thermal=np.array(m.thermal.capacity_J_K)*40.;thermal[7]=m.thermal.capacity_J_K[7]*150.
-        s=replace(s,thermal_energy=tuple(thermal),thermal_export=(0.,)*9)
+        s=replace(s,thermal_energy=tuple(map(float,thermal)),thermal_export=(0.,)*9)
         for mode in ('free','both'):
             state=replace(s,mode=mode)
             def friction(q,v,stage):
@@ -36,7 +36,7 @@ class Tests(unittest.TestCase):
             self.assertNotIn(start+7+8*2,columns)
 
     def test_scoped_guard_rejects_missing_bank_free_housing_or_piston_join(self):
-        m,s,fixed=Fixture().fixture();y,rhs,_=d.interval(m,s,brake_capacity=None,fixed=fixed)
+        m,s,fixed=fixture_module.Tests().fixture();y,rhs,_=d.interval(m,s,brake_capacity=None,fixed=fixed)
         for candidate,support in ((replace(m,caliper_bank=None),fixed),(m,()),(SimpleNamespace(caliper_bank=m.caliper_bank,pneumatic_mount=True),fixed)):
             with self.assertRaises(ValueError):block.mechanical_columns(candidate,rhs,y,support)
 

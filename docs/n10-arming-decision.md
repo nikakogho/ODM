@@ -107,3 +107,15 @@ they are not a whole-system regression.
   release-probe/report changes. It is not used as current numerical evidence.
 
 No user-only dependency is asserted: bounded design/integration work remains.
+
+## Public rating follow-up, 30 September 2026
+
+The [manufacturer FAQ](https://blog.wcbranham.com/pneumatic-spring-applied-brakes-faq-fail-safe-stopping-and-holding)
+was opened live, not just searched. It identifies standard Buna-N seals and
+optional Viton for higher-temperature environments, but supplies no numerical
+gas/seal temperature limit. A material name or optional seal must not become
+an invented assembly rating. It reiterates intermittent emergency-stop/holding
+use, not continuous or cyclic braking. The proposed normal motor stop followed
+by stationary holding stays distinct from friction-service braking; allowable
+actuation frequency and actual emergency duty remain unresolved. No supplier
+message, order or physical operation was requested or performed.
