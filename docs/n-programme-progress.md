@@ -29,8 +29,10 @@ capacity, event roots, pressure stops, heat/mass accounting and exact restart.
 The stowed side's calipers never add active-disc torque. A 52-test runtime
 checkpoint and a later 44-test service-adapter checkpoint pass with unchanged
 sources. A custom pressure-bound restart bug was found and repaired with
-non-default-value coverage. The full 0.4 m bank service run is underway, not
-yet a qualified mission. Free-moving gas/bank mechanics and the complete
+non-default-value coverage. The normal full bank service run passes: 0.400605 m
+over 5.02 s, including the full isolated hold. Its fresh-process hold replay
+matches the complete final state exactly. The tighter time run is underway;
+the pair is not yet qualified. Free-moving gas/bank mechanics and the complete
 inventory remain open. See [bank integration](n10-caliper-bank-integration.md).
 
 30 September actuator/air update: the old unregulated supply does **not** meet
@@ -38,8 +40,10 @@ the catalogue release pressure during the three numerically passing cycles.
 A finite regulated supported reference keeps four independent calipers above
 release pressure over three cycles, but one blocked exhaust fails to reapply
 its brake and regulator fail-open reaches the pressure limit at 0.409104 s.
-A conditional finite-response relief study limits pressure for its declared
-flow/response cases; undersized and stuck-closed relief cases fail. No actual
+A retrospective inlet audit found that the old relief study checked only
+chambers. The slow and small relief cases also fail the inlet limit; the
+nominal case stays below it at saved samples but still needs a complete
+pressure-event campaign. Undersized and stuck-closed cases remain failed. No actual
 relief product, complete pneumatic package, mass budget or redundancy is yet
 qualified. See [air-supply review](n10-air-supply-design-review.md).
 

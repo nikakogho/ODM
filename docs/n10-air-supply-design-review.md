@@ -138,14 +138,32 @@ enthalpy exports. Five cases at two time tolerances pass numerical comparison,
 energy/mass gates and event localization in 19.79 s. Ten focused tool checks
 pass with unchanged sources (`work/n10-relief-tool-tests-v1`).
 
-At a provisional 650 kPa crack pressure / 30 kPa full-opening band, the
-16 mm2 effective-area / 5 ms candidate limits caliper gauge pressure to
-662.290 kPa. A 20 ms response gives 662.348 kPa; an 8 mm2 case gives
-674.159 kPa. Each remains between the stated release and maximum pressures
-in this specific charged-state fault scenario. A 1 mm2 relief and a stuck-
-closed relief both reach the 689.476 kPa caliper maximum and terminate.
+**Correction: the historical pressure event checked chambers, not the inlet.**
+The original receipts are retained, but their chamber-only envelope must not
+be used as complete caliper protection evidence. The source-bound retrospective
+audit `work/n10-relief-inlet-audit-v1` reconstructs pressure independently from
+the saved gas states and checks the saved display values at both tolerances.
+Three focused tests cover missed inlet failure, invalid data and the distinction
+between clear samples and a continuously qualified envelope.
 
-This establishes a conditional flow/response envelope to investigate, not a
+At the provisional 650 kPa crack pressure / 30 kPa full-opening band:
+
+| Conditional relief | Peak chamber gauge kPa | Peak saved inlet gauge kPa | Corrected finding |
+|---|---:|---:|---|
+| 16 mm2 / 5 ms | 662.290 | 677.810 | Below 689.476 kPa in saved samples only |
+| 16 mm2 / 20 ms | 662.348 | 714.524 | Rejected: inlet overpressure |
+| 8 mm2 / 5 ms | 674.159 | 695.021 | Rejected: inlet overpressure |
+| 1 mm2 / 5 ms | 689.476 | 915.615 | Rejected; old chamber stop occurs too late |
+| Stuck closed | 689.476 | 985.573 | Rejected; old chamber stop occurs too late |
+
+The first observed inlet exceedance is at 1.005 s for slow/undersized/closed
+and 1.006 s for small. These are 1 ms observation times, not refined crossings.
+Post-limit portions remain diagnostic failed trajectories, not allowable use.
+The next protection campaign must root-find inlet and every chamber boundary,
+including when finite supply valves are shut. The current common bank already
+has those stops; stops are not physical pressure relief.
+
+This leaves only the nominal sampled candidate to investigate, not a qualified
 Parker/Festo product fit, actual drilled area, measured transient guarantee,
 all fault timings, full endurance, or complete protection architecture. The
 regulator's assumed maximum area is still a key uncertainty: a relief that
