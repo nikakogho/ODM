@@ -249,3 +249,11 @@ comparison module was added while the broad source snapshot was running.
 It is retained as an unsealed test run, not counted as a passing checkpoint.
 The new frozen rerun includes the comparison/campaign checks and correct
 mode labels for inadmissible initial states.
+
+The frozen v2 tool receipt passes six tests with unchanged sources, 104.296 s
+including compilation. It checks original-driver restoration on exceptions,
+nested-wrapper rejection, physically unchanged plants for controller-only
+errors, hot-energy ownership, worn initialization, and refusal to compare
+different controller estimates even when the physical plant is identical.
+The declared physical robustness campaign is now running; tool passes alone
+do not credit those service cases.
