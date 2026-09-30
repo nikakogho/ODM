@@ -505,3 +505,14 @@ the 120 s budget at internal 1.207 ms, with no accepted interval or heat audit.
 Static evidence must not be promoted to dynamic qualification. The source-bound
 assembly figure was rendered and inspected. Details and retained failure:
 [loaded swivel checkpoint](n09-swivel-loaded-checkpoint.md).
+
+The whole-system wrench audit additionally requires 805.452 N m of external
+support moment in that upright one-line pose; independent COM quadrature
+confirms it. The static rope fits the new hollow pivot and clears the added
+yoke/brace envelopes. Neither establishes an unsupported wearable pose.
+Solver forensics attribute most initial cost to full-mechanics finite Jacobians.
+A force-only variable-yaw Newton candidate passes full-response/metric and
+directional derivative checks, but still times out at internal 2.414 ms of
+20 ms. No new motion accepted. The next bounded equivalence/performance question
+is a directly constrained variable-yaw response with exact brake reaction.
+See [runtime investigation](n09-swivel-runtime-investigation.md).
