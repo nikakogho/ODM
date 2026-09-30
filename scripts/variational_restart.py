@@ -45,6 +45,9 @@ def runtime():return dict(python=platform.python_version(),numpy=np.__version__,
 
 
 def restore(template,data):
+    if isinstance(template,d.dump_law.Parameters):
+        if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact dump parameter fields required')
+        return d.dump_law.Parameters(**data)
     if isinstance(template,d.Model):
         expected={f.name for f in fields(template)}
         if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact drive model fields required')

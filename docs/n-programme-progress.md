@@ -83,6 +83,12 @@ unchanged). Actual rotor regeneration can charge the bus with gate power lost;
 the bridge blocks once current extinguishes unless back-EMF triggers conduction.
 See [the inverter contract](n10-inverter-loss-contract.md). Dump thermal trips
 are next; these reduced witnesses still do not close N10 or qualify a VESC.
+N10D.2f.3 now joins dump thermal trip/recovery to the actual electrical sink.
+Forty-six selected checks pass in `work/n10-dump-thermal-tests-v1` (103.440 s,
+sources unchanged). Regeneration can reach the terminal bus limit after a
+thermal trip; a shorted switch ignores the controller's attempt to turn off.
+See [the thermal fault contract](n10-dump-thermal-contract.md). Frozen-wear
+brake cases and useful service/duty missions remain next, with N09 still open.
 
 ## N01 — mission and acceptance contract
 

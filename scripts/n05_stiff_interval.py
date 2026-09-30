@@ -7,6 +7,7 @@ import time
 from dataclasses import replace
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 from scripts.n09_initialized_bdf import InitializedBDF
 from scripts import n04_model as a,physical_increment_jacobian as jac,passive_rate_quadrature as quadrature
 from scripts import n09_ledger_quadrature as global_quadrature
@@ -204,13 +205,23 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
                 return 1e-14 if value==0 else value
             event.terminal=True;event.direction=-1;events.append(event);names.append(name)
     initial_dump=start.circuit[1]>=circuit.dump_voltage if m.dump is None else physical.dump_state.active
-    if m.dump is None or physical.dump_state.fault=='none':
+    if m.dump is None or (physical.dump_state.fault=='none' and not physical.dump_state.thermal_tripped):
         dump_boundary=m.dump.off_voltage_V if m.dump is not None and initial_dump else circuit.dump_voltage
         def dump_event(t,change):
             value=(origin+change)[2*n+1]-dump_boundary
             return value if initial_dump else -value
         dump_event.terminal=True;dump_event.direction=-1;events.append(dump_event)
         names.append('dump_switch' if m.dump is None else 'dump_off' if initial_dump else 'dump_on')
+    if m.dump is not None and m.dump.thermal_hysteresis_K is not None:
+        tripped=physical.dump_state.thermal_tripped
+        thermal_boundary=m.thermal.shutdown_K[3]-(m.dump.thermal_hysteresis_K if tripped else 0.)
+        def dump_thermal_event(t,change):
+            stored=(origin+change)[physical.thermal_start+3]
+            temperature=m.thermal.ambient_K+stored/m.thermal.capacity_J_K[3]
+            value=(temperature-thermal_boundary)*(1 if tripped else -1)
+            return 1e-14 if value==0 else value
+        dump_thermal_event.terminal=True;dump_thermal_event.direction=-1;events.append(dump_thermal_event)
+        names.append('dump_thermal_recover' if tripped else 'dump_thermal_trip')
     if m.dump is not None:
         def bus_limit(t,change):return circuit.maximum_bus_voltage-(origin+change)[2*n+1]
         bus_limit.terminal=True;bus_limit.direction=-1;events.append(bus_limit);names.append('bus_overvoltage')
@@ -231,7 +242,23 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
     event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
+    if event in ('dump_thermal_trip','dump_thermal_recover'):
+        # solve_ivp's root finder has an absolute seconds tolerance (~1e-15).
+        # Very small test thermal masses turn that into a visible temperature
+        # residual. Refine the SAME dense polynomial, within its accepted
+        # integration step, rather than enlarging the temperature/energy gate.
+        poly=solution.sol.interpolants[-1]
+        elapsed=float(brentq(lambda t:dump_thermal_event(t,solution.sol(t)),float(poly.t_old),float(poly.t),xtol=np.nextafter(0.,1.),rtol=4*np.finfo(float).eps))
+        solution.t[-1]=elapsed;solution.y[:,-1]=solution.sol(elapsed)
+        final=origin+solution.y[:,-1]
     boundary_correction=0.
+    thermal_boundary_correction=0.
+    if event in ('dump_thermal_trip','dump_thermal_recover'):
+        index=physical.thermal_start+3;old=float(final[index]);capacity=m.thermal.capacity_J_K[3]
+        old_temperature=m.thermal.ambient_K+old/capacity
+        if abs(old_temperature-thermal_boundary)>64*np.finfo(float).eps*max(1.,thermal_boundary):raise RuntimeError('Dump thermal root insufficiently localized')
+        final[index]=(thermal_boundary-m.thermal.ambient_K)*capacity
+        thermal_boundary_correction=float(final[index]-old)
     if event=='diode_zero_current':
         old_current=float(final[2*n])
         if abs(old_current)>1e-6 or .5*circuit.inductance*old_current**2>1e-12:raise RuntimeError('Diode current root insufficiently localized')
@@ -275,6 +302,10 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         end=replace(end,drive=replace(end.drive,bms_open=True))
     if event in ('dump_on','dump_off'):
         end=replace(end,drive=replace(end.drive,dump_state=replace(end.drive.dump_state,active=event=='dump_on')))
+    if event in ('dump_thermal_trip','dump_thermal_recover'):
+        memory=replace(end.drive.dump_state,thermal_tripped=event=='dump_thermal_trip',active=False)
+        memory=a.d.dump_law.select(m.dump,memory,end.drive.circuit[1],circuit.dump_voltage,thermal_boundary,m.thermal.shutdown_K[3])
+        end=replace(end,drive=replace(end.drive,dump_state=memory))
     if event in ('diode_zero_current','diode_turn_on'):
         sign=0 if event=='diode_zero_current' else -1 if end.drive.v[-2]>0 else 1
         end=replace(end,drive=replace(end.drive,inverter_state=replace(end.drive.inverter_state,diode_sign=sign)))
@@ -309,5 +340,6 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
         heat_quadrature_correction_J=correction,thermal_partition_error_J=thermal_error,pneumatic_mass_error_kg=pneumatic_mass_error,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
         electrical_boundary_correction_J=boundary_correction,
+        thermal_boundary_correction_J=thermal_boundary_correction,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)
