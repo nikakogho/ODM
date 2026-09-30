@@ -1,0 +1,53 @@
+test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy (scripts.test_n10_bidirectional_inlet.Tests.test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy) ... ERROR
+test_forward_law_is_unchanged_and_closed_reverse_is_blocked (scripts.test_n10_bidirectional_inlet.Tests.test_forward_law_is_unchanged_and_closed_reverse_is_blocked) ... ok
+test_reverse_uses_actual_upstream_temperature_and_conserves_exchange (scripts.test_n10_bidirectional_inlet.Tests.test_reverse_uses_actual_upstream_temperature_and_conserves_exchange) ... ok
+test_stuck_open_power_loss_and_bad_fraction (scripts.test_n10_bidirectional_inlet.Tests.test_stuck_open_power_loss_and_bad_fraction) ... ok
+
+======================================================================
+ERROR: test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy (scripts.test_n10_bidirectional_inlet.Tests.test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_bidirectional_inlet.py", line 57, in test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy
+    s=solve_ivp(rhs,(0.,2.),y,method='Radau',rtol=tolerance,atol=tolerance*1e-3,max_step=step,t_eval=grid)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\ivp.py", line 660, in solve_ivp
+    message = solver.step()
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\base.py", line 201, in step
+    success, message = self._step_impl()
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\radau.py", line 472, in _step_impl
+    J = self.jac(t, y, f)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\radau.py", line 365, in jac_wrapped
+    J, self.jac_factor = num_jac(self.fun_vectorized, t, y, f,
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 self.atol, self.jac_factor,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 sparsity)
+                                 ^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\common.py", line 336, in num_jac
+    return _dense_num_jac(fun, t, y, f, h, factor, y_scale)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\common.py", line 346, in _dense_num_jac
+    f_new = fun(t, y[:, None] + h_vecs)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\base.py", line 153, in fun_vectorized
+    f[:, i] = self._fun(t, yi)
+              ~~~~~~~~~^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\base.py", line 24, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+                      ~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_bidirectional_inlet.py", line 51, in rhs
+    r,_=b.evaluate(gas.evaluate,p,z,c,flow_fractions=(1.,0.))
+        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\work\n10_bidirectional_inlet.py", line 12, in evaluate
+    rates,meta=original(p,state,control,flow_fractions=flow_fractions)
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 171, in evaluate
+    y=np.asarray(state);pr,tr,pc,tc=gas(p,y);x,v=y[4:6]
+                                    ~~~^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 111, in gas
+    if y.shape!=(10,) or not np.all(np.isfinite(y)) or min(y[:4])<=0:raise ValueError('Complete positive gas state required')
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Complete positive gas state required
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.058s
+
+FAILED (errors=1)
