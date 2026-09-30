@@ -95,3 +95,19 @@ limits, and original spatial limits. Retain the failed earlier ladder and
 instantaneous initialization gate separately. If this fails, stop tolerance
 campaigns for this fixture and review representation/runtime. Passing cannot
 close the spatial internal-velocity, slack, transport, joint or keeper work.
+
+The follow-up **fails its interval runtime budget**, not a measured accuracy
+gate: 1200 s expires during integration at internal trial time 0.000886769 s
+after 9824 mechanical calls. No 5 ms interval is accepted, no motion prefix
+or heat-audited trajectory is credited, and the total campaign ends after
+1398.723 s including preparation. Source hashes are unchanged. Receipt:
+`work/n09-swivel-196-time-followup-v1`.
+
+Decision: stop tolerance-only retries and mesh doubling for this held fixture.
+The completed coarser histories and engineering diagnostic remain useful but
+do not establish the failed ladder, nodal spatial accuracy or practical mission
+runtime. Further N09 work must propose a bounded contact/representation or
+computational-cost change, show physical-force/work equivalence or independently
+quantify its approximation, and then qualify the affected outputs. Numerical
+failure is not a physical-world-only blocker; independent N10 integration
+continues while this specific expensive method is parked.
