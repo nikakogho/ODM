@@ -29,7 +29,7 @@ class Parameters:
         if self.caliper.reservoir_conductance!=0:raise ValueError('Manifold heat has one separate owner')
         for k,v in vars(self).items():
             if k in ('caliper','count'):continue
-            if type(v) not in (float,int) or not math.isfinite(v) or (v<0 if k in ('tank_conductance','manifold_conductance','initial_gauge') else v<=0):raise ValueError('Physical regulated-supply parameter required')
+            if type(v) not in (float,int) or not math.isfinite(v) or (v<0 if k in ('tank_conductance','manifold_conductance','initial_gauge','regulator_area') else v<=0):raise ValueError('Physical regulated-supply parameter required')
 
 
 def initial(p):

@@ -1,6 +1,7 @@
 # Geometry-owned bank inputs
 
-The optional N04 `caliper_bank` object has exactly `parameters` and `mounts`.
+The optional N04 `caliper_bank` object requires `parameters` and `mounts`;
+it also accepts optional Boolean `moving_pistons` (default false).
 Parameters are the complete `n10_caliper_bank.Parameters` serialization except
 `piston_axes_local`: those axes must be derived, not copied by the user from an
 earlier body frame. The supply count and active-side indices remain explicit.
@@ -20,6 +21,12 @@ preload. The new input test explicitly uses non-axis-aligned gravity.
 This adapter instantiates the existing supported bank. All six housing
 coordinates must remain fixed during its finite-flow dynamics. The mapped
 four-piston port is reported, but is not silently enabled in free-body dynamics.
+Explicit `moving_pistons: true` enables that mechanical port only for sealed
+references: zero regulator/supply/vent areas, no relief, and no leakage. The
+existing mass inventory supplies the piston material once; translated piston
+corrections enter mass, energy, constraint forces and impulses. This is not
+the moving through-flow model. The broader 47-test implementation receipt is
+`work/n10-moving-bank-tests-v1`; short trajectory qualification is separate.
 It neither fixes the old air-supply package mass nor counts a gas-energy ledger
 as gas momentum. The complete pneumatic inventory and moving-flow join remain
 N10 tasks. No new default package or previously passing mission is changed.

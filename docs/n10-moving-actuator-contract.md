@@ -156,7 +156,7 @@ will occur. They do not support ignoring exhaust recoil in free-body use.
 An explicit exhaust-direction/momentum port or a tighter mission-specific
 bound is required before opening the moving-flow guard.
 
-## Next common join: independently moving sealed bank
+## Common join: independently moving sealed bank
 
 The shared finite-flow bank now exists, so the next mechanics change reuses
 the accepted internal-mass correction and exact Schur elimination for all
@@ -173,3 +173,14 @@ edits. Explicit zero regulator/supply/vent areas define this sealed reference;
 any relief, leakage or other through-flow remains rejected. No support guard
 is removed from the ordinary flowing bank. This join alone cannot qualify
 gas transport, vent recoil, actual assembly gas inventory or a complete wearer.
+
+The implementation checkpoint passes **47 selected tests in 164.986 s**, with
+unchanged sources (`work/n10-moving-bank-tests-v1`). One-, two- and four-piston
+cases use independent full-mass accelerations and impulse calculations;
+reference/compiled parity, fixed-housing limit, energy identity, strict restart,
+ordinary supported-bank/relief regressions and N04 edited named mounts pass.
+N04 accepts explicit `moving_pistons: true` only with zero regulator, supply
+and vent areas and no relief. Leakage is rejected. Ordinary finite-flow
+configuration still requires fixed housing. The 2 ms four-piston free-body
+trajectory pair and replay are underway; no final trajectory verdict is yet
+credited by this implementation checkpoint.

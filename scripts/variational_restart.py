@@ -48,6 +48,10 @@ def runtime():return dict(python=platform.python_version(),numpy=np.__version__,
 
 
 def restore(template,data):
+    if isinstance(template,d.piston_law.Pistons):
+        if not isinstance(data,dict) or set(data)!={'masses','offsets','axes'} or not isinstance(data['masses'],list) or not 1<=len(data['masses'])<=4:raise ValueError('Exact one-to-four owned piston records required')
+        k=len(data['masses'])
+        return d.piston_law.Pistons(restore((.25,)*k,data['masses']),restore(((0.,0.,0.),)*k,data['offsets']),restore(((0.,1.,0.),)*k,data['axes']))
     if isinstance(template,d.bank_law.Parameters):
         if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact caliper-bank parameter fields required')
         supply=restore(template.supply,data['supply']);k=supply.count

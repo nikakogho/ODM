@@ -241,22 +241,24 @@ def build(config,backend='compiled'):
     if 'caliper_bank' in c:
         from scripts import n10_bank_mount_geometry as mounting
         raw=c['caliper_bank'];default=asdict(d.bank_law.Parameters())
-        if not isinstance(raw,dict) or set(raw)!={'parameters','mounts'} or not isinstance(raw['parameters'],dict) or set(raw['parameters'])!=set(default)-{'piston_axes_local'}:raise ValueError('Exact named bank inputs; axes are derived from component geometry')
+        if not isinstance(raw,dict) or set(raw) not in ({'parameters','mounts'},{'parameters','mounts','moving_pistons'}) or not isinstance(raw['parameters'],dict) or set(raw['parameters'])!=set(default)-{'piston_axes_local'}:raise ValueError('Exact named bank inputs; axes are derived from component geometry')
+        moving=raw.get('moving_pistons',False)
+        if type(moving) is not bool:raise ValueError('Explicit moving-piston selection required')
         if pneumatic is not None or valves is not None:raise ValueError('Named bank replaces aggregate pneumatic/valve ownership')
         # Assembly dimensions and orientation, not stale hand-entered body axes,
         # own the mapping. Placeholder unit axes exist only during validation.
         k=restart.restore(d.bank_law.supply.Parameters(),raw['parameters']['supply']).count
         parameters=restart.restore(d.bank_law.Parameters(),{**raw['parameters'],'piston_axes_local':[[0.,1.,0.] for _ in range(k)]})
         bank,mount,checks=mounting.build(c,m,report,parameters,raw['mounts'])
-        m=replace(m,caliper_bank=bank)
+        m=replace(m,caliper_bank=bank,pneumatic_mount=mount if moving else None)
         drive=replace(d.initial(m,length=rope['initial_length_m']),q=tuple(q),v=tuple(v))
         # d.initial uses the mechanical reference pose. Rebuild the air state
         # at this actual assembly orientation before exposing the new state.
         drive=replace(drive,bank_state=tuple(map(float,d.bank_law.initial(bank,d.bank_gravity(m,q)))))
         state=h.State(drive);d.validate(m,drive)
         report['caliper_bank']=dict(mounts=asdict(mount),checks=checks,
-            moving_bank_enabled=False,required_fixed_housing_coordinates=list(range(6)),
-            scope='Supported finite-flow bank; piston mount mapping verified but moving mass/flow not enabled. Package gas and supply inventory still require reconciliation.')
+            moving_bank_enabled=moving,required_fixed_housing_coordinates=[] if moving else list(range(6)),
+            scope=('Sealed moving-piston bank; through-flow rejected.' if moving else 'Supported finite-flow bank; no moving gas join.')+' Package gas and supply inventory still require reconciliation.')
     return m,env,state,report
 
 

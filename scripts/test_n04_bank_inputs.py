@@ -50,5 +50,19 @@ class Tests(unittest.TestCase):
             else:bad['caliper_bank']['parameters']['supply'].pop('count')
             with self.subTest(error=error),self.assertRaises(ValueError):a.build(bad)
 
+    def test_explicit_sealed_moving_bank_uses_named_mounts(self):
+        c=self.fixture();c['caliper_bank']['moving_pistons']=True
+        with self.assertRaisesRegex(ValueError,'sealed'):a.build(c)
+        p=c['caliper_bank']['parameters']['supply'];p['regulator_area']=0.
+        p['caliper']['supply_area']=p['caliper']['vent_area']=0.
+        m,e,s,r=a.build(c)
+        self.assertEqual(asdict(m.pneumatic_mount),r['caliper_bank']['mounts'])
+        self.assertTrue(r['caliper_bank']['moving_bank_enabled']);self.assertEqual(r['caliper_bank']['required_fixed_housing_coordinates'],[])
+        schedule=[dict(time=0.,request=0.,clutch_capacity=0.,brake_capacity=None,isolated=True,
+                       bank_controls=[asdict(x) for x in s.drive.bank_controls],bank_regulator_fault='healthy')]
+        packet=a.pack(c,m,e,s,schedule,1e-6,a.energy(m,e,s));self.assertEqual(a.unpack(a.restart.canonical(packet))[1],m)
+        c['caliper_bank']['moving_pistons']='yes'
+        with self.assertRaises(ValueError):a.build(c)
+
 
 if __name__=='__main__':unittest.main()

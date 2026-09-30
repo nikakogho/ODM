@@ -37,16 +37,22 @@ class Model:
     caliper_bank: bank_law.Parameters | None = None
 
     def __post_init__(self):
-        if self.caliper_bank is not None and (not isinstance(self.caliper_bank,bank_law.Parameters) or self.pneumatic is not None or self.valves is not None or self.pneumatic_mount is not None):raise ValueError('Caliper bank replaces the aggregate pneumatic and valve owners')
+        if self.caliper_bank is not None and (not isinstance(self.caliper_bank,bank_law.Parameters) or self.pneumatic is not None or self.valves is not None):raise ValueError('Caliper bank replaces the aggregate pneumatic and valve owners')
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
         if self.mesh_contact is not None and not isinstance(self.mesh_contact,mesh_law.Parameters):raise ValueError('Explicit mesh contact parameters required')
         if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
         if self.pneumatic is not None and not isinstance(self.pneumatic,pneumatic_law.Brake):raise ValueError('Explicit pneumatic brake required')
         if self.pneumatic_mount is not None:
             p=self.pneumatic_mount
-            if self.pneumatic is None or not isinstance(p,piston_law.Pistons) or len(p.masses)!=1:raise ValueError('Sealed aggregate mount requires exactly one owned pneumatic piston')
-            plant=self.pneumatic.plant
-            if p.masses[0]!=plant.piston_mass or p.axes[0]!=self.pneumatic.piston_axis_local:raise ValueError('Piston mass and axis must match their pneumatic owner')
+            if not isinstance(p,piston_law.Pistons):raise ValueError('Explicit owned piston mounts required')
+            if self.caliper_bank is not None:
+                b=self.caliper_bank;plant=b.supply.caliper
+                if p.masses!=(plant.piston_mass,)*b.supply.count or p.axes!=b.piston_axes_local:raise ValueError('Each bank piston mass and axis must match its owner')
+                if b.supply.regulator_area or b.relief is not None:raise ValueError('Moving bank is sealed-only; regulator flow and relief momentum are not owned')
+            else:
+                if self.pneumatic is None or len(p.masses)!=1:raise ValueError('Sealed aggregate mount requires exactly one owned pneumatic piston')
+                plant=self.pneumatic.plant
+                if p.masses[0]!=plant.piston_mass or p.axes[0]!=self.pneumatic.piston_axis_local:raise ValueError('Piston mass and axis must match their pneumatic owner')
             if plant.supply_area or plant.vent_area:raise ValueError('Moving pneumatic join is sealed-only until advected momentum is owned')
             piston_law.residual_inventory(p,self.mechanical.dry_mass,np.diag(self.mechanical.dry_inertia))
         if self.valves is not None and (not isinstance(self.valves,valve_law.Parameters) or self.pneumatic is None):raise ValueError('Valve model requires its pneumatic plant')
@@ -147,6 +153,7 @@ def validate(m,s):
     else:
         if not isinstance(s.bank_state,tuple) or not isinstance(s.bank_controls,tuple) or s.bank_regulator_fault not in ('healthy','open','closed'):raise ValueError('Immutable complete bank states and fault required')
         bank_law.validate(m.caliper_bank,s.bank_state,s.bank_controls)
+        if m.pneumatic_mount is not None and any(c.leakage_area for c in s.bank_controls):raise ValueError('Moving sealed bank forbids unowned leakage momentum')
         if s.bank_relief_fault not in ('healthy','open','closed') or (m.caliper_bank.relief is None and s.bank_relief_fault!='healthy'):raise ValueError('Explicit relief fault requires its physical owner')
     if m.valves is None:
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
@@ -168,12 +175,16 @@ def accounted(m,s):
         mechanical=compiled.mechanical_energy(compiled.parameters(m.mechanical),q,v)
     else:mechanical=w.kinetic(m.mechanical,q,v)+w.potential(m.mechanical,q)
     pneumatic=0. if m.pneumatic is None else pneumatic_law.accounted(pneumatic_plant(m,q),s.pneumatic_state)
-    if m.pneumatic_mount is not None:
+    if m.pneumatic_mount is not None and m.pneumatic is not None:
         x,pv=s.pneumatic_state[4:6]
         _,_,dK,dV=piston_law.correction(m.pneumatic_mount,q[3:6],v[:6],[x],[pv],m.mechanical.gravity)
         pneumatic+=dK+dV-.5*m.pneumatic.plant.piston_mass*pv*pv
     pilot_heat=0. if m.valves is None else s.valve_state[2]
-    bank=0. if m.caliper_bank is None else bank_law.accounted(m.caliper_bank,s.bank_state,bank_gravity(m,q))
+    bank=0. if m.caliper_bank is None else bank_law.accounted(m.caliper_bank,s.bank_state,bank_rate_gravity(m,q))
+    if m.pneumatic_mount is not None and m.caliper_bank is not None:
+        x,pv,_=piston_dynamics.coordinates(m,s.bank_state)
+        _,_,dK,dV=piston_law.correction(m.pneumatic_mount,q[3:6],v[:6],x,pv,m.mechanical.gravity)
+        bank+=dK+dV-.5*np.asarray(m.pneumatic_mount.masses)@(pv*pv)
     return float(mechanical+pneumatic+pilot_heat+bank+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat+sum(s.drive_loss_heat))
 
@@ -214,12 +225,16 @@ def pneumatic_plant(m,q):
 
 
 def supported_pneumatic(m,fixed):
-    if m.caliper_bank is not None and not set(range(6))<=set(fixed):raise ValueError('Finite-flow caliper bank currently requires fixed housing')
+    if m.caliper_bank is not None and m.pneumatic_mount is None and not set(range(6))<=set(fixed):raise ValueError('Finite-flow caliper bank currently requires fixed housing')
     if m.pneumatic is not None and m.pneumatic_mount is None and not set(range(6))<=set(fixed):raise ValueError('Pneumatic moving-mass join currently requires fixed housing')
 
 
 def bank_gravity(m,q):
     R,_=w.rotation(np.asarray(q)[3:6]);return np.asarray(m.caliper_bank.piston_axes_local)@R.T@np.asarray(m.mechanical.gravity)
+
+
+def bank_rate_gravity(m,q):
+    return bank_gravity(m,q) if m.pneumatic_mount is None else np.zeros(m.caliper_bank.supply.count)
 
 
 def capacity_limits(m,stored,caps,pneumatic=(),bank=()):
@@ -339,12 +354,16 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if m.valves is not None:
             valve_rates,valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]));fractions=valve['flow_fractions']
         if plant is not None:gas_rates=pneumatic_law.evaluate(plant,y[pneumatic_start:pneumatic_end],s.pneumatic_control,flow_fractions=fractions)[0]
+        bank_rates=None
+        if m.caliper_bank is not None:bank_rates=bank_law.evaluate(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]),bank_rate_gravity(m,q),s.bank_regulator_fault,s.bank_relief_fault)[0]
         if m.pneumatic_mount is not None and not _rates_only:
-            condensed,_,_=piston_dynamics.reduced(m,q,v,f,y[pneumatic_start:pneumatic_end],gas_rates)
+            owned=y[pneumatic_start:pneumatic_end] if m.caliper_bank is None else y[bank_start:]
+            owned_rates=gas_rates if m.caliper_bank is None else bank_rates
+            condensed,_,_=piston_dynamics.reduced(m,q,v,f,owned,owned_rates)
             if locked is None:
                 acc=np.linalg.solve(condensed.mass,condensed.load);full_acc=acc;reactions={}
             else:acc,full_acc,reactions=piston_dynamics.constrained(condensed,locked,zz,uu)
-            gas_rates[5]=condensed.recover_acceleration(full_acc)[0]
+            owned_rates[piston_dynamics.coordinates(m,owned)[2]]=condensed.recover_acceleration(full_acc)
             limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end],y[bank_start:])
             for kind,value in reactions.items():
                 if not _event_probe and abs(value)>limits[0 if kind=='clutch' else 1]+1e-10:raise CapacityTransition(kind)
@@ -373,7 +392,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
             result=np.concatenate((result,stored,cooling))
         if plant is not None:result=np.concatenate((result,gas_rates,valve_rates))
-        if m.caliper_bank is not None:result=np.concatenate((result,bank_law.evaluate(m.caliper_bank,y[bank_start:],s.bank_controls,float(circuit[1]),bank_gravity(m,q),s.bank_regulator_fault,s.bank_relief_fault)[0]))
+        if m.caliper_bank is not None:result=np.concatenate((result,bank_rates))
         return result
     y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state,s.bank_state))
     def finish(final,elapsed,check=True):

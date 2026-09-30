@@ -27,8 +27,8 @@ def system(m,s,environment=None,fixed=()):
     f+=drive.loss_ports(m,q,v)[0]
     if environment is not None:f+=environment(q,v)[0]
     if m.pneumatic_mount is not None:
-        rate=drive.pneumatic_law.evaluate(drive.pneumatic_plant(m,q),s.pneumatic_state,s.pneumatic_control)[0]
-        condensed,_,_=drive.piston_dynamics.reduced(m,q,v,f,s.pneumatic_state,rate)
+        owned,rate=drive.piston_dynamics.state_and_rates(m,s)
+        condensed,_,_=drive.piston_dynamics.reduced(m,q,v,f,owned,rate)
         mass=condensed.mass;acc=np.linalg.solve(mass,condensed.load)
     elif m.numerical_backend=='compiled':
         from . import variational_compiled as compiled
@@ -102,13 +102,15 @@ def project(m,s,indices,fixed=()):
     if m.pneumatic_mount is not None:
         from scripts import n10_internal_condensation as elimination
         drive.validate(m,s.drive);q=np.asarray(s.drive.q);v=np.asarray(s.drive.v);n=len(q)
-        rate=drive.pneumatic_law.evaluate(drive.pneumatic_plant(m,q),s.drive.pneumatic_state,s.drive.pneumatic_control)[0]
-        _,full,_=drive.piston_dynamics.reduced(m,q,v,np.zeros(n),s.drive.pneumatic_state,rate)
+        owned,rate=drive.piston_dynamics.state_and_rates(m,s.drive)
+        _,pv,velocity_indices=drive.piston_dynamics.coordinates(m,owned)
+        _,full,_=drive.piston_dynamics.reduced(m,q,v,np.zeros(n),owned,rate)
         if fixed:ports.Sticking(m.mechanical,q,v,fixed=fixed)
         constraints=np.array([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices]+[np.eye(n)[i] for i in fixed])
-        after,work,_=elimination.project(full,np.r_[v,s.drive.pneumatic_state[5]],n,constraints)
-        pneumatic=list(s.drive.pneumatic_state);pneumatic[5]=float(after[-1])
-        return replace(s,drive=replace(s.drive,v=tuple(map(float,after[:n])),pneumatic_state=tuple(pneumatic)),projection_work=s.projection_work+work)
+        after,work,_=elimination.project(full,np.r_[v,pv],n,constraints)
+        pneumatic=np.array(owned);pneumatic[velocity_indices]=after[n:]
+        key='pneumatic_state' if m.caliper_bank is None else 'bank_state'
+        return replace(s,drive=replace(s.drive,v=tuple(map(float,after[:n])),**{key:tuple(map(float,pneumatic))}),projection_work=s.projection_work+work)
     q=np.asarray(s.drive.q);v=np.asarray(s.drive.v);matrix=mechanical.mass(m.mechanical,q);before=float(.5*v@matrix@v)
     g=np.column_stack([ports.incidence(m.mechanical,q,('clutch','brake')[i]) for i in indices])
     if fixed:
