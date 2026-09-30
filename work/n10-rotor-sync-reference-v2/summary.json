@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "full_plant_parity": true,
+  "errors": [
+    3.3143329969398394e-08,
+    1.1488428226097414e-08,
+    5.358014690065067e-06,
+    3.1369548166692435e-06,
+    1.4401666609254165e-07
+  ],
+  "limits": [
+    1e-06,
+    1e-06,
+    0.0001,
+    0.0001,
+    1e-05
+  ],
+  "pair_errors": [
+    8.71915872835416e-11,
+    2.9880157376149796e-11,
+    7.487078249317648e-09,
+    4.389407939550671e-09,
+    3.1508725858477027e-10
+  ],
+  "coast_runs": [
+    {
+      "maximum_energy_error_J": 2.564282948798463e-14,
+      "evaluations": 46140,
+      "maximum_terminal_voltage_V": 0.0,
+      "passed": true
+    },
+    {
+      "maximum_energy_error_J": 1.3287656777088834e-15,
+      "evaluations": 73028,
+      "maximum_terminal_voltage_V": 0.0,
+      "passed": true
+    }
+  ],
+  "candidates": [
+    {
+      "kp_Nm_rad": 2.0,
+      "kd_Nm_s_rad": 1.0,
+      "ready_last_100ms": false,
+      "peak_gear_speed_last_100ms": 0.16327486520646384,
+      "peak_current_A": 0.08608259899105085,
+      "peak_mesh_last_100ms_Nm": 1.5799310546666436,
+      "final": [
+        0.7244516471175614,
+        0.029511217110319125,
+        -0.3368525257065424,
+        0.16324428975057487,
+        -0.08560638224275996,
+        0.0030167460633674413,
+        0.0031481577087549514
+      ],
+      "maximum_energy_error_J": 5.696781089153686e-10,
+      "evaluations": 275346,
+      "maximum_terminal_voltage_V": 0.060210783985704015,
+      "passed": true
+    },
+    {
+      "kp_Nm_rad": 10.0,
+      "kd_Nm_s_rad": 2.0,
+      "ready_last_100ms": false,
+      "peak_gear_speed_last_100ms": 0.333630457178789,
+      "peak_current_A": 0.3668031331310693,
+      "peak_mesh_last_100ms_Nm": 3.222267686419333,
+      "final": [
+        0.7263212122025248,
+        0.028039572636558326,
+        -0.19967707389679176,
+        0.3334787401411675,
+        -0.05639146880273564,
+        0.03644971294772014,
+        0.036944621839028385
+      ],
+      "maximum_energy_error_J": 1.1688138453595344e-08,
+      "evaluations": 476892,
+      "maximum_terminal_voltage_V": 0.2428629935233496,
+      "passed": false
+    },
+    {
+      "kp_Nm_rad": 50.0,
+      "kd_Nm_s_rad": 5.0,
+      "ready_last_100ms": false,
+      "peak_gear_speed_last_100ms": 0.5524958730874233,
+      "peak_current_A": 0.9716919338342801,
+      "peak_mesh_last_100ms_Nm": 5.291939385641714,
+      "final": [
+        0.7228721445824366,
+        0.02976919768894243,
+        0.3028734827588341,
+        -0.5524942845443986,
+        0.3569969497744134,
+        0.21772760880171435,
+        0.2191424962907875
+      ],
+      "maximum_energy_error_J": 2.5561673807833846e-07,
+      "evaluations": 720115,
+      "maximum_terminal_voltage_V": 0.8147813394185567,
+      "passed": false
+    }
+  ],
+  "elapsed_s": 103.0447044998873,
+  "accepted_historical_controller_sources": [
+    {
+      "path": "scripts/continue_n10_service_cycle.py",
+      "parent_sha256": "67b8c6ecf6903feb738c3ced821474319173bf953ae0868368436a2db942902b",
+      "current_sha256": "9579141c0806b787056c930d08fd3f1bb8b88f08f5a649c41831273676ec2bdb",
+      "archived_revision": "9704137",
+      "scope": "Historical completed controller only; physical restart sources remain exact"
+    }
+  ],
+  "inputs_and_sources": {
+    "work\\n10-continuous-retrieve-v1\\summary.json": "3ab86e16ca7743c253869f763f0ad5bd9703b51480d14aae8bb58c7394e83ef4",
+    "work\\n10-reengagement-wait-v1\\summary.json": "60da8e87e5d89b465cf49612a7147fe4ab42afe8411060ec3221daa2171b9a91",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_rotor_sync_reference.py": "1f09d329bdf11339d03c520e213794b043d1508f23dcc6684248ab5d85a69956",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_mesh.py": "b5ee51f5ed7799a4219073011fb1dd1047c03cda8098825cdbe1cd2990aa9412",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_drive_loss.py": "dde31d8dc5fc41dd46bea675ac3f50c8c1801beff1f3663718e5a6d4a2bd0507",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_completed_parent_provenance.py": "2c95e161dfc3df2e2fa24274681bedb490171c0348c01e958232bdff5261ad40"
+  },
+  "hardware_safe": false,
+  "scope": "Independent held-housing, open-clutch rotor reference and provisional exact-state synchronization search. Candidate readiness is not a common-runtime or real clutch pass."
+}
