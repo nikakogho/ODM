@@ -92,3 +92,11 @@ The 27-case sensitivity attempt reached its calculation endpoints but failed
 JSON serialization; it is unsealed and retained separately. Native-scalar
 conversion and per-case saves are now tested. Rerun after closing-area repair;
 do not treat printed pass flags as a substitute for missing state artifacts.
+
+The paired `work/n10-viscous-tail-v1` experiment now passes through 5 s:
+normal 346.524 s wall, refined 380.867 s. Final maximum coordinate difference
+is 1.063e-9 in the declared coordinate layout, velocity difference 8.101e-9,
+circuit difference 2.584e-10, gas-state difference 7.957e-10, and thermal-store
+difference 1.095e-10. Both retain the cumulative energy gate. These are two
+new-model seeded holding runs, not complete service missions or an old-model
+restart. Closing-area arithmetic repair and fresh full runs remain required.
