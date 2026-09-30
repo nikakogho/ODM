@@ -7,6 +7,7 @@ from dataclasses import dataclass,field
 import math
 import numpy as np
 from scripts import n10_regulated_supply as supply,n10_valves as valves,n10_relief_port as relief_port,n10_gas_wall as wall_port
+from scripts import n10_caliper_body_heat as body_port
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,7 @@ class Parameters:
     piston_axes_local:tuple=((0.,1.,0.),)*4
     relief:relief_port.Parameters | None = None
     walls:wall_port.Parameters | None = None
+    bodies:body_port.Parameters | None = None
 
     def __post_init__(self):
         if not isinstance(self.supply,supply.Parameters) or not isinstance(self.valves,valves.Parameters):raise ValueError('Owned supported air and valve bank required')
@@ -28,6 +30,7 @@ class Parameters:
         if self.walls is not None and (not isinstance(self.walls,wall_port.Parameters) or self.supply.tank_conductance!=0 or self.supply.manifold_conductance!=0):raise ValueError('Finite walls replace tank/manifold ambient heat paths')
         if self.supply.caliper.piston_gravity!=0:raise ValueError('Bank owns per-caliper axial gravity')
         k=self.supply.count
+        if self.bodies is not None and (not isinstance(self.bodies,body_port.Parameters) or self.bodies.count!=k):raise ValueError('One finite thermal body per caliper required')
         if not isinstance(self.active_calipers,tuple) or not self.active_calipers or len(set(self.active_calipers))!=len(self.active_calipers) or any(type(i) is not int or not 0<=i<k for i in self.active_calipers):raise ValueError('Explicit unique active-disc caliper indices required')
         axes=np.asarray(self.piston_axes_local)
         if not isinstance(self.piston_axes_local,tuple) or axes.shape!=(k,3) or not np.all(np.isfinite(axes)) or max(abs(np.linalg.norm(axes,axis=1)-1))>1e-12:raise ValueError('One unit mounted axis per caliper required')
@@ -43,7 +46,10 @@ class Parameters:
     def wall_start(self):return self.valve_end+(3 if self.relief is not None else 0)
 
     @property
-    def size(self):return self.wall_start+(3 if self.walls is not None else 0)
+    def body_start(self):return self.wall_start+(3 if self.walls is not None else 0)
+
+    @property
+    def size(self):return self.body_start+(self.supply.count+1 if self.bodies is not None else 0)
 
 
 def split(p,y):
@@ -59,7 +65,7 @@ def initial(p,gravity):
         j=5+8*i;x=(g.piston_mass*acc-g.spring_preload)/(g.spring_stiffness+g.pad_stiffness);volume=g.dead_volume+g.piston_area*x
         if volume<=0:raise ValueError('Positive initialized chamber volume required')
         y[j]=g.ambient_pressure*volume/(g.gas_constant*g.ambient_temperature);y[j+1]=g.ambient_pressure*volume/(g.gamma-1);y[j+2]=x
-    return np.r_[y,np.tile([0.,1.,0.],p.supply.count),[0.,0.,0.] if p.relief is not None else [],[0.,0.,0.] if p.walls is not None else []]
+    return np.r_[y,np.tile([0.,1.,0.],p.supply.count),[0.,0.,0.] if p.relief is not None else [],[0.,0.,0.] if p.walls is not None else [],np.zeros(p.supply.count+1) if p.bodies is not None else []]
 
 
 def evaluate(p,y,controls,bus,gravity,regulator_fault='healthy',relief_fault='healthy'):
@@ -80,9 +86,19 @@ def evaluate(p,y,controls,bus,gravity,regulator_fault='healthy',relief_fault='he
     wall_rates=[]
     if p.walls is not None:
         g=p.supply.caliper
-        wall_rates,heat,detail=wall_port.evaluate(p.walls,y[p.wall_start:],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
+        wall_rates,heat,detail=wall_port.evaluate(p.walls,y[p.wall_start:p.body_start],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
         rates[1]+=heat[0];rates[3]+=heat[1];meta.update(detail)
-    return np.r_[rates,vr,relief_rates,wall_rates],meta
+    body_rates=[]
+    if p.bodies is not None:
+        g=p.supply.caliper;temperatures=[c['chamber_temperature_K'] for c in calipers]
+        dissipation=[g.piston_damping*air[8+8*i]**2+supply.gas.contacts(g,air[7+8*i],air[8+8*i])[2] for i in range(p.supply.count)]
+        body_rates,heat,detail=body_port.exchange(p.bodies,y[p.body_start:-1],temperatures,[g.chamber_conductance]*p.supply.count,dissipation,g.ambient_temperature)
+        for i in range(p.supply.count):
+            old_heat=g.chamber_conductance*(g.ambient_temperature-temperatures[i])
+            rates[6+8*i]+=heat[i]-old_heat
+            rates[12+8*i]+=old_heat-dissipation[i]
+        meta.update(detail)
+    return np.r_[rates,vr,relief_rates,wall_rates,body_rates],meta
 
 
 def validate(p,y,controls):
@@ -92,12 +108,15 @@ def validate(p,y,controls):
     for s in vs:valves.validate(s)
     if p.walls is not None:
         g=p.supply.caliper
-        wall_port.evaluate(p.walls,y[p.wall_start:],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
+        wall_port.evaluate(p.walls,y[p.wall_start:p.body_start],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
+    if p.bodies is not None:
+        g=p.supply.caliper
+        body_port.exchange(p.bodies,y[p.body_start:-1],[g.ambient_temperature]*p.supply.count,[0.]*p.supply.count,[0.]*p.supply.count,g.ambient_temperature)
 
 
 def accounted(p,y,gravity):
     air,vs=split(p,y);g=p.supply.caliper
-    return supply.accounted(p.supply,air)+sum(vs[:,2])-sum(g.piston_mass*acc*air[7+8*i] for i,acc in enumerate(gravity))+(y[p.valve_end+2] if p.relief is not None else 0.)+(sum(y[p.wall_start:]) if p.walls is not None else 0.)
+    return supply.accounted(p.supply,air)+sum(vs[:,2])-sum(g.piston_mass*acc*air[7+8*i] for i,acc in enumerate(gravity))+(y[p.valve_end+2] if p.relief is not None else 0.)+(sum(y[p.wall_start:p.body_start]) if p.walls is not None else 0.)+(sum(y[p.body_start:]) if p.bodies is not None else 0.)
 
 
 def capacity(p,y):
@@ -128,9 +147,9 @@ def pilot_power(p,y,controls,bus):
 
 def ledgers(p):
     # Air: each chamber enthalpy, ambient work, heat; one shared heat export.
-    return np.array([j for i in range(p.supply.count) for j in (10+8*i,11+8*i,12+8*i)]+[p.air_size-1]+[p.air_size+3*i+2 for i in range(p.supply.count)]+([p.valve_end+2] if p.relief is not None else [])+([p.wall_start+2] if p.walls is not None else []))
+    return np.array([j for i in range(p.supply.count) for j in (10+8*i,11+8*i,12+8*i)]+[p.air_size-1]+[p.air_size+3*i+2 for i in range(p.supply.count)]+([p.valve_end+2] if p.relief is not None else [])+([p.wall_start+2] if p.walls is not None else [])+([p.size-1] if p.bodies is not None else []))
 
 
 def positive_ledgers(p):
     """Indices in ledgers(p), not state indices; heat export can be signed."""
-    return tuple(range(3*p.supply.count+1,len(ledgers(p))-(1 if p.walls is not None else 0)))
+    return tuple(range(3*p.supply.count+1,4*p.supply.count+1+(1 if p.relief is not None else 0)))

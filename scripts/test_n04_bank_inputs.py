@@ -64,5 +64,20 @@ class Tests(unittest.TestCase):
         c['caliper_bank']['moving_pistons']='yes'
         with self.assertRaises(ValueError):a.build(c)
 
+    def test_finite_body_inputs_own_all_calipers_and_roundtrip(self):
+        c=self.fixture();m0,_,_,_=a.build(c)
+        c['caliper_bank']['parameters']['bodies']={'capacity_J_K':[100.,200.,300.,400.],'ambient_conductance_W_K':[0.,.1,.2,.3]}
+        m,e,s,_=a.build(c);p=m.caliper_bank
+        self.assertEqual(m.mechanical,m0.mechanical)
+        self.assertEqual(p.bodies.capacity_J_K,(100.,200.,300.,400.))
+        self.assertEqual(s.drive.bank_state[p.body_start:],(0.,)*5)
+        schedule=[dict(time=0.,request=0.,clutch_capacity=0.,brake_capacity=None,isolated=True,
+                       bank_controls=[asdict(x) for x in s.drive.bank_controls],bank_regulator_fault='healthy')]
+        packet=a.pack(c,m,e,s,schedule,1e-6,a.energy(m,e,s));restored=a.unpack(a.restart.canonical(packet))
+        self.assertEqual(restored[1],m);self.assertEqual(restored[3],s)
+        for values in ([100.]*3,[100.,100.,100.,-1.],[100.,100.,100.,float('nan')]):
+            bad=copy.deepcopy(c);bad['caliper_bank']['parameters']['bodies']['capacity_J_K']=values
+            with self.assertRaises(ValueError):a.build(bad)
+
 
 if __name__=='__main__':unittest.main()

@@ -7,7 +7,7 @@ from scripts.n10_service_pressure_window import assess
 class Tests(unittest.TestCase):
     def datum(self):
         p=Schedule(motion_duration_s=.01,settle_s=.01)
-        samples=[dict(time_s=p.motion_start+k*.01,capacity_Nm=[120.,0.],modes=[0,2],
+        samples=[dict(time_s=p.motion_start+k*.01,capacity_Nm=0.,modes=[0,2],
             bank=dict(manifold_pressure_Pa=730000.,calipers=[dict(chamber_pressure_Pa=700000.,piston_position_m=.001) for _ in range(2)]+[dict(chamber_pressure_Pa=101325.,piston_position_m=-.001)])) for k in range(3)]
         return dict(checks=dict(release=True),profile=asdict(p),samples=samples,model=dict(caliper_bank=dict(active_calipers=[0,1],supply=dict(count=3,caliper=dict(ambient_pressure=101325.)),minimum_release_gauge_pressure_Pa=586054.37,maximum_gauge_pressure_Pa=689475.73)))
 

@@ -1,5 +1,6 @@
 """Thermal-service wrapper must restore hooks and preserve a failed mission."""
-import tempfile,unittest
+import json,tempfile,unittest
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -35,6 +36,25 @@ class Tests(unittest.TestCase):
             self.assertIn('Declared release-probe endpoint',r['failure'])
             self.assertFalse(r['hardware_qualified'])
         self.assertIs(service.cycle.core.guards.release_ready,original)
+
+    def test_real_completed_scalar_observations_finish_reporting_and_gate_hot_bodies(self):
+        original=json.loads(Path('work/n10-bank-service-normal-v1/summary.json').read_bytes())
+        p=self.data()[0].caliper_bank
+        p=replace(p,bodies=service.cycle.core.d.bank_law.body_port.Parameters((99.6,)*4,(0.,)*4))
+        data=(SimpleNamespace(caliper_bank=p),None,None,(),None)
+        # Retain the real observation schema. The body temperatures are a
+        # deliberate acceptance-test mutation, not a simulated hot trajectory.
+        for row in original['frames']+original['samples']:
+            row['bank']['wall_temperature_K']=[298.15]*2
+            row['bank']['caliper_body_temperature_K']=[400.,298.15,298.15,298.15]
+        def fake_run(checkpoint,output,**kw):output.mkdir();return original
+        with tempfile.TemporaryDirectory() as tmp,patch.object(service,'fixture',return_value=data),patch.object(service.cycle,'run',side_effect=fake_run):
+            output=Path(tmp)/'result'
+            result=service.run(output,'medium_throttled',1e-7,body_capacity_J_K=99.6)
+            self.assertTrue(result['sampled_release_window']['passed'])
+            self.assertFalse(result['checks']['conservative_caliper_body_temperature'])
+            self.assertFalse(result['passed'])
+            self.assertEqual(json.loads((output/'summary.json').read_bytes())['maximum_sampled_caliper_body_K'],[400.,298.15,298.15,298.15])
 
 
 if __name__=='__main__':unittest.main()

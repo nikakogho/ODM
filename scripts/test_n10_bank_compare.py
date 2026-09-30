@@ -39,5 +39,15 @@ class Tests(unittest.TestCase):
             changed=copy.deepcopy(y);changed['samples'][30]['bank_state'][index]=-.002
             self.assertFalse(a.compare(x,changed)['checks']['complete_bank_state'])
 
+    def test_each_finite_body_store_and_signed_export_are_compared(self):
+        x,y=self.pair()
+        for d in (x,y):
+            d['model']['caliper_bank']['bodies']={'capacity_J_K':[100.]*4,'ambient_conductance_W_K':[0.]*4}
+            for row in d['samples']+d['frames']:row['bank_state'].extend([0.]*5)
+        self.assertTrue(a.compare(x,y)['passed'])
+        for index in range(-5,0):
+            changed=copy.deepcopy(y);changed['samples'][30]['bank_state'][index]=-.002
+            self.assertFalse(a.compare(x,changed)['checks']['complete_bank_state'])
+
 
 if __name__=='__main__':unittest.main()

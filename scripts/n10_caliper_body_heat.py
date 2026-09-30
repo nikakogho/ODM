@@ -8,7 +8,6 @@ are explicit hypotheses, not inferred product ratings.
 """
 from dataclasses import dataclass
 import numpy as np
-from scripts import n10_caliper_bank as bank
 
 
 @dataclass(frozen=True)
@@ -48,6 +47,8 @@ def exchange(p, energy, gas_temperature, gas_conductance, piston_heat, ambient):
 
 
 def evaluate(p, bp, state, controls, bus, gravity, regulator_fault='healthy', relief_fault='healthy'):
+    from scripts import n10_caliper_bank as bank
+    if bp.bodies is not None: raise ValueError('Do not add finite body heat twice')
     if not isinstance(p, Parameters) or p.count != bp.supply.count:
         raise ValueError('One finite body for every bank caliper required')
     y = np.asarray(state, dtype=float)
@@ -75,4 +76,5 @@ def evaluate(p, bp, state, controls, bus, gravity, regulator_fault='healthy', re
 
 
 def accounted(p, bp, state, gravity):
+    from scripts import n10_caliper_bank as bank
     return bank.accounted(bp, state[:bp.size], gravity)+sum(state[bp.size:])

@@ -37,7 +37,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_inverter.py')
     paths.append(ROOT/'scripts/n10_fixed_bank_jacobian.py')
     paths.extend(ROOT/'scripts'/name for name in ('n10_internal_piston_port.py','n10_internal_condensation.py','n10_piston_dynamics.py'))
-    paths.extend(ROOT/'scripts'/name for name in ('n10_caliper_bank.py','n10_regulated_supply.py','n10_relief_port.py','n10_gas_wall.py'))
+    paths.extend(ROOT/'scripts'/name for name in ('n10_caliper_bank.py','n10_regulated_supply.py','n10_relief_port.py','n10_gas_wall.py','n10_caliper_body_heat.py'))
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
@@ -57,10 +57,11 @@ def restore(template,data):
         if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact caliper-bank parameter fields required')
         supply=restore(template.supply,data['supply']);k=supply.count
         if not isinstance(data['active_calipers'],list):raise ValueError('Explicit active caliper list required')
-        special={'supply','valves','active_calipers','piston_axes_local','relief','walls'}
+        special={'supply','valves','active_calipers','piston_axes_local','relief','walls','bodies'}
         relief=None if data['relief'] is None else restore(d.bank_law.relief_port.Parameters(),data['relief'])
         walls=None if data['walls'] is None else restore(d.bank_law.wall_port.Parameters(),data['walls'])
-        return d.bank_law.Parameters(supply=supply,valves=restore(template.valves,data['valves']),active_calipers=tuple(data['active_calipers']),piston_axes_local=restore(((0.,1.,0.),)*k,data['piston_axes_local']),relief=relief,walls=walls,**{key:restore(getattr(template,key),data[key]) for key in data if key not in special})
+        bodies=None if data['bodies'] is None else restore(d.bank_law.body_port.Parameters((1.,)*k,(0.,)*k),data['bodies'])
+        return d.bank_law.Parameters(supply=supply,valves=restore(template.valves,data['valves']),active_calipers=tuple(data['active_calipers']),piston_axes_local=restore(((0.,1.,0.),)*k,data['piston_axes_local']),relief=relief,walls=walls,bodies=bodies,**{key:restore(getattr(template,key),data[key]) for key in data if key not in special})
     if isinstance(template,d.dump_law.Parameters):
         if not isinstance(data,dict) or set(data)!={f.name for f in fields(template)}:raise ValueError('Exact dump parameter fields required')
         return d.dump_law.Parameters(**data)

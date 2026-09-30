@@ -1,4 +1,4 @@
-# Finite caliper-body heat: prepared port, not yet a runtime pass
+# Finite caliper-body heat: common-runtime join, full cycle pending
 
 The current long service campaign still uses ambient chamber cooling. It is
 not changed while running. Before repeated-duty qualification, each physical
@@ -62,3 +62,54 @@ After the current frozen mission/refinement/replay checkpoint:
 
 This prepared port is not common-runtime integration, a completed cycle,
 endurance evidence, a calibrated temperature prediction or hardware approval.
+
+## Subsequent common-runtime integration
+
+The opt-in `caliper_bank.bodies` parameter now selects this exchange in the
+same bank RHS used by shared circuit/mechanical integration. The state gains
+N body stores and one signed ambient export. Vessel-wall and relief slices
+remain at their declared positions; neither may accidentally read body stores.
+Mass, piston coordinates and mechanical heat capacities are not added again.
+The existing separate friction-brake thermal capacity remains a provisional
+friction owner; its relation to an actual disc/hub and the required disc/body
+heat path is still uncalibrated, not resolved by this addition.
+
+Strict restart, full-state source manifests, N04 parameter input, initialization,
+signed heat quadrature and per-state temporal comparisons now include the new
+fields. Initialization explicitly starts the bodies at the configured ambient
+temperature. Warm continuation preserves saved energies; it does not call that
+initializer. Invalid body counts, capacities and absolute temperatures reject.
+
+`work/n10-caliper-body-runtime-tests-v2` passes **36 selected checks in 27.799 s**.
+Besides derivative identities, it includes two 0.2 ms actual common-runtime
+trajectories at 1e-7/1e-8 with halved maximum step and exact midpoint restart.
+These short tests exercise the coupled heat state; they are not duty evidence.
+
+`work/n10-caliper-body-service-tests-v3` passes **25 selected checks in 46.414 s**,
+including real scalar-capacity observations, temperature-failure reporting,
+all body-state comparison channels and named N04 inputs/restart. The earlier
+v2 suite invocation fails because it named nonexistent `test_n10_bank_inputs`;
+v3 uses the discovered `test_n04_bank_inputs`. No physical gate changed.
+The historical reporting bug is repaired here by using one canonical scalar
+checker and listing both its facade and implementation in wrapper provenance.
+
+## Prospective complete service experiment
+
+The isolated checkout keeps the main baseline/refinement sources frozen.
+Run the identical 3 s charge / 10 s release / +0.4 m lowering sequence, with
+bidirectional inlets, 1e-7 m2 inlet area and fixed-bank numerical Jacobians.
+Add **99.6 J/K per caliper**, corresponding to a deliberately assumed 10%
+participating fraction of 2.49 kg at an assumed 400 J/kg/K. Body-to-ambient
+conductance is zero for this short candidate. Neither assumption is a measured
+caliper property. Chamber-to-body conductance retains the existing 0.3 W/K.
+
+Keep the 5400 s case budget, 120 s interval budget and all existing physical,
+pressure and numerical gates. Body temperature must stay in the separately
+declared conservative 263.15–373.15 K screen; no catalogue seal rating is implied.
+The gas lower-temperature result is explicitly reported and remains an open
+assembly issue, even if this body-temperature screen passes. No geometry,
+thermal store or supply is reset between phases. Require a fresh 1e-8 repeat,
+per-state comparison and saved-state replay before crediting the full cycle.
+
+This join is implemented in the existing runtime but not yet promoted to the
+main checkout or credited as a complete thermal service/endurance result.

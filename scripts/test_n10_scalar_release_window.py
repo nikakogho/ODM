@@ -15,9 +15,9 @@ class Tests(unittest.TestCase):
         cls.real = json.loads(OLD.read_bytes())
         cls.prefix = json.loads(PREFIX.read_bytes())
 
-    def test_real_observations_expose_old_schema_failure(self):
+    def test_real_observations_use_shared_scalar_contract(self):
         self.assertIsInstance(self.real['samples'][0]['capacity_Nm'], float)
-        with self.assertRaises(TypeError): old.assess(self.real)
+        self.assertEqual(old.assess(self.real),current.assess(self.real))
         result = current.assess(self.real)
         self.assertTrue(result['passed'])
         self.assertEqual(result['observed_samples'], 241)
