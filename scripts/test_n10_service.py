@@ -45,5 +45,17 @@ class Tests(unittest.TestCase):
         instantaneous=a.pneu.evaluate(a.d.pneumatic_plant(m,state.drive.q),state.drive.pneumatic_state,state.drive.pneumatic_control)[1]
         self.assertGreater(instantaneous['supply_flow_kg_s'],0.)
 
+    def test_declared_fault_fixtures_preserve_initial_load(self):
+        normal=a.fixture()
+        for name in a.SCENARIOS:
+            m,env,state,fixed,_=a.fixture(name)
+            self.assertEqual(m.mechanical,normal[0].mechanical)
+            self.assertEqual(state.drive.q,normal[2].drive.q)
+            self.assertEqual(state.drive.circuit,normal[2].drive.circuit)
+            self.assertEqual(state.drive.pneumatic_state,normal[2].drive.pneumatic_state)
+            if name=='no_release':self.assertEqual(m.pneumatic.plant.supply_area,0.)
+            if name=='slow_release':self.assertEqual(m.valves.release_time_constant_s,.5)
+        with self.assertRaises(ValueError):a.fixture('invented_fault')
+
 
 if __name__=='__main__':unittest.main()

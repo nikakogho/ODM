@@ -133,6 +133,14 @@ not another pressure threshold. Four analytical composite-law tests pass;
 common-runtime joining and complete mission qualification remain to do.
 Actual-state release/holding/isolation guard helpers and a full isolated-tail
 restart check are prepared, not yet qualified as part of a successful mission.
+The explicit viscous restriction option now passes a paired new-model seeded
+hold through 5 s, with about 8.1e-9 maximum velocity disagreement and less
+than 1.4e-9 J cumulative energy discrepancy. A subsequently added near-closed
+area stress test found an arithmetic defect; that failure is retained and
+the conductance-form repair passes its high-precision edge cases. Forty-two
+selected tests now pass. Release and pre-unload holding guards are integrated;
+source-frozen full retrieve/descend pairs and saved parameter-sensitivity
+evidence are underway. Neither this hold nor the selected tests close N10.
 
 ## N01 — mission and acceptance contract
 

@@ -7,6 +7,9 @@ from experiments import variational_electrical as d,variational_hybrid as h
 from scripts import run_n10_supported_pneumatic as base,n10_capacity_events as events,n05_stiff_interval as stiff,variational_restart as restart
 from scripts import n10_dump as dump,n10_inverter as inverter,n10_pneumatic as pneu,n10_worn_brake as worn,disc_caliper_screen as catalogue
 from scripts import n10_service_control as control
+from scripts import n10_service_guards as guards,n10_service_policy as policy
+
+SCENARIOS=('nominal','no_release','slow_release','blocked_exhaust')
 
 
 def smooth(u):
@@ -27,14 +30,17 @@ def demand(s,*,length,travel,mass):
 
 
 def sources():
-    paths=[Path(__file__),Path(base.__file__),Path(stiff.__file__),Path(events.__file__),Path(worn.__file__),Path(catalogue.__file__),Path(control.__file__),Path('simulation/configs/pfs47-catalogue-screen.json')]
+    paths=[Path(__file__),Path(base.__file__),Path(stiff.__file__),Path(events.__file__),Path(worn.__file__),Path(catalogue.__file__),Path(control.__file__),Path(guards.__file__),Path(policy.__file__),Path('simulation/configs/pfs47-catalogue-screen.json')]
     return {**restart.sources(),**{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 
 
-def fixture():
+def fixture(scenario='nominal'):
+    if scenario not in SCENARIOS:raise ValueError('Declared service scenario required')
     m,env,state,fixed=base.fixture(valves=True)
     spec,_=catalogue.parse(Path('simulation/configs/pfs47-catalogue-screen.json').read_bytes())
     brake,wear=worn.reference(spec,pneu.Parameters(flow_viscosity_Pa_s=1.85e-5),wear_m=0.,friction_coefficient=.35,braking_radius_m=.079502,count=2)
+    if scenario=='no_release':brake=replace(brake,plant=replace(brake.plant,supply_area=0.))
+    if scenario=='slow_release':m=replace(m,valves=replace(m.valves,release_time_constant_s=.5))
     # Match the existing N04 provisional service gearbox/current envelope;
     # the pneumatic-only bench's 16:1/100 Nm/rad/60 A toy values are not used
     # as a selected-part qualification. Actual rotor inertias remain owned.
@@ -57,14 +63,14 @@ def observe(m,state,command):
         pilot_heat_J=s.valve_state[2],valve_fractions=s.valve_state[:2],pneumatic_state=s.pneumatic_state)
 
 
-def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
+def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=1200.,scenario='nominal'):
     if output.exists():raise ValueError('Fresh output required')
-    if travel not in (-.1,.1) or not 0<duration<=3. or tolerance not in (1e-7,1e-8):raise ValueError('Declared service bench settings required')
+    if travel not in (-.1,.1) or not 0<duration<=3. or tolerance not in (1e-7,1e-8) or scenario not in SCENARIOS:raise ValueError('Declared service bench settings required')
     output.mkdir(parents=True);manifest=sources();began=time.perf_counter()
-    m,env,state,fixed,wear=fixture();initial=state;energy=h.accounted(m,state);length=state.drive.q[6]
+    m,env,state,fixed,wear=fixture(scenario=scenario);initial=state;energy=h.accounted(m,state);length=state.drive.q[6]
+    motion_authorized=False;unload_authorized=False;release_check=None;holding_check=None;isolation_checks=[]
     def command(s):
-        force=demand(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2)
-        return control.compensate(force,float(s.v[-1])) if .2<=s.time<2. else force
+        return policy.force(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2,motion_authorized=motion_authorized,unload_authorized=unload_authorized)
     frames=[];samples=[];intervals=[];joins=[];checkpoints=[];failure=None;preload=None;stop_check=None;isolated=False;isolation_length=None;phase_checkpoints=set()
     grid=np.arange(round(duration/.01)+1)*.01
     def record(kind,sample=None,destination=None):
@@ -72,30 +78,35 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
         (frames if destination is None else destination).append(dict(kind=kind,energy_error_J=h.accounted(m,observed)-energy,**observe(m,observed,command)))
     def checkpoint(name):
         s=state.drive;commands=[dict(time=0.,request=command(s),clutch_capacity=0. if isolated else 120.,brake_capacity=None,isolated=isolated,pneumatic_control=asdict(s.pneumatic_control),dump_fault=s.dump_state.fault,inverter_powered=s.inverter_state.powered)]
-        payload=dict(runtime=restart.pack(m,env,state,commands,dt=1e-6,energy_reference=energy),length=length,travel=travel,preload=preload,stop_check=stop_check,isolated=isolated,isolation_length=isolation_length,fixed=fixed,tolerance=tolerance,source_manifest=manifest)
+        payload=dict(runtime=restart.pack(m,env,state,commands,dt=1e-6,energy_reference=energy),length=length,travel=travel,preload=preload,stop_check=stop_check,isolated=isolated,isolation_length=isolation_length,fixed=fixed,tolerance=tolerance,source_manifest=manifest,
+            scenario=scenario,motion_authorized=motion_authorized,unload_authorized=unload_authorized,release_check=release_check,holding_check=holding_check)
         path=output/(name+'.json');path.write_text(restart.canonical(payload),encoding='utf-8');checkpoints.append(path.name)
     record('initial');record('sample',state,samples);last_progress=-1
     try:
         while state.drive.time<duration-1e-12:
-            if time.perf_counter()-began>budget:raise RuntimeError('Service bench 10-minute review budget')
+            if time.perf_counter()-began>budget:raise RuntimeError(f'Service bench {budget:g}-second review budget')
             now=state.drive.time
             if now>=.2-1e-12 and preload is None:
                 y,rhs,_=d.interval(m,state.drive,request=command(state.drive),clutch_capacity=120.,brake_capacity=None,fixed=fixed,environment=env)
                 rhs(y);preload=float(rhs.last_reactions.get('brake',float('inf')))
                 checkpoint('preload')
                 if abs(preload)>=5.:raise RuntimeError('Preload did not unload brake')
+            if now>=.4-1e-12 and release_check is None:
+                release_check=guards.release_ready(m,state);motion_authorized=release_check['passed'];checkpoint('release-check')
             if now>=1.8-1e-12 and stop_check is None:
-                stop_check=dict(position_error_m=state.drive.q[6]-length-travel,paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7])
+                stop_check=dict(position_error_m=state.drive.q[6]-length-(travel if motion_authorized else 0.),paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7])
                 checkpoint('motor-stop')
                 if abs(stop_check['position_error_m'])>=.005 or max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))>=.01:raise RuntimeError('Motor stop did not settle; holding-brake vent inhibited')
+            if now>=2.-1e-12 and holding_check is None:
+                holding_check=guards.holding_ready(m,env,state,fixed);unload_authorized=holding_check['passed'];checkpoint('holding-check')
             for boundary,name in ((.4,'motion-start'),(1.4,'motion-end'),(2.,'unload-start'),(2.3,'isolation-request')):
                 if abs(now-boundary)<1e-12 and name not in phase_checkpoints:checkpoint(name);phase_checkpoints.add(name)
-            if now>=2.3-1e-12 and not isolated:
-                torque=d.mesh_port(m,np.asarray(state.drive.q),np.asarray(state.drive.v))['torque']
-                if abs(state.drive.circuit[0])<1. and abs(torque)<1.:
+            if now>=2.3-1e-12 and unload_authorized and not isolated:
+                isolation_check=guards.isolation_ready(m,env,state,fixed);isolation_checks.append(dict(time_s=now,**isolation_check))
+                if isolation_check['passed']:
                     isolated=True;isolation_length=state.drive.q[6];state=replace(state,drive=replace(state.drive,isolated=True));checkpoint('isolation')
-            release=.2-1e-12<=now<1.8-1e-12
-            state=replace(state,drive=replace(state.drive,pneumatic_control=pneu.Control(release=release)))
+            release=.2-1e-12<=now<1.8-1e-12 and (release_check is None or release_check['passed'])
+            state=replace(state,drive=replace(state.drive,pneumatic_control=pneu.Control(release=release,exhaust_blocked=scenario=='blocked_exhaust' and now>=1.8-1e-12)))
             caps=(0. if isolated else 120.,None)
             end=min(duration,now+.01,*[x for x in (.2,.4,1.4,1.8,2.,2.3) if x>now+1e-12])
             times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
@@ -120,16 +131,27 @@ def run(output,*,travel=-.1,tolerance=1e-7,duration=3.,budget=600.):
         position=abs(final['paid_length_m']-length-travel)<.005,final_payload_speed=abs(final['payload_speed_m_s'])<.01,
         hold_drift=isolated and abs(final['paid_length_m']-isolation_length)<.001,current=peaks['current_A']<=100.,energy=peaks['energy_J']<=1e-5,sources_unchanged=manifest==sources(),
         motor_stop=stop_check is not None and abs(stop_check['position_error_m'])<.005 and max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))<.01,
-        complete_samples=len(samples)==len(grid) and max(abs(f['time_s']-t) for f,t in zip(samples,grid))<1e-12)
-    report=dict(checks=checks,passed=all(checks.values()),failure=failure,duration_s=state.drive.time,elapsed_s=time.perf_counter()-began,travel_m=travel,tolerance=tolerance,
+        complete_samples=len(samples)==len(grid) and max(abs(f['time_s']-t) for f,t in zip(samples,grid))<1e-12,
+        release_confirmed=motion_authorized,holding_confirmed=unload_authorized)
+    peak_unintended=max(abs(f['paid_length_m']-length) for f in (*frames,*samples))
+    if scenario=='nominal':expected_response=all(checks.values());outcome='brake_only_hold' if expected_response else 'incomplete_or_failed_nominal'
+    elif scenario in ('no_release','slow_release'):
+        expected_response=release_check is not None and not motion_authorized and isolated and peak_unintended<.005 and checks['final_payload_speed']
+        outcome='motion_inhibited_then_brake_hold' if expected_response else 'failed_release_interlock'
+    else:
+        expected_response=motion_authorized and holding_check is not None and not unload_authorized and not isolated and checks['position'] and checks['final_payload_speed'] and abs(final['current_A'])>1.
+        outcome='motor_support_retained' if expected_response else 'failed_transfer_interlock'
+    verified=expected_response and all(checks[k] for k in ('completed','preload','current','energy','sources_unchanged','motor_stop','complete_samples'))
+    report=dict(checks=checks,passed=all(checks.values()),verified=verified,expected_response=expected_response,outcome=outcome,scenario=scenario,failure=failure,duration_s=state.drive.time,elapsed_s=time.perf_counter()-began,travel_m=travel,tolerance=tolerance,
         peaks=peaks,source_manifest=manifest,model=asdict(m),initial=asdict(initial),final=asdict(state),wear=wear,preload_Nm=preload,stop_check=stop_check,frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,
-        scope='Fixed-housing 120 kg point-payload one-cell service bench; exact-state reference controller and provisional actuation. Not free wearer, distributed guide/slack or physical qualification.')
+        release_check=release_check,holding_check=holding_check,isolation_checks=isolation_checks,peak_material_deviation_m=peak_unintended,
+        scope='Fixed-housing 120 kg point-payload one-cell service bench; exact-state reference controller and provisional actuation. Fault verification is not nominal mission success. Not free wearer, distributed guide/slack or physical qualification.')
     (output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
-    print({k:report[k] for k in ('checks','passed','failure','duration_s','elapsed_s','peaks')},flush=True)
+    print({k:report[k] for k in ('checks','passed','verified','outcome','failure','duration_s','elapsed_s','peaks')},flush=True)
     return report
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--travel',type=float,choices=(-.1,.1),default=-.1);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7);p.add_argument('--duration',type=float,default=3.);args=p.parse_args()
-    report=run(args.output,travel=args.travel,tolerance=args.tolerance,duration=args.duration)
-    raise SystemExit(0 if report['passed'] else 1)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--travel',type=float,choices=(-.1,.1),default=-.1);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7);p.add_argument('--duration',type=float,default=3.);p.add_argument('--scenario',choices=SCENARIOS,default='nominal');args=p.parse_args()
+    report=run(args.output,travel=args.travel,tolerance=args.tolerance,duration=args.duration,scenario=args.scenario)
+    raise SystemExit(0 if report['verified'] else 1)

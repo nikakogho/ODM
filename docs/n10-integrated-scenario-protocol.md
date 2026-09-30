@@ -31,11 +31,11 @@ calibration and cannot justify changing a component rating.
 
 ## Prospective guard audit
 
-The E.1 driver already checks actual preload reaction, material/body speed
-at motor stop, and current/mesh torque before isolation. It still lacks an
-explicit pad-clearance gate at the motion boundary and an explicit actual
-holding-brake reaction gate before motor isolation. These must be added for
-E.2; a single normal run does not qualify fault sequencing.
+The original E.1 driver checked actual preload reaction, material/body speed
+at motor stop, and current/mesh torque before isolation. The guarded candidate
+now additionally checks pad clearance at the motion boundary and independent
+holding-brake reaction **before** motor unloading. These joins still require
+the full source-frozen campaign; a unit test is not mission qualification.
 
 Check the independent holding reaction **before unloading the motor**, not
 only before its final electrical isolation. The counterfactual load-path
@@ -46,6 +46,19 @@ Failure inhibits unloading. The later isolation guard additionally requires
 current below 1 A and mesh torque below 1 Nm. Release requires positive
 modeled clearance of at least 10 micrometres, zero brake capacity and the open
 brake mode; it does not imply manufactured clearance has been measured.
+
+The first declared fault cases are `no_release` (supply path blocked from
+initialization), `slow_release` (0.5 s valve energization time constant) and
+`blocked_exhaust` (exhaust blockage from the 1.8 s transfer request). The first
+two must inhibit target movement and return to brake holding. The last must
+retain motor support, not unload/isolate on schedule. Their `verified` field
+means the declared modeled fault response was observed; `passed` remains the
+separate nominal mission gate. An inhibited mission is never relabelled as a
+successful retrieval.
+
+The original 1,200 s/case review extension for cold refined qualification is
+now explicit in the campaign runner. Both directions use fresh physical
+states; only compiled code is shared to avoid repeated setup overhead.
 
 The current clutch/disconnect uses commanded ideal capacity; actual
 engagement/release dynamics remain a separate D.2 obligation. Moving-housing

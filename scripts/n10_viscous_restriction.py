@@ -16,10 +16,16 @@ def blend(inviscid_kg_s,*,area_m2,upstream_Pa,downstream_Pa,temperature_K,gas_co
     if type(parallel_paths) is not int or not 1<=parallel_paths<=4:raise ValueError('One to four parallel identical paths required')
     if upstream_Pa<=downstream_Pa or area_m2==0 or inviscid_kg_s==0:return 0.
     if viscosity_Pa_s==0:return inviscid_kg_s
-    radius=math.sqrt(area_m2/(parallel_paths*discharge_coefficient*math.pi))
-    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+    radius=math.sqrt(area_m2)/math.sqrt(parallel_paths*discharge_coefficient*math.pi)
     density=upstream_Pa/(gas_constant*temperature_K)
-    laminar=density*(upstream_Pa-downstream_Pa)/resistance
+    scale=density*(upstream_Pa-downstream_Pa)*parallel_paths/viscosity_Pa_s
+    # Conductance form avoids inverse fourth powers of a closing opening.
+    # Multiply the large scale first so representable subnormal flow survives.
+    laminar=radius*(radius*(radius*scale))/(3+8*length_m/(math.pi*radius))
+    if laminar==0.:return 0.  # IEEE underflow only, not a physical flow cutoff.
     # deltaP = R*m + deltaP*(m/m_inviscid)^2. Rationalized positive root.
+    if inviscid_kg_s>laminar:
+        inverse=laminar/inviscid_kg_s
+        return laminar*2/(math.hypot(1,2*inverse)+1)
     ratio=inviscid_kg_s/laminar
     return inviscid_kg_s*2/(math.hypot(ratio,2)+ratio)

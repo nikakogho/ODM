@@ -100,3 +100,12 @@ circuit difference 2.584e-10, gas-state difference 7.957e-10, and thermal-store
 difference 1.095e-10. Both retain the cumulative energy gate. These are two
 new-model seeded holding runs, not complete service missions or an old-model
 restart. Closing-area arithmetic repair and fresh full runs remain required.
+
+The closing-area defect is repaired using the algebraically equivalent
+conductance form and a rescaled quadratic root. There is no finite minimum
+opening/flow parameter; only unavoidable IEEE underflow to zero remains.
+Independent Decimal creeping-limit checks cover effective areas down to the
+smallest positive floating-point value, including representable subnormal
+flows. `work/n10-guarded-viscous-tests-v1`: 42 selected checks pass, 54.989 s,
+zero failures/errors/skips and unchanged sources. The new full mission pairs
+and corrected sensitivity export are running at this checkpoint.
