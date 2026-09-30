@@ -1,0 +1,19 @@
+test_actual_bank_rates_keep_energy_mass_and_unrelated_channels (scripts.test_n10_caliper_body_heat.Tests.test_actual_bank_rates_keep_energy_mass_and_unrelated_channels) ... FAIL
+test_closed_form_finite_gas_body_relaxation (scripts.test_n10_caliper_body_heat.Tests.test_closed_form_finite_gas_body_relaxation) ... ok
+test_invalid_owners_temperatures_and_negative_dissipation (scripts.test_n10_caliper_body_heat.Tests.test_invalid_owners_temperatures_and_negative_dissipation) ... ok
+test_passive_signed_paths_independent_bodies (scripts.test_n10_caliper_body_heat.Tests.test_passive_signed_paths_independent_bodies) ... ok
+test_zero_exchange_keeps_mechanics_and_moves_damper_heat_once (scripts.test_n10_caliper_body_heat.Tests.test_zero_exchange_keeps_mechanics_and_moves_damper_heat_once) ... ok
+
+======================================================================
+FAIL: test_actual_bank_rates_keep_energy_mass_and_unrelated_channels (scripts.test_n10_caliper_body_heat.Tests.test_actual_bank_rates_keep_energy_mass_and_unrelated_channels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_caliper_body_heat.py", line 52, in test_actual_bank_rates_keep_energy_mass_and_unrelated_channels
+    self.assertAlmostEqual(derivative, 0., delta=1e-4)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(8.888891898095608) != 0.0 within 0.0001 delta (np.float64(8.888891898095608) difference)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+FAILED (failures=1)
