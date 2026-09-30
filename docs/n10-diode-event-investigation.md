@@ -57,3 +57,20 @@ pre-event slipping row; selection now starts at the actual post-event row.
 Power-loss probes now request a full 91-point actual-time grid for future
 refinement. Seven focused sampling/injection/comparison checks pass; their
 synthetic orchestration fixtures are not new physical simulation evidence.
+
+## Minimal event repair and fresh campaign
+
+The event now binds its diode sign at construction. Twenty-two focused
+diode/battery/dump/thermal tests pass in `work/n10-diode-event-repair-tests-v1`
+(80.526 s, unchanged sources), including the previously failing connected-
+battery negative-current case. No current clamp, sign tolerance, diode law or
+acceptance threshold was changed.
+
+`scripts/run_n10_power_loss_campaign.py` creates a fresh 0.41 s service prefix
+under this runtime and branches from its actual 0.4 s motion checkpoint. It
+then runs combined loss, no-loss control, pilot loss and inverter loss at
+1e-7/1e-8 tolerances, retaining 91 samples per diagnostic and comparing actual
+event sequences. Each case has a 600 s review budget. Only compiled code is
+reused; no case inherits another case's physical state. Nine orchestration,
+sample-grid, injection and comparison tests pass before the physical campaign.
+Physical fault outcomes remain separate from its numerical pass field.

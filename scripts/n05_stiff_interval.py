@@ -178,7 +178,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if m.inverter is not None and not physical.inverter_state.powered and not isolated:
         sign=physical.inverter_state.diode_sign
         if sign:
-            def diode_event(t,change):
+            def diode_event(t,change,sign=sign):
                 y=origin+change;value=sign*y[2*n]
                 if value!=0:return value
                 if t==0:return 1e-14
