@@ -34,8 +34,17 @@ class Tests(unittest.TestCase):
         self.assertLess(r['final'][0],r['initial'][0])
 
     def test_invalid_durations_rejected(self):
-        for a,b in ((0,1),(1,0),(-1,1)):
+        for a,b in ((0,1),(1,0),(-1,1),(float('nan'),1),(1,float('inf'))):
             with self.assertRaises(ValueError):screen.probe(self.parameters(),a,b,1e-7,.01)
+
+    def test_restriction_changes_supply_only(self):
+        from dataclasses import asdict
+        a=asdict(screen.parameters(1e-6));b=asdict(screen.parameters(1e-7))
+        self.assertEqual(a['supply']['caliper']['vent_area'],b['supply']['caliper']['vent_area'])
+        b['supply']['caliper']['supply_area']=1e-6
+        self.assertEqual(a,b)
+        for area in (0.,-1.,1e-5,float('nan')):
+            with self.assertRaises(ValueError):screen.parameters(area)
 
 
 if __name__=='__main__':unittest.main()

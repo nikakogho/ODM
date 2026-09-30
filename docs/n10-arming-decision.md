@@ -5,6 +5,17 @@ temperature test. It must actually release the active brakes. The common
 120 kg supported service prefix is being run to its existing 1.2 s guard;
 no following motion is credited by that deliberately truncated experiment.
 
+The common prefix now completes to that exact guard with unchanged sources
+(`work/n10-wall-service-release-v1`). It takes 223.278 s setup plus 444.436 s
+in the cycle driver, 667.80 s total. Preload passes; maximum recorded global
+energy error is 1.863e-9 J and the current gate passes. At 1.2 s each active
+chamber has only **254.015 kPa gauge** (required 586.054 kPa), clearance is
+negative, and **105.586 Nm** braking capacity remains. The actual release
+guard fails. No movement is authorised or credited. The full-mission `passed`
+field correctly remains false, with the declared prefix-stop exception.
+This single-tolerance prefix is not a time-refinement qualification or full
+cycle; its large readiness failure is consistent with the independent screen.
+
 ## Independent arming study
 
 `work/n10-arming-screen-v2` keeps one complete bank on a continuous clock:
@@ -27,6 +38,13 @@ restriction at each caliper**, leaving its separate exhaust path unchanged.
 This is a changed physical candidate, not a changed temperature threshold or
 an instantaneous pressure reset. Slower release has a usability cost and must
 not be described as meeting the original service timing.
+
+The declared next probe is 3 s charging followed by 10 s release, with caliper
+supply area reduced from 1e-6 to 1e-7 m2 and the exhaust unchanged. The same
+1e-7/1e-8 tolerance pair and .01/.005 s maximum steps are retained. Its runtime
+ceiling is 180 s per case because the simulated release interval is over three
+times longer; no accuracy gate is relaxed. Six focused arming/wrapper tests
+pass in 1.192 s, including the supply-only change and invalid-duration checks.
 
 The first arming harness invocation failed immediately because its closed-bank
 adapter omitted the explicit regulator-fault argument. Its failed receipt and

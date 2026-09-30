@@ -5,6 +5,15 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+Latest N10 arming evidence: restricted air at the existing service timing
+fails the actual two-caliper release guard at 1.2 s (254.015 kPa gauge versus
+586.054 kPa required; 105.586 Nm capacity still applied). The energy/current
+prefix checks pass, not the full mission. A separate paired 3 s charge / 3 s
+release component screen reaches readiness at about 4.43 s but peaks at
+401.461 K chamber gas and fails the conservative thermal screen. Slower
+caliper-inlet filling is the next bounded candidate, not a claimed remedy.
+See [arming decision and uncertainty](n10-arming-decision.md).
+
 N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
 described below, including reduced rather than final distributed missions.
 Historical package masses and passes below belong to their named snapshots.

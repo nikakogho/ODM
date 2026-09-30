@@ -3,8 +3,8 @@
 Continuous stores across a declared charge/release schedule. Not the common
 mechanical mission, not a measured delay or permission to change a fixed goal.
 """
-import argparse,hashlib,time
-from dataclasses import asdict
+import argparse,hashlib,time,math
+from dataclasses import asdict,replace
 from pathlib import Path
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -20,8 +20,14 @@ def ready(p,y):
         pressure_boundary=bool(min(margins)>0.),zero_capacity=base.bank.capacity(p,y)==0.)
 
 
+def parameters(inlet_area):
+    if not math.isfinite(inlet_area) or not 1e-7<=inlet_area<=1e-6:raise ValueError('Declared caliper inlet-area range required')
+    p=base.parameters(next(c for c in base.CASES if c['name']=='medium_throttled'))
+    return replace(p,supply=replace(p.supply,caliper=replace(p.supply.caliper,supply_area=inlet_area)))
+
+
 def probe(p,charge_s,release_s,tol,step,budget_s=90.):
-    if charge_s<=0 or release_s<=0:raise ValueError('Positive declared durations required')
+    if any(not math.isfinite(v) or v<=0 for v in (charge_s,release_s)):raise ValueError('Positive finite declared durations required')
     began=time.perf_counter();gravity=np.zeros(4);initial=base.bank.initial(p,gravity);y=initial.copy()
     closed=base.closed.Closed(p);phases=[];samples=[];failure=None
     for start,end,release,label in ((0.,charge_s,False,'charge'),(charge_s,charge_s+release_s,True,'release')):
@@ -56,23 +62,24 @@ def probe(p,charge_s,release_s,tol,step,budget_s=90.):
         mass_error_kg=base.bank.mass_accounted(p,y)-base.bank.mass_accounted(p,initial),
         peak_sampled_gas_K=np.max([r['gas_temperature_K'] for r in samples],axis=0).tolist(),
         first_sampled_ready_s=ready_rows[0]['t'] if ready_rows else None,
-        ready_through_last_half_second=bool(late and all(r['ready'] for r in late)),
+        ready_through_last_half_second=bool(release_s>=.5 and late and all(r['ready'] for r in late)),
         final_readiness=ready(p,y))
 
 
-def run(output,charge_s,release_s):
+def run(output,charge_s,release_s,inlet_area=1e-6,budget_s=90.):
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
     files=[__file__,base.__file__,base.bank.__file__,base.bank.supply.__file__,base.bank.supply.gas.__file__,base.bank.valves.__file__,base.bank.relief_port.__file__,base.bank.wall_port.__file__,base.closed.__file__,base.symmetry.__file__,base.old_reference.__file__,artifact_json.__file__,'scripts/n10_viscous_restriction.py']
     manifest=lambda:{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
-    sources=manifest();p=base.parameters(next(c for c in base.CASES if c['name']=='medium_throttled'))
+    if budget_s not in (90.,180.):raise ValueError('Declared bounded investigation budget required')
+    sources=manifest();p=parameters(inlet_area)
     protocol=dict(scope=__doc__,charge_s=charge_s,release_s=release_s,parameters=asdict(p),sources=sources,
-        budget_per_case_s=90.,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],energy_gate_J=1e-5,mass_gate_kg=1e-10,
+        budget_per_case_s=budget_s,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],energy_gate_J=1e-5,mass_gate_kg=1e-10,
         sampled_temperature_pair_K=.05,sampled_all_gas_screen_K=373.15,readiness_last_window_s=.5,
         uncertainty='Effective wall properties, chamber dead volume and restrictions are unmeasured hypotheses; caliper gas rating unknown.')
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');rows=[]
     for tol,step in zip(protocol['tolerances'],protocol['maximum_steps_s']):
-        row=probe(p,charge_s,release_s,tol,step);rows.append(row)
+        row=probe(p,charge_s,release_s,tol,step,budget_s);rows.append(row)
         (output/f'{tol:g}.json').write_text(artifact_json.dumps(row),encoding='utf-8')
         print({k:v for k,v in row.items() if k not in ('phases','samples','initial','final')},flush=True)
         if 'error' in row:break
@@ -85,4 +92,5 @@ def run(output,charge_s,release_s):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--charge-s',type=float,required=True);p.add_argument('--release-s',type=float,required=True)
-    a=p.parse_args();run(a.output,a.charge_s,a.release_s)
+    p.add_argument('--inlet-area',type=float,default=1e-6);p.add_argument('--budget-s',type=float,choices=(90.,180.),default=90.)
+    a=p.parse_args();run(a.output,a.charge_s,a.release_s,a.inlet_area,a.budget_s)
