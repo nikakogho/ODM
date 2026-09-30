@@ -31,8 +31,10 @@ checkpoint and a later 44-test service-adapter checkpoint pass with unchanged
 sources. A custom pressure-bound restart bug was found and repaired with
 non-default-value coverage. The normal full bank service run passes: 0.400605 m
 over 5.02 s, including the full isolated hold. Its fresh-process hold replay
-matches the complete final state exactly. The tighter time run is underway;
-the pair is not yet qualified. Free-moving gas/bank mechanics and the complete
+matches the complete final state exactly. The tighter time run and all 25
+temporal comparison checks pass, including every bank state, pressure path,
+event/phase clock and controller memory. The actual-state return pair is now
+underway. Free-moving gas/bank mechanics and the complete
 inventory remain open. See [bank integration](n10-caliper-bank-integration.md).
 
 30 September actuator/air update: the old unregulated supply does **not** meet

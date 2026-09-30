@@ -8,8 +8,8 @@ repair, `work/n10-bank-service-tests-v1` passes 44 selected runtime, command,
 guard, schedule and PI tests (143.274 s). Both receipts have unchanged sources
 within their runs; they are different source snapshots, not a combined suite.
 The standalone 17-test service/runtime/legacy-guard check also passes. The
-first full service campaign now passes; its tighter pair/replay are running
-and are not credited by these tests.
+first full service campaign, its tighter pair and isolated-tail replay now pass;
+they are separate trajectory evidence, not inferred from these tests.
 
 ## First complete supported service result
 
@@ -21,8 +21,13 @@ recorded energy error 4.78e-9 J and maximum interval air-mass imbalance
 2.78e-17 kg. Final payload speed is 0.000953 m/s; final active-disc capacity
 is 251.956 Nm. These are outputs of the assumed supported plant, not ratings.
 
-This is a normal-run result pending temporal comparison. The 1e-8 case is
-running. The fresh-process isolated-tail replay passes in 163.464 s across
+The 1e-8 case also passes in 1124.959 s. The source-bound temporal comparison
+(`work/n10-bank-service-pair-v1`) passes all 25 checks across 503 common samples,
+including all 50 bank channels, actual phase clocks and controller memory.
+Maximum pressure difference is 0.003359 Pa, paid-length difference 1.33e-11 m
+and mechanical event-time difference 3.22e-10 s. This qualifies this supported
+cycle's temporal agreement, not its missing physical assumptions.
+The fresh-process isolated-tail replay passes in 163.464 s across
 70 intervals with an **exact all-state final match** and unchanged sources
 (`work/n10-bank-service-restart-v1`). It is not yet every-phase replay.
 The extended
@@ -32,6 +37,13 @@ deliberate stowed-side-state and pressure corruptions. Limits were declared
 before the tight run; pressure comparison remains 50 Pa and valve fractions
 1e-5, with mass 1e-8 kg, gas/export energy 0.001 J, piston position 1e-6 m
 and piston speed 1e-4 m/s for the full-state bank comparison.
+
+The next bidirectional pair continues the actual normal final checkpoint at
+5.02 s through a -0.4 m return. Both tolerances share that exact parent;
+neither refills the tank, resets temperatures, clears controller history nor
+starts from a new equilibrium. Each retains the predeclared 1800 s budget and
+all original service/pressure/energy gates. These return runs are underway,
+not credited results. The nominal first cycle does not establish repeat duty.
 
 The source-bound four-panel figure in `work/n10-bank-service-figure-v2` was
 rendered and visually inspected. It shows actual saved motion, each caliper's
