@@ -45,10 +45,12 @@ starts from a new equilibrium. Each retains the predeclared 1800 s budget and
 all original service/pressure/energy gates. These return runs are underway,
 not credited results. The nominal first cycle does not establish repeat duty.
 
-The source-bound four-panel figure in `work/n10-bank-service-figure-v2` was
+The source-bound four-panel figure in `work/n10-bank-service-figure-v3` was
 rendered and visually inspected. It shows actual saved motion, each caliper's
-pressure, active-disc capacity and motor current, with explicit fixed-housing
+pressure plus manifold/inlet pressure, active-disc capacity and motor current, with explicit fixed-housing
 and unqualified-hardware labels. It is not a simulated free wearer animation.
+Its comparison claim is bound to the displayed trajectory's hash, and all
+labels/legends were visually checked after the inlet channel was added.
 
 ## Ownership and domain
 

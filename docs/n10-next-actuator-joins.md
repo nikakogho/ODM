@@ -64,6 +64,12 @@ cycles, varied fault onset/initial charge, regulator maximum-flow uncertainty,
 relief stiction/undersizing, blocked exhaust, battery disconnection and depleted
 supply. Test device outcomes independently of numerical convergence. Reuse
 the retained bad cases as regression counterexamples, not normal missions.
+The reusable `n10_relief_port` now matches the previous independent relief
+reference exactly across nine pressure/fault combinations. It owns only an
+opening state and exported mass/enthalpy, not another reservoir or battery.
+Eleven focused port/reference/pressure-event tests pass in
+`work/n10-relief-port-tests-v1`. The common-bank join itself is still pending;
+these algebraic checks do not count as a coupled fault trajectory.
 
 The output disconnect is still a separate physical gap: a catalogue tooth
 clutch cannot substitute for a friction limiter. Retain the separate torque
