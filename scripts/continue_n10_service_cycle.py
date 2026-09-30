@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import time
 import numpy as np
-from scripts import run_n10_sink_service as source
+from scripts import run_n10_sink_service as source,n10_transfer_timing as transfer_timing,run_n10_conditioned_service as conditioned
 
 core=source.core
 
@@ -23,7 +23,7 @@ def progress(before,after,row,join,zero_count):
 
 
 def sources():
-    return {**source.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__)}}
 
 
 def load(checkpoint):
@@ -40,7 +40,7 @@ def load(checkpoint):
     if core.restart.canonical(asdict(state))!=core.restart.canonical(parent['final']):
         raise ValueError('Checkpoint must be the actual parent final state')
     old=source.timing.Schedule(**cp['profile'])
-    if not cp['isolated'] or not state.drive.isolated or abs(state.drive.time-old.end)>1e-10:
+    if not cp['isolated'] or not state.drive.isolated or abs(state.drive.time-cp.get('completion_time_s',old.end))>1e-10:
         raise ValueError('Completed isolated service endpoint required')
     if state.drive.bms_open or not state.drive.inverter_state.powered or not state.drive.pneumatic_control.powered:
         raise ValueError('No automatic recovery of power/BMS faults')
@@ -60,21 +60,36 @@ def reengage(m,env,state,fixed):
     return replace(state,drive=replace(state.drive,isolated=False)),check
 
 
-def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.):
+def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None):
+    began=time.perf_counter()
     if output.exists():raise ValueError('Fresh cycle output required')
     if travel not in (-.4,.4) or tolerance not in (1e-7,1e-8) or not 0<budget_s<=1800:
         raise ValueError('Declared cycle direction and numerical budget required')
-    m,env,prior,cp,input_hash=load(checkpoint);fixed=tuple(cp['fixed'])
-    state,engagement=reengage(m,env,prior,fixed)
+    if checkpoint is not None:
+        if initial_variant is not None:raise ValueError('No physical variant change across a running cycle')
+        m,env,prior,cp,input_hash=load(checkpoint);fixed=tuple(cp['fixed'])
+        state,engagement=reengage(m,env,prior,fixed)
+        loss_fraction=cp.get('controller_loss_fraction',.06)
+    else:
+        if initial_variant is None:
+            m,env,state,fixed,wear=source.fixture('healthy');initial_check=None;loss_fraction=.06
+        else:
+            (m,env,state,fixed,wear),initial_check=conditioned.fixture(initial_variant,source.fixture)
+            if not initial_check['admissible_initial_brake_hold']:raise ValueError('Initial brake hold unavailable; retain initial-screen rejection')
+            loss_fraction=conditioned.VARIANTS[initial_variant]['loss_fraction']
+        prior=state;offset=source.thermal_offset(m,state)
+        cp=dict(condition='healthy',initial_thermal_offset_J=offset,physical_energy_reference_J=core.h.accounted(m,state)+env.potential(state.drive.q)+offset,cycle_index=-1)
+        input_hash=None;engagement=dict(initialization=True,initial_check=initial_check)
     profile=source.timing.Schedule(start_s=state.drive.time,motion_duration_s=1.5,settle_s=.9)
-    output.mkdir(parents=True);manifest=sources();began=time.perf_counter();initial=state
+    transfer=transfer_timing.Transfer(profile)
+    output.mkdir(parents=True);manifest=sources();initial=state
     energy=cp['physical_energy_reference_J'];offset=cp['initial_thermal_offset_J'];length=state.drive.q[6]
     motion=False;unload=False;isolated=False;isolation_length=None
     preload=None;release_check=None;stop_check=None;holding_check=None
-    frames=[];samples=[];intervals=[];joins=[];checkpoints=[];failure=None;terminal=None;last_progress=-1;zero_count=0
-    grid=profile.start_s+np.arange(round((profile.end-profile.start_s)/.01)+1)*.01
-    def command(s):return profile.force(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2,
-        motion_authorized=motion,unload_authorized=unload)
+    frames=[];samples=[];intervals=[];joins=[];checkpoints=[];holding_checks=[];failure=None;terminal=None;last_progress=-1;zero_count=0
+    grid=profile.start_s+np.arange(round((transfer.deadline-profile.start_s)/.01)+1)*.01
+    def command(s):return transfer.command(s,length=length,travel=travel,mass=m.mechanical.hook_mass+m.mechanical.density/2,
+        motion_authorized=motion,loss_fraction=loss_fraction)
     def record(kind,sample=None):
         actual=state if sample is None else sample
         row=dict(kind=kind,energy_error_J=core.h.accounted(m,actual)+env.potential(actual.drive.q)+offset-energy,**core.observe(m,actual,command))
@@ -87,12 +102,13 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.):
             profile=asdict(profile),condition=cp['condition'],travel_m=travel,fixed=fixed,length=length,
             motion_authorized=motion,unload_authorized=unload,isolated=isolated,isolation_length=isolation_length,
             source_manifest=manifest,tolerance=tolerance,initial_thermal_offset_J=offset,physical_energy_reference_J=energy,
-            parent_checkpoint_sha256=input_hash,cycle_index=cp.get('cycle_index',0)+1)
+            parent_checkpoint_sha256=input_hash,cycle_index=cp.get('cycle_index',0)+1,controller_loss_fraction=loss_fraction,
+            initial_variant=initial_variant,transfer=asdict(transfer),completion_time_s=transfer.completion)
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
-    record('reengaged');record('sample',state);save('initial')
+    record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
     boundaries=(profile.release,profile.motion_start,profile.motion_end,profile.motor_stop,profile.unload_start,profile.isolation_request)
     try:
-        while state.drive.time<profile.end-1e-12:
+        while state.drive.time<transfer.completion-1e-12:
             now=state.drive.time
             if time.perf_counter()-began>budget_s:raise RuntimeError('Continuous cycle review budget')
             if now>=profile.release-1e-12 and preload is None:
@@ -104,15 +120,19 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.):
             if now>=profile.motor_stop-1e-12 and stop_check is None:
                 stop_check=dict(position_error_m=state.drive.q[6]-length-(travel if motion else 0.),paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7],sampled_window_passed=source.stop_window.ready(samples,length+(travel if motion else 0.)));save('motor-stop')
                 if not stop_check['sampled_window_passed']:raise RuntimeError('Motor stop unsettled; brake vent inhibited')
-            if now>=profile.unload_start-1e-12 and holding_check is None:
-                holding_check=core.guards.holding_ready(m,env,state,fixed);unload=holding_check['passed'];save('unload-start')
-            if now>=profile.isolation_request-1e-12 and unload and not isolated:
+            if now>=profile.unload_start-1e-12 and not unload and now<=transfer.last_unload+1e-12:
+                holding_check=core.guards.holding_ready(m,env,state,fixed);holding_checks.append(dict(time_s=now,**holding_check))
+                transfer=transfer.authorize(now,holding_check['passed']);unload=transfer.unload_at_s is not None
+                if len(holding_checks)==1:save('unload-start')
+                if unload:save('unload-authorized')
+            if now>=transfer.isolation_request-1e-12 and unload and not isolated:
                 check=core.guards.isolation_ready(m,env,state,fixed)
-                if check['passed']:
+                transfer=transfer.isolate(now,check['passed'])
+                if transfer.isolated_at_s is not None:
                     isolated=True;isolation_length=state.drive.q[6];state=replace(state,drive=replace(state.drive,isolated=True));save('isolation')
             release=profile.release-1e-12<=now<profile.motor_stop-1e-12 and (release_check is None or motion)
             state=replace(state,drive=replace(state.drive,pneumatic_control=replace(state.drive.pneumatic_control,release=release)))
-            end=min(profile.end,now+.01,*[b for b in boundaries if b>now+1e-12])
+            end=min(transfer.completion,now+.01,*[b for b in (*boundaries,transfer.isolation_request) if b>now+1e-12])
             times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
             caps=(0. if isolated else 120.,None)
             state,row=core.stiff.advance(m,env,state,end-now,fixed=fixed,command=command,clutch_capacity=caps[0],brake_capacity=None,
@@ -131,19 +151,22 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.):
     except Exception as error:failure=repr(error)
     save('final' if failure is None and terminal is None else 'failure')
     rows=frames+samples
-    checks=dict(completed=failure is None and terminal is None and abs(state.drive.time-profile.end)<1e-10,
-        complete_samples=core.complete_grid(samples,grid),preload=preload is not None and abs(preload)<5.,release=motion,holding=unload,isolated=isolated,
+    expected_grid=grid[grid<=state.drive.time+1e-12]
+    checks=dict(completed=failure is None and terminal is None and isolated and abs(state.drive.time-transfer.completion)<1e-10,
+        complete_samples=core.complete_grid(samples,expected_grid),preload=preload is not None and abs(preload)<5.,release=motion,holding=unload,isolated=isolated,
         motor_stop=stop_check is not None and stop_check['sampled_window_passed'],position=abs(state.drive.q[6]-length-travel)<.005,
         final_payload_speed=abs(state.drive.v[7])<.01,hold_drift=isolated and abs(state.drive.q[6]-isolation_length)<.001,
+        full_hold_duration=isolated and state.drive.time-transfer.isolated_at_s>=profile.hold_s-1e-10,
         energy=max(abs(r['energy_error_J']) for r in rows)<=1e-5,current=max((r['accepted_midpoint_peak_current_A'] for r in intervals),default=0.)<=100.,sources_unchanged=manifest==sources())
     result=dict(passed=all(checks.values()),checks=checks,failure=failure,terminal=terminal,model=asdict(m),prior=asdict(prior),initial=asdict(initial),final=asdict(state),engagement=engagement,
         profile=asdict(profile),travel_m=travel,tolerance=tolerance,start_s=profile.start_s,end_s=state.drive.time,elapsed_s=time.perf_counter()-began,
-        frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=str(checkpoint),parent_checkpoint_sha256=input_hash,
+        frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=None if checkpoint is None else str(checkpoint),parent_checkpoint_sha256=input_hash,
+        transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
         initial_thermal_offset_J=offset,physical_energy_reference_J=energy,cycle_index=cp.get('cycle_index',0)+1,hardware_safe=False,
-        scope='One additional supported service cycle, absolute clock and all stores preserved. Ideal re-engagement, exact-state control; not full endurance or hardware qualification.')
+        scope='Guarded supported service cycle with actual transfer clocks. Existing checkpoint retains clock/stores; explicit fresh variant is a separate experiment. Ideal clutch, exact-state control; not endurance or hardware qualification.')
     (output/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False),encoding='utf-8');print({k:result[k] for k in ('passed','checks','failure','terminal','start_s','end_s','elapsed_s')},flush=True);return result
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('checkpoint',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--travel',type=float,choices=(-.4,.4),default=-.4);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7)
-    a=p.parse_args();raise SystemExit(0 if run(a.checkpoint,a.output,travel=a.travel,tolerance=a.tolerance)['passed'] else 1)
+    p=argparse.ArgumentParser();p.add_argument('checkpoint',type=Path,nargs='?');p.add_argument('--output',type=Path,required=True);p.add_argument('--travel',type=float,choices=(-.4,.4),default=-.4);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7);p.add_argument('--initial-variant',choices=conditioned.VARIANTS)
+    a=p.parse_args();raise SystemExit(0 if run(a.checkpoint,a.output,travel=a.travel,tolerance=a.tolerance,initial_variant=a.initial_variant)['passed'] else 1)
