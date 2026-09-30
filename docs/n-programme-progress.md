@@ -17,7 +17,23 @@ pass. N04 rejects this initial-gas snapshot until variable-mass ownership is
 joined; old trajectories are not retroactively qualified by a new inventory.
 See [explicit air inventory](n10-explicit-air-inventory.md).
 
-The latest swivel candidate is **55.21448 kg of provisional equipment**, with
+Adding both catalogue tooth-clutch comparators while retaining the old support
+allowances gives a **66.74300 kg incomplete inventory**. The first placement
+collides with both belt guards. The revised static proposal clears those
+equipment envelopes with 113 mm upstream relocation and an unresolved 44 mm
+connecting span per side. Eight selected geometry checks pass. No rotating
+inertia, finite engagement or load path has yet been promoted to the runtime;
+see [combined clutch layout](n10-disconnect-package-layout.md).
+
+Finite tank/manifold wall heat storage is now joined to the existing bank,
+shared energy accounting and strict restart; 20 selected checks pass. The
+full-cycle adiabatic pair still fails gas temperature despite passing numerical
+and release-pressure checks. Further thermal candidates encounter runtime
+ceilings, so the active thermal question is narrowed to closed-inlet charging
+and regulator failure, not falsely credited as a full brake cycle. See
+[finite-wall decision and retained failures](n10-finite-wall-charging.md).
+
+The last dynamically tested swivel snapshot is **55.21448 kg of provisional equipment**, with
 120 kg person, one active line and the other stowed. Its supported equilibrium
 and local conservative stability pass. The 20 ms disturbed yaw pair now passes
 temporal, heat/energy and declared force-output checks. The upright one-line pose requires **805.452 N m external support

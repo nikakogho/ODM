@@ -12,6 +12,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import n10_caliper_bank as bank,artifact_json,run_n10_regulated_supply as old_reference
 from work import n10_symmetric_bank as symmetry
+from work import n10_closed_bank as closed
 
 
 CASES=[dict(name='adiabatic_fast',area=4e-6,G=0.,fraction=1.),
@@ -47,20 +48,26 @@ def jacobian(rhs,t,y,p,indices=None):
     return J
 
 
-def probe(p,tol,maximum_step,budget_s=90.,symmetric=False):
+def probe(p,tol,maximum_step,budget_s=90.,symmetric=False,charging_only=False,closed_equilibrium=False):
+    if closed_equilibrium and (not charging_only or symmetric):raise ValueError('Closed equilibrium is a separate charging-only reduction')
     began=time.perf_counter();gravity=np.zeros(4);y=bank.initial(p,gravity);initial=y.copy();phases=[];samples=[];failure=None;release_min=float('inf')
     def event(t,z):return min(bank.pressure_margins(p,z))
     event.terminal=True;event.direction=-1
-    lift=(lambda z:symmetry.expand(p,z)) if symmetric else (lambda z:z)
-    for start,end,release,fault,label in ((0.,1.,False,'healthy','charge'),(1.,2.5,True,'healthy','release'),(2.5,3.5,False,'healthy','apply'),(3.5,3.6,False,'open','regulator_failure')):
+    stationary=closed.Closed(p) if closed_equilibrium else None
+    lift=stationary.expand if stationary is not None else ((lambda z:symmetry.expand(p,z)) if symmetric else (lambda z:z))
+    reduce=stationary.compress if stationary is not None else ((lambda y:symmetry.compress(p,y)) if symmetric else (lambda y:y))
+    keep=stationary.indices if stationary is not None else (symmetry.indices(p) if symmetric else None)
+    plan=((0.,1.,False,'healthy','charge'),(1.,1.1,False,'open','regulator_failure')) if charging_only else ((0.,1.,False,'healthy','charge'),(1.,2.5,True,'healthy','release'),(2.5,3.5,False,'healthy','apply'),(3.5,3.6,False,'open','regulator_failure'))
+    for start,end,release,fault,label in plan:
         controls=(bank.supply.gas.Control(release=release),)*4
         def rhs(t,z):
             if time.perf_counter()-began>budget_s:raise RuntimeError('Case runtime budget')
+            if stationary is not None:return stationary.evaluate(z,controls,50.,gravity,fault)[0]
             return (symmetry.evaluate if symmetric else bank.evaluate)(p,z,controls,50.,gravity,fault)[0]
         pressure_event=lambda t,z:event(t,lift(z))
         pressure_event.terminal=True;pressure_event.direction=-1
         try:
-            sol=solve_ivp(rhs,(start,end),symmetry.compress(p,y) if symmetric else y,method='Radau',rtol=tol,atol=tol*1e-3,jac=lambda t,z:jacobian(rhs,t,z,p,symmetry.indices(p) if symmetric else None),max_step=maximum_step,events=pressure_event,dense_output=True)
+            sol=solve_ivp(rhs,(start,end),reduce(y),method='Radau',rtol=tol,atol=tol*1e-3,jac=lambda t,z:jacobian(rhs,t,z,p,keep),max_step=maximum_step,events=pressure_event,dense_output=True)
         except Exception as exc:
             return dict(error=repr(exc),completed_phases=phases,samples=samples,elapsed_s=time.perf_counter()-began,failed_phase=label)
         if not sol.success:raise RuntimeError(sol.message)
@@ -95,14 +102,14 @@ def compare(a,b):
     return checks
 
 
-def run(output,symmetric=False,selected=None):
+def run(output,symmetric=False,selected=None,charging_only=False,closed_equilibrium=False):
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
-    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__,old_reference.__file__,symmetry.__file__,'scripts/n10_viscous_restriction.py']
+    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__,old_reference.__file__,symmetry.__file__,closed.__file__,'scripts/n10_viscous_restriction.py']
     sources={str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
     cases=CASES if selected is None else [case for case in CASES if case['name'] in selected]
     if selected is not None and (not selected or len(set(selected))!=len(selected) or {case['name'] for case in cases}!=set(selected)):raise ValueError('Explicit unique known case selection required')
-    protocol=dict(scope=__doc__,cases=cases,symmetric=symmetric,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],case_budget_s=90.,campaign_budget_s=900.,sources=sources,
+    protocol=dict(scope=__doc__,cases=cases,symmetric=symmetric,charging_only=charging_only,closed_equilibrium=closed_equilibrium,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],case_budget_s=90.,campaign_budget_s=900.,sources=sources,
         temperature_limit_K=373.15,minimum_late_release_gauge_Pa=85*6894.757293,energy_gate_J=1e-5,mass_gate_kg=1e-10,peak_sampled_temperature_pair_K=.05,
         thermal_basis='Provisional effective wall fraction 0.1 or 1, nominal dry masses times assumed 400 J/kg/K; G values are explicit hypotheses, not measured convection. Ambient wall cooling zero.')
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');results=[]
@@ -111,7 +118,7 @@ def run(output,symmetric=False,selected=None):
         rows=[];p=parameters(case)
         for tol,step in zip(protocol['tolerances'],protocol['maximum_steps_s']):
             if time.perf_counter()-began>900:raise RuntimeError('Campaign budget')
-            try:row=probe(p,tol,step,symmetric=symmetric)
+            try:row=probe(p,tol,step,symmetric=symmetric,charging_only=charging_only,closed_equilibrium=closed_equilibrium)
             except Exception as exc:row=dict(error=repr(exc))
             (output/f'{case["name"]}-{tol:g}.json').write_text(artifact_json.dumps(dict(parameters=asdict(p),**row)),encoding='utf-8');rows.append(row)
             if 'error' in row:
@@ -120,7 +127,7 @@ def run(output,symmetric=False,selected=None):
         numerical=all(checks.values());thermal=all(max(row.get('peak_sampled_gas_K',[float('inf')]))<=373.15 for row in rows)
         pressure=all(row.get('failure') is None and 'final' in row for row in rows)
         release=all(row.get('minimum_late_release_gauge_Pa') is not None and row['minimum_late_release_gauge_Pa']>=p.minimum_release_gauge_pressure_Pa for row in rows)
-        result=dict(case=case,checks=checks,numerically_valid=numerical,sampled_thermal_screen_pass=thermal,pressure_survived=pressure,release_pressure_screen_pass=release,hardware_qualified=False)
+        result=dict(case=case,checks=checks,numerically_valid=numerical,sampled_thermal_screen_pass=thermal,pressure_survived=pressure,release_exercised=not charging_only,release_pressure_screen_pass=release,hardware_qualified=False)
         results.append(result);print(result,flush=True)
         if aborted:break
     final=dict(results=results,aborted=aborted,completed_case_count=len(results) if not aborted else len(results)-1,elapsed_s=time.perf_counter()-began,sources_unchanged=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==v for p,v in sources.items()),scope=__doc__)
@@ -128,4 +135,4 @@ def run(output,symmetric=False,selected=None):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--symmetric',action='store_true');parser.add_argument('--cases',nargs='+');args=parser.parse_args();run(args.output,args.symmetric,args.cases)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--symmetric',action='store_true');parser.add_argument('--cases',nargs='+');parser.add_argument('--charging-only',action='store_true');parser.add_argument('--closed-equilibrium',action='store_true');args=parser.parse_args();run(args.output,args.symmetric,args.cases,args.charging_only,args.closed_equilibrium)

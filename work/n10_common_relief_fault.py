@@ -74,14 +74,16 @@ def probe(case,tol,output,budget=600.,volume=.00005):
 
 
 def comparison(a,b):
-    checks={}
+    checks={'same_model':dict(passed=a['model']==b['model'])}
     for key,gate in (('q',1e-5),('v',1e-4),('circuit',1e-4),('thermal_energy',.001),('thermal_export',.001),('drive_loss_heat',.001)):
         error=max(abs(np.asarray(a['final']['drive'][key])-np.asarray(b['final']['drive'][key])),default=0.)
         checks[key]=dict(error=float(error),gate=gate,passed=error<=gate)
     x=np.asarray(a['final']['drive']['bank_state']);y=np.asarray(b['final']['drive']['bank_state']);k=a['model']['caliper_bank']['supply']['count'];limits=np.full(len(x),.001)
     limits[[0,2]+[j for i in range(k) for j in (5+8*i,9+8*i)]]=1e-8
     limits[[7+8*i for i in range(k)]]=1e-6;limits[[8+8*i for i in range(k)]]=1e-4
-    if a['model']['caliper_bank']['relief'] is not None:limits[-3:]=[1e-5,1e-8,.001]
+    if a['model']['caliper_bank']['relief'] is not None:
+        valve_end=6+11*k
+        limits[valve_end:valve_end+3]=[1e-5,1e-8,.001]
     checks['bank']=dict(max_normalized_error=float(max(abs(x-y)/limits)),passed=bool(np.all(abs(x-y)<=limits)))
     checks['modes']=dict(passed=a['final']['modes']==b['final']['modes'])
     checks['pressure']=dict(passed=bool(max(abs(np.asarray(a['samples'][-1]['pressure_margins_Pa'])-np.asarray(b['samples'][-1]['pressure_margins_Pa'])))<=1.))

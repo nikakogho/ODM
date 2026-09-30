@@ -1,0 +1,20 @@
+test_appended_wall_states_do_not_reassign_relief_units (scripts.test_n10_common_relief_fault.Tests.test_appended_wall_states_do_not_reassign_relief_units) ... FAIL
+test_changed_gas_mass_rejected (scripts.test_n10_common_relief_fault.Tests.test_changed_gas_mass_rejected) ... ok
+test_changed_mode_rejected (scripts.test_n10_common_relief_fault.Tests.test_changed_mode_rejected) ... ok
+test_changed_pressure_and_thermal_store_rejected (scripts.test_n10_common_relief_fault.Tests.test_changed_pressure_and_thermal_store_rejected) ... ok
+test_relief_export_and_opening_tolerances (scripts.test_n10_common_relief_fault.Tests.test_relief_export_and_opening_tolerances) ... ok
+test_retained_failed_device_has_matching_numerical_endpoints (scripts.test_n10_common_relief_fault.Tests.test_retained_failed_device_has_matching_numerical_endpoints) ... ok
+
+======================================================================
+FAIL: test_appended_wall_states_do_not_reassign_relief_units (scripts.test_n10_common_relief_fault.Tests.test_appended_wall_states_do_not_reassign_relief_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_common_relief_fault.py", line 44, in test_appended_wall_states_do_not_reassign_relief_units
+    self.assertFalse(subject.comparison(a,b)['passed'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.044s
+
+FAILED (failures=1)

@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "case": {
+        "name": "adiabatic_fast",
+        "area": 4e-06,
+        "G": 0.0,
+        "fraction": 1.0
+      },
+      "checks": {
+        "outcome": true,
+        "energy": true,
+        "mass": true,
+        "temperature": true,
+        "clock_0": true,
+        "state_0": true,
+        "clock_1": true,
+        "state_1": true
+      },
+      "numerically_valid": true,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": true,
+      "release_exercised": false,
+      "release_pressure_screen_pass": false,
+      "hardware_qualified": false
+    },
+    {
+      "case": {
+        "name": "weak_fast",
+        "area": 4e-06,
+        "G": 0.05,
+        "fraction": 0.1
+      },
+      "checks": {
+        "outcome": true,
+        "energy": true,
+        "mass": true,
+        "temperature": true,
+        "clock_0": true,
+        "state_0": true,
+        "clock_1": true,
+        "state_1": true
+      },
+      "numerically_valid": true,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": true,
+      "release_exercised": false,
+      "release_pressure_screen_pass": false,
+      "hardware_qualified": false
+    },
+    {
+      "case": {
+        "name": "medium_fast",
+        "area": 4e-06,
+        "G": 0.5,
+        "fraction": 1.0
+      },
+      "checks": {
+        "outcome": true,
+        "energy": true,
+        "mass": true,
+        "temperature": true,
+        "clock_0": true,
+        "state_0": true,
+        "clock_1": true,
+        "state_1": true
+      },
+      "numerically_valid": true,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": true,
+      "release_exercised": false,
+      "release_pressure_screen_pass": false,
+      "hardware_qualified": false
+    },
+    {
+      "case": {
+        "name": "strong_fast",
+        "area": 4e-06,
+        "G": 5.0,
+        "fraction": 1.0
+      },
+      "checks": {
+        "completed": false
+      },
+      "numerically_valid": false,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": false,
+      "release_exercised": false,
+      "release_pressure_screen_pass": false,
+      "hardware_qualified": false
+    }
+  ],
+  "aborted": true,
+  "completed_case_count": 3,
+  "elapsed_s": 307.9507615000475,
+  "sources_unchanged": true,
+  "scope": "Prospective finite-wall/charging-flow screen, not a vessel qualification.\n\nOne bank, constant supported housing and 50 V external bus. No mechanical\npayload, no free-body gas momentum. Fixed initial state, no store resets.\nChanging regulator_area also bounds failed-open area: it represents a\npermanent series restriction, not an optimistic fault-only controller.\n"
+}

@@ -94,3 +94,34 @@ application. It can reject hot charging quickly but cannot credit release
 performance. A surviving thermal candidate still needs the full common
 runtime cycle. This is a smaller falsifiable scenario, not a waiver of the
 failed full-cycle or a claim that cooling has repaired brake dynamics.
+
+## Closed-inlet charging results
+
+The first narrowed full-state reference still times out in the tighter healthy
+charge (`work/n10-wall-closed-charging-v1`). Its exact original driver is
+archived there and matches its protocol SHA-256. The next calculation removes
+only the analytically stationary chamber/piston/valve coordinates. It evaluates
+the same full bank law at every call and checks omitted rates against roundoff;
+it cannot accept release, leakage, changed chamber state or nonzero gravity.
+Two focused tests pass in 0.844 s, including 30 reservoir states checked
+against independent tank/manifold mass and enthalpy equations.
+
+`work/n10-wall-closed-charging-v2` completes three full paired charge/fault
+cases in the original thermal/pressure/numerical gates. Their sampled manifold
+peaks are 394.14 K (adiabatic), 393.27 K (0.05 W/K), and 390.43 K (0.5 W/K).
+All fail the 373.15 K temperature screen despite surviving pressure. Calipers
+remain at ambient and brake release is **not exercised**.
+
+The 5 W/K fast-flow baseline reaches 369.534 K and survives its fault, but
+its tighter repeat times out during the fault phase. That promising result is
+not a paired pass. The campaign stops at 307.951 s with unchanged sources.
+The already declared tenfold-restricted candidates are the next distinct
+design question; no tolerance or acceptance limit is relaxed to qualify the
+failed fast-flow pair.
+
+The common-runtime comparison tools have also been extended for wall stores:
+relief mass/opening indices must remain at their owned location rather than
+being mistaken for the last wall-energy states. Nine selected fault/service
+comparison tests pass in 2.843 s. Their retained initial test failure was an
+opening test accidentally applied to a newly appended wall slot, not a physical
+simulation failure. Changed model parameters cannot be paired as one experiment.

@@ -32,5 +32,16 @@ class Tests(unittest.TestCase):
         b=copy.deepcopy(a);b['final']['drive']['bank_state'][-3]+=2e-5
         self.assertFalse(subject.comparison(a,b)['passed'])
 
+    def test_appended_wall_states_do_not_reassign_relief_units(self):
+        a,_=self.fixture();a['final']['drive']['bank_state'].extend([0.,0.,0.])
+        a['model']['caliper_bank']['walls']={'capacity_J_K':[100.,100.],'gas_conductance_W_K':[1.,1.],'ambient_conductance_W_K':[0.,0.]}
+        b=copy.deepcopy(a);self.assertTrue(subject.comparison(a,b)['passed'])
+        k=a['model']['caliper_bank']['supply']['count'];b['final']['drive']['bank_state'][6+11*k+1]+=1e-7
+        self.assertFalse(subject.comparison(a,b)['passed'])
+        b=copy.deepcopy(a);b['final']['drive']['bank_state'][-3]+=.002
+        self.assertFalse(subject.comparison(a,b)['passed'])
+        b=copy.deepcopy(a);b['model']['caliper_bank']['walls']['capacity_J_K'][0]*=2
+        self.assertFalse(subject.comparison(a,b)['passed'])
+
 
 if __name__=='__main__':unittest.main()
