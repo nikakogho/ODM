@@ -119,3 +119,34 @@ use, not continuous or cyclic braking. The proposed normal motor stop followed
 by stationary holding stays distinct from friction-service braking; allowable
 actuation frequency and actual emergency duty remain unresolved. No supplier
 message, order or physical operation was requested or performed.
+
+## First longer common mission: runtime ceiling, not a retrieval pass
+
+`work/n10-armed-service-normal-v1` retains the complete accepted prefix of the
+3 s charge / 10 s release-wait candidate with the original one-way inlet,
+10 ms intervals and fixed-bank Jacobians. It reaches **11.946420 s** before
+the 1800 s cycle review ceiling (1806.949 s measured including final reporting).
+The scheduled motion authorization is at 13 s, so no commanded retrieval,
+motor stop, transfer or hold is credited. The `passed` field remains false.
+Preload, complete accepted samples, energy, current and unchanged-source
+checks pass. The actual load is not perfectly immobile during arming; small
+pre-motion creep is retained in the trace rather than zeroed.
+
+Sampled gas maxima are 369.790 K manifold and 344.127 K active chambers.
+Both the conservative all-gas upper screen and the separate vessel-gas
+263.15-373.15 K screen pass for this **prefix only**. Seal/assembly ratings,
+the incomplete moving inventory and the ideal clutch remain unresolved.
+
+The next fresh experiment will parameterize the bidirectional supply candidate
+from `n10-inlet-topology-decision.md`. It will retain every existing numerical
+and service gate and add an explicit 10 ms pressure/clearance/open-mode screen
+throughout motion and settling. The initial release guard alone is insufficient
+evidence of maintained catalogue release pressure.
+
+Runtime review: the maximum planned physical duration grows from 5.8 s to
+17.6 s including the unchanged transfer allowance. A duration-scaled ceiling
+is 1800*(17.6/5.8), rounded up to 5500 s. Choose **5400 s** for the next fresh
+case, retain the 120 s per-interval budget, and record setup separately. Old
+and unextended missions retain their 1800 s ceiling. This is a declared
+accounting change, not an accuracy relaxation or a completed-parent waiver.
+The failed prefix will not be silently resumed as a completed service cycle.
