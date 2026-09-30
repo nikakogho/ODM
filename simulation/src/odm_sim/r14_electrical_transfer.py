@@ -66,7 +66,7 @@ def accounted(m,s):
             +.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.electrical[5:12]))
 
 
-def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law=None):
+def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law=None,dump_override=None,permit_overvoltage_trial=False):
     """Stage force/RHS callback with step-frozen switching, reusable by joins.
 
     Caller owns a common-stage integrator and must obey the model timestep
@@ -75,6 +75,8 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law
     g=m.gear;c=g.circuit
     if mesh_law is not None and not callable(mesh_law):raise ValueError('Explicit passive mesh callback required')
     if type(isolated) is not bool or type(bms_open) is not bool:raise ValueError('Boolean electrical switches required')
+    if dump_override is not None and type(dump_override) is not bool:raise ValueError('Explicit dump branch required')
+    if type(permit_overvoltage_trial) is not bool:raise ValueError('Explicit event-trial permission required')
     if not isinstance(electrical,tuple) or len(electrical)!=13:raise ValueError('Complete electrical state required')
     for n,value in enumerate(electrical):finite(value,'electrical port state',nonnegative=5<=n<12)
     if not c.empty_voltage<=electrical[4]<=c.full_voltage or not 0<electrical[3]<c.maximum_bus_voltage:
@@ -87,11 +89,11 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law
             or (electrical[4]>=c.full_voltage and ib<0)
             or (electrical[4]<=c.empty_voltage and ib>0))
     connected=not isolated and not opened
-    dump=electrical[3]>=c.dump_voltage
+    dump=electrical[3]>=c.dump_voltage if dump_override is None else dump_override
 
     def port(e,speed,radius,request):
         i,wm,delta,v,ocv=e[:5]
-        if not 0<v<c.maximum_bus_voltage: raise ValueError('RK stage outside bus voltage domain')
+        if not math.isfinite(v) or v<=0 or (v>=c.maximum_bus_voltage and not permit_overvoltage_trial): raise ValueError('RK stage outside bus voltage domain')
         wo=speed/radius;rate=wm/g.ratio-wo
         torque=g.mesh_stiffness*delta+g.mesh_damping*rate
         mesh_heat=g.mesh_damping*rate*rate

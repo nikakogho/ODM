@@ -15,6 +15,7 @@ from scripts import n10_mesh as mesh_law
 from scripts import n10_thermal as thermal_law
 from scripts import n10_pneumatic as pneumatic_law
 from scripts import n10_valves as valve_law
+from scripts import n10_dump as dump_law
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,7 @@ class Model:
     thermal: thermal_law.Parameters | None = None
     pneumatic: pneumatic_law.Brake | None = None
     valves: valve_law.Parameters | None = None
+    dump: dump_law.Parameters | None = None
 
     def __post_init__(self):
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
@@ -34,6 +36,7 @@ class Model:
         if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
         if self.pneumatic is not None and not isinstance(self.pneumatic,pneumatic_law.Brake):raise ValueError('Explicit pneumatic brake required')
         if self.valves is not None and (not isinstance(self.valves,valve_law.Parameters) or self.pneumatic is None):raise ValueError('Valve model requires its pneumatic plant')
+        if self.dump is not None and (not isinstance(self.dump,dump_law.Parameters) or self.dump.off_voltage_V>=self.electrical.gear.circuit.dump_voltage):raise ValueError('Explicit ordered dump hysteresis required')
         if self.drive_loss is not None and (self.drive_loss.traverse_coulomb_Nm or self.drive_loss.traverse_viscous_Nm_s) and not self.mechanical.traverse_rotor_inertia:raise ValueError('Traverse losses require an owned phased rotor')
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
@@ -59,6 +62,7 @@ class State:
     pneumatic_state: tuple = ()
     pneumatic_control: pneumatic_law.Control | None = None
     valve_state: tuple = ()
+    dump_state: dump_law.State | None = None
 
 
 class CapacityTransition(ValueError):
@@ -81,6 +85,9 @@ def initial(m,*,mode='free',**kwargs):
         from dataclasses import replace
         result=replace(result,pneumatic_state=tuple(map(float,pneumatic_law.initial(pneumatic_plant(m,q),m.pneumatic.initial_charge_Pa))),pneumatic_control=pneumatic_law.Control())
     if m.valves is not None:result=replace(result,valve_state=(0.,1.,0.))
+    if m.dump is not None:
+        from dataclasses import replace
+        result=replace(result,dump_state=dump_law.State())
     validate(m,result);return result
 
 
@@ -107,9 +114,11 @@ def validate(m,s):
     if m.valves is None:
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
     else:valve_law.validate(s.valve_state)
+    if (m.dump is None and s.dump_state is not None) or (m.dump is not None and not isinstance(s.dump_state,dump_law.State)):raise ValueError('Owned dump switch memory required')
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
-    if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
+    bus_valid=0<s.circuit[1]<c.maximum_bus_voltage or (m.dump is not None and s.circuit[1]==c.maximum_bus_voltage)
+    if not bus_valid or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
 
 
 def accounted(m,s):
@@ -211,7 +220,9 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     if friction is not None and state_friction is not None:raise ValueError('One friction owner required')
     old=tuple(map(float,legacy(m,s)))
     law=None if m.mesh_contact is None else lambda delta,rate:mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,rate)
-    port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open,mesh_law=law)
+    dump_state=None if m.dump is None else dump_law.select(m.dump,s.dump_state,s.circuit[1],m.electrical.gear.circuit.dump_voltage)
+    port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open,mesh_law=law,
+        dump_override=None if dump_state is None else dump_state.active,permit_overvoltage_trial=m.dump is not None and _event_probe)
     locked=None
     if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
@@ -294,10 +305,14 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
         heats=final[2*n+10:heat_end]
         result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:])))
+        if dump_state is not None:
+            from dataclasses import replace
+            result=replace(result,dump_state=dump_state)
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
     rhs.bms_open=opened
+    rhs.dump_state=dump_state
     rhs.electrical_rates=electrical_rates
     rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,len(y))]
     rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())

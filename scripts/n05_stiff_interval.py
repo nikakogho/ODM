@@ -71,7 +71,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
-    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.pneumatic is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.pneumatic is not None or m.dump is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if m.dump is not None and state.drive.circuit[1]>=m.electrical.gear.circuit.maximum_bus_voltage:raise ValueError('Cannot advance a retained bus-overvoltage boundary')
     if (m.thermal is not None or m.pneumatic is not None) and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for N10 capacity changes')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
@@ -184,11 +185,17 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
                 # Exact zero current at a bound is not an outward crossing.
                 return 1e-14 if value==0 else value
             event.terminal=True;event.direction=-1;events.append(event);names.append(name)
-    initial_dump=start.circuit[1]>=circuit.dump_voltage
-    def dump_event(t,change):
-        value=(origin+change)[2*n+1]-circuit.dump_voltage
-        return value if initial_dump else -value
-    dump_event.terminal=True;dump_event.direction=-1;events.append(dump_event);names.append('dump_switch')
+    initial_dump=start.circuit[1]>=circuit.dump_voltage if m.dump is None else physical.dump_state.active
+    if m.dump is None or physical.dump_state.fault=='none':
+        dump_boundary=m.dump.off_voltage_V if m.dump is not None and initial_dump else circuit.dump_voltage
+        def dump_event(t,change):
+            value=(origin+change)[2*n+1]-dump_boundary
+            return value if initial_dump else -value
+        dump_event.terminal=True;dump_event.direction=-1;events.append(dump_event)
+        names.append('dump_switch' if m.dump is None else 'dump_off' if initial_dump else 'dump_on')
+    if m.dump is not None:
+        def bus_limit(t,change):return circuit.maximum_bus_voltage-(origin+change)[2*n+1]
+        bus_limit.terminal=True;bus_limit.direction=-1;events.append(bus_limit);names.append('bus_overvoltage')
     absolute_tolerance=tolerance*.01
     if error_scale=='held-guide-v1':
         from scripts.n09_error_scales import held_guide
@@ -213,6 +220,11 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if abs(old_ocv-boundary)>64*np.finfo(float).eps*max(1.,boundary):raise RuntimeError('Battery root not localized to floating-point boundary')
         boundary_correction=.5*circuit.chemical_capacity*(boundary-old_ocv)*(boundary+old_ocv)
         final[2*n+2]=boundary
+    if event=='bus_overvoltage':
+        boundary=circuit.maximum_bus_voltage;old_bus=float(final[2*n+1])
+        if abs(old_bus-boundary)>64*np.finfo(float).eps*boundary:raise RuntimeError('Bus root not localized to floating-point boundary')
+        boundary_correction=.5*circuit.bus_capacity*(boundary-old_bus)*(boundary+old_bus)
+        final[2*n+1]=boundary
     heat_indices=physical.ledger_indices
     positive_indices=physical.ledger_positive_indices
     ledger=np.zeros(len(heat_indices));quadrature_info={};phase='heat_quadrature'
@@ -234,6 +246,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if event in ('bms_full','bms_empty','bms_charge','bms_discharge'):
         # A topology transition only: retain current, bus, gas and mechanics.
         end=replace(end,drive=replace(end.drive,bms_open=True))
+    if event in ('dump_on','dump_off'):
+        end=replace(end,drive=replace(end.drive,dump_state=replace(end.drive.dump_state,active=event=='dump_on')))
     thermal_error=float(np.max(abs(a.d.thermal_balance(m,end.drive)-a.d.thermal_balance(m,start)),initial=0.))
     if thermal_error>heat_error_limit:raise HeatConsistencyError(thermal_error,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     pneumatic_mass_error=0.

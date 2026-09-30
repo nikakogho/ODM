@@ -70,6 +70,12 @@ disconnection. Fifty-one selected checks pass, including independent RC timing,
 actual rotor regeneration after trips and legacy electrical regressions. Bus
 voltage can still rise after BMS opening. [Dump switching/faults](n10-dump-switching-contract.md)
 are next; these are still reduced integration checkpoints, not completion of N10.
+N10D.2f.1 now owns hysteretic dump switching and physical open/shorted-switch
+fault paths. Forty-nine selected checks pass, including independent RC decay,
+rotor-driven on/off events, retained overvoltage terminal states and restart.
+The 80 V test stop is a reference model-domain limit, not a bought-controller
+rating. Diode behavior after inverter-control power loss, dump thermal trips,
+wear and service-duty integration remain open.
 
 ## N01 — mission and acceptance contract
 

@@ -32,6 +32,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_thermal.py')
     paths.append(ROOT/'scripts/n10_pneumatic.py')
     paths.append(ROOT/'scripts/n10_valves.py')
+    paths.append(ROOT/'scripts/n10_dump.py')
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
@@ -46,7 +47,7 @@ def restore(template,data):
     if isinstance(template,d.Model):
         expected={f.name for f in fields(template)}
         if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact drive model fields required')
-        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters(),'thermal':d.thermal_law.Parameters(),'pneumatic':d.pneumatic_law.Brake(),'valves':d.valve_law.Parameters()}
+        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters(),'thermal':d.thermal_law.Parameters(),'pneumatic':d.pneumatic_law.Brake(),'valves':d.valve_law.Parameters(),'dump':d.dump_law.Parameters()}
         return d.Model(**{k:(None if data[k] is None else restore(optional[k],data[k])) if k in optional else restore(getattr(template,k),data[k]) for k in expected})
     if isinstance(template,w.Model):
         expected={f.name for f in fields(template)}
@@ -78,8 +79,9 @@ def commands(rows,model=None):
     previous=-1.
     pneumatic=model is not None and model.pneumatic is not None
     for row in rows:
-        required={'time','request','clutch_capacity','brake_capacity','isolated'}|({'pneumatic_control'} if pneumatic else set())
+        required={'time','request','clutch_capacity','brake_capacity','isolated'}|({'pneumatic_control'} if pneumatic else set())|({'dump_fault'} if model is not None and model.dump is not None else set())
         if not isinstance(row,dict) or set(row)!=required:raise ValueError('Exact command fields required')
+        if 'dump_fault' in row and row['dump_fault'] not in ('none','open','short'):raise ValueError('Explicit dump fault schedule required')
         if pneumatic:
             if row['brake_capacity'] is not None:raise ValueError('Pneumatic schedule cannot prescribe phantom brake torque')
             restore(d.pneumatic_law.Control(),row['pneumatic_control'])
