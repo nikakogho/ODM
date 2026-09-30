@@ -57,3 +57,22 @@ launch and changes the previously tested topology.
 
 No runtime/model source was changed by this screen; the current frozen service
 campaigns remain attributable to their own model. N09, N10 and N18 remain open.
+
+## Additional speed-rated tooth comparator
+
+The one-page [Ogura MZ datasheet](https://ogura-clutch.com/files/pdf/MZ1.pdf)
+was downloaded and visually inspected, including its units and drawing.
+MZ16D lists 118 ft lbf static torque (approximately 160 Nm), 3,500 rpm allowable
+rotation but only 26 rpm maximum engagement speed, 8.8 lb mass (about 3.99 kg),
+15.3 kg cm2 armature inertia (0.00153 kg m2), 35 W coil power and 100 ms
+pickup/release. These timing values do not establish loaded response bounds.
+
+Its separate input is `simulation/configs/n10-ogura-disconnect-comparator.json`.
+It survives the 120 Nm / 13 m/s screen at 40 mm radius but not the old interface
+mass/inertia allocation. This is a more relevant candidate for further
+geometry/launch-work evaluation; it has not been inserted into the simulation.
+The new screening receipt is `work/n10-ogura-disconnect-screen-v2`. The first
+conversion test caught a sub-micro-Nm transcription error; v1 and that failing
+test receipt remain retained. Explicit unit conversions now pass in the eight
+test v3 receipt. More digits in converted values do not imply that much
+catalogue or measurement precision.

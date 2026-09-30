@@ -1,0 +1,29 @@
+test_current_extinction_with_connected_and_disconnected_battery (scripts.test_n10_diode_battery_scope.DiodeBatteryScope.test_current_extinction_with_connected_and_disconnected_battery) ... 
+  test_current_extinction_with_connected_and_disconnected_battery (scripts.test_n10_diode_battery_scope.DiodeBatteryScope.test_current_extinction_with_connected_and_disconnected_battery) (bms_open=False, sign=-1) ... ERROR
+
+======================================================================
+ERROR: test_current_extinction_with_connected_and_disconnected_battery (scripts.test_n10_diode_battery_scope.DiodeBatteryScope.test_current_extinction_with_connected_and_disconnected_battery) (bms_open=False, sign=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_diode_battery_scope.py", line 15, in test_current_extinction_with_connected_and_disconnected_battery
+    end,row=stiff.advance(m,env,h.State(s),.0005,fixed=fixed,
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        clutch_capacity=0.,brake_capacity=0.,isolated=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tolerance=1e-8,maximum_step=1e-5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 56, in advance
+    end,row=_advance(m,env,state,duration,**{**kwargs,'tolerance':tolerance},heat_error_limit=limit,wall_budget=remaining,_budget=budget)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 299, in _advance
+    final[heat_indices]=origin[heat_indices]+ledger;end=replace(state,drive=finish(final,elapsed),modes=selected)
+                                                                            ~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\experiments\variational_electrical.py", line 336, in finish
+    if sign and sign*result.circuit[0]<0:raise ValueError('Diode current reversal requires a localized event')
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Diode current reversal requires a localized event
+
+----------------------------------------------------------------------
+Ran 1 test in 1.941s
+
+FAILED (errors=1)

@@ -55,5 +55,16 @@ class DisconnectScreen(unittest.TestCase):
             self.assertEqual(json.loads((out/'summary.json').read_bytes()),report)
             with self.assertRaises(ValueError):screen.run(CONFIG,out)
 
+    def test_ogura_units_and_separate_allocation_limits(self):
+        data=json.loads(Path('simulation/configs/n10-ogura-disconnect-comparator.json').read_bytes())
+        p=data['candidates'][0];u=data['original_units'];c=data['conversion']
+        self.assertAlmostEqual(p['torque_Nm'],u['static_torque_ft_lbf']*c['ft_lbf_to_Nm'])
+        self.assertAlmostEqual(p['mass_kg'],u['weight_lb']*c['lb_to_kg'])
+        self.assertAlmostEqual(p['armature_J_kg_m2'],u['armature_J_kg_cm2']*c['kg_cm2_to_kg_m2'])
+        row=screen.assess(p,radius_m=.04,speed_m_s=13.)
+        self.assertTrue(row['checks']['speed']);self.assertTrue(row['checks']['torque'])
+        self.assertFalse(row['checks']['allocated_interface_mass'])
+        self.assertFalse(row['checks']['allocated_output_inertia'])
+
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,22 @@
+test_direct_energy_and_speed (scripts.test_n10_disconnect_screen.DisconnectScreen.test_direct_energy_and_speed) ... ok
+test_invalid_inputs (scripts.test_n10_disconnect_screen.DisconnectScreen.test_invalid_inputs) ... ok
+test_no_false_proof_from_good_ratings (scripts.test_n10_disconnect_screen.DisconnectScreen.test_no_false_proof_from_good_ratings) ... ok
+test_ogura_units_and_separate_allocation_limits (scripts.test_n10_disconnect_screen.DisconnectScreen.test_ogura_units_and_separate_allocation_limits) ... FAIL
+test_quadratic_energy_radius_scaling (scripts.test_n10_disconnect_screen.DisconnectScreen.test_quadratic_energy_radius_scaling) ... ok
+test_serialized_campaign (scripts.test_n10_disconnect_screen.DisconnectScreen.test_serialized_campaign) ... ok
+test_small_friction_torque_conflict (scripts.test_n10_disconnect_screen.DisconnectScreen.test_small_friction_torque_conflict) ... ok
+test_tooth_speed_conflict (scripts.test_n10_disconnect_screen.DisconnectScreen.test_tooth_speed_conflict) ... ok
+
+======================================================================
+FAIL: test_ogura_units_and_separate_allocation_limits (scripts.test_n10_disconnect_screen.DisconnectScreen.test_ogura_units_and_separate_allocation_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_disconnect_screen.py", line 61, in test_ogura_units_and_separate_allocation_limits
+    self.assertAlmostEqual(p['torque_Nm'],u['static_torque_ft_lbf']*c['ft_lbf_to_Nm'])
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 159.9865188025052 != 159.98651790310518 within 7 places (8.994000211259845e-07 difference)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+FAILED (failures=1)

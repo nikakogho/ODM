@@ -1,0 +1,142 @@
+{
+  "rows": [
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.04,
+      "speed_m_s": 13.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 3103.521390291959,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 80.803125,
+      "incremental_energy_vs_old_interface_J": 41.193749999999994,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 14.660765716752367,
+      "checks": {
+        "torque": true,
+        "speed": true,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    },
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.04,
+      "speed_m_s": 15.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 3580.986219567645,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 107.57812499999999,
+      "incremental_energy_vs_old_interface_J": 54.84374999999999,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 14.660765716752367,
+      "checks": {
+        "torque": true,
+        "speed": false,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    },
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.05695392875,
+      "speed_m_s": 13.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 2179.6715053073203,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 39.85664739810576,
+      "incremental_energy_vs_old_interface_J": 20.319075144132345,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 20.874705151308923,
+      "checks": {
+        "torque": true,
+        "speed": true,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    },
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.05695392875,
+      "speed_m_s": 15.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 2515.005583046908,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 53.06358381404612,
+      "incremental_energy_vs_old_interface_J": 27.052023120886254,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 20.874705151308923,
+      "checks": {
+        "torque": true,
+        "speed": true,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    },
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.075,
+      "speed_m_s": 13.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 1655.2114081557115,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 22.984,
+      "incremental_energy_vs_old_interface_J": 11.717333333333332,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 27.488935718910685,
+      "checks": {
+        "torque": true,
+        "speed": true,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    },
+    {
+      "name": "Ogura MZ16D",
+      "radius_m": 0.075,
+      "speed_m_s": 15.0,
+      "required_torque_Nm": 120.0,
+      "rpm": 1909.8593171027442,
+      "optimistic_retained_J_kg_m2": 0.00153,
+      "rotating_half_energy_J": 30.599999999999998,
+      "incremental_energy_vs_old_interface_J": 15.599999999999998,
+      "minimum_extra_two_drive_mass_kg": 6.483225712,
+      "maximum_line_speed_m_s": 27.488935718910685,
+      "checks": {
+        "torque": true,
+        "speed": true,
+        "allocated_interface_mass": false,
+        "allocated_output_inertia": false
+      },
+      "drop_in_compatible": false,
+      "full_design_feasibility_established": false
+    }
+  ],
+  "cases": 6,
+  "drop_in_candidates": 0,
+  "source_manifest": {
+    "simulation\\configs\\n10-ogura-disconnect-comparator.json": "5e8569719f5818e0dd317fda6cc8fa4b16d4d331dbc561d22338c347493a957e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_disconnect_screen.py": "a975457069522c7aa3ad2f264489a6179a90cf36a2395fdbe7fb0dc0cf83dc80"
+  },
+  "scope": "Necessary pointwise screens only. Incremental rotor energy is not total launch work; mass is a lower bound excluding replacement supports. No runtime parameters changed.",
+  "baseline": {
+    "interface_mass_kg": 0.75,
+    "output_interface_J_kg_m2": 0.00075,
+    "torque_Nm": 120.0
+  },
+  "limitations": [
+    "Static tooth torque is not a friction slip/synchronization rating.",
+    "Maximum engagement speed 26 rpm is distinct from 3500 rpm allowable rotation.",
+    "Mass excludes any new supporting package; smaller-half retained inertia is optimistic until topology is detailed.",
+    "No evidence of price, compatible mount, residual drag, coil transients or loaded switching performance."
+  ]
+}

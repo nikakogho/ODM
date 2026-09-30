@@ -1,0 +1,19 @@
+{
+  "source_sha256": "2199596363c60cb1d9e273e91e3bf589ff532012d04918e007adcb34942e4919",
+  "violations": [
+    {
+      "elapsed": 0.0038921588146640664,
+      "check": true,
+      "current_A": 118.21294328997357,
+      "bus_V": 40.99742409282269,
+      "inverter": {
+        "powered": false,
+        "diode_sign": -1
+      }
+    }
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\diagnose_n10_diode_root.py\", line 33, in run\n    _,result=service.stiff.advance(m,env,state,.01,fixed=tuple(saved['fixed']),command=command,clutch_capacity=120.,brake_capacity=None,isolated=False,tolerance=1e-7,maximum_step=.001)\n             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n05_stiff_interval.py\", line 56, in advance\n    end,row=_advance(m,env,state,duration,**{**kwargs,'tolerance':tolerance},heat_error_limit=limit,wall_budget=remaining,_budget=budget)\n            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n05_stiff_interval.py\", line 299, in _advance\n    final[heat_indices]=origin[heat_indices]+ledger;end=replace(state,drive=finish(final,elapsed),modes=selected)\n                                                                            ~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\diagnose_n10_diode_root.py\", line 24, in observed\n    try:return finish(final,elapsed,check=check)\n               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\nikak\\source\\repos\\ODM\\experiments\\variational_electrical.py\", line 336, in finish\n    if sign and sign*result.circuit[0]<0:raise ValueError('Diode current reversal requires a localized event')\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Diode current reversal requires a localized event\n",
+  "result": null,
+  "elapsed_s": 9.111397800035775,
+  "scope": "Same retained failure state, reference mechanics backend, endpoint validation instrumentation only"
+}

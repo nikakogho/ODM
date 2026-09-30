@@ -249,3 +249,13 @@ comparison: no commanded movement is authorized, then brake holding and drive
 isolation occur. Its nominal mission flag remains false. Those artifacts are
 under `work/n10-fault-service-campaign-v1/no_release*`; slow-release and blocked
 exhaust are still running, so the overall fault campaign is not sealed yet.
+
+The tighter retrieval has subsequently completed in 585.150 s. Its paired
+comparison passes all declared outputs and event gates: maximum paid-length
+disagreement 2.006e-11 m, current disagreement 2.477e-6 A and event-time
+disagreement 6.0e-10 s. Both runs retain five brake switching events, including
+brief re-slip during transfer. This does not establish a rated service-braking
+duty for a holding caliper. Normal descent also completes in 297.126 s with
+101.774293 mm payout, 42.308080 A peak and 5.938e-9 J maximum energy discrepancy;
+its refined comparison remains pending. Slow-release inhibition now also
+passes its full paired fault-response comparison.
