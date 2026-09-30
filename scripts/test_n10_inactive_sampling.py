@@ -4,6 +4,13 @@ from scripts import n10_inactive_sampling as s,n10_pi_control as pi,n10_absolute
 
 
 class Tests(unittest.TestCase):
+    def test_unqualified_batch_is_rejected_before_physical_setup(self):
+        from pathlib import Path
+        import tempfile
+        from scripts import continue_n10_service_cycle as cycle
+        with tempfile.TemporaryDirectory() as tmp,self.assertRaisesRegex(ValueError,'not qualified'):
+            cycle.run(None,Path(tmp)/'unused',caliper_bank=True,controller='integral',inactive_batch_s=.05)
+
     def test_batched_memory_equals_every_tick_and_keeps_history(self):
         p=pi.Parameters();profile=timing.Schedule(start_s=4.);initial=pi.Memory(4.)
         history=[dict(time_s=4.+i*.01,paid_length_m=1.+i*1e-5) for i in range(6)]

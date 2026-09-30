@@ -57,6 +57,8 @@ def run(output,case,tolerance,initial_only=False,release_probe=False,*,inlet_are
             wall.append(r['bank']['wall_temperature_K'])
         import numpy as np
         result.update(thermal_candidate=case,wall_service_scope=__doc__,maximum_sampled_gas_K=np.max(gas,axis=0).tolist(),maximum_sampled_wall_K=np.max(wall,axis=0).tolist(),sampled_all_gas_below_373_15_K=bool(np.max(gas)<=373.15),hardware_qualified=False,setup_s=setup_s,total_wrapper_elapsed_s=time.perf_counter()-began,release_probe=release_probe,release_probe_guard=guard)
+        result.update(minimum_sampled_gas_K=np.min(gas,axis=0).tolist(),minimum_sampled_wall_K=np.min(wall,axis=0).tolist(),
+            sampled_vessel_gas_within_263_15_to_373_15_K=bool(np.min(np.asarray(gas)[:,:2])>=263.15 and np.max(np.asarray(gas)[:,:2])<=373.15))
         (output/'summary.json').write_text(artifact_json.dumps(result),encoding='utf-8');return result
     finally:
         act.bank_fixture=old_fixture;cycle.sources=old_sources;cycle.core.guards.release_ready=original_release
@@ -66,5 +68,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--case',choices=('medium_throttled','strong_throttled'),required=True);parser.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7)
     group=parser.add_mutually_exclusive_group();group.add_argument('--initial-only',action='store_true');group.add_argument('--release-probe',action='store_true')
     parser.add_argument('--inlet-area',type=float,default=1e-6);parser.add_argument('--initial-charge-s',type=float,default=.2);parser.add_argument('--release-wait-s',type=float,default=1.)
-    parser.add_argument('--mechanical-jacobian',choices=('finite','fixed-bank'),default='finite');parser.add_argument('--inactive-batch-s',type=float,choices=(.01,.05),default=.01)
+    parser.add_argument('--mechanical-jacobian',choices=('finite','fixed-bank'),default='finite');parser.add_argument('--inactive-batch-s',type=float,choices=(.01,),default=.01)
     a=parser.parse_args();r=run(a.output,a.case,a.tolerance,a.initial_only,a.release_probe,inlet_area=a.inlet_area,initial_charge_s=a.initial_charge_s,release_wait_s=a.release_wait_s,mechanical_jacobian=a.mechanical_jacobian,inactive_batch_s=a.inactive_batch_s);print({k:r[k] for k in ('case','passed','sampled_all_gas_below_373_15_K','maximum_sampled_gas_K','release_probe_guard') if k in r},flush=True)

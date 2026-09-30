@@ -70,6 +70,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
     if controller not in ('loss-inverse','integral'):raise ValueError('Explicit controller candidate required')
     if type(caliper_bank) is not bool or (caliper_bank and (checkpoint is not None or initial_variant is not None or controller!='integral')):raise ValueError('Bank is a fresh integral-control configuration, never a changed running parent')
     if mechanical_jacobian not in ('finite','fixed-bank') or inactive_batch_s not in (.01,.05):raise ValueError('Declared service numerical option required')
+    if inactive_batch_s!=.01:raise ValueError('50 ms inactive batching is not qualified; retain 10 ms service intervals')
     if (mechanical_jacobian!='finite' or inactive_batch_s!=.01 or initial_charge_s!=.2 or release_wait_s is not None) and not caliper_bank:raise ValueError('New arming/numerical options require the fresh bank reference')
     # Validate user timing before the expensive physical initialization.
     absolute.Schedule(charge_before_release_s=initial_charge_s,release_wait_s=.2 if release_wait_s is None else release_wait_s)
