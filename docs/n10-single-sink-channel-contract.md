@@ -33,3 +33,9 @@ The first full normal run completes all 4 s and all declared single-run gates,
 This is an actual switched 4-ohm result, not the previous 2-ohm result scaled
 algebraically. Refinement remains running; no paired or hardware-redundancy
 claim is made at this checkpoint.
+
+The refined run now completes in 1,150.857 s and its paired comparison passes.
+All 401 common samples and events satisfy the original sink-service limits.
+This supports the surviving-branch **equivalent-circuit** sizing in this short
+120 kg supported mission. It still does not supply independent switch states,
+common-cause protection, catalogue thermal duty, heatsink fit or long descent.

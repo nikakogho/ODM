@@ -49,3 +49,12 @@ provide that damping. A successful reference would require an explicit
 zero-voltage actuation mode in the actual common electrical port, an open
 mechanical clutch, retained holding brake, current/energy checks and finite
 hardware-interface feasibility. It is not permission to short real hardware.
+
+The passive zero-terminal-voltage reference also fails the two-second readiness
+window at both tolerances, despite correct energy accounting (errors below
+6.9e-15 J) and zero supplied work. The motor stops, but the disconnected output
+gear still traverses backlash at about 0.0038 rad/s. Thus a motor-only passive
+brake is not yet a demonstrated short synchronization sequence. No actuation
+mode is inserted into the common runtime from this failed candidate. Four
+reference tests pass; the complete comparison/search takes 27.538 s. See
+`work/n10-rotor-passive-reference-v1`.

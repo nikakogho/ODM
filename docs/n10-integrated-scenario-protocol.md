@@ -369,3 +369,19 @@ each able to absorb the declared supported descent, can tolerate one unavailable
 branch. This is distinct from claiming that a slower mechanical brake can
 always save a very small DC bus capacitor. A whole-bank outage and common-mode
 control/thermal failures remain separate counterexamples.
+
+### Controller mismatch failures retained
+
+On the absolute-epoch generator, zero loss compensation fails the declared
+motor-stop window at 2.8 s (298.924 s wall); the doubled estimate also fails at
+2.8 s (605.535 s wall). Both retain motor support and inhibit brake venting;
+neither is a completed nominal mission or a brake-only stop. The doubled
+estimate has 16.956 mm shortfall and 0.08424 / 0.06448 m/s paid/payload speed
+at rejection. Records: `work/n10-uncompensated-adaptive-v1` and
+`work/n10-double-loss-adaptive-v1`.
+
+These expose dependence on exact loss inversion, not a fault repaired by
+extending brake timing. The next control candidate should remove that dependence
+with bounded integral error correction and explicit controller memory/anti-windup,
+then be checked against a cheap reduced control reference before another costly
+full plant trial. The original position/speed/energy gates stay unchanged.

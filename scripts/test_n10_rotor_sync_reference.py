@@ -28,5 +28,12 @@ class Tests(unittest.TestCase):
         m=self.model();m['mechanical']['gear_axial_inertia']*=2
         with self.assertRaises(ValueError):a.system(m,np.zeros(5))
 
+    def test_passive_terminal_short_has_no_supplied_work_or_energy_injection(self):
+        m=self.model();origin=np.array([0.,0.,.01,-.02,.03]);times=np.linspace(0.,.1,21)
+        history,r=a.integrate(m,origin,times,controller='short');self.assertTrue(r['passed'])
+        self.assertEqual(r['maximum_terminal_voltage_V'],0.);self.assertTrue(np.all(history[:,6]==0.))
+        _,energy,_=a.system(m,origin,'short');self.assertLess(energy(history[-1]),energy(history[0]))
+        with self.assertRaisesRegex(RuntimeError,'review budget'):a.integrate(m,origin,times,deadline=0.)
+
 
 if __name__=='__main__':unittest.main()
