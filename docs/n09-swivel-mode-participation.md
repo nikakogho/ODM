@@ -120,3 +120,10 @@ The next run partitions the same 20 ms into four 5 ms accepted intervals,
 preserving the full physical state, global energy origin and 1 ms observations.
 Each interval retains the 120 s review limit; total stays 420 s. This targets
 the audit-work budget, not a change in physical forces or output tolerances.
+
+V3 accepts all four normal-tolerance intervals but its postprocessing incorrectly
+feeds native tuples to a strict JSON restorer, so no complete case receipt is
+credited. V4 normalizes that internal data before restoration and additionally
+writes every accepted interval prefix before doing reporting calculations.
+That prevents an analysis-tool failure from losing expensive accepted physical
+work. The strict external restart schema itself is unchanged.

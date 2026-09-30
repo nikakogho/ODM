@@ -35,11 +35,16 @@ An attempted third cycle is inhibited by residual output-gear motion; both
 passive waiting and zero-terminal-voltage motor damping fail the declared
 two-second readiness window. A coast reference agrees with the full plant,
 so these are not repaired by resetting rotor speed. Zero/double gearbox-loss
-estimates both fail motor-stop tracking. A moderate sampled integral candidate
-passes a collapsed screening study and is entering full-plant testing; it is
-not qualified yet. The first trial hit cold compilation at t=0, not a physical
-control failure. N09's explicit-remainder exponential method fails its energy
-guard; a bounded fully implicit held-yaw diagnostic is now being tested.
+estimates both fail motor-stop tracking. A sampled integral controller with
+actual reflected-inertia feedforward now passes the full descent temporal
+pair and an exact fresh-process physical/controller-memory motion replay.
+Continuous retrieval and true plant-loss bounds remain in progress. The
+earlier integral attempt that omitted rotor inertia failed stopping and stays
+retained. N09's explicit-remainder and fixed-step implicit candidates fail;
+the existing adaptive solver now has one accepted 20 ms heat-audited trace,
+but its refinement pair remains open. A small output synchronizing brake
+passes an independent new-design reference; it is an unselected fallback,
+not a silently added physical component or a common-runtime qualification.
 See [continuous cycles](n10-continuous-cycle-contract.md) and
 [integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
 Both the 20 ms and 100 ms assumed inverter-loss-

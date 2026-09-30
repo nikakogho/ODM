@@ -29,7 +29,7 @@ def installed(mm,active):
     finally:probe.stiff.solve_ivp=old
 
 
-def segmented_probe(m,e,s,fixed,tolerance,deadline):
+def segmented_probe(m,e,s,fixed,tolerance,deadline,prefix_path):
     """Same 20 ms probe in 5 ms accepted intervals, one global energy origin."""
     mm=m.mechanical;v=np.array(s.drive.v);v[mm.swivel_index]=1.
     start=replace(s,drive=replace(s.drive,v=tuple(v)),modes=(2,0));state=start;energy=a.energy(m,e,start)
@@ -48,13 +48,16 @@ def segmented_probe(m,e,s,fixed,tolerance,deadline):
                     maximum_step=.001,mechanical_jacobian='finite',diagnostics=diagnostic,sample_times=times,on_sample=lambda x:samples.append(asdict(x)))
             all_counts.append(counts)
             rows.append(row)
+            # Persist accepted physical work before any reporting calculation.
+            prefix_path.write_text(artifact_json.dumps(dict(complete=False,scope='Accepted interval prefix, not a qualified case',tolerance=tolerance,
+                initial_state=asdict(start),final_state=asdict(state),samples=samples,intervals=rows)),encoding='utf-8')
             print(dict(tolerance=tolerance,time_s=state.drive.time,calls=row['calls']),flush=True)
             if row['event']:raise RuntimeError('Explicit event continuation required: '+row['event'])
     except Exception as error:failure=repr(error)
     peaks={}
     for row in rows:
         for k,value in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),value)
-    sample_error=max(abs(a.energy(m,e,a.restart.restore(legacy.native_template(start),r))-energy) for r in samples)
+    sample_error=max(abs(a.energy(m,e,a.restart.restore(legacy.native_template(start),artifact_json.normalize(r)))-energy) for r in samples)
     peaks['energy_error_J']=max(peaks.get('energy_error_J',0.),sample_error)
     complete=len(samples)==21 and max(abs(np.array([r['drive']['time'] for r in samples])-grid))<1e-12
     gate=1e-6+1e-5*max(1.,state.drive.environment_heat)
@@ -67,6 +70,7 @@ def run(input_path,output):
     output.mkdir(parents=True);began=time.perf_counter()
     def sources():return {**probe.initial.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,probe.__file__,tangent.__file__,response.__file__)}}
     before=sources();result=dict(passed=False,source_manifest=before,input_sha256=hashlib.sha256(input_path.read_bytes()).hexdigest(),scope=__doc__)
+    (output/'protocol.json').write_text(artifact_json.dumps(result),encoding='utf-8')
     try:
         saved=json.loads(input_path.read_bytes());c,m,e,s,fixed,_=probe.initial.seed()
         if artifact_json.normalize(asdict(m.mechanical))!=saved['model']['mechanical'] or artifact_json.normalize(asdict(m.electrical))!=saved['model']['electrical']:raise ValueError('Original physical fixture required')
@@ -85,7 +89,7 @@ def run(input_path,output):
         if residual>1e-4:raise ValueError('Current equilibrium acceleration gate')
         result['preparation_s']=time.perf_counter()-began;cases=[];result['cases']=cases
         for tol in (1e-7,1e-8):
-            row=segmented_probe(m,e,s,fixed,tol,began+420);cases.append(row)
+            row=segmented_probe(m,e,s,fixed,tol,began+420,output/('prefix-'+str(tol)+'.json'));cases.append(row)
             (output/('probe-'+str(tol)+'.json')).write_text(artifact_json.dumps(row),encoding='utf-8')
             print({k:row[k] for k in ('tolerance','completed','failure','wall_s','energy_passed')},flush=True)
             if not row['completed'] or not row['energy_passed'] or time.perf_counter()-began>420:break

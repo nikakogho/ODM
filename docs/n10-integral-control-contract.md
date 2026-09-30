@@ -69,6 +69,32 @@ six-case screen is therefore explanatory evidence, not merely a chosen gain.
 Thirteen new/legacy inertia/controller-comparison tests pass, source-frozen
 (`work/n10-inertia-feedforward-tests-v1`).
 
+The fresh-process motion/settling replay passes, including exact physical
+endpoint and exact sampled-controller memory/index at 2.8 s. Maximum replay
+energy error is 3.958e-9 J (`work/n10-pi-motion-restart-v1`, 304.932 s).
+This is a real 0.4-to-2.8 s replay, not only a serialization unit test.
+
+After that witness, screen actual plant loss fractions 0 and 0.12 with the
+same controller (not different estimates of a fixed 0.06 plant), initially
+in descent and then the limiting direction as needed. Explicit new fixtures
+change only the true loss fraction; initial rest state and every physical
+acceptance gate remain unchanged. Budget 1800 s per physical run. The wrapper
+is included in source manifests and cannot leak its override to another run.
+Passing endpoint screens still require temporal pairs before broad robustness
+credit; a failure stays a design outcome rather than a numerical pass.
+
+The corrected descent's refined run passes in 579.718 s. Its 401-sample
+comparison passes all state/output, event, phase and controller-memory gates:
+paid-length discrepancy 1.463e-11 m, current 1.849e-7 A, event time 2.299e-10 s,
+integral-memory discrepancy 1.616e-8 N. See
+`work/n10-pi-inertia-descent-comparison-v1`. Continuous retrieval is now running
+from that actual source-bound normal endpoint at 4 s; no stores or clock reset.
+
+The source-bound plot `work/n10-pi-control-figure-v1/controller-stop-comparison.png`
+was rendered and visually checked. It shows the retained failed traces ending
+at inhibited transfer, not fabricated continuations, alongside the corrected
+descent's actual late-motion, transfer and hold.
+
 Feedback still observes exact state; sampled integral memory alone does not
 complete N12 sensors/control qualification. The clutch is still ideal, and
 re-engagement/synchronization remains a separate unresolved issue.

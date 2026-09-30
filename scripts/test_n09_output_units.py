@@ -16,5 +16,13 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):p.allocation(SimpleNamespace(swivel_mass=0.),[],1e-7)
         with self.assertRaises(ValueError):p.allocation(SimpleNamespace(swivel_mass=1.),[],1e-3)
 
+    def test_internal_saved_state_is_json_normalized_for_strict_restore(self):
+        from dataclasses import asdict
+        from scripts import run_n10_sink_service as fixture
+        m,e,state,fixed,_=fixture.fixture('healthy')
+        with self.assertRaises(ValueError):p.a.restart.restore(p.legacy.native_template(state),asdict(state))
+        restored=p.a.restart.restore(p.legacy.native_template(state),p.artifact_json.normalize(asdict(state)))
+        self.assertEqual(restored,p.legacy.native_template(state))
+
 
 if __name__=='__main__':unittest.main()
