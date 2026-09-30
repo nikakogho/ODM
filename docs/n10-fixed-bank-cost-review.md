@@ -80,3 +80,19 @@ consistent shaft speeds, an equilibrated 1.8 mm active piston clearance and
 the actual release guard. It does not claim to have performed the release
 transition or reached that motion through a controller. Its sole purpose is
 to challenge the derivative shortcut outside the previously held subspace.
+
+The released/moving pair now passes (`work/n10-fixed-bank-moving-v1`): all
+declared state/event/mass/energy checks pass at unchanged sources, with
+23.273 s full versus 3.651 s partitioned interval costs; 257.207 s total
+including initialization. As before, first-use setup prevents interpreting
+that ratio as a universal performance claim.
+
+The inactive batching comparison **fails** (`work/n10-inactive-batch-probe-v1`).
+Both intervals complete and preserve all five sample/memory ticks, energy,
+mass and other state gates. Maximum velocity disagreement is 3.37411e-7
+against the prospective 1e-7 limit. Costs are 14.658 s (10 ms) and 11.490 s
+(50 ms). Do not relax that gate or call the optimization qualified. The modest
+benefit does not justify making further batching refinement the critical path.
+Park 50 ms batching and reject it in the service driver for now. The next
+whole service candidate uses the original **10 ms** interval/control timing
+and the checked fixed-bank derivative, with the existing 1800 s cycle budget.
