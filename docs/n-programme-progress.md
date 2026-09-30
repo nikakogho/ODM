@@ -431,3 +431,18 @@ and rim. Both direct initialization and incremental continuation fail at
 30 degrees; this is not evidence of either physical retention or escape.
 N09 remains open, with actual slack/re-tension and guide architecture still
 material uncertainties. No external-only blocker has been reached.
+
+The independent 30-degree potential search plus Newton polish finds an
+admissible equilibrium, but inspection shows **zero guide contact**: a
+different unguided rope route, not a successful guided state. Local supported
+translational stiffness is positive and independent energy curvatures agree;
+neither result proves dynamic escape or retention. The saved unguided route
+clears existing equipment/drum proxies, which also does not qualify winding
+or the actual physical transition. Ten focused static/diagnostic tests pass.
+The source-bound groove/corner/rim figure was rendered and visually checked.
+
+An existing-BDF cross-check also fails the 120 s routed-slack interval budget;
+no tighter case is attempted and no physics parameter is tuned to compensate.
+The next useful work is an explicit retained/aligned guide load path and a
+different, justified slack representation question, not repeated implicit
+solver tuning. N09–N18 remain open; no human-only dependency is asserted.

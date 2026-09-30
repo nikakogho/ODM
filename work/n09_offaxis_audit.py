@@ -39,7 +39,7 @@ def metrics(m,e,row):
             if depth>0:
                 counts[patch]+=1;loads[patch]+=e.guide.stiffness*depth*h*weight/2;axial.append(float(delta@axis))
     return dict(patch_sample_counts=counts,patch_integrated_normal_load_N=loads,
-        maximum_active_axial_offset_m=max(map(abs,axial),default=0.),groove_only=not any(counts[1:]),
+        maximum_active_axial_offset_m=max(map(abs,axial),default=0.),has_guide_contact=any(counts),groove_only=bool(counts[0] and not any(counts[1:])),
         guide_center=center,guide_axis=axis,rope_points=points,
         held_solution_admissible=bool(row['converged'] and row['within_brake_capacity']))
 

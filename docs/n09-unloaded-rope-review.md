@@ -97,3 +97,18 @@ A later nonzero-EI study needs an explicitly different input law, fresh
 equilibrium, conservative forces/energy, mesh/time comparisons and unchanged
 engineering output gates. Adding arbitrary bending/damping until a solver
 finishes would not establish real physics.
+
+## Existing BDF cross-check: rejected at the same bottleneck
+
+`work/n09-slack-bdf-probe-v1` asks whether a single-state multistep Newton
+solve crosses the near-unloaded active-set transitions more effectively
+than the three-stage collocation solve. It reuses the existing initialized
+BDF, exact held response, force law, tolerance, error allocation and 120 s
+interval/heat gates. No damping or rope property is changed.
+
+The first 1e-6 case still times out: internal trial time is only
+0.00187312 s of the requested 0.01 s, after 51,254 mechanics and 3,807 rate
+evaluations. It produces no accepted interval or heat audit; the tighter
+case is not attempted. This is a rejected alternative, not a new default.
+The unused comparator's nested state access was corrected after inspection;
+that reporting fix cannot change the retained failed integration.

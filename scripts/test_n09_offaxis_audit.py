@@ -1,9 +1,18 @@
 import unittest
+import json
+from pathlib import Path
 import numpy as np
 from work import n09_offaxis_audit as audit
 
 
 class Tests(unittest.TestCase):
+    def test_unguided_saved_equilibrium_is_not_groove_only(self):
+        _,m,e,_,_=audit.loader.load(Path('work/n09-supported-wave-v2-free8/summary.json'))
+        saved=json.loads(Path('work/n09-offaxis-minimum-v2/summary.json').read_text())
+        row=audit.metrics(m,e,saved)
+        self.assertFalse(row['has_guide_contact']);self.assertFalse(row['groove_only'])
+        self.assertEqual(sum(row['patch_sample_counts']),0)
+
     def test_shared_primitive_corner_is_symmetric_explicit_category(self):
         g=audit.guide.Guide((0.,0.,0.),outer_radius=.03,groove_major_radius=.032,groove_minor_radius=.006,half_width=.007)
         opening=np.sqrt(.006**2-.002**2);axis=np.array([0.,0.,1.])

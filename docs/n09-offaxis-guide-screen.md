@@ -82,3 +82,48 @@ stiffness and bending assumptions and requires new simulations.
 A custom swivel/keeper must have explicit geometry, angular inertia,
 bearings, stops, friction and a load path. Silently rotating a massless guide
 to follow the rope would conceal exactly the dynamics this screen exposes.
+
+## Independent 30-degree check finds an unguided equilibrium
+
+`work/n09-offaxis-minimum-v2` uses the same physical potential and force
+law, diagonal numerical preconditioning, a bounded 800-iteration L-BFGS
+search, then the existing Newton equations. Eight independent directional
+potential/force checks pass (largest discrepancy 9.1e-9 in the scaled
+coordinates). L-BFGS itself reaches its iteration limit; it is not called
+converged. The subsequent seven Newton evaluations reach 7.14e-10 N force
+residual and 2.32e-5 m/s² acceleration. Total cost is 122.64 s.
+
+**The resulting rope has zero guide-contact samples.** It is a different,
+straightened route around the guide, not a passing continuation of the
+intended groove/rim branch. Its 86.78 N m brake demand is specific to that
+unguided state. Optimization can cross an energy barrier; it is not a
+physical trajectory and does not prove when, or whether, dynamic escape
+occurs. Existing machinery clearance must also be checked before treating
+the new route as mechanically possible.
+
+V1 stops polishing at the force gate alone, leaving 0.0111 m/s² acceleration
+in light cable nodes. It is retained as a failed diagnostic. V2 enforces both
+unchanged gates, with a regression for that precise error. The audit's old
+`groove_only` flag could misleadingly be true when there was no contact; the
+current helper requires at least one groove sample and reports contact
+presence separately. Historical outputs are not rewritten.
+
+`work/n09-offaxis-stability-v1` finds positive supported translational
+stiffness at this **unguided** state: lowest local frequency 1.440 Hz.
+Independent energy curvatures for the three lowest modes pass the declared
+2% + 0.01 N/m gates. Cost is 55.64 s. This does not qualify the intended
+guide route, body rotations, finite disturbances, mesh convergence or wear.
+Nine focused gradient/stopping/patch/mode tests passed at this checkpoint.
+
+The follow-up source-bound `work/n09-offaxis-route-outcome-v1` confirms no
+guide contact and no existing equipment-box or drum-solid proxy crossing.
+It explicitly rejects preservation of the intended guided route. The latest
+focused regression has ten passing tests, including the zero-contact flag
+regression; it is not added to the earlier overlapping count.
+
+The source-bound `work/n09-offaxis-figure-v2/guide-contact.png` shows the
+converged 0/20/25-degree guided states, not the unguided 30-degree result.
+The figure was rendered and visually checked; V1's legend/caption overlap
+is retained, and corrected in V2. The next design question is an explicit
+captured load path with alignment freedom, not another unconstrained
+static solver sweep. N09 remains open.
