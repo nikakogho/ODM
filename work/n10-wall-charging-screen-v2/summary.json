@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case": {
+        "name": "adiabatic_fast",
+        "area": 4e-06,
+        "G": 0.0,
+        "fraction": 1.0
+      },
+      "checks": {
+        "outcome": true,
+        "energy": true,
+        "mass": true,
+        "temperature": true,
+        "clock_0": true,
+        "state_0": true,
+        "clock_1": true,
+        "state_1": true,
+        "clock_2": true,
+        "state_2": true,
+        "clock_3": true,
+        "state_3": true
+      },
+      "numerically_valid": true,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": true,
+      "release_pressure_screen_pass": true,
+      "hardware_qualified": false
+    },
+    {
+      "case": {
+        "name": "weak_fast",
+        "area": 4e-06,
+        "G": 0.05,
+        "fraction": 0.1
+      },
+      "checks": {
+        "completed": false
+      },
+      "numerically_valid": false,
+      "sampled_thermal_screen_pass": false,
+      "pressure_survived": false,
+      "release_pressure_screen_pass": false,
+      "hardware_qualified": false
+    }
+  ],
+  "aborted": true,
+  "completed_case_count": 1,
+  "elapsed_s": 293.8512468000408,
+  "sources_unchanged": true,
+  "scope": "Prospective finite-wall/charging-flow screen, not a vessel qualification.\n\nOne bank, constant supported housing and 50 V external bus. No mechanical\npayload, no free-body gas momentum. Fixed initial state, no store resets.\nChanging regulator_area also bounds failed-open area: it represents a\npermanent series restriction, not an optimistic fault-only controller.\n"
+}

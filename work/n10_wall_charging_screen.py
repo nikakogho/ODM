@@ -10,7 +10,7 @@ from dataclasses import asdict,replace
 from pathlib import Path
 import numpy as np
 from scipy.integrate import solve_ivp
-from scripts import n10_caliper_bank as bank,artifact_json
+from scripts import n10_caliper_bank as bank,artifact_json,run_n10_regulated_supply as old_reference
 
 
 CASES=[dict(name='adiabatic_fast',area=4e-6,G=0.,fraction=1.),
@@ -33,6 +33,18 @@ def temperatures(p,y):
     return np.r_[y[1]/(y[0]*g.cv),y[3]/(y[2]*g.cv),[y[6+8*i]/(y[5+8*i]*g.cv) for i in range(4)]]
 
 
+def scales(p):
+    return np.r_[old_reference.scales(p.supply),np.tile([1.,1.,100.],p.supply.count),[1.,.001,100.] if p.relief is not None else [],[100.,100.,100.] if p.walls is not None else []]
+
+
+def jacobian(rhs,t,y,p):
+    J=np.empty((len(y),len(y)))
+    for j,step in enumerate(1e-7*np.maximum(scales(p),abs(y))):
+        plus=y.copy();minus=y.copy();plus[j]+=step;minus[j]-=step
+        J[:,j]=(rhs(t,plus)-rhs(t,minus))/(2*step)
+    return J
+
+
 def probe(p,tol,maximum_step,budget_s=90.):
     began=time.perf_counter();gravity=np.zeros(4);y=bank.initial(p,gravity);initial=y.copy();phases=[];samples=[];failure=None;release_min=float('inf')
     def event(t,z):return min(bank.pressure_margins(p,z))
@@ -42,7 +54,10 @@ def probe(p,tol,maximum_step,budget_s=90.):
         def rhs(t,z):
             if time.perf_counter()-began>budget_s:raise RuntimeError('Case runtime budget')
             return bank.evaluate(p,z,controls,50.,gravity,fault)[0]
-        sol=solve_ivp(rhs,(start,end),y,method='Radau',rtol=tol,atol=tol*1e-3,max_step=maximum_step,events=event,dense_output=True)
+        try:
+            sol=solve_ivp(rhs,(start,end),y,method='Radau',rtol=tol,atol=tol*1e-3,jac=lambda t,z:jacobian(rhs,t,z,p),max_step=maximum_step,events=event,dense_output=True)
+        except Exception as exc:
+            return dict(error=repr(exc),completed_phases=phases,samples=samples,elapsed_s=time.perf_counter()-began,failed_phase=label)
         if not sol.success:raise RuntimeError(sol.message)
         # Accepted knots plus regular observations. Maxima are explicitly
         # sampled, not claimed to be analytic continuum extrema.
@@ -78,12 +93,13 @@ def compare(a,b):
 def run(output):
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
-    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__]
+    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__,old_reference.__file__,'scripts/n10_viscous_restriction.py']
     sources={str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
     protocol=dict(scope=__doc__,cases=CASES,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],case_budget_s=90.,campaign_budget_s=900.,sources=sources,
         temperature_limit_K=373.15,minimum_late_release_gauge_Pa=85*6894.757293,energy_gate_J=1e-5,mass_gate_kg=1e-10,peak_sampled_temperature_pair_K=.05,
         thermal_basis='Provisional effective wall fraction 0.1 or 1, nominal dry masses times assumed 400 J/kg/K; G values are explicit hypotheses, not measured convection. Ambient wall cooling zero.')
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');results=[]
+    aborted=False
     for case in CASES:
         rows=[];p=parameters(case)
         for tol,step in zip(protocol['tolerances'],protocol['maximum_steps_s']):
@@ -91,13 +107,16 @@ def run(output):
             try:row=probe(p,tol,step)
             except Exception as exc:row=dict(error=repr(exc))
             (output/f'{case["name"]}-{tol:g}.json').write_text(artifact_json.dumps(dict(parameters=asdict(p),**row)),encoding='utf-8');rows.append(row)
-        checks=compare(*rows) if all('final' in row for row in rows) else dict(completed=False)
+            if 'error' in row:
+                aborted=True;break
+        checks=compare(*rows) if len(rows)==2 and all('final' in row for row in rows) else dict(completed=False)
         numerical=all(checks.values());thermal=all(max(row.get('peak_sampled_gas_K',[float('inf')]))<=373.15 for row in rows)
         pressure=all(row.get('failure') is None and 'final' in row for row in rows)
         release=all(row.get('minimum_late_release_gauge_Pa') is not None and row['minimum_late_release_gauge_Pa']>=p.minimum_release_gauge_pressure_Pa for row in rows)
         result=dict(case=case,checks=checks,numerically_valid=numerical,sampled_thermal_screen_pass=thermal,pressure_survived=pressure,release_pressure_screen_pass=release,hardware_qualified=False)
         results.append(result);print(result,flush=True)
-    final=dict(results=results,elapsed_s=time.perf_counter()-began,sources_unchanged=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==v for p,v in sources.items()),scope=__doc__)
+        if aborted:break
+    final=dict(results=results,aborted=aborted,completed_case_count=len(results) if not aborted else len(results)-1,elapsed_s=time.perf_counter()-began,sources_unchanged=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==v for p,v in sources.items()),scope=__doc__)
     (output/'summary.json').write_text(artifact_json.dumps(final),encoding='utf-8')
 
 

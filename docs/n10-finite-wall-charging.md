@@ -61,3 +61,21 @@ derivative already used by the successful supported-bank campaigns. The next
 bounded method comparison restores that existing derivative, with unchanged
 physical parameters and acceptance limits, and adds fail-fast reporting.
 This failure is retained in `work/n10-wall-charging-screen-v1/aborted.json`.
+
+V2 uses that existing central derivative, retaining the scalar absolute
+tolerance and all physical gates. The adiabatic pair completes and passes
+every declared numerical comparison; release and pressure survive, but gas
+temperature fails. The first weak-cooling run also completes; its tighter
+repeat hits the 90 s budget. The campaign correctly stops rather than running
+the remaining unqualified cases. Total 293.851 s; sources unchanged.
+Three screen-tool checks pass in 1.074 s. Their first version wrongly assumed
+flow was exactly proportional to orifice area; the retained failure exposed
+the existing viscous-radius effect. The corrected check verifies monotonic
+restriction and identical healthy/fault area use, without changing physics.
+
+Next bounded cost question: all four actuators in this screen have identical
+initial states, controls, gravity and constitutive parameters. Exact symmetry
+can eliminate three duplicate chamber/valve state blocks while reconstructing
+the same full bank for every RHS evaluation. It must reject asymmetric data
+and agree with full-state rates/energy before use; it is not an approximation
+or a license to apply this reduction to one-sided faults or moving mounts.

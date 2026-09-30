@@ -1,0 +1,17 @@
+test_jacobian_direction_uses_same_rhs_not_modified_physics (scripts.test_n10_wall_screen.Tests.test_jacobian_direction_uses_same_rhs_not_modified_physics) ... ok
+test_parameter_restriction_changes_healthy_and_fault_area (scripts.test_n10_wall_screen.Tests.test_parameter_restriction_changes_healthy_and_fault_area) ... FAIL
+test_unit_aware_comparison_rejects_corruption (scripts.test_n10_wall_screen.Tests.test_unit_aware_comparison_rejects_corruption) ... ok
+
+======================================================================
+FAIL: test_parameter_restriction_changes_healthy_and_fault_area (scripts.test_n10_wall_screen.Tests.test_parameter_restriction_changes_healthy_and_fault_area)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_wall_screen.py", line 29, in test_parameter_restriction_changes_healthy_and_fault_area
+    self.assertAlmostEqual(ma['regulator_flow_kg_s']/mb['regulator_flow_kg_s'],10.)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(10.000506737171321) != 10.0 within 7 places (np.float64(0.0005067371713209923) difference)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.175s
+
+FAILED (failures=1)
