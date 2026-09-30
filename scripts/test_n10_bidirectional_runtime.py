@@ -2,6 +2,7 @@ from dataclasses import asdict,replace
 import copy,json,unittest
 import numpy as np
 from scripts import n10_pneumatic as gas,n10_caliper_bank as bank,variational_restart as restart
+from scripts import n05_stiff_interval as stiff
 from scripts import test_n10_bank_runtime as fixture_module
 from experiments import variational_electrical as d,variational_environment as e,variational_hybrid as h
 from work import n10_bidirectional_inlet as oracle
@@ -38,6 +39,9 @@ class Tests(unittest.TestCase):
         derivative=(d.accounted(m,finish(y+eps*rate,0.,check=False))-d.accounted(m,finish(y-eps*rate,0.,check=False)))/(2*eps)
         self.assertAlmostEqual(derivative,0.,delta=2e-4)
         p=m.caliper_bank.supply.caliper;z=bank.supply.chambers(m.caliper_bank.supply,s.bank_state[:m.caliper_bank.air_size])[0]
+        # Challenge the derivative near a reverse-flow equality, not at a
+        # 400 kPa gap where a 1 J chamber perturbation is already small enough.
+        z[1]=(gas.gas(p,z)[2]-100.)*p.reservoir_volume/(p.gamma-1)
         steps=gas.derivative_steps(p,z,gas.Control(release=True),np.ones(10))
         self.assertLess(steps[1],1.);self.assertLess(steps[3],1.)
 
@@ -50,6 +54,22 @@ class Tests(unittest.TestCase):
         broken=copy.deepcopy(cp);del broken['payload']['model']['caliper_bank']['supply']['caliper']['bidirectional_supply']
         broken['sha256']=restart.digest(broken['payload'])
         with self.assertRaises(ValueError):restart.unpack(restart.canonical(broken))
+
+    def test_reverse_flow_short_common_transient_refinement_and_restart(self):
+        m,s,fixed=self.datum();env=e.Environment(m.mechanical,());ends=[]
+        for tol,step in ((1e-7,.0002),(1e-8,.0001)):
+            end,row=stiff.advance(m,env,h.State(s),.002,fixed=fixed,clutch_capacity=0.,brake_capacity=None,
+                isolated=True,tolerance=tol,maximum_step=step,mechanical_jacobian='fixed-bank')
+            self.assertTrue(row['completed_interval']);self.assertLess(abs(row['energy_error_J']),1e-6)
+            self.assertLess(row['pneumatic_mass_error_kg'],1e-10);ends.append(end)
+        np.testing.assert_allclose(ends[0].drive.bank_state,ends[1].drive.bank_state,rtol=0.,atol=1e-6)
+        self.assertLess(ends[1].drive.bank_state[5],s.bank_state[5])
+        command=dict(time=0.,request=0.,clutch_capacity=0.,brake_capacity=None,isolated=True,bank_controls=[asdict(c) for c in s.bank_controls],bank_regulator_fault=s.bank_regulator_fault)
+        cp=restart.pack(m,env,ends[1],[command],dt=1e-6,energy_reference=d.accounted(m,s))
+        recovered=restart.unpack(restart.canonical(cp))[2]
+        a=d.step(m,ends[1].drive,1e-6,brake_capacity=None,fixed=fixed)
+        b=d.step(m,recovered.drive,1e-6,brake_capacity=None,fixed=fixed)
+        self.assertEqual(a,b)
 
 
 if __name__=='__main__':unittest.main()

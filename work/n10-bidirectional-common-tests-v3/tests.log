@@ -1,0 +1,46 @@
+test_common_port_exact_rate_energy_and_reverse_derivative_scales (scripts.test_n10_bidirectional_runtime.Tests.test_common_port_exact_rate_energy_and_reverse_derivative_scales) ... ok
+test_exact_restart_carries_topology_and_rejects_missing_field (scripts.test_n10_bidirectional_runtime.Tests.test_exact_restart_carries_topology_and_rejects_missing_field) ... ok
+test_parameterized_law_matches_separate_delta_oracle (scripts.test_n10_bidirectional_runtime.Tests.test_parameterized_law_matches_separate_delta_oracle) ... ok
+test_reverse_flow_short_common_transient_refinement_and_restart (scripts.test_n10_bidirectional_runtime.Tests.test_reverse_flow_short_common_transient_refinement_and_restart) ... FAIL
+test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy (scripts.test_n10_bidirectional_inlet.Tests.test_closed_pair_reverse_transfer_conserves_mass_energy_and_entropy) ... ok
+test_forward_law_is_unchanged_and_closed_reverse_is_blocked (scripts.test_n10_bidirectional_inlet.Tests.test_forward_law_is_unchanged_and_closed_reverse_is_blocked) ... ok
+test_reverse_uses_actual_upstream_temperature_and_conserves_exchange (scripts.test_n10_bidirectional_inlet.Tests.test_reverse_uses_actual_upstream_temperature_and_conserves_exchange) ... ok
+test_stuck_open_power_loss_and_bad_fraction (scripts.test_n10_bidirectional_inlet.Tests.test_stuck_open_power_loss_and_bad_fraction) ... ok
+test_actual_capacity_uses_only_active_calipers (scripts.test_n10_bank_runtime.Tests.test_actual_capacity_uses_only_active_calipers) ... ok
+test_bank_rhs_is_exact_independent_port_and_draws_common_bus (scripts.test_n10_bank_runtime.Tests.test_bank_rhs_is_exact_independent_port_and_draws_common_bus) ... ok
+test_complete_restart_and_next_step (scripts.test_n10_bank_runtime.Tests.test_complete_restart_and_next_step) ... ok
+test_inlet_pressure_stops_even_with_all_caliper_valves_closed (scripts.test_n10_bank_runtime.Tests.test_inlet_pressure_stops_even_with_all_caliper_valves_closed) ... ok
+test_ledger_and_gravity_do_not_duplicate_mass (scripts.test_n10_bank_runtime.Tests.test_ledger_and_gravity_do_not_duplicate_mass) ... ok
+test_moving_flow_and_duplicate_owners_rejected (scripts.test_n10_bank_runtime.Tests.test_moving_flow_and_duplicate_owners_rejected) ... ok
+test_no_duplicate_battery_and_complete_energy_identity (scripts.test_n10_bank_runtime.Tests.test_no_duplicate_battery_and_complete_energy_identity) ... ok
+test_short_stiff_join_preserves_mass_energy_and_refinement (scripts.test_n10_bank_runtime.Tests.test_short_stiff_join_preserves_mass_energy_and_refinement) ... ok
+test_counts_and_invalid_inputs (scripts.test_n10_fixed_bank_jacobian.Tests.test_counts_and_invalid_inputs) ... ok
+test_full_matrix_parity_with_active_capacity_and_thermal_fade (scripts.test_n10_fixed_bank_jacobian.Tests.test_full_matrix_parity_with_active_capacity_and_thermal_fade) ... ok
+test_scoped_guard_rejects_missing_bank_free_housing_or_piston_join (scripts.test_n10_fixed_bank_jacobian.Tests.test_scoped_guard_rejects_missing_bank_free_housing_or_piston_join) ... ok
+test_exception_restores_all_process_hooks (scripts.test_n10_wall_service.Tests.test_exception_restores_all_process_hooks) ... ok
+test_probe_does_not_turn_deliberate_stop_into_mission_pass (scripts.test_n10_wall_service.Tests.test_probe_does_not_turn_deliberate_stop_into_mission_pass) ... ok
+test_inactive_low_pressure_allowed_but_interior_active_loss_fails (scripts.test_n10_service_pressure_window.Tests.test_inactive_low_pressure_allowed_but_interior_active_loss_fails) ... ok
+test_missing_duplicate_mode_clearance_and_nan (scripts.test_n10_service_pressure_window.Tests.test_missing_duplicate_mode_clearance_and_nan) ... ok
+test_unexercised_is_never_a_pass (scripts.test_n10_service_pressure_window.Tests.test_unexercised_is_never_a_pass) ... ok
+test_invalid_budget_and_grid_are_rejected (scripts.test_n10_service_budget.Tests.test_invalid_budget_and_grid_are_rejected) ... ok
+test_legacy_and_duration_scaled_limits (scripts.test_n10_service_budget.Tests.test_legacy_and_duration_scaled_limits) ... ok
+test_wrapper_budget_rejected_before_physical_initialization (scripts.test_n10_service_budget.Tests.test_wrapper_budget_rejected_before_physical_initialization) ... ok
+test_active_skip_missing_and_duplicate_observation_reject (scripts.test_n10_inactive_sampling.Tests.test_active_skip_missing_and_duplicate_observation_reject) ... ok
+test_actual_boundary_state_wins_over_pre_event_observation (scripts.test_n10_inactive_sampling.Tests.test_actual_boundary_state_wins_over_pre_event_observation) ... ok
+test_batched_memory_equals_every_tick_and_keeps_history (scripts.test_n10_inactive_sampling.Tests.test_batched_memory_equals_every_tick_and_keeps_history) ... ok
+test_charge_duration_translates_every_later_phase_and_serializes (scripts.test_n10_inactive_sampling.Tests.test_charge_duration_translates_every_later_phase_and_serializes) ... ok
+test_unqualified_batch_is_rejected_before_physical_setup (scripts.test_n10_inactive_sampling.Tests.test_unqualified_batch_is_rejected_before_physical_setup) ... ok
+
+======================================================================
+FAIL: test_reverse_flow_short_common_transient_refinement_and_restart (scripts.test_n10_bidirectional_runtime.Tests.test_reverse_flow_short_common_transient_refinement_and_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_bidirectional_runtime.py", line 63, in test_reverse_flow_short_common_transient_refinement_and_restart
+    self.assertTrue(row['completed_interval']);self.assertLess(abs(row['energy_error_J']),1e-6)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 32 tests in 23.552s
+
+FAILED (failures=1)
