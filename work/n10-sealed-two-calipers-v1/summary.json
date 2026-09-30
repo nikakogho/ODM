@@ -1,0 +1,160 @@
+{
+  "scope": "Two sealed unequal calipers on one moving housing, including one jam.\n\nOne reservoir state and two independent chambers/piston states. No flow or\nbrake/disc torque join; gas mass allocation has the prior lumped sealed limit.\n",
+  "budget_s": 600,
+  "energy_gate_J": 1e-06,
+  "momentum_gate": 1e-07,
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_sealed_two_calipers.py": "2d3fb001d7e63f91c3bc1f0a926bce9753fbb3845fea8f0c6028851ce4157d25",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_sealed_mounted_pneumatic.py": "3adc5ba381fb6664d0b0bafe3f58ff186d55f9df41023980bec93d8de081539a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_mounted_sliders.py": "fc519acd17f057c8464f61aa18d11d4787790467312c0d7f01ea27589238b0fe",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_mounted_slider.py": "141aa25eda33ccfcfcd41c1c825dd5412f5a2e2f6f9bbd2c872316064b389160",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_pneumatic.py": "9b70e02c3e5de6695e2bbd4d13427822877c4eee0169f9c3a36a4cea6a7ad8df"
+  },
+  "passed": false,
+  "cases": [
+    {
+      "name": "unequal-free",
+      "runs": [
+        {
+          "tolerance": 1e-08,
+          "errors": [
+            2.4945613859017612e-06,
+            6.821210263296962e-13,
+            8.237854842718662e-14
+          ],
+          "passed": false,
+          "last_forces": {
+            "pad_force_N": [
+              1673.7633137117857,
+              745.1261872351778
+            ],
+            "jam_reaction_N": [
+              -8.881784197001252e-16,
+              -8.881784197001252e-16
+            ]
+          }
+        },
+        {
+          "tolerance": 1e-09,
+          "errors": [
+            4.936441655445378e-08,
+            7.815970093361102e-14,
+            3.40543565569007e-14
+          ],
+          "passed": true,
+          "last_forces": {
+            "pad_force_N": [
+              1673.763313747232,
+              745.1261872444812
+            ],
+            "jam_reaction_N": [
+              -4.440892098500626e-16,
+              0.0
+            ]
+          }
+        }
+      ],
+      "pair_errors": [
+        9.738043704743404e-14,
+        2.9984348337563915e-13,
+        5.639932965095795e-14,
+        1.760841472631114e-12,
+        3.326089403898891e-13,
+        6.051825707231728e-13,
+        8.319669120293582e-10,
+        2.5715294615924478e-09,
+        4.840711165243761e-10,
+        1.4939600445629253e-08,
+        1.9366508396956306e-11,
+        5.3061851024160944e-09,
+        0.0,
+        0.0,
+        0.0,
+        2.8757753867125757e-07,
+        7.10297870054697e-11,
+        5.252051082094145e-07,
+        0.0,
+        0.0,
+        7.800778245581341e-08,
+        1.7376021999027103e-07,
+        0.0,
+        8.164550280298499e-08,
+        1.627987052654214e-11,
+        2.0836795092127325e-07,
+        0.0,
+        0.0,
+        1.787921277696114e-08,
+        2.2733133198116207e-06
+      ],
+      "restart_errors": [
+        1.3877787807814457e-16,
+        1.942890293094024e-16,
+        8.326672684688674e-17,
+        1.942890293094024e-16,
+        6.938893903907228e-17,
+        1.6653345369377348e-16,
+        3.3306690738754696e-16,
+        8.881784197001252e-16,
+        1.6653345369377348e-16,
+        1.6653345369377348e-16,
+        2.498001805406602e-16,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        1.7763568394002505e-14,
+        1.1519648082658485e-19,
+        1.0424207587715108e-15,
+        0.0,
+        0.0,
+        1.3322676295501878e-15,
+        0.0,
+        0.0,
+        1.7763568394002505e-14,
+        1.2197274440461925e-19,
+        1.3465462007679455e-15,
+        0.0,
+        0.0,
+        8.881784197001252e-16,
+        0.0
+      ],
+      "limits": [
+        1e-07,
+        1e-07,
+        1e-07,
+        1e-07,
+        1e-07,
+        1e-07,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-10,
+        1e-05,
+        1e-10,
+        1e-05,
+        1e-07,
+        1e-05,
+        1e-10,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-10,
+        1e-05,
+        1e-07,
+        1e-05,
+        1e-10,
+        1e-05,
+        1e-05,
+        1e-05
+      ],
+      "jam_coordinate_held": true,
+      "passed": false
+    }
+  ],
+  "failure": "ValueError('Cannot lock a moving piston without an impact/energy transition')",
+  "sources_unchanged": true,
+  "elapsed_s": 150.50853520003147
+}

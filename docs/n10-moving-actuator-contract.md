@@ -70,3 +70,29 @@ invariants. Source-frozen receipt: `work/n10-mounted-pneumatic-tool-tests-v1`.
 No gas enters or leaves this witness. Its constant gas mass is allocated to
 the housing; finite gas COM movement is unresolved. Opening flow paths without
 declaring the moving-mass/vent-momentum approximations would exceed this result.
+
+## Two independent sealed calipers
+
+`work/n10-sealed-two-calipers-v4` passes both unequal-pressure free-piston
+and one-jammed-open cases, each at 1e-9/1e-10 tolerance with actual midpoint
+state restart, in 553.582 s total. One housing mass/inertia and one reservoir
+are counted once; each chamber, piston and export ledger is distinct. The
+largest energy discrepancy is 1.005e-7 J against the unchanged 1e-6 J gate;
+momentum residuals remain below 3e-13. The jammed coordinate stays exactly
+fixed from its declared initial condition, carries 4617.38 N reaction at the
+end, and does not freeze the other piston. This is not a jam impact from a
+previously moving piston or a prediction for a selected manufactured assembly.
+
+Fourteen focused new/legacy tests pass in
+`work/n10-two-caliper-tool-tests-v3`, with unchanged sources. They include
+single-kernel parity, shared-reservoir ownership, internal-power balance,
+independent jam response and rejection of a moving initial jam state.
+
+Retained failures: V1 detected the 1e-8 energy residual and a solver Jacobian
+probe on a locked coordinate; V2/V3 exposed adaptive numerical derivative
+overflow on state variables with no force feedback. V4 eliminates exactly
+constant sealed quantities and locked coordinates from integration and uses
+bounded central Newton probes. It does not reset physical state or weaken
+energy/momentum gates. No flow, disc torque or whole-device integration is
+credited by these short sealed references. Next: bound gas transport/vent
+mechanics and join the accepted internal masses into the selected runtime.
