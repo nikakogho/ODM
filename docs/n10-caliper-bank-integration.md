@@ -38,12 +38,23 @@ before the tight run; pressure comparison remains 50 Pa and valve fractions
 1e-5, with mass 1e-8 kg, gas/export energy 0.001 J, piston position 1e-6 m
 and piston speed 1e-4 m/s for the full-state bank comparison.
 
-The next bidirectional pair continues the actual normal final checkpoint at
+The bidirectional pair continues the actual normal final checkpoint at
 5.02 s through a -0.4 m return. Both tolerances share that exact parent;
 neither refills the tank, resets temperatures, clears controller history nor
 starts from a new equilibrium. Each retains the predeclared 1800 s budget and
-all original service/pressure/energy gates. These return runs are underway,
-not credited results. The nominal first cycle does not establish repeat duty.
+all original service/pressure/energy gates. Both return runs pass in 549.805 s
+and 880.345 s (`work/n10-bank-return-normal-v1`, `...tight-v1`). Actual return
+is -0.400294 m, completion at 10.05 s, with isolation at 9.35 s and the full
+0.7 s hold. Their 25-check comparison passes across 504 samples, including
+all bank states and controller memory; maximum chamber pressure difference is
+7.90e-5 Pa and mechanical event-time difference 1.86e-9 s.
+
+The return's fresh-process hold replay (`work/n10-bank-return-restart-v1`)
+passes with an exact all-state endpoint in 180.223 s across 70 intervals.
+There is now a numerically checked out-and-back supported pair without
+refilling/resetting between directions, not endurance or a complete wearable
+mission. Each tolerance of the return shares the same normal parent, rather
+than independently reproducing its earlier prefix.
 
 The source-bound four-panel figure in `work/n10-bank-service-figure-v3` was
 rendered and visually inspected. It shows actual saved motion, each caliper's
