@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "case": "constant_rocket",
+      "rows": [
+        {
+          "tolerance": 1e-09,
+          "maximum_step_s": 0.005,
+          "errors": {
+            "energy": 1.4551915228366852e-11,
+            "momentum": 2.3092638912203256e-14,
+            "mass": 1.0880185641326534e-14
+          },
+          "analytic_rocket_velocity_error": 3.749778265671466e-13,
+          "passed": true,
+          "final": [
+            0.9000000000000109,
+            10000.000000000011,
+            -0.3901551675681273,
+            -2.0,
+            1.0,
+            0.09999999999999999,
+            10013.529279470571,
+            10.131449985947595,
+            -0.19999999999999998,
+            0.09999999999999999
+          ]
+        },
+        {
+          "tolerance": 1e-10,
+          "maximum_step_s": 0.0025,
+          "errors": {
+            "energy": 1.0186340659856796e-10,
+            "momentum": 2.220446049250313e-14,
+            "mass": 1.0658141036401503e-14
+          },
+          "analytic_rocket_velocity_error": 3.5227376571356217e-13,
+          "passed": true,
+          "final": [
+            0.9000000000000099,
+            9999.9999999999,
+            -0.39015516756812885,
+            -2.0,
+            1.0,
+            0.10000000000000077,
+            10013.52927947057,
+            10.131449985947594,
+            -0.20000000000000154,
+            0.10000000000000077
+          ]
+        }
+      ],
+      "pair_velocity_error": 2.220446049250313e-15,
+      "omitted_inertial_export_energy_error_J": -13.529279470567417,
+      "passed": true
+    },
+    {
+      "case": "blowdown",
+      "rows": [
+        {
+          "tolerance": 1e-09,
+          "maximum_step_s": 0.005,
+          "errors": {
+            "energy": 2.2737367544323206e-12,
+            "momentum": 8.526512829121202e-14,
+            "mass": 8.673617379884035e-18
+          },
+          "analytic_rocket_velocity_error": null,
+          "passed": true,
+          "final": [
+            0.0076806648077737865,
+            1519.1884928408879,
+            2.985008641938105,
+            -2.0,
+            1.0,
+            0.001666881430666983,
+            483.2909136045964,
+            0.8296404812925288,
+            -0.003333762861333966,
+            0.001666881430666983
+          ]
+        },
+        {
+          "tolerance": 1e-10,
+          "maximum_step_s": 0.0025,
+          "errors": {
+            "energy": 1.3642420526593924e-12,
+            "momentum": 1.9895196601282805e-13,
+            "mass": 6.938893903907228e-18
+          },
+          "analytic_rocket_velocity_error": null,
+          "passed": true,
+          "final": [
+            0.007680664807773789,
+            1519.1884928408863,
+            2.9850086419381077,
+            -2.0,
+            1.0,
+            0.0016668814306669813,
+            483.2909136045958,
+            0.8296404812925284,
+            -0.0033337628613339626,
+            0.0016668814306669813
+          ]
+        }
+      ],
+      "pair_velocity_error": 3.1086244689504383e-15,
+      "omitted_inertial_export_energy_error_J": -2.4794064454818,
+      "passed": true
+    },
+    {
+      "case": "opposed_blowdown",
+      "rows": [
+        {
+          "tolerance": 1e-09,
+          "maximum_step_s": 0.005,
+          "errors": {
+            "energy": 2.2737367544323206e-12,
+            "momentum": 2.842170943040401e-14,
+            "mass": 5.204170427930421e-18
+          },
+          "analytic_rocket_velocity_error": null,
+          "passed": true,
+          "final": [
+            0.007680664807773788,
+            1519.188492840886,
+            3.0,
+            -2.0,
+            1.0,
+            0.0016668814306669828,
+            480.823175329128,
+            0.00500064429200095,
+            -0.0033337628613339656,
+            0.0016668814306669828
+          ]
+        },
+        {
+          "tolerance": 1e-10,
+          "maximum_step_s": 0.0025,
+          "errors": {
+            "energy": 1.8189894035458565e-12,
+            "momentum": 2.842170943040401e-14,
+            "mass": 1.0408340855860843e-17
+          },
+          "analytic_rocket_velocity_error": null,
+          "passed": true,
+          "final": [
+            0.007680664807773789,
+            1519.1884928408874,
+            3.0,
+            -2.0,
+            1.0,
+            0.0016668814306669852,
+            480.82317532912873,
+            0.005000644292000953,
+            -0.00333376286133397,
+            0.001666881430666985
+          ]
+        }
+      ],
+      "pair_velocity_error": 0.0,
+      "omitted_inertial_export_energy_error_J": -0.011668170014218049,
+      "passed": true
+    }
+  ],
+  "sources_unchanged": true,
+  "elapsed_s": 0.607118499930948,
+  "scope": "Independent translating open-mass reference before spatial gas integration.\n\nExact rocket limit plus pressure-driven blowdown; includes exported inertial\nmomentum/energy. No connection to the operating common bank is claimed.\n"
+}
