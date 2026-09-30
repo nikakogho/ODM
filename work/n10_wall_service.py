@@ -1,0 +1,64 @@
+"""Fresh supported service with restricted air, finite vessel walls and relief.
+
+Uses the common finite-bus bank and actual movement/guards, not the constant-
+bus thermal screen. Still a fixed-housing 120 kg point-load bench with ideal
+clutch, not the new 66.74 kg equipment inventory or a free wearer.
+"""
+import argparse,hashlib,json,time
+from dataclasses import asdict,replace
+from pathlib import Path
+from scripts import continue_n10_service_cycle as cycle,n10_service_actuation as act,artifact_json
+from work import n10_wall_charging_screen as screen
+
+
+def fixture(original,case):
+    if case not in ('medium_throttled','strong_throttled'):raise ValueError('Declared restricted thermal candidate required')
+    m,e,s,fixed,wear=original(cycle.source.fixture)
+    design=next(row for row in screen.CASES if row['name']==case);thermal=screen.parameters(design)
+    p=m.caliper_bank
+    p=replace(p,supply=replace(p.supply,regulator_area=thermal.supply.regulator_area,caliper=replace(p.supply.caliper,reservoir_volume=thermal.supply.caliper.reservoir_volume)),relief=thermal.relief,walls=thermal.walls)
+    m=replace(m,caliper_bank=p)
+    s=replace(s,drive=replace(s.drive,bank_state=tuple(cycle.core.d.bank_law.initial(p,cycle.core.d.bank_gravity(m,s.drive.q)))))
+    cycle.core.d.validate(m,s.drive)
+    modes=cycle.core.h.select(m,s.drive,(120.,None),known_zero=(0,1),environment=e,fixed=fixed)
+    if modes!=(0,0):raise ValueError('Fresh actual initial holding modes required')
+    return m,e,s,fixed,wear
+
+
+def run(output,case,tolerance,initial_only=False,release_probe=False):
+    if output.exists():raise ValueError('Fresh service candidate required')
+    began=time.perf_counter()
+    old_fixture=act.bank_fixture;old_sources=cycle.sources
+    files=[Path(__file__),Path(screen.__file__),Path(screen.symmetry.__file__),Path(screen.closed.__file__)]
+    own=lambda:{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    print(dict(phase='initialize',case=case),flush=True)
+    data=fixture(old_fixture,case);setup_s=time.perf_counter()-began
+    print(dict(phase='initialized',setup_s=setup_s),flush=True)
+    if initial_only:
+        m,e,s,fixed,wear=data;g=m.caliper_bank.supply.caliper
+        result=dict(case=case,scope=__doc__,model=asdict(m),initial=asdict(s),fixed=fixed,wear=wear,sources={**old_sources(),**own()},
+            sampled_initial_gas_K=screen.temperatures(m.caliper_bank,s.drive.bank_state).tolist(),hardware_qualified=False,mission_run=False)
+        result['setup_s']=setup_s;output.mkdir();(output/'summary.json').write_text(artifact_json.dumps(result),encoding='utf-8');return result
+    act.bank_fixture=lambda original:data
+    cycle.sources=lambda:{**old_sources(),**own()}
+    original_release=cycle.core.guards.release_ready;guard=None
+    def release_endpoint(m,state):
+        nonlocal guard
+        guard=original_release(m,state)
+        raise RuntimeError('Declared release-probe endpoint; no later motion credited')
+    if release_probe:cycle.core.guards.release_ready=release_endpoint
+    try:
+        result=cycle.run(None,output,travel=.4,tolerance=tolerance,budget_s=1800.,controller='integral',caliper_bank=True)
+        gas=[];wall=[]
+        for r in result['frames']+result['samples']:
+            gas.append(screen.temperatures(data[0].caliper_bank,r['bank_state']))
+            wall.append(r['bank']['wall_temperature_K'])
+        import numpy as np
+        result.update(thermal_candidate=case,wall_service_scope=__doc__,maximum_sampled_gas_K=np.max(gas,axis=0).tolist(),maximum_sampled_wall_K=np.max(wall,axis=0).tolist(),sampled_all_gas_below_373_15_K=bool(np.max(gas)<=373.15),hardware_qualified=False,setup_s=setup_s,total_wrapper_elapsed_s=time.perf_counter()-began,release_probe=release_probe,release_probe_guard=guard)
+        (output/'summary.json').write_text(artifact_json.dumps(result),encoding='utf-8');return result
+    finally:
+        act.bank_fixture=old_fixture;cycle.sources=old_sources;cycle.core.guards.release_ready=original_release
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--case',choices=('medium_throttled','strong_throttled'),required=True);parser.add_argument('--tolerance',type=float,choices=(1e-7,1e-8),default=1e-7);parser.add_argument('--initial-only',action='store_true');parser.add_argument('--release-probe',action='store_true');a=parser.parse_args();r=run(a.output,a.case,a.tolerance,a.initial_only,a.release_probe);print({k:r[k] for k in ('case','passed','sampled_all_gas_below_373_15_K','maximum_sampled_gas_K','release_probe_guard') if k in r},flush=True)
