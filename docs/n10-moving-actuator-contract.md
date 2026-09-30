@@ -182,5 +182,11 @@ ordinary supported-bank/relief regressions and N04 edited named mounts pass.
 N04 accepts explicit `moving_pistons: true` only with zero regulator, supply
 and vent areas and no relief. Leakage is rejected. Ordinary finite-flow
 configuration still requires fixed housing. The 2 ms four-piston free-body
-trajectory pair and replay are underway; no final trajectory verdict is yet
-credited by this implementation checkpoint.
+trajectory pair and in-process replay now pass in 474.794 s
+(`work/n10-moving-bank-reference-v1`). The larger energy residual is
+1.201e-7 J (gate 1e-6); linear/angular momentum residuals are below 6e-15.
+Both runs complete at 1e-8 / 1e-9 tolerance, with every declared state
+comparison passing. The actual 1-to-2 ms restart matches every final state
+exactly. A separate fresh-process replay is being run before changing this
+source state. Zero disc friction and sealed gas are explicit limitations;
+this is not yet a complete moving brake lifecycle or flowing pneumatic system.
