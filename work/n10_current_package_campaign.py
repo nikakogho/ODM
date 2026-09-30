@@ -4,14 +4,19 @@ from pathlib import Path
 from scripts import n07_mission as mission,artifact_json
 
 
-def run(parent,config,output,case,tolerance):
+def run(parent,config,output,case,tolerance,*,maximum_step=.002,resume=None):
     if case not in ('supported','free'):raise ValueError('Named support boundary required')
     raw=config.read_bytes();c=json.loads(raw)
     c['support_mode']='guided' if case=='supported' else 'free-after-transfer'
     c['scope']=('Current listed inventory; sealed-air/equivalent-one-cell diagnostic. '+
         ('Transverse and attitude guides retained.' if case=='supported' else 'All transverse/attitude guides removed at lift start, without resetting state; unilateral launch floor remains.'))
-    sources={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(__file__),config,parent/'final-restart.json',parent/'summary.json')}
-    result=mission.run(output,from_launch=parent,config=c,tolerance=tolerance,maximum_step=.002,budget=1800.,duration=40.)
+    paths=[Path(__file__),config,parent/'final-restart.json',parent/'summary.json']
+    if resume is not None:
+        loaded=mission.unpack(resume)
+        if loaded[5]!=c:raise ValueError('Replay must retain exact mission configuration')
+        paths.append(resume)
+    sources={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    result=mission.run(output,from_launch=parent,config=c,tolerance=tolerance,maximum_step=maximum_step,budget=1800.,duration=40.,resume=resume)
     meta=dict(case=case,sources=sources,sources_unchanged=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in sources.items()),
         actual_mission_passed=result['passed'],scope=__doc__,hardware_qualified=False)
     (output/'execution.json').write_text(artifact_json.dumps(meta),encoding='utf-8')

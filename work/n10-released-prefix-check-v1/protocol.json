@@ -1,0 +1,30 @@
+{
+  "scope": "Validate the first 0.1 s of actual guide release; stop before studying invalid post-overlap motion.",
+  "parent_sha256": "0e7db22563e9a11f78ec09a0b15d06ffd86f4c25d72256f17a18bf05e1827f87",
+  "physical_start_digest": "0aee4ae9a22056963b8398bd11150f96f09932f57d930f092bf0345eaa48c9df",
+  "start_s": 16.979999999999723,
+  "end_s": 17.079999999999725,
+  "tolerances": [
+    1e-07,
+    1e-08
+  ],
+  "maximum_steps_s": [
+    0.002,
+    0.001
+  ],
+  "expected_terminal": "Full mission horizon exhausted before completed hold",
+  "comparison_limits": {
+    "position_m": 0.002,
+    "velocity_m_s": 0.005,
+    "angle_rad": 0.005,
+    "angular_coordinate_rate_rad_s": 0.005,
+    "current_A": 0.2
+  },
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10-relocated-free-v1\\lift-boundary.json": "0e7db22563e9a11f78ec09a0b15d06ffd86f4c25d72256f17a18bf05e1827f87",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_released_prefix_check.py": "f49770775ed6ff06aac5928a679af5d5d3dddfd55fd0b0eb83d87c421799f980",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_mission_body_review.py": "a47e7e22c3ce4ae632fac96f3aaecaa0b26cd38770d194e8cc6d30c1bc9c8476",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_body_package_screen.py": "847ab3b21c81ebf30293d013f3d683cb986a075d1405c1e1e7bd8860d58d5778"
+  },
+  "full_mission_qualification": false
+}

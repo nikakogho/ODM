@@ -8,14 +8,23 @@ a=f.a
 
 class Tests(unittest.TestCase):
     def fixture(self):
-        c,m,base,s,_,info,memory,case,numerics,energy=f.launch.unpack(Path('work/n06-qualification-v2/hit/final-restart.json'))
+        # A deliberately synthetic unit fixture, not a source-relabelled old
+        # trajectory. Actual launch/mission continuation is checked separately.
+        c=f.launch.reference();m,base,s,_,_=f.launch.initial(c)
+        q=list(s.drive.q);q[6]=10.5
+        anchor=np.array(c['receiver']['center_m'])+.02*np.array(c['receiver']['normal'])
+        q[7:10]=anchor.tolist()
+        s=replace(s,drive=replace(s.drive,q=tuple(q),time=2.))
+        memory=dict(phase='retained',triggered=True,launch_exited=True,
+            entry_time=1.,retained_time=1.008,anchor=anchor.tolist(),events=[],
+            released_energy_J=0.,peaks={},maximum_energy_error_J=0.)
         config=f.reference();env,fixed,control=f.join(c,m,base,s,memory,config)
         return c,m,base,s,memory,env,fixed,control
 
     def test_join_retains_every_physical_state_and_energy(self):
         c,m,base,s,memory,env,fixed,control=self.fixture()
         self.assertEqual(s.drive.time,2.)
-        self.assertAlmostEqual(s.drive.q[6],10.689014352972876)
+        self.assertEqual(s.drive.q[6],10.5)
         self.assertEqual(env.potential(s.drive.q),env.launch_environment.potential(s.drive.q))
         self.assertNotIn(1,fixed);self.assertNotIn(m.mechanical.size-7,fixed)
         self.assertEqual(s.drive.v[1],0.)

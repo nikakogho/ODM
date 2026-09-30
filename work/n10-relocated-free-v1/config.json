@@ -1,0 +1,4706 @@
+{
+  "launch": {
+    "air": {
+      "density_kg_m3": 1.225,
+      "hook_cd_area_m2": 0.003
+    },
+    "input": {
+      "active_side": "left",
+      "cable": {
+        "cells": 1,
+        "density_kg_m": 0.015,
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "ea_N": 250000.0,
+        "initial_length_m": 0.21,
+        "initial_stretch": 1.0,
+        "packing": 0.8,
+        "total_length_m": 20.0
+      },
+      "electrical": {
+        "current_gain": 0.5,
+        "current_limit": 100.0,
+        "gear": {
+          "circuit": {
+            "battery_capacity_ah": 9.0,
+            "battery_resistance": 0.1,
+            "bus_capacity": 0.01,
+            "charge_limit": 9.0,
+            "discharge_limit": 90.0,
+            "dump_resistance": 2.0,
+            "dump_voltage": 59.0,
+            "empty_voltage": 42.0,
+            "esc_resistance": 0.01,
+            "full_voltage": 58.8,
+            "inductance": 0.001,
+            "inertia": 0.0002,
+            "maximum_bus_voltage": 80.0,
+            "motor_resistance": 0.15,
+            "snubber_resistance": 2.0,
+            "viscous": 0.0001
+          },
+          "mesh_damping": 0.1,
+          "mesh_stiffness": 10000.0,
+          "output_inertia": 0.00413,
+          "output_viscous": 0.0001,
+          "ratio": 25.0
+        },
+        "transfer": {
+          "automatic_hold_brake": true,
+          "available_length": 25.0,
+          "cable_damping": 2.0,
+          "cable_stiffness": 2000.0,
+          "clutch_capacity_nm": 10.0,
+          "clutch_open_time": 1000000000.0,
+          "drag_speed_scale": 0.02,
+          "drive_force_limit": 250.0,
+          "drive_off_time": 1000000000.0,
+          "drive_output_referred_inertia": 0.00413,
+          "drive_speed_damping": 200.0,
+          "dt": 1e-05,
+          "engagement_delay": 0.05,
+          "engagement_ramp": 0.1,
+          "hold_settle_time": 0.1,
+          "hold_speed_limit": 0.01,
+          "hold_tension_tolerance": 2.0,
+          "initial_length": 0.1,
+          "launch_peak_force": 350.0,
+          "launch_stroke": 0.45,
+          "launch_tail_force": 0.5,
+          "output_brake_capacity": 10.0,
+          "output_brake_ramp": 0.03,
+          "output_brake_start": 1000000000.0,
+          "output_inertia": 0.0006,
+          "projectile_mass": 0.45,
+          "radius": 0.03,
+          "receiver_damping": 20.0,
+          "receiver_position": 3.0,
+          "receiver_stiffness": 4000.0,
+          "receiver_travel_limit": 0.3,
+          "retrieval_tail_force": 0.5,
+          "target_tension": 100.0,
+          "winding_density": 0.015,
+          "winding_diameter": 0.005,
+          "winding_flange": 0.08,
+          "winding_packing": 0.8,
+          "winding_width": 0.08
+        }
+      },
+      "gravity_m_s2": [
+        0.0,
+        -9.81,
+        0.0
+      ],
+      "inventory_reduction": {
+        "claim": "diagnostic-not-full-mission-qualification",
+        "gas_mode": "sealed-initial-mass",
+        "package_digest": "8ddb0a22f231c088a2a782b9a2058e2bbf93020563769c05cc3befd913a434be",
+        "route_mode": "equivalent-one-cell",
+        "schema": "n04-sealed-reduction-v1"
+      },
+      "outlet_assembly_m": [
+        -0.17225173431925953,
+        0.06096357176786597,
+        0.23716777760152863
+      ],
+      "package": {
+        "air_inventory": {
+          "caliper_order": [
+            "left_caliper_-0.145",
+            "left_caliper_0.145",
+            "right_caliper_-0.145",
+            "right_caliper_0.145"
+          ],
+          "gas_rows": [
+            "air_tank_initial_gas",
+            "air_buffer_initial_gas",
+            "left_caliper_-0.145_initial_gas",
+            "left_caliper_0.145_initial_gas",
+            "right_caliper_-0.145_initial_gas",
+            "right_caliper_0.145_initial_gas"
+          ],
+          "gravity_assembly_m_s2": [
+            0.0,
+            -9.81,
+            0.0
+          ],
+          "initial_bank_state": [
+            0.07016852428213546,
+            15013.250000000004,
+            0.00047357006130500565,
+            101.32500000000003,
+            0.0,
+            0.0001645696145585451,
+            35.211297245424774,
+            -9.194808823529412e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001645696145585451,
+            35.211297245424774,
+            -9.194808823529412e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001645696145585451,
+            35.211297245424774,
+            -9.194808823529412e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0001645696145585451,
+            35.211297245424774,
+            -9.194808823529412e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mass_locations": "Explicit provisional centers and uniform-box tensors, not measured gas distribution",
+          "parameters": {
+            "active_calipers": [
+              0,
+              1
+            ],
+            "braking_radius_m": 0.079502,
+            "friction_coefficient": 0.35,
+            "maximum_gauge_pressure_Pa": 689475.7293,
+            "minimum_release_gauge_pressure_Pa": 586054.369905,
+            "piston_axes_local": [
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "relief": {
+              "area_m2": 1.6e-05,
+              "crack_gauge_Pa": 650000.0,
+              "full_open_band_Pa": 30000.0,
+              "time_constant_s": 0.005
+            },
+            "supply": {
+              "caliper": {
+                "ambient_pressure": 101325.0,
+                "ambient_temperature": 298.15,
+                "chamber_conductance": 0.3,
+                "dead_volume": 0.00014,
+                "discharge_coefficient": 0.7,
+                "flow_viscosity_Pa_s": 1.85e-05,
+                "gamma": 1.4,
+                "gas_constant": 287.05,
+                "pad_damping": 200.0,
+                "pad_stiffness": 50000000.0,
+                "parallel_flow_paths": 1,
+                "piston_area": 0.010838789670069912,
+                "piston_damping": 100.0,
+                "piston_gravity": 0.0,
+                "piston_mass": 0.25,
+                "reservoir_conductance": 0.0,
+                "reservoir_volume": 0.0004,
+                "restriction_length_m": 0.001,
+                "spring_preload": 4686.9,
+                "spring_stiffness": 1000000.0,
+                "stop_damping": 200.0,
+                "stop_position": 0.002,
+                "stop_stiffness": 100000000.0,
+                "supply_area": 1e-06,
+                "vent_area": 1e-06
+              },
+              "count": 4,
+              "initial_gauge": 1400000.0,
+              "manifold_conductance": 0.0,
+              "regulator_area": 4e-06,
+              "regulator_band": 50000.0,
+              "regulator_time": 0.002,
+              "setpoint_gauge": 635000.0,
+              "tank_conductance": 0.0,
+              "tank_volume": 0.004
+            },
+            "valves": {
+              "coil_power_W": 2.0,
+              "dropout_voltage_V": 20.0,
+              "full_drive_voltage_V": 24.0,
+              "release_time_constant_s": 0.005,
+              "return_time_constant_s": 0.01,
+              "supply_efficiency": 0.9
+            }
+          },
+          "schema": "n10-initial-gas-inventory-v1",
+          "use": "Initial package mass snapshot only; regenerate on changed inputs; not flowing mechanics"
+        },
+        "architecture": {
+          "cable": "one winding drum per line through finite fairlead to projectile",
+          "capture": {
+            "brake": "actual ramp and heat",
+            "disconnect": "synchronize before lock"
+          },
+          "hold": {
+            "brake": "applied downstream of disconnect",
+            "disconnect": "may open only after verified transfer"
+          },
+          "holding_path": [
+            "drum",
+            "disc",
+            "spring-applied calipers",
+            "frame",
+            "harness"
+          ],
+          "launch": {
+            "brake": "released with explicit drag",
+            "disconnect": "open",
+            "store": "same drum, no reset"
+          },
+          "retrieve": {
+            "brake": "released or service stopping",
+            "disconnect": "engaged",
+            "store": "same drum, finite capacity"
+          },
+          "torque_path": [
+            "motor",
+            "gearbox",
+            "limiter",
+            "synchronizing output disconnect",
+            "drum"
+          ]
+        },
+        "components": [
+          {
+            "center_m": [
+              -0.2,
+              0.663,
+              0
+            ],
+            "dimensions_m": [
+              0.063,
+              0.1,
+              0.063
+            ],
+            "dimensions_status": "provisional",
+            "group": "motor",
+            "mass_basis": "published_family",
+            "mass_kg": 1.4,
+            "name": "left_motor",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Flipsky 63100 family; exact shaft/revision unconfirmed"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0.528,
+              0
+            ],
+            "dimensions_m": [
+              0.09,
+              0.14,
+              0.09
+            ],
+            "dimensions_status": "provisional",
+            "group": "gear",
+            "mass_basis": "published_class",
+            "mass_kg": 4.5,
+            "name": "left_gear",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0.41300000000000003,
+              0
+            ],
+            "dimensions_m": [
+              0.11,
+              0.08,
+              0.11
+            ],
+            "dimensions_status": "provisional",
+            "group": "limiter",
+            "mass_basis": "historical_catalogue",
+            "mass_kg": 2.48,
+            "name": "left_limiter",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "TL350-2 historical mass; coaxial envelope proxy, exact shaft/fit unconfirmed"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0,
+              0
+            ],
+            "dimensions_m": [
+              0.15,
+              0.406,
+              0.15
+            ],
+            "dimensions_status": "provisional",
+            "group": "drum",
+            "mass_basis": "geometry",
+            "mass_kg": 1.0496846453806907,
+            "name": "left_drum",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy"
+          },
+          {
+            "center_m": [
+              -0.2,
+              -0.235,
+              0
+            ],
+            "dimensions_m": [
+              0.2032,
+              0.0039624,
+              0.2032
+            ],
+            "dimensions_status": "provisional",
+            "group": "disc",
+            "mass_basis": "geometry",
+            "mass_kg": 1.0087075241043846,
+            "name": "left_disc",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Solid steel disc; no slots or unsubstantiated weight reduction"
+          },
+          {
+            "center_m": [
+              -0.2,
+              -0.26,
+              0.0832104
+            ],
+            "dimensions_m": [
+              0.12852399999999997,
+              0.11,
+              0.1359408
+            ],
+            "dimensions_status": "drawing-front-envelope; assumed axial bounding allowance; pad datum alignment needs CAD",
+            "group": "caliper",
+            "mass_basis": "published_class",
+            "mass_kg": 2.49,
+            "name": "left_caliper_-0.145",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "PFS47 drawing SHA256 aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba"
+          },
+          {
+            "center_m": [
+              -0.2,
+              -0.26,
+              -0.0832104
+            ],
+            "dimensions_m": [
+              0.12852399999999997,
+              0.11,
+              0.1359408
+            ],
+            "dimensions_status": "drawing-front-envelope; assumed axial bounding allowance; pad datum alignment needs CAD",
+            "group": "caliper",
+            "mass_basis": "published_class",
+            "mass_kg": 2.49,
+            "name": "left_caliper_0.145",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -1.0,
+                0.0,
+                1.2246467991473532e-16
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "PFS47 drawing SHA256 aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0.22100000000000003,
+              0
+            ],
+            "dimensions_m": [
+              0.1,
+              0.03,
+              0.1
+            ],
+            "dimensions_status": "provisional",
+            "group": "interface_support",
+            "mass_basis": "allocated",
+            "mass_kg": 0.75,
+            "name": "left_interface_support_allowance",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Retained previous 0.75 kg support/hub/bearing allocation; not a designed or bounded complete mount"
+          },
+          {
+            "center_m": [
+              -0.12416666666666665,
+              0.55,
+              0.38822112743322235
+            ],
+            "dimensions_m": [
+              0.086,
+              0.425,
+              0.216
+            ],
+            "dimensions_status": "provisional",
+            "group": "launcher",
+            "mass_basis": "published_comparator",
+            "mass_kg": 1.5,
+            "name": "left_launcher",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "ResQmax launcher catalogue class; not selected or qualified for wound-spool loads; fixed offset from retrieval path, not an assumed hollow cable conduit; launch alignment and envelope remain unqualified"
+          },
+          {
+            "center_m": [
+              -0.12416666666666665,
+              0.75,
+              0.38822112743322235
+            ],
+            "dimensions_m": [
+              0.0603,
+              0.34,
+              0.0603
+            ],
+            "dimensions_status": "provisional",
+            "group": "projectile",
+            "mass_basis": "published_comparator",
+            "mass_kg": 0.8,
+            "name": "left_projectile",
+            "owner": "projectile",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "ResQmax standard projectile mass/size class; receiver compatibility and exact mass remain inputs"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0,
+              0
+            ],
+            "dimensions_m": [
+              0.15,
+              0.12,
+              0.15
+            ],
+            "dimensions_status": "provisional",
+            "group": "rope",
+            "mass_basis": "allocated",
+            "mass_kg": 0.3,
+            "name": "left_rope",
+            "owner": "variable_rope",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry"
+          },
+          {
+            "center_m": [
+              0.2,
+              0.663,
+              0
+            ],
+            "dimensions_m": [
+              0.063,
+              0.1,
+              0.063
+            ],
+            "dimensions_status": "provisional",
+            "group": "motor",
+            "mass_basis": "published_family",
+            "mass_kg": 1.4,
+            "name": "right_motor",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Flipsky 63100 family; exact shaft/revision unconfirmed"
+          },
+          {
+            "center_m": [
+              0.2,
+              0.528,
+              0
+            ],
+            "dimensions_m": [
+              0.09,
+              0.14,
+              0.09
+            ],
+            "dimensions_status": "provisional",
+            "group": "gear",
+            "mass_basis": "published_class",
+            "mass_kg": 4.5,
+            "name": "right_gear",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing"
+          },
+          {
+            "center_m": [
+              0.2,
+              0.41300000000000003,
+              0
+            ],
+            "dimensions_m": [
+              0.11,
+              0.08,
+              0.11
+            ],
+            "dimensions_status": "provisional",
+            "group": "limiter",
+            "mass_basis": "historical_catalogue",
+            "mass_kg": 2.48,
+            "name": "right_limiter",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "TL350-2 historical mass; coaxial envelope proxy, exact shaft/fit unconfirmed"
+          },
+          {
+            "center_m": [
+              0.2,
+              0,
+              0
+            ],
+            "dimensions_m": [
+              0.15,
+              0.406,
+              0.15
+            ],
+            "dimensions_status": "provisional",
+            "group": "drum",
+            "mass_basis": "geometry",
+            "mass_kg": 1.0496846453806907,
+            "name": "right_drum",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy"
+          },
+          {
+            "center_m": [
+              0.2,
+              -0.235,
+              0
+            ],
+            "dimensions_m": [
+              0.2032,
+              0.0039624,
+              0.2032
+            ],
+            "dimensions_status": "provisional",
+            "group": "disc",
+            "mass_basis": "geometry",
+            "mass_kg": 1.0087075241043846,
+            "name": "right_disc",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Solid steel disc; no slots or unsubstantiated weight reduction"
+          },
+          {
+            "center_m": [
+              0.2,
+              -0.26,
+              0.0832104
+            ],
+            "dimensions_m": [
+              0.12852399999999997,
+              0.11,
+              0.1359408
+            ],
+            "dimensions_status": "drawing-front-envelope; assumed axial bounding allowance; pad datum alignment needs CAD",
+            "group": "caliper",
+            "mass_basis": "published_class",
+            "mass_kg": 2.49,
+            "name": "right_caliper_-0.145",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "PFS47 drawing SHA256 aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba"
+          },
+          {
+            "center_m": [
+              0.2,
+              -0.26,
+              -0.0832104
+            ],
+            "dimensions_m": [
+              0.12852399999999997,
+              0.11,
+              0.1359408
+            ],
+            "dimensions_status": "drawing-front-envelope; assumed axial bounding allowance; pad datum alignment needs CAD",
+            "group": "caliper",
+            "mass_basis": "published_class",
+            "mass_kg": 2.49,
+            "name": "right_caliper_0.145",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -1.0,
+                0.0,
+                1.2246467991473532e-16
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "PFS47 drawing SHA256 aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba"
+          },
+          {
+            "center_m": [
+              0.2,
+              0.22100000000000003,
+              0
+            ],
+            "dimensions_m": [
+              0.1,
+              0.03,
+              0.1
+            ],
+            "dimensions_status": "provisional",
+            "group": "interface_support",
+            "mass_basis": "allocated",
+            "mass_kg": 0.75,
+            "name": "right_interface_support_allowance",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Retained previous 0.75 kg support/hub/bearing allocation; not a designed or bounded complete mount"
+          },
+          {
+            "center_m": [
+              0.2758333333333334,
+              0.55,
+              0.38822112743322235
+            ],
+            "dimensions_m": [
+              0.086,
+              0.425,
+              0.216
+            ],
+            "dimensions_status": "provisional",
+            "group": "launcher",
+            "mass_basis": "published_comparator",
+            "mass_kg": 1.5,
+            "name": "right_launcher",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "ResQmax launcher catalogue class; not selected or qualified for wound-spool loads; fixed offset from retrieval path, not an assumed hollow cable conduit; launch alignment and envelope remain unqualified"
+          },
+          {
+            "center_m": [
+              0.2758333333333334,
+              0.75,
+              0.38822112743322235
+            ],
+            "dimensions_m": [
+              0.0603,
+              0.34,
+              0.0603
+            ],
+            "dimensions_status": "provisional",
+            "group": "projectile",
+            "mass_basis": "published_comparator",
+            "mass_kg": 0.8,
+            "name": "right_projectile",
+            "owner": "projectile",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "ResQmax standard projectile mass/size class; receiver compatibility and exact mass remain inputs"
+          },
+          {
+            "center_m": [
+              0.2,
+              0,
+              0
+            ],
+            "dimensions_m": [
+              0.15,
+              0.12,
+              0.15
+            ],
+            "dimensions_status": "provisional",
+            "group": "rope",
+            "mass_basis": "allocated",
+            "mass_kg": 0.3,
+            "name": "right_rope",
+            "owner": "variable_rope",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "dimensions_m": [
+              0.1,
+              0.14,
+              0.16
+            ],
+            "dimensions_status": "provisional",
+            "group": "battery",
+            "mass_basis": "allocated",
+            "mass_kg": 2.5,
+            "name": "battery",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional engineering allocation; not measured; battery-only initial-box relocation, unchanged allocated mass; mount/wire route not qualified"
+          },
+          {
+            "center_m": [
+              0,
+              0.27,
+              0.15
+            ],
+            "dimensions_m": [
+              0.1,
+              0.1,
+              0.06
+            ],
+            "dimensions_status": "provisional",
+            "group": "electrical",
+            "mass_basis": "allocated",
+            "mass_kg": 0.8,
+            "name": "esc_cooling",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional engineering allocation; not measured"
+          },
+          {
+            "center_m": [
+              0,
+              0.0,
+              -0.28
+            ],
+            "dimensions_m": [
+              0.4,
+              0.12,
+              0.12
+            ],
+            "dimensions_status": "provisional",
+            "group": "harness",
+            "mass_basis": "allocated",
+            "mass_kg": 2.0,
+            "name": "harness_connectors",
+            "owner": "person_harness",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional engineering allocation; not measured"
+          },
+          {
+            "center_m": [
+              0,
+              0.12,
+              -0.04
+            ],
+            "dimensions_m": [
+              0.1,
+              0.06,
+              0.1
+            ],
+            "dimensions_status": "provisional",
+            "group": "electrical",
+            "mass_basis": "allocated",
+            "mass_kg": 1.2,
+            "name": "wiring_sensors_contactors_remote",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional engineering allocation; not measured"
+          },
+          {
+            "center_m": [
+              -0.17225173431925953,
+              0.06096357176786597,
+              0.23716777760152863
+            ],
+            "dimensions_m": [
+              0.07,
+              0.1,
+              0.032
+            ],
+            "dimensions_status": "provisional",
+            "group": "guide",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.292,
+            "name": "left_guide_block",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "60 mm sheave mass class; assumed profile, not exact rated product"
+          },
+          {
+            "center_m": [
+              -0.33424210097385065,
+              0.06096357176786597,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.048,
+              0.04,
+              0.048
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_nut",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.2,
+            "name": "left_traverse_nut",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed"
+          },
+          {
+            "center_m": [
+              -0.2723046078412129,
+              0.06096357176786597,
+              0.2690177776015287
+            ],
+            "dimensions_m": [
+              0.08,
+              0.08,
+              0.025
+            ],
+            "dimensions_status": "provisional",
+            "group": "carriage",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.25,
+            "name": "left_carriage",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Side-mounted carriage/slide allocation; not strength-rated"
+          },
+          {
+            "center_m": [
+              -0.33424210097385065,
+              0.0,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.016,
+              0.5,
+              0.016
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_screw",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.69,
+            "name": "left_traverse_screw",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification"
+          },
+          {
+            "center_m": [
+              -0.305655565681864,
+              0.0,
+              0.27963444426819534
+            ],
+            "dimensions_m": [
+              0.06,
+              0.5,
+              0.02
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_rails",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.65,
+            "name": "left_traverse_rails",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional side rail/support allocation"
+          },
+          {
+            "center_m": [
+              -0.33424210097385065,
+              -0.26,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.05,
+              0.02,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_bearings",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.175,
+            "name": "left_traverse_bearing_lower",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed"
+          },
+          {
+            "center_m": [
+              -0.33424210097385065,
+              0.26,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.05,
+              0.02,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_bearings",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.175,
+            "name": "left_traverse_bearing_upper",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed"
+          },
+          {
+            "center_m": [
+              -0.26712105048692536,
+              0.26,
+              0.14436722213409767
+            ],
+            "dimensions_m": [
+              0.3884156418594054,
+              0.04,
+              0.07
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_transmission",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.3,
+            "name": "left_traverse_belt_guard",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.42159392732698875,
+                0.0,
+                -0.9067847376533228
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9067847376533228,
+                0.0,
+                -0.42159392732698875
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Oriented belt/pulley/guard envelope with 35 mm radial allowance; not a detailed belt or strength rating"
+          },
+          {
+            "center_m": [
+              0.2277482656807405,
+              0.20330220407296307,
+              0.23716777760152863
+            ],
+            "dimensions_m": [
+              0.07,
+              0.1,
+              0.032
+            ],
+            "dimensions_status": "provisional",
+            "group": "guide",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.292,
+            "name": "right_guide_block",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "60 mm sheave mass class; assumed profile, not exact rated product"
+          },
+          {
+            "center_m": [
+              0.06575789902614934,
+              0.20330220407296307,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.048,
+              0.04,
+              0.048
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_nut",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.2,
+            "name": "right_traverse_nut",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed"
+          },
+          {
+            "center_m": [
+              0.1276953921587871,
+              0.20330220407296307,
+              0.2690177776015287
+            ],
+            "dimensions_m": [
+              0.08,
+              0.08,
+              0.025
+            ],
+            "dimensions_status": "provisional",
+            "group": "carriage",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.25,
+            "name": "right_carriage",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Side-mounted carriage/slide allocation; not strength-rated"
+          },
+          {
+            "center_m": [
+              0.06575789902614934,
+              0.0,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.016,
+              0.5,
+              0.016
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_screw",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.69,
+            "name": "right_traverse_screw",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification"
+          },
+          {
+            "center_m": [
+              0.094344434318136,
+              0.0,
+              0.27963444426819534
+            ],
+            "dimensions_m": [
+              0.06,
+              0.5,
+              0.02
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_rails",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.65,
+            "name": "right_traverse_rails",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30333333333333345,
+                0.0,
+                -0.9528845097328893
+              ],
+              [
+                -0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9528845097328893,
+                0.0,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Provisional side rail/support allocation"
+          },
+          {
+            "center_m": [
+              0.06575789902614934,
+              -0.26,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.05,
+              0.02,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_bearings",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.175,
+            "name": "right_traverse_bearing_lower",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed"
+          },
+          {
+            "center_m": [
+              0.06575789902614934,
+              0.26,
+              0.28873444426819533
+            ],
+            "dimensions_m": [
+              0.05,
+              0.02,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_bearings",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.175,
+            "name": "right_traverse_bearing_upper",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed"
+          },
+          {
+            "center_m": [
+              0.13287894951307466,
+              0.26,
+              0.14436722213409767
+            ],
+            "dimensions_m": [
+              0.3884156418594054,
+              0.04,
+              0.07
+            ],
+            "dimensions_status": "provisional",
+            "group": "traverse_transmission",
+            "mass_basis": "provisional-catalogue-and-geometry",
+            "mass_kg": 0.3,
+            "name": "right_traverse_belt_guard",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.42159392732698886,
+                0.0,
+                -0.9067847376533228
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.9067847376533228,
+                0.0,
+                -0.42159392732698886
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Oriented belt/pulley/guard envelope with 35 mm radial allowance; not a detailed belt or strength rating"
+          },
+          {
+            "center_m": [
+              -0.2913077450512398,
+              0.47,
+              0.0
+            ],
+            "dimensions_m": [
+              0.01738450989752044,
+              0.02,
+              0.5
+            ],
+            "dimensions_status": "provisional",
+            "group": "structure",
+            "mass_basis": "geometry",
+            "mass_kg": 0.46938176723305186,
+            "name": "frame_bar_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified"
+          },
+          {
+            "center_m": [
+              0.2913077450512398,
+              0.47,
+              0.0
+            ],
+            "dimensions_m": [
+              0.01738450989752044,
+              0.02,
+              0.5
+            ],
+            "dimensions_status": "provisional",
+            "group": "structure",
+            "mass_basis": "geometry",
+            "mass_kg": 0.46938176723305186,
+            "name": "frame_bar_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.47,
+              0.24130774505123978
+            ],
+            "dimensions_m": [
+              0.5652309802049591,
+              0.02,
+              0.01738450989752044
+            ],
+            "dimensions_status": "provisional",
+            "group": "structure",
+            "mass_basis": "geometry",
+            "mass_kg": 0.5306182327669478,
+            "name": "frame_bar_front",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.47,
+              -0.24130774505123978
+            ],
+            "dimensions_m": [
+              0.5652309802049591,
+              0.02,
+              0.01738450989752044
+            ],
+            "dimensions_status": "provisional",
+            "group": "structure",
+            "mass_basis": "geometry",
+            "mass_kg": 0.5306182327669478,
+            "name": "frame_bar_back",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified"
+          },
+          {
+            "bore_diameter_m": 0.01,
+            "center_m": [
+              -0.20006277116588586,
+              0.03069442035159981,
+              0.14980281207154778
+            ],
+            "dimensions_m": [
+              0.025,
+              0.10450000000000001,
+              0.025
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_shaft",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.33824791790423125,
+            "name": "left_pivot_shaft",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              -0.18512636837608196,
+              0.03164174165444116,
+              0.1967236917952904
+            ],
+            "dimensions_m": [
+              0.05,
+              0.005999999999999998,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_flange",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.06936047530503715,
+            "name": "left_pivot_flange",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.042,
+            "center_m": [
+              -0.20135169932541208,
+              0.030612671812775934,
+              0.14575380214614866
+            ],
+            "dimensions_m": [
+              0.05,
+              0.09600000000000003,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_housing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.14983135010912743,
+            "name": "left_pivot_housing",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              -0.19028208101418687,
+              0.03131474749914567,
+              0.18052765209369395
+            ],
+            "dimensions_m": [
+              0.03,
+              0.017,
+              0.03
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028823130848982095,
+            "name": "left_pivot_near_inner",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate."
+          },
+          {
+            "bore_diameter_m": 0.03,
+            "center_m": [
+              -0.19028208101418687,
+              0.03131474749914567,
+              0.18052765209369395
+            ],
+            "dimensions_m": [
+              0.042,
+              0.017,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.0611768691510179,
+            "name": "left_pivot_near_outer",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              -0.2084787138545571,
+              0.030160650480455693,
+              0.12336515902923595
+            ],
+            "dimensions_m": [
+              0.03,
+              0.017,
+              0.03
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028823130848982095,
+            "name": "left_pivot_far_inner",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate."
+          },
+          {
+            "bore_diameter_m": 0.03,
+            "center_m": [
+              -0.2084787138545571,
+              0.030160650480455693,
+              0.12336515902923595
+            ],
+            "dimensions_m": [
+              0.042,
+              0.017,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.0611768691510179,
+            "name": "left_pivot_far_outer",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              -0.2124971369401389,
+              0.029905787388828323,
+              0.11074177514416814
+            ],
+            "dimensions_m": [
+              0.042,
+              0.0055,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028,
+            "name": "left_pivot_thrust_fixed",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              -0.2141651616171728,
+              0.029799995162115078,
+              0.10550187994659282
+            ],
+            "dimensions_m": [
+              0.042,
+              0.0055,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028,
+            "name": "left_pivot_thrust_moving",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488214
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation"
+          },
+          {
+            "center_m": [
+              -0.155910304800706,
+              0.04716792765644442,
+              0.215974904156874
+            ],
+            "dimensions_m": [
+              0.061,
+              0.06,
+              0.004
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_yoke",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.11492399999999998,
+            "name": "left_yoke_minus",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328893
+              ],
+              [
+                0.019234950311499598,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved"
+          },
+          {
+            "center_m": [
+              -0.19783722322895314,
+              0.04716792765644442,
+              0.22932157082354068
+            ],
+            "dimensions_m": [
+              0.061,
+              0.06,
+              0.004
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_yoke",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.11492399999999998,
+            "name": "left_yoke_plus",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328893
+              ],
+              [
+                0.019234950311499598,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved"
+          },
+          {
+            "center_m": [
+              -0.26075236424146375,
+              0.004117574545203877,
+              0.1651978456637107
+            ],
+            "dimensions_m": [
+              0.12500000000000003,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.04050000000000001,
+            "name": "mount_left_swivel_brace_0_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488212
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.3033333333333334,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.26053648398246765,
+              -0.032875580130274085,
+              0.16587600705301114
+            ],
+            "dimensions_m": [
+              0.12500000000000003,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.04050000000000001,
+            "name": "mount_left_swivel_brace_0_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488212
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.3033333333333334,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.25503379565285156,
+              -0.014023156211772362,
+              0.1831620283865688
+            ],
+            "dimensions_m": [
+              0.12500000000000003,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.03442500000000001,
+            "name": "mount_left_swivel_brace_0_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488212
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.3033333333333334,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.26625505257107984,
+              -0.014734849373297849,
+              0.14791182433015304
+            ],
+            "dimensions_m": [
+              0.12500000000000003,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.03442500000000001,
+            "name": "mount_left_swivel_brace_0_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488212
+              ],
+              [
+                0.0,
+                0.019234950311499598,
+                0.9998149912291343
+              ],
+              [
+                0.3033333333333334,
+                0.9527082177409667,
+                -0.01832868619730978
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2980717093497508,
+              -0.013066217433775257,
+              0.24906259555251525
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.031265999999999995,
+            "name": "mount_left_swivel_brace_1_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499608,
+                0.9998149912291343,
+                -8.673617379884035e-19
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.3033333333333334
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.26281498248963386,
+              -0.013066217433775257,
+              0.2378392622191819
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.031265999999999995,
+            "name": "mount_left_swivel_brace_1_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499608,
+                0.9998149912291343,
+                -8.673617379884035e-19
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.3033333333333334
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2805512860491904,
+              0.005430359903963726,
+              0.24311184819119835
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0265761,
+            "name": "mount_left_swivel_brace_1_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499608,
+                0.9998149912291343,
+                -8.673617379884035e-19
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.3033333333333334
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2803354057901943,
+              -0.03156279477151424,
+              0.2437900095804988
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0265761,
+            "name": "mount_left_swivel_brace_1_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499608,
+                0.9998149912291343,
+                -8.673617379884035e-19
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.3033333333333334
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2665379037894462,
+              0.034574367333249346,
+              0.2871331719855146
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.017333999999999995,
+            "name": "mount_left_swivel_brace_2_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488652,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498203
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2777591607076745,
+              0.033862674171723915,
+              0.2518829679290988
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.017333999999999995,
+            "name": "mount_left_swivel_brace_2_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488652,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498203
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.2897768956786188,
+              0.03421852075248663,
+              0.2751197366239734
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0147339,
+            "name": "mount_left_swivel_brace_2_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488652,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498203
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.25452016881850187,
+              0.03421852075248663,
+              0.26389640329064
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0147339,
+            "name": "mount_left_swivel_brace_2_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488652,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498203
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              -0.3011420157756135,
+              -0.014379002792535105,
+              0.17842859302502762
+            ],
+            "dimensions_m": [
+              0.046,
+              0.046,
+              0.046
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_joint",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.001944,
+            "name": "left_brace_weld_0",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328893
+              ],
+              [
+                0.019234950311499598,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength"
+          },
+          {
+            "center_m": [
+              -0.271875764624018,
+              -0.012522830087475394,
+              0.2703649360370309
+            ],
+            "dimensions_m": [
+              0.046,
+              0.046,
+              0.046
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_joint",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.001944,
+            "name": "left_brace_weld_1",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488214,
+                -0.9528845097328893
+              ],
+              [
+                0.019234950311499598,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730978,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength"
+          },
+          {
+            "bore_diameter_m": 0.01,
+            "center_m": [
+              0.19993722883411416,
+              0.17303305265669688,
+              0.14980281207154778
+            ],
+            "dimensions_m": [
+              0.025,
+              0.10450000000000001,
+              0.025
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_shaft",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.33824791790423125,
+            "name": "right_pivot_shaft",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              0.21487363162391807,
+              0.17398037395953825,
+              0.1967236917952904
+            ],
+            "dimensions_m": [
+              0.05,
+              0.005999999999999998,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_flange",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.06936047530503715,
+            "name": "right_pivot_flange",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.042,
+            "center_m": [
+              0.19864830067458794,
+              0.17295130411787302,
+              0.14575380214614866
+            ],
+            "dimensions_m": [
+              0.05,
+              0.09600000000000003,
+              0.05
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_pivot_housing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.14983135010912743,
+            "name": "right_pivot_housing",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              0.20971791898581316,
+              0.17365337980424275,
+              0.18052765209369395
+            ],
+            "dimensions_m": [
+              0.03,
+              0.017,
+              0.03
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028823130848982095,
+            "name": "right_pivot_near_inner",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate."
+          },
+          {
+            "bore_diameter_m": 0.03,
+            "center_m": [
+              0.20971791898581316,
+              0.17365337980424275,
+              0.18052765209369395
+            ],
+            "dimensions_m": [
+              0.042,
+              0.017,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.0611768691510179,
+            "name": "right_pivot_near_outer",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              0.19152128614544292,
+              0.17249928278555277,
+              0.12336515902923595
+            ],
+            "dimensions_m": [
+              0.03,
+              0.017,
+              0.03
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028823130848982095,
+            "name": "right_pivot_far_inner",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate."
+          },
+          {
+            "bore_diameter_m": 0.03,
+            "center_m": [
+              0.19152128614544292,
+              0.17249928278555277,
+              0.12336515902923595
+            ],
+            "dimensions_m": [
+              0.042,
+              0.017,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.0611768691510179,
+            "name": "right_pivot_far_outer",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              0.18750286305986114,
+              0.1722444196939254,
+              0.11074177514416814
+            ],
+            "dimensions_m": [
+              0.042,
+              0.0055,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028,
+            "name": "right_pivot_thrust_fixed",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation"
+          },
+          {
+            "bore_diameter_m": 0.025,
+            "center_m": [
+              0.18583483838282722,
+              0.17213862746721215,
+              0.10550187994659282
+            ],
+            "dimensions_m": [
+              0.042,
+              0.0055,
+              0.042
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_bearing",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.028,
+            "name": "right_pivot_thrust_moving",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_annulus_y",
+            "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation"
+          },
+          {
+            "center_m": [
+              0.24408969519929402,
+              0.1895065599615415,
+              0.215974904156874
+            ],
+            "dimensions_m": [
+              0.061,
+              0.06,
+              0.004
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_yoke",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.11492399999999998,
+            "name": "right_yoke_minus",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488236,
+                -0.9528845097328893
+              ],
+              [
+                0.01923495031149967,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved"
+          },
+          {
+            "center_m": [
+              0.20216277677104688,
+              0.1895065599615415,
+              0.22932157082354068
+            ],
+            "dimensions_m": [
+              0.061,
+              0.06,
+              0.004
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_yoke",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.11492399999999998,
+            "name": "right_yoke_plus",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488236,
+                -0.9528845097328893
+              ],
+              [
+                0.01923495031149967,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved"
+          },
+          {
+            "center_m": [
+              0.1392476357585363,
+              0.14645620685030097,
+              0.16519784566371068
+            ],
+            "dimensions_m": [
+              0.125,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0405,
+            "name": "mount_right_swivel_brace_0_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.13946351601753235,
+              0.109463052174823,
+              0.16587600705301117
+            ],
+            "dimensions_m": [
+              0.125,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0405,
+            "name": "mount_right_swivel_brace_0_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.1449662043471485,
+              0.12831547609332472,
+              0.1831620283865688
+            ],
+            "dimensions_m": [
+              0.125,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.034425000000000004,
+            "name": "mount_right_swivel_brace_0_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.13374494742892015,
+              0.12760378293179925,
+              0.14791182433015304
+            ],
+            "dimensions_m": [
+              0.125,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.034425000000000004,
+            "name": "mount_right_swivel_brace_0_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.9528845097328893,
+                0.30327721400617086,
+                -0.005834601594488236
+              ],
+              [
+                0.0,
+                0.01923495031149967,
+                0.9998149912291343
+              ],
+              [
+                0.30333333333333345,
+                0.9527082177409667,
+                -0.01832868619730985
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.10192829065024925,
+              0.12927241487132185,
+              0.24906259555251525
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.031265999999999995,
+            "name": "mount_right_swivel_brace_1_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617097,
+                -0.005834601594488236,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499716,
+                0.9998149912291343,
+                1.734723475976807e-18
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.3033333333333335
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.13718501751036613,
+              0.12927241487132185,
+              0.2378392622191819
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.031265999999999995,
+            "name": "mount_right_swivel_brace_1_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617097,
+                -0.005834601594488236,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499716,
+                0.9998149912291343,
+                1.734723475976807e-18
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.3033333333333335
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.11944871395080965,
+              0.14776899220906084,
+              0.24311184819119833
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0265761,
+            "name": "mount_right_swivel_brace_1_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617097,
+                -0.005834601594488236,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499716,
+                0.9998149912291343,
+                1.734723475976807e-18
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.3033333333333335
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.11966459420980573,
+              0.11077583753358286,
+              0.24379000958049882
+            ],
+            "dimensions_m": [
+              0.09649999999999997,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0265761,
+            "name": "mount_right_swivel_brace_1_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617097,
+                -0.005834601594488236,
+                -0.9528845097328891
+              ],
+              [
+                0.019234950311499716,
+                0.9998149912291343,
+                1.734723475976807e-18
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.3033333333333335
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.13346209621055385,
+              0.17691299963834645,
+              0.2871331719855146
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.017333999999999995,
+            "name": "mount_right_swivel_brace_2_top",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488133,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498043
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.12224083929232553,
+              0.17620130647682103,
+              0.2518829679290988
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.04,
+              0.003
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.017333999999999995,
+            "name": "mount_right_swivel_brace_2_bottom",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488133,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498043
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.11022310432138123,
+              0.17655715305758374,
+              0.2751197366239734
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0147339,
+            "name": "mount_right_swivel_brace_2_left",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488133,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498043
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.14547983118149813,
+              0.17655715305758374,
+              0.26389640329064
+            ],
+            "dimensions_m": [
+              0.05349999999999999,
+              0.003,
+              0.034
+            ],
+            "dimensions_status": "provisional",
+            "group": "mount_structure",
+            "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+            "mass_kg": 0.0147339,
+            "name": "mount_right_swivel_brace_2_right",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                -0.005834601594488133,
+                -0.9528845097328893,
+                0.3032772140061709
+              ],
+              [
+                0.9998149912291344,
+                0.0,
+                0.019234950311498043
+              ],
+              [
+                -0.018328686197308177,
+                0.30333333333333345,
+                0.9527082177409668
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included"
+          },
+          {
+            "center_m": [
+              0.09885798422438652,
+              0.12795962951256198,
+              0.17842859302502762
+            ],
+            "dimensions_m": [
+              0.046,
+              0.046,
+              0.046
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_joint",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.001944,
+            "name": "right_brace_weld_0",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488236,
+                -0.9528845097328893
+              ],
+              [
+                0.01923495031149967,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength"
+          },
+          {
+            "center_m": [
+              0.128124235375982,
+              0.1298158022176217,
+              0.2703649360370309
+            ],
+            "dimensions_m": [
+              0.046,
+              0.046,
+              0.046
+            ],
+            "dimensions_status": "provisional",
+            "group": "swivel_joint",
+            "mass_basis": "provisional-explicit-geometry-or-catalogue",
+            "mass_kg": 0.001944,
+            "name": "right_brace_weld_1",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                0.30327721400617086,
+                -0.005834601594488236,
+                -0.9528845097328893
+              ],
+              [
+                0.01923495031149967,
+                0.9998149912291343,
+                0.0
+              ],
+              [
+                0.9527082177409667,
+                -0.01832868619730985,
+                0.30333333333333345
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.1,
+              0.4
+            ],
+            "dimensions_m": [
+              0.333,
+              0.198,
+              0.164
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "release",
+            "mass_basis": "published_comparator",
+            "mass_kg": 3.581,
+            "name": "air_tank_5L_dry",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Festo CRVZS-5 192159 current mass; archived 2017/05 drawing checked; conservative dimensional envelope; no fitting clearance"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.26,
+              0.4
+            ],
+            "dimensions_m": [
+              0.242,
+              0.088,
+              0.056
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "release",
+            "mass_basis": "published_comparator",
+            "mass_kg": 0.543,
+            "name": "air_buffer_04L_dry",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Festo CRVZS-0.4; body plus clips envelope H+H1; conservative tolerance allowance"
+          },
+          {
+            "center_m": [
+              0.25,
+              0.1,
+              0.4
+            ],
+            "dimensions_m": [
+              0.1,
+              0.12,
+              0.08
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "release",
+            "mass_basis": "published_comparator",
+            "mass_kg": 0.35,
+            "name": "air_regulator_dry",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Festo LR 159625 mass; envelope is an UNVERIFIED allowance, not drawing fit"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.11800000000000001,
+              0.4
+            ],
+            "dimensions_m": [
+              0.28,
+              0.14,
+              0.14
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.07016852428213546,
+            "name": "air_tank_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Initial 4 L / 1.4e+06 Pa gauge / 298.15 K ideal gas; spatial proxy"
+          },
+          {
+            "center_m": [
+              0.0,
+              0.268,
+              0.4
+            ],
+            "dimensions_m": [
+              0.2,
+              0.04,
+              0.04
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.00047357006130500565,
+            "name": "air_buffer_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Initial 0.4 L manifold at ambient; spatial proxy"
+          },
+          {
+            "center_m": [
+              -0.2,
+              -0.26,
+              0.0832104
+            ],
+            "dimensions_m": [
+              0.118,
+              0.014,
+              0.118
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.0001645696145585451,
+            "name": "left_caliper_-0.145_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Ambient chamber gas at initial piston equilibrium; gas location/box tensor PROVISIONAL"
+          },
+          {
+            "center_m": [
+              -0.2,
+              -0.26,
+              -0.0832104
+            ],
+            "dimensions_m": [
+              0.118,
+              0.014,
+              0.118
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.0001645696145585451,
+            "name": "left_caliper_0.145_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Ambient chamber gas at initial piston equilibrium; gas location/box tensor PROVISIONAL"
+          },
+          {
+            "center_m": [
+              0.2,
+              -0.26,
+              0.0832104
+            ],
+            "dimensions_m": [
+              0.118,
+              0.014,
+              0.118
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.0001645696145585451,
+            "name": "right_caliper_-0.145_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Ambient chamber gas at initial piston equilibrium; gas location/box tensor PROVISIONAL"
+          },
+          {
+            "center_m": [
+              0.2,
+              -0.26,
+              -0.0832104
+            ],
+            "dimensions_m": [
+              0.118,
+              0.014,
+              0.118
+            ],
+            "dimensions_status": "drawing envelope or explicitly provisional; uniform mass/tensor proxy",
+            "group": "pneumatic_gas",
+            "mass_basis": "ideal_gas_initial_state",
+            "mass_kg": 0.0001645696145585451,
+            "name": "right_caliper_0.145_initial_gas",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "Ambient chamber gas at initial piston equilibrium; gas location/box tensor PROVISIONAL"
+          },
+          {
+            "center_m": [
+              -0.2,
+              0.3265,
+              0
+            ],
+            "dimensions_m": [
+              0.136,
+              0.08700000000000001,
+              0.136
+            ],
+            "dimensions_status": "Conservative axial body plus all-orientation torque-arm box; no added shaft/adapter/fitting clearance",
+            "group": "interfaces",
+            "mass_basis": "published_comparator",
+            "mass_kg": 3.991612856,
+            "name": "left_hub_bearings_disconnect",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "https://ogura-clutch.com/files/pdf/MZ1.pdf"
+          },
+          {
+            "center_m": [
+              0.2,
+              0.3265,
+              0
+            ],
+            "dimensions_m": [
+              0.136,
+              0.08700000000000001,
+              0.136
+            ],
+            "dimensions_status": "Conservative axial body plus all-orientation torque-arm box; no added shaft/adapter/fitting clearance",
+            "group": "interfaces",
+            "mass_basis": "published_comparator",
+            "mass_kg": 3.991612856,
+            "name": "right_hub_bearings_disconnect",
+            "owner": "equipment",
+            "price": null,
+            "price_status": "unquoted",
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "uniform_box_proxy",
+            "source": "https://ogura-clutch.com/files/pdf/MZ1.pdf"
+          }
+        ],
+        "disconnect_inventory": {
+          "changes": [
+            {
+              "clutch_name": "left_hub_bearings_disconnect",
+              "input_inertia_kg_m2": 0.00213,
+              "output_inertia_kg_m2": 0.00153,
+              "side": "left",
+              "support_name": "left_interface_support_allowance",
+              "unresolved_additional_bridge_span_m": 0.043999999999999984,
+              "upstream_shift_m": 0.11300000000000004
+            },
+            {
+              "clutch_name": "right_hub_bearings_disconnect",
+              "input_inertia_kg_m2": 0.00213,
+              "output_inertia_kg_m2": 0.00153,
+              "side": "right",
+              "support_name": "right_interface_support_allowance",
+              "unresolved_additional_bridge_span_m": 0.043999999999999984,
+              "upstream_shift_m": 0.11300000000000004
+            }
+          ],
+          "coil_total_W": 70.0,
+          "constraints": [
+            "Separate torque limiter retained",
+            "No friction synchronization attributed to tooth clutch",
+            "Loaded switching time remains unverified",
+            "Support allowances are not complete designed mounts",
+            "Modified frame/guards/harness clearances must be regenerated"
+          ],
+          "schema": "n10-tooth-clutch-layout-proposal-v1",
+          "use": "Static inventory/clearance proposal only; moving shaft load paths and finite tooth actuation not joined"
+        },
+        "drum": {
+          "barrel_wall_m": 0.003,
+          "core_radius_m": 0.04,
+          "disc_density_kg_m3": 7850.0,
+          "disc_diameter_m": 0.2032,
+          "disc_mass_kg": 1.0087075241043846,
+          "disc_spin_inertia_kg_m2": 0.005206221970009478,
+          "disc_thickness_m": 0.0039624,
+          "flange_radius_m": 0.075,
+          "flange_thickness_m": 0.003,
+          "hardware_inertia_excludes": "hub/shaft/disconnect pending explicit allocation",
+          "hardware_mass_kg": 1.0496846453806907,
+          "hardware_spin_inertia_kg_m2": 0.0021969333434281864,
+          "material_density_kg_m3": 2700.0,
+          "rope_diameter_m": 0.005,
+          "shaft_axis": [
+            0,
+            1,
+            0
+          ],
+          "width_m": 0.4
+        },
+        "limitations": [
+          "Not a clearance-verified assembly; all occupied envelopes need drawings and moving-clearance review",
+          "Launcher 500 J input is not demonstrated by a catalogue mass or a free-line range claim",
+          "Hub/shaft/disconnect inertia must be bounded before launch acceptance",
+          "No verified level-wind or dynamic brake duty",
+          "Exact motor shaft/flange variant unknown",
+          "All prices unquoted; no cheapness claim",
+          "Harness proxy is not a fitted harness",
+          "Swivel mount material is provisional: joint details, fasteners, guide axle/bearing, keeper and exact material/fit qualification remain open"
+        ],
+        "name": "conditional-direct-winding",
+        "schema": "n03-package-v1",
+        "sources": {
+          "brake": "https://www.wcbranham.com/brakes-caliper-disc/pneumatic-spring-applied-brakes/pfs47-series/4004-0222",
+          "gear": "https://www.nbmito.com/product/straight-tooth-series/plf-series-planetary-gearbox.html",
+          "motor": "https://flipsky.net/products/flipsky-sensored-outrunner-brushless-dc-motor-battle-hardened-63100-140kv-170kv-190kv-5500w"
+        }
+      },
+      "person": {
+        "center_assembly_m": [
+          0.0,
+          -0.45,
+          -0.28
+        ],
+        "dimensions_m": [
+          0.4,
+          1.7,
+          0.25
+        ],
+        "mass_kg": 120.0
+      },
+      "provenance": {
+        "geometry": "N03 editable box and annular proxies",
+        "person": "Rigid-body reduction; articulation and fitted harness remain N11",
+        "rotor_values": "Within declared allocation bounds, not measured. Sweep before mission acceptance.",
+        "runtime": "Existing variational common-stage current/mesh/winding model; no ALE state substitution; current complete listed inventory with explicit sealed-gas/equivalent-route reduction; not complete manufactured BOM",
+        "status": "conditional-assumed",
+        "winding": "Continuous rope-centreline annulus outside the barrel surface; discrete layer radius differences are retained in report, not silently equated"
+      },
+      "rotors": {
+        "gear_and_limiter_J_kg_m2": 0.00413,
+        "motor_J_kg_m2": 0.0002,
+        "output_interface_J_kg_m2": 0.00228
+      },
+      "schema": "n04-input-v1",
+      "straps": [
+        {
+          "chassis_assembly_m": [
+            -0.12,
+            0.0,
+            -0.2
+          ],
+          "damping_N_s_m": 100.0,
+          "person_local_m": [
+            -0.12,
+            0.25,
+            0.0
+          ],
+          "rest_m": 0.2,
+          "stiffness_N_m": 20000.0
+        },
+        {
+          "chassis_assembly_m": [
+            0.12,
+            0.0,
+            -0.2
+          ],
+          "damping_N_s_m": 100.0,
+          "person_local_m": [
+            0.12,
+            0.25,
+            0.0
+          ],
+          "rest_m": 0.2,
+          "stiffness_N_m": 20000.0
+        }
+      ]
+    },
+    "launch": {
+      "initial_gap_m": 0.15,
+      "profile": "equivalent conservative compression spring; unselected actuator",
+      "rear_assembly_m": [
+        -0.17225173431925953,
+        0.12096357176786597,
+        0.23716777760152863
+      ],
+      "stroke_m": 0.4,
+      "trigger_time_s": 0.05,
+      "work_J": 500.0
+    },
+    "payout": {
+      "brake_capacity_Nm": 145.0,
+      "brake_sample_s": 0.005,
+      "capture_brake_delay_s": 0.02,
+      "capture_brake_rise_s": 0.05,
+      "drag_N": 2.0,
+      "stop_buffer_m": 0.25,
+      "stop_damping_N_s_m": 100.0,
+      "stop_stiffness_N_m": 100000.0
+    },
+    "receiver": {
+      "aperture_m": 0.05,
+      "center_m": [
+        -0.17225173431925953,
+        8.520963571767867,
+        0.23716777760152863
+      ],
+      "damping_N_s_m": 80.0,
+      "depth_m": 0.3,
+      "keeper_delay_s": 0.008,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "retention_N": 5000.0,
+      "stiffness_N_m": 10000.0
+    },
+    "schema": "n06-launch-v1",
+    "support": "Current 66.743 kg listed inventory plus 120 kg person. Explicit fixed launch bench; transverse/attitude guides remain for supported N07. No free-body claim."
+  },
+  "mission": {
+    "schema": "n07-mission-v1",
+    "floor_stiffness_N_m": 500000.0,
+    "floor_damping_N_s_m": 1500.0,
+    "slack_speed_m_s": 0.35,
+    "slack_minimum_speed_m_s": 0.025,
+    "slack_velocity_gain_N_s_m": 250.0,
+    "taut_detection_force_N": 5.0,
+    "preload_start_force_N": 8.0,
+    "preload_duration_s": 2.0,
+    "preload_force_factor": 1.04,
+    "position_gain_N_m": 1000.0,
+    "velocity_gain_N_s_m": 900.0,
+    "maximum_command_force_N": 2500.0,
+    "lift_m": 0.5,
+    "lift_duration_s": 3.0,
+    "settle_s": 1.5,
+    "stop_speed_m_s": 0.001,
+    "stop_window_s": 1.0,
+    "stop_timeout_s": 12.0,
+    "decision_sample_s": 0.02,
+    "brake_rise_s": 0.1,
+    "unload_s": 0.5,
+    "brake_sample_s": 0.005,
+    "clutch_capacity_Nm": 120.0,
+    "brake_capacity_Nm": 145.0,
+    "hold_s": 10.5,
+    "scope": "Current listed inventory; sealed-air/equivalent-one-cell diagnostic. All transverse/attitude guides removed at lift start, without resetting state; unilateral launch floor remains.",
+    "support_mode": "free-after-transfer"
+  }
+}

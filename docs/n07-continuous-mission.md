@@ -57,6 +57,52 @@ RHS without advancing the physical state, then retains the original 120 s
 interval budget. Its new launch and mission results must be assessed on their
 own source-bound artifacts; they cannot inherit the original layout's pass.
 
+### Actual supported/free outcomes
+
+`work/n10-relocated-supported-v1` completes at 35.18 s with 0.495549 m person
+rise and more than ten seconds of isolated holding. All of its stated current,
+energy, travel, hold and continuity checks pass; recorded body/equipment boxes
+do not intersect. The physical actuator and cable reductions remain in force.
+
+The corresponding free branch is **not a wearable pass**. Its guide-release
+checkpoint is at 16.98 s (the first subsequently recorded free frame is 17.00 s).
+By the 17.08 s observation the equipment has rotated 19.194 degrees and the
+battery, rear frame bar, left limiter and left disconnect proxies intersect
+the torso box. This is the first sampled intersection, not an exact contact
+onset time. The later nominal run reaches only about 0.10 m rise and rejects
+brake handover at 32 s, but motion after the first intersection is outside this
+no-contact model's useful predictive scope.
+
+`work/n10-released-prefix-check-v1` branches from the **actual unchanged**
+16.98 s physical checkpoint, changes only declared numerical settings, and
+repeats the next 0.1 s at 1e-7/1e-8 with 2/1 ms maximum steps. Both reproduce
+the intersection; maximum position difference is 1.32e-11 m and angle-coordinate
+difference 1.67e-11 rad. Its explicitly truncated runs retain a failed full-
+mission verdict; their separately declared short-prefix comparison passes.
+
+`work/n10-release-load-path-v1` recovers the existing equations' constraint
+reactions at that checkpoint: approximately 438 N fore/aft support force,
+carrier restraint torque `[521.177, 0.207, 313.368]` Nm and person restraint
+torque `[-106.211, 0, 0]` Nm. Both vertical cradle forces are zero at the exact
+release instant; the person later falls back onto the cradle. This is not an
+unreleased vertical-support artifact. Ideal clutch torque is about 87.6 Nm,
+inside its assumed 120 Nm capacity, so that capacity limit is not this failure.
+
+The runtime has **two** tension-only point straps. The separate old eight-
+branch static/structure candidates have not been joined to this 66.743 kg
+moving package. They must not be described as its harness. The required next
+physical detail is an actual load-carrying harness/contact/pickup geometry.
+The entire initial gas weighs only 0.699 N; this weight comparison does not
+bound transient exhaust impulse and does not close the moving-air join.
+
+The broader selected regression now passes 85 tests in 91.598 s. Its retained
+first attempt had nine stale source-bound fixture errors. Unit fixtures now
+construct an explicitly synthetic current model rather than relabelling an
+old trajectory; the actual mission/restart artifacts remain separate evidence.
+Two load-reaction tests independently compare the algebraic projection with
+a direct saddle-point solve. Supported refinement and longer exact replays
+are separate numerical seal obligations, not implied by those test counts.
+
 ## Historical reduced checkpoint
 
 The entry is N06's source-bound retained-projectile restart at 2 s, not N05's
