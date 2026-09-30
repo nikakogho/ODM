@@ -45,8 +45,11 @@ earlier integral attempt that omitted rotor inertia failed stopping and stays
 retained. N09's explicit-remainder and fixed-step implicit candidates fail;
 the existing adaptive solver's accepted 20 ms heat-audited pair also passes
 the declared force comparison and a 0.2 s continuation with exact restart.
-Static 16/28/52-cell comparisons pass; dynamic 52-cell refinement times out,
-so moving spatial qualification remains open. A small output synchronizing brake
+Static 16/28/52-cell comparisons pass. Localized, equivalence-checked Newton
+probes now complete the 52-cell temporal pair, but both dynamic spatial pairs
+fail the unchanged guide-yaw-rate gate. Conservative modes explain only part
+of the discrepancy; see [spatial diagnosis](n09-swivel-spatial-diagnosis.md).
+Moving spatial qualification remains open. A small output synchronizing brake
 passes an independent new-design reference; it is an unselected fallback,
 not a silently added physical component or a common-runtime qualification.
 A no-new-part comparator also passes independently: retain the existing clutch
@@ -55,6 +58,11 @@ fail; this is not yet joined into the common service runtime.
 A separately owned mounted-piston mechanics reference now passes energy,
 momentum, time and restart checks with a sealed gas chamber and moving housing.
 It is not yet the operating pneumatic/brake or common-device join.
+The catalogue-pressure audit also finds all three PI cycles below the stated
+full-release pressure. Their numerical passes do not establish actual caliper
+release. Finite regulated-air sizing exposes a mass/consumption tradeoff and
+the unresolved meaning of the drawing's air-volume value; see
+[supply review](n10-air-supply-design-review.md). No 1 kg supply/endurance claim.
 See [continuous cycles](n10-continuous-cycle-contract.md) and
 [integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
 Both the 20 ms and 100 ms assumed inverter-loss-

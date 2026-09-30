@@ -1,0 +1,32 @@
+{
+  "status": "Public-source sizing comparator, not selected or purchased hardware",
+  "checked_on": "2026-09-30",
+  "caliper": {
+    "url": "https://cdn.wcbranham.com/files/PFS47_Series_DimPrint021709.pdf",
+    "local": "work/r31-light-caliper-source-v1/pfs47-drawing.pdf",
+    "visually_checked": true,
+    "release_psi_gauge": 85,
+    "maximum_psi_gauge": 100,
+    "air_volume_cu_in_to_retract": 10,
+    "volume_reference_pressure": "not stated; do not infer"
+  },
+  "tank_family": {
+    "url": "https://www.festo.com/media/catalog/202729_documentation.pdf",
+    "secondary_url": "https://www.festo.com/modules/fox/bff/occ/v2/fox_at/articles/160234/datasheet/?lang=en_AT",
+    "extraction": "Primary web PDF text; direct download denied. No locally archived family PDF or visual table verification yet.",
+    "pressure_rating_bar_gauge": 16,
+    "small_tank_volume_tolerance_fraction": 0.2,
+    "volume_L_and_dry_mass_kg": [[0.1,0.226],[0.4,0.543],[0.75,0.736],[2,1.681],[5,3.581],[10,6.459],[20,10.208]]
+  },
+  "regulator_comparator": {
+    "part": "Festo LR-1/4-D-MINI 159625",
+    "url": "https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/EN_GB/159625.pdf",
+    "local": "work/n10-air-supply-sources-v1/festo-lr-mini.pdf",
+    "visually_checked_page_1": true,
+    "maximum_input_bar": 16,
+    "output_range_bar": [0.5,12],
+    "maximum_hysteresis_bar": 0.2,
+    "mass_kg": 0.350,
+    "unresolved": ["dynamic droop", "creep", "flow-specific response", "downstream overpressure protection", "mounting and price"]
+  }
+}
