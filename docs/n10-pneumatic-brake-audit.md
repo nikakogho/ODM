@@ -62,3 +62,44 @@ leakage, no tensile pad contact and exact limiting energy/mass balances.
 Then connect its pad force to the existing friction/thermal ports and restart
 all pneumatic/valve memory. Keep drawing-confirmed dimensions separate from
 explicit sensitivity ranges. This is computable work, not a human-only blocker.
+
+## D.2a reference checkpoint
+
+`scripts/n10_pneumatic.py` now implements that small fixed-housing reference.
+It uses ideal-gas reservoir/chamber states and nozzle-equivalent flow based on
+the [NASA compressible mass-flow formulation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/).
+The effective area includes an assumed discharge coefficient; it is not a
+measured valve characteristic. Finite piston inertia, preloaded linear spring,
+unilateral compliant pad/stop contact and damping share an energy balance.
+Exhaust mass/enthalpy, ambient pressure work and signed thermal exchange are
+retained. Reservoir depletion is real, not an infinite pressure source.
+
+Four focused tests pass in `work/n10-pneumatic-tests-v1` (6.219 s). The six-case
+`work/n10-pneumatic-reference-v1` campaign completes in 43.103 s with unchanged
+sources. All conservation gates pass; the largest sampled energy discrepancy
+is below 1e-9 J. Full histories are losslessly stored in `histories.zip`; each
+entry's SHA256 was checked against its original JSON before compression cleanup.
+
+| After the release phase | Final pad force in this reference |
+| --- | ---: |
+| Power removed, exhaust available | 4591.4 N |
+| Power removed, exhaust blocked | 0 N |
+| Supply stuck open while exhaust opens | 145.2 N |
+| Small reservoir, then vent | 4594.9 N |
+| Low initial pressure, then vent | 4595.0 N |
+| Supply open with larger leak | 2338.9 N |
+
+These are **piston/pad forces, not drum torque or human loads**. Small-reservoir
+and low-pressure release phases retain pad contact. Blocked exhaust and a
+stuck supply have distinctly different outcomes, not a generic safe shutdown.
+This reference predicts pad clearance below the catalogue's stated complete
+release pressure: its assumed spring/dead-volume/travel inputs are consequently
+not a calibrated PFS47 release model, and no manufacturer release guarantee is
+inferred from the result.
+
+Observed piston housing reactions reach approximately 50.6 N. A later freely
+moving carrier join cannot simply add piston kinetic energy while leaving its
+mass/reaction absent from the shared mechanics. The next supported-housing join
+must enforce that boundary; N11/N13 must own or justify a bounded reduction of
+the internal moving mass. Regulator/refill, valve delays/pilot power, the actual
+release-supply mass/geometry and the common friction/thermal join remain open.

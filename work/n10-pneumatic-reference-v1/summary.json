@@ -1,0 +1,479 @@
+{
+  "cases": [
+    {
+      "name": "release_then_power_loss",
+      "parameters": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 85.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665748.3127696879,
+            "chamber_pressure_Pa": 630861.947187355,
+            "reservoir_temperature_K": 295.4415170997336,
+            "chamber_temperature_K": 338.41956207999675,
+            "pad_force_N": 0.0,
+            "supply_flow_kg_s": 0.00071901271388497,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": 0.0010520111735955106
+          },
+          "nfev": 49839
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": true,
+            "powered": false,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665780.7281772783,
+            "chamber_pressure_Pa": 101663.54585483491,
+            "reservoir_temperature_K": 295.45590220144874,
+            "chamber_temperature_K": 272.55957047112474,
+            "pad_force_N": 4591.402356245697,
+            "supply_flow_kg_s": 0.0,
+            "vent_flow_kg_s": 2.9608794861027572e-05,
+            "piston_position_m": -9.182803954714571e-05
+          },
+          "nfev": 68404
+        }
+      ],
+      "max_energy_error_J": 9.63154889177531e-10,
+      "max_mass_error_kg": 3.9898639947466563e-17,
+      "peak_housing_reaction_N": 50.031177647161314,
+      "peak_chamber_gauge_psi": 76.80284086649068,
+      "peak_reservoir_gauge_psi": 85.00000000000001,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    },
+    {
+      "name": "blocked_exhaust",
+      "parameters": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 85.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665748.3127696879,
+            "chamber_pressure_Pa": 630861.947187355,
+            "reservoir_temperature_K": 295.4415170997336,
+            "chamber_temperature_K": 338.41956207999675,
+            "pad_force_N": 0.0,
+            "supply_flow_kg_s": 0.00071901271388497,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": 0.0010520111735955106
+          },
+          "nfev": 49839
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": true,
+            "powered": false,
+            "supply_stuck_open": false,
+            "exhaust_blocked": true,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665780.7281772791,
+            "chamber_pressure_Pa": 622220.9603594033,
+            "reservoir_temperature_K": 295.45590220144913,
+            "chamber_temperature_K": 323.0692776036776,
+            "pad_force_N": 0.0,
+            "supply_flow_kg_s": 0.0,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": 0.0009590060792246277
+          },
+          "nfev": 35925
+        }
+      ],
+      "max_energy_error_J": 2.8421709430404007e-11,
+      "max_mass_error_kg": 3.9898639947466563e-17,
+      "peak_housing_reaction_N": 14.714537932336738,
+      "peak_chamber_gauge_psi": 76.8480534662172,
+      "peak_reservoir_gauge_psi": 85.00000000000001,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    },
+    {
+      "name": "supply_stuck_open",
+      "parameters": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 85.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665748.3127696879,
+            "chamber_pressure_Pa": 630861.947187355,
+            "reservoir_temperature_K": 295.4415170997336,
+            "chamber_temperature_K": 338.41956207999675,
+            "pad_force_N": 0.0,
+            "supply_flow_kg_s": 0.00071901271388497,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": 0.0010520111735955106
+          },
+          "nfev": 49839
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": false,
+            "powered": false,
+            "supply_stuck_open": true,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 629161.11970911,
+            "chamber_pressure_Pa": 520082.95179047796,
+            "reservoir_temperature_K": 290.7275938182134,
+            "chamber_temperature_K": 291.7150981348987,
+            "pad_force_N": 145.16017023006793,
+            "supply_flow_kg_s": 0.0011572948182563445,
+            "vent_flow_kg_s": 0.001230650318414763,
+            "piston_position_m": -2.9028779167139833e-06
+          },
+          "nfev": 55551
+        }
+      ],
+      "max_energy_error_J": 2.8421709430404007e-11,
+      "max_mass_error_kg": 7.806255641895632e-17,
+      "peak_housing_reaction_N": 14.714537932336738,
+      "peak_chamber_gauge_psi": 76.80284086649068,
+      "peak_reservoir_gauge_psi": 85.00000000000001,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    },
+    {
+      "name": "small_reservoir",
+      "parameters": {
+        "reservoir_volume": 2e-05,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 85.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 381219.76405357005,
+            "chamber_pressure_Pa": 381161.19897542504,
+            "reservoir_temperature_K": 256.99566613508614,
+            "chamber_temperature_K": 327.03275993949256,
+            "pad_force_N": 1621.3856992610065,
+            "supply_flow_kg_s": 2.4600540265111103e-05,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": -3.24276763104447e-05
+          },
+          "nfev": 27099
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": false,
+            "powered": false,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 401528.866652754,
+            "chamber_pressure_Pa": 101337.70830255208,
+            "reservoir_temperature_K": 270.6868538520736,
+            "chamber_temperature_K": 292.77656683258107,
+            "pad_force_N": 4594.864951951873,
+            "supply_flow_kg_s": 0.0,
+            "vent_flow_kg_s": 5.535644590976006e-06,
+            "piston_position_m": -9.189729875307853e-05
+          },
+          "nfev": 26305
+        }
+      ],
+      "max_energy_error_J": 3.1590730031894054e-11,
+      "max_mass_error_kg": 1.0299920638612292e-18,
+      "peak_housing_reaction_N": 7.149503090081453,
+      "peak_chamber_gauge_psi": 41.49385046354711,
+      "peak_reservoir_gauge_psi": 85.0,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    },
+    {
+      "name": "insufficient_initial_pressure",
+      "parameters": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 30.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 303414.93554011435,
+            "chamber_pressure_Pa": 303272.85976118624,
+            "reservoir_temperature_K": 296.8331727394588,
+            "chamber_temperature_K": 330.1394292325685,
+            "pad_force_N": 2449.0486066512563,
+            "supply_flow_kg_s": 3.1801641311553344e-05,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": -4.898097025520025e-05
+          },
+          "nfev": 24046
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": false,
+            "powered": false,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 303430.6450742662,
+            "chamber_pressure_Pa": 101329.40042191923,
+            "reservoir_temperature_K": 296.8485414979421,
+            "chamber_temperature_K": 294.9630357679964,
+            "pad_force_N": 4594.953237781585,
+            "supply_flow_kg_s": 0.0,
+            "vent_flow_kg_s": 3.2453176915025285e-06,
+            "piston_position_m": -9.189906465649986e-05
+          },
+          "nfev": 25587
+        }
+      ],
+      "max_energy_error_J": 1.3301360013429075e-11,
+      "max_mass_error_kg": 1.1275702593849246e-17,
+      "peak_housing_reaction_N": 3.3276181469191215,
+      "peak_chamber_gauge_psi": 29.310327260397,
+      "peak_reservoir_gauge_psi": 29.999999999999996,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    },
+    {
+      "name": "larger_release_leak",
+      "parameters": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 2e-05,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-06,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4
+      },
+      "initial_charge_psi": 85.0,
+      "phases": [
+        {
+          "phase": "release",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 0.0
+          },
+          "end": {
+            "reservoir_pressure_Pa": 665748.3127696879,
+            "chamber_pressure_Pa": 630861.947187355,
+            "reservoir_temperature_K": 295.4415170997336,
+            "chamber_temperature_K": 338.41956207999675,
+            "pad_force_N": 0.0,
+            "supply_flow_kg_s": 0.00071901271388497,
+            "vent_flow_kg_s": 0.0,
+            "piston_position_m": 0.0010520111735955106
+          },
+          "nfev": 49839
+        },
+        {
+          "phase": "after",
+          "control": {
+            "release": true,
+            "powered": true,
+            "supply_stuck_open": false,
+            "exhaust_blocked": false,
+            "leakage_area": 2e-06
+          },
+          "end": {
+            "reservoir_pressure_Pa": 616095.4952672638,
+            "chamber_pressure_Pa": 313635.2812471743,
+            "reservoir_temperature_K": 288.9931047223028,
+            "chamber_temperature_K": 289.5788767973652,
+            "pad_force_N": 2338.9326653020785,
+            "supply_flow_kg_s": 0.0014646902718098511,
+            "vent_flow_kg_s": 0.0014897485495118064,
+            "piston_position_m": -4.677856075136686e-05
+          },
+          "nfev": 66303
+        }
+      ],
+      "max_energy_error_J": 6.111804395914078e-10,
+      "max_mass_error_kg": 7.632783294297951e-17,
+      "peak_housing_reaction_N": 50.64396152122871,
+      "peak_chamber_gauge_psi": 76.80284086649068,
+      "peak_reservoir_gauge_psi": 85.00000000000001,
+      "thermal_pressure_rating_confirmed": false,
+      "hardware_qualified": false,
+      "conservation_pass": true
+    }
+  ],
+  "source_manifest": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_n10_pneumatic.py": "baeb1d1e9311b6c9adaa980f96846c43f82557fd2545fb9b30b5f3034de8af3a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_pneumatic.py": "47d0a7fb2ce6fc3c5c241a65af12b211b58577c59072a6fb54bafd0bfb58f28c"
+  },
+  "sources_unchanged": true,
+  "elapsed_s": 43.10348529997282,
+  "scope": "Fixed housing pneumatic reference only; not cable/drum join, measured caliper dynamics, supply package or release qualification."
+}

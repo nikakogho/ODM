@@ -1,0 +1,128 @@
+"""Bounded pneumatic/spring/pad reference; NOT a calibrated PFS47 model.
+
+Finite ideal-gas reservoir/chamber, nozzle-equivalent restrictions, compliant
+non-adhesive stops and explicit exported mass/energy. Unknown dead volume,
+flow area, spring curve and piston travel are sensitivity parameters. No
+regulator, refill, valve-coil power or valve-delay qualification is implied.
+"""
+from dataclasses import dataclass
+import math
+import numpy as np
+
+NAMES=('reservoir_mass','reservoir_energy','chamber_mass','chamber_energy',
+       'piston_position','piston_velocity','mass_export','enthalpy_export',
+       'ambient_work','heat_export')
+
+
+@dataclass(frozen=True)
+class Parameters:
+    reservoir_volume: float = .001
+    dead_volume: float = .00002
+    piston_area: float = math.pi*(4.625*.0254)**2/4
+    piston_mass: float = .25
+    spring_preload: float = 4595.*1.02
+    spring_stiffness: float = 1e6
+    piston_damping: float = 100.
+    pad_stiffness: float = 5e7
+    pad_damping: float = 200.
+    stop_position: float = .002
+    stop_stiffness: float = 1e8
+    stop_damping: float = 200.
+    supply_area: float = 1e-6
+    vent_area: float = 1e-6
+    reservoir_conductance: float = .1
+    chamber_conductance: float = .3
+    ambient_pressure: float = 101325.
+    ambient_temperature: float = 298.15
+    gas_constant: float = 287.05
+    gamma: float = 1.4
+
+    def __post_init__(self):
+        nonnegative={'piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance'}
+        for key,value in vars(self).items():
+            if type(value) not in (int,float) or not math.isfinite(value) or (value<0 if key in nonnegative else value<=0):raise ValueError('Finite physical pneumatic parameter required')
+        if self.gamma<=1:raise ValueError('Gas gamma must exceed one')
+        closed=-self.spring_preload/(self.spring_stiffness+self.pad_stiffness)
+        if self.dead_volume+self.piston_area*closed<=0:raise ValueError('Positive closed chamber volume required')
+
+    @property
+    def cv(self):return self.gas_constant/(self.gamma-1)
+    @property
+    def cp(self):return self.gamma*self.cv
+
+
+@dataclass(frozen=True)
+class Control:
+    release: bool = False
+    powered: bool = True
+    supply_stuck_open: bool = False
+    exhaust_blocked: bool = False
+    leakage_area: float = 0.
+
+    def __post_init__(self):
+        for key in ('release','powered','supply_stuck_open','exhaust_blocked'):
+            if type(getattr(self,key)) is not bool:raise ValueError('Boolean valve condition required')
+        if type(self.leakage_area) not in (int,float) or not math.isfinite(self.leakage_area) or self.leakage_area<0:raise ValueError('Nonnegative finite leakage area required')
+
+
+def mass_flow(p,upstream_pressure,upstream_temperature,downstream_pressure,area):
+    """Isentropic nozzle-equivalent flow; area includes discharge coefficient."""
+    if any(not math.isfinite(x) or x<=0 for x in (upstream_pressure,upstream_temperature,downstream_pressure)) or not math.isfinite(area) or area<0:raise ValueError('Positive absolute gas inputs required')
+    if upstream_pressure<=downstream_pressure or area==0:return 0.
+    g=p.gamma;ratio=max(downstream_pressure/upstream_pressure,(2/(g+1))**(g/(g-1)))
+    return area*upstream_pressure/math.sqrt(p.gas_constant*upstream_temperature)*math.sqrt(max(0.,2*g/(g-1)*(ratio**(2/g)-ratio**((g+1)/g))))
+
+
+def initial(p,reservoir_gauge_pressure=85*6894.757293):
+    if not math.isfinite(reservoir_gauge_pressure) or reservoir_gauge_pressure<0:raise ValueError('Finite nonnegative charge pressure required')
+    x=-p.spring_preload/(p.spring_stiffness+p.pad_stiffness)
+    mr=(p.ambient_pressure+reservoir_gauge_pressure)*p.reservoir_volume/(p.gas_constant*p.ambient_temperature)
+    mc=p.ambient_pressure*(p.dead_volume+p.piston_area*x)/(p.gas_constant*p.ambient_temperature)
+    return np.array((mr,mr*p.cv*p.ambient_temperature,mc,mc*p.cv*p.ambient_temperature,x,0.,0.,0.,0.,0.))
+
+
+def gas(p,state):
+    y=np.asarray(state,dtype=float)
+    if y.shape!=(10,) or not np.all(np.isfinite(y)) or min(y[:4])<=0:raise ValueError('Complete positive gas state required')
+    volume=p.dead_volume+p.piston_area*y[4]
+    if volume<=0:raise ValueError('Nonpositive moving chamber volume')
+    return ((p.gamma-1)*y[1]/p.reservoir_volume,y[1]/(y[0]*p.cv),
+            (p.gamma-1)*y[3]/volume,y[3]/(y[2]*p.cv))
+
+
+def contacts(p,x,v):
+    pad_elastic=p.pad_stiffness*max(0.,-x)
+    stop_elastic=p.stop_stiffness*max(0.,x-p.stop_position)
+    pad=max(0.,pad_elastic-p.pad_damping*v) if x<0 else 0.
+    stop=max(0.,stop_elastic+p.stop_damping*v) if x>p.stop_position else 0.
+    heat=(pad-pad_elastic)*(-v)+(stop-stop_elastic)*v
+    return pad,stop,heat
+
+
+def accounted(p,state):
+    y=np.asarray(state);x,v=y[4:6]
+    stored=p.spring_preload*x+.5*p.spring_stiffness*x*x+.5*p.piston_mass*v*v
+    stored+=.5*p.pad_stiffness*min(0.,x)**2+.5*p.stop_stiffness*max(0.,x-p.stop_position)**2
+    return float(y[1]+y[3]+stored+sum(y[7:]))
+
+
+def evaluate(p,state,control):
+    if not isinstance(control,Control):raise ValueError('Explicit pneumatic valve state required')
+    y=np.asarray(state);pr,tr,pc,tc=gas(p,y);x,v=y[4:6]
+    release=control.release and control.powered
+    supply=mass_flow(p,pr,tr,pc,p.supply_area) if release or control.supply_stuck_open else 0.
+    exhaust_area=(0. if release or control.exhaust_blocked else p.vent_area)+control.leakage_area
+    if pc>=p.ambient_pressure:
+        vent=mass_flow(p,pc,tc,p.ambient_pressure,exhaust_area);enthalpy=vent*p.cp*tc
+    else:
+        vent=-mass_flow(p,p.ambient_pressure,p.ambient_temperature,pc,exhaust_area);enthalpy=vent*p.cp*p.ambient_temperature
+    qr=p.reservoir_conductance*(p.ambient_temperature-tr)
+    qc=p.chamber_conductance*(p.ambient_temperature-tc)
+    pad,stop,contact_heat=contacts(p,x,v)
+    force=(pc-p.ambient_pressure)*p.piston_area-p.spring_preload-p.spring_stiffness*x-p.piston_damping*v+pad-stop
+    advected=supply*p.cp*tr
+    rates=np.array((-supply,-advected+qr,supply-vent,advected-enthalpy-pc*p.piston_area*v+qc,
+                    v,force/p.piston_mass,vent,enthalpy,p.ambient_pressure*p.piston_area*v,
+                    -qr-qc+p.piston_damping*v*v+contact_heat))
+    return rates,dict(reservoir_pressure_Pa=pr,chamber_pressure_Pa=pc,reservoir_temperature_K=tr,chamber_temperature_K=tc,
+                      pad_force_N=pad,supply_flow_kg_s=supply,vent_flow_kg_s=vent,piston_position_m=x)

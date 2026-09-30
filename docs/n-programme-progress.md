@@ -42,6 +42,11 @@ capacity, including static selection and dense-output capacity-loss events.
 Thirty-seven focused checks pass in `work/n10-feedback-tests-v1`. Physical
 actuator delays, wear and fault plumbing remain open; temperature thresholds
 are explicit sensitivity inputs, not measured or manufacturer ratings.
+N10D.2a adds a separately tested finite-air/piston/pad reference and six fault
+scenarios. It is not yet the shared cable runtime. Fresh manufacturer evidence
+also excludes treating the selected PFS calipers as continuous service brakes;
+see [the actuation audit](n10-pneumatic-brake-audit.md). Routine service stopping
+must use the motor/regen/dump path or a separately qualified service brake.
 
 ## N01 — mission and acceptance contract
 
