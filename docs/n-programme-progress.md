@@ -10,14 +10,16 @@ The fresh restricted-air **bidirectional full service run now completes** at
 electrical isolation and a full 0.7 s hold. Its original physical checks and
 separate source-bound pressure/temperature review pass. The frozen wrapper's
 known scalar-capacity reporting error remains a reporting failure. A fresh
-tighter repeat and exact hold replay are underway; no temporal pair is yet
-credited. Venting also reaches 220.761 K chamber gas, outside any verified
+tighter repeat is underway; both hold and motion/controller-memory replays
+match exactly, but no temporal pair is yet credited. Venting also reaches
+220.761 K chamber gas, outside any verified
 low-temperature assembly claim. See [completed single-run checkpoint](n10-armed-service-checkpoint.md).
 
-Finite independent caliper-body heat storage has a prepared conservative port
-with 11 passing selected checks. Its common-runtime integration is being
-developed and tested in an isolated checkout while the main physical campaign
-remains frozen. It is not yet promoted or credited as an endurance result;
+Finite independent caliper-body heat storage is joined in the isolated
+`n10-finite-caliper-bodies` checkout at `8877c1c1`; its 36 runtime checks and
+25 service/input checks pass on their separate source snapshots. The first
+full finite-body service is running while the main physical campaign remains
+frozen. It is not yet promoted or credited as an endurance result;
 see [the thermal join](n10-finite-caliper-body-join.md).
 
 Both the full isolated hold and motion/settling saved-state replays now match
@@ -29,6 +31,25 @@ equality criterion. The finite-body integration is checkpointed separately at
 and 25 service/input checks pass on their named snapshots. Its first complete
 service cycle is now running. Neither its completion nor main-branch promotion
 is yet credited.
+
+The [seal-temperature audit](n10-seal-temperature-boundary.md) finds no usable
+assembly-specific cold-transient rating in the checked public information.
+Bulk-body heat storage does not identify the local seal's temperature or
+establish that the cold exhaust transient is acceptable.
+
+N09's isolated cost investigation (`0289a306`, `7877326f`, `c0c11205`) finds
+an exact constrained structured-mass response with about 1.6x warmed operation
+speedup, but repeated Newton failures still dominate the stalled 196-cell
+case. The smaller derivative-step hypothesis is not supported by the initial
+directional checks. These are diagnostic checkpoints, not another qualified
+motion or an N09 completion. The main simulation's physical sources are
+unchanged by that isolated work.
+
+### Earlier checkpoint sequence
+
+The paragraphs below preserve the evolving evidence at its named snapshots;
+an earlier "next" or "running" statement is historical when superseded by
+the current integration boundary above.
 
 Latest N10 arming evidence: restricted air at the existing service timing
 fails the actual two-caliper release guard at 1.2 s (254.015 kPa gauge versus
