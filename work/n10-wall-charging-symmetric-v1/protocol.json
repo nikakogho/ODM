@@ -1,0 +1,53 @@
+{
+  "scope": "Prospective finite-wall/charging-flow screen, not a vessel qualification.\n\nOne bank, constant supported housing and 50 V external bus. No mechanical\npayload, no free-body gas momentum. Fixed initial state, no store resets.\nChanging regulator_area also bounds failed-open area: it represents a\npermanent series restriction, not an optimistic fault-only controller.\n",
+  "cases": [
+    {
+      "name": "adiabatic_fast",
+      "area": 4e-06,
+      "G": 0.0,
+      "fraction": 1.0
+    },
+    {
+      "name": "weak_fast",
+      "area": 4e-06,
+      "G": 0.05,
+      "fraction": 0.1
+    },
+    {
+      "name": "strong_throttled",
+      "area": 4e-07,
+      "G": 5.0,
+      "fraction": 0.1
+    }
+  ],
+  "symmetric": true,
+  "tolerances": [
+    1e-07,
+    1e-08
+  ],
+  "maximum_steps_s": [
+    0.01,
+    0.005
+  ],
+  "case_budget_s": 90.0,
+  "campaign_budget_s": 900.0,
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_wall_charging_screen.py": "52199638c85c94e113244cd31e356bec5dc0bd0a5fa4204b707f6a1921d4fa81",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_caliper_bank.py": "e628c57bf63ac01289d1a2c958b3eaaa954aa5b5fc31730b26452ad5b230c8bb",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_regulated_supply.py": "f8b71e26f0adef2d974f3665490c48a17a9da3676579fcb31989293ea3e0614a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_pneumatic.py": "9b70e02c3e5de6695e2bbd4d13427822877c4eee0169f9c3a36a4cea6a7ad8df",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_valves.py": "a987f88ade4ca87df170c63a886450089974a6ab2c33a79532d73d0b303dd493",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_relief_port.py": "a6b69023a3a45437d08e5041dd0cdeb67223976521958cc5d2ca32350c929311",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_gas_wall.py": "ee267ffd12e679e54cc67ea2bc5bcfe7342cb0d586d8b3e86dab8f007e3f127d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\artifact_json.py": "4351190da7849ba4ffcc50230e09cdc1ba94bb6e3d5752b757c19bed1f134bc3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_n10_regulated_supply.py": "8dd0b494f247dbd36b868f457ba67505fa75274f7a929357bd194bbb56f93078",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_symmetric_bank.py": "1bc46c8a5d0d4eb101630076b69891e9101e0fb1cddb07bfeea5c13b2231c58d",
+    "scripts\\n10_viscous_restriction.py": "70156c5ac3d76463efd16538c232fd8c17d530e40247fa31681af0c672708f09"
+  },
+  "temperature_limit_K": 373.15,
+  "minimum_late_release_gauge_Pa": 586054.369905,
+  "energy_gate_J": 1e-05,
+  "mass_gate_kg": 1e-10,
+  "peak_sampled_temperature_pair_K": 0.05,
+  "thermal_basis": "Provisional effective wall fraction 0.1 or 1, nominal dry masses times assumed 400 J/kg/K; G values are explicit hypotheses, not measured convection. Ambient wall cooling zero."
+}

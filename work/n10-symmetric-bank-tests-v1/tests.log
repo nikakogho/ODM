@@ -1,0 +1,19 @@
+test_every_asymmetric_actuator_state_and_input_rejected (scripts.test_n10_symmetric_bank.Tests.test_every_asymmetric_actuator_state_and_input_rejected) ... ok
+test_exact_lift_rates_and_energy_for_different_counts (scripts.test_n10_symmetric_bank.Tests.test_exact_lift_rates_and_energy_for_different_counts) ... FAIL
+test_jacobian_direction_uses_same_rhs_not_modified_physics (scripts.test_n10_wall_screen.Tests.test_jacobian_direction_uses_same_rhs_not_modified_physics) ... ok
+test_parameter_restriction_changes_healthy_and_fault_area (scripts.test_n10_wall_screen.Tests.test_parameter_restriction_changes_healthy_and_fault_area) ... ok
+test_unit_aware_comparison_rejects_corruption (scripts.test_n10_wall_screen.Tests.test_unit_aware_comparison_rejects_corruption) ... ok
+
+======================================================================
+FAIL: test_exact_lift_rates_and_energy_for_different_counts (scripts.test_n10_symmetric_bank.Tests.test_exact_lift_rates_and_energy_for_different_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_symmetric_bank.py", line 17, in test_exact_lift_rates_and_energy_for_different_counts
+    eps=1e-8;self.assertAlmostEqual((s.bank.accounted(p,s.expand(p,z+eps*small),[0.]*k)-s.bank.accounted(p,s.expand(p,z-eps*small),[0.]*k))/(2*eps),meta['pilot_power_W'],delta=1e-4)
+             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(2.22235030378215) != 2.2222222222222223 within 0.0001 delta (np.float64(0.00012808155992782844) difference)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.107s
+
+FAILED (failures=1)

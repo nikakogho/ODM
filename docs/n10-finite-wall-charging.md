@@ -79,3 +79,18 @@ can eliminate three duplicate chamber/valve state blocks while reconstructing
 the same full bank for every RHS evaluation. It must reject asymmetric data
 and agree with full-state rates/energy before use; it is not an approximation
 or a license to apply this reduction to one-sided faults or moving mounts.
+
+The exact symmetry algebra passes five focused new/legacy checks in 1.179 s,
+including 1/2/4-caliper rate/energy equality and rejection of every asymmetric
+chamber/valve field. Its first energy-derivative test used an unresolved 1e-8
+finite difference; two resolvable steps (1e-6 and 1e-7) pass the unchanged
+power gate. Both test receipts are retained. Nevertheless the symmetric
+full-cycle run also hits the 90 s ceiling during application, so it is not
+adopted as a proven speedup or a qualified trajectory.
+
+Do not continue method tuning for the thermal design question. The next
+screen separates **closed-caliper charging plus regulator fault** from release/
+application. It can reject hot charging quickly but cannot credit release
+performance. A surviving thermal candidate still needs the full common
+runtime cycle. This is a smaller falsifiable scenario, not a waiver of the
+failed full-cycle or a claim that cooling has repaired brake dynamics.

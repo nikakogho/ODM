@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.integrate import solve_ivp
 from scripts import n10_caliper_bank as bank,artifact_json,run_n10_regulated_supply as old_reference
+from work import n10_symmetric_bank as symmetry
 
 
 CASES=[dict(name='adiabatic_fast',area=4e-6,G=0.,fraction=1.),
@@ -37,38 +38,42 @@ def scales(p):
     return np.r_[old_reference.scales(p.supply),np.tile([1.,1.,100.],p.supply.count),[1.,.001,100.] if p.relief is not None else [],[100.,100.,100.] if p.walls is not None else []]
 
 
-def jacobian(rhs,t,y,p):
+def jacobian(rhs,t,y,p,indices=None):
     J=np.empty((len(y),len(y)))
-    for j,step in enumerate(1e-7*np.maximum(scales(p),abs(y))):
+    scale=scales(p) if indices is None else scales(p)[indices]
+    for j,step in enumerate(1e-7*np.maximum(scale,abs(y))):
         plus=y.copy();minus=y.copy();plus[j]+=step;minus[j]-=step
         J[:,j]=(rhs(t,plus)-rhs(t,minus))/(2*step)
     return J
 
 
-def probe(p,tol,maximum_step,budget_s=90.):
+def probe(p,tol,maximum_step,budget_s=90.,symmetric=False):
     began=time.perf_counter();gravity=np.zeros(4);y=bank.initial(p,gravity);initial=y.copy();phases=[];samples=[];failure=None;release_min=float('inf')
     def event(t,z):return min(bank.pressure_margins(p,z))
     event.terminal=True;event.direction=-1
+    lift=(lambda z:symmetry.expand(p,z)) if symmetric else (lambda z:z)
     for start,end,release,fault,label in ((0.,1.,False,'healthy','charge'),(1.,2.5,True,'healthy','release'),(2.5,3.5,False,'healthy','apply'),(3.5,3.6,False,'open','regulator_failure')):
         controls=(bank.supply.gas.Control(release=release),)*4
         def rhs(t,z):
             if time.perf_counter()-began>budget_s:raise RuntimeError('Case runtime budget')
-            return bank.evaluate(p,z,controls,50.,gravity,fault)[0]
+            return (symmetry.evaluate if symmetric else bank.evaluate)(p,z,controls,50.,gravity,fault)[0]
+        pressure_event=lambda t,z:event(t,lift(z))
+        pressure_event.terminal=True;pressure_event.direction=-1
         try:
-            sol=solve_ivp(rhs,(start,end),y,method='Radau',rtol=tol,atol=tol*1e-3,jac=lambda t,z:jacobian(rhs,t,z,p),max_step=maximum_step,events=event,dense_output=True)
+            sol=solve_ivp(rhs,(start,end),symmetry.compress(p,y) if symmetric else y,method='Radau',rtol=tol,atol=tol*1e-3,jac=lambda t,z:jacobian(rhs,t,z,p,symmetry.indices(p) if symmetric else None),max_step=maximum_step,events=pressure_event,dense_output=True)
         except Exception as exc:
             return dict(error=repr(exc),completed_phases=phases,samples=samples,elapsed_s=time.perf_counter()-began,failed_phase=label)
         if not sol.success:raise RuntimeError(sol.message)
         # Accepted knots plus regular observations. Maxima are explicitly
         # sampled, not claimed to be analytic continuum extrema.
         times=np.unique(np.r_[sol.t,np.arange(start,float(sol.t[-1]),.005),sol.t[-1]])
-        values=sol.sol(times).T
+        values=np.array([lift(z) for z in sol.sol(times).T])
         for t,z in zip(times,values):
             gas=temperatures(p,z);wall=p.supply.caliper.ambient_temperature+z[p.wall_start:p.wall_start+2]/p.walls.capacity_J_K
             pressures=p.maximum_gauge_pressure_Pa-bank.pressure_margins(p,z)
             samples.append(dict(t=float(t),phase=label,gas_temperature_K=gas.tolist(),wall_temperature_K=wall.tolist(),gauge_pressure_Pa=pressures.tolist(),brake_capacity_Nm=bank.capacity(p,z)))
             if 2.<=t<=2.5 and label=='release':release_min=min(release_min,min(pressures[1:]))
-        y=sol.y[:,-1];phases.append(dict(name=label,end=float(sol.t[-1]),state=y.tolist()))
+        y=lift(sol.y[:,-1]);phases.append(dict(name=label,end=float(sol.t[-1]),state=y.tolist(),nfev=sol.nfev,njev=sol.njev))
         if len(sol.t_events[0]):failure='pressure';break
     pilots=[p.air_size+3*i+2 for i in range(4)]
     energy=bank.accounted(p,y,gravity)-bank.accounted(p,initial,gravity)-sum(y[pilots]-initial[pilots])
@@ -90,21 +95,23 @@ def compare(a,b):
     return checks
 
 
-def run(output):
+def run(output,symmetric=False,selected=None):
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
-    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__,old_reference.__file__,'scripts/n10_viscous_restriction.py']
+    files=[__file__,bank.__file__,bank.supply.__file__,bank.supply.gas.__file__,bank.valves.__file__,bank.relief_port.__file__,bank.wall_port.__file__,artifact_json.__file__,old_reference.__file__,symmetry.__file__,'scripts/n10_viscous_restriction.py']
     sources={str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
-    protocol=dict(scope=__doc__,cases=CASES,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],case_budget_s=90.,campaign_budget_s=900.,sources=sources,
+    cases=CASES if selected is None else [case for case in CASES if case['name'] in selected]
+    if selected is not None and (not selected or len(set(selected))!=len(selected) or {case['name'] for case in cases}!=set(selected)):raise ValueError('Explicit unique known case selection required')
+    protocol=dict(scope=__doc__,cases=cases,symmetric=symmetric,tolerances=[1e-7,1e-8],maximum_steps_s=[.01,.005],case_budget_s=90.,campaign_budget_s=900.,sources=sources,
         temperature_limit_K=373.15,minimum_late_release_gauge_Pa=85*6894.757293,energy_gate_J=1e-5,mass_gate_kg=1e-10,peak_sampled_temperature_pair_K=.05,
         thermal_basis='Provisional effective wall fraction 0.1 or 1, nominal dry masses times assumed 400 J/kg/K; G values are explicit hypotheses, not measured convection. Ambient wall cooling zero.')
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');results=[]
     aborted=False
-    for case in CASES:
+    for case in cases:
         rows=[];p=parameters(case)
         for tol,step in zip(protocol['tolerances'],protocol['maximum_steps_s']):
             if time.perf_counter()-began>900:raise RuntimeError('Campaign budget')
-            try:row=probe(p,tol,step)
+            try:row=probe(p,tol,step,symmetric=symmetric)
             except Exception as exc:row=dict(error=repr(exc))
             (output/f'{case["name"]}-{tol:g}.json').write_text(artifact_json.dumps(dict(parameters=asdict(p),**row)),encoding='utf-8');rows.append(row)
             if 'error' in row:
@@ -121,4 +128,4 @@ def run(output):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);run(parser.parse_args().output)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--symmetric',action='store_true');parser.add_argument('--cases',nargs='+');args=parser.parse_args();run(args.output,args.symmetric,args.cases)
