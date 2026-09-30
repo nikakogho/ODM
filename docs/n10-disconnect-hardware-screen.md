@@ -119,3 +119,28 @@ retains explicit mass/inertia, phase and necessary stress bounds. Two of 16
 material/load-sharing hypotheses fail even its limited yield-ratio screen.
 Its 1.41649 kg subtotal includes an unrealized actuator allowance and is not
 a selected lighter replacement. No runtime or package promotion is credited.
+
+## Installation manual audit
+
+The [MZ family installation manual](https://ogura-clutch.com/files/pdfIMP/MZ.pdf)
+was downloaded and pages 1-3 visually checked against the specific MZ1 sheet.
+It warns that stationary engagement can leave teeth incompletely interlocked.
+Thus neither the existing near-zero-speed guard nor an elapsed pickup timer
+establishes positive engagement. Full engagement needs a physical model and
+confirmation before load transfer; misalignment must inhibit transfer.
+
+The package must also account for customer-supplied output bearings, alignment,
+axial retention and the field restraint. Bare-part mass is not assembly mass.
+The family manual's generic 30 rpm guidance does not replace the specific
+26 rpm MZ16D limit. Its resistance table has a conflicting DC90V label; the
+specific sheet explicitly says DC24V. Keep that discrepancy visible, not an
+invented 90 V coil or a claimed corrected manufacturer document.
+
+The source PDF/hash and audit are retained in
+`work/n10-disconnect-installation-source-v1`. No tooth count, coil inductance,
+force-gap curve or loaded switching bound was supplied by either inspected
+sheet. The historical periodic cam/double-well reference in
+`simulation/src/odm_sim/r13_positive_clutch_reference.py` is reusable as an
+energy-consistency oracle, but its provisional geometry/latch cannot be
+relabelled as this commercial clutch. Simulation must expose those missing
+parameters and uncertainty instead of inventing a catalogue-calibrated model.
