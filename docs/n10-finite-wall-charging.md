@@ -1,0 +1,63 @@
+# Finite vessel-wall heat and charging restriction
+
+Question: can the candidate air system stay below the catalogue 373.15 K
+medium-temperature limit without assuming instant cooling, and still release
+its four calipers? The old adiabatic charging transient fails that limit.
+
+The optional bank wall model owns two wall energies (tank and manifold) and
+one signed ambient export. Gas remains in the existing bank. For each vessel,
+`Q_to_gas = G_gas * (T_wall - T_gas)` and
+`dE_wall/dt = -Q_to_gas - G_ambient * (T_wall - T_ambient)`.
+Wall temperature comes from finite stored energy/capacity, not a reset.
+The old tank/manifold ambient paths are rejected when finite walls are enabled.
+Chamber heat paths are unchanged and separately owned. No cooling term is
+also added to the old gas heat-export ledger.
+
+This is already joined to common bank RHS, energy, signed-ledger quadrature,
+input construction and strict restart. Relief indices no longer depend on
+being the last three states. Twenty focused tests pass in 57.474 s with
+unchanged sources (`work/n10-gas-wall-tests-v1`), including analytic two-body
+thermal relaxation, passive signed exchange, disabled-path exact parity,
+actual shared-RHS energy/mass, relief ledger/scales, bank inputs and restart.
+Old source-bound traces are still old traces. Old parameter records lacking
+the explicit optional `walls` field are not silently migrated or replayed.
+
+## Prospective screen
+
+`python -m work.n10_wall_charging_screen --output FRESH_DIRECTORY`
+
+Seven candidates compare the original maximum regulator area with a tenfold
+smaller **permanent** restriction, and 0 / 0.05 / 0.5 / 5 W/K wall conductance.
+The restriction bounds healthy and failed-open flow alike; no fault-only
+software action is assumed. Effective wall capacity uses 10% or 100% of the
+known dry vessel masses times an assumed 400 J/kg/K. Those conductances,
+participating fractions and heat capacity are hypotheses, not identified
+part properties. Wall-to-ambient cooling is zero for this short screen.
+
+One continuous supported-bank trace charges for 1 s, commands release until
+2.5 s, applies until 3.5 s, then applies regulator fail-open for 0.1 s with
+all caliper supplies closed. No reservoir, wall or export state is reset.
+Four independent finite valves use a declared external 50 V source; their
+actual pilot work is subtracted in the total-energy audit. No battery or
+mechanical wearer is represented by this screen.
+
+Two tolerances (1e-7/1e-8) also halve maximum step (10/5 ms). Gates include
+1e-5 J energy, 1e-10 kg mass, separate per-unit state checks, 1e-5 s terminal
+clock difference and 0.05 K sampled-peak agreement. Inlet and each chamber
+retain physical pressure stop events. Temperature maxima are sampled at
+accepted knots and 5 ms observations, not claimed analytic extrema. All gas
+temperature channels, including chambers, are conservatively compared here.
+Release pressure must exceed 85 psi gauge throughout the sampled final 0.5 s
+of release. A numerical pass alone is not a design pass.
+
+Each run has a 90 s ceiling; the campaign has 900 s. Failure to complete is
+retained and triggers a cost review. This screen selects or rejects thermal/
+flow hypotheses; it cannot certify a vessel or identify its heat transfer.
+
+V1 baseline hits its 90 s ceiling before producing a completed run. The
+pending tighter repeat was interrupted, not credited; no other case was run.
+Its default numerical Jacobian did not reuse the physically scaled central
+derivative already used by the successful supported-bank campaigns. The next
+bounded method comparison restores that existing derivative, with unchanged
+physical parameters and acceptance limits, and adds fail-fast reporting.
+This failure is retained in `work/n10-wall-charging-screen-v1/aborted.json`.

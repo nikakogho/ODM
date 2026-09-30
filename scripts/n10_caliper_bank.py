@@ -6,7 +6,7 @@ power supply. Housing support is mandatory until moving gas/mass is joined.
 from dataclasses import dataclass,field
 import math
 import numpy as np
-from scripts import n10_regulated_supply as supply,n10_valves as valves,n10_relief_port as relief_port
+from scripts import n10_regulated_supply as supply,n10_valves as valves,n10_relief_port as relief_port,n10_gas_wall as wall_port
 
 
 @dataclass(frozen=True)
@@ -20,10 +20,12 @@ class Parameters:
     minimum_release_gauge_pressure_Pa:float=85*6894.757293
     piston_axes_local:tuple=((0.,1.,0.),)*4
     relief:relief_port.Parameters | None = None
+    walls:wall_port.Parameters | None = None
 
     def __post_init__(self):
         if not isinstance(self.supply,supply.Parameters) or not isinstance(self.valves,valves.Parameters):raise ValueError('Owned supported air and valve bank required')
         if self.relief is not None and not isinstance(self.relief,relief_port.Parameters):raise ValueError('Explicit owned relief parameters required')
+        if self.walls is not None and (not isinstance(self.walls,wall_port.Parameters) or self.supply.tank_conductance!=0 or self.supply.manifold_conductance!=0):raise ValueError('Finite walls replace tank/manifold ambient heat paths')
         if self.supply.caliper.piston_gravity!=0:raise ValueError('Bank owns per-caliper axial gravity')
         k=self.supply.count
         if not isinstance(self.active_calipers,tuple) or not self.active_calipers or len(set(self.active_calipers))!=len(self.active_calipers) or any(type(i) is not int or not 0<=i<k for i in self.active_calipers):raise ValueError('Explicit unique active-disc caliper indices required')
@@ -38,7 +40,10 @@ class Parameters:
     @property
     def valve_end(self):return self.air_size+3*self.supply.count
     @property
-    def size(self):return self.valve_end+(3 if self.relief is not None else 0)
+    def wall_start(self):return self.valve_end+(3 if self.relief is not None else 0)
+
+    @property
+    def size(self):return self.wall_start+(3 if self.walls is not None else 0)
 
 
 def split(p,y):
@@ -54,7 +59,7 @@ def initial(p,gravity):
         j=5+8*i;x=(g.piston_mass*acc-g.spring_preload)/(g.spring_stiffness+g.pad_stiffness);volume=g.dead_volume+g.piston_area*x
         if volume<=0:raise ValueError('Positive initialized chamber volume required')
         y[j]=g.ambient_pressure*volume/(g.gas_constant*g.ambient_temperature);y[j+1]=g.ambient_pressure*volume/(g.gamma-1);y[j+2]=x
-    return np.r_[y,np.tile([0.,1.,0.],p.supply.count),[0.,0.,0.] if p.relief is not None else []]
+    return np.r_[y,np.tile([0.,1.,0.],p.supply.count),[0.,0.,0.] if p.relief is not None else [],[0.,0.,0.] if p.walls is not None else []]
 
 
 def evaluate(p,y,controls,bus,gravity,regulator_fault='healthy',relief_fault='healthy'):
@@ -69,10 +74,15 @@ def evaluate(p,y,controls,bus,gravity,regulator_fault='healthy',relief_fault='he
     meta.update(calipers=calipers,pilot_power_W=power,bus_current_A=power/bus)
     relief_rates=[]
     if p.relief is not None:
-        relief_rates,detail=relief_port.evaluate(p.relief,p.supply.caliper,y[p.valve_end:],air[2],air[3],relief_fault)
+        relief_rates,detail=relief_port.evaluate(p.relief,p.supply.caliper,y[p.valve_end:p.wall_start],air[2],air[3],relief_fault)
         rates[2]+=detail['manifold_mass_rate_kg_s'];rates[3]+=detail['manifold_energy_rate_W'];meta.update(detail)
     elif relief_fault!='healthy':raise ValueError('Relief fault requires its physical owner')
-    return np.r_[rates,vr,relief_rates],meta
+    wall_rates=[]
+    if p.walls is not None:
+        g=p.supply.caliper
+        wall_rates,heat,detail=wall_port.evaluate(p.walls,y[p.wall_start:],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
+        rates[1]+=heat[0];rates[3]+=heat[1];meta.update(detail)
+    return np.r_[rates,vr,relief_rates,wall_rates],meta
 
 
 def validate(p,y,controls):
@@ -80,11 +90,14 @@ def validate(p,y,controls):
     if len(controls)!=p.supply.count or not all(isinstance(c,supply.gas.Control) for c in controls):raise ValueError('One explicit control per physical caliper required')
     for s in supply.chambers(p.supply,air):supply.gas.gas(p.supply.caliper,s)
     for s in vs:valves.validate(s)
+    if p.walls is not None:
+        g=p.supply.caliper
+        wall_port.evaluate(p.walls,y[p.wall_start:],np.array([air[1]/air[0],air[3]/air[2]])/g.cv,g.ambient_temperature)
 
 
 def accounted(p,y,gravity):
     air,vs=split(p,y);g=p.supply.caliper
-    return supply.accounted(p.supply,air)+sum(vs[:,2])-sum(g.piston_mass*acc*air[7+8*i] for i,acc in enumerate(gravity))+(y[-1] if p.relief is not None else 0.)
+    return supply.accounted(p.supply,air)+sum(vs[:,2])-sum(g.piston_mass*acc*air[7+8*i] for i,acc in enumerate(gravity))+(y[p.valve_end+2] if p.relief is not None else 0.)+(sum(y[p.wall_start:]) if p.walls is not None else 0.)
 
 
 def capacity(p,y):
@@ -92,7 +105,7 @@ def capacity(p,y):
     return p.friction_coefficient*p.braking_radius_m*sum(supply.gas.contacts(g,air[7+8*i],air[8+8*i])[0] for i in p.active_calipers)
 
 
-def mass_accounted(p,y):return supply.mass_accounted(p.supply,split(p,y)[0])+(y[-2] if p.relief is not None else 0.)
+def mass_accounted(p,y):return supply.mass_accounted(p.supply,split(p,y)[0])+(y[p.valve_end+1] if p.relief is not None else 0.)
 
 
 def pressure_margins(p,y):
@@ -115,9 +128,9 @@ def pilot_power(p,y,controls,bus):
 
 def ledgers(p):
     # Air: each chamber enthalpy, ambient work, heat; one shared heat export.
-    return np.array([j for i in range(p.supply.count) for j in (10+8*i,11+8*i,12+8*i)]+[p.air_size-1]+[p.air_size+3*i+2 for i in range(p.supply.count)]+([p.size-1] if p.relief is not None else []))
+    return np.array([j for i in range(p.supply.count) for j in (10+8*i,11+8*i,12+8*i)]+[p.air_size-1]+[p.air_size+3*i+2 for i in range(p.supply.count)]+([p.valve_end+2] if p.relief is not None else [])+([p.wall_start+2] if p.walls is not None else []))
 
 
 def positive_ledgers(p):
     """Indices in ledgers(p), not state indices; heat export can be signed."""
-    return tuple(range(3*p.supply.count+1,len(ledgers(p))))
+    return tuple(range(3*p.supply.count+1,len(ledgers(p))-(1 if p.walls is not None else 0)))

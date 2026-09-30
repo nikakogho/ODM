@@ -439,7 +439,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         rhs.derivative_scales[bank_start+np.array([0,2]+[j for i in range(b.supply.count) for j in (5+8*i,9+8*i)])]=.001
         rhs.derivative_scales[bank_start+np.array([7+8*i for i in range(b.supply.count)])]=.001
         rhs.derivative_scales[bank_start+np.array([8+8*i for i in range(b.supply.count)])]=.1
-        if b.relief is not None:rhs.derivative_scales[bank_start+b.size-2]=.001
+        if b.relief is not None:rhs.derivative_scales[bank_start+b.valve_end+1]=.001
     def derivative_steps(actual,relative_step):
         steps=relative_step*np.maximum(rhs.derivative_scales,np.abs(actual))
         if plant is not None:
