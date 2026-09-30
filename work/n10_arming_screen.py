@@ -31,7 +31,7 @@ def probe(p,charge_s,release_s,tol,step,budget_s=90.):
         def rhs(t,z):
             if time.perf_counter()-began>budget_s:raise RuntimeError('Arming case budget')
             if release:return base.bank.evaluate(p,z,controls,50.,gravity)[0]
-            return closed.evaluate(z,controls,50.,gravity)[0]
+            return closed.evaluate(z,controls,50.,gravity,'healthy')[0]
         def boundary(t,z):return min(base.bank.pressure_margins(p,lift(z)))
         boundary.terminal=True;boundary.direction=-1
         try:

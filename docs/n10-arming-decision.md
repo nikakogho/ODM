@@ -1,0 +1,54 @@
+# N10: startup timing and caliper filling
+
+The restricted-supply architecture cannot be credited from a closed-valve
+temperature test. It must actually release the active brakes. The common
+120 kg supported service prefix is being run to its existing 1.2 s guard;
+no following motion is credited by that deliberately truncated experiment.
+
+## Independent arming study
+
+`work/n10-arming-screen-v2` keeps one complete bank on a continuous clock:
+3 s charging with all brakes applied, then 3 s releasing only the active two.
+The other two remain applied. This is a supported external-50 V component
+bench, not the finite-battery mechanical mission. Its default spring is the
+existing thermal reference, not a newly fitted catalogue or measured spring.
+
+Both 1e-7 and 1e-8 runs complete in 143.967 s combined and pass mass, energy,
+phase-clock, per-state and sampled-temperature refinement gates. Release
+readiness first appears in the sampled record at **4.43 s** and holds throughout
+the final half-second. Peak manifold gas is **369.790 K**, but active chamber
+gas peaks at **401.461 K**. The conservative 373.15 K all-gas screen fails.
+That number is a Festo vessel limit, not a known brake gas-temperature rating.
+The result is not a hardware pass, and cannot qualify an unknown seal rating.
+
+Waiting helps pressure readiness but does not by itself remove rapid chamber
+filling heat. The next bounded design question is a permanent **supply-only
+restriction at each caliper**, leaving its separate exhaust path unchanged.
+This is a changed physical candidate, not a changed temperature threshold or
+an instantaneous pressure reset. Slower release has a usability cost and must
+not be described as meeting the original service timing.
+
+The first arming harness invocation failed immediately because its closed-bank
+adapter omitted the explicit regulator-fault argument. Its failed receipt and
+exact source are retained at commit `ab5f172c`; no simulation interval was
+credited. Three arming checks subsequently pass, and five combined wrapper/
+arming checks pass in 1.362 s with unchanged sources. These verify state
+continuity, readiness logic, conservation and hook restoration on exceptions;
+they are not a whole-system regression.
+
+## Unclosed modelling assumptions
+
+- Chamber dead volume is provisional; the catalogue air-volume reference
+  pressure is ambiguous. Do not shrink it silently to make release faster.
+- The current supply law is one-way. That requires an explicit non-return
+  path or a revised bidirectional model and its loss/mass/packaging treatment.
+  Ordinary valve behaviour has not been shown to provide this automatically.
+- Wall conductances and effective capacities are hypotheses, not measured
+  assembly thermal parameters. Caliper heat currently goes to an ambient
+  reservoir; endurance will need the finite caliper-body thermal owner.
+- A temperature-passing candidate still needs actual ratings, full-cycle
+  release/application, finite-bus operation, faults and endurance checks.
+- The uncommitted initial-only wall-service receipt predates the helper's
+  release-probe/report changes. It is not used as current numerical evidence.
+
+No user-only dependency is asserted: bounded design/integration work remains.
