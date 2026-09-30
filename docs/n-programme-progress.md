@@ -89,6 +89,13 @@ sources unchanged). Regeneration can reach the terminal bus limit after a
 thermal trip; a shorted switch ignores the controller's attempt to turn off.
 See [the thermal fault contract](n10-dump-thermal-contract.md). Frozen-wear
 brake cases and useful service/duty missions remain next, with N09 still open.
+N10D.2g now maps the source-pinned nominal wear table into a local pneumatic
+spring/pad equilibrium rather than a fixed brake torque. Forty selected checks
+pass in `work/n10-worn-brake-tests-v1` (78.794 s, sources unchanged). New,
+partially worn and exhausted pads have different actual hold/slip/heat outcomes.
+This is fixed-wear force matching, not a wear-rate or real travel-geometry fit;
+see [the worn-brake contract](n10-worn-brake-contract.md). Next is the continuous
+[service-motion bench](n10-service-bench-contract.md), not N10 completion.
 
 ## N01 — mission and acceptance contract
 

@@ -39,7 +39,7 @@ class Parameters:
     piston_gravity: float = 0.
 
     def __post_init__(self):
-        nonnegative={'piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance'}
+        nonnegative={'spring_preload','spring_stiffness','piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance'}
         for key,value in vars(self).items():
             if key=='piston_gravity':
                 if type(value) not in (int,float) or not math.isfinite(value):raise ValueError('Finite piston gravity required')
@@ -82,7 +82,11 @@ def initial(p,reservoir_gauge_pressure=85*6894.757293):
     x=(p.piston_mass*p.piston_gravity-p.spring_preload)/(p.spring_stiffness+p.pad_stiffness)
     mr=(p.ambient_pressure+reservoir_gauge_pressure)*p.reservoir_volume/(p.gas_constant*p.ambient_temperature)
     mc=p.ambient_pressure*(p.dead_volume+p.piston_area*x)/(p.gas_constant*p.ambient_temperature)
-    return np.array((mr,mr*p.cv*p.ambient_temperature,mc,mc*p.cv*p.ambient_temperature,x,0.,0.,0.,0.,0.))
+    # Initialize U from pV/(gamma-1), avoiding an unnecessary mass*cv*T
+    # round trip at exactly pressure-balanced, zero-preload states.
+    ur=(p.ambient_pressure+reservoir_gauge_pressure)*p.reservoir_volume/(p.gamma-1)
+    uc=p.ambient_pressure*(p.dead_volume+p.piston_area*x)/(p.gamma-1)
+    return np.array((mr,ur,mc,uc,x,0.,0.,0.,0.,0.))
 
 
 def gas(p,state):
@@ -90,8 +94,11 @@ def gas(p,state):
     if y.shape!=(10,) or not np.all(np.isfinite(y)) or min(y[:4])<=0:raise ValueError('Complete positive gas state required')
     volume=p.dead_volume+p.piston_area*y[4]
     if volume<=0:raise ValueError('Nonpositive moving chamber volume')
-    return ((p.gamma-1)*y[1]/p.reservoir_volume,y[1]/(y[0]*p.cv),
-            (p.gamma-1)*y[3]/volume,y[3]/(y[2]*p.cv))
+    # Algebraically identical pressure, evaluated relative to ambient so an
+    # exactly balanced pV state does not create a tiny spurious vent/contact.
+    pr=p.ambient_pressure+((p.gamma-1)*y[1]-p.ambient_pressure*p.reservoir_volume)/p.reservoir_volume
+    pc=p.ambient_pressure+((p.gamma-1)*y[3]-p.ambient_pressure*volume)/volume
+    return (pr,y[1]/(y[0]*p.cv),pc,y[3]/(y[2]*p.cv))
 
 
 def contacts(p,x,v):
