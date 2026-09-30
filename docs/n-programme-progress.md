@@ -388,3 +388,12 @@ Meanwhile the slack profile identifies short-cell velocity/Newton failures,
 not dominant heat errors. The unchanged zero-bending model still needs a
 completed routed slack/re-tension case; local bending sensitivity is separately
 labelled unmeasured and has not been used to hide that numerical failure.
+
+The guarded held-response optimization agrees with original mechanics in five
+saved-state probes and three focused tests. Eight per-stage Newton tests pass.
+Together they still fail to complete the unchanged 10 ms/120 s slack interval;
+internal time reaches 8.114 ms, not an accepted restart boundary. The failed
+receipt is retained and further tuning is parked. Seventeen separately selected
+frame/bending/Newton tests pass, with imported work helpers explicitly included
+in the source manifest. No sums of these overlapping test counts are claimed.
+Next is the actual 810 kN brake-capacity transition; N09 remains open.

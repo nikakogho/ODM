@@ -50,3 +50,12 @@ class Tests(unittest.TestCase):
     def test_convergence_on_last_iteration_returns_finite_rate(self):
         ok,n,Z,rate=full_newton(lambda t,y:-2*y,lambda t,y,f:np.array([[-2.]]),0.,np.array([1.]),.1,np.zeros((3,1)),np.ones(1),1e-10,maximum_iterations=1)
         self.assertTrue(ok);self.assertEqual(n,1);self.assertTrue(np.isfinite(rate))
+
+    def test_forced_fallback_full_integrator(self):
+        from unittest.mock import patch
+        original=radau.solve_collocation_system
+        def failed(fun,t,y,h,Z0,scale,tol,*linear):return False,2,Z0,None
+        with patch.object(radau,'solve_collocation_system',failed):
+            result=solve_ivp(lambda t,y:-30*y,[0.,.1],[1.],method=FullNewtonRadau,jac=lambda t,y:np.array([[-30.]]),rtol=1e-8,atol=1e-11)
+        self.assertTrue(result.success);self.assertAlmostEqual(result.y[0,-1],np.exp(-3),delta=2e-9)
+        self.assertIs(radau.solve_collocation_system,original);self.assertFalse(FullNewtonRadau.busy)

@@ -54,6 +54,23 @@ replacement. No physical equation, tolerance, heat gate or brake capacity is
 changed. This is a bounded equivalence/performance question, not an open-ended
 stencil or integrator search.
 
+The completed held-response probe reproduces full accelerations and brake
+reaction in five saved-state comparisons (maximum acceleration difference
+1.17e-10; brake difference below 7.5e-16 N m). Warm mechanical evaluations
+are roughly 3–4 times faster in that small probe, not a full-mission benchmark.
+Three focused helper tests pass. Eight per-stage-Newton tests now pass,
+including a forced-fallback full integration and last-iteration regression.
+
+The combined candidate **still fails** the unchanged 120 s interval budget:
+`work/n09-full-newton-held-probe-v3` reaches only internal relative time
+0.00811377 s of 0.01 s, with 530 fallback attempts and 151 successes. Total
+wall time is 261.06 s including 125.29 s warmup. No complete adapter-level
+suffix or re-tension trajectory is accepted. These improvements are parked
+as opt-in candidates; they are not a reason to raise the budget or change
+the rope law. The next work is the already observed brake-capacity release
+join, with slack qualification explicitly remaining open. Any later slack
+method change needs a new bounded engineering question and comparison.
+
 ## Missing bending: assess it, do not tune it to fix convergence
 
 `work/n09-bending-regime-screen-v1` applies the existing conservative discrete
