@@ -201,3 +201,11 @@ A numerical agreement on terminal overvoltage is recorded as a domain-failure
 counterexample, not a successful mission. Ordinary incomplete/failed cases
 stop the campaign for diagnosis. Seven campaign/comparison tool checks pass
 in `work/n10-sink-campaign-tools-tests-v1`; the physical campaign is ongoing.
+
+The healthy isolated tail additionally passes a fresh-process restart:
+`work/n10-sink-healthy-restart-v1`, 138.485 s including compilation. Seventy
+actual intervals from 3.30 to 4.00 s reproduce the uninterrupted final state
+exactly, with maximum interval energy residual 1.17e-10 J and unchanged
+sources. This is a complete isolated-tail check, not a full-mission replay
+from every phase. Two tool checks preserve hot initial stores and reject
+missing progress, energy failure and unexpected terminal events.

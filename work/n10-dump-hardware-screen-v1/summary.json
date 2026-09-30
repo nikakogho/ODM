@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "series": 1,
+      "parallel": 1,
+      "count": 1,
+      "equivalent_ohm": 2.0,
+      "switched_power_W": 1740.5,
+      "switched_current_A": 29.5,
+      "per_unit_switched_power_W": 1740.5,
+      "below_600W_per_unit": false,
+      "bare_resistor_mass_kg": 0.083,
+      "nominal_case_limit_C": 85.0,
+      "maximum_element_C": 155.0,
+      "average_power_W": 859.4270038,
+      "best_case_shared_sink_thermal_resistance_K_W": 0.039263573782530016,
+      "steady_cooling_possible_in_ideal_interface_limit": true,
+      "hardware_selected": false,
+      "scope": "LPS600 resistor-only static/power bound. No pulse accumulation, tolerance, chopper, sensor, cooling mass/cost or human-use qualification."
+    },
+    {
+      "series": 2,
+      "parallel": 2,
+      "count": 4,
+      "equivalent_ohm": 2.0,
+      "switched_power_W": 1740.5,
+      "switched_current_A": 29.5,
+      "per_unit_switched_power_W": 435.125,
+      "below_600W_per_unit": true,
+      "bare_resistor_mass_kg": 0.332,
+      "nominal_case_limit_C": 85.0,
+      "maximum_element_C": 155.0,
+      "average_power_W": 859.4270038,
+      "best_case_shared_sink_thermal_resistance_K_W": 0.12326357378253001,
+      "steady_cooling_possible_in_ideal_interface_limit": true,
+      "hardware_selected": false,
+      "scope": "LPS600 resistor-only static/power bound. No pulse accumulation, tolerance, chopper, sensor, cooling mass/cost or human-use qualification."
+    }
+  ],
+  "sources": {
+    "work\\n10-dump-source\\lps600.pdf": "1812f52dfa5b4975f377e0a48ad94467f12e7da78d4545b8043b28f3cd283ad0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_dump_hardware_screen.py": "4af3f34d0ded6fcbad0e1a351b586fcd4b96293a79d07cca7626d88e96caa315"
+  },
+  "source_url": "https://www.vishay.com/docs/50053/lps600.pdf",
+  "average_power_basis": "175.2144758 kg times 9.81 m/s2 times 0.5 m/s; whole-package lossless descent bound, not this 120 kg service trace.",
+  "current_thermal_example_compatible": false,
+  "incompatibility": "Current generic dump shutdown 300 C exceeds this comparator element maximum 155 C. Generic one-node example is not a model of this part."
+}

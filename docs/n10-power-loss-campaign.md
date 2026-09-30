@@ -52,8 +52,11 @@ those combinations remain N14 obligations. No human-only blocker is asserted.
 
 ## Delay sensitivity and post-lock bounds
 
-The 20 ms trip pair now passes its temporal comparison. The normal 100 ms
-case also completes, with its refinement still running at this checkpoint.
+Both the 20 ms and 100 ms trip pairs now pass their temporal comparisons.
+The four-run campaign is sealed with unchanged sources, 1,134.611 s total
+wall time (`work/n10-interlock-campaign-v1`). The larger 100 ms pair differs
+by at most 2.79e-5 m/s paid speed, 8.33e-5 J brake heat and 2.04e-7 s event
+time. Its physical drop-limit failure remains a failure despite this agreement.
 `n10_held_orbit_bounds.py` independently derives conservative one-cell turning
 points from energy, rather than extending the costly simulation or sampling
 the apparent peaks. It first requires the saved post-lock trace to agree with
