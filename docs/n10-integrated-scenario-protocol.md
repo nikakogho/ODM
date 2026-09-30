@@ -317,6 +317,17 @@ event handler and its explicitly accounted projection work. It does not allow
 an unchanged zero-time state to loop indefinitely. Full cycle runs await that
 source-frozen short-join check.
 
+V3 now passes nine checks with unchanged sources in 124.769 s, including
+the actual 4.000-to-4.002 s continuation. The initial same-clock event changes
+clutch mode from slipping to sticking with zero reported join energy error;
+the subsequent physical interval completes. The delayed-transfer timing
+helper's tests also pass, but it is not yet integrated into a physical run.
+
+The retained worn-transfer figure is
+`work/n10-worn-transfer-figure-v2/worn-transfer.png`, rendered and inspected.
+It shows saved capacity and motor current only, not a predicted corrected
+trajectory. V1's annotation crossed the curve; V2 relocates it.
+
 ### Full-battery nominal result (refinement pending)
 
 The first full-battery / healthy-dump service completes all 4 s and all its

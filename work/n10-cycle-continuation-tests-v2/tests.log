@@ -1,0 +1,18 @@
+test_failed_or_mismatched_parent_rejected (scripts.test_n10_cycle_continuation.Tests.test_failed_or_mismatched_parent_rejected) ... ok
+test_faults_and_motion_do_not_silently_recover (scripts.test_n10_cycle_continuation.Tests.test_faults_and_motion_do_not_silently_recover) ... ok
+test_real_reengagement_short_continuation_energy (scripts.test_n10_cycle_continuation.Tests.test_real_reengagement_short_continuation_energy) ... FAIL
+test_source_bound_completed_state_and_reengagement_preserve_all_stores (scripts.test_n10_cycle_continuation.Tests.test_source_bound_completed_state_and_reengagement_preserve_all_stores) ... ok
+
+======================================================================
+FAIL: test_real_reengagement_short_continuation_energy (scripts.test_n10_cycle_continuation.Tests.test_real_reengagement_short_continuation_energy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_cycle_continuation.py", line 55, in test_real_reengagement_short_continuation_energy
+    self.assertGreater(final.drive.time,before);self.assertLess(len(events),5)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.9999999999999787 not greater than 3.9999999999999787
+
+----------------------------------------------------------------------
+Ran 4 tests in 123.851s
+
+FAILED (failures=1)
