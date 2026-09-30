@@ -7,8 +7,8 @@ class Tests(unittest.TestCase):
     def pair(self,terminal=False):
         x,y=fixture.Tests().pair()
         for d in (x,y):
-            d.update(terminal='bus_overvoltage' if terminal else None,condition='healthy',profile={},requested_end_s=3.5,duration_s=1.234 if terminal else 3.5,initial_thermal_offset_J=0.,checks=dict(sources_unchanged=True,energy=True,completed=not terminal),passed=not terminal)
-            d['samples']=[dict(copy.deepcopy(d['samples'][0]),time_s=i*.01) for i in range(124 if terminal else 351)]
+            d.update(terminal='bus_overvoltage' if terminal else None,condition='healthy',profile={'motion_duration_s':1.5,'settle_s':.9},requested_end_s=4.,duration_s=1.234 if terminal else 4.,initial_thermal_offset_J=0.,checks=dict(sources_unchanged=True,energy=True,completed=not terminal),passed=not terminal,travel_m=.4)
+            d['samples']=[dict(copy.deepcopy(d['samples'][0]),time_s=i*.01) for i in range(124 if terminal else 401)]
             d['frames']=[dict(copy.deepcopy(d['samples'][0]),kind='initial'),dict(copy.deepcopy(d['samples'][-1]),time_s=d['duration_s'],kind='bus_overvoltage' if terminal else 'interval')]
         return x,y
 

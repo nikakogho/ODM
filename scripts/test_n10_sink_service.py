@@ -36,7 +36,7 @@ class Tests(unittest.TestCase):
 
     def test_invalid_campaign_rejected_before_output(self):
         with tempfile.TemporaryDirectory() as root:
-            for kw in ({'end_s':.015},{'end_s':4.},{'tolerance':1e-5},{'condition':'made-up'},{'budget_s':0.}):
+            for kw in ({'end_s':.015},{'end_s':4.01},{'tolerance':1e-5},{'condition':'made-up'},{'budget_s':0.}):
                 out=Path(root)/'invalid'
                 with self.assertRaises(ValueError):a.run(out,**kw)
                 self.assertFalse(out.exists())

@@ -174,3 +174,14 @@ Two checks reject a quiet endpoint preceded by motion, missing clocks, gaps
 and nonfinite values. A new settling allowance will be based on this bounded
 suffix, then rechecked from a fresh initial state. This is not permission to
 relax stop limits or apply the holding caliper while moving.
+
+The exact-state suffix now finds the first clean 200 ms sampled stop window
+at 2.630 s, with no reset or physical parameter change; wall time 155.756 s
+including fresh compilation. Receipt: `work/n10-sink-settle-probe-v1`.
+The revised prospective profile retains the same 0.4 m / 1.5 s movement and
+all old speed/position limits but allows 0.9 s settling, checking transfer at
+2.8 s and ending at 4.0 s. `n10_stop_window.py` additionally requires every
+10 ms observation over the preceding 0.2 s to satisfy those limits. This is
+a sampled persistence gate, not a claimed continuous supremum bound.
+The failed 0.4 s settling allowance remains in the v1 receipt; the longer
+profile must still pass a complete fresh initial-state run and refinement.

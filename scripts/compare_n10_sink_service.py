@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import numpy as np
 from scripts import compare_n10_service as common
+from scripts.n10_service_schedule import Schedule
 
 
 LIMITS={**common.LIMITS,'reservoir_pressure_Pa':50.,'chamber_pressure_Pa':50.}
@@ -28,10 +29,11 @@ def compare(a,b):
         if terminal not in (None,'bus_overvoltage'):raise ValueError('Declared terminal kind required')
         if terminal is None and (d['passed'] is not True or not all(d['checks'].values())):
             raise ValueError('Nonterminal experiment must complete all mission gates')
-        if not np.isfinite(d['duration_s']) or not np.isfinite(d['requested_end_s']) or d['requested_end_s']!=3.5:
-            raise ValueError('Declared 3.5 s sink experiment required')
-        if terminal is None and abs(d['duration_s']-3.5)>1e-10:raise ValueError('Complete mission required')
-        if terminal is not None and not 0<d['duration_s']<3.5:raise ValueError('Interior terminal clock required')
+        profile=Schedule(**d['profile'])
+        if not np.isfinite(d['duration_s']) or not np.isfinite(d['requested_end_s']) or abs(d['requested_end_s']-profile.end)>1e-10 or profile.motion_duration_s!=1.5 or profile.settle_s not in (.4,.9) or d['travel_m']!=.4:
+            raise ValueError('Declared sink experiment and complete requested duration required')
+        if terminal is None and abs(d['duration_s']-profile.end)>1e-10:raise ValueError('Complete mission required')
+        if terminal is not None and not 0<d['duration_s']<profile.end:raise ValueError('Interior terminal clock required')
         rows=d['frames']+d['samples']
         if not rows or not all(np.isfinite(r['time_s']) and np.isfinite(r['energy_error_J']) for r in rows) or max(abs(r['energy_error_J']) for r in rows)>1e-5:
             raise ValueError('Finite clocks and cumulative energy gate required')

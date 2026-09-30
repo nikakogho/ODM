@@ -41,15 +41,23 @@ def load(path):
     return m,env,state,saved,hashlib.sha256(raw).hexdigest()
 
 
-def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget_s=600.):
+def trip_pilot(state):
+    return replace(state,drive=replace(state.drive,pneumatic_control=replace(state.drive.pneumatic_control,powered=False)))
+
+
+def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget_s=600.,brake_trip_delay_s=None):
     if output.exists():raise ValueError('Fresh diagnostic output required')
     if case not in CASES or tolerance not in (1e-7,1e-8) or not .8<end_s<=1.5 or abs(end_s/.01-round(end_s/.01))>1e-10 or not 0<budget_s<=1200:
         raise ValueError('Declared bounded diagnostic settings required')
+    if brake_trip_delay_s is not None and (case!='inverter_loss' or brake_trip_delay_s not in (.02,.1)):
+        raise ValueError('Declared inverter-loss trip-delay sensitivity required')
     m,env,state,saved,input_hash=load(checkpoint)
     output.mkdir(parents=True);began=time.perf_counter();initial=state
     source={**service.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     energy=service.h.accounted(m,state)+env.potential(state.drive.q)
-    fixed=tuple(saved['fixed']);frames=[];samples=[];intervals=[];joins=[];injected=False;failure=None;terminal=None;fault_join=None
+    fixed=tuple(saved['fixed']);frames=[];samples=[];intervals=[];joins=[];injected=False;failure=None;terminal=None;fault_join=None;trip_join=None
+    trip_at=None if brake_trip_delay_s is None else .8+brake_trip_delay_s
+    boundaries=(.8,) if trip_at is None else (.8,trip_at)
     grid=.4+np.arange(round((end_s-.4)/.01)+1)*.01
     def command(s):
         # Powered control continues the original reference. A disabled inverter
@@ -71,7 +79,10 @@ def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget
             if now>=.8-1e-12 and not injected:
                 before=asdict(state);state=inject(state,case);injected=True
                 fault_join=dict(time_s=now,before=before,after=asdict(state));record('fault_injected')
-            end=min(end_s,now+.01,.8 if now<.8-1e-12 else end_s)
+            if trip_at is not None and now>=trip_at-1e-12 and trip_join is None:
+                before=asdict(state);state=trip_pilot(state)
+                trip_join=dict(time_s=now,before=before,after=asdict(state));record('brake_trip')
+            end=min(end_s,now+.01,*[b for b in boundaries if b>now+1e-12])
             times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
             state,row=service.stiff.advance(m,env,state,end-now,fixed=fixed,command=command,
                 clutch_capacity=120.,brake_capacity=None,isolated=False,tolerance=tolerance,maximum_step=.001,
@@ -87,7 +98,7 @@ def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget
     except Exception as error:failure=repr(error)
     report=dict(case=case,tolerance=tolerance,initial=asdict(initial),final=asdict(state),
         model=asdict(m),checkpoint=str(checkpoint),checkpoint_sha256=input_hash,
-        injected=injected,fault_join=fault_join,frames=frames,samples=samples,intervals=intervals,joins=joins,
+        injected=injected,fault_join=fault_join,brake_trip_delay_s=brake_trip_delay_s,brake_trip_join=trip_join,frames=frames,samples=samples,intervals=intervals,joins=joins,
         source_manifest=source,sources_unchanged=source=={**service.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
         failure=failure,terminal=terminal,elapsed_s=time.perf_counter()-began,
         complete_samples=service.complete_grid(samples,grid),
@@ -99,5 +110,5 @@ def run(checkpoint,output,*,case='combined_loss',tolerance=1e-7,end_s=1.3,budget
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('checkpoint',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--case',choices=CASES,default='combined_loss');p.add_argument('--tolerance',type=float,default=1e-7)
-    a=p.parse_args();run(a.checkpoint,a.output,case=a.case,tolerance=a.tolerance)
+    p=argparse.ArgumentParser();p.add_argument('checkpoint',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--case',choices=CASES,default='combined_loss');p.add_argument('--tolerance',type=float,default=1e-7);p.add_argument('--brake-trip-delay',type=float,choices=(.02,.1))
+    a=p.parse_args();run(a.checkpoint,a.output,case=a.case,tolerance=a.tolerance,brake_trip_delay_s=a.brake_trip_delay)

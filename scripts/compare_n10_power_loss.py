@@ -17,6 +17,14 @@ def injection(doc):
     expected['drive']['inverter_state']['powered']=case not in ('inverter_loss','combined_loss')
     expected['drive']['inverter_state']['diode_sign']=0
     if expected!=join['after']:raise ValueError('Fault must preserve all continuous physical state')
+    delay=doc.get('brake_trip_delay_s');trip=doc.get('brake_trip_join')
+    if delay is None:
+        if trip is not None:raise ValueError('Undeclared brake trip')
+    else:
+        if case!='inverter_loss' or delay not in (.02,.1) or trip is None or not np.isfinite(trip['time_s']) or abs(trip['time_s']-(.8+delay))>1e-12:
+            raise ValueError('Declared actual delayed brake trip required')
+        expected=copy.deepcopy(trip['before']);expected['drive']['pneumatic_control']['powered']=False
+        if expected!=trip['after']:raise ValueError('Brake trip must preserve continuous physical state')
 
 
 def compare(a,b):
@@ -32,6 +40,7 @@ def compare(a,b):
             raise ValueError('Finite clocks and cumulative energy gate required')
     for key in ('model','initial','case','checkpoint_sha256','source_manifest'):
         if a[key]!=b[key]:raise ValueError('Identical physical diagnostic and sources required: '+key)
+    if a.get('brake_trip_delay_s')!=b.get('brake_trip_delay_s'):raise ValueError('Same trip delay required')
     if (a['tolerance'],b['tolerance'])!=(1e-7,1e-8):raise ValueError('Declared normal/refined tolerances required')
     limits={**common.LIMITS,'reservoir_pressure_Pa':50.,'chamber_pressure_Pa':50.};errors={}
     for key in limits:

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import time
 import numpy as np
-from scripts import run_n10_service as core,n10_service_schedule as timing
+from scripts import run_n10_service as core,n10_service_schedule as timing,n10_stop_window as stop_window
 
 CONDITIONS=('healthy','full_battery','full_open_dump','full_hot_dump')
 
@@ -32,7 +32,7 @@ def fixture(condition):
 
 
 def sources():
-    return {**core.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,timing.__file__)}}
+    return {**core.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,timing.__file__,stop_window.__file__)}}
 
 
 def thermal_offset(m,initial):
@@ -43,7 +43,7 @@ def thermal_offset(m,initial):
 
 
 def run(output,*,condition='healthy',tolerance=1e-7,budget_s=1200.,end_s=None):
-    profile=timing.Schedule(motion_duration_s=1.5);travel=.4
+    profile=timing.Schedule(motion_duration_s=1.5,settle_s=.9);travel=.4
     end_s=profile.end if end_s is None else end_s
     if output.exists():raise ValueError('Fresh output required')
     if condition not in CONDITIONS or tolerance not in (1e-7,1e-8) or not 0<end_s<=profile.end or abs(end_s/.01-round(end_s/.01))>1e-8 or not 0<budget_s<=2400:
@@ -90,8 +90,8 @@ def run(output,*,condition='healthy',tolerance=1e-7,budget_s=1200.,end_s=None):
             if now>=profile.motion_start-1e-12 and release_check is None:
                 release_check=core.guards.release_ready(m,state);motion=release_check['passed'];checkpoint('motion-start')
             if now>=profile.motor_stop-1e-12 and stop_check is None:
-                stop_check=dict(position_error_m=state.drive.q[6]-length-(travel if motion else 0.),paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7]);checkpoint('motor-stop')
-                if abs(stop_check['position_error_m'])>=.005 or max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))>=.01:
+                stop_check=dict(position_error_m=state.drive.q[6]-length-(travel if motion else 0.),paid_speed_m_s=state.drive.v[6],payload_speed_m_s=state.drive.v[7],sampled_window_passed=stop_window.ready(samples,length+(travel if motion else 0.)));checkpoint('motor-stop')
+                if not stop_check['sampled_window_passed'] or abs(stop_check['position_error_m'])>=.005 or max(abs(stop_check['paid_speed_m_s']),abs(stop_check['payload_speed_m_s']))>=.01:
                     raise RuntimeError('Motor stop unsettled; brake vent inhibited')
             if now>=profile.unload_start-1e-12 and holding_check is None:
                 holding_check=core.guards.holding_ready(m,env,state,fixed);unload=holding_check['passed'];checkpoint('unload-start')
@@ -120,7 +120,7 @@ def run(output,*,condition='healthy',tolerance=1e-7,budget_s=1200.,end_s=None):
     rows=frames+samples
     checks=dict(completed=failure is None and terminal is None and abs(state.drive.time-profile.end)<1e-10,
         complete_samples=core.complete_grid(samples,grid),preload=preload is not None and abs(preload)<5.,
-        release=motion,holding=unload,isolated=isolated,
+        release=motion,holding=unload,isolated=isolated,motor_stop=stop_check is not None and stop_check['sampled_window_passed'],
         position=abs(state.drive.q[6]-length-travel)<.005,final_payload_speed=abs(state.drive.v[7])<.01,
         hold_drift=isolated and abs(state.drive.q[6]-isolation_length)<.001,
         energy=max(abs(r['energy_error_J']) for r in rows)<=1e-5,
