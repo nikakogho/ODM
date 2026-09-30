@@ -21,7 +21,8 @@ See [arming decision and uncertainty](n10-arming-decision.md).
 The ideal one-way inlet assumption now has an explicit
 [real-part/topology audit](n10-inlet-topology-decision.md). A bidirectional
 alternative passes the paired component arming screen and separate reverse-
-transfer conservation/entropy tests, but is not yet in the common mission.
+transfer conservation/entropy tests. Its common-runtime join is tested; the
+first full fresh mission is currently running, not yet qualified.
 Real small check valves cannot be credited as lossless, leak-free substitutes.
 
 The first longer common run reaches 11.946420 s and its 1800 s runtime
@@ -32,6 +33,26 @@ fresh bidirectional common join now has 32 passing selected checks, including
 a real reverse-flow/brake-event transient and restart. The next +0.4 m
 line-payout mission uses an explicitly duration-scaled 5400 s budget and
 sampled release-pressure persistence; no accuracy gate is relaxed.
+
+During that source-frozen mission, a reporting-schema mismatch was found:
+actual brake capacity is scalar, not the pair assumed by the new persistence
+checker. A separate immutable-input reviewer now passes five real-observation
+and failure-mutation tests. It will assess the saved physical receipt without
+overwriting it; the frozen wrapper's final reporting failure remains distinct
+from the physical solve. Eight replay-contract tests also pass after preserving
+saved Jacobian settings and verifying explicit wrapper-source extensions.
+See [the arming audit](n10-arming-decision.md).
+
+The [whole-package rescreen](n10-launch-mass-rescreen-audit.md) exposes a real
+60-degree one-line gearbox conflict for the current 66.743 kg inventory and
+120 kg person. It also withdraws the old N02/N03 additive launch-energy
+"necessary bound": an exact slack-flight counterexample proves that combining
+initial kinetic and later potential peaks can falsely reject a candidate.
+No current-package launch feasibility is inferred from that correction.
+An additional [KEB output-brake comparator](n10-electromagnetic-brake-comparator.md)
+adds primary-source mass/inertia feedback to the earlier electrical comparison;
+none of its three checked N-family sizes provides a mass reduction. It is
+parked, with no new integration branch or selected replacement.
 
 N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
 described below, including reduced rather than final distributed missions.

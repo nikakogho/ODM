@@ -6,6 +6,10 @@ integration branch. Decision: **the three checked KEB N-family candidates do
 not solve the mass problem; no replacement selected**. This is not a claim
 that every electromagnetic brake is unsuitable.
 
+This extends the [earlier Kendrion/Ogura/Miki comparison](n10-electric-brake-comparator.md)
+with different primary-source candidates and exact current-inventory feedback;
+it does not replace that decision or restart the architecture search.
+
 The [manufacturer catalogue](https://www.kebamerica.com/wp-content/uploads/2020/03/Magnet-Technology-ct_mt_00000005mag_en-1.pdf)
 provides torque, rotor inertia and separate flange mass. Its sizing section
 uses K >= 2 and requires thermal/dynamic checks beyond static torque. That
