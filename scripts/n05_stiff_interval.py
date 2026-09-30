@@ -173,10 +173,16 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         event.terminal=True;event.direction=-1;events.append(event)
         names.append(kind+('_capacity' if selected[i]==0 else '_activation' if selected[i]==2 else '_zero_slip'))
     circuit=m.electrical.gear.circuit
-    if not isolated and not start.bms_open:
+    if not isolated and not physical.bms_open:
         for name,sign,limit in (('bms_discharge',1.,circuit.discharge_limit),('bms_charge',-1.,circuit.charge_limit)):
             def event(t,change,sign=sign,limit=limit):
                 y=origin+change;ib=(y[2*n+2]-y[2*n+1])/circuit.battery_resistance;return limit-sign*ib
+            event.terminal=True;event.direction=-1;events.append(event);names.append(name)
+        for name,sign,boundary in (('bms_full',-1.,circuit.full_voltage),('bms_empty',1.,circuit.empty_voltage)):
+            def event(t,change,sign=sign,boundary=boundary):
+                value=sign*((origin+change)[2*n+2]-boundary)
+                # Exact zero current at a bound is not an outward crossing.
+                return 1e-14 if value==0 else value
             event.terminal=True;event.direction=-1;events.append(event);names.append(name)
     initial_dump=start.circuit[1]>=circuit.dump_voltage
     def dump_event(t,change):
@@ -199,6 +205,14 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         jac=derivative)
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
+    event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
+    boundary_correction=0.
+    if event in ('bms_full','bms_empty'):
+        boundary=circuit.full_voltage if event=='bms_full' else circuit.empty_voltage
+        old_ocv=float(final[2*n+2])
+        if abs(old_ocv-boundary)>64*np.finfo(float).eps*max(1.,boundary):raise RuntimeError('Battery root not localized to floating-point boundary')
+        boundary_correction=.5*circuit.chemical_capacity*(boundary-old_ocv)*(boundary+old_ocv)
+        final[2*n+2]=boundary
     heat_indices=physical.ledger_indices
     positive_indices=physical.ledger_positive_indices
     ledger=np.zeros(len(heat_indices));quadrature_info={};phase='heat_quadrature'
@@ -217,13 +231,15 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     correction=float(np.max(abs((origin[heat_indices]+ledger)-final[heat_indices])))
     if correction>heat_error_limit:raise HeatConsistencyError(correction,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     final[heat_indices]=origin[heat_indices]+ledger;end=replace(state,drive=finish(final,elapsed),modes=selected)
+    if event in ('bms_full','bms_empty','bms_charge','bms_discharge'):
+        # A topology transition only: retain current, bus, gas and mechanics.
+        end=replace(end,drive=replace(end.drive,bms_open=True))
     thermal_error=float(np.max(abs(a.d.thermal_balance(m,end.drive)-a.d.thermal_balance(m,start)),initial=0.))
     if thermal_error>heat_error_limit:raise HeatConsistencyError(thermal_error,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     pneumatic_mass_error=0.
     if m.pneumatic is not None:
         pneumatic_mass_error=abs(sum(end.drive.pneumatic_state[i]-start.pneumatic_state[i] for i in (0,2,6)))
         if pneumatic_mass_error>1e-10:raise RuntimeError('Pneumatic mass balance failed')
-    event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
     if event is None:a.h.fixed_check(m,end.drive,caps,selected,env,fixed)
     before=a.energy(m,env,state);after=a.energy(m,env,end)
     sampled=[finish(origin+z,float(t),check=False) for t,z in zip(solution.t,solution.y.T)]
@@ -248,5 +264,6 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None) else 'finite',error_scale=error_scale,
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
         heat_quadrature_correction_J=correction,thermal_partition_error_J=thermal_error,pneumatic_mass_error_kg=pneumatic_mass_error,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
+        electrical_boundary_correction_J=boundary_correction,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)

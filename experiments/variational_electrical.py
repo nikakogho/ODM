@@ -297,6 +297,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
+    rhs.bms_open=opened
     rhs.electrical_rates=electrical_rates
     rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,len(y))]
     rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())

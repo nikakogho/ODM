@@ -65,6 +65,11 @@ paired dense-v1 checks. Valve lag adds a genuine extra slip/recapture episode;
 blocked exhaust still fails to stop the load. See [the valve contract/results](n10-valve-integration-contract.md).
 Full/depleted battery protection events are the next electrical correction;
 wear, service duty, other electrical faults and moving housing remain open.
+N10D.2e now localizes full/depleted battery events and latches physical battery
+disconnection. Fifty-one selected checks pass, including independent RC timing,
+actual rotor regeneration after trips and legacy electrical regressions. Bus
+voltage can still rise after BMS opening. [Dump switching/faults](n10-dump-switching-contract.md)
+are next; these are still reduced integration checkpoints, not completion of N10.
 
 ## N01 — mission and acceptance contract
 

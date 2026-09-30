@@ -14,7 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 
 def sources(additional=()):
-    files=list(Path('scripts').glob('*.py'))+list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))
+    files=list(Path('scripts').glob('*.py'))+list(Path('experiments').glob('*.py'))+list(Path('simulation/src/odm_sim').rglob('*.py'))+list(Path('simulation/tests').glob('*.py'))
     files += [Path('work/material_runtime/controller.py'),Path('work/r11_self_contact.py')]
     files += [Path('simulation/configs/component-layout-example.json')]
     files += [Path('simulation/configs/pfs47-catalogue-screen.json')]
@@ -33,8 +33,8 @@ if __name__=='__main__':
     parser.add_argument('--additional-sources',nargs='*',default=[],help='Explicit extra helper/input files used by the selected tests')
     args=parser.parse_args()
     if args.output.exists():parser.error('Fresh output required')
-    if len(set(args.tests))!=len(args.tests) or any(not re.fullmatch(r'scripts\.test_[a-z0-9_]+',name) for name in args.tests):
-        parser.error('Unique explicit script test modules required')
+    if len(set(args.tests))!=len(args.tests) or any(not re.fullmatch(r'(scripts|experiments|simulation\.tests)\.test_[a-z0-9_]+',name) for name in args.tests):
+        parser.error('Unique explicit repository test modules required')
     manifest=sources(args.additional_sources);start=time.perf_counter();args.output.mkdir(parents=True)
     suite=unittest.defaultTestLoader.loadTestsFromNames(args.tests)
     with (args.output/'tests.log').open('w',encoding='utf-8') as log:

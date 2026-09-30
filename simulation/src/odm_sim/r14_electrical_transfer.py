@@ -83,7 +83,9 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law
         finite(duty_override,'duty')
         if not -1<=duty_override<=1: raise ValueError('Duty outside inverter range')
     ib=(electrical[4]-electrical[3])/c.battery_resistance if not isolated and not bms_open else 0.
-    opened=bms_open or ib>c.discharge_limit or ib < -c.charge_limit
+    opened=(bms_open or ib>c.discharge_limit or ib < -c.charge_limit
+            or (electrical[4]>=c.full_voltage and ib<0)
+            or (electrical[4]<=c.empty_voltage and ib>0))
     connected=not isolated and not opened
     dump=electrical[3]>=c.dump_voltage
 
