@@ -34,7 +34,7 @@ def sources():
 def fixture():
     m,env,state,fixed=base.fixture(valves=True)
     spec,_=catalogue.parse(Path('simulation/configs/pfs47-catalogue-screen.json').read_bytes())
-    brake,wear=worn.reference(spec,pneu.Parameters(),wear_m=0.,friction_coefficient=.35,braking_radius_m=.079502,count=2)
+    brake,wear=worn.reference(spec,pneu.Parameters(flow_viscosity_Pa_s=1.85e-5),wear_m=0.,friction_coefficient=.35,braking_radius_m=.079502,count=2)
     # Match the existing N04 provisional service gearbox/current envelope;
     # the pneumatic-only bench's 16:1/100 Nm/rad/60 A toy values are not used
     # as a selected-part qualification. Actual rotor inertias remain owned.

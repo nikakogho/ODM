@@ -25,5 +25,15 @@ class Tests(unittest.TestCase):
         x,y=self.pair();y['samples'][100]['gas']['chamber_pressure_Pa']=float('nan')
         with self.assertRaises(ValueError):a.compare(x,y)
 
+    def test_nonfinite_metadata_cannot_bypass_gates(self):
+        for kind in ('duration','sample_time','frame_time','sample_energy','frame_energy'):
+            x,y=self.pair()
+            if kind=='duration':y['duration_s']=float('nan')
+            elif kind=='sample_time':y['samples'][0]['time_s']=float('nan')
+            elif kind=='frame_time':y['frames'][0]['time_s']=float('nan')
+            elif kind=='sample_energy':y['samples'][0]['energy_error_J']=float('nan')
+            else:y['frames'][0]['energy_error_J']=float('nan')
+            with self.assertRaises(ValueError):a.compare(x,y)
+
 
 if __name__=='__main__':unittest.main()

@@ -31,6 +31,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_mesh.py')
     paths.append(ROOT/'scripts/n10_thermal.py')
     paths.append(ROOT/'scripts/n10_pneumatic.py')
+    paths.append(ROOT/'scripts/n10_viscous_restriction.py')
     paths.append(ROOT/'scripts/n10_valves.py')
     paths.append(ROOT/'scripts/n10_dump.py')
     paths.append(ROOT/'scripts/n10_inverter.py')

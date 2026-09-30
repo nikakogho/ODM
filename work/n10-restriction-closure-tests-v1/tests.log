@@ -1,0 +1,182 @@
+test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) ... 
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-170) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-180) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-220) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-300) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=5e-324) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-160) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-170) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-180) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-220) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-300) ... ERROR
+  test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=5e-324) ... ERROR
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-170)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-180)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-220)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=1e-300)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.0, area=5e-324)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-160)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 24, in blend
+    ratio=inviscid_kg_s/laminar
+          ~~~~~~~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-170)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-180)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-220)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=1e-300)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+ERROR: test_tiny_area_against_high_precision_creeping_limit (scripts.test_n10_restriction_closure.Tests.test_tiny_area_against_high_precision_creeping_limit) (length=0.001, area=5e-324)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_restriction_closure.py", line 18, in test_tiny_area_against_high_precision_creeping_limit
+    actual=p.mass_flow(plant,2e5,298.15,101325.,area)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_pneumatic.py", line 92, in mass_flow
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
+  File "C:\Users\nikak\source\repos\ODM\scripts\n10_viscous_restriction.py", line 20, in blend
+    resistance=(3*viscosity_Pa_s/radius**3+8*viscosity_Pa_s*length_m/(math.pi*radius**4))/parallel_paths
+                ~~~~~~~~~~~~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (errors=11)

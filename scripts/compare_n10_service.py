@@ -11,10 +11,10 @@ LIMITS=dict(paid_length_m=1e-4,payload_down_m=1e-4,paid_speed_m_s=1e-3,payload_s
 
 def compare(a,b):
     for doc in (a,b):
-        if not doc['passed'] or doc['failure'] is not None or not all(doc['checks'].values()) or abs(doc['duration_s']-3.)>1e-12:raise ValueError('Two completed passing service traces required')
+        if doc['passed'] is not True or doc['failure'] is not None or not all(doc['checks'].values()) or not np.isfinite(doc['duration_s']) or abs(doc['duration_s']-3.)>1e-12:raise ValueError('Two completed passing service traces required')
         samples=doc['samples']
-        if len(samples)!=301 or max(abs(row['time_s']-i*.01) for i,row in enumerate(samples))>1e-12:raise ValueError('Complete physical-time sample grid required')
-        if max(abs(row['energy_error_J']) for row in (*samples,*doc['frames']))>1e-5:raise ValueError('Cumulative energy gate failed')
+        if len(samples)!=301 or not all(np.isfinite(row['time_s']) for row in samples) or max(abs(row['time_s']-i*.01) for i,row in enumerate(samples))>1e-12:raise ValueError('Complete physical-time sample grid required')
+        if not all(np.isfinite(row['energy_error_J']) and np.isfinite(row['time_s']) for row in (*samples,*doc['frames'])) or max(abs(row['energy_error_J']) for row in (*samples,*doc['frames']))>1e-5:raise ValueError('Cumulative energy gate failed')
     for key in ('model','initial','travel_m','source_manifest'):
         if a[key]!=b[key]:raise ValueError('Same physical experiment and frozen sources required: '+key)
     if (a['tolerance'],b['tolerance'])!=(1e-7,1e-8):raise ValueError('Declared normal/refined tolerances required')

@@ -37,15 +37,20 @@ class Parameters:
     gas_constant: float = 287.05
     gamma: float = 1.4
     piston_gravity: float = 0.
+    flow_viscosity_Pa_s: float = 0.
+    restriction_length_m: float = .001
+    discharge_coefficient: float = .7
+    parallel_flow_paths: int = 1
 
     def __post_init__(self):
-        nonnegative={'spring_preload','spring_stiffness','piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance'}
+        nonnegative={'spring_preload','spring_stiffness','piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance','flow_viscosity_Pa_s','restriction_length_m'}
         for key,value in vars(self).items():
             if key=='piston_gravity':
                 if type(value) not in (int,float) or not math.isfinite(value):raise ValueError('Finite piston gravity required')
                 continue
             if type(value) not in (int,float) or not math.isfinite(value) or (value<0 if key in nonnegative else value<=0):raise ValueError('Finite physical pneumatic parameter required')
         if self.gamma<=1:raise ValueError('Gas gamma must exceed one')
+        if self.discharge_coefficient>1 or type(self.parallel_flow_paths) is not int or not 1<=self.parallel_flow_paths<=4:raise ValueError('Bounded flow coefficient and one to four parallel paths required')
         closed=(self.piston_mass*self.piston_gravity-self.spring_preload)/(self.spring_stiffness+self.pad_stiffness)
         if self.dead_volume+self.piston_area*closed<=0:raise ValueError('Positive closed chamber volume required')
 
@@ -81,7 +86,12 @@ def mass_flow(p,upstream_pressure,upstream_temperature,downstream_pressure,area)
     log_ratio=(math.log(critical) if downstream_pressure<=critical*upstream_pressure
                else math.log1p(-(upstream_pressure-downstream_pressure)/upstream_pressure))
     difference=math.exp(2/g*log_ratio)*(-math.expm1((g-1)/g*log_ratio))
-    return area*upstream_pressure/math.sqrt(p.gas_constant*upstream_temperature)*math.sqrt(2*g/(g-1)*difference)
+    inviscid=area*upstream_pressure/math.sqrt(p.gas_constant*upstream_temperature)*math.sqrt(2*g/(g-1)*difference)
+    if p.flow_viscosity_Pa_s==0:return inviscid
+    from scripts.n10_viscous_restriction import blend
+    return blend(inviscid,area_m2=area,upstream_Pa=upstream_pressure,downstream_Pa=downstream_pressure,temperature_K=upstream_temperature,
+                 gas_constant=p.gas_constant,viscosity_Pa_s=p.flow_viscosity_Pa_s,length_m=p.restriction_length_m,
+                 discharge_coefficient=p.discharge_coefficient,parallel_paths=p.parallel_flow_paths)
 
 
 def initial(p,reservoir_gauge_pressure=85*6894.757293):
@@ -203,4 +213,4 @@ class Brake:
 def aggregate(p,count):
     if type(count) is not int or not 1<=count<=4:raise ValueError('Bounded identical caliper count required')
     names=('dead_volume','piston_area','piston_mass','spring_preload','spring_stiffness','piston_damping','pad_stiffness','pad_damping','stop_stiffness','stop_damping','supply_area','vent_area','chamber_conductance')
-    return replace(p,**{name:getattr(p,name)*count for name in names})
+    return replace(p,**{name:getattr(p,name)*count for name in names},parallel_flow_paths=p.parallel_flow_paths*count)

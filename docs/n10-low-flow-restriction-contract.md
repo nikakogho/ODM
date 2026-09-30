@@ -68,3 +68,27 @@ evolution; old pressure histories cannot qualify this model.
 No change to position, speed, current, energy or numerical-convergence gates.
 Keep all ideal-nozzle failures, and distinguish implementation verification
 from the still-provisional physical restriction law.
+
+## Optional runtime implementation checkpoint
+
+The shared pneumatic parameters now expose `flow_viscosity_Pa_s` (default
+zero preserves the ideal law), `restriction_length_m`, `discharge_coefficient`
+and `parallel_flow_paths`. They survive strict configuration/restart mapping.
+The service fixture explicitly opts into the provisional viscosity. Existing
+ideal-law fixtures do not silently change their physical flow law.
+
+`work/n10-viscous-join-tests-v1`: 33 selected checks pass, 45.794 s wall,
+unchanged sources. Includes release/return, mass/energy, refinement, common
+runtime motion and strict restart tests. The normal new-law seeded hold reaches
+5 s in 346.524 s; its paired refined run is still pending at this checkpoint.
+
+The additional near-closed-area stress test retains 11 failing subcases in
+one test method (`work/n10-restriction-closure-tests-v1`). Direct inverse
+powers of a vanishing effective radius underflow/overflow. This is an
+arithmetic defect, not a reason to impose an arbitrary minimum opening.
+It must be repaired before a full service/endurance acceptance.
+
+The 27-case sensitivity attempt reached its calculation endpoints but failed
+JSON serialization; it is unsealed and retained separately. Native-scalar
+conversion and per-case saves are now tested. Rerun after closing-area repair;
+do not treat printed pass flags as a substitute for missing state artifacts.
