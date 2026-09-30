@@ -82,6 +82,20 @@ labels/legends were visually checked after the inlet channel was added.
 
 ## Ownership and domain
 
+### Fresh held-load fault: nominal relief rejected
+
+`work/n10-common-relief-fault-v1` retains a new source-bound 0.2 s healthy
+charging prefix with all four caliper supply valves closed and the actual
+brake holding the supported 120 kg point payload. Only the regulator-fail-
+open flag changes at 0.2 s. Both unprotected and nominal-relief cases fail at
+the manifold pressure root. Paired root times agree within 9e-10 s, energy
+and mass gates pass, and source hashes remain unchanged (296.765 s total).
+Unprotected failure is at 0.201258143 s; 16 mm2 / 5 ms relief failure is at
+0.204132918 s. This differs from the earlier released-caliper reference:
+closed valves remove its downstream flow sink. The nominal relief is therefore
+not a general protected design. A larger manifold is being screened as an
+explicit physical design change, with no faster valve response assumed.
+
 The optional finite relief port now joins the same common-runtime manifold.
 It adds opening, exported mass and exported enthalpy only; no duplicate tank,
 gas store or electrical supply. Healthy, stuck-open and stuck-closed states
