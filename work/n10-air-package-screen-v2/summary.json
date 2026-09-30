@@ -1,0 +1,506 @@
+{
+  "scope": "Replace invalid air-supply lump with explicit known bare-part/gas candidates.\n\nEquipment AABB screening only; still excludes valves/relief/fittings/mounts\nnot specified here, tube pressure dynamics and full person/motion clearance.\n",
+  "sources": {
+    "work\\n10-caliper-geometry-screen-v1\\candidate.json": "bb61d4fad3285d2028386c65be3188e8de8f99b7cc548f42c4378933fa515373",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_air_package_screen.py": "916534b6d284d20bc068d70021f7035a48f1e156c9627a4a81c71d63d660922a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n03_package.py": "f1a9c8fb80f471cde80de2ad72be5f39ced7b62c83ebd02d9ee48eea476679c0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\mass_properties.py": "684f6cb8ee54f753eec8fe540d39712d56dfd40179a61298fc8730bbde951901",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_caliper_bank.py": "2dd7f3d604eb4158f57c7e095475248f15f229a63ae0d400b619ad8575a19c6b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_regulated_supply.py": "f8b71e26f0adef2d974f3665490c48a17a9da3676579fcb31989293ea3e0614a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_pneumatic.py": "9b70e02c3e5de6695e2bbd4d13427822877c4eee0169f9c3a36a4cea6a7ad8df",
+    "work\\n10-air-package-sources-v2\\crvzs-family-archive.pdf": "be217032fccda37d136a3a7774da7eb4b345db6e44fb963b9ea4b00885780e62",
+    "work\\n10-air-package-sources-v2\\crvzs-5.pdf": "5794a663f87f3ee939a7624a6559d938098dac92d064fc1c718639d6b9c13562"
+  },
+  "cases": [
+    {
+      "center": [
+        0.0,
+        0.1,
+        0.25
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_guide_block",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_guide_block",
+          "air_regulator_dry"
+        ],
+        [
+          "right_traverse_nut",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_nut",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_carriage",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_carriage",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_traverse_screw",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_rails",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_rails",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_traverse_bearing_upper",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_traverse_belt_guard",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "left_pivot_flange",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_pivot_housing",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_yoke_minus",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_pivot_housing",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_yoke_minus",
+          "air_regulator_dry"
+        ],
+        [
+          "right_yoke_plus",
+          "air_regulator_dry"
+        ],
+        [
+          "mount_right_swivel_brace_0_top",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_0_bottom",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_0_left",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_0_right",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_1_top",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_1_bottom",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_1_left",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_1_right",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_top",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_bottom",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_left",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_right",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_brace_weld_0",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_brace_weld_1",
+          "air_tank_5L_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.1,
+        0.4
+      ],
+      "unwanted_dry_proxy_hits": [],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.1,
+        0.55
+      ],
+      "unwanted_dry_proxy_hits": [],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.972
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.1,
+        0.7
+      ],
+      "unwanted_dry_proxy_hits": [],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        1.1219999999999999
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.3,
+        0.25
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_launcher",
+          "air_regulator_dry"
+        ],
+        [
+          "esc_cooling",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_traverse_belt_guard",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_guide_block",
+          "air_regulator_dry"
+        ],
+        [
+          "right_traverse_nut",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_carriage",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_screw",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_rails",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_bearing_upper",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_belt_guard",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_belt_guard",
+          "air_regulator_dry"
+        ],
+        [
+          "frame_bar_front",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_top",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_bottom",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_left",
+          "air_tank_5L_dry"
+        ],
+        [
+          "mount_right_swivel_brace_2_right",
+          "air_tank_5L_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.3,
+        0.4
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_launcher",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_launcher",
+          "air_regulator_dry"
+        ],
+        [
+          "left_traverse_belt_guard",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_traverse_belt_guard",
+          "air_tank_5L_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.3,
+        0.55
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.972
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.3,
+        0.7
+      ],
+      "unwanted_dry_proxy_hits": [],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        1.1219999999999999
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.5,
+        0.25
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ],
+        [
+          "right_launcher",
+          "air_regulator_dry"
+        ],
+        [
+          "frame_bar_right",
+          "air_regulator_dry"
+        ],
+        [
+          "frame_bar_front",
+          "air_tank_5L_dry"
+        ],
+        [
+          "frame_bar_front",
+          "air_regulator_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.5,
+        0.4
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_launcher",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "left_projectile",
+          "air_tank_5L_dry"
+        ],
+        [
+          "left_projectile",
+          "air_buffer_04L_dry"
+        ],
+        [
+          "right_launcher",
+          "air_regulator_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.5,
+        0.55
+      ],
+      "unwanted_dry_proxy_hits": [
+        [
+          "left_launcher",
+          "air_tank_5L_dry"
+        ]
+      ],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.972
+      ],
+      "gas_kg": 0.07130037280167464
+    },
+    {
+      "center": [
+        0.0,
+        0.5,
+        0.7
+      ],
+      "unwanted_dry_proxy_hits": [],
+      "total_installed_kg": 58.759776198408616,
+      "added_kg": 3.545300372801675,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        1.1219999999999999
+      ],
+      "gas_kg": 0.07130037280167464
+    }
+  ],
+  "best_index": 1,
+  "best": {
+    "center": [
+      0.0,
+      0.1,
+      0.4
+    ],
+    "unwanted_dry_proxy_hits": [],
+    "total_installed_kg": 58.759776198408616,
+    "added_kg": 3.545300372801675,
+    "envelope_m": [
+      0.6995686875814949,
+      1.235,
+      0.8362211274332223
+    ],
+    "gas_kg": 0.07130037280167464
+  },
+  "package_qualified": false,
+  "hardware_qualified": false,
+  "missing": [
+    "valves",
+    "relief body",
+    "shutoff/sensors",
+    "fittings/hoses",
+    "mounts",
+    "gas spatial tensor qualification",
+    "finite clutch inventory",
+    "temperature resolution",
+    "full person and moving route clearance"
+  ],
+  "sources_unchanged": true
+}

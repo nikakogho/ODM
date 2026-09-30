@@ -73,6 +73,8 @@ def build(config,backend='compiled'):
         if not isinstance(strap,dict) or set(strap)!=set(template['straps'][0]):raise ValueError('Exact strap input fields')
     if c['provenance']['status']!='conditional-assumed':raise ValueError('Measured claims require evidence importer')
     doc=package.derived(c['package']);inventory=package.audit(doc);side=c['active_side']
+    if 'air_inventory' in doc or any(r['group']=='pneumatic_gas' for r in doc['components']):
+        raise ValueError('Initial gas inventory snapshot requires variable-mass ownership before runtime use')
     if side not in ('left','right'):raise ValueError('One named active line')
     rows=doc['components'];get=lambda group:next(r for r in rows if r['name'].startswith(side+'_') and r['group']==group)
     geometry=doc['drum'];rope=c['cable'];human=c['person'];rotors=c['rotors']

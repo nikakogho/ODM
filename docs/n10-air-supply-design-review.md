@@ -37,6 +37,14 @@ The calculation uses 14 bar initial gauge, 7.35 bar minimum upstream gauge,
 and both free-air and pressurized-volume interpretations of the drawing.
 These are screening assumptions, not a supplied design or charging procedure.
 
+Source correction after visual review: the 5 L catalogue tolerance is +/-10%,
+not +/-20%. The uniform 20% reduction in this historical calculation is an
+extra conservative engineering allowance for 5/10/20 L. The 4 L simulated
+case is retained unchanged; it is not relabelled as the nominal 5 L geometry
+or a manufacturer tolerance. Archived 2017/05 pages give 2 L +/-10%, whereas
+the 2026 family footnote groups its G1/2 connection with +/-20%; retain the
+larger reduction for that comparator until the revision is resolved.
+
 For four calipers, the larger consumption interpretation plus a 25% allowance
 requires 6.278 litres of ambient-equivalent air per complete release:
 

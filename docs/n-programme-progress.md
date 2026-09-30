@@ -9,6 +9,14 @@ N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped ch
 described below, including reduced rather than final distributed missions.
 Historical package masses and passes below belong to their named snapshots.
 
+The explicit air-inventory candidate now replaces the old 1 kg allocation
+with actual bare tank/buffer/regulator masses and regenerated initial gas.
+Its snapshot is 58.75978 kg (+3.54530 kg), still excluding a complete finite
+clutch and fittings/valves/mounts. Nine focused inventory/bank-input checks
+pass. N04 rejects this initial-gas snapshot until variable-mass ownership is
+joined; old trajectories are not retroactively qualified by a new inventory.
+See [explicit air inventory](n10-explicit-air-inventory.md).
+
 The latest swivel candidate is **55.21448 kg of provisional equipment**, with
 120 kg person, one active line and the other stowed. Its supported equilibrium
 and local conservative stability pass. The 20 ms disturbed yaw pair now passes

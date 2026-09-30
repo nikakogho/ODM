@@ -13,9 +13,12 @@
   "tank_family": {
     "url": "https://www.festo.com/media/catalog/202729_documentation.pdf",
     "secondary_url": "https://www.festo.com/modules/fox/bff/occ/v2/fox_at/articles/160234/datasheet/?lang=en_AT",
-    "extraction": "Primary web PDF text; direct download denied. No locally archived family PDF or visual table verification yet.",
+    "extraction": "Original primary web PDF text. Follow-up: 2026 family PDF text checked at https://www.festo.com/media/catalog/204151_documentation.pdf but direct download denied; archived 2017/05 family pages 2-4 downloaded and visually checked in work/n10-air-package-sources-v2/crvzs-family-archive.pdf. Current 5 L part sheet downloaded and visually checked there as crvzs-5.pdf.",
     "pressure_rating_bar_gauge": 16,
     "small_tank_volume_tolerance_fraction": 0.2,
+    "five_liter_volume_tolerance_fraction": 0.1,
+    "screening_volume_reduction_fraction": 0.2,
+    "screening_reduction_note": "20 percent applied uniformly in original screen is a conservative engineering allowance for 5/10/20 L, not their catalogue tolerance. Archive gives 2 L 10 percent; 2026 family footnote groups G1/2 with 20 percent, so preserve 20 percent for the 2 L comparator pending revision confirmation.",
     "volume_L_and_dry_mass_kg": [[0.1,0.226],[0.4,0.543],[0.75,0.736],[2,1.681],[5,3.581],[10,6.459],[20,10.208]]
   },
   "regulator_comparator": {
