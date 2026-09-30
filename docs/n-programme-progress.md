@@ -11,17 +11,17 @@ Historical package masses and passes below belong to their named snapshots.
 
 The latest swivel candidate is **55.21448 kg of provisional equipment**, with
 120 kg person, one active line and the other stowed. Its supported equilibrium
-and local conservative stability pass; no disturbed yaw interval has yet been
-accepted. The upright one-line pose requires **805.452 N m external support
+and local conservative stability pass. The 20 ms disturbed yaw pair now passes
+temporal, heat/energy and declared force-output checks. The upright one-line pose requires **805.452 N m external support
 moment**, so it is not a free-suspended equilibrium. Joint/keeper completion,
 slack/re-tension, longer motion and the launch-to-retrieval join remain open.
 Nine off-axis static states retain groove-only contact: tested poses through
 +/-45 degrees are brake-admissible; +/-60 degrees need 151.265 N m and exceed
 the 145 N m provisional limit. These are separate static solves, not motion.
-The bounded yaw impulse comparisons are concluded for now, all failing their
-runtime budget. **N10 independent integration is next while N09 stays open**;
-return to those failed gates before integrated release. This is an explicit
-execution-order adjustment, not a relaxed physical or numerical acceptance.
+The earlier alternative-method failures remain; the existing adaptive solver
+with explicit output-scale error units completes the pair in 406.696 s.
+**N09 restart/longer motion and N10 independent integration remain active**;
+neither short held-state motion nor component reference tests close them.
 No human-only blocker has been reached.
 
 Latest N10 checkpoint: revised 0.4 m healthy and full-battery descents both
@@ -38,13 +38,17 @@ so these are not repaired by resetting rotor speed. Zero/double gearbox-loss
 estimates both fail motor-stop tracking. A sampled integral controller with
 actual reflected-inertia feedforward now passes the full descent temporal
 pair and an exact fresh-process physical/controller-memory motion replay.
-Continuous retrieval and true plant-loss bounds remain in progress. The
+Continuous retrieval and true plant-loss endpoint descents now pass single-run
+gates; their refined comparisons and third-cycle readiness remain in progress. The
 earlier integral attempt that omitted rotor inertia failed stopping and stays
 retained. N09's explicit-remainder and fixed-step implicit candidates fail;
-the existing adaptive solver now has one accepted 20 ms heat-audited trace,
-but its refinement pair remains open. A small output synchronizing brake
+the existing adaptive solver's accepted 20 ms heat-audited pair also passes
+the declared force comparison. A small output synchronizing brake
 passes an independent new-design reference; it is an unselected fallback,
 not a silently added physical component or a common-runtime qualification.
+A no-new-part comparator also passes independently: retain the existing clutch
+for 0.5 s after electrical isolation before opening. Shorter 0.1/0.3 s holds
+fail; this is not yet joined into the common service runtime.
 See [continuous cycles](n10-continuous-cycle-contract.md) and
 [integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
 Both the 20 ms and 100 ms assumed inverter-loss-
