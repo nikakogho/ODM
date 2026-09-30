@@ -19,13 +19,16 @@ Both tolerances pass. All 24 temporal comparisons pass across 1685 observations,
 including every bank state and controller memory. Motion and hold saved-state
 replays reproduce physical state exactly. This is sealed in `7167718f` in the
 finite-body checkout, following implementation `8877c1c1` and replay tooling
-`57f9f6f6`. The old wrapper reporting failure remains preserved separately.
+`57f9f6f6`. The implementation and sealed artifacts are now promoted to main
+as `61487efd` and `ee472e98`, after sealing the current reduced missions at
+`4dfd13d8`. Historical producing paths and hashes are retained. The old
+wrapper reporting failure remains preserved separately.
 
 No more thermal refinement is justified for this checkpoint. Chamber gas
 still reaches approximately -51.7 C while the modeled bulk bodies remain
 approximately 25–26 C. That is not a seal-temperature rating, endurance result,
 or complete brake assembly qualification. The detailed source/evidence record
-is in `docs/n10-finite-caliper-body-join.md` in the producing checkout.
+is in `docs/n10-finite-caliper-body-join.md`, now also in the main checkout.
 
 ## 2. Reassess the actual whole package
 
@@ -135,6 +138,15 @@ source-bound trajectory. The fix constructs explicitly synthetic unit fixtures;
 it does not rewrite historical trajectory source hashes. Actual launch and
 mission replays are separate from those unit tests.
 
+After promotion, a fresh run again passes all **85 selected mission tests**
+in 93.663 s (`work/n10-post-promotion-mission-tests-v1`). A separate bank and
+integration receipt passes **30 selected tests** in 26.612 s
+(`work/n10-post-promotion-bank-tests-v1`), including all finite-body stores,
+energy/mass ownership, optional layouts, strict restart, short-step refinement,
+pressure-window reporting and deliberate failure mutations. Both receipts
+record unchanged sources, with no failures, errors or skipped tests. This is
+selected regression, not the full programme's final acceptance suite.
+
 Other separately scoped receipts cover battery relocation, initial-body
 preflight, support-mode removal, strap-force parity and the direct constrained-
 reaction calculation. Counts from overlapping receipts are not added into a
@@ -152,6 +164,10 @@ Full suffix refinement passes; both motion-to-hold and hold-only restarts
 reproduce the final physical state and controller exactly. This seals the
 reduced supported witness and the retained free-body rejection, not a working
 free-body machine or the open joins in step 4.
+
+The [recorded mission comparison](../work/n10-relocated-mission-figure-v4/mission-comparison.png)
+shows actual saved body/equipment poses and truncates the free-motion curve
+at its first sampled intersection. It is not a separate simulated trajectory.
 
 No supplier contact, purchase, hardware test, real-person safety approval or
 arbitrary-wall attachment claim is part of this checkpoint.

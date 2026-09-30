@@ -2,6 +2,12 @@
 
 ## 30 September complete-cycle seal
 
+Main-checkout promotion: runtime `61487efd`, sealed evidence `ee472e98`.
+The originating source-frozen receipts below keep their original worktree
+paths and hashes. Promotion occurred only after the current reduced-package
+mission/refinement/replays were sealed at `4dfd13d8`. It does not retroactively
+turn either set of trajectories into a new combined free-body pneumatic run.
+
 The named finite-body candidate completes the full 16.84 s charge/release,
 +0.400615 m lowering, motor stop, brake takeover, isolation and 0.7 s hold at
 both 1e-7 and 1e-8 tolerance. Normal and tighter solve times are 2504.300 s and

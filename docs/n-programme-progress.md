@@ -41,8 +41,17 @@ The finite-body checkpoint is `7167718f` in
 runtime `8877c1c1` and replay `57f9f6f6`. Its 24 temporal comparisons include
 all 60 bank states and controller memory. Normal/tight runs take 2504.300 /
 3473.518 s excluding setup; they are not an isolated speed benchmark.
-Promotion is deferred while the main package missions keep physical sources
-frozen. There is no endurance, complete wearable or hardware qualification.
+After sealing the main package missions at `4dfd13d8`, the finite-body runtime
+and its evidence were promoted to main in `61487efd` and `ee472e98`. The
+producing checkout paths and hashes in historical receipts are preserved;
+they are not relabelled as freshly generated main trajectories. There is no
+endurance, complete wearable or hardware qualification.
+
+Fresh post-promotion selected regressions pass: 85 mission tests and 30
+bank/integration tests, each with unchanged sources and no failures. See
+`work/n10-post-promotion-mission-tests-v1` and
+`work/n10-post-promotion-bank-tests-v1`. These do not complete N16 acceptance
+or join the fixed-housing pneumatic cycle to the free-body mission.
 
 Step 2 retains the 66.743 kg incomplete package as a diagnostic candidate,
 not a cheap/light final design. Its initial body review found battery/torso
