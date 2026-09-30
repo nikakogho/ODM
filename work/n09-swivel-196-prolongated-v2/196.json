@@ -1,0 +1,7431 @@
+{
+  "contact_cells": 128,
+  "free_cells": 64,
+  "cells": 196,
+  "input": {
+    "schema": "n04-input-v1",
+    "package": {
+      "schema": "n03-package-v1",
+      "name": "conditional-direct-winding",
+      "components": [
+        {
+          "name": "left_motor",
+          "group": "motor",
+          "mass_kg": 1.4,
+          "center_m": [
+            -0.2,
+            0.55,
+            0
+          ],
+          "dimensions_m": [
+            0.063,
+            0.1,
+            0.063
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_family",
+          "source": "Flipsky 63100 family; exact shaft/revision unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_gear",
+          "group": "gear",
+          "mass_kg": 4.5,
+          "center_m": [
+            -0.2,
+            0.415,
+            0
+          ],
+          "dimensions_m": [
+            0.09,
+            0.14,
+            0.09
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_limiter",
+          "group": "limiter",
+          "mass_kg": 2.48,
+          "center_m": [
+            -0.2,
+            0.3,
+            0
+          ],
+          "dimensions_m": [
+            0.11,
+            0.08,
+            0.11
+          ],
+          "owner": "equipment",
+          "mass_basis": "historical_catalogue",
+          "source": "TL350-2 historical mass; coaxial envelope proxy, exact shaft/fit unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_drum",
+          "group": "drum",
+          "mass_kg": 1.0496846453806907,
+          "center_m": [
+            -0.2,
+            0,
+            0
+          ],
+          "dimensions_m": [
+            0.15,
+            0.406,
+            0.15
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_disc",
+          "group": "disc",
+          "mass_kg": 1.0087075241043846,
+          "center_m": [
+            -0.2,
+            -0.235,
+            0
+          ],
+          "dimensions_m": [
+            0.2032,
+            0.0039624,
+            0.2032
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Solid steel disc; no slots or unsubstantiated weight reduction",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_caliper_-0.145",
+          "group": "caliper",
+          "mass_kg": 2.49,
+          "center_m": [
+            -0.2,
+            -0.235,
+            -0.145
+          ],
+          "dimensions_m": [
+            0.09,
+            0.09,
+            0.08
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_caliper_0.145",
+          "group": "caliper",
+          "mass_kg": 2.49,
+          "center_m": [
+            -0.2,
+            -0.235,
+            0.145
+          ],
+          "dimensions_m": [
+            0.09,
+            0.09,
+            0.08
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_hub_bearings_disconnect",
+          "group": "interfaces",
+          "mass_kg": 0.75,
+          "center_m": [
+            -0.2,
+            0.23,
+            0
+          ],
+          "dimensions_m": [
+            0.1,
+            0.03,
+            0.1
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_launcher",
+          "group": "launcher",
+          "mass_kg": 1.5,
+          "center_m": [
+            -0.12416666666666665,
+            0.55,
+            0.38822112743322235
+          ],
+          "dimensions_m": [
+            0.086,
+            0.425,
+            0.216
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_comparator",
+          "source": "ResQmax launcher catalogue class; not selected or qualified for wound-spool loads; fixed offset from retrieval path, not an assumed hollow cable conduit; launch alignment and envelope remain unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_projectile",
+          "group": "projectile",
+          "mass_kg": 0.8,
+          "center_m": [
+            -0.12416666666666665,
+            0.75,
+            0.38822112743322235
+          ],
+          "dimensions_m": [
+            0.0603,
+            0.34,
+            0.0603
+          ],
+          "owner": "projectile",
+          "mass_basis": "published_comparator",
+          "source": "ResQmax standard projectile mass/size class; receiver compatibility and exact mass remain inputs",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_rope",
+          "group": "rope",
+          "mass_kg": 0.3,
+          "center_m": [
+            -0.2,
+            0,
+            0
+          ],
+          "dimensions_m": [
+            0.15,
+            0.12,
+            0.15
+          ],
+          "owner": "variable_rope",
+          "mass_basis": "allocated",
+          "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_motor",
+          "group": "motor",
+          "mass_kg": 1.4,
+          "center_m": [
+            0.2,
+            0.55,
+            0
+          ],
+          "dimensions_m": [
+            0.063,
+            0.1,
+            0.063
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_family",
+          "source": "Flipsky 63100 family; exact shaft/revision unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_gear",
+          "group": "gear",
+          "mass_kg": 4.5,
+          "center_m": [
+            0.2,
+            0.415,
+            0
+          ],
+          "dimensions_m": [
+            0.09,
+            0.14,
+            0.09
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "Mito PLF80/90 25:1; envelope proxy, not verified drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_limiter",
+          "group": "limiter",
+          "mass_kg": 2.48,
+          "center_m": [
+            0.2,
+            0.3,
+            0
+          ],
+          "dimensions_m": [
+            0.11,
+            0.08,
+            0.11
+          ],
+          "owner": "equipment",
+          "mass_basis": "historical_catalogue",
+          "source": "TL350-2 historical mass; coaxial envelope proxy, exact shaft/fit unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_drum",
+          "group": "drum",
+          "mass_kg": 1.0496846453806907,
+          "center_m": [
+            0.2,
+            0,
+            0
+          ],
+          "dimensions_m": [
+            0.15,
+            0.406,
+            0.15
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Aluminium shell and two annular flanges, no hub/shaft; uniform-box transverse proxy",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_disc",
+          "group": "disc",
+          "mass_kg": 1.0087075241043846,
+          "center_m": [
+            0.2,
+            -0.235,
+            0
+          ],
+          "dimensions_m": [
+            0.2032,
+            0.0039624,
+            0.2032
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Solid steel disc; no slots or unsubstantiated weight reduction",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_caliper_-0.145",
+          "group": "caliper",
+          "mass_kg": 2.49,
+          "center_m": [
+            0.2,
+            -0.235,
+            -0.145
+          ],
+          "dimensions_m": [
+            0.09,
+            0.09,
+            0.08
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_caliper_0.145",
+          "group": "caliper",
+          "mass_kg": 2.49,
+          "center_m": [
+            0.2,
+            -0.235,
+            0.145
+          ],
+          "dimensions_m": [
+            0.09,
+            0.09,
+            0.08
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_class",
+          "source": "PFS47 nominal caliper mass; exact occupied envelope requires drawing",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_hub_bearings_disconnect",
+          "group": "interfaces",
+          "mass_kg": 0.75,
+          "center_m": [
+            0.2,
+            0.23,
+            0
+          ],
+          "dimensions_m": [
+            0.1,
+            0.03,
+            0.1
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_launcher",
+          "group": "launcher",
+          "mass_kg": 1.5,
+          "center_m": [
+            0.2758333333333334,
+            0.55,
+            0.38822112743322235
+          ],
+          "dimensions_m": [
+            0.086,
+            0.425,
+            0.216
+          ],
+          "owner": "equipment",
+          "mass_basis": "published_comparator",
+          "source": "ResQmax launcher catalogue class; not selected or qualified for wound-spool loads; fixed offset from retrieval path, not an assumed hollow cable conduit; launch alignment and envelope remain unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_projectile",
+          "group": "projectile",
+          "mass_kg": 0.8,
+          "center_m": [
+            0.2758333333333334,
+            0.75,
+            0.38822112743322235
+          ],
+          "dimensions_m": [
+            0.0603,
+            0.34,
+            0.0603
+          ],
+          "owner": "projectile",
+          "mass_basis": "published_comparator",
+          "source": "ResQmax standard projectile mass/size class; receiver compatibility and exact mass remain inputs",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_rope",
+          "group": "rope",
+          "mass_kg": 0.3,
+          "center_m": [
+            0.2,
+            0,
+            0
+          ],
+          "dimensions_m": [
+            0.15,
+            0.12,
+            0.15
+          ],
+          "owner": "variable_rope",
+          "mass_basis": "allocated",
+          "source": "20 m at assumed 0.015 kg/m; distributed/wound state owns actual geometry",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "battery",
+          "group": "battery",
+          "mass_kg": 2.5,
+          "center_m": [
+            0,
+            0.22,
+            -0.2
+          ],
+          "dimensions_m": [
+            0.1,
+            0.14,
+            0.16
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "esc_cooling",
+          "group": "electrical",
+          "mass_kg": 0.8,
+          "center_m": [
+            0,
+            0.27,
+            0.15
+          ],
+          "dimensions_m": [
+            0.1,
+            0.1,
+            0.06
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "harness_connectors",
+          "group": "harness",
+          "mass_kg": 2.0,
+          "center_m": [
+            0,
+            0.0,
+            -0.28
+          ],
+          "dimensions_m": [
+            0.4,
+            0.12,
+            0.12
+          ],
+          "owner": "person_harness",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "brake_release_supply",
+          "group": "release",
+          "mass_kg": 1.0,
+          "center_m": [
+            0,
+            0.1,
+            0.19
+          ],
+          "dimensions_m": [
+            0.1,
+            0.14,
+            0.08
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "wiring_sensors_contactors_remote",
+          "group": "electrical",
+          "mass_kg": 1.2,
+          "center_m": [
+            0,
+            0.12,
+            -0.04
+          ],
+          "dimensions_m": [
+            0.1,
+            0.06,
+            0.1
+          ],
+          "owner": "equipment",
+          "mass_basis": "allocated",
+          "source": "Provisional engineering allocation; not measured",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_guide_block",
+          "group": "guide",
+          "mass_kg": 0.292,
+          "center_m": [
+            -0.17225173431925953,
+            0.06096357176786597,
+            0.23716777760152863
+          ],
+          "dimensions_m": [
+            0.07,
+            0.1,
+            0.032
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "60 mm sheave mass class; assumed profile, not exact rated product",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_nut",
+          "group": "traverse_nut",
+          "mass_kg": 0.2,
+          "center_m": [
+            -0.33424210097385065,
+            0.06096357176786597,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.048,
+            0.04,
+            0.048
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_carriage",
+          "group": "carriage",
+          "mass_kg": 0.25,
+          "center_m": [
+            -0.2723046078412129,
+            0.06096357176786597,
+            0.2690177776015287
+          ],
+          "dimensions_m": [
+            0.08,
+            0.08,
+            0.025
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Side-mounted carriage/slide allocation; not strength-rated",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_screw",
+          "group": "traverse_screw",
+          "mass_kg": 0.69,
+          "center_m": [
+            -0.33424210097385065,
+            0.0,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.016,
+            0.5,
+            0.016
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_rails",
+          "group": "traverse_rails",
+          "mass_kg": 0.65,
+          "center_m": [
+            -0.305655565681864,
+            0.0,
+            0.27963444426819534
+          ],
+          "dimensions_m": [
+            0.06,
+            0.5,
+            0.02
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Provisional side rail/support allocation",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_bearing_lower",
+          "group": "traverse_bearings",
+          "mass_kg": 0.175,
+          "center_m": [
+            -0.33424210097385065,
+            -0.26,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.05,
+            0.02,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_bearing_upper",
+          "group": "traverse_bearings",
+          "mass_kg": 0.175,
+          "center_m": [
+            -0.33424210097385065,
+            0.26,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.05,
+            0.02,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_traverse_belt_guard",
+          "group": "traverse_transmission",
+          "mass_kg": 0.3,
+          "center_m": [
+            -0.26712105048692536,
+            0.26,
+            0.14436722213409767
+          ],
+          "dimensions_m": [
+            0.3884156418594054,
+            0.04,
+            0.07
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Oriented belt/pulley/guard envelope with 35 mm radial allowance; not a detailed belt or strength rating",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.42159392732698875,
+              0.0,
+              -0.9067847376533228
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9067847376533228,
+              0.0,
+              -0.42159392732698875
+            ]
+          ]
+        },
+        {
+          "name": "right_guide_block",
+          "group": "guide",
+          "mass_kg": 0.292,
+          "center_m": [
+            0.2277482656807405,
+            0.20330220407296307,
+            0.23716777760152863
+          ],
+          "dimensions_m": [
+            0.07,
+            0.1,
+            0.032
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "60 mm sheave mass class; assumed profile, not exact rated product",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_nut",
+          "group": "traverse_nut",
+          "mass_kg": 0.2,
+          "center_m": [
+            0.06575789902614934,
+            0.20330220407296307,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.048,
+            0.04,
+            0.048
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_carriage",
+          "group": "carriage",
+          "mass_kg": 0.25,
+          "center_m": [
+            0.1276953921587871,
+            0.20330220407296307,
+            0.2690177776015287
+          ],
+          "dimensions_m": [
+            0.08,
+            0.08,
+            0.025
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Side-mounted carriage/slide allocation; not strength-rated",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_screw",
+          "group": "traverse_screw",
+          "mass_kg": 0.69,
+          "center_m": [
+            0.06575789902614934,
+            0.0,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.016,
+            0.5,
+            0.016
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_rails",
+          "group": "traverse_rails",
+          "mass_kg": 0.65,
+          "center_m": [
+            0.094344434318136,
+            0.0,
+            0.27963444426819534
+          ],
+          "dimensions_m": [
+            0.06,
+            0.5,
+            0.02
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Provisional side rail/support allocation",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30333333333333345,
+              0.0,
+              -0.9528845097328893
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9528845097328893,
+              0.0,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_bearing_lower",
+          "group": "traverse_bearings",
+          "mass_kg": 0.175,
+          "center_m": [
+            0.06575789902614934,
+            -0.26,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.05,
+            0.02,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_bearing_upper",
+          "group": "traverse_bearings",
+          "mass_kg": 0.175,
+          "center_m": [
+            0.06575789902614934,
+            0.26,
+            0.28873444426819533
+          ],
+          "dimensions_m": [
+            0.05,
+            0.02,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "One of two allocated end-bearing blocks; rating and exact machining unconfirmed",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "right_traverse_belt_guard",
+          "group": "traverse_transmission",
+          "mass_kg": 0.3,
+          "center_m": [
+            0.13287894951307466,
+            0.26,
+            0.14436722213409767
+          ],
+          "dimensions_m": [
+            0.3884156418594054,
+            0.04,
+            0.07
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-catalogue-and-geometry",
+          "source": "Oriented belt/pulley/guard envelope with 35 mm radial allowance; not a detailed belt or strength rating",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.42159392732698886,
+              0.0,
+              -0.9067847376533228
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9067847376533228,
+              0.0,
+              -0.42159392732698886
+            ]
+          ]
+        },
+        {
+          "name": "frame_bar_left",
+          "group": "structure",
+          "mass_kg": 0.46938176723305186,
+          "center_m": [
+            -0.2913077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.01738450989752044,
+            0.02,
+            0.5
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "frame_bar_right",
+          "group": "structure",
+          "mass_kg": 0.46938176723305186,
+          "center_m": [
+            0.2913077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.01738450989752044,
+            0.02,
+            0.5
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "frame_bar_front",
+          "group": "structure",
+          "mass_kg": 0.5306182327669478,
+          "center_m": [
+            0.0,
+            0.47,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5652309802049591,
+            0.02,
+            0.01738450989752044
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "frame_bar_back",
+          "group": "structure",
+          "mass_kg": 0.5306182327669478,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5652309802049591,
+            0.02,
+            0.01738450989752044
+          ],
+          "owner": "equipment",
+          "mass_basis": "geometry",
+          "source": "Open rectangular frame candidate: uniform bars at assumed density 2700 kg/m3; joints, guards and strength unqualified",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "left_pivot_shaft",
+          "group": "swivel_pivot_shaft",
+          "mass_kg": 0.33824791790423125,
+          "center_m": [
+            -0.20006277116588586,
+            0.03069442035159981,
+            0.14980281207154778
+          ],
+          "dimensions_m": [
+            0.025,
+            0.10450000000000001,
+            0.025
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.01
+        },
+        {
+          "name": "left_pivot_flange",
+          "group": "swivel_pivot_flange",
+          "mass_kg": 0.06936047530503715,
+          "center_m": [
+            -0.18512636837608196,
+            0.03164174165444116,
+            0.1967236917952904
+          ],
+          "dimensions_m": [
+            0.05,
+            0.005999999999999998,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "left_pivot_housing",
+          "group": "swivel_pivot_housing",
+          "mass_kg": 0.14983135010912743,
+          "center_m": [
+            -0.20135169932541208,
+            0.030612671812775934,
+            0.14575380214614866
+          ],
+          "dimensions_m": [
+            0.05,
+            0.09600000000000003,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.042
+        },
+        {
+          "name": "left_pivot_near_inner",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028823130848982095,
+          "center_m": [
+            -0.19028208101418687,
+            0.03131474749914567,
+            0.18052765209369395
+          ],
+          "dimensions_m": [
+            0.03,
+            0.017,
+            0.03
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate.",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "left_pivot_near_outer",
+          "group": "swivel_bearing",
+          "mass_kg": 0.0611768691510179,
+          "center_m": [
+            -0.19028208101418687,
+            0.03131474749914567,
+            0.18052765209369395
+          ],
+          "dimensions_m": [
+            0.042,
+            0.017,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.03
+        },
+        {
+          "name": "left_pivot_far_inner",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028823130848982095,
+          "center_m": [
+            -0.2084787138545571,
+            0.030160650480455693,
+            0.12336515902923595
+          ],
+          "dimensions_m": [
+            0.03,
+            0.017,
+            0.03
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate.",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "left_pivot_far_outer",
+          "group": "swivel_bearing",
+          "mass_kg": 0.0611768691510179,
+          "center_m": [
+            -0.2084787138545571,
+            0.030160650480455693,
+            0.12336515902923595
+          ],
+          "dimensions_m": [
+            0.042,
+            0.017,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.03
+        },
+        {
+          "name": "left_pivot_thrust_fixed",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028,
+          "center_m": [
+            -0.2124971369401389,
+            0.029905787388828323,
+            0.11074177514416814
+          ],
+          "dimensions_m": [
+            0.042,
+            0.0055,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "left_pivot_thrust_moving",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028,
+          "center_m": [
+            -0.2141651616171728,
+            0.029799995162115078,
+            0.10550187994659282
+          ],
+          "dimensions_m": [
+            0.042,
+            0.0055,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488214
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "left_yoke_minus",
+          "group": "swivel_yoke",
+          "mass_kg": 0.11492399999999998,
+          "center_m": [
+            -0.155910304800706,
+            0.04716792765644442,
+            0.215974904156874
+          ],
+          "dimensions_m": [
+            0.061,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328893
+            ],
+            [
+              0.019234950311499598,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "left_yoke_plus",
+          "group": "swivel_yoke",
+          "mass_kg": 0.11492399999999998,
+          "center_m": [
+            -0.19783722322895314,
+            0.04716792765644442,
+            0.22932157082354068
+          ],
+          "dimensions_m": [
+            0.061,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328893
+            ],
+            [
+              0.019234950311499598,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_0_top",
+          "group": "mount_structure",
+          "mass_kg": 0.04050000000000001,
+          "center_m": [
+            -0.26075236424146375,
+            0.004117574545203877,
+            0.1651978456637107
+          ],
+          "dimensions_m": [
+            0.12500000000000003,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488212
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.3033333333333334,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_0_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.04050000000000001,
+          "center_m": [
+            -0.26053648398246765,
+            -0.032875580130274085,
+            0.16587600705301114
+          ],
+          "dimensions_m": [
+            0.12500000000000003,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488212
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.3033333333333334,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_0_left",
+          "group": "mount_structure",
+          "mass_kg": 0.03442500000000001,
+          "center_m": [
+            -0.25503379565285156,
+            -0.014023156211772362,
+            0.1831620283865688
+          ],
+          "dimensions_m": [
+            0.12500000000000003,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488212
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.3033333333333334,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_0_right",
+          "group": "mount_structure",
+          "mass_kg": 0.03442500000000001,
+          "center_m": [
+            -0.26625505257107984,
+            -0.014734849373297849,
+            0.14791182433015304
+          ],
+          "dimensions_m": [
+            0.12500000000000003,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488212
+            ],
+            [
+              0.0,
+              0.019234950311499598,
+              0.9998149912291343
+            ],
+            [
+              0.3033333333333334,
+              0.9527082177409667,
+              -0.01832868619730978
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_1_top",
+          "group": "mount_structure",
+          "mass_kg": 0.031265999999999995,
+          "center_m": [
+            -0.2980717093497508,
+            -0.013066217433775257,
+            0.24906259555251525
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499608,
+              0.9998149912291343,
+              -8.673617379884035e-19
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.3033333333333334
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_1_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.031265999999999995,
+          "center_m": [
+            -0.26281498248963386,
+            -0.013066217433775257,
+            0.2378392622191819
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499608,
+              0.9998149912291343,
+              -8.673617379884035e-19
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.3033333333333334
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_1_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0265761,
+          "center_m": [
+            -0.2805512860491904,
+            0.005430359903963726,
+            0.24311184819119835
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499608,
+              0.9998149912291343,
+              -8.673617379884035e-19
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.3033333333333334
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_1_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0265761,
+          "center_m": [
+            -0.2803354057901943,
+            -0.03156279477151424,
+            0.2437900095804988
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499608,
+              0.9998149912291343,
+              -8.673617379884035e-19
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.3033333333333334
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_2_top",
+          "group": "mount_structure",
+          "mass_kg": 0.017333999999999995,
+          "center_m": [
+            -0.2665379037894462,
+            0.034574367333249346,
+            0.2871331719855146
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488652,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498203
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_2_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.017333999999999995,
+          "center_m": [
+            -0.2777591607076745,
+            0.033862674171723915,
+            0.2518829679290988
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488652,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498203
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_2_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0147339,
+          "center_m": [
+            -0.2897768956786188,
+            0.03421852075248663,
+            0.2751197366239734
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488652,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498203
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_left_swivel_brace_2_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0147339,
+          "center_m": [
+            -0.25452016881850187,
+            0.03421852075248663,
+            0.26389640329064
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488652,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498203
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "left_brace_weld_0",
+          "group": "swivel_joint",
+          "mass_kg": 0.001944,
+          "center_m": [
+            -0.3011420157756135,
+            -0.014379002792535105,
+            0.17842859302502762
+          ],
+          "dimensions_m": [
+            0.046,
+            0.046,
+            0.046
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328893
+            ],
+            [
+              0.019234950311499598,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "left_brace_weld_1",
+          "group": "swivel_joint",
+          "mass_kg": 0.001944,
+          "center_m": [
+            -0.271875764624018,
+            -0.012522830087475394,
+            0.2703649360370309
+          ],
+          "dimensions_m": [
+            0.046,
+            0.046,
+            0.046
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488214,
+              -0.9528845097328893
+            ],
+            [
+              0.019234950311499598,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730978,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_pivot_shaft",
+          "group": "swivel_pivot_shaft",
+          "mass_kg": 0.33824791790423125,
+          "center_m": [
+            0.19993722883411416,
+            0.17303305265669688,
+            0.14980281207154778
+          ],
+          "dimensions_m": [
+            0.025,
+            0.10450000000000001,
+            0.025
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.01
+        },
+        {
+          "name": "right_pivot_flange",
+          "group": "swivel_pivot_flange",
+          "mass_kg": 0.06936047530503715,
+          "center_m": [
+            0.21487363162391807,
+            0.17398037395953825,
+            0.1967236917952904
+          ],
+          "dimensions_m": [
+            0.05,
+            0.005999999999999998,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "right_pivot_housing",
+          "group": "swivel_pivot_housing",
+          "mass_kg": 0.14983135010912743,
+          "center_m": [
+            0.19864830067458794,
+            0.17295130411787302,
+            0.14575380214614866
+          ],
+          "dimensions_m": [
+            0.05,
+            0.09600000000000003,
+            0.05
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Ideal machined annulus at assumed material density; seat/shoulder/fit/retention details not qualified",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.042
+        },
+        {
+          "name": "right_pivot_near_inner",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028823130848982095,
+          "center_m": [
+            0.20971791898581316,
+            0.17365337980424275,
+            0.18052765209369395
+          ],
+          "dimensions_m": [
+            0.03,
+            0.017,
+            0.03
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate.",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "right_pivot_near_outer",
+          "group": "swivel_bearing",
+          "mass_kg": 0.0611768691510179,
+          "center_m": [
+            0.20971791898581316,
+            0.17365337980424275,
+            0.18052765209369395
+          ],
+          "dimensions_m": [
+            0.042,
+            0.017,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.03
+        },
+        {
+          "name": "right_pivot_far_inner",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028823130848982095,
+          "center_m": [
+            0.19152128614544292,
+            0.17249928278555277,
+            0.12336515902923595
+          ],
+          "dimensions_m": [
+            0.03,
+            0.017,
+            0.03
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "NA4905-XL 25 mm bore/30 mm inner raceway envelope: ideal steel inner ring. Its mass is subtracted from the 0.09 kg catalogue total; race grooves/rolling-element inertia remain approximate.",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "right_pivot_far_outer",
+          "group": "swivel_bearing",
+          "mass_kg": 0.0611768691510179,
+          "center_m": [
+            0.19152128614544292,
+            0.17249928278555277,
+            0.12336515902923595
+          ],
+          "dimensions_m": [
+            0.042,
+            0.017,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Remainder of the same 0.09 kg NA4905-XL, assigned a uniform outer annulus; microscopic rolling-element inertia not resolved",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.03
+        },
+        {
+          "name": "right_pivot_thrust_fixed",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028,
+          "center_m": [
+            0.18750286305986114,
+            0.1722444196939254,
+            0.11074177514416814
+          ],
+          "dimensions_m": [
+            0.042,
+            0.0055,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "right_pivot_thrust_moving",
+          "group": "swivel_bearing",
+          "mass_kg": 0.028,
+          "center_m": [
+            0.18583483838282722,
+            0.17213862746721215,
+            0.10550187994659282
+          ],
+          "dimensions_m": [
+            0.042,
+            0.0055,
+            0.042
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Half of one NSK 51105 0.056 kg catalogue mass in each annular race envelope; roller distribution is an explicit approximation",
+          "shape": "uniform_annulus_y",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ],
+          "bore_diameter_m": 0.025
+        },
+        {
+          "name": "right_yoke_minus",
+          "group": "swivel_yoke",
+          "mass_kg": 0.11492399999999998,
+          "center_m": [
+            0.24408969519929402,
+            0.1895065599615415,
+            0.215974904156874
+          ],
+          "dimensions_m": [
+            0.061,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488236,
+              -0.9528845097328893
+            ],
+            [
+              0.01923495031149967,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_yoke_plus",
+          "group": "swivel_yoke",
+          "mass_kg": 0.11492399999999998,
+          "center_m": [
+            0.20216277677104688,
+            0.1895065599615415,
+            0.22932157082354068
+          ],
+          "dimensions_m": [
+            0.061,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Unperforated 4 mm steel cheek/yoke plate; bores and fastener load introduction remain to be resolved",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488236,
+              -0.9528845097328893
+            ],
+            [
+              0.01923495031149967,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_0_top",
+          "group": "mount_structure",
+          "mass_kg": 0.0405,
+          "center_m": [
+            0.1392476357585363,
+            0.14645620685030097,
+            0.16519784566371068
+          ],
+          "dimensions_m": [
+            0.125,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_0_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.0405,
+          "center_m": [
+            0.13946351601753235,
+            0.109463052174823,
+            0.16587600705301117
+          ],
+          "dimensions_m": [
+            0.125,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_0_left",
+          "group": "mount_structure",
+          "mass_kg": 0.034425000000000004,
+          "center_m": [
+            0.1449662043471485,
+            0.12831547609332472,
+            0.1831620283865688
+          ],
+          "dimensions_m": [
+            0.125,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_0_right",
+          "group": "mount_structure",
+          "mass_kg": 0.034425000000000004,
+          "center_m": [
+            0.13374494742892015,
+            0.12760378293179925,
+            0.14791182433015304
+          ],
+          "dimensions_m": [
+            0.125,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.9528845097328893,
+              0.30327721400617086,
+              -0.005834601594488236
+            ],
+            [
+              0.0,
+              0.01923495031149967,
+              0.9998149912291343
+            ],
+            [
+              0.30333333333333345,
+              0.9527082177409667,
+              -0.01832868619730985
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_1_top",
+          "group": "mount_structure",
+          "mass_kg": 0.031265999999999995,
+          "center_m": [
+            0.10192829065024925,
+            0.12927241487132185,
+            0.24906259555251525
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617097,
+              -0.005834601594488236,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499716,
+              0.9998149912291343,
+              1.734723475976807e-18
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.3033333333333335
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_1_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.031265999999999995,
+          "center_m": [
+            0.13718501751036613,
+            0.12927241487132185,
+            0.2378392622191819
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617097,
+              -0.005834601594488236,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499716,
+              0.9998149912291343,
+              1.734723475976807e-18
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.3033333333333335
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_1_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0265761,
+          "center_m": [
+            0.11944871395080965,
+            0.14776899220906084,
+            0.24311184819119833
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617097,
+              -0.005834601594488236,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499716,
+              0.9998149912291343,
+              1.734723475976807e-18
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.3033333333333335
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_1_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0265761,
+          "center_m": [
+            0.11966459420980573,
+            0.11077583753358286,
+            0.24379000958049882
+          ],
+          "dimensions_m": [
+            0.09649999999999997,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617097,
+              -0.005834601594488236,
+              -0.9528845097328891
+            ],
+            [
+              0.019234950311499716,
+              0.9998149912291343,
+              1.734723475976807e-18
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.3033333333333335
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_2_top",
+          "group": "mount_structure",
+          "mass_kg": 0.017333999999999995,
+          "center_m": [
+            0.13346209621055385,
+            0.17691299963834645,
+            0.2871331719855146
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488133,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498043
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_2_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.017333999999999995,
+          "center_m": [
+            0.12224083929232553,
+            0.17620130647682103,
+            0.2518829679290988
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488133,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498043
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_2_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0147339,
+          "center_m": [
+            0.11022310432138123,
+            0.17655715305758374,
+            0.2751197366239734
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488133,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498043
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "mount_right_swivel_brace_2_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0147339,
+          "center_m": [
+            0.14547983118149813,
+            0.17655715305758374,
+            0.26389640329064
+          ],
+          "dimensions_m": [
+            0.05349999999999999,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              -0.005834601594488133,
+              -0.9528845097328893,
+              0.3032772140061709
+            ],
+            [
+              0.9998149912291344,
+              0.0,
+              0.019234950311498043
+            ],
+            [
+              -0.018328686197308177,
+              0.30333333333333345,
+              0.9527082177409668
+            ]
+          ]
+        },
+        {
+          "name": "right_brace_weld_0",
+          "group": "swivel_joint",
+          "mass_kg": 0.001944,
+          "center_m": [
+            0.09885798422438652,
+            0.12795962951256198,
+            0.17842859302502762
+          ],
+          "dimensions_m": [
+            0.046,
+            0.046,
+            0.046
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488236,
+              -0.9528845097328893
+            ],
+            [
+              0.01923495031149967,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.30333333333333345
+            ]
+          ]
+        },
+        {
+          "name": "right_brace_weld_1",
+          "group": "swivel_joint",
+          "mass_kg": 0.001944,
+          "center_m": [
+            0.128124235375982,
+            0.1298158022176217,
+            0.2703649360370309
+          ],
+          "dimensions_m": [
+            0.046,
+            0.046,
+            0.046
+          ],
+          "owner": "equipment",
+          "mass_basis": "provisional-explicit-geometry-or-catalogue",
+          "source": "Equivalent 3 mm triangular fillet along one 160 mm perimeter; occupied box is a joint envelope, not solid geometry or weld strength",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.30327721400617086,
+              -0.005834601594488236,
+              -0.9528845097328893
+            ],
+            [
+              0.01923495031149967,
+              0.9998149912291343,
+              0.0
+            ],
+            [
+              0.9527082177409667,
+              -0.01832868619730985,
+              0.30333333333333345
+            ]
+          ]
+        }
+      ],
+      "architecture": {
+        "cable": "one winding drum per line through finite fairlead to projectile",
+        "torque_path": [
+          "motor",
+          "gearbox",
+          "limiter",
+          "synchronizing output disconnect",
+          "drum"
+        ],
+        "holding_path": [
+          "drum",
+          "disc",
+          "spring-applied calipers",
+          "frame",
+          "harness"
+        ],
+        "launch": {
+          "disconnect": "open",
+          "brake": "released with explicit drag",
+          "store": "same drum, no reset"
+        },
+        "capture": {
+          "disconnect": "synchronize before lock",
+          "brake": "actual ramp and heat"
+        },
+        "retrieve": {
+          "disconnect": "engaged",
+          "brake": "released or service stopping",
+          "store": "same drum, finite capacity"
+        },
+        "hold": {
+          "disconnect": "may open only after verified transfer",
+          "brake": "applied downstream of disconnect"
+        }
+      },
+      "drum": {
+        "core_radius_m": 0.04,
+        "width_m": 0.4,
+        "flange_radius_m": 0.075,
+        "rope_diameter_m": 0.005,
+        "barrel_wall_m": 0.003,
+        "flange_thickness_m": 0.003,
+        "material_density_kg_m3": 2700.0,
+        "disc_diameter_m": 0.2032,
+        "disc_thickness_m": 0.0039624,
+        "disc_density_kg_m3": 7850.0,
+        "hardware_mass_kg": 1.0496846453806907,
+        "hardware_spin_inertia_kg_m2": 0.0021969333434281864,
+        "disc_mass_kg": 1.0087075241043846,
+        "disc_spin_inertia_kg_m2": 0.005206221970009478,
+        "shaft_axis": [
+          0,
+          1,
+          0
+        ],
+        "hardware_inertia_excludes": "hub/shaft/disconnect pending explicit allocation"
+      },
+      "sources": {
+        "motor": "https://flipsky.net/products/flipsky-sensored-outrunner-brushless-dc-motor-battle-hardened-63100-140kv-170kv-190kv-5500w",
+        "gear": "https://www.nbmito.com/product/straight-tooth-series/plf-series-planetary-gearbox.html",
+        "brake": "https://www.wcbranham.com/brakes-caliper-disc/pneumatic-spring-applied-brakes/pfs47-series/4004-0222"
+      },
+      "limitations": [
+        "Not a clearance-verified assembly; all occupied envelopes need drawings and moving-clearance review",
+        "Launcher 500 J input is not demonstrated by a catalogue mass or a free-line range claim",
+        "Hub/shaft/disconnect inertia must be bounded before launch acceptance",
+        "No verified level-wind or dynamic brake duty",
+        "Exact motor shaft/flange variant unknown",
+        "All prices unquoted; no cheapness claim",
+        "Harness proxy is not a fitted harness",
+        "Swivel mount material is provisional: joint details, fasteners, guide axle/bearing, keeper and exact material/fit qualification remain open"
+      ]
+    },
+    "active_side": "left",
+    "cable": {
+      "cells": 196,
+      "ea_N": 250000.0,
+      "density_kg_m": 0.015,
+      "total_length_m": 20.0,
+      "packing": 0.8,
+      "initial_length_m": 8.279221614370282,
+      "initial_stretch": 1.0,
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "partition": {
+        "offsets_m": [
+          0.0,
+          0.055,
+          0.11,
+          0.165,
+          0.22,
+          0.220625,
+          0.22125,
+          0.221875,
+          0.2225,
+          0.223125,
+          0.22375,
+          0.224375,
+          0.225,
+          0.225625,
+          0.22625,
+          0.226875,
+          0.2275,
+          0.228125,
+          0.22875,
+          0.229375,
+          0.23,
+          0.230625,
+          0.23125,
+          0.231875,
+          0.23249999999999998,
+          0.233125,
+          0.23375,
+          0.234375,
+          0.235,
+          0.235625,
+          0.23625,
+          0.236875,
+          0.2375,
+          0.238125,
+          0.23875,
+          0.239375,
+          0.24,
+          0.240625,
+          0.24125,
+          0.241875,
+          0.2425,
+          0.243125,
+          0.24375,
+          0.244375,
+          0.245,
+          0.24562499999999998,
+          0.24625,
+          0.246875,
+          0.2475,
+          0.24812499999999998,
+          0.24875,
+          0.24937499999999999,
+          0.25,
+          0.250625,
+          0.25125,
+          0.251875,
+          0.2525,
+          0.253125,
+          0.25375,
+          0.254375,
+          0.255,
+          0.255625,
+          0.25625,
+          0.25687499999999996,
+          0.2575,
+          0.258125,
+          0.25875,
+          0.259375,
+          0.26,
+          0.260625,
+          0.26125,
+          0.26187499999999997,
+          0.2625,
+          0.263125,
+          0.26375,
+          0.26437499999999997,
+          0.265,
+          0.265625,
+          0.26625,
+          0.266875,
+          0.2675,
+          0.268125,
+          0.26875,
+          0.269375,
+          0.27,
+          0.270625,
+          0.27125,
+          0.271875,
+          0.27249999999999996,
+          0.273125,
+          0.27375,
+          0.274375,
+          0.275,
+          0.275625,
+          0.27625,
+          0.276875,
+          0.27749999999999997,
+          0.278125,
+          0.27875,
+          0.279375,
+          0.27999999999999997,
+          0.280625,
+          0.28125,
+          0.281875,
+          0.2825,
+          0.28312499999999996,
+          0.28375,
+          0.284375,
+          0.285,
+          0.285625,
+          0.28625,
+          0.286875,
+          0.2875,
+          0.28812499999999996,
+          0.28875,
+          0.289375,
+          0.29,
+          0.290625,
+          0.29125,
+          0.291875,
+          0.2925,
+          0.29312499999999997,
+          0.29374999999999996,
+          0.294375,
+          0.295,
+          0.29562499999999997,
+          0.29625,
+          0.296875,
+          0.2975,
+          0.298125,
+          0.29874999999999996,
+          0.299375,
+          0.3,
+          0.2953125,
+          0.29062499999999997,
+          0.2859375,
+          0.28125,
+          0.2765625,
+          0.271875,
+          0.26718749999999997,
+          0.2625,
+          0.2578125,
+          0.253125,
+          0.24843749999999998,
+          0.24375,
+          0.23906249999999998,
+          0.234375,
+          0.2296875,
+          0.22499999999999998,
+          0.2203125,
+          0.21562499999999998,
+          0.2109375,
+          0.20625,
+          0.2015625,
+          0.196875,
+          0.19218749999999998,
+          0.1875,
+          0.1828125,
+          0.178125,
+          0.1734375,
+          0.16874999999999998,
+          0.1640625,
+          0.159375,
+          0.1546875,
+          0.15,
+          0.14531249999999998,
+          0.140625,
+          0.1359375,
+          0.13125,
+          0.1265625,
+          0.121875,
+          0.1171875,
+          0.11249999999999999,
+          0.10781249999999999,
+          0.103125,
+          0.0984375,
+          0.09375,
+          0.0890625,
+          0.08437499999999999,
+          0.0796875,
+          0.075,
+          0.0703125,
+          0.065625,
+          0.0609375,
+          0.056249999999999994,
+          0.0515625,
+          0.046875,
+          0.042187499999999996,
+          0.0375,
+          0.0328125,
+          0.028124999999999997,
+          0.0234375,
+          0.01875,
+          0.014062499999999999,
+          0.009375,
+          0.0046875,
+          0.0
+        ],
+        "length_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125,
+          0.09375,
+          0.109375,
+          0.125,
+          0.140625,
+          0.15625,
+          0.171875,
+          0.1875,
+          0.203125,
+          0.21875,
+          0.234375,
+          0.25,
+          0.265625,
+          0.28125,
+          0.296875,
+          0.3125,
+          0.328125,
+          0.34375,
+          0.359375,
+          0.375,
+          0.390625,
+          0.40625,
+          0.421875,
+          0.4375,
+          0.453125,
+          0.46875,
+          0.484375,
+          0.5,
+          0.515625,
+          0.53125,
+          0.546875,
+          0.5625,
+          0.578125,
+          0.59375,
+          0.609375,
+          0.625,
+          0.640625,
+          0.65625,
+          0.671875,
+          0.6875,
+          0.703125,
+          0.71875,
+          0.734375,
+          0.75,
+          0.765625,
+          0.78125,
+          0.796875,
+          0.8125,
+          0.828125,
+          0.84375,
+          0.859375,
+          0.875,
+          0.890625,
+          0.90625,
+          0.921875,
+          0.9375,
+          0.953125,
+          0.96875,
+          0.984375,
+          1.0
+        ],
+        "minimum_length_m": 0.8792216143702821,
+        "maximum_length_m": 16.279221614370282
+      }
+    },
+    "person": {
+      "mass_kg": 120.0,
+      "dimensions_m": [
+        0.4,
+        1.7,
+        0.25
+      ],
+      "center_assembly_m": [
+        0.0,
+        -0.45,
+        -0.28
+      ]
+    },
+    "rotors": {
+      "motor_J_kg_m2": 0.0002,
+      "gear_and_limiter_J_kg_m2": 0.002,
+      "output_interface_J_kg_m2": 0.00075
+    },
+    "gravity_m_s2": [
+      0.0,
+      -9.81,
+      0.0
+    ],
+    "outlet_assembly_m": [
+      -0.2433562451928465,
+      0.027948589859686096,
+      0.01380166666666667
+    ],
+    "straps": [
+      {
+        "chassis_assembly_m": [
+          -0.12,
+          0.0,
+          -0.2
+        ],
+        "person_local_m": [
+          -0.12,
+          0.25,
+          0.0
+        ],
+        "rest_m": 0.2,
+        "stiffness_N_m": 20000.0,
+        "damping_N_s_m": 100.0
+      },
+      {
+        "chassis_assembly_m": [
+          0.12,
+          0.0,
+          -0.2
+        ],
+        "person_local_m": [
+          0.12,
+          0.25,
+          0.0
+        ],
+        "rest_m": 0.2,
+        "stiffness_N_m": 20000.0,
+        "damping_N_s_m": 100.0
+      }
+    ],
+    "electrical": {
+      "transfer": {
+        "projectile_mass": 0.45,
+        "radius": 0.03,
+        "output_inertia": 0.0006,
+        "drive_output_referred_inertia": 0.002,
+        "cable_stiffness": 2000.0,
+        "cable_damping": 2.0,
+        "launch_peak_force": 350.0,
+        "launch_stroke": 0.45,
+        "initial_length": 0.1,
+        "available_length": 25.0,
+        "receiver_position": 3.0,
+        "receiver_stiffness": 4000.0,
+        "receiver_damping": 20.0,
+        "receiver_travel_limit": 0.3,
+        "launch_tail_force": 0.5,
+        "retrieval_tail_force": 0.5,
+        "drag_speed_scale": 0.02,
+        "clutch_capacity_nm": 10.0,
+        "engagement_delay": 0.05,
+        "engagement_ramp": 0.1,
+        "target_tension": 100.0,
+        "drive_force_limit": 250.0,
+        "drive_speed_damping": 200.0,
+        "dt": 1e-05,
+        "winding_width": 0.08,
+        "winding_diameter": 0.005,
+        "winding_packing": 0.8,
+        "winding_density": 0.015,
+        "winding_flange": 0.08,
+        "output_brake_capacity": 10.0,
+        "output_brake_start": 1000000000.0,
+        "output_brake_ramp": 0.03,
+        "drive_off_time": 1000000000.0,
+        "clutch_open_time": 1000000000.0,
+        "automatic_hold_brake": true,
+        "hold_settle_time": 0.1,
+        "hold_speed_limit": 0.01,
+        "hold_tension_tolerance": 2.0
+      },
+      "gear": {
+        "circuit": {
+          "inductance": 0.001,
+          "motor_resistance": 0.15,
+          "esc_resistance": 0.01,
+          "inertia": 0.0002,
+          "viscous": 0.0001,
+          "bus_capacity": 0.01,
+          "battery_capacity_ah": 9.0,
+          "empty_voltage": 42.0,
+          "full_voltage": 58.8,
+          "battery_resistance": 0.1,
+          "discharge_limit": 90.0,
+          "charge_limit": 9.0,
+          "dump_resistance": 2.0,
+          "dump_voltage": 59.0,
+          "maximum_bus_voltage": 80.0,
+          "snubber_resistance": 2.0
+        },
+        "ratio": 25.0,
+        "output_inertia": 0.002,
+        "mesh_stiffness": 10000.0,
+        "mesh_damping": 0.1,
+        "output_viscous": 0.0001
+      },
+      "current_limit": 100.0,
+      "current_gain": 0.5
+    },
+    "provenance": {
+      "status": "conditional-assumed",
+      "geometry": "Direct-exit single-layer candidate; relocated equipment with explicit traverse allocations; clearance/strength/cost not sealed; extended route and explicit yaw/support material, not a completed retained guide",
+      "winding": "Deposited no-slip helix with exact material moments and phased finite guide; winding prestrain/grip unmeasured",
+      "rotor_values": "Within declared allocation bounds, not measured. Sweep before mission acceptance.",
+      "person": "Rigid-body reduction; articulation and fitted harness remain N11",
+      "runtime": "Existing variational common-stage current/mesh/winding model; no ALE state substitution"
+    },
+    "single_layer": {
+      "pitch_m": 0.0055,
+      "reserve_turns": 4.0,
+      "radial_direction_assembly": [
+        -0.9528845097328893,
+        0.0,
+        0.3033333333333334
+      ]
+    },
+    "traverse": {
+      "moving_components": [
+        "left_guide_block",
+        "left_traverse_nut",
+        "left_carriage",
+        "left_pivot_shaft",
+        "left_pivot_flange",
+        "left_pivot_housing",
+        "left_pivot_near_inner",
+        "left_pivot_near_outer",
+        "left_pivot_far_inner",
+        "left_pivot_far_outer",
+        "left_pivot_thrust_fixed",
+        "left_pivot_thrust_moving",
+        "left_yoke_minus",
+        "left_yoke_plus",
+        "mount_left_swivel_brace_0_top",
+        "mount_left_swivel_brace_0_bottom",
+        "mount_left_swivel_brace_0_left",
+        "mount_left_swivel_brace_0_right",
+        "mount_left_swivel_brace_1_top",
+        "mount_left_swivel_brace_1_bottom",
+        "mount_left_swivel_brace_1_left",
+        "mount_left_swivel_brace_1_right",
+        "mount_left_swivel_brace_2_top",
+        "mount_left_swivel_brace_2_bottom",
+        "mount_left_swivel_brace_2_left",
+        "mount_left_swivel_brace_2_right",
+        "left_brace_weld_0",
+        "left_brace_weld_1"
+      ],
+      "rotating_component": "left_traverse_screw",
+      "rotating_inertia_kg_m2": 2.208e-05,
+      "screw_lead_m": 0.005,
+      "drum_teeth": 22,
+      "screw_teeth": 20
+    },
+    "guide_rotor": {
+      "component_name": "left_guide_block",
+      "axis_assembly": [
+        -0.9528845097328893,
+        0.0,
+        0.30333333333333345
+      ],
+      "inertia_kg_m2": 2e-05
+    },
+    "rolling_guide": {
+      "outer_radius": 0.03,
+      "groove_major_radius": 0.032,
+      "groove_minor_radius": 0.006,
+      "half_width": 0.007,
+      "stiffness": 100000000.0,
+      "friction": 0.2,
+      "speed_regularization": 0.001,
+      "bearing_viscous": 1e-05,
+      "bearing_coulomb": 0.001,
+      "bearing_speed_regularization": 0.01,
+      "swivel_viscous": 0.001,
+      "swivel_coulomb": 0.002,
+      "swivel_speed_regularization": 0.01,
+      "center_assembly_m": [
+        -0.17225173431925953,
+        0.06096357176786597,
+        0.23716777760152863
+      ],
+      "quadrature_order": 16
+    },
+    "swivel": {
+      "components": [
+        "left_guide_block",
+        "left_pivot_shaft",
+        "left_pivot_flange",
+        "left_pivot_near_inner",
+        "left_pivot_far_inner",
+        "left_pivot_thrust_moving",
+        "left_yoke_minus",
+        "left_yoke_plus"
+      ],
+      "pivot_assembly_m": [
+        -0.1720854481738166,
+        0.032468844517835646,
+        0.23769014515815196
+      ],
+      "axis_assembly": [
+        0.30327721400617086,
+        0.019234950311499598,
+        0.9527082177409667
+      ],
+      "initial_yaw_rad": 0.0
+    }
+  },
+  "model": {
+    "mechanical": {
+      "cells": 196,
+      "ea": 250000.0,
+      "density": 0.015,
+      "hook_mass": 0.8,
+      "dry_mass": 52.114475825606945,
+      "dry_inertia": [
+        5.753452185116362,
+        3.303042007979794,
+        6.435355818637749
+      ],
+      "total_length": 20.0,
+      "core_radius": 0.045500000000000006,
+      "width": 0.4,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.008153155313437665,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.002,
+      "drum_center": [
+        -0.17047422280246932,
+        -0.20680904640788283,
+        -0.04394752274968112
+      ],
+      "outlet": [
+        -0.2177987187879281,
+        -0.18371775720842226,
+        -0.0350842209961515
+      ],
+      "axis": [
+        -0.13471267183759222,
+        0.9827877290738172,
+        -0.126415092565352
+      ],
+      "gravity": [
+        0.0,
+        -9.81,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 122.0,
+      "person_inertia": [
+        29.928160655737702,
+        2.254066666666668,
+        30.92742732240437
+      ],
+      "person_position": [
+        0.0,
+        -0.3,
+        0.15
+      ],
+      "mesh_offsets": [
+        0.0,
+        0.055,
+        0.11,
+        0.165,
+        0.22,
+        0.220625,
+        0.22125,
+        0.221875,
+        0.2225,
+        0.223125,
+        0.22375,
+        0.224375,
+        0.225,
+        0.225625,
+        0.22625,
+        0.226875,
+        0.2275,
+        0.228125,
+        0.22875,
+        0.229375,
+        0.23,
+        0.230625,
+        0.23125,
+        0.231875,
+        0.23249999999999998,
+        0.233125,
+        0.23375,
+        0.234375,
+        0.235,
+        0.235625,
+        0.23625,
+        0.236875,
+        0.2375,
+        0.238125,
+        0.23875,
+        0.239375,
+        0.24,
+        0.240625,
+        0.24125,
+        0.241875,
+        0.2425,
+        0.243125,
+        0.24375,
+        0.244375,
+        0.245,
+        0.24562499999999998,
+        0.24625,
+        0.246875,
+        0.2475,
+        0.24812499999999998,
+        0.24875,
+        0.24937499999999999,
+        0.25,
+        0.250625,
+        0.25125,
+        0.251875,
+        0.2525,
+        0.253125,
+        0.25375,
+        0.254375,
+        0.255,
+        0.255625,
+        0.25625,
+        0.25687499999999996,
+        0.2575,
+        0.258125,
+        0.25875,
+        0.259375,
+        0.26,
+        0.260625,
+        0.26125,
+        0.26187499999999997,
+        0.2625,
+        0.263125,
+        0.26375,
+        0.26437499999999997,
+        0.265,
+        0.265625,
+        0.26625,
+        0.266875,
+        0.2675,
+        0.268125,
+        0.26875,
+        0.269375,
+        0.27,
+        0.270625,
+        0.27125,
+        0.271875,
+        0.27249999999999996,
+        0.273125,
+        0.27375,
+        0.274375,
+        0.275,
+        0.275625,
+        0.27625,
+        0.276875,
+        0.27749999999999997,
+        0.278125,
+        0.27875,
+        0.279375,
+        0.27999999999999997,
+        0.280625,
+        0.28125,
+        0.281875,
+        0.2825,
+        0.28312499999999996,
+        0.28375,
+        0.284375,
+        0.285,
+        0.285625,
+        0.28625,
+        0.286875,
+        0.2875,
+        0.28812499999999996,
+        0.28875,
+        0.289375,
+        0.29,
+        0.290625,
+        0.29125,
+        0.291875,
+        0.2925,
+        0.29312499999999997,
+        0.29374999999999996,
+        0.294375,
+        0.295,
+        0.29562499999999997,
+        0.29625,
+        0.296875,
+        0.2975,
+        0.298125,
+        0.29874999999999996,
+        0.299375,
+        0.3,
+        0.2953125,
+        0.29062499999999997,
+        0.2859375,
+        0.28125,
+        0.2765625,
+        0.271875,
+        0.26718749999999997,
+        0.2625,
+        0.2578125,
+        0.253125,
+        0.24843749999999998,
+        0.24375,
+        0.23906249999999998,
+        0.234375,
+        0.2296875,
+        0.22499999999999998,
+        0.2203125,
+        0.21562499999999998,
+        0.2109375,
+        0.20625,
+        0.2015625,
+        0.196875,
+        0.19218749999999998,
+        0.1875,
+        0.1828125,
+        0.178125,
+        0.1734375,
+        0.16874999999999998,
+        0.1640625,
+        0.159375,
+        0.1546875,
+        0.15,
+        0.14531249999999998,
+        0.140625,
+        0.1359375,
+        0.13125,
+        0.1265625,
+        0.121875,
+        0.1171875,
+        0.11249999999999999,
+        0.10781249999999999,
+        0.103125,
+        0.0984375,
+        0.09375,
+        0.0890625,
+        0.08437499999999999,
+        0.0796875,
+        0.075,
+        0.0703125,
+        0.065625,
+        0.0609375,
+        0.056249999999999994,
+        0.0515625,
+        0.046875,
+        0.042187499999999996,
+        0.0375,
+        0.0328125,
+        0.028124999999999997,
+        0.0234375,
+        0.01875,
+        0.014062499999999999,
+        0.009375,
+        0.0046875,
+        0.0
+      ],
+      "mesh_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125,
+        0.09375,
+        0.109375,
+        0.125,
+        0.140625,
+        0.15625,
+        0.171875,
+        0.1875,
+        0.203125,
+        0.21875,
+        0.234375,
+        0.25,
+        0.265625,
+        0.28125,
+        0.296875,
+        0.3125,
+        0.328125,
+        0.34375,
+        0.359375,
+        0.375,
+        0.390625,
+        0.40625,
+        0.421875,
+        0.4375,
+        0.453125,
+        0.46875,
+        0.484375,
+        0.5,
+        0.515625,
+        0.53125,
+        0.546875,
+        0.5625,
+        0.578125,
+        0.59375,
+        0.609375,
+        0.625,
+        0.640625,
+        0.65625,
+        0.671875,
+        0.6875,
+        0.703125,
+        0.71875,
+        0.734375,
+        0.75,
+        0.765625,
+        0.78125,
+        0.796875,
+        0.8125,
+        0.828125,
+        0.84375,
+        0.859375,
+        0.875,
+        0.890625,
+        0.90625,
+        0.921875,
+        0.9375,
+        0.953125,
+        0.96875,
+        0.984375,
+        1.0
+      ],
+      "mesh_domain": [
+        0.8792216143702821,
+        16.279221614370282
+      ],
+      "guide_axial_inertia": 2e-05,
+      "guide_axis": [
+        -0.9573509180520307,
+        -0.09618114196825994,
+        0.27244890830138235
+      ],
+      "winding_pitch": 0.0055,
+      "winding_start_axial": -0.1975,
+      "winding_radial": [
+        -0.9573509180520307,
+        -0.09618114196825994,
+        0.2724489083013823
+      ],
+      "winding_reference_length": 8.279221614370282,
+      "winding_reserve_turns": 4.0,
+      "carriage_mass": 2.098845743318396,
+      "carriage_center": [
+        -0.2110634140611667,
+        -0.1483218882440389,
+        0.15655334382892955
+      ],
+      "carriage_slope": [
+        0.0025911915491254388,
+        -0.01890387313548641,
+        0.0024315880241181686
+      ],
+      "carriage_reference_length": 8.279221614370282,
+      "traverse_rotor_inertia": 2.208e-05,
+      "traverse_rotor_ratio": 1.1,
+      "swivel_mass": 1.0151026549072326,
+      "swivel_center": [
+        -0.17163861021557641,
+        -0.1390041914114618,
+        0.14290153215395884
+      ],
+      "swivel_pivot": [
+        -0.1583520544262953,
+        -0.14221623252997603,
+        0.1884548752639306
+      ],
+      "swivel_axis": [
+        0.25296221599348856,
+        0.1766006177554998,
+        0.9512214984366361
+      ],
+      "swivel_inertia": [
+        0.0028272165658107034,
+        -0.0001687932123907529,
+        -0.00046796726865343637,
+        -0.00016879321239075283,
+        0.002406888251040694,
+        -0.0007825323279307104,
+        -0.00046796726865343637,
+        -0.0007825323279307104,
+        0.0010228049149255422
+      ]
+    },
+    "electrical": {
+      "transfer": {
+        "projectile_mass": 0.45,
+        "radius": 0.03,
+        "output_inertia": 0.0006,
+        "drive_output_referred_inertia": 0.002,
+        "cable_stiffness": 2000.0,
+        "cable_damping": 2.0,
+        "launch_peak_force": 350.0,
+        "launch_stroke": 0.45,
+        "initial_length": 0.1,
+        "available_length": 25.0,
+        "receiver_position": 3.0,
+        "receiver_stiffness": 4000.0,
+        "receiver_damping": 20.0,
+        "receiver_travel_limit": 0.3,
+        "launch_tail_force": 0.5,
+        "retrieval_tail_force": 0.5,
+        "drag_speed_scale": 0.02,
+        "clutch_capacity_nm": 10.0,
+        "engagement_delay": 0.05,
+        "engagement_ramp": 0.1,
+        "target_tension": 100.0,
+        "drive_force_limit": 250.0,
+        "drive_speed_damping": 200.0,
+        "dt": 1e-05,
+        "winding_width": 0.08,
+        "winding_diameter": 0.005,
+        "winding_packing": 0.8,
+        "winding_density": 0.015,
+        "winding_flange": 0.08,
+        "output_brake_capacity": 10.0,
+        "output_brake_start": 1000000000.0,
+        "output_brake_ramp": 0.03,
+        "drive_off_time": 1000000000.0,
+        "clutch_open_time": 1000000000.0,
+        "automatic_hold_brake": true,
+        "hold_settle_time": 0.1,
+        "hold_speed_limit": 0.01,
+        "hold_tension_tolerance": 2.0
+      },
+      "gear": {
+        "circuit": {
+          "inductance": 0.001,
+          "motor_resistance": 0.15,
+          "esc_resistance": 0.01,
+          "inertia": 0.0002,
+          "viscous": 0.0001,
+          "bus_capacity": 0.01,
+          "battery_capacity_ah": 9.0,
+          "empty_voltage": 42.0,
+          "full_voltage": 58.8,
+          "battery_resistance": 0.1,
+          "discharge_limit": 90.0,
+          "charge_limit": 9.0,
+          "dump_resistance": 2.0,
+          "dump_voltage": 59.0,
+          "maximum_bus_voltage": 80.0,
+          "snubber_resistance": 2.0
+        },
+        "ratio": 25.0,
+        "output_inertia": 0.002,
+        "mesh_stiffness": 10000.0,
+        "mesh_damping": 0.1,
+        "output_viscous": 0.0001
+      },
+      "current_limit": 100.0,
+      "current_gain": 0.5
+    },
+    "numerical_backend": "compiled",
+    "drive_loss": null,
+    "mesh_contact": null,
+    "thermal": null,
+    "pneumatic": null,
+    "valves": null,
+    "dump": null,
+    "inverter": null,
+    "pneumatic_mount": null
+  },
+  "environment": {
+    "base": {
+      "mechanical": {
+        "cells": 196,
+        "ea": 250000.0,
+        "density": 0.015,
+        "hook_mass": 0.8,
+        "dry_mass": 52.114475825606945,
+        "dry_inertia": [
+          5.753452185116362,
+          3.303042007979794,
+          6.435355818637749
+        ],
+        "total_length": 20.0,
+        "core_radius": 0.045500000000000006,
+        "width": 0.4,
+        "diameter": 0.005,
+        "packing": 0.8,
+        "drum_axial_inertia": 0.008153155313437665,
+        "motor_axial_inertia": 0.0002,
+        "gear_axial_inertia": 0.002,
+        "drum_center": [
+          -0.17047422280246932,
+          -0.20680904640788283,
+          -0.04394752274968112
+        ],
+        "outlet": [
+          -0.2177987187879281,
+          -0.18371775720842226,
+          -0.0350842209961515
+        ],
+        "axis": [
+          -0.13471267183759222,
+          0.9827877290738172,
+          -0.126415092565352
+        ],
+        "gravity": [
+          0.0,
+          -9.81,
+          0.0
+        ],
+        "lower_mass": 0.0,
+        "lower_inertia": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "upper_joint": [
+          0.0,
+          -0.4,
+          0.0
+        ],
+        "lower_joint": [
+          0.0,
+          0.4,
+          0.0
+        ],
+        "joint_stiffness": 0.0,
+        "person_mass": 122.0,
+        "person_inertia": [
+          29.928160655737702,
+          2.254066666666668,
+          30.92742732240437
+        ],
+        "person_position": [
+          0.0,
+          -0.3,
+          0.15
+        ],
+        "mesh_offsets": [
+          0.0,
+          0.055,
+          0.11,
+          0.165,
+          0.22,
+          0.220625,
+          0.22125,
+          0.221875,
+          0.2225,
+          0.223125,
+          0.22375,
+          0.224375,
+          0.225,
+          0.225625,
+          0.22625,
+          0.226875,
+          0.2275,
+          0.228125,
+          0.22875,
+          0.229375,
+          0.23,
+          0.230625,
+          0.23125,
+          0.231875,
+          0.23249999999999998,
+          0.233125,
+          0.23375,
+          0.234375,
+          0.235,
+          0.235625,
+          0.23625,
+          0.236875,
+          0.2375,
+          0.238125,
+          0.23875,
+          0.239375,
+          0.24,
+          0.240625,
+          0.24125,
+          0.241875,
+          0.2425,
+          0.243125,
+          0.24375,
+          0.244375,
+          0.245,
+          0.24562499999999998,
+          0.24625,
+          0.246875,
+          0.2475,
+          0.24812499999999998,
+          0.24875,
+          0.24937499999999999,
+          0.25,
+          0.250625,
+          0.25125,
+          0.251875,
+          0.2525,
+          0.253125,
+          0.25375,
+          0.254375,
+          0.255,
+          0.255625,
+          0.25625,
+          0.25687499999999996,
+          0.2575,
+          0.258125,
+          0.25875,
+          0.259375,
+          0.26,
+          0.260625,
+          0.26125,
+          0.26187499999999997,
+          0.2625,
+          0.263125,
+          0.26375,
+          0.26437499999999997,
+          0.265,
+          0.265625,
+          0.26625,
+          0.266875,
+          0.2675,
+          0.268125,
+          0.26875,
+          0.269375,
+          0.27,
+          0.270625,
+          0.27125,
+          0.271875,
+          0.27249999999999996,
+          0.273125,
+          0.27375,
+          0.274375,
+          0.275,
+          0.275625,
+          0.27625,
+          0.276875,
+          0.27749999999999997,
+          0.278125,
+          0.27875,
+          0.279375,
+          0.27999999999999997,
+          0.280625,
+          0.28125,
+          0.281875,
+          0.2825,
+          0.28312499999999996,
+          0.28375,
+          0.284375,
+          0.285,
+          0.285625,
+          0.28625,
+          0.286875,
+          0.2875,
+          0.28812499999999996,
+          0.28875,
+          0.289375,
+          0.29,
+          0.290625,
+          0.29125,
+          0.291875,
+          0.2925,
+          0.29312499999999997,
+          0.29374999999999996,
+          0.294375,
+          0.295,
+          0.29562499999999997,
+          0.29625,
+          0.296875,
+          0.2975,
+          0.298125,
+          0.29874999999999996,
+          0.299375,
+          0.3,
+          0.2953125,
+          0.29062499999999997,
+          0.2859375,
+          0.28125,
+          0.2765625,
+          0.271875,
+          0.26718749999999997,
+          0.2625,
+          0.2578125,
+          0.253125,
+          0.24843749999999998,
+          0.24375,
+          0.23906249999999998,
+          0.234375,
+          0.2296875,
+          0.22499999999999998,
+          0.2203125,
+          0.21562499999999998,
+          0.2109375,
+          0.20625,
+          0.2015625,
+          0.196875,
+          0.19218749999999998,
+          0.1875,
+          0.1828125,
+          0.178125,
+          0.1734375,
+          0.16874999999999998,
+          0.1640625,
+          0.159375,
+          0.1546875,
+          0.15,
+          0.14531249999999998,
+          0.140625,
+          0.1359375,
+          0.13125,
+          0.1265625,
+          0.121875,
+          0.1171875,
+          0.11249999999999999,
+          0.10781249999999999,
+          0.103125,
+          0.0984375,
+          0.09375,
+          0.0890625,
+          0.08437499999999999,
+          0.0796875,
+          0.075,
+          0.0703125,
+          0.065625,
+          0.0609375,
+          0.056249999999999994,
+          0.0515625,
+          0.046875,
+          0.042187499999999996,
+          0.0375,
+          0.0328125,
+          0.028124999999999997,
+          0.0234375,
+          0.01875,
+          0.014062499999999999,
+          0.009375,
+          0.0046875,
+          0.0
+        ],
+        "mesh_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125,
+          0.09375,
+          0.109375,
+          0.125,
+          0.140625,
+          0.15625,
+          0.171875,
+          0.1875,
+          0.203125,
+          0.21875,
+          0.234375,
+          0.25,
+          0.265625,
+          0.28125,
+          0.296875,
+          0.3125,
+          0.328125,
+          0.34375,
+          0.359375,
+          0.375,
+          0.390625,
+          0.40625,
+          0.421875,
+          0.4375,
+          0.453125,
+          0.46875,
+          0.484375,
+          0.5,
+          0.515625,
+          0.53125,
+          0.546875,
+          0.5625,
+          0.578125,
+          0.59375,
+          0.609375,
+          0.625,
+          0.640625,
+          0.65625,
+          0.671875,
+          0.6875,
+          0.703125,
+          0.71875,
+          0.734375,
+          0.75,
+          0.765625,
+          0.78125,
+          0.796875,
+          0.8125,
+          0.828125,
+          0.84375,
+          0.859375,
+          0.875,
+          0.890625,
+          0.90625,
+          0.921875,
+          0.9375,
+          0.953125,
+          0.96875,
+          0.984375,
+          1.0
+        ],
+        "mesh_domain": [
+          0.8792216143702821,
+          16.279221614370282
+        ],
+        "guide_axial_inertia": 2e-05,
+        "guide_axis": [
+          -0.9573509180520307,
+          -0.09618114196825994,
+          0.27244890830138235
+        ],
+        "winding_pitch": 0.0055,
+        "winding_start_axial": -0.1975,
+        "winding_radial": [
+          -0.9573509180520307,
+          -0.09618114196825994,
+          0.2724489083013823
+        ],
+        "winding_reference_length": 8.279221614370282,
+        "winding_reserve_turns": 4.0,
+        "carriage_mass": 2.098845743318396,
+        "carriage_center": [
+          -0.2110634140611667,
+          -0.1483218882440389,
+          0.15655334382892955
+        ],
+        "carriage_slope": [
+          0.0025911915491254388,
+          -0.01890387313548641,
+          0.0024315880241181686
+        ],
+        "carriage_reference_length": 8.279221614370282,
+        "traverse_rotor_inertia": 2.208e-05,
+        "traverse_rotor_ratio": 1.1,
+        "swivel_mass": 1.0151026549072326,
+        "swivel_center": [
+          -0.17163861021557641,
+          -0.1390041914114618,
+          0.14290153215395884
+        ],
+        "swivel_pivot": [
+          -0.1583520544262953,
+          -0.14221623252997603,
+          0.1884548752639306
+        ],
+        "swivel_axis": [
+          0.25296221599348856,
+          0.1766006177554998,
+          0.9512214984366361
+        ],
+        "swivel_inertia": [
+          0.0028272165658107034,
+          -0.0001687932123907529,
+          -0.00046796726865343637,
+          -0.00016879321239075283,
+          0.002406888251040694,
+          -0.0007825323279307104,
+          -0.00046796726865343637,
+          -0.0007825323279307104,
+          0.0010228049149255422
+        ]
+      },
+      "springs": [
+        {
+          "a": {
+            "body": "upper",
+            "position": [
+              -0.08192435683378503,
+              -0.21987353124999306,
+              -0.239876694831682
+            ]
+          },
+          "b": {
+            "body": "person",
+            "position": [
+              -0.12,
+              0.2426229508196721,
+              0.0
+            ]
+          },
+          "rest": 0.2,
+          "stiffness": 20000.0,
+          "damping": 100.0,
+          "mode": "tension"
+        },
+        {
+          "a": {
+            "body": "upper",
+            "position": [
+              0.15562214027437754,
+              -0.1863951990137892,
+              -0.23274486601124267
+            ]
+          },
+          "b": {
+            "body": "person",
+            "position": [
+              0.12,
+              0.2426229508196721,
+              0.0
+            ]
+          },
+          "rest": 0.2,
+          "stiffness": 20000.0,
+          "damping": 100.0,
+          "mode": "tension"
+        },
+        {
+          "a": {
+            "body": "world",
+            "position": [
+              0.008645000000000014,
+              8.07411163309342,
+              0.027157208527387344
+            ]
+          },
+          "b": {
+            "body": "hook",
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rest": 0.0,
+          "stiffness": 100000.0,
+          "damping": 100.0,
+          "mode": "both"
+        }
+      ],
+      "dissipation": {
+        "air_density": 0.0,
+        "transverse_cd": 1.2,
+        "axial_cd": 0.01,
+        "hook_cd_area": 0.001,
+        "strain_viscosity": 20.0
+      },
+      "bending": {
+        "rigidity": 0.0
+      },
+      "self_contact": {
+        "enabled": false,
+        "stiffness": 100000.0,
+        "order": 8
+      }
+    },
+    "guide": {
+      "center": [
+        -0.16233077456796638,
+        -0.11429842897991617,
+        0.1843298260551909
+      ],
+      "outer_radius": 0.03,
+      "groove_major_radius": 0.032,
+      "groove_minor_radius": 0.006,
+      "half_width": 0.007,
+      "stiffness": 100000000.0,
+      "friction": 0.2,
+      "speed_regularization": 0.001,
+      "bearing_viscous": 1e-05,
+      "bearing_coulomb": 0.001,
+      "bearing_speed_regularization": 0.01,
+      "swivel_viscous": 0.001,
+      "swivel_coulomb": 0.002,
+      "swivel_speed_regularization": 0.01
+    },
+    "order": 16
+  },
+  "state": {
+    "drive": {
+      "q": [
+        0.17113757868755844,
+        0.11315478393605893,
+        -0.17652851075854561,
+        0.12451333022777662,
+        0.038507929082915844,
+        -0.13792919776210785,
+        8.279221614370282,
+        -0.054310618403681746,
+        -0.03248802480132984,
+        -0.17061015491499662,
+        -0.03751672755549343,
+        -0.031350436510143395,
+        -0.11785420398955625,
+        -0.02072283832939525,
+        -0.030212586212319925,
+        -0.06509825815971335,
+        -0.0039289507257604436,
+        -0.029074473907935366,
+        -0.012342317426640385,
+        -0.003738111103225873,
+        -0.0290615393079773,
+        -0.011742818129421276,
+        -0.003547271480900856,
+        -0.02904860467418575,
+        -0.01114331883286045,
+        -0.0033564318587854087,
+        -0.02903567000656072,
+        -0.010543819536957964,
+        -0.0031655922368795156,
+        -0.02902273530510221,
+        -0.009944320241713765,
+        -0.0029747526151831932,
+        -0.029009800569810215,
+        -0.009344820947127908,
+        -0.002783912993696426,
+        -0.02899686580068474,
+        -0.00874532165320034,
+        -0.002593073372419231,
+        -0.028983930997725785,
+        -0.00814582235993112,
+        -0.0024022337513515918,
+        -0.028970996160933345,
+        -0.0075463230673201934,
+        -0.0022113941304935255,
+        -0.028958061290307428,
+        -0.006946823775367615,
+        -0.002020554509845017,
+        -0.028945126385848025,
+        -0.006347324484073335,
+        -0.0018297148894060825,
+        -0.028932191447555145,
+        -0.005747825193437407,
+        -0.001638875269176706,
+        -0.028919256475428784,
+        -0.0051483259034597805,
+        -0.0014480356491569052,
+        -0.02890632146946894,
+        -0.00454882661414051,
+        -0.0012571960293466635,
+        -0.028893386429675618,
+        -0.003949327325479543,
+        -0.0010663564146465767,
+        -0.028880450530211127,
+        -0.003349828052871503,
+        -0.0008755197698986201,
+        -0.028867025695167657,
+        -0.002750338110004274,
+        -0.0006846978299515086,
+        -0.0288514210678479,
+        -0.0021508943604676293,
+        -0.0004939075541506941,
+        -0.028831970170320832,
+        -0.001551550079967865,
+        -0.000303172578001616,
+        -0.028807235454744746,
+        -0.0009523795165500785,
+        -0.00011252461729169928,
+        -0.028775979638523855,
+        -0.00035348230147542743,
+        7.799609802382777e-05,
+        -0.02873713995790018,
+        0.00024501518777972207,
+        0.0002683410084802474,
+        -0.028689805454828927,
+        0.0008429604076052693,
+        0.0004584537803705627,
+        -0.028633197160929148,
+        0.0014401763925613034,
+        0.00064827106167673,
+        -0.02856665092450063,
+        0.00203646413004347,
+        0.0008377233254184224,
+        -0.028489602585020615,
+        0.002631605209559806,
+        0.0010267357274012347,
+        -0.02840157519913788,
+        0.0032253645172416563,
+        0.0012152289333304278,
+        -0.02830216804219876,
+        0.003817492834120182,
+        0.001403119889370263,
+        -0.02819104713790791,
+        0.0044077292567441225,
+        0.0015903225230340745,
+        -0.02806793709937136,
+        0.0049958033989401015,
+        0.0017767483696680105,
+        -0.0279326140941838,
+        0.005581437359834552,
+        0.001962307125102101,
+        -0.027784899772906168,
+        0.006164347459939361,
+        0.0021469071282502897,
+        -0.027624656023727608,
+        0.0067442457571807385,
+        0.0023304557792295007,
+        -0.027451780436327736,
+        0.007320841360369064,
+        0.002512859899411001,
+        -0.027266202375207063,
+        0.007893841560256123,
+        0.0026940260400482073,
+        -0.027067879577385094,
+        0.008462952799051564,
+        0.002873860745969748,
+        -0.026856795201744253,
+        0.009027881498782352,
+        0.0030522707804430125,
+        -0.026632955267765362,
+        0.009588334767674058,
+        0.0032291633168048503,
+        -0.026396386430262958,
+        0.010144021002135234,
+        0.0034044461018946223,
+        -0.02614713404424546,
+        0.01069465040016232,
+        0.0035780275957538795,
+        -0.02588526048041829,
+        0.01123993540018907,
+        0.0037498170915071256,
+        -0.02561084365729801,
+        0.011779591057677286,
+        0.0039197248188244365,
+        -0.02532397576056666,
+        0.012313335370131963,
+        0.004087662033899878,
+        -0.025024762124290004,
+        0.012840889559757466,
+        0.004253541098462495,
+        -0.024713320252056577,
+        0.013361978321660865,
+        0.004417275549969994,
+        -0.024389778959050604,
+        0.013876330044356823,
+        0.004578780164817555,
+        -0.02405427761862211,
+        0.014383677008330287,
+        0.0047379710161225275,
+        -0.023706965499120488,
+        0.014883755567560065,
+        0.004894765527416812,
+        -0.02334800117866288,
+        0.015376306318186865,
+        0.005049082523388307,
+        -0.02297755202715794,
+        0.015861074257911317,
+        0.005200842278658404,
+        -0.02259579374633168,
+        0.01633780893922251,
+        0.0053499665654593515,
+        -0.022202909959737317,
+        0.0168062646191706,
+        0.005496378700981706,
+        -0.021799091845797716,
+        0.017266200408103012,
+        0.005640003595094742,
+        -0.021384537807848693,
+        0.017717380419572257,
+        0.0057807677990990595,
+        -0.020959453175944113,
+        0.018159573923486303,
+        0.005918599556150354,
+        -0.02052404993585966,
+        0.01859255550450865,
+        0.006053428853993375,
+        -0.020078546481308718,
+        0.019016105227715605,
+        0.006185187480666389,
+        -0.019623167385866867,
+        0.019430008813585035,
+        0.006313809083876951,
+        -0.019158143191503486,
+        0.01983405782451807,
+        0.006439229234811344,
+        -0.01868371021094137,
+        0.020228049865288658,
+        0.006561385497221667,
+        -0.018200110341317247,
+        0.02061178880007216,
+        0.0066802175027381415,
+        -0.0177075908867981,
+        0.020985084989029772,
+        0.006795667033481334,
+        -0.017206404387921377,
+        0.02134775554782467,
+        0.006907678113200732,
+        -0.01669680845547469,
+        0.021699624633922703,
+        0.007016197108346494,
+        -0.016179065606705845,
+        0.022040523764096907,
+        0.007121172840692244,
+        -0.015653443101557737,
+        0.022370292168218217,
+        0.0072225567133725015,
+        -0.015120212776450136,
+        0.02268877718518662,
+        0.007320302852484241,
+        -0.014579650872871415,
+        0.0229958347077551,
+        0.007414368266732401,
+        -0.014032037857695167,
+        0.02329132968403646,
+        0.007504713027981334,
+        -0.013477658231686925,
+        0.023575136684683574,
+        0.007591300476015651,
+        -0.012916800322103891,
+        0.023847140546120502,
+        0.0076740974513233974,
+        -0.012349756054607681,
+        0.02410723710180233,
+        0.007753074560303654,
+        -0.011776820698887592,
+        0.02435533401533235,
+        0.007828206477981398,
+        -0.011198292581423708,
+        0.02459135173140372,
+        0.007899472294101059,
+        -0.010614472757687097,
+        0.024815224563009976,
+        0.007966855909384146,
+        -0.01002566463477441,
+        0.025026901936239822,
+        0.008030346489798916,
+        -0.009432173533993768,
+        0.025226349817309663,
+        0.008089938987927005,
+        -0.008834306181266308,
+        0.02541355235037299,
+        0.00814563474195677,
+        -0.008232370111390264,
+        0.0255885137391846,
+        0.00819744216452437,
+        -0.007626672970269606,
+        0.02575126041101049,
+        0.008245377535610431,
+        -0.0070175216971887795,
+        0.02590184350741556,
+        0.008289465916039433,
+        -0.006405221567225151,
+        0.02604034175391009,
+        0.008329742200891914,
+        -0.005790075072083435,
+        0.026166864769115093,
+        0.008366252335408192,
+        -0.005172380616262085,
+        0.026281556884374956,
+        0.008399054719834868,
+        -0.00455243100488087,
+        0.026384601556910615,
+        0.008428221834250094,
+        -0.003930511700263658,
+        0.02647622647400911,
+        0.008453842119817673,
+        -0.00330689882727617,
+        0.026556709462752882,
+        0.008476022159273592,
+        -0.002681856913626756,
+        0.026626385339751157,
+        0.008494889206819867,
+        -0.0020556363625286625,
+        0.026685653858491507,
+        0.008510594125986239,
+        -0.0014284706736889137,
+        0.026734988938272527,
+        0.00852331480324454,
+        -0.0008005734579486691,
+        0.026774949387655206,
+        0.008533260114718002,
+        -0.00017213533585494356,
+        0.02680619136539432,
+        0.008540674532113962,
+        0.0004566791223454017,
+        0.026829482849411806,
+        0.008545843459868908,
+        0.0010857341592624744,
+        0.026845720402784167,
+        0.0085490993944931,
+        0.0017149248976579827,
+        0.026855948522569104,
+        0.008550828982359404,
+        0.0023441781147498955,
+        0.026861381810984557,
+        0.008551481012117348,
+        0.002973450850945622,
+        0.026863430082598505,
+        0.008551575276547761,
+        0.0036027256154745426,
+        0.02686372620275969,
+        0.008551582563653072,
+        0.004232000187669935,
+        0.026863749094308383,
+        0.008551589850757994,
+        0.0048612747600952485,
+        0.02686377198585586,
+        0.008551597137862526,
+        0.005490549332750485,
+        0.02686379487740211,
+        0.008551604424966669,
+        0.006119823905635643,
+        0.026863817768947137,
+        0.008551611712070422,
+        0.006749098478750779,
+        0.026863840660490943,
+        0.008551618999173786,
+        0.007378373052095781,
+        0.026863863552033525,
+        0.00855162628627676,
+        0.008007647625670706,
+        0.026863886443574885,
+        0.008551633573379347,
+        0.008636922199475608,
+        0.02686390933511502,
+        0.008551640860481543,
+        0.009266196773510375,
+        0.026863932226653935,
+        0.00855164814758335,
+        0.009895471347775065,
+        0.026863955118191625,
+        0.008551655434684769,
+        0.010524745922269676,
+        0.026863978009728093,
+        0.008551662721785798,
+        0.01115402049699421,
+        0.02686400090126334,
+        0.008551670008886436,
+        0.01178329507194872,
+        0.02686402379279736,
+        0.008551677295986685,
+        0.012412569647133099,
+        0.02686404668433016,
+        0.008551684583086546,
+        0.013041844222547398,
+        0.026864069575861738,
+        0.008551691870186019,
+        0.013671118798191675,
+        0.02686409246739209,
+        0.0085516991572851,
+        0.014300393374065818,
+        0.02686411535892122,
+        0.008551706444383793,
+        0.014929667950169883,
+        0.026864138250449126,
+        0.008551713731482096,
+        0.015558942526503871,
+        0.02686416114197581,
+        0.00855172101858001,
+        0.01618821710306778,
+        0.026864184033501274,
+        0.008551728305677535,
+        0.016817491679861612,
+        0.026864206925025513,
+        0.008551735592774671,
+        0.01744676625688542,
+        0.026864229816548527,
+        0.008551742879871416,
+        0.018076040834139096,
+        0.02686425270807032,
+        0.008551750166967773,
+        0.01870531541162269,
+        0.026864275599590887,
+        0.008551757454063742,
+        0.019334589989336265,
+        0.026864298491110234,
+        0.00855176474115932,
+        0.019963864567279707,
+        0.02686432138262836,
+        0.008551772028254509,
+        0.02059313914545307,
+        0.02686434427414526,
+        0.008551779315349308,
+        0.021222413723856352,
+        0.02686436716566094,
+        0.008551786602443719,
+        0.02185168830248956,
+        0.026864390057175395,
+        0.00855179388953774,
+        0.022480962881352744,
+        0.026864412948688625,
+        0.008551801176631372,
+        0.023110237460445795,
+        0.026864435840200634,
+        0.008553254802222373,
+        0.14863827512978905,
+        0.026869002226932334,
+        0.008554708412322611,
+        0.27416632194829726,
+        0.026873568565001702,
+        0.008556162006932419,
+        0.39969437791597046,
+        0.02687813485440978,
+        0.00855761558605213,
+        0.5252224430328085,
+        0.026882701095157616,
+        0.008559069149682075,
+        0.6507505172988116,
+        0.02688726728724625,
+        0.008560522697822587,
+        0.7762786007139796,
+        0.026891833430676727,
+        0.008561976230473998,
+        0.9018066932783125,
+        0.026896399525450095,
+        0.008563429747636641,
+        1.0273347949918104,
+        0.02690096557156739,
+        0.008564883249310849,
+        1.152862905854473,
+        0.026905531569029664,
+        0.008566336735496954,
+        1.278391025866301,
+        0.026910097517837957,
+        0.008567790206195285,
+        1.4039191550272934,
+        0.026914663417993315,
+        0.00856924366140618,
+        1.529447293337451,
+        0.026919229269496782,
+        0.008570697101129968,
+        1.6549754407967736,
+        0.026923795072349398,
+        0.00857215052536698,
+        1.780503597405261,
+        0.02692836082655221,
+        0.008573603934117551,
+        1.9060317631629136,
+        0.026932926532106265,
+        0.008575057327382013,
+        2.031559938069731,
+        0.0269374921890126,
+        0.008576510705160696,
+        2.157088122125713,
+        0.026942057797272264,
+        0.008577964067453935,
+        2.2826163153308605,
+        0.026946623356886298,
+        0.008579417414262061,
+        2.4081445176851726,
+        0.026951188867855747,
+        0.008580870745585407,
+        2.5336727291886496,
+        0.02695575433018165,
+        0.008582324061424304,
+        2.6592009498412916,
+        0.02696031974386506,
+        0.008583777361779083,
+        2.7847291796430986,
+        0.026964885108907013,
+        0.00858523064665008,
+        2.9102574185940706,
+        0.026969450425308558,
+        0.008586683916037624,
+        3.035785666694207,
+        0.026974015693070733,
+        0.008588137169942047,
+        3.161313923943509,
+        0.026978580912194582,
+        0.008589590408363686,
+        3.286842190341976,
+        0.026983146082681153,
+        0.008591043631302867,
+        3.4123704658896075,
+        0.026987711204531487,
+        0.008592496838759926,
+        3.537898750586404,
+        0.026992276277746627,
+        0.008593950030735192,
+        3.6634270444323658,
+        0.02699684130232762,
+        0.008595403207229001,
+        3.788955347427492,
+        0.0270014062782755,
+        0.008596856368241682,
+        3.9144836595717836,
+        0.02700597120559132,
+        0.008598309513773569,
+        4.0400119808652395,
+        0.027010536084276116,
+        0.008599762643824992,
+        4.165540311307861,
+        0.027015100914330938,
+        0.008601215758396286,
+        4.291068650899647,
+        0.027019665695756825,
+        0.008602668857487781,
+        4.416596999640598,
+        0.02702423042855482,
+        0.008604121941099808,
+        4.542125357530715,
+        0.02702879511272597,
+        0.008605575009232702,
+        4.667653724569996,
+        0.027033359748271313,
+        0.008607028061886795,
+        4.793182100758441,
+        0.027037924335191896,
+        0.008608481099062416,
+        4.918710486096052,
+        0.02704248887348876,
+        0.008609934120759898,
+        5.044238880582828,
+        0.02704705336316295,
+        0.008611387126979574,
+        5.169767284218769,
+        0.027051617804215503,
+        0.008612840117721777,
+        5.2952956970038745,
+        0.02705618219664747,
+        0.008614293092986837,
+        5.420824118938145,
+        0.02706074654045989,
+        0.008615746052775087,
+        5.546352550021581,
+        0.027065310835653802,
+        0.008617198997086857,
+        5.671880990254181,
+        0.027069875082230258,
+        0.008618651925922483,
+        5.797409439635946,
+        0.027074439280190293,
+        0.008620104839282293,
+        5.922937898166877,
+        0.027079003429534954,
+        0.00862155773716662,
+        6.048466365846972,
+        0.02708356753026528,
+        0.008623010619575797,
+        6.173994842676232,
+        0.027088131582382317,
+        0.008624463486510156,
+        6.299523328654658,
+        0.027092695585887106,
+        0.008625916337970026,
+        6.425051823782248,
+        0.027097259540780693,
+        0.008627369173955743,
+        6.550580328059002,
+        0.027101823447064115,
+        0.008628821994467635,
+        6.676108841484923,
+        0.027106387304738418,
+        0.008630274799506038,
+        6.801637364060007,
+        0.027110951113804644,
+        0.00863172758907128,
+        6.927165895784257,
+        0.027115514874263835,
+        0.008633180363163696,
+        7.052694436657672,
+        0.027120078586117032,
+        0.008634633121783615,
+        7.178222986680252,
+        0.027124642249365283,
+        0.008636085864931371,
+        7.303751545851997,
+        0.027129205864009624,
+        0.008637538592607295,
+        7.429280114172906,
+        0.027133769430051097,
+        0.008638991304811718,
+        7.554808691642981,
+        0.027138332947490754,
+        0.008640444001544973,
+        7.68033727826222,
+        0.027142896416329627,
+        0.008641896682807392,
+        7.805865874030625,
+        0.02714745983656876,
+        0.008643349348599305,
+        7.931394478948193,
+        0.0271520232082092,
+        0.008644801998921045,
+        8.056923093014928,
+        0.027156586531251983,
+        0.0,
+        -2.6584105444924133e-16,
+        0.17225173431925953,
+        -0.521837246581705,
+        -0.5171677776015287,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "circuit": [
+        0.0,
+        50.0,
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time": 0.0,
+      "bms_open": false,
+      "isolated": true,
+      "mode": "brake",
+      "clutch_heat": 0.0,
+      "brake_heat": 0.0,
+      "environment_heat": 0.0,
+      "drive_loss_heat": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy": [],
+      "thermal_export": [],
+      "pneumatic_state": [],
+      "pneumatic_control": null,
+      "valve_state": [],
+      "dump_state": null,
+      "inverter_state": null
+    },
+    "modes": [
+      2,
+      0
+    ],
+    "projection_work": 0.0,
+    "events": []
+  },
+  "fixed": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    597,
+    599,
+    600,
+    601,
+    602
+  ],
+  "report": {
+    "total_mass_kg": 175.21447582560697,
+    "person_including_harness_kg": 122.0,
+    "dry_carrier_kg": 52.114475825606945,
+    "active_projectile_kg": 0.8,
+    "active_rope_kg": 0.3,
+    "dry_owner_names": [
+      "left_motor",
+      "left_gear",
+      "left_limiter",
+      "left_drum",
+      "left_disc",
+      "left_caliper_-0.145",
+      "left_caliper_0.145",
+      "left_hub_bearings_disconnect",
+      "left_launcher",
+      "right_motor",
+      "right_gear",
+      "right_limiter",
+      "right_drum",
+      "right_disc",
+      "right_caliper_-0.145",
+      "right_caliper_0.145",
+      "right_hub_bearings_disconnect",
+      "right_launcher",
+      "right_projectile",
+      "right_rope",
+      "battery",
+      "esc_cooling",
+      "brake_release_supply",
+      "wiring_sensors_contactors_remote",
+      "left_guide_block",
+      "left_traverse_nut",
+      "left_carriage",
+      "left_traverse_screw",
+      "left_traverse_rails",
+      "left_traverse_bearing_lower",
+      "left_traverse_bearing_upper",
+      "left_traverse_belt_guard",
+      "right_guide_block",
+      "right_traverse_nut",
+      "right_carriage",
+      "right_traverse_screw",
+      "right_traverse_rails",
+      "right_traverse_bearing_lower",
+      "right_traverse_bearing_upper",
+      "right_traverse_belt_guard",
+      "frame_bar_left",
+      "frame_bar_right",
+      "frame_bar_front",
+      "frame_bar_back",
+      "left_pivot_shaft",
+      "left_pivot_flange",
+      "left_pivot_housing",
+      "left_pivot_near_inner",
+      "left_pivot_near_outer",
+      "left_pivot_far_inner",
+      "left_pivot_far_outer",
+      "left_pivot_thrust_fixed",
+      "left_pivot_thrust_moving",
+      "left_yoke_minus",
+      "left_yoke_plus",
+      "mount_left_swivel_brace_0_top",
+      "mount_left_swivel_brace_0_bottom",
+      "mount_left_swivel_brace_0_left",
+      "mount_left_swivel_brace_0_right",
+      "mount_left_swivel_brace_1_top",
+      "mount_left_swivel_brace_1_bottom",
+      "mount_left_swivel_brace_1_left",
+      "mount_left_swivel_brace_1_right",
+      "mount_left_swivel_brace_2_top",
+      "mount_left_swivel_brace_2_bottom",
+      "mount_left_swivel_brace_2_left",
+      "mount_left_swivel_brace_2_right",
+      "left_brace_weld_0",
+      "left_brace_weld_1",
+      "right_pivot_shaft",
+      "right_pivot_flange",
+      "right_pivot_housing",
+      "right_pivot_near_inner",
+      "right_pivot_near_outer",
+      "right_pivot_far_inner",
+      "right_pivot_far_outer",
+      "right_pivot_thrust_fixed",
+      "right_pivot_thrust_moving",
+      "right_yoke_minus",
+      "right_yoke_plus",
+      "mount_right_swivel_brace_0_top",
+      "mount_right_swivel_brace_0_bottom",
+      "mount_right_swivel_brace_0_left",
+      "mount_right_swivel_brace_0_right",
+      "mount_right_swivel_brace_1_top",
+      "mount_right_swivel_brace_1_bottom",
+      "mount_right_swivel_brace_1_left",
+      "mount_right_swivel_brace_1_right",
+      "mount_right_swivel_brace_2_top",
+      "mount_right_swivel_brace_2_bottom",
+      "mount_right_swivel_brace_2_left",
+      "mount_right_swivel_brace_2_right",
+      "right_brace_weld_0",
+      "right_brace_weld_1"
+    ],
+    "carrier_origin_assembly_m": [
+      -0.0011141556317010859,
+      0.17472872488154834,
+      0.06063926684298301
+    ],
+    "carrier_principal_to_assembly": [
+      [
+        0.9897770712840107,
+        0.13949305098418277,
+        0.029715953418497268
+      ],
+      [
+        -0.13471267183759222,
+        0.9827877290738172,
+        -0.126415092565352
+      ],
+      [
+        -0.0468385013298171,
+        0.12111964460422414,
+        0.9915322417774034
+      ]
+    ],
+    "carrier_rigid_tensor_before_axial_split": [
+      [
+        5.706391647665264,
+        -0.33849337777041183,
+        -0.021314484483366213
+      ],
+      [
+        -0.33849337777041183,
+        3.407942875876386,
+        -0.37715729708254647
+      ],
+      [
+        -0.021314484483366213,
+        -0.37715729708254647,
+        6.3879107235056924
+      ]
+    ],
+    "explicit_axial_moments": {
+      "drum": 0.008153155313437665,
+      "motor": 0.0002,
+      "gear": 0.002
+    },
+    "explicit_guide_rotor": {
+      "component_name": "left_guide_block",
+      "axis_assembly": [
+        -0.9528845097328893,
+        0.0,
+        0.30333333333333345
+      ],
+      "inertia_kg_m2": 2e-05
+    },
+    "explicit_swivel": {
+      "components": [
+        "left_guide_block",
+        "left_pivot_shaft",
+        "left_pivot_flange",
+        "left_pivot_near_inner",
+        "left_pivot_far_inner",
+        "left_pivot_thrust_moving",
+        "left_yoke_minus",
+        "left_yoke_plus"
+      ],
+      "mass_kg": 1.0151026549072326,
+      "reference_center_assembly_m": [
+        -0.18614178005678744,
+        0.04317409663019362,
+        0.19353390038359997
+      ],
+      "rule": "Replace phased reference translation and rigid residual tensor by finite-mass yaw; sheave axial spin remains owned separately"
+    },
+    "explicit_traverse_rotor": {
+      "inertia_kg_m2": 2.208e-05,
+      "ratio": 1.1,
+      "owner": "left_traverse_screw"
+    },
+    "moving_mass_owner": {
+      "components": [
+        "left_guide_block",
+        "left_traverse_nut",
+        "left_carriage",
+        "left_pivot_shaft",
+        "left_pivot_flange",
+        "left_pivot_housing",
+        "left_pivot_near_inner",
+        "left_pivot_near_outer",
+        "left_pivot_far_inner",
+        "left_pivot_far_outer",
+        "left_pivot_thrust_fixed",
+        "left_pivot_thrust_moving",
+        "left_yoke_minus",
+        "left_yoke_plus",
+        "mount_left_swivel_brace_0_top",
+        "mount_left_swivel_brace_0_bottom",
+        "mount_left_swivel_brace_0_left",
+        "mount_left_swivel_brace_0_right",
+        "mount_left_swivel_brace_1_top",
+        "mount_left_swivel_brace_1_bottom",
+        "mount_left_swivel_brace_1_left",
+        "mount_left_swivel_brace_1_right",
+        "mount_left_swivel_brace_2_top",
+        "mount_left_swivel_brace_2_bottom",
+        "mount_left_swivel_brace_2_left",
+        "mount_left_swivel_brace_2_right",
+        "left_brace_weld_0",
+        "left_brace_weld_1"
+      ],
+      "mass_kg": 2.098845743318396,
+      "reference_center_assembly_m": [
+        -0.2260576243025327,
+        0.03760200414604316,
+        0.20778815441646442
+      ],
+      "rule": "Replace reference rigid translation by phased translation; not additional total mass"
+    },
+    "continuous_maximum_radius_m": 0.045500000000000006,
+    "winding_geometry": {
+      "schema": "single-deposited-helix-v1",
+      "barrel_inner_radius_m": 0.04,
+      "barrel_surface_radius_m": 0.043000000000000003,
+      "first_rope_centerline_radius_m": 0.045500000000000006,
+      "interpretation": "Constrained no-slip deposited helix with exact material moments and moving takeoff; grip/prestrain not experimentally established",
+      "pitch_m": 0.0055,
+      "material_radius_m": 0.04550841945674773,
+      "reserve_turns": 4.0
+    },
+    "scope": "One active line, opposite projectile/rope stowed as rigid box proxies; rigid person plus real rest-length straps; provisional rotor/geometry inputs. No launch, receiver or useful movement qualified.",
+    "winding_reduction_comparison_scope": "Alternative annulus/discrete-layer radius comparison only; selected winding law is winding_geometry.schema",
+    "winding_reduction_comparison": [
+      {
+        "stored_m": 4.0,
+        "annulus_radius_m": 0.046350566339582094,
+        "layer_radius_m": 0.045500000000000006
+      },
+      {
+        "stored_m": 8.0,
+        "annulus_radius_m": 0.047185802949616114,
+        "layer_radius_m": 0.045500000000000006
+      },
+      {
+        "stored_m": 12.0,
+        "annulus_radius_m": 0.04800650997521066,
+        "layer_radius_m": 0.045500000000000006
+      },
+      {
+        "stored_m": 16.0,
+        "annulus_radius_m": 0.04881342028581894,
+        "layer_radius_m": 0.045500000000000006
+      },
+      {
+        "stored_m": 20.0,
+        "annulus_radius_m": 0.049607207137673054,
+        "layer_radius_m": 0.045500000000000006
+      }
+    ],
+    "inventory": {
+      "new_parts": 50,
+      "removed_parts": [
+        "left_guide_mount",
+        "right_guide_mount"
+      ],
+      "added_material_mass_kg": 2.7136914866367916,
+      "removed_mass_kg": 0.2,
+      "left_yaw_components": [
+        "left_guide_block",
+        "left_pivot_shaft",
+        "left_pivot_flange",
+        "left_pivot_near_inner",
+        "left_pivot_far_inner",
+        "left_pivot_thrust_moving",
+        "left_yoke_minus",
+        "left_yoke_plus"
+      ],
+      "joint_notes": [
+        {
+          "side": "left",
+          "housing_to_brace": "Unqualified attachment at the underside of the housing; connection detail/fasteners not included",
+          "brace_to_carriage": "Butted member end at carriage centre; attachment detail not included",
+          "yoke_to_flange": "Intersecting flange/plate envelopes require actual clamped or machined joint; fasteners and fits not included",
+          "yoke_to_guide": "Existing 0.292 kg guide block retained as a mass class, not a selected guide axle/bearing"
+        },
+        {
+          "side": "right",
+          "housing_to_brace": "Unqualified attachment at the underside of the housing; connection detail/fasteners not included",
+          "brace_to_carriage": "Butted member end at carriage centre; attachment detail not included",
+          "yoke_to_flange": "Intersecting flange/plate envelopes require actual clamped or machined joint; fasteners and fits not included",
+          "yoke_to_guide": "Existing 0.292 kg guide block retained as a mass class, not a selected guide axle/bearing"
+        }
+      ],
+      "complete_inventory": false,
+      "retention_qualified": false,
+      "physical_parts_qualified": false
+    },
+    "world_translation_m": [
+      0.17225173431925953,
+      -0.06096357176786597,
+      -0.23716777760152863
+    ],
+    "initialization": "accepted100_polygon_prolongation",
+    "initialization_source_sha256": "96fa5d93f261d55377a81775e8a269c69db0c55d482ed3a874f110a98e2e5ab7",
+    "coarse_static_sha256": "8c4fe9c6e24894057a398ac07232fa0fb854e1a326efa24dcdc0d2c8ff529469"
+  },
+  "equilibrium": {
+    "force_residual_N": 3.6366145659064153e-09,
+    "acceleration_max": 0.00025092460532505356,
+    "brake_reaction_Nm": -76.5988126571202,
+    "receiver_N": [
+      0.01980010789683767,
+      1718.8540078491244,
+      0.06219961353609582
+    ],
+    "weight_error_N": 8.003553375601768e-11,
+    "yaw_rad": -2.6584105444924133e-16,
+    "history": [
+      {
+        "iteration": 0,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.0005390272930299034
+      },
+      {
+        "iteration": 1,
+        "scaled_force_residual_N": 2.259412213313078e-09,
+        "acceleration": 0.0005589734411159952
+      },
+      {
+        "iteration": 2,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00031397050588566344
+      },
+      {
+        "iteration": 3,
+        "scaled_force_residual_N": 3.636614566773777e-09,
+        "acceleration": 0.0002970846381913361
+      },
+      {
+        "iteration": 4,
+        "scaled_force_residual_N": 3.6366145650390536e-09,
+        "acceleration": 0.0002508909109906199
+      },
+      {
+        "iteration": 5,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025089091093377647
+      },
+      {
+        "iteration": 6,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025086201748081294
+      },
+      {
+        "iteration": 7,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025095350406445505
+      },
+      {
+        "iteration": 8,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025092460526821014
+      },
+      {
+        "iteration": 9,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025092460532505356
+      },
+      {
+        "iteration": 10,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025092460532505356
+      },
+      {
+        "iteration": 11,
+        "scaled_force_residual_N": 3.6366145659064153e-09,
+        "acceleration": 0.00025092460532505356
+      }
+    ],
+    "root_success": true,
+    "root_message": "The solution converged.",
+    "calls": 15484,
+    "warm_s": 120.99455749988556,
+    "solve_wall_s": 527.4607219998725,
+    "passed": false
+  }
+}
