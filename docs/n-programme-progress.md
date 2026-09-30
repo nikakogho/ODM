@@ -495,3 +495,13 @@ separation checks; 40 named joint-envelope issues remain unresolved. Twenty-two
 focused checks pass with unchanged sources. This is not a complete BOM,
 manufactured clearance, fresh loaded equilibrium or N09 completion. See
 [owned swivel package](n09-swivel-owned-package.md).
+
+Fresh supported equilibrium with the actual swivel mass and free yaw passes:
+1718.854 N receiver load, 76.599 N m brake reaction, force and acceleration
+gates satisfied. Full conservative local stiffness has no negative mode;
+lowest frequency 1.572 Hz with derivative-refinement/energy-curvature checks.
+Nine focused checks pass. The 20 ms, 1 rad/s yaw-impulse motion probe fails
+the 120 s budget at internal 1.207 ms, with no accepted interval or heat audit.
+Static evidence must not be promoted to dynamic qualification. The source-bound
+assembly figure was rendered and inspected. Details and retained failure:
+[loaded swivel checkpoint](n09-swivel-loaded-checkpoint.md).
