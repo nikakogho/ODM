@@ -104,6 +104,13 @@ agree closely over their shared interval. The tail bottleneck is repeated
 pneumatic Jacobian evaluation near ambient pressure, not heat quadrature or
 observed loss of holding. Controller compensation and pressure-resolved
 derivatives are the next bounded corrections; failed traces remain retained.
+N10E.1a repairs that derivative resolution without changing the flow law or
+conservation gates. Thirty-eight selected checks pass. At the retained physical
+hold state, the same 2 ms interval takes 0.155 s instead of 15.855 s at equal
+integration tolerance, with matching mechanical endpoints; refined comparison
+also passes. An earlier equality-boundary regression remains recorded, not
+hidden. [Derivative report](n10-pressure-derivative-contract.md). Corrected
+full service motion and its temporal/restart checks are next; N10 stays open.
 
 ## N01 — mission and acceptance contract
 

@@ -1,0 +1,83 @@
+test_low_pressure_vent_derivative_matches_independent_asymptote (scripts.test_n10_pressure_derivative.Tests.test_low_pressure_vent_derivative_matches_independent_asymptote) ... ok
+test_only_active_pressure_branches_shrink_steps (scripts.test_n10_pressure_derivative.Tests.test_only_active_pressure_branches_shrink_steps) ... ok
+test_pneumatic_contact_derivative_uses_length_units (scripts.test_physical_increment_jacobian.PhysicalIncrementTests.test_pneumatic_contact_derivative_uses_length_units) ... ok
+test_rejects_invalid_shapes_or_scales (scripts.test_physical_increment_jacobian.PhysicalIncrementTests.test_rejects_invalid_shapes_or_scales) ... ok
+test_resolves_large_origin_small_increment (scripts.test_physical_increment_jacobian.PhysicalIncrementTests.test_resolves_large_origin_small_increment) ... ok
+test_closed_equilibrium_and_flow_limits (scripts.test_n10_pneumatic.Tests.test_closed_equilibrium_and_flow_limits) ... ok
+test_mass_and_directional_energy_for_fault_combinations (scripts.test_n10_pneumatic.Tests.test_mass_and_directional_energy_for_fault_combinations) ... ok
+test_refinement_and_impossible_inputs (scripts.test_n10_pneumatic.Tests.test_refinement_and_impossible_inputs) ... ok
+test_release_power_loss_and_blocked_exhaust (scripts.test_n10_pneumatic.Tests.test_release_power_loss_and_blocked_exhaust) ... ok
+test_config_roundtrip_and_bad_control (scripts.test_n10_pneumatic_join.Tests.test_config_roundtrip_and_bad_control) ... ok
+test_gravity_and_aggregate_mass_ownership (scripts.test_n10_pneumatic_join.Tests.test_gravity_and_aggregate_mass_ownership) ... ok
+test_physical_capacity_and_guarded_housing (scripts.test_n10_pneumatic_join.Tests.test_physical_capacity_and_guarded_housing) ... ok
+test_pressure_release_changes_actual_hold (scripts.test_n10_pneumatic_join.Tests.test_pressure_release_changes_actual_hold) ... ok
+test_state_map_mass_energy_and_restart (scripts.test_n10_pneumatic_join.Tests.test_state_map_mass_energy_and_restart) ... ok
+test_configuration_and_ownership_guards (scripts.test_n10_valve_join.Tests.test_configuration_and_ownership_guards) ... ok
+test_faults_override_flow_areas_not_energy_or_state (scripts.test_n10_valve_join.Tests.test_faults_override_flow_areas_not_energy_or_state) ... ok
+test_lag_changes_actual_pressure_and_capacity_with_refinement (scripts.test_n10_valve_join.Tests.test_lag_changes_actual_pressure_and_capacity_with_refinement) ... ok
+test_owned_pilot_bus_power_and_state_map (scripts.test_n10_valve_join.Tests.test_owned_pilot_bus_power_and_state_map) ... ok
+test_restart_preserves_lag_and_heat_exact_next_step (scripts.test_n10_valve_join.Tests.test_restart_preserves_lag_and_heat_exact_next_step) ... ok
+test_open_mode_cannot_silently_ignore_positive_capacity (scripts.test_n10_capacity_recovery.Tests.test_open_mode_cannot_silently_ignore_positive_capacity) ... ok
+test_pad_contact_activation_moving_and_stationary (scripts.test_n10_capacity_recovery.Tests.test_pad_contact_activation_moving_and_stationary) ... ok
+test_thermal_recovery_event_matches_exact_cooling (scripts.test_n10_capacity_recovery.Tests.test_thermal_recovery_event_matches_exact_cooling) ... ok
+test_bad_event_and_large_bracket_rejected (scripts.test_n10_capacity_events.Tests.test_bad_event_and_large_bracket_rejected) ... ok
+test_capacity_uses_actual_hot_state_and_reports_bracket (scripts.test_n10_capacity_events.Tests.test_capacity_uses_actual_hot_state_and_reports_bracket) ... ok
+test_zero_speed_projects_and_recaptures (scripts.test_n10_capacity_events.Tests.test_zero_speed_projects_and_recaptures) ... ok
+test_every_node_and_midpoint_reproduces_physical_equilibrium (scripts.test_n10_worn_brake.Tests.test_every_node_and_midpoint_reproduces_physical_equilibrium) ... ok
+test_invalid_wear_geometry_and_no_dynamic_parameter_reset (scripts.test_n10_worn_brake.Tests.test_invalid_wear_geometry_and_no_dynamic_parameter_reset) ... ok
+test_wear_changes_actual_hold_and_slip_at_two_tolerances (scripts.test_n10_worn_brake.Tests.test_wear_changes_actual_hold_and_slip_at_two_tolerances) ... ERROR
+test_exact_common_restart_and_command_endpoints (scripts.test_n10_service.Tests.test_exact_common_restart_and_command_endpoints) ... ok
+test_fixture_owns_every_added_model_and_supported_load (scripts.test_n10_service.Tests.test_fixture_owns_every_added_model_and_supported_load) ... ok
+test_target_has_smooth_stationary_endpoints_both_directions (scripts.test_n10_service.Tests.test_target_has_smooth_stationary_endpoints_both_directions) ... ok
+test_four_quadrant_inverse_and_zero_limits (scripts.test_n10_service_control.Tests.test_four_quadrant_inverse_and_zero_limits) ... ok
+test_independent_lumped_control_screen (scripts.test_n10_service_control.Tests.test_independent_lumped_control_screen) ... ok
+test_forged_mode_and_event_consistency_rejected (scripts.test_variational_restart.RestartTests.test_forged_mode_and_event_consistency_rejected) ... ok
+test_integrity_sources_runtime_and_unknown_fields_rejected (scripts.test_variational_restart.RestartTests.test_integrity_sources_runtime_and_unknown_fields_rejected) ... ok
+test_roundtrip_and_next_step_exact (scripts.test_variational_restart.RestartTests.test_roundtrip_and_next_step_exact) ... ok
+test_schedule_missing_isolation_and_duplicate_json_rejected (scripts.test_variational_restart.RestartTests.test_schedule_missing_isolation_and_duplicate_json_rejected) ... ok
+test_state_missing_heat_and_invalid_modes_rejected (scripts.test_variational_restart.RestartTests.test_state_missing_heat_and_invalid_modes_rejected) ... ok
+
+======================================================================
+ERROR: test_wear_changes_actual_hold_and_slip_at_two_tolerances (scripts.test_n10_worn_brake.Tests.test_wear_changes_actual_hold_and_slip_at_two_tolerances)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_worn_brake.py", line 40, in test_wear_changes_actual_hold_and_slip_at_two_tolerances
+    end,row=stiff.advance(mm,load,h.State(s),.002,fixed=fixed,clutch_capacity=0.,brake_capacity=None,isolated=True,tolerance=tol,maximum_step=.0001)
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 56, in advance
+    end,row=_advance(m,env,state,duration,**{**kwargs,'tolerance':tolerance},heat_error_limit=limit,wall_budget=remaining,_budget=budget)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 239, in _advance
+    solution=solve_ivp(rhs,(0.,duration),np.zeros_like(origin),method=solver,rtol=tolerance,atol=absolute_tolerance,
+        max_step=min(maximum_step,duration),dense_output=True,events=events,
+        jac=derivative)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\ivp.py", line 660, in solve_ivp
+    message = solver.step()
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\base.py", line 201, in step
+    success, message = self._step_impl()
+                       ~~~~~~~~~~~~~~~^^
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\radau.py", line 519, in _step_impl
+    J = jac(t_new, y_new, f_new)
+  File "C:\Users\nikak\source\repos\ODM\.venv-r39-check\Lib\site-packages\scipy\integrate\_ivp\radau.py", line 387, in jac_wrapped
+    return np.asarray(jac(t, y), dtype=float)
+                      ~~~^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 145, in derivative
+    if m.pneumatic is not None:return jac.evaluate(rhs,t,z,origin,jacobian_step,absolute_steps=physical.derivative_steps(origin+z,jacobian_step))
+                                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\physical_increment_jacobian.py", line 20, in evaluate
+    column=(np.asarray(rhs(time,z+delta))-np.asarray(rhs(time,z-delta)))/(2*step)
+                       ~~~^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 108, in rhs
+    count('rates' if _rates_only else 'mechanics',t)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 106, in count
+    budget.consume(kind,phase,t)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\scripts\n05_stiff_interval.py", line 39, in consume
+    raise RuntimeError(f'Stiff interval review budget exceeded: phase={phase}, counts={self.counts}, trial_time={t}')
+RuntimeError: Stiff interval review budget exceeded: phase=integration, counts={'mechanics': 21000, 'rates': 0, 'ledger': 0}, trial_time=0.00030154941576749543
+
+----------------------------------------------------------------------
+Ran 38 tests in 192.708s
+
+FAILED (errors=1)

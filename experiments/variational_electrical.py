@@ -352,6 +352,13 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         rhs.derivative_scales[pneumatic_start+np.array([0,2,6])]=.001 # kg
         rhs.derivative_scales[pneumatic_start+4]=.001 # m
         rhs.derivative_scales[pneumatic_start+5]=.1 # m/s
+    def derivative_steps(actual,relative_step):
+        steps=relative_step*np.maximum(rhs.derivative_scales,np.abs(actual))
+        if plant is not None:
+            fractions=None if m.valves is None else valve_law.evaluate(m.valves,actual[pneumatic_end:],s.pneumatic_control,float(actual[2*n+1]))[1]['flow_fractions']
+            steps[pneumatic_start:pneumatic_end]=pneumatic_law.derivative_steps(plant,actual[pneumatic_start:pneumatic_end],s.pneumatic_control,steps[pneumatic_start:pneumatic_end],flow_fractions=fractions)
+        return steps
+    rhs.derivative_steps=derivative_steps
     return y,rhs,finish
 
 

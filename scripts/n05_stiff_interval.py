@@ -142,7 +142,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if mechanical_jacobian=='held-pose-structured':return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time),before_rate=lambda time:count('rates',time))
         if free_derivative is not None:return free_derivative.evaluate(t,z,origin,jacobian_step,before_call=lambda time:count('mechanics',time))
         if prepared is None:
-            if m.pneumatic is not None:return jac.evaluate(rhs,t,z,origin,jacobian_step,characteristic_scales=physical.derivative_scales)
+            if m.pneumatic is not None:return jac.evaluate(rhs,t,z,origin,jacobian_step,absolute_steps=physical.derivative_steps(origin+z,jacobian_step))
             return jac.evaluate(rhs,t,z,origin,jacobian_step)
         result=jac.evaluate(lambda t,x:rhs(t,x,_rates_only=True),t,z,origin,jacobian_step)
         drive=finish(origin+z,t,check=False);_,K,C=tangent.mechanical_blocks(m,env,drive,fixed,prepared,before_contact=lambda:count('rates',t))
