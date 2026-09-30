@@ -24,6 +24,13 @@ return to those failed gates before integrated release. This is an explicit
 execution-order adjustment, not a relaxed physical or numerical acceptance.
 No human-only blocker has been reached.
 
+Latest N10 checkpoint: the revised 0.4 m descent completes its 4.0 s supported
+service sequence with all single-run gates satisfied (`work/n10-sink-healthy-v2`,
+524.102 s). Temporal refinement and full-battery/dump-fault qualification are
+running; N10 is not complete. The 20 ms assumed inverter-loss-to-brake-trip
+pair agrees numerically; the 100 ms pair remains underway. Neither a held drum
+nor numerical agreement establishes a settled payload or a real interlock.
+
 N10A now has an opt-in common-runtime shaft/traverse loss join, separate heat
 owners and exact restart. Twenty-nine focused checks pass in the source-bound
 `work/n10-drive-loss-tests-v1` receipt, including reduced stiff-interval time

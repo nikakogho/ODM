@@ -185,3 +185,19 @@ all old speed/position limits but allows 0.9 s settling, checking transfer at
 a sampled persistence gate, not a claimed continuous supremum bound.
 The failed 0.4 s settling allowance remains in the v1 receipt; the longer
 profile must still pass a complete fresh initial-state run and refinement.
+
+The fresh healthy run now completes all 4.0 s and passes every declared
+single-run gate, including the 200 ms sampled stop window, independent holding,
+unloading and isolation. Receipt: `work/n10-sink-healthy-v2`; elapsed 524.102 s
+including cold compilation, unchanged sources. Final paid travel is
+0.400133395 m. Whole-cycle chemical energy consumption is 299.676 J and dump
+heat is zero; the intermediate regenerative interval remains the sink test.
+This is not yet a temporal comparison or a full-battery pass.
+
+`run_n10_sink_campaign.py` requires that passing, current-source baseline,
+runs its refined counterpart first, then pairs full battery, open dump and
+hot dump. Seven new runs plus the explicitly reused baseline are planned.
+A numerical agreement on terminal overvoltage is recorded as a domain-failure
+counterexample, not a successful mission. Ordinary incomplete/failed cases
+stop the campaign for diagnosis. Seven campaign/comparison tool checks pass
+in `work/n10-sink-campaign-tools-tests-v1`; the physical campaign is ongoing.
