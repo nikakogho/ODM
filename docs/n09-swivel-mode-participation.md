@@ -49,3 +49,10 @@ Use the existing full physical RHS and retained 20 ms, 1 rad/s impulse, with
 compilation. Check endpoint/history refinement, actual nonlinear energy and
 sampled brake reaction. A successful diagnostic would still require independent
 heat quadrature and full event handling before adoption in the main runtime.
+
+The first exponential diagnostic fails its 1 mJ investigation guard after
+149.240 s including compilation; it is not adopted. Its three analytical
+operator/refinement tool checks pass, which does not repair the actual loaded
+failure. The runner failed to retain the intermediate trajectory at that guard,
+so the next action is to preserve failure-state diagnostics and all three
+already-declared step sizes, not claim a speedup from an incomplete result.
