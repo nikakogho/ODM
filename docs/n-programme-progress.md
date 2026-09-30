@@ -5,6 +5,32 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### 1 October: current-package suspension prerequisite
+
+`2b6001e6` records a fresh eight-strap/overhead-pickup candidate preserving
+the actual person position and all 66.743 kg of existing equipment. The
+explicit added tube material and pickup allocation are 9.86882 kg, bringing
+equipment to 76.61182 kg. This is a diagnostic load-path candidate, not a
+selected affordable/lightweight design. Its static equations require no
+carrier/person restraints. Earlier narrow-frame and member-crossing failures
+are retained; corrected geometry and 20 separately scoped selected tests pass.
+
+The new source-frozen local equilibrium, pitch, roll and sideways disturbance
+pairs pass, with exact saved-state replays (`n11-current-suspension-release-v3`).
+These are new 0.2/1.0 s preloaded tests, NOT continuation of the old launch or
+completion of N11. The member-only beam screen still predicts 4.36/13.08 mm
+deflection under 1x/3x proportional load, and actual joints, deflected clearance
+and the physical redirected rope remain unresolved. Local conservative mode
+checks do not establish damping or global stability. The next architecture
+comparison must address mass and real routing before more long rigid-frame
+missions. See [the suspension correction](n11-current-suspension.md).
+
+The independent sampled body review finds only 3.18 mm minimum projection
+margin near the rear-side caliper, below the separate maximum static frame
+deflection. This is not proof of a particular contact, but it rules out
+crediting the rigid-frame nonintersection check as deflected-clearance
+qualification. The 76.6 kg candidate is not selected as the final design.
+
 ### Approved four-step focus, 30 September evening
 
 The user requests completion and a report after these four steps, not the

@@ -113,17 +113,76 @@ motion experiment therefore remains a declared reduction.
 - Attempt v2 lost its execution session after compilation and left no physical
   receipt. Its cause is unconfirmed and no result is credited.
 
-The fresh free-suspension disturbance campaign is recorded separately; the
-static and beam checks above do not imply a dynamic pass.
+## Completed local free-suspension tests
+
+`work/n11-current-suspension-release-v3` passes all four paired cases in the
+same N04 equations. Only the world anchor is fixed and the ideal brake holds
+rope length. No carrier/body restraints or cradle are added. The disturbed
+cases start by changing velocity, not by redesigning strap rest lengths.
+
+| Case | Horizon | Initial disturbance | Peak carrier rotation | Peak strap force |
+|---|---:|---|---:|---:|
+| Equilibrium | 0.2 s | None | 0 degrees | 169.1 N |
+| Pitch | 1.0 s | Carrier angular velocity 0.1 rad/s about world x | 0.188 degrees | 208.9 N |
+| Roll | 1.0 s | Carrier angular velocity 0.1 rad/s about world z | 0.207 degrees | 219.6 N |
+| Sideways | 1.0 s | Carrier velocity +0.05 m/s in world x | 3.134 degrees | 241.5 N |
+
+All eight runs complete with no sampled body/equipment overlap. Each final
+0.1 s strict saved-state replay is exactly equal to its original physical
+state. Normal/tighter settings are 1e-7/1e-8 tolerance and 2/1 ms maximum
+steps; observations are every 20 ms. The largest coordinate disagreement is
+1.51e-11 (positions in m, angles in rad), and largest coordinate-rate
+disagreement 2.32e-8. Maximum accounted-energy residual is 4.66e-10 J versus
+the unchanged 1e-4 J check; peak brake demand is 100.82 Nm versus the assumed
+145 Nm ideal capacity. Producing sources remain unchanged.
+
+This removes the old immediate failure in a *different, synthetic preloaded
+candidate*. It does not repair the old trajectory retroactively, establish a
+working launch-to-hold transfer, qualify real brake actuation or prove global
+stability/fault tolerance. The finite-flow bank is still not joined here.
+
+The independent sampled margin review,
+`work/n11-current-release-clearance-v1`, finds a minimum separating-axis
+projection margin of **3.17797 mm** at 0.16 s in the pitch case, between the
+body and `left_caliper_0.145`. The equilibrium margin there is only 3.8192 mm.
+This is a box-proxy separating-axis margin, not an exact anatomical gap or
+continuous collision-detection result. It is smaller than the separate
+4.36 mm maximum static beam deflection. Those quantities concern different
+locations/load-path reductions, so their comparison does **not** prove a
+specific collision. It does mean that nominal rigid-body nonintersection
+cannot credibly qualify deflected clearance. **Do not promote this candidate
+to a final machine or an adequate wearable layout.**
+
+## Local conservative modes
+
+`work/n11-current-suspension-modes-v1` differentiates the actual generalized
+forces with paid length braked and only the world anchor fixed. Both carrier
+and person retain their degrees of freedom. Two finite-difference steps agree
+to 1.33e-6 in squared modal frequency; reciprocal-tangent and nonnegative-mode
+screens pass. The two near-zero values (about +/-1.9e-8 per s2) are numerical
+neutral modes, not demonstrated damping or return to a unique pose. The lowest
+positive squared frequencies are approximately 6.39 and 6.58 per s2, implying
+roughly 2.5 s oscillation periods. A one-second disturbance test is therefore
+only a local smoke test, not a long-period/endurance qualification.
+
+The [orthographic geometry figure](../work/n11-current-suspension-figure-v2/suspension-geometry.png)
+uses actual input positions. Red marks the old pickup, purple the new
+equivalent pickup and its line above the COM. Blue shows new frame centre
+lines and green the eight straps; projected overlaps do not by themselves
+indicate a 3D intersection. Both projections use the same vertical scale.
 
 ## Remaining gates
 
-1. Verify local free suspension under equilibrium and pitch/roll/sideways
-   disturbances, temporal refinement and exact restart. Reject at first body
-   intersection; do not treat later interpenetration as valid motion.
-2. Resolve the physical cable redirect, its forces, support and inventory.
-   Reassess whether an overhead frame is compatible with the project's size
-   and mass goals before promoting this candidate to a full mission.
+1. Do not select this heavy frame merely because the local test passes.
+   Compare a simpler load path, explicit changes to hardware/body relative
+   placement and permitted suspended inclination. Upright suspension is a
+   design choice, not permission to grow an unlimited overhead cage.
+   Give the near-body caliper geometry an explicit clearance allowance and
+   evaluate it under compliance; the present 3 mm-scale margin is unresolved.
+2. Resolve the physical cable redirect, its forces, support and inventory
+   for the candidate that survives that comparison. Reassess size and mass
+   before promoting it to another complete mission. Long rigid-frame runs
+   would not settle the unresolved structural/clearance question.
 3. Qualify actual frame/joints and compliance/clearance, including the existing
    hardware interfaces and harness/body interaction.
 4. Rerun launch, capture, load transfer, retrieval, stop and hold with the new
