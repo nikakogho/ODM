@@ -128,3 +128,27 @@ timed out, so the curve was not visually qualified or digitized. No particular
 relief model, pressure setting or response time is selected on that basis.
 The catalogue also prohibits a bottled-gas connection; applicability to the
 proposed compressed-air reservoir arrangement must not be presumed.
+
+## Conditional relief sizing result
+
+`work/n10-relief-sensitivity-v1` retains the charged healthy state at 1 s,
+then applies regulator fail-open while commanding release for another second.
+The relief has explicit finite opening response, flow area and separate mass/
+enthalpy exports. Five cases at two time tolerances pass numerical comparison,
+energy/mass gates and event localization in 19.79 s. Ten focused tool checks
+pass with unchanged sources (`work/n10-relief-tool-tests-v1`).
+
+At a provisional 650 kPa crack pressure / 30 kPa full-opening band, the
+16 mm2 effective-area / 5 ms candidate limits caliper gauge pressure to
+662.290 kPa. A 20 ms response gives 662.348 kPa; an 8 mm2 case gives
+674.159 kPa. Each remains between the stated release and maximum pressures
+in this specific charged-state fault scenario. A 1 mm2 relief and a stuck-
+closed relief both reach the 689.476 kPa caliper maximum and terminate.
+
+This establishes a conditional flow/response envelope to investigate, not a
+Parker/Festo product fit, actual drilled area, measured transient guarantee,
+all fault timings, full endurance, or complete protection architecture. The
+regulator's assumed maximum area is still a key uncertainty: a relief that
+handles this model's inlet can fail against a higher real failed-open flow.
+The relief must also join finite valves, battery, hardware inventory and free-
+body exhaust mechanics; none of those is inferred from this supported screen.
