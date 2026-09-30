@@ -76,3 +76,40 @@ conversion test caught a sub-micro-Nm transcription error; v1 and that failing
 test receipt remain retained. Explicit unit conversions now pass in the eight
 test v3 receipt. More digits in converted values do not imply that much
 catalogue or measurement precision.
+
+## Fit in the actual latest swivel package
+
+The same primary drawing has now been checked against
+`work/n09-swivel-owned-package-v3/input.json`, not the old narrow-drum layout.
+MZ16D's P+L+Q axial envelope is 87 mm and its main body diameter 110 mm; the
+asymmetric torque arm extends farther radially. The bare gap from the drum's
+upper axial face to the limiter's lower face is only 57 mm. At least 30 mm
+additional axial room is required before any adapter, support or clearance.
+The 35 mm bore is an output-shaft interface, not confirmation of the bought
+motor's shaft. No mounted assembly or compatible custom shaft is inferred.
+
+Replacing both old combined 0.75 kg interface allocations with the bare
+catalogue units gives a **61.69770 kg equipment lower bound**. Retaining the
+old total allowance as separate supports gives a 63.19770 kg scenario, not an
+upper bound: that allowance is not a designed bearing/adapter/synchronizer.
+Two energized coils require 70 W (4.2 kJ over 60 s), before supply losses.
+
+For the actual 45.5 mm single-layer rope-centre radius, 13 m/s corresponds to
+2,728.37 rpm, within the catalogue's rotation rating. The armature alone adds
+31.84 J against the old interface-inertia assumption at that instantaneous
+speed. Keeping the old inertia as additional support/hub inertia instead adds
+62.45 J. These are pointwise spin-energy differences, not a recomputed launch
+trajectory or a claim that an assumed 500 J launcher now suffices. The upstream
+rotor also adds 0.00213 kg m2 and must not disappear from retrieval dynamics.
+
+Eleven focused tests pass in `work/n10-disconnect-fit-tests-v1`; exact gap,
+mass, coil and radius-dependent calculations are in
+`work/n10-disconnect-fit-screen-v1`. No runtime was changed. A proposed axial
+relocation would require renewed frame/guard/harness clearance and connection
+checks; simply growing the interface proxy would collide with the limiter.
+
+The catalogue unit is power-engaged. Its loss-of-power opening behavior must
+be included before substituting it for the current ideal engaged clutch in
+the power-loss traces; the timing table does not guarantee loaded release.
+The brake remains downstream. An interlock that closes only the brake does
+not, by itself, establish the timing/order of both mechanical load paths.
