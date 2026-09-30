@@ -5,7 +5,7 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
-N09 is active; N10–N18 are not complete. N01–N08 have the scoped checkpoints
+N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
 described below, including reduced rather than final distributed missions.
 Historical package masses and passes below belong to their named snapshots.
 
@@ -23,6 +23,32 @@ with explicit output-scale error units completes the pair in 406.696 s.
 **N09 restart/longer motion and N10 independent integration remain active**;
 neither short held-state motion nor component reference tests close them.
 No human-only blocker has been reached.
+
+30 September actuator/air update: the old unregulated supply does **not** meet
+the catalogue release pressure during the three numerically passing cycles.
+A finite regulated supported reference keeps four independent calipers above
+release pressure over three cycles, but one blocked exhaust fails to reapply
+its brake and regulator fail-open reaches the pressure limit at 0.409104 s.
+A conditional finite-response relief study limits pressure for its declared
+flow/response cases; undersized and stuck-closed relief cases fail. No actual
+relief product, complete pneumatic package, mass budget or redundancy is yet
+qualified. See [air-supply review](n10-air-supply-design-review.md).
+
+The sealed single-piston mechanics are now joined to the common runtime's
+mass/load, mode selection, constraint impulses, energy and restart. Thirty-eight
+new/legacy tests pass. The source-verified accepted 20 ms physical pair plus
+actual midpoint replay passes; the serialization failure and separate repeat
+timeout remain retained. Independent two-caliper jam mechanics also pass, but
+that multi-caliper assembly and the regulated supply are not yet one free-body
+mission. Exhaust recoil is too large under the broad bounds to silently omit.
+See [moving-actuator contract](n10-moving-actuator-contract.md).
+
+N09's 100-cell normal trajectory completes, while its first tight attempt
+times out. Its saved normal yaw-rate discrepancy versus 52 cells is 0.006305
+rad/s, compared with the unchanged 0.005 gate; this diagnostic is not a pass.
+One cost-reviewed tight retry (750 s/interval, 1800 s total) is underway after
+checking that the new disabled actuator path preserves the old cable RHS.
+The accuracy/energy/force gates remain unchanged. N09 is not closed.
 
 Latest N10 checkpoint: revised 0.4 m healthy and full-battery descents both
 pass paired temporal qualification. The actual continuous retrieval from
