@@ -149,3 +149,30 @@ whether the initial transient can be followed into longer motion without
 reapplying the impulse or changing the energy origin. Force comparison,
 spatial convergence, bidirectional material transport and slack remain separate
 required gates; a successful longer held-state trace cannot close N09.
+
+The fresh-process restart is exactly equal in every saved physical field.
+Both continuations to 0.2 s pass (491.976 s total including preparation and
+restart). Maximum temporal spatial-speed discrepancy is 0.000588 m/s and
+yaw-rate discrepancy 6.188e-5 rad/s. The separate 181-clock force audit passes:
+guide-vector difference 0.007012 N, receiver difference 5.693e-6 N; accepted
+guide-peak discrepancy 3.963e-7 N. Evidence:
+`work/n09-output-units-continuation-v1`, `work/n09-output-units-long-force-v1`.
+
+The next mesh screen uses 16/28/52 total cells: 8/16/32 contact-window and
+4/8/16 free-span cells, retaining four straight-inlet cells. Fresh static
+equilibria all pass their original force/acceleration/weight/brake gates in
+132.132 s. Both adjacent comparisons pass N-output-v1's 2 mm position and
+2 N + 0.5% load gates, plus 0.005 rad yaw. Final pair body displacement differs
+39.69 micrometres and guide force 0.2304 N. Internal shape at common material
+stations differs 40.34 micrometres; that diagnostic is not silently relabelled
+as the historical nodal-velocity qualification. Three comparison-tool tests
+pass. See `work/n09-swivel-spatial-static-v1`.
+
+The moving spatial screen reuses the exact 28-cell pair, then independently
+time-qualifies 16 and 52 cells before comparing 20 ms histories. Use the same
+time/energy gates, existing engineering body/load limits, 0.005 rad/s spatial
+yaw-rate limit and explicit internal shape/rate diagnostics; 1800 s total
+review budget. This does not refine the shared straight-inlet cells or qualify
+transport/slack. V1 fails before physics because a bare configuration template
+omits the receiver spring; V2 reconstructs the exact supported fixture and
+checks its inputs/model before strict restoration. The failed attempt remains.

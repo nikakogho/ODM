@@ -111,3 +111,18 @@ control: fraction 0 gives 0.400716985 m in 541.547 s; fraction 0.12 gives
 `work/n10-pi-loss-high-v1`. The refined pairs are now required before calling
 these time-qualified endpoint results. These are provisional loss bounds,
 not measured motor/gearbox calibration or a continuous envelope guarantee.
+
+The retrieval refined pair now passes all physical, temporal, discrete-phase
+and integral-memory gates (`work/n10-pi-inertia-retrieve-comparison-v1`):
+401 clocks, maximum paid-length difference 1.512e-11 m, current difference
+2.836e-7 A, memory difference 1.868e-9 N. The actual 8 s endpoint passes the
+unchanged re-engagement guard (gear relative speed 2.974e-16 rad/s), and the
+third descent completes to 12 s without physical reset. Its single-run paid
+travel is 0.400358522 m in 316.914 s wall time; refinement remains in progress.
+
+The true 0.12 loss endpoint temporal pair also passes all original gates
+(`work/n10-pi-loss-high-comparison-v1`), with 7.823e-12 m paid-length discrepancy
+and 1.325e-7 A current discrepancy. Its refined run took 628.661 s. The zero-
+loss pair remains in progress. No extra synchronization hardware is selected:
+the corrected normal cycle no longer exhibits the old failed third-cycle
+entry. Finite-actuator and fault sequencing still require explicit joins.
