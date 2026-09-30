@@ -127,3 +127,25 @@ credited. V4 normalizes that internal data before restoration and additionally
 writes every accepted interval prefix before doing reporting calculations.
 That prevents an analysis-tool failure from losing expensive accepted physical
 work. The strict external restart schema itself is unchanged.
+
+V4 completes both 20 ms cases and the declared temporal comparison in 406.696 s
+including 116.499 s preparation. Maximum cable/spatial speed difference is
+0.001570 m/s (<0.005), yaw-rate difference 4.134e-6 rad/s (<0.001), position
+difference 2.047e-8 m (<1e-5). Both independent heat audits and the unchanged
+loaded-probe energy gate pass. This is the first accepted loaded-yaw temporal
+pair for this physical package, not a qualification of transport or slack.
+
+The separate force audit also passes the existing N-output-v1 gates on the
+same 21 clocks: guide vector difference 0.005724 N against 14.211 N, receiver
+vector difference 1.842e-8 N against 10.594 N. Accepted-midpoint guide load
+peaks agree. Evidence: `work/n09-output-units-force-audit-v1`.
+
+Next, use those saved full states in a fresh process: reproduce 10--20 ms with
+exact endpoint equality (including heat and electrical stores), then extend
+both actual 20 ms endpoints to 0.2 s. Keep the same gates and 120 s interval
+budgets; charge cold preparation and both histories to an explicit 1800 s
+review budget. Save each accepted prefix. This tests restart integrity and
+whether the initial transient can be followed into longer motion without
+reapplying the impulse or changing the energy origin. Force comparison,
+spatial convergence, bidirectional material transport and slack remain separate
+required gates; a successful longer held-state trace cannot close N09.

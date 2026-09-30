@@ -66,3 +66,35 @@ continuous-cycle results. Do not add hardware just because the old controller
 left residual motion. If required, the common runtime must own actuator state,
 housing reaction, dedicated heat and added inertia from initialization, then
 repeat the affected mission; the reference alone does not satisfy those joins.
+
+Before adding that hardware, test a no-new-part sequencing comparator. The
+actual old retrieval's isolation checkpoint has zero output-gear velocity
+while the existing clutch and brake still hold it, but motor velocity is
+0.805 rad/s. Electrical and mechanical isolation have previously been issued
+together. Keeping the mechanical clutch closed while the electrical snubber
+settles the motor could prevent exciting output backlash after opening.
+
+Use that actual pre-opening state in the independent rotor equations, constrain
+the output only through the existing held clutch/brake for 0.1/0.3/0.5/0.7 s,
+then release the constraint without changing any state and continue to two
+seconds. Record its reaction (zero work at zero output speed), all heat and
+the final readiness window. Require both reference tolerances, <1 Nm holding
+reaction contribution and 1 nJ energy agreement; total budget 120 s. This is
+an alternative history from the earlier checkpoint, never a rewritten old
+passing cycle. Common-runtime actuation sequencing is still a separate join.
+
+The sequence reference completes all eight runs in 15.121 s. Holding for
+0.1 or 0.3 s fails the unchanged final speed guard (~0.001024 rad/s); holding
+for 0.5 or 0.7 s passes both temporal resolutions with zero final gear speed.
+Maximum held-reaction probe envelope is 0.851 Nm and energy residual is below
+3e-13 J. The similar shorter-hold outcomes are not a history reset: the motor
+can still cross the backlash after those early release times. The successful
+longer holds dissipate about 64.8 microjoules through the existing isolated
+motor/loss paths, with no added brake or electrical work source.
+
+Three source-frozen tool tests cover unchanged input/history, exact held
+coordinate, positive owned heat/zero input work, unsupported initial motion,
+invalid timing and the short-hold counterexample. This is a promising
+no-new-part sequence comparator, still not a finite-actuator/common-runtime
+pass (`work/n10-sequenced-disconnect-reference-v1`,
+`work/n10-sequence-tool-tests-v1`).

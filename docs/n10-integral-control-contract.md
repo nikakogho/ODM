@@ -98,3 +98,16 @@ descent's actual late-motion, transfer and hold.
 Feedback still observes exact state; sampled integral memory alone does not
 complete N12 sensors/control qualification. The clutch is still ideal, and
 re-engagement/synchronization remains a separate unresolved issue.
+
+Continuous retrieval now passes all original physical gates from the actual
+4 s descent endpoint through 8 s (`work/n10-pi-inertia-retrieve-v1`, 279.363 s).
+Travel is -0.400105498 m. Its refined continuation and unchanged-parent pair
+are running, followed by a third-cycle guard/cycle attempt. No new synchronizer
+is justified solely by the old controller's failed third-cycle guard.
+
+The true-plant loss endpoint descents both pass single-run gates with unchanged
+control: fraction 0 gives 0.400716985 m in 541.547 s; fraction 0.12 gives
+0.399630367 m in 340.332 s. See `work/n10-pi-loss-zero-v1` and
+`work/n10-pi-loss-high-v1`. The refined pairs are now required before calling
+these time-qualified endpoint results. These are provisional loss bounds,
+not measured motor/gearbox calibration or a continuous envelope guarantee.

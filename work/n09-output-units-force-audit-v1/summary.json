@@ -1,0 +1,32 @@
+{
+  "scope": "Force-output audit of the accepted output-scaled held-yaw campaign.\n\nReuses the previously declared N-output-v1 force gates. Not spatial,\nlong-duration, moving-material or physical qualification.\n",
+  "passed": true,
+  "checks": {
+    "guide_force_vector_N": {
+      "error": 0.005723876938294179,
+      "gate": 14.210807278305023,
+      "passed": true
+    },
+    "receiver_force_vector_N": {
+      "error": 1.841865069061666e-08,
+      "gate": 10.594310547772253,
+      "passed": true
+    },
+    "guide_load_global_peak_N": {
+      "error": 0.0,
+      "gate": 14.210807278305023,
+      "passed": true
+    }
+  },
+  "samples": 21,
+  "duration_s": 0.02,
+  "inputs": {
+    "work\\n09-swivel-loaded-initial-v2\\summary.json": "d2a4fbdea3fdc4f0ffb3df329cfa6e6b8239b246d84885aa7b2c0c101b274fc4",
+    "work\\n09-swivel-output-units-v4\\summary.json": "7d498bc7aea4cc80ef95747b93a2a8f89393019d916eda37f01d9a15b79d5339",
+    "work\\n09-swivel-output-units-v4\\probe-1e-07.json": "1e846179ab53b9493acb3717d2b82a9cadeaa494e54753b4936bd30087a6c5ef",
+    "work\\n09-swivel-output-units-v4\\probe-1e-08.json": "e16156cdbbf57735b74ad842b7741dd098b3f8347d1ddc4eccc52ec446eb99df"
+  },
+  "driver_sha256": "b1ff687a18e4cd3880bdc7874c45c4ec0f32c3376ca6fc719dd9087edb41baf4",
+  "spatial_qualified": false,
+  "physical_validation": false
+}
