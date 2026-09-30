@@ -15,6 +15,9 @@ and local conservative stability pass; no disturbed yaw interval has yet been
 accepted. The upright one-line pose requires **805.452 N m external support
 moment**, so it is not a free-suspended equilibrium. Joint/keeper completion,
 slack/re-tension, longer motion and the launch-to-retrieval join remain open.
+Nine off-axis static states retain groove-only contact: tested poses through
++/-45 degrees are brake-admissible; +/-60 degrees need 151.265 N m and exceed
+the 145 N m provisional limit. These are separate static solves, not motion.
 The active numerical investigation retains failed runs and unchanged physical
 laws. No human-only blocker has been reached.
 
@@ -531,3 +534,12 @@ directional derivative checks, but still times out at internal 2.414 ms of
 20 ms. No new motion accepted. The next bounded equivalence/performance question
 is a directly constrained variable-yaw response with exact brake reaction.
 See [runtime investigation](n09-swivel-runtime-investigation.md).
+
+Nine fresh free-yaw off-axis static states now converge and retain groove-only
+contact. All tested poses through +/-45 degrees fit the brake capacity; both
+60-degree poses fail with 151.265 N m demand. This addresses the static guide
+alignment design question, not keeper/dynamic retention. The separate state-
+unit motion trial still times out at internal 10.341 ms of 20 ms with no
+accepted heat audit. Twelve focused checks pass. An existing-BDF loaded-
+transient comparison and +/-30-degree local stability/clearance audit are
+underway. [Off-axis checkpoint](n09-swivel-offaxis-checkpoint.md).

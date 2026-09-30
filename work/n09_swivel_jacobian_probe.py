@@ -11,6 +11,7 @@ import numpy as np
 from scripts import artifact_json
 from work import n09_swivel_loaded_probe as loader,n09_swivel_held_jacobian as fast
 from work import n09_swivel_held_response as response
+from work import n09_swivel_error_units as units
 a=loader.a
 
 
@@ -42,14 +43,14 @@ def verify(m,e,s,fixed,direct_response=False):
 
 
 def sources():
-    return {**loader.initial.sources(),**{str(Path(p.__file__)):hashlib.sha256(Path(p.__file__).read_bytes()).hexdigest() for p in (fast,loader,response)},str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    return {**loader.initial.sources(),**{str(Path(p.__file__)):hashlib.sha256(Path(p.__file__).read_bytes()).hexdigest() for p in (fast,loader,response,units)},str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--initial',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--direct-response',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--initial',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--direct-response',action='store_true');p.add_argument('--error-units',choices=('uniform','held_yaw'),default='uniform');p.add_argument('--method',choices=('Radau','BDF'),default='Radau');args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh equivalence probe required')
-    args.output.mkdir();before=sources();c,m,e,s,fixed=loader.load(args.initial);result=dict(scope=__doc__,sources=before,passed=False,direct_response=args.direct_response)
-    (args.output/'protocol.json').write_text(artifact_json.dumps(dict(sources=before,direct_response=args.direct_response,duration_s=.02,tolerances=[1e-7,1e-8],
+    args.output.mkdir();before=sources();c,m,e,s,fixed=loader.load(args.initial);result=dict(scope=__doc__,sources=before,passed=False,direct_response=args.direct_response,error_units=args.error_units,method=args.method)
+    (args.output/'protocol.json').write_text(artifact_json.dumps(dict(sources=before,direct_response=args.direct_response,error_units=args.error_units,method=args.method,duration_s=.02,tolerances=[1e-7,1e-8],
         acceleration_equivalence_gate='1e-8 + 1e-9 times peak',brake_equivalence_gate_Nm=1e-8,angle_comparison_gate_rad=1e-5,rate_comparison_gate_rad_s=1e-3,node_comparison_gate_m=1e-5,case_budget_s=120)),encoding='utf-8')
     try:
         result['verification']=verify(m,e,s,fixed,args.direct_response);(args.output/'verification.json').write_text(artifact_json.dumps(result['verification']),encoding='utf-8');print(artifact_json.dumps(result['verification']),flush=True)
@@ -58,7 +59,12 @@ def main():
         for tol in (1e-7,1e-8):
             v=np.array(s.drive.v);v[m.mechanical.swivel_index]=1.;kick=replace(s,drive=replace(s.drive,v=tuple(v)),modes=(2,0))
             with fast.installed(m,e,kick,fixed) as prepared, (response.installed() if args.direct_response else nullcontext({})) as counts:
-                row=loader.probe(m,e,s,fixed,tol)
+                with (units.installed(m.mechanical,prepared.active) if args.error_units=='held_yaw' else nullcontext({})) as allocation:
+                    row=loader.probe(m,e,s,fixed,tol,method=args.method)
+                if allocation:
+                    row['error_allocation']=allocation
+                    for interval in row['intervals']:
+                        interval['adapter_requested_absolute_tolerance']=interval['absolute_tolerance'];interval['absolute_tolerance']=allocation['actual_atol']
                 row.update(jacobian_evaluations=prepared.jacobian_evaluations,force_only_evaluations=prepared.force_evaluations,direct_response_counts=counts)
             cases.append(row);(args.output/('probe-'+str(tol)+'.json')).write_text(artifact_json.dumps(row),encoding='utf-8');print(artifact_json.dumps({k:v for k,v in row.items() if k not in ('samples','intervals','initial_state','final_state')}),flush=True)
             if not row['completed'] or not row['energy_passed']:break

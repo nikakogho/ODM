@@ -60,7 +60,7 @@ def stability(m,e,s):
         passed=bool(asym<=1e-6 and eigen_error<=.01 and values[0]>1e-5 and all(r['passed'] for r in checks)))
 
 
-def probe(m,e,s,fixed,tolerance,duration=.02):
+def probe(m,e,s,fixed,tolerance,duration=.02,method='Radau'):
     mm=m.mechanical;v=np.array(s.drive.v);v[mm.swivel_index]=1.
     start=replace(s,drive=replace(s.drive,v=tuple(v)),modes=(2,0));state=start;base=a.energy(m,e,start);rows=[];samples=[asdict(start)];began=time.perf_counter();failure=None
     def diagnostic(d):
@@ -70,7 +70,7 @@ def probe(m,e,s,fixed,tolerance,duration=.02):
     try:
         while state.drive.time<duration-1e-12:
             state,row=stiff.advance(m,e,state,min(.02,duration-state.drive.time),fixed=fixed,clutch_capacity=0.,brake_capacity=145.,isolated=True,
-                tolerance=tolerance,maximum_step=.001,mechanical_jacobian='finite',diagnostics=diagnostic,
+                tolerance=tolerance,maximum_step=.001,mechanical_jacobian='finite',diagnostics=diagnostic,method=method,
                 sample_times=np.linspace(0,min(.02,duration-state.drive.time),21)[1:],on_sample=lambda x:samples.append(asdict(x)))
             rows.append(row);print(dict(tolerance=tolerance,time=state.drive.time,calls=row['calls'],energy=row['energy_error_J']),flush=True)
             if row['event']:raise RuntimeError('Event requires explicit continuation: '+row['event'])
@@ -79,7 +79,7 @@ def probe(m,e,s,fixed,tolerance,duration=.02):
     for row in rows:
         for k,val in row['accepted_midpoint_diagnostic_peaks'].items():peaks[k]=max(peaks.get(k,0.),val)
     gate=1e-6+1e-5*max(1.,state.drive.environment_heat)
-    return dict(tolerance=tolerance,completed=failure is None,final_time_s=state.drive.time,failure=failure,initial_state=asdict(start),final_state=asdict(state),
+    return dict(tolerance=tolerance,method=method,completed=failure is None,final_time_s=state.drive.time,failure=failure,initial_state=asdict(start),final_state=asdict(state),
         samples=samples,intervals=rows,peaks=peaks,energy_gate_J=gate,energy_passed=peaks.get('energy_error_J',float('inf'))<=gate,wall_s=time.perf_counter()-began)
 
 
