@@ -1,4 +1,33 @@
-# Finite caliper-body heat: common-runtime join, full cycle pending
+# Finite caliper-body heat: common-runtime cycle checkpoint sealed
+
+## 30 September complete-cycle seal
+
+The named finite-body candidate completes the full 16.84 s charge/release,
++0.400615 m lowering, motor stop, brake takeover, isolation and 0.7 s hold at
+both 1e-7 and 1e-8 tolerance. Normal and tighter solve times are 2504.300 s and
+3473.518 s, excluding measured setup; concurrent jobs affect these timings,
+so they are not a controlled performance comparison.
+
+`work/n10-finite-body-time-comparison-v1` passes all 24 comparison checks,
+including the complete 60-entry bank state and controller memory over 1685
+common observations. Maximum paid-position disagreement is 1.35e-11 m,
+paid-speed disagreement 1.34e-8 m/s, chamber-pressure disagreement 8.22e-5 Pa,
+and event-time disagreement 6.20e-9 s. No threshold is relaxed.
+
+Actual saved-state motion (13.0–15.4 s) and isolated-hold (16.14–16.84 s)
+replays both reproduce physical state exactly; the motion replay also checks
+controller memory. Receipts are `work/n10-finite-body-motion-replay-v1` and
+`work/n10-finite-body-hold-replay-v1`. The source-frozen runtime is `8877c1c1`
+with the absolute-clock replay tools at `57f9f6f6` in this isolated checkout.
+
+The assumed 99.6 J/K body stores remain approximately 25–26.042 C while chamber
+gas reaches about -51.724 C. These are different physical temperatures; this
+does not establish local seal temperature or a permitted assembly rating.
+The fixed-housing, 120 kg point-load and ideal-clutch scope remains. No repeated
+duty, hardware approval or moving-person service mission is credited. Further
+thermal polishing is parked; the next decision is whole-package operation.
+
+The chronological development notes below retain their original scope.
 
 The current long service campaign still uses ambient chamber cooling. It is
 not changed while running. Before repeated-duty qualification, each physical
