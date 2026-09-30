@@ -1,0 +1,51 @@
+# N09 return: modal participation diagnostic
+
+The five prior 20 ms loaded-yaw integration attempts remain failed on runtime.
+No new tolerance sweep is authorized by this diagnostic. Question: in the
+conservative linearization of the saved supported equilibrium, how much of a
+1 rad/s yaw impulse enters short-cell high-frequency modes, and what conservative
+modal-sum bounds do they give for carrier/person/receiver displacement and rate?
+
+Rebuild the current model from the saved parameter input, retain exactly its
+mechanical/electrical parameter values, reconstruct the explicitly supported
+environment and use the saved positions as a candidate equilibrium. Require a
+fresh force residual <=0.001 N and acceleration <=1e-4. This is a new static
+check, not acceptance of an obsolete source-bound dynamic restart. New optional
+N10 plant features must remain disabled, not silently added to the N09 fixture.
+
+Use the existing mass and conservative force, two centered derivative steps
+(1e-7 and 5e-8 metre-equivalent), mass-normalized generalized eigenvectors,
+independent modal-energy reconstruction and modal participation at fixed
+100/1000/10000 Hz cutoffs. Preserve all eigenvalues; no modes are dropped from
+the physical runtime. A 300 s review budget includes compilation. Check
+symmetry, positive mass/stiffness and eigen/energy reconstruction. Report
+derivative sensitivity rather than mistaking eigenvector sign changes for
+physical disagreement.
+
+This is a conservative local linear diagnostic, not a finite-yaw, damped,
+contact-switching, slack, moving-material, keeper or free-body qualification.
+Small high-frequency endpoint contributions, if found, would justify testing
+a representation designed for the required outputs; they do not waive the
+historical node-velocity gate or themselves authorize a reduced final cable.
+
+## Result and next method question
+
+`work/n09-swivel-mode-participation-v1` passes its diagnostic gates in 138.556 s,
+sources unchanged. The saved pose remains a current equilibrium: force residual
+2.145e-9 N and maximum acceleration 6.201e-5. The 87 conservative modes span
+up to **440,159 Hz**, whereas the 1 rad/s yaw impulse has only 0.000407351 J.
+Modes above 1 kHz contain 0.00772% of that energy; modes above 10 kHz contain
+0.00000548%. Above 100 Hz, the modal-sum receiver transverse displacement bound
+is 4.412e-8 m, giving 0.004412 N in the 100 kN/m linear receiver spring.
+These are bounds within the *local conservative linear model*, not a bound on
+finite-motion contact changes. Three analytical oscillator/coordinate-change/
+rejection checks pass (`work/n09-mode-participation-tests-v1`).
+
+This supports a different bounded method test: retain every coordinate but
+propagate the stiff linearized part with a matrix exponential, correcting the
+nonlinear remainder. Do not remove modes or lower material/contact stiffness.
+Use the existing full physical RHS and retained 20 ms, 1 rad/s impulse, with
+1/0.5/0.25 ms steps, no added damping, 300 s total review budget including
+compilation. Check endpoint/history refinement, actual nonlinear energy and
+sampled brake reaction. A successful diagnostic would still require independent
+heat quadrature and full event handling before adoption in the main runtime.
