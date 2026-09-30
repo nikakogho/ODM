@@ -75,7 +75,26 @@ duty, or temperature-dependent current/brake response; that feedback is next.
 Checkpoint receipt: `work/n10-thermal-tests-v1`, 32 checks, zero failures,
 errors or skips, sources unchanged, 75.458 s wall time.
 
-## N10D — Actuator and fault joins
+## N10D.1 — Temperature-to-force feedback
+
+Motor/ESC/battery temperature scales requested current through the existing
+inverter/circuit. It does not erase actual current or back-EMF and is not a
+claim of physical overcurrent protection. Clutch/brake temperature scales
+actual friction capacity before mode selection, during slip/heat evaluation,
+at static reaction checks and at dense-output capacity events. Limits are
+editable provisional linear sensitivity envelopes, not catalogue ratings.
+
+Reduced witnesses compare cold holding with hot release/motion. A deliberately
+synthetic external-heating case compares the detected holding-capacity loss
+time with the analytical lumped-cooling solution at two solver tolerances.
+The former constant-capacity specialized release helper is explicitly rejected
+for thermal runs until separately qualified; it cannot silently bypass fade.
+
+Checkpoint receipt: `work/n10-feedback-tests-v1`, 37 checks, zero failures,
+errors or skips, sources unchanged. Includes an analytical heating-to-release
+event and actual hot versus cold mechanical outcomes, not status-only flags.
+
+## N10D.2 — Actuation, wear and electrical faults (open)
 
 Make release/engagement delay, supply loss, hot/weak capacity and failed
 actuation change actual friction limits and motion. Retain real clutch/brake

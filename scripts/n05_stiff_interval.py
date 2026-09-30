@@ -72,6 +72,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
     if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if m.thermal is not None and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for thermal fade')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -85,15 +86,16 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     static=tuple(i for i,k in enumerate(selected) if k==0)
     mode='both' if len(static)==2 else 'clutch' if static==(0,) else 'brake' if static==(1,) else 'free'
     start=replace(state.drive,mode=mode)
-    def friction(q,v):
+    def friction(q,v,stage):
+        actual_caps=a.d.capacity_limits(m,stage.thermal_energy,caps)
         f=np.zeros(m.mechanical.size);heat=np.zeros(2)
         for i,kind in enumerate(('clutch','brake')):
             if selected[i] in (-1,1):
                 incidence=a.d.ports.incidence(m.mechanical,q,kind);speed=float(incidence@v)
-                f-=incidence*selected[i]*caps[i];heat[i]=caps[i]*max(0.,selected[i]*speed)
+                f-=incidence*selected[i]*actual_caps[i];heat[i]=actual_caps[i]*max(0.,selected[i]*speed)
         return f,heat
     origin,physical,finish=a.d.interval(m,start,request=request,clutch_capacity=caps[0],brake_capacity=caps[1],isolated=isolated,
-        friction=friction,environment=env,_event_probe=True,fixed=fixed)
+        state_friction=friction,environment=env,_event_probe=True,fixed=fixed)
     began=time.perf_counter();calls=0;ledger_calls=0;n=physical.coordinate_count;phase='integration'
     budget=EvaluationBudget(wall_s=wall_budget) if _budget is None else _budget
     def count(kind,t):
@@ -152,7 +154,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     for i,kind in enumerate(('clutch','brake')):
         if selected[i]==0:
             def event(t,change,kind=kind,i=i):
-                rhs(t,change);return caps[i]-abs(physical.last_reactions[kind])
+                rhs(t,change);stage=finish(origin+change,t,check=False)
+                return a.d.capacity_limits(m,stage.thermal_energy,caps)[i]-abs(physical.last_reactions[kind])
         elif selected[i] in (-1,1):
             def event(t,change,kind=kind,i=i):
                 s=finish(origin+change,t,check=False);value=selected[i]*float(a.d.ports.incidence(m.mechanical,np.asarray(s.q),kind)@np.asarray(s.v))

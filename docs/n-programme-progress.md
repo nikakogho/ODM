@@ -37,6 +37,11 @@ N10C now has nine thermal stores and signed cooling, retained across restart
 without duplicate energy accounting. Thirty-two focused tests pass in
 `work/n10-thermal-tests-v1`. Thermal limits and actuator feedback are not yet
 applied; temperature values still use provisional capacities/conductances.
+N10D.1 now applies temperature to requested current and actual clutch/brake
+capacity, including static selection and dense-output capacity-loss events.
+Thirty-seven focused checks pass in `work/n10-feedback-tests-v1`. Physical
+actuator delays, wear and fault plumbing remain open; temperature thresholds
+are explicit sensitivity inputs, not measured or manufacturer ratings.
 
 ## N01 — mission and acceptance contract
 

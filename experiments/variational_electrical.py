@@ -128,7 +128,13 @@ def thermal_balance(m,s):
     return np.asarray(s.thermal_energy)+np.asarray(s.thermal_export)-thermal_law.allocate(generated)
 
 
-def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,environment=None,_event_probe=False,fixed=()):
+def capacity_limits(m,stored,caps):
+    if m.thermal is None:return tuple(caps)
+    scale=thermal_law.scales(m.thermal,stored)
+    return float(caps[0]*scale[6]),float(caps[1]*scale[7])
+
+
+def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,state_friction=None,environment=None,_event_probe=False,fixed=()):
     """One physical RHS/coordinate map shared by explicit and stiff solvers.
 
     Circuit switches and mechanical mode are frozen for this interval. A stiff
@@ -138,6 +144,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     finite(clutch_capacity,'clutch capacity',nonnegative=True);finite(brake_capacity,'brake capacity',nonnegative=True)
     isolated=s.isolated if isolated is None else isolated
     if type(isolated) is not bool:raise ValueError('Isolation boolean required')
+    if friction is not None and state_friction is not None:raise ValueError('One friction owner required')
     old=tuple(map(float,legacy(m,s)))
     law=None if m.mesh_contact is None else lambda delta,rate:mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,rate)
     port,opened=electrical.electrical_port(m.electrical,old,isolated=isolated,bms_open=s.bms_open,mesh_law=law)
@@ -152,6 +159,10 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         r=float(ports.radius(m.mechanical,q[6]));e=legacy(m,s,q,v,circuit)
         demand=request if request_override is None else request_override
         finite(demand,'request')
+        if m.thermal is not None:
+            scale=min(thermal_law.scales(m.thermal,y[heat_end:heat_end+thermal_count])[:3])
+            limit=m.electrical.current_limit*scale*m.electrical.gear.ratio*m.electrical.gear.circuit.kt/r
+            demand=max(-limit,min(limit,demand))
         output,de=port(e,float(v[-1]*r),r,demand)
         return q,v,r,e,circuit,output,de
     def electrical_rates(y,request_override=None):
@@ -173,8 +184,8 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)):raise ValueError('Environment force dimensions')
             finite(float(environment_heat),'environment heat rate',nonnegative=True)
             f+=extra
-        if friction is not None:
-            extra,heat=friction(q,v)
+        if friction is not None or state_friction is not None:
+            extra,heat=friction(q,v) if state_friction is None else state_friction(q,v,finish(y,0.,check=False))
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(heat)!=2:raise ValueError('Friction force/heat dimensions')
             for value in heat:finite(float(value),'friction heat rate',nonnegative=True)
             f+=extra
@@ -190,8 +201,9 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
                 acc=compiled.evaluate_raw(compiled.parameters(m.mechanical),q,v,f)[0]
         else:
             acc,reactions=locked.response(zz,uu,f,m.numerical_backend)
+            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity))
             for kind,value in reactions.items():
-                limit=clutch_capacity if kind=='clutch' else brake_capacity
+                limit=limits[0] if kind=='clutch' else limits[1]
                 if not _event_probe and abs(value)>limit+1e-10:raise CapacityTransition(kind)
         if not _rates_only:rhs.last_reactions=reactions
         # Mechanical omega and mesh phase derivatives in the legacy port are
@@ -218,14 +230,14 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     return y,rhs,finish
 
 
-def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,environment=None,_event_probe=False,fixed=()):
+def step(m,s,dt,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,method='rk4',friction=None,state_friction=None,environment=None,_event_probe=False,fixed=()):
     validate(m,s);finite(dt,'dt',positive=True)
     if method not in ('rk4','midpoint'):raise ValueError('Known integration method required')
     h=min(w.reference_element(m.mechanical,s.q[6],i)[0] for i in range(m.mechanical.cells))
     if dt>m.electrical.transfer.dt:raise ValueError('Electrical step cap exceeded')
     if method=='rk4' and dt>.05*h/(np.sqrt(m.mechanical.ea/m.mechanical.density)+abs(s.v[6])):raise ValueError('Unresolved joined explicit step')
     y,rhs,finish=interval(m,s,request=request,clutch_capacity=clutch_capacity,brake_capacity=brake_capacity,
-        isolated=isolated,friction=friction,environment=environment,_event_probe=_event_probe,fixed=fixed)
+        isolated=isolated,friction=friction,state_friction=state_friction,environment=environment,_event_probe=_event_probe,fixed=fixed)
     if method=='rk4':
         a=rhs(y);b=rhs(y+dt*a/2);c=rhs(y+dt*b/2);d=rhs(y+dt*c);final=y+dt*(a+2*b+2*c+d)/6
     else:

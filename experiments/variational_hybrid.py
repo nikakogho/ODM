@@ -47,6 +47,7 @@ def system(m,s,environment=None,fixed=()):
 
 
 def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
+    caps=drive.capacity_limits(m,s.thermal_energy,caps)
     mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     velocity=np.asarray(s.v);relative=incidence.T@velocity
     tolerance=64*np.finfo(float).eps*np.sum(abs(incidence),axis=0)*max(float(np.max(abs(velocity))),1e-30)
@@ -57,6 +58,7 @@ def select(m,s,caps,known_zero=(),exclude=(),environment=None,fixed=()):
 
 
 def fixed_check(m,s,caps,selected,environment=None,fixed=()):
+    caps=drive.capacity_limits(m,s.thermal_energy,caps)
     mass,mobility,incidence,acc,target=system(m,s,environment,fixed)
     row=modes.fixed_mode(mobility,incidence.T@acc-target,np.eye(2),np.ones(2),np.zeros((2,2)),np.asarray(caps),np.asarray(caps),np.zeros(2),selected)
     if row is None:raise Transition('capacity')
@@ -70,18 +72,19 @@ def trial(m,s,dt,caps,request,isolated,method,event_probe=False,environment=None
     selected=s.modes
     static=[i for i,mode in enumerate(selected) if mode==0]
     mode='both' if len(static)==2 else 'clutch' if static==[0] else 'brake' if static==[1] else 'free'
-    def friction(q,v):
+    def friction(q,v,state):
+        actual_caps=drive.capacity_limits(m,state.thermal_energy,caps)
         f=np.zeros(m.mechanical.size);heat=np.zeros(2)
         for i,kind in enumerate(('clutch','brake')):
             if selected[i] not in (-1,1):continue
             incidence=ports.incidence(m.mechanical,q,kind);relative=float(incidence@v)
             tolerance=64*np.finfo(float).eps*np.sum(abs(incidence))*max(float(np.max(abs(v))),1e-30)
             if selected[i]*relative<-tolerance:raise Transition('zero_slip',(i,))
-            f-=incidence*selected[i]*caps[i];heat[i]=caps[i]*max(0.,selected[i]*relative)
+            f-=incidence*selected[i]*actual_caps[i];heat[i]=actual_caps[i]*max(0.,selected[i]*relative)
         return f,heat
     try:
         end=drive.step(m,replace(s.drive,mode=mode),dt,request=request,clutch_capacity=caps[0],brake_capacity=caps[1],
-                       isolated=isolated,method=method,friction=friction,environment=environment,_event_probe=event_probe,fixed=fixed)
+                       isolated=isolated,method=method,state_friction=friction,environment=environment,_event_probe=event_probe,fixed=fixed)
     except drive.CapacityTransition:raise Transition('capacity')
     if not event_probe:fixed_check(m,end,caps,selected,environment,fixed)
     return replace(s,drive=end)
