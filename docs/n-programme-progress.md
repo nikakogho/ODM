@@ -24,10 +24,16 @@ return to those failed gates before integrated release. This is an explicit
 execution-order adjustment, not a relaxed physical or numerical acceptance.
 No human-only blocker has been reached.
 
-Latest N10 checkpoint: the revised 0.4 m descent completes its 4.0 s supported
-service sequence with all single-run gates satisfied (`work/n10-sink-healthy-v2`,
-524.102 s). Temporal refinement and full-battery/dump-fault qualification are
-running; N10 is not complete. Both the 20 ms and 100 ms assumed inverter-loss-
+Latest N10 checkpoint: revised 0.4 m healthy and full-battery descents both
+pass paired temporal qualification. An actual continuous retrieval from the
+healthy 4.0 s endpoint passes through 8.0 s without resetting state; its
+refinement is running. Adaptive worn-brake transfer passes its first full
+mission and an exact fresh-process delayed-hold restart; refinement and hot-
+brake checks remain ongoing. The open-dump pair agrees on terminal overvoltage
+at 1.2674 s, which remains a mission failure. Hot-dump qualification is running.
+See [continuous cycles](n10-continuous-cycle-contract.md) and
+[integrated scenarios](n10-integrated-scenario-protocol.md). N10 is not complete.
+Both the 20 ms and 100 ms assumed inverter-loss-
 to-brake-trip pairs now agree numerically (four runs, 1,134.611 s). The 100 ms
 case fails the 0.15 m drop bound; both retain undamped post-lock oscillation.
 Neither a held drum nor numerical agreement establishes a settled payload or
