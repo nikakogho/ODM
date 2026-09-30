@@ -209,3 +209,43 @@ exactly, with maximum interval energy residual 1.17e-10 J and unchanged
 sources. This is a complete isolated-tail check, not a full-mission replay
 from every phase. Two tool checks preserve hot initial stores and reject
 missing progress, energy failure and unexpected terminal events.
+
+## E.2e prospective robustness cases
+
+Reuse the now-paired healthy 0.4 m / 4.0 s service sequence and all its gates.
+`run_n10_conditioned_service.py` changes only explicitly declared initial
+wear/heat or the controller's loss estimate. Its separate process-local
+wrapper is source-fingerprinted and restored after the run; it does not alter
+the frozen nominal driver or introduce another physics solver. Every checkpoint
+records the variant and its controller parameters. Generic nominal restart
+tools must not silently substitute their controller for these variants.
+
+First screen initial independent brake holding for six cases: 6.096 mm wear,
+7.620 mm wear, half/fifth thermal capacity, no loss compensation, and twice
+the nominal loss estimate. Wear changes the force-matched local plant before
+initialization, not during motion. Hot conditions carry their initial stored
+energy; fade temperatures remain provisional examples, not allowable PFS duty.
+An inadmissible loaded initial hold is a rejected condition, not a successfully
+inhibited mission: the fixture already contains a suspended load.
+
+Then run admissible cases from fresh physical states, prioritizing 6.096 mm
+wear and no loss compensation. Complete each at normal/refined tolerance
+before interpreting differences. Half-capacity heat and doubled compensation
+follow. Declare 1,200 s per case and review after each normal failure before
+spending on its refinement; initial screens are not substitutes for trajectories.
+Reusing compilation within a batch is allowed, resetting physical state between
+different **initial-condition experiments** is explicit, and is not repeated
+duty. E.3 still requires continuous state across successive cycles.
+
+The paired healthy stress profile now agrees over all 401 common samples:
+paid length within 1.57e-11 m, current within 7.76e-7 A and events within
+2.33e-10 s. Refined wall time is 766.355 s including cold compilation.
+Full-battery and dump cases are still running; this statement credits only
+`work/n10-sink-campaign-v1/healthy-refined` and `healthy-comparison`.
+
+The first robustness tool receipt (`work/n10-conditioned-tools-tests-v1`)
+has four passing assertions but **fails its source-freeze gate**: a separate
+comparison module was added while the broad source snapshot was running.
+It is retained as an unsealed test run, not counted as a passing checkpoint.
+The new frozen rerun includes the comparison/campaign checks and correct
+mode labels for inadmissible initial states.
