@@ -48,3 +48,21 @@ The next bounded comparison uses the already available BDF integrator on this
 loaded (not the earlier slack) transient, with the same physical laws, state
 units, force/reaction-equivalent optimizations and 120 s budget. A BDF success
 would still need refinement and independent energy/output checks.
+
+The BDF result is now retained in `work/n09-swivel-jacobian-probe-v4`:
+it also fails the 120 s budget, at internal 7.02752 ms of the requested 20 ms,
+with 14,839 mechanical evaluations, 144 Newton matrices and 51,984 force-only
+evaluations. There is no accepted interval, heat audit or tighter-time case.
+It is not promoted over Radau.
+
+## Execution-order adjustment after the bounded comparison
+
+N09 stays open. The tested static swivel architecture is useful, but the
+disturbed-yaw/slack runtime and full cable qualification remain unresolved.
+Do not launch another unbounded local stencil/tolerance/solver sweep. Advance
+the independently necessary N10 physical drivetrain/thermal integration, using
+existing qualified reduced witnesses where their scope applies. This is
+ahead-of-N09 work, not completion of N09 or qualification of a full mission.
+Return to N09 before N13/N16/N18 release gates. This ordering avoids making
+every independent machine feature wait on one difficult diagnostic, while
+retaining all failed cases and the final distributed-physics obligation.

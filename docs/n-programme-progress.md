@@ -18,8 +18,11 @@ slack/re-tension, longer motion and the launch-to-retrieval join remain open.
 Nine off-axis static states retain groove-only contact: tested poses through
 +/-45 degrees are brake-admissible; +/-60 degrees need 151.265 N m and exceed
 the 145 N m provisional limit. These are separate static solves, not motion.
-The active numerical investigation retains failed runs and unchanged physical
-laws. No human-only blocker has been reached.
+The bounded yaw impulse comparisons are concluded for now, all failing their
+runtime budget. **N10 independent integration is next while N09 stays open**;
+return to those failed gates before integrated release. This is an explicit
+execution-order adjustment, not a relaxed physical or numerical acceptance.
+No human-only blocker has been reached.
 
 ## N01 — mission and acceptance contract
 
@@ -548,3 +551,8 @@ The off-axis audit is now complete: all nine saved rope paths clear the added
 hollow pivot/yoke/brace material, and both +/-30-degree states pass the local
 stiffness/refinement/independent energy-curvature gates. This supports the
 static swivel design, not the still-unqualified motion, keeper or joints.
+
+The BDF loaded-impulse comparison also times out: internal 7.028 ms of 20 ms,
+no accepted interval/heat audit. The bounded local solver comparison is parked,
+not passed. Independent N10 drivetrain/thermal work proceeds next; N09 remains
+open and must be revisited before the full-fidelity/release milestones.
