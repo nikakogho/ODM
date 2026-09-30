@@ -33,6 +33,10 @@ N10B adds optional non-adhesive backlash consistently to mesh forces, stored
 energy, losses, selection and restart. Twenty-four focused checks pass in
 `work/n10-backlash-tests-v1`, including both engagement directions and a full
 flank reversal. Thermal and actuator/fault integration remain next.
+N10C now has nine thermal stores and signed cooling, retained across restart
+without duplicate energy accounting. Thirty-two focused tests pass in
+`work/n10-thermal-tests-v1`. Thermal limits and actuator feedback are not yet
+applied; temperature values still use provisional capacities/conductances.
 
 ## N01 — mission and acceptance contract
 

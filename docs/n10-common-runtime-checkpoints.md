@@ -44,15 +44,36 @@ restart and a reversal through both flanks. No selected gearbox backlash value
 or tooth durability has been measured.
 
 Checkpoint receipt: `work/n10-backlash-tests-v1`, 24 checks, zero failures,
-errors or skips, sources unchanged, 65.880 s. This is a reduced integration
+errors or skips, sources unchanged, 66.849 s wall time (65.880 s test runner).
+This is a reduced integration
 checkpoint, not a distributed mission or gearbox rating.
 
 ## N10C — Thermal ownership and cooling
 
-Partition already-generated heat into thermal stores and exported cooling.
-Do not count thermal storage again on top of cumulative heat. Check analytical
-constant-power/cooling limits and repeated-duty restart. Provisional thermal
-parameters and rated limits remain explicitly separate from measured values.
+Optional `thermal` inputs now own nine lumped stores: motor, ESC, battery,
+dump, snubber, gearbox, clutch, brake and traverse. The gearbox receives mesh,
+output-viscous and extra load-dependent loss; every other drivetrain heat owner
+maps exactly once. Combined environment/cable/guide heat remains outside these
+nine stores; it is not relabelled as gearbox or brake heating.
+
+The common RHS integrates excess thermal energy relative to ambient and signed
+export to ambient. Temperature is ambient plus stored energy / heat capacity.
+The global energy ledger still uses cumulative generated heat, so it must not
+also add these stores/exports. An independent partition check verifies changes
+in stored + exported energy equal changes in allocated generated heat. This
+also preserves arbitrary initial hot/cold energy offsets. Signed heat import
+from ambient is allowed; passive generated heat stays nonnegative.
+
+All stores and exports survive source-bound restart. Independent dense-output
+quadrature covers generated heat and cooling, not the temperature/store state
+as if it were an extra passive loss. Analytical constant-power and cooling
+limits, zero cooling, repeated duty, cold initial conditions and refined common
+runtime cases are checked. Default capacities/conductances are explicitly
+assumed examples. This checkpoint does not establish safe temperatures, rated
+duty, or temperature-dependent current/brake response; that feedback is next.
+
+Checkpoint receipt: `work/n10-thermal-tests-v1`, 32 checks, zero failures,
+errors or skips, sources unchanged, 75.458 s wall time.
 
 ## N10D — Actuator and fault joins
 

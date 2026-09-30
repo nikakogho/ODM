@@ -29,6 +29,7 @@ def sources():
     paths.append(ROOT/'scripts/n09_swivel_body.py')
     paths.append(ROOT/'scripts/n10_drive_loss.py')
     paths.append(ROOT/'scripts/n10_mesh.py')
+    paths.append(ROOT/'scripts/n10_thermal.py')
     paths.append(ROOT/'scripts/n09_guide_profile.py')
     paths.extend(ROOT/'scripts'/name for name in ('n09_rolling_tangent.py','n09_held_block.py','n09_error_scales.py'))
     paths.extend(ROOT/'scripts'/name for name in ('passive_rate_quadrature.py','n09_ledger_quadrature.py','physical_increment_jacobian.py'))
@@ -43,7 +44,7 @@ def restore(template,data):
     if isinstance(template,d.Model):
         expected={f.name for f in fields(template)}
         if not isinstance(data,dict) or set(data)!=expected:raise ValueError('Exact drive model fields required')
-        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters()}
+        optional={'drive_loss':d.losses.Parameters(),'mesh_contact':d.mesh_law.Parameters(),'thermal':d.thermal_law.Parameters()}
         return d.Model(**{k:(None if data[k] is None else restore(optional[k],data[k])) if k in optional else restore(getattr(template,k),data[k]) for k in expected})
     if isinstance(template,w.Model):
         expected={f.name for f in fields(template)}

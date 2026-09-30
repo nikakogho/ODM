@@ -12,6 +12,7 @@ from simulation.src.odm_sim import r14_electrical_transfer as electrical
 from simulation.src.odm_sim.stage12a2_energy_ports import finite
 from scripts import n10_drive_loss as losses
 from scripts import n10_mesh as mesh_law
+from scripts import n10_thermal as thermal_law
 
 
 @dataclass(frozen=True)
@@ -21,10 +22,12 @@ class Model:
     numerical_backend: str = 'reference'
     drive_loss: losses.Parameters | None = None
     mesh_contact: mesh_law.Parameters | None = None
+    thermal: thermal_law.Parameters | None = None
 
     def __post_init__(self):
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
         if self.mesh_contact is not None and not isinstance(self.mesh_contact,mesh_law.Parameters):raise ValueError('Explicit mesh contact parameters required')
+        if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
         if self.drive_loss is not None and (self.drive_loss.traverse_coulomb_Nm or self.drive_loss.traverse_viscous_Nm_s) and not self.mechanical.traverse_rotor_inertia:raise ValueError('Traverse losses require an owned phased rotor')
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
@@ -45,6 +48,8 @@ class State:
     brake_heat: float = 0.
     environment_heat: float = 0.
     drive_loss_heat: tuple = (0.,0.)
+    thermal_energy: tuple = ()
+    thermal_export: tuple = ()
 
 
 class CapacityTransition(ValueError):
@@ -61,7 +66,8 @@ def legacy(m,s,q=None,v=None,circuit=None):
 
 def initial(m,*,mode='free',**kwargs):
     q,v=w.initial(m.mechanical,**kwargs)
-    result=State(tuple(map(float,q)),tuple(map(float,v)),(0.,50.,50.)+(0.,)*7,mode=mode)
+    thermal=() if m.thermal is None else (0.,)*len(thermal_law.NAMES)
+    result=State(tuple(map(float,q)),tuple(map(float,v)),(0.,50.,50.)+(0.,)*7,mode=mode,thermal_energy=thermal,thermal_export=thermal)
     validate(m,result);return result
 
 
@@ -74,6 +80,11 @@ def validate(m,s):
     if not isinstance(s.drive_loss_heat,tuple) or len(s.drive_loss_heat)!=2:raise ValueError('Separate gearbox and traverse heat required')
     for value in s.drive_loss_heat:finite(value,'drive loss heat',nonnegative=True)
     if m.drive_loss is None and any(s.drive_loss_heat):raise ValueError('Loss history requires its physical model')
+    count=0 if m.thermal is None else len(thermal_law.NAMES)
+    for values in (s.thermal_energy,s.thermal_export):
+        if not isinstance(values,tuple) or len(values)!=count:raise ValueError('Exact thermal store/export ownership required')
+        for value in values:finite(value,'thermal energy')
+    if m.thermal is not None:thermal_law.temperatures(m.thermal,s.thermal_energy)
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
     if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
@@ -111,6 +122,12 @@ def mesh_port(m,q,v):
     return mesh_law.evaluate(m.mesh_contact,g,q[-2]/g.ratio-q[-1],v[-2]/g.ratio-v[-1])
 
 
+def thermal_balance(m,s):
+    if m.thermal is None:return np.zeros(0)
+    generated=(*s.circuit[3:],s.clutch_heat,s.brake_heat,s.environment_heat,*s.drive_loss_heat)
+    return np.asarray(s.thermal_energy)+np.asarray(s.thermal_export)-thermal_law.allocate(generated)
+
+
 def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=None,friction=None,environment=None,_event_probe=False,fixed=()):
     """One physical RHS/coordinate map shared by explicit and stiff solvers.
 
@@ -127,6 +144,8 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     locked=None
     if s.mode!='free' or fixed:locked=ports.Sticking(m.mechanical,np.asarray(s.q),np.asarray(s.v),clutch=s.mode in ('clutch','both'),brake=s.mode in ('brake','both'),fixed=fixed)
     z=np.asarray(s.q) if locked is None else locked.q;u=np.asarray(s.v) if locked is None else locked.v;n=len(z)
+    heat_end=2*n+13+(2 if m.drive_loss is not None else 0)
+    thermal_count=0 if m.thermal is None else len(thermal_law.NAMES)
     def electrical_values(y,request_override=None):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
         q=zz if locked is None else locked.expand(zz);v=uu if locked is None else locked.mapping(zz)@uu
@@ -178,18 +197,24 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         # Mechanical omega and mesh phase derivatives in the legacy port are
         # diagnostic only. The common generalized coordinates own both.
         dc=np.array((de[0],de[3],de[4],*de[5:12]))
-        return np.concatenate((uu,acc,dc,heat,(environment_heat,),loss_heat))
-    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else ()))
+        result=np.concatenate((uu,acc,dc,heat,(environment_heat,),loss_heat))
+        if m.thermal is not None:
+            stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
+            result=np.concatenate((result,stored,cooling))
+        return result
+    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export))
     def finish(final,elapsed,check=True):
         z=final[:n];u=final[n:2*n]
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
-        heats=final[2*n+10:]
-        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.))
+        heats=final[2*n+10:heat_end]
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:])))
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
     rhs.electrical_rates=electrical_rates
-    rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[2*n+3:]
+    rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,len(y))]
+    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))
+    rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[rhs.ledger_indices]
     return y,rhs,finish
 
 

@@ -71,7 +71,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
-    if (m.drive_loss is not None or m.mesh_contact is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
     sample_times=np.asarray(sample_times,dtype=float)
     if sample_times.ndim!=1 or not np.all(np.isfinite(sample_times)) or np.any(sample_times<0) or np.any(sample_times>duration) or np.any(np.diff(sample_times)<=0):raise ValueError('Ordered finite interval-relative sample times required')
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
@@ -186,7 +186,8 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         jac=derivative)
     if not solution.success:raise RuntimeError(solution.message)
     elapsed=float(solution.t[-1]);final=origin+solution.y[:,-1]
-    heat_indices=np.arange(2*n+3,len(origin))
+    heat_indices=physical.ledger_indices
+    positive_indices=physical.ledger_positive_indices
     ledger=np.zeros(len(heat_indices));quadrature_info={};phase='heat_quadrature'
     def rates(t):
         nonlocal calls,ledger_calls
@@ -195,14 +196,16 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         actual=origin+solution.sol(t)
         return physical.ledger_rates(actual,request_override=None if command is None else command(finish(actual,t,check=False)))
     if elapsed and ledger_method=='global':
-        ledger,quadrature_info=global_quadrature.integrate_segments(rates,np.unique(solution.t),tuple(range(len(heat_indices))),atol=1e-11)
+        ledger,quadrature_info=global_quadrature.integrate_segments(rates,np.unique(solution.t),positive_indices,atol=1e-11)
     elif elapsed:
         for left,right in zip(solution.t[:-1],solution.t[1:]):
             if right==left:continue
-            ledger+=quadrature.integrate(rates,float(left),float(right),tuple(range(len(heat_indices))),atol=1e-11*(right-left)/elapsed)
+            ledger+=quadrature.integrate(rates,float(left),float(right),positive_indices,atol=1e-11*(right-left)/elapsed)
     correction=float(np.max(abs((origin[heat_indices]+ledger)-final[heat_indices])))
     if correction>heat_error_limit:raise HeatConsistencyError(correction,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     final[heat_indices]=origin[heat_indices]+ledger;end=replace(state,drive=finish(final,elapsed),modes=selected)
+    thermal_error=float(np.max(abs(a.d.thermal_balance(m,end.drive)-a.d.thermal_balance(m,start)),initial=0.))
+    if thermal_error>heat_error_limit:raise HeatConsistencyError(thermal_error,heat_error_limit,tolerance,calls,solution.nfev,solution.njev)
     event=next((name for name,values in zip(names,solution.t_events) if len(values)),None)
     if event is None:a.h.fixed_check(m,end.drive,caps,selected,env,fixed)
     before=a.energy(m,env,state);after=a.energy(m,env,end)
@@ -227,6 +230,6 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
         mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None) else 'finite',error_scale=error_scale,
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
-        heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
+        heat_quadrature_correction_J=correction,thermal_partition_error_J=thermal_error,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)
