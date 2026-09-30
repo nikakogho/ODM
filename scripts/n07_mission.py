@@ -26,6 +26,34 @@ def reference():
         scope='Rigid person, ideal transverse/attitude guides, unilateral launch cradles; one-cell slack/material reduction and exact-state feedback')
 
 
+def validate_config(c):
+    if set(c)-{'support_mode'}!=set(reference()) or c['schema']!='n07-mission-v1':raise ValueError('Exact N07 contract')
+    if c.get('support_mode','guided') not in ('guided','free-after-transfer'):raise ValueError('Explicit support mode required')
+    for key,value in c.items():
+        if key not in ('schema','scope','support_mode'):a.mp.positive_mass(value)
+
+
+def constraints(m,c,phase):
+    """Release guides, not body state, after supported load transfer/settling."""
+    mode=c.get('support_mode','guided')
+    if mode not in ('guided','free-after-transfer'):raise ValueError('Explicit support mode required')
+    if phase not in ('slack','preload','settle','lift','stop','brake_transfer','unload','hold'):raise ValueError('Known mission phase required')
+    if mode=='free-after-transfer' and phase not in ('slack','preload','settle'):return ()
+    n=m.mechanical.size
+    return (0,2,3,4,5,n-8,n-6,n-5,n-4,n-3)
+
+
+def strap_observations(m,base,q,v):
+    result=[]
+    for spring in base.springs:
+        if {spring.a.body,spring.b.body}!={'upper','person'}:continue
+        x,A=a.e.point(m.mechanical,q,spring.a);y,B=a.e.point(m.mechanical,q,spring.b)
+        delta=y-x;length=float(np.linalg.norm(delta));rate=float(delta@(B-A)@v/length)
+        load=max(0.,spring.stiffness*(length-spring.rest)+spring.damping*rate) if length>spring.rest else 0.
+        result.append(dict(end_a_m=x.tolist(),end_b_m=y.tolist(),length_m=length,tension_N=load,rest_m=spring.rest))
+    return result
+
+
 @dataclass(frozen=True)
 class Environment:
     launch_environment: object
@@ -53,9 +81,7 @@ class Environment:
 
 
 def join(c,m,base_env,s,memory,mission_config):
-    if set(mission_config)!=set(reference()) or mission_config['schema']!='n07-mission-v1':raise ValueError('Exact N07 contract')
-    for key,value in mission_config.items():
-        if key not in ('schema','scope'):a.mp.positive_mass(value)
+    validate_config(mission_config)
     available=mission_config['slack_minimum_speed_m_s']*mission_config['slack_velocity_gain_N_s_m']
     if mission_config['taut_detection_force_N']>=available:raise ValueError('Unreachable take-up/preload threshold at zero speed')
     if memory['phase']!='retained':raise ValueError('Weight transfer requires actual retained receiver')
@@ -65,7 +91,7 @@ def join(c,m,base_env,s,memory,mission_config):
     if abs(relative)>1e-8:raise ValueError('Drive synchronization not complete; no velocity projection allowed')
     floor=dict(carrier=float(q[1]),person=float(q[mm.size-7]))
     env=Environment(launch.Environment(base_env,c,memory),mission_config,floor)
-    fixed=(0,2,3,4,5,mm.size-8,mm.size-6,mm.size-5,mm.size-4,mm.size-3)
+    fixed=constraints(m,mission_config,'slack')
     if env.contacts(q,velocity)[2]!=0:raise ValueError('Support join must not introduce potential energy')
     return env,fixed,dict(phase='slack',phase_start=s.drive.time,initial_person_y_m=float(q[mm.size-7]),
         initial_material_m=float(q[6]),floor=floor,feed_N=(mm.dry_mass+mm.person_mass+.5*mm.density*q[6])*mm.gravity[1],
@@ -110,6 +136,11 @@ def motion_diagnostics(m,env,s):
     # Include material speed and all unrestrained translating bodies. A single
     # instantaneous velocity zero can be the turning point of an oscillation.
     result['handover_speed_m_s']=max(abs(s.v[1]),abs(s.v[m.mechanical.size-7]),abs(s.v[6]),result['hook_speed_m_s'])
+    if env.config.get('support_mode')=='free-after-transfer':
+        n=m.mechanical.size;v=np.asarray(s.v);q=np.asarray(s.q)
+        w1=a.w.rotation(q[3:6])[1]@v[3:6];w2=a.w.rotation(q[n-5:n-2])[1]@v[n-5:n-2]
+        result['maximum_body_angular_speed_rad_s']=float(max(np.linalg.norm(w1),np.linalg.norm(w2)))
+        result['handover_speed_m_s']=max(result['handover_speed_m_s'],float(np.linalg.norm(v[:3])),float(np.linalg.norm(v[n-8:n-5])),.5*result['maximum_body_angular_speed_rad_s'])
     return result
 
 
@@ -140,14 +171,14 @@ def unpack(path):
     m,base_env,s,_,_,base=a.restart.unpack(a.restart.canonical(raw['runtime']));c=raw['config'];memory=raw['memory'];mc=p['mission_config'];control=p['controller']
     check,checkenv,_,_,_=launch.initial(c,m.numerical_backend)
     if m!=check or base_env!=checkenv:raise ValueError('Restart model/input disagreement')
-    if mc.keys()!=reference().keys() or mc['schema']!='n07-mission-v1':raise ValueError('Restart mission input contract')
+    validate_config(mc)
     if control['phase'] not in ('slack','preload','settle','lift','stop','brake_transfer','unload','hold') or not 2<=control['phase_start']<=s.drive.time:raise ValueError('Restart phase clock')
     if type(control['isolated']) is not bool or (control['phase']=='hold' and not control['isolated']):raise ValueError('Restart isolation history')
     if type(control['decision_index']) is not int or control['decision_index']<0 or not np.isfinite(control['decision_origin_s']):raise ValueError('Restart decision clock')
     a.d.finite(control['quiet_stop_s'],'persistent stop window',nonnegative=True)
     if set(control['floor'])!={'carrier','person'} or not all(np.isfinite(x) for x in control['floor'].values()):raise ValueError('Persistent support geometry')
     for value in control['verification'].values():a.d.finite(value,'persistent verification',nonnegative=True)
-    mm=m.mechanical;fixed=(0,2,3,4,5,mm.size-8,mm.size-6,mm.size-5,mm.size-4,mm.size-3)
+    mm=m.mechanical;fixed=constraints(m,mc,control['phase'])
     env=Environment(launch.Environment(base_env,c,memory),mc,control['floor'])
     return c,m,base_env,s,memory,mc,control,env,fixed,base,raw['numerics']
 
@@ -186,7 +217,9 @@ def run(output,*,from_launch=None,case='hit',duration=40.,tolerance=1e-7,maximum
             person_travel_m=float(q[m.mechanical.size-7]-control['initial_person_y_m']),person_speed_m_s=float(v[m.mechanical.size-7]),
             loads=loads,support_N=supports,request_N=controller(s.drive),isolated=control['isolated'],
             energy_error_J=a.energy(m,env,s)+memory['released_energy_J']-base,brake_heat_J=s.drive.brake_heat,
-            clutch_heat_J=s.drive.clutch_heat,environment_heat_J=s.drive.environment_heat)
+            clutch_heat_J=s.drive.clutch_heat,environment_heat_J=s.drive.environment_heat,
+            fixed_coordinates=list(constraints(m,mc,control['phase'])),support_mode=mc.get('support_mode','guided'),
+            straps=strap_observations(m,base_env,q,v))
     def checkpoint(name):
         (output/(name+'.json')).write_text(a.restart.canonical(pack(c,m,base_env,s,memory,control,mc,base,numerics)),encoding='utf-8');checkpoints.append(name+'.json')
     def phase(name):
@@ -221,7 +254,7 @@ def run(output,*,from_launch=None,case='hit',duration=40.,tolerance=1e-7,maximum
                     control['isolated']=True;phase('hold')
                 elif elapsed>2.:raise RuntimeError('Drive failed actual-current/mesh unloading guard')
             elif p=='hold' and elapsed>=mc['hold_s']-1e-11:break
-            now=s.drive.time;p=control['phase'];elapsed=now-control['phase_start'];next_time=min(duration,now+outer_step,next_decision)
+            now=s.drive.time;p=control['phase'];fixed=constraints(m,mc,p);elapsed=now-control['phase_start'];next_time=min(duration,now+outer_step,next_decision)
             for name,length in (('settle',mc['settle_s']),('lift',mc['lift_duration_s']),('stop',mc['settle_s']),('brake_transfer',mc['brake_rise_s']),('unload',mc['unload_s']),('hold',mc['hold_s'])):
                 if p==name and elapsed<length-1e-11:next_time=min(next_time,control['phase_start']+length)
             brake=mc['brake_capacity_Nm'] if p in ('unload','hold') else 0.

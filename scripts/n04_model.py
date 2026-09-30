@@ -65,7 +65,7 @@ def component(row,doc):
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss','mesh_contact','thermal','pneumatic','valves','dump','inverter','caliper_bank'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss','mesh_contact','thermal','pneumatic','valves','dump','inverter','caliper_bank','inventory_reduction'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -73,7 +73,15 @@ def build(config,backend='compiled'):
         if not isinstance(strap,dict) or set(strap)!=set(template['straps'][0]):raise ValueError('Exact strap input fields')
     if c['provenance']['status']!='conditional-assumed':raise ValueError('Measured claims require evidence importer')
     doc=package.derived(c['package']);inventory=package.audit(doc);side=c['active_side']
-    if 'air_inventory' in doc or any(r['group']=='pneumatic_gas' for r in doc['components']):
+    reduction=c.get('inventory_reduction')
+    if reduction is not None:
+        expected_keys={'schema','package_digest','gas_mode','route_mode','claim'}
+        if not isinstance(reduction,dict) or set(reduction)!=expected_keys or reduction['schema']!='n04-sealed-reduction-v1':raise ValueError('Exact explicit inventory reduction contract')
+        if reduction['package_digest']!=restart.digest(doc):raise ValueError('Reduction must name the unchanged whole package')
+        if reduction['gas_mode']!='sealed-initial-mass' or reduction['route_mode']!='equivalent-one-cell' or reduction['claim']!='diagnostic-not-full-mission-qualification':raise ValueError('Named diagnostic reduction only')
+        if c['cable']['cells']!=1 or any(k in c for k in ('caliper_bank','pneumatic','valves','single_layer','traverse','swivel','rolling_guide','guide_rotor')):raise ValueError('Sealed rigid inventory reduction cannot coexist with flowing or separately moving reduced owners')
+        if 'air_inventory' not in doc:raise ValueError('This reduction requires an explicit initial gas inventory')
+    if ('air_inventory' in doc or any(r['group']=='pneumatic_gas' for r in doc['components'])) and reduction is None:
         raise ValueError('Initial gas inventory snapshot requires variable-mass ownership before runtime use')
     if side not in ('left','right'):raise ValueError('One named active line')
     rows=doc['components'];get=lambda group:next(r for r in rows if r['name'].startswith(side+'_') and r['group']==group)
@@ -261,6 +269,9 @@ def build(config,backend='compiled'):
         report['caliper_bank']=dict(mounts=asdict(mount),checks=checks,
             moving_bank_enabled=moving,required_fixed_housing_coordinates=[] if moving else list(range(6)),
             scope=('Sealed moving-piston bank; through-flow rejected.' if moving else 'Supported finite-flow bank; no moving gas join.')+' Package gas and supply inventory still require reconciliation.')
+    if reduction is not None:
+        report['inventory_reduction']=copy.deepcopy(reduction)
+        report['scope']+=' EXPLICIT DIAGNOSTIC: gas is sealed rigid carried mass; guides and traverse are rigid inventory, cable route is equivalent one-cell; no physical air/clutch/guide mission qualification.'
     return m,env,state,report
 
 

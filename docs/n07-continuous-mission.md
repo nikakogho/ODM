@@ -1,5 +1,40 @@
 # N07 — continuous single-line mission (reduced checkpoint complete)
 
+## Current-inventory follow-up, 30 September evening
+
+The historical checkpoint below does not qualify the changed 66.743 kg
+package. A new explicit reduced adapter retains that original complete listed
+inventory plus the 120 kg person, including the distinct clutch input/output
+rotor inertias. Initial air is sealed carried mass, guide/traverse components
+are rigid inventory, and the free cable is an equivalent one-cell span. The
+annulus radius is up to 9.03% above the selected single-layer radius. These
+are declared diagnostic reductions, not completion of the air, tooth-clutch,
+single-layer/curved-guide or full mission joins.
+
+Nine focused reduction/support tests pass (`n10-current-inventory-tests-v3`).
+V1 retains a missing electrical-side rotor-inertia update; V2 retains a
+five-result unpacking error. Their otherwise passing legacy model checks
+are not counted as a passing combined regression.
+
+`work/n10-current-package-launch-v1` reaches the receiver and retains it at
+0.877043 s, completing to 2 s with unchanged sources and an energy residual
+below 2.87e-6 J. Peak cable tension is 4152.894 N and paid material is
+11.944027 m. This is the conditional 500 J force profile, not a selected
+launcher. The actual same-state continuation now runs two branches: retained
+guides and all transverse/attitude guides removed at lift start. Both record
+each strap's actual tension and geometry and explicit fixed-coordinate lists.
+
+The first free branch expires its interval budget during cold compilation
+before any physical advancement. It is retained as failed, not a physical
+instability. The separate warmup helper evaluates the unchanged RHS without
+advancing the state, records setup cost, and preserves the 120 s physical
+interval budget. The first warmed retry is running. Body/equipment review
+uses actual saved poses and oriented box proxies; seven focused support/
+geometry-review checks pass. Overlaps will flag missing geometry/contact
+physics rather than inventing a contact force after the fact.
+
+## Historical reduced checkpoint
+
 The entry is N06's source-bound retained-projectile restart at 2 s, not N05's
 fresh equilibrium. Its 10.689014 m paid material, approximately 2.204 m slack,
 receiver deflection, circuit/rotor state, dissipated work and clock survive.
