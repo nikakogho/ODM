@@ -39,6 +39,17 @@ Its 25-check temporal comparison and exact full-state hold replay pass.
 Free-moving gas/bank mechanics and the complete
 inventory remain open. See [bank integration](n10-caliper-bank-integration.md).
 
+Latest protection update: optional relief is now part of that same owned
+bank (31 selected regression tests pass). The actual closed-inlet held-load
+regulator-failure pair rejects both the unprotected 50 mL design and its
+nominal 16 mm2 / 5 ms relief variant. The fault changes only the regulator
+flag after a fresh healthy charging prefix; stores are not reset. A physical
+buffer-volume change is being tested, with pressure, numerical agreement and
+hardware suitability kept separate. The current adiabatic charging model
+also exceeds the catalogue medium-temperature limit of the buffer comparators.
+See [buffer decision](n10-relief-buffer-decision.md); no complete protection
+or vessel/hardware qualification is claimed.
+
 30 September actuator/air update: the old unregulated supply does **not** meet
 the catalogue release pressure during the three numerically passing cycles.
 A finite regulated supported reference keeps four independent calipers above
@@ -46,8 +57,10 @@ release pressure over three cycles, but one blocked exhaust fails to reapply
 its brake and regulator fail-open reaches the pressure limit at 0.409104 s.
 A retrospective inlet audit found that the old relief study checked only
 chambers. The slow and small relief cases also fail the inlet limit; the
-nominal case stays below it at saved samples but still needs a complete
-pressure-event campaign. Undersized and stuck-closed cases remain failed. No actual
+corrected all-pressure-event reference keeps only its nominal case below
+the limit. The subsequent actual closed-inlet common-runtime case fails
+even with nominal relief, as described above. Undersized and stuck-closed
+cases remain failed. No actual
 relief product, complete pneumatic package, mass budget or redundancy is yet
 qualified. See [air-supply review](n10-air-supply-design-review.md).
 
