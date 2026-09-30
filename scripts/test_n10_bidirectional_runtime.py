@@ -3,6 +3,7 @@ import copy,json,unittest
 import numpy as np
 from scripts import n10_pneumatic as gas,n10_caliper_bank as bank,variational_restart as restart
 from scripts import n05_stiff_interval as stiff
+from scripts import n10_capacity_events as events
 from scripts import test_n10_bank_runtime as fixture_module
 from experiments import variational_electrical as d,variational_environment as e,variational_hybrid as h
 from work import n10_bidirectional_inlet as oracle
@@ -56,19 +57,29 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):restart.unpack(restart.canonical(broken))
 
     def test_reverse_flow_short_common_transient_refinement_and_restart(self):
-        m,s,fixed=self.datum();env=e.Environment(m.mechanical,());ends=[]
+        m,s,fixed=self.datum();env=e.Environment(m.mechanical,());ends=[];event_histories=[]
         for tol,step in ((1e-7,.0002),(1e-8,.0001)):
-            end,row=stiff.advance(m,env,h.State(s),.002,fixed=fixed,clutch_capacity=0.,brake_capacity=None,
-                isolated=True,tolerance=tol,maximum_step=step,mechanical_jacobian='fixed-bank')
-            self.assertTrue(row['completed_interval']);self.assertLess(abs(row['energy_error_J']),1e-6)
-            self.assertLess(row['pneumatic_mass_error_kg'],1e-10);ends.append(end)
+            end=h.State(s);history=[];iterations=0
+            while end.drive.time<.002-1e-12:
+                end,row=stiff.advance(m,env,end,.002-end.drive.time,fixed=fixed,clutch_capacity=0.,brake_capacity=None,
+                    isolated=True,tolerance=tol,maximum_step=step,mechanical_jacobian='fixed-bank')
+                self.assertLess(abs(row['energy_error_J']),1e-6);self.assertLess(row['pneumatic_mass_error_kg'],1e-10)
+                if row['event']:
+                    self.assertTrue(row['event'].startswith(('brake_','clutch_')))
+                    history.append((row['event'],end.drive.time))
+                    end,join=events.transition(m,env,end,row['event'],caps=(0.,None),fixed=fixed,request=0.,isolated=True,bracket_s=1e-8 if tol==1e-7 else 5e-9)
+                iterations+=1;self.assertLess(iterations,10)
+            ends.append(end);event_histories.append(history)
+        self.assertEqual([r[0] for r in event_histories[0]],[r[0] for r in event_histories[1]])
+        self.assertTrue(event_histories[0])
+        self.assertLess(max(abs(a[1]-b[1]) for a,b in zip(*event_histories)),1e-7)
         np.testing.assert_allclose(ends[0].drive.bank_state,ends[1].drive.bank_state,rtol=0.,atol=1e-6)
         self.assertLess(ends[1].drive.bank_state[5],s.bank_state[5])
         command=dict(time=0.,request=0.,clutch_capacity=0.,brake_capacity=None,isolated=True,bank_controls=[asdict(c) for c in s.bank_controls],bank_regulator_fault=s.bank_regulator_fault)
         cp=restart.pack(m,env,ends[1],[command],dt=1e-6,energy_reference=d.accounted(m,s))
         recovered=restart.unpack(restart.canonical(cp))[2]
-        a=d.step(m,ends[1].drive,1e-6,brake_capacity=None,fixed=fixed)
-        b=d.step(m,recovered.drive,1e-6,brake_capacity=None,fixed=fixed)
+        a=d.step(m,ends[1].drive,1e-6,clutch_capacity=0.,brake_capacity=None,fixed=fixed)
+        b=d.step(m,recovered.drive,1e-6,clutch_capacity=0.,brake_capacity=None,fixed=fixed)
         self.assertEqual(a,b)
 
 

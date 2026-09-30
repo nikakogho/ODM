@@ -73,3 +73,32 @@ one-way law. First finish/document the frozen whole-cycle experiment, then
 join a parameterized topology option and test reverse-gradient disturbances
 and the common sequence. Finite caliper-body heat storage, realistic valve
 ratings, moving gas and full assembly qualification remain open.
+
+## Parameterized common-runtime join
+
+`n10_pneumatic.Parameters.bidirectional_supply` now selects the topology
+explicitly; default false preserves the historical forward law. The true
+case uses the actual upstream temperature for signed supply enthalpy and
+resolves near-equal reverse pressure in its numerical Jacobian steps. It is
+owned by the model/restart, not a hidden global monkeypatch in the mission.
+Missing or non-boolean topology input cannot be silently restored as a new
+qualified checkpoint. Historical physical-source manifests remain unchanged
+and are not waived to load old traces under the new law.
+
+Thirty-two selected new/legacy checks pass in 62.218 s at unchanged sources
+(`work/n10-bidirectional-common-tests-v4`). This includes the separate delta
+oracle, exact common-bank RHS/energy identity, actual 2 ms reverse-flow
+transients at two tolerances/maximum steps, their real brake event and event-
+clock agreement, and exact restart/next-step reproduction. The first test
+attempts incorrectly passed the full bank vector to the air-only adapter,
+expected excessive step shrinking at a large pressure gap, and assumed a
+mode-free transient. Those failed fixtures/assertions and fixes are retained;
+the actual hybrid event is now followed, not suppressed or clipped away.
+
+The fresh common mission uses `--bidirectional-supply --budget-s 5400`, with
+the same 3 s charge, 10 s release wait, restricted inlet, 10 ms intervals,
+fixed-bank Jacobian, +0.4 m paid-line travel and all earlier service gates.
+Positive travel here is **line payout/lowering**, not an ascent. The new
+sampled release-persistence check covers pressure, clearance, open mode and
+zero capacity over motion/settling. This implementation/test checkpoint is
+not a completed new mission or manufactured valve qualification.

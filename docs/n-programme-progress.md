@@ -24,6 +24,15 @@ alternative passes the paired component arming screen and separate reverse-
 transfer conservation/entropy tests, but is not yet in the common mission.
 Real small check valves cannot be credited as lossless, leak-free substitutes.
 
+The first longer common run reaches 11.946420 s and its 1800 s runtime
+ceiling before the 13 s motion authorization; no full-cycle pass. Its small
+pre-motion creep is 0.10746 mm, maximum sampled energy residual 7.22e-9 J,
+and sampled vessel temperatures remain inside their declared range. The
+fresh bidirectional common join now has 32 passing selected checks, including
+a real reverse-flow/brake-event transient and restart. The next +0.4 m
+line-payout mission uses an explicitly duration-scaled 5400 s budget and
+sampled release-pressure persistence; no accuracy gate is relaxed.
+
 N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
 described below, including reduced rather than final distributed missions.
 Historical package masses and passes below belong to their named snapshots.
