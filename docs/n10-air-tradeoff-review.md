@@ -51,3 +51,8 @@ that a different or custom design is impossible. Keep this as a conditional
 simulation comparator, preserve the unbought-part design freedom, and include
 the cost/mass issue in N15 rather than quietly calling the parts selected.
 No contact, order or payment has been made.
+
+A bounded [electromagnetic-brake comparison](n10-electromagnetic-brake-comparator.md)
+checks removal of the air system against actual output-brake mass and inertia.
+The three examined N-family sizes increase total equipment mass; they are not
+adopted. This does not establish that the existing pneumatic route is optimal.
