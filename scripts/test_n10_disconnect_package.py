@@ -41,5 +41,16 @@ class Tests(unittest.TestCase):
         bad=copy.deepcopy(parent);next(r for r in bad['components'] if r['name']=='left_motor')['center_m'][0]+=.01
         with self.assertRaises(ValueError):c.build(bad,part)
 
+    def test_belt_clear_relocation_is_not_a_free_or_complete_mount(self):
+        parent,part=self.fixture();_,old=c.build(parent,part);doc,new=c.build(parent,part,past_belt=True)
+        self.assertEqual(len(old['changed_part_oriented_box_overlaps']),2)
+        self.assertEqual(new['changed_part_proxy_overlaps'],[])
+        self.assertEqual(new['changed_part_oriented_box_overlaps'],[])
+        for row in new['changes']:
+            self.assertAlmostEqual(row['upstream_shift_m'],.113)
+            self.assertAlmostEqual(row['unresolved_additional_bridge_span_m'],.044)
+        self.assertEqual(new['total_installed_kg'],old['total_installed_kg'])
+        self.assertFalse(new['complete_BOM'])
+
 
 if __name__=='__main__':unittest.main()

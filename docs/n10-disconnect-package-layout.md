@@ -31,3 +31,19 @@ unchanged upstream relative spacing and invalid/duplicate-input rejection.
 The 40 kg equipment target is provisional, not a user-fixed requirement,
 but this candidate misses it by a large margin. It is not currently defensible
 to describe the catalogue-based package as cheap, compact or wearable-ready.
+
+## Belt-clear v2 proposal
+
+The oriented-box check confirms both v1 conflicts. Moving the clutch beyond
+the unchanged belt-guard envelope removes those pairs at the price of a
+113 mm total upstream relocation and a new 44 mm bridge span per side.
+No new dry-component AABB or oriented-box pair is introduced in this sampled
+static pose. The bridge's shaft, bearings, retention and connection mass are
+unresolved, not assumed zero in a complete BOM; the 66.743 kg figure remains
+an incomplete inventory. The runtime remains unchanged by this proposal.
+
+Reproduce with `--past-belt`; artifacts are `work/n10-disconnect-package-v2`.
+Eight selected geometry/inventory checks pass in 2.029 s, with unchanged
+sources (`work/n10-disconnect-package-tests-v2`). Both rejected v1 and conditional
+v2 are retained. The dimensioned projection uses the actual candidate boxes;
+it is not an illustrative compact wearable or a fitted-person clearance pass.
