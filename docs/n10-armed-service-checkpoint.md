@@ -91,3 +91,10 @@ from 16.14 to 16.84 s. Maximum interval energy discrepancy is 5.82e-10 J;
 elapsed time is 167.865 s and physical sources are unchanged. The replay now
 also retains its complete final state and expected-state hash for diagnosis.
 This closes this isolated-tail check, not all-phase restart or time refinement.
+
+The independent fresh-process **motion/settling replay also passes**:
+`work/n10-armed-bidirectional-motion-replay-v1`, 516.171 s. It reproduces the
+actual 13.0-to-15.4 s segment with exactly matching final physical state and
+sampled integral-controller memory. Maximum global energy residual is
+5.82e-9 J and physical sources remain unchanged. These two phase replays do
+not substitute for the still-running fresh full-cycle tolerance comparison.

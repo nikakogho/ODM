@@ -20,6 +20,16 @@ developed and tested in an isolated checkout while the main physical campaign
 remains frozen. It is not yet promoted or credited as an endurance result;
 see [the thermal join](n10-finite-caliper-body-join.md).
 
+Both the full isolated hold and motion/settling saved-state replays now match
+exactly, including controller memory for the latter. The first hold replay's
+floating-point interval-clock mismatch remains failed; restoring the original
+absolute sample clock resolves it with an actual complete replay, not a looser
+equality criterion. The finite-body integration is checkpointed separately at
+`8877c1c1` in the isolated `n10-finite-caliper-bodies` checkout; 36 runtime checks
+and 25 service/input checks pass on their named snapshots. Its first complete
+service cycle is now running. Neither its completion nor main-branch promotion
+is yet credited.
+
 Latest N10 arming evidence: restricted air at the existing service timing
 fails the actual two-caliper release guard at 1.2 s (254.015 kPa gauge versus
 586.054 kPa required; 105.586 Nm capacity still applied). The energy/current
