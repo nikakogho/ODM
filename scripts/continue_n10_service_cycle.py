@@ -11,6 +11,7 @@ from pathlib import Path
 import time
 import numpy as np
 from scripts import run_n10_sink_service as source,n10_transfer_timing as transfer_timing,run_n10_conditioned_service as conditioned
+from scripts import n10_absolute_schedule as absolute,n10_completed_parent_provenance as provenance
 
 core=source.core
 
@@ -23,30 +24,28 @@ def progress(before,after,row,join,zero_count):
 
 
 def sources():
-    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__)}}
+    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__)}}
 
 
 def load(checkpoint):
     raw=checkpoint.read_bytes();cp=json.loads(raw)
-    for name,digest in cp['source_manifest'].items():
-        path=Path(name);path=path if path.is_absolute() else core.restart.ROOT/path
-        if not path.resolve().is_relative_to(core.restart.ROOT) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-            raise ValueError('Current source-bound physical checkpoint required')
+    historical=provenance.verify(cp['source_manifest'])
     if 'conditioned_variant' in cp:raise ValueError('Conditioned controller continuation requires explicit variant support')
     parent=json.loads((checkpoint.parent/'summary.json').read_bytes())
+    if parent['source_manifest']!=cp['source_manifest']:raise ValueError('Matching parent/checkpoint source history required')
     if parent['passed'] is not True or not all(parent['checks'].values()) or parent['failure'] is not None or parent['terminal'] is not None:
         raise ValueError('Completed passing parent mission required')
     m,env,state,_,_,energy=core.restart.unpack(core.restart.canonical(cp['runtime']))
     if core.restart.canonical(asdict(state))!=core.restart.canonical(parent['final']):
         raise ValueError('Checkpoint must be the actual parent final state')
-    old=source.timing.Schedule(**cp['profile'])
+    old=absolute.Schedule(**cp['profile'])
     if not cp['isolated'] or not state.drive.isolated or abs(state.drive.time-cp.get('completion_time_s',old.end))>1e-10:
         raise ValueError('Completed isolated service endpoint required')
     if state.drive.bms_open or not state.drive.inverter_state.powered or not state.drive.pneumatic_control.powered:
         raise ValueError('No automatic recovery of power/BMS faults')
     if abs(energy+cp['initial_thermal_offset_J']-cp['physical_energy_reference_J'])>1e-8:
         raise ValueError('Unbroken physical energy reference required')
-    return m,env,state,cp,hashlib.sha256(raw).hexdigest()
+    return m,env,state,{**cp,'accepted_historical_controller_sources':historical},hashlib.sha256(raw).hexdigest()
 
 
 def reengage(m,env,state,fixed):
@@ -70,6 +69,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         m,env,prior,cp,input_hash=load(checkpoint);fixed=tuple(cp['fixed'])
         state,engagement=reengage(m,env,prior,fixed)
         loss_fraction=cp.get('controller_loss_fraction',.06)
+        initial_variant=cp.get('initial_variant')
     else:
         if initial_variant is None:
             m,env,state,fixed,wear=source.fixture('healthy');initial_check=None;loss_fraction=.06
@@ -80,7 +80,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         prior=state;offset=source.thermal_offset(m,state)
         cp=dict(condition='healthy',initial_thermal_offset_J=offset,physical_energy_reference_J=core.h.accounted(m,state)+env.potential(state.drive.q)+offset,cycle_index=-1)
         input_hash=None;engagement=dict(initialization=True,initial_check=initial_check)
-    profile=source.timing.Schedule(start_s=state.drive.time,motion_duration_s=1.5,settle_s=.9)
+    profile=absolute.Schedule(start_s=state.drive.time,motion_duration_s=1.5,settle_s=.9)
     transfer=transfer_timing.Transfer(profile)
     output.mkdir(parents=True);manifest=sources();initial=state
     energy=cp['physical_energy_reference_J'];offset=cp['initial_thermal_offset_J'];length=state.drive.q[6]
@@ -103,7 +103,8 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             motion_authorized=motion,unload_authorized=unload,isolated=isolated,isolation_length=isolation_length,
             source_manifest=manifest,tolerance=tolerance,initial_thermal_offset_J=offset,physical_energy_reference_J=energy,
             parent_checkpoint_sha256=input_hash,cycle_index=cp.get('cycle_index',0)+1,controller_loss_fraction=loss_fraction,
-            initial_variant=initial_variant,transfer=asdict(transfer),completion_time_s=transfer.completion)
+            initial_variant=initial_variant,transfer=asdict(transfer),completion_time_s=transfer.completion,
+            accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]))
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
     boundaries=(profile.release,profile.motion_start,profile.motion_end,profile.motor_stop,profile.unload_start,profile.isolation_request)
@@ -163,6 +164,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=None if checkpoint is None else str(checkpoint),parent_checkpoint_sha256=input_hash,
         transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
         initial_thermal_offset_J=offset,physical_energy_reference_J=energy,cycle_index=cp.get('cycle_index',0)+1,hardware_safe=False,
+        accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]),
         scope='Guarded supported service cycle with actual transfer clocks. Existing checkpoint retains clock/stores; explicit fresh variant is a separate experiment. Ideal clutch, exact-state control; not endurance or hardware qualification.')
     (output/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False),encoding='utf-8');print({k:result[k] for k in ('passed','checks','failure','terminal','start_s','end_s','elapsed_s')},flush=True);return result
 

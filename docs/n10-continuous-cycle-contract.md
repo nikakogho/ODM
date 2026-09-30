@@ -164,3 +164,14 @@ backlash/rotor oscillation, not simple monotone coasting. Sampling may miss
 brief zero crossings; that is not a justification for assuming a finite-time
 real clutch could engage there. The next meaningful issue is synchronization
 and finite actuator behavior, not resetting speed or repeatedly adding waits.
+
+The absolute-epoch schedule and narrow historical-controller handoff are now
+installed in the service driver and comparison/restart readers. Nineteen
+integration/legacy checks pass, sources unchanged, 133.628 s; eight additional
+handoff/translation checks pass in 1.044 s, including the actual source-bound
+worn-pad endpoint and unchanged physical state at its off-grid timestamp.
+The inner physical restart still requires exact current sources. The optional
+initial variant label now survives continuation along with its physical model
+and controller loss fraction. These changes do not solve the failed rotor
+readiness guard; no third movement is claimed. Fresh zero/double loss-estimate
+cases are running on this new generator.

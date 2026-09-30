@@ -5,6 +5,17 @@ from scripts import n10_completed_parent_provenance as a
 
 
 class Tests(unittest.TestCase):
+    def test_actual_completed_worn_parent_keeps_state_and_non_grid_time(self):
+        from scripts import continue_n10_service_cycle as cycle
+        import json
+        path=Path('work/n10-worn-adaptive-v1/final.json');raw=path.read_bytes();saved=json.loads(raw)
+        m,e,s,cp,digest=cycle.load(path)
+        self.assertEqual(digest,a.hashlib.sha256(raw).hexdigest())
+        self.assertEqual(cycle.core.restart.canonical(cycle.asdict(s)),cycle.core.restart.canonical(saved['runtime']['payload']['state']))
+        self.assertEqual(len(cp['accepted_historical_controller_sources']),1)
+        profile=cycle.absolute.Schedule(start_s=s.drive.time,motion_duration_s=1.5,settle_s=.9)
+        self.assertEqual(profile.start_s,s.drive.time);self.assertAlmostEqual(profile.end,s.drive.time+4.)
+
     def test_only_exact_archived_completed_generator_is_accepted(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);p=root/'scripts/continue_n10_service_cycle.py';p.parent.mkdir();p.write_text('new controller')

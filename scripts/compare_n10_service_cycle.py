@@ -5,13 +5,14 @@ import json
 from pathlib import Path
 import numpy as np
 from scripts import compare_n10_sink_service as common,n10_transfer_timing as timing
+from scripts.n10_absolute_schedule import Schedule
 
 
 def compare(a,b):
     for d in (a,b):
         if d['passed'] is not True or not all(d['checks'].values()) or d['failure'] is not None or d['terminal'] is not None:
             raise ValueError('Complete passing physical cycles required')
-        p=timing.Schedule(**d['profile']);raw=d['transfer'];t=timing.Transfer(p,raw['unload_at_s'],raw['isolated_at_s'],raw['allowance_s'])
+        p=Schedule(**d['profile']);raw=d['transfer'];t=timing.Transfer(p,raw['unload_at_s'],raw['isolated_at_s'],raw['allowance_s'])
         if raw['profile']!=d['profile'] or t.isolated_at_s is None or abs(d['start_s']-p.start_s)>1e-12 or abs(d['end_s']-t.completion)>1e-10:
             raise ValueError('Actual authorized phase/completion clocks required')
         if p.motion_duration_s!=1.5 or p.settle_s!=.9 or t.allowance_s!=1. or d['travel_m'] not in (-.4,.4):
