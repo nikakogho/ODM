@@ -64,3 +64,37 @@ nominal cycle as successful because its numerical comparison agrees.
 
 These are implementation checks, not yet complete adaptive-wear or repeated-duty
 results. Earlier failed test receipts remain; N10 and N09 remain open.
+
+## First physical results
+
+The worn-pad adaptive normal run passes through 4.145397969 s (538.619 s wall).
+A fresh process replays its actual isolated 3.445397969-to-4.145397969 s tail:
+70 intervals, exact all-state endpoint match, maximum interval energy error
+1.164e-10 J, 157.774 s wall. The restart tool's five focused checks also pass
+(`work/n10-cycle-restart-tests-v1`, 0.879 s). This checks the actual delayed
+completion, not the old 4.0 s scheduled endpoint. Full refinement is pending.
+
+The healthy descent's actual endpoint continues into retrieval through 8.0 s
+with every single-run gate passing (`work/n10-continuous-retrieve-v1`,
+622.838 s). Retrieval changes paid length by -0.398711127 m, leaving a net
++1.422268 mm against the original start. Its refinement remains pending.
+The two-cycle store audit passes: no heat, current, gas or clock reset; total
+chemical consumption is 1,627.400 J, net air export 0.781937 g, and model motor
+temperature reaches 300.1095 K. Gas conservation discrepancy is below 3.5e-18 kg
+and thermal partition discrepancy below 1e-9 J. These two cycles are not an
+endurance rating or a calibrated temperature prediction.
+
+The first audit-tool test run exposed two serialization assumptions: chemical
+capacitance is a derived property, not a stored JSON field, and the older sink
+receipt names its common energy origin `initial_accounted_energy_J`. The audit
+now derives capacitance from the stored Ah/voltage interval and explicitly
+supports those two known energy-origin field names. Four source-frozen checks
+pass (`work/n10-cycle-chain-tests-v2`, 0.624 s); failed V1 remains retained.
+
+An additional continuation restriction is identified, not silently bypassed:
+the old schedule accepts only 10 ms-grid start epochs. The adaptive worn cycle
+ends off that grid. Before continuing such a cycle, accept an arbitrary finite
+absolute epoch while retaining grid-aligned *relative durations*, test time
+translation, and preserve source provenance. Never round the physical clock.
+This does not affect the completed healthy 4-to-8 s run, but prevents claiming
+general adaptive repeated duty yet.
