@@ -337,3 +337,19 @@ works in this reduced mission, while consuming additional battery energy with
 the inherited 59 V / 58 V hysteresis band. The approximately 270 J dump result
 must not be inferred from a healthy 50 V case that never switches the dump.
 Its tighter run is ongoing; no paired full-battery claim is made yet.
+
+### Full-battery pair and adaptive worn transfer
+
+The tighter full-battery run now completes in 1,122.087 s and its paired
+comparison passes all declared outputs/events (401 common samples). Maximum
+bus disagreement is 5.314e-6 V, current 9.953e-7 A, and switching-time
+disagreement 2.046e-8 s. This seals that reduced full-battery/working-dump pair,
+not the open/hot-dump cases or a real resistor/charger architecture.
+
+The actual adaptive worn-pad mission also completes, in 538.619 s wall time:
+holding authorization at 3.145397969 s, then the full unloading ramp and a
+0.7 s isolated hold through 4.145397969 s. Paid-length change is 0.400371263 m.
+All single-run checks pass with unchanged sources. The paired refinement and
+fresh-process adaptive-tail restart remain separate, ongoing qualifications.
+The earlier one-shot transfer failure remains unchanged. See
+[continuous-cycle contract](n10-continuous-cycle-contract.md).
