@@ -58,3 +58,21 @@ brake is not yet a demonstrated short synchronization sequence. No actuation
 mode is inserted into the common runtime from this failed candidate. Four
 reference tests pass; the complete comparison/search takes 27.538 s. See
 `work/n10-rotor-passive-reference-v1`.
+
+A final motor-only reference tests collocated motor-position/speed feedback,
+not the failed backlash-separated output feedback. Declare output-equivalent
+position gains 100 and 1000 Nm/rad, damping twice sqrt(K times reflected motor
+plus output inertia), the same +/-1 A bound, two-second duration and final
+100 ms readiness gates. Run both reference tolerances; 120 s total budget.
+The motor angle reference is its actual initial angle. No state is reset, and
+terminal electrical work remains in the independent ledger. Passing would
+justify a common-runtime synchronization join, not a finite tooth-clutch claim.
+
+The 100 Nm/rad collocated pair also fails readiness: output gear motion remains
+about 0.00380 rad/s in the final window, with zero mesh torque then. Its energy
+errors are below 4e-15 J and both tolerances agree. The 1000 Nm/rad case reaches
+the 120 s total reference budget before a completed receipt, so it has no
+performance verdict (`work/n10-collocated-sync-v1`). Stop blind motor-gain
+searches: the evidence consistently identifies motion in the uncontacted
+backlash gap. A finite synchronizing/friction interface or explicitly designed
+flank capture is a hardware/control architecture question, not a speed reset.

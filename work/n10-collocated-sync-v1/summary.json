@@ -1,0 +1,90 @@
+{
+  "passed": false,
+  "cases": [
+    {
+      "kp_Nm_rad": 100.0,
+      "kd_Nm_s_rad": 7.315736463268753,
+      "passed": false,
+      "runs": [
+        {
+          "tolerance": 1e-08,
+          "ready_last_100ms": false,
+          "peak_gear_speed_last_100ms": 0.0038008987244005214,
+          "peak_current_A": 0.005829638949666371,
+          "peak_mesh_last_100ms_Nm": 0.0,
+          "final": [
+            0.7019775479814222,
+            0.028209008714933242,
+            -0.0001298025476917218,
+            -0.0037965819744677893,
+            7.470696646720535e-06,
+            5.107388615456748e-07,
+            -2.791028847190998e-07
+          ],
+          "maximum_energy_error_J": 3.892501051470682e-15,
+          "evaluations": 42484,
+          "maximum_terminal_voltage_V": 0.0012769968638229653,
+          "passed": true
+        },
+        {
+          "tolerance": 1e-09,
+          "ready_last_100ms": false,
+          "peak_gear_speed_last_100ms": 0.0038008985137395696,
+          "peak_current_A": 0.005829638947286003,
+          "peak_mesh_last_100ms_Nm": 0.0,
+          "final": [
+            0.7019775479832543,
+            0.028209008824076,
+            -0.0001298025845292249,
+            -0.0037965817640462627,
+            7.47069873093507e-06,
+            5.107388666080055e-07,
+            -2.7910288357422426e-07
+          ],
+          "maximum_energy_error_J": 7.747383675687906e-16,
+          "evaluations": 59797,
+          "maximum_terminal_voltage_V": 0.0012769968599582245,
+          "passed": true
+        }
+      ],
+      "pair_errors": [
+        2.267086518514816e-10,
+        1.091427573318704e-10,
+        1.0833704641895203e-07,
+        6.294136642047074e-08,
+        1.2696814910757338e-08,
+        2.6197813733596883e-14,
+        1.6878362212914295e-14
+      ]
+    },
+    {
+      "kp_Nm_rad": 1000.0,
+      "kd_Nm_s_rad": 23.13438998547401,
+      "passed": false,
+      "runs": []
+    }
+  ],
+  "failure": "RuntimeError('Rotor reference total review budget')",
+  "elapsed_s": 120.00048499996774,
+  "accepted_historical_controller_sources": [
+    {
+      "path": "scripts/continue_n10_service_cycle.py",
+      "parent_sha256": "67b8c6ecf6903feb738c3ced821474319173bf953ae0868368436a2db942902b",
+      "current_sha256": "2a479854b3b2061039567cd2c08f13988cd6e6c5b5288117948d918068ab92c0",
+      "archived_revision": "9704137",
+      "scope": "Historical completed controller only; physical restart sources remain exact"
+    }
+  ],
+  "sources_and_input": {
+    "work\\n10-continuous-retrieve-v1\\summary.json": "3ab86e16ca7743c253869f763f0ad5bd9703b51480d14aae8bb58c7394e83ef4",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\screen_n10_collocated_sync.py": "4613cc40c6b5bce9af203a049571461f7f6f5abf6db853ba18972ad9cd9279a1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_rotor_sync_reference.py": "66eaf19cf868eff8e81f6caf196126824b4df6cc6322b66af7607bf9eac42634",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_mesh.py": "b5ee51f5ed7799a4219073011fb1dd1047c03cda8098825cdbe1cd2990aa9412",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_drive_loss.py": "dde31d8dc5fc41dd46bea675ac3f50c8c1801beff1f3663718e5a6d4a2bd0507",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\simulation\\src\\odm_sim\\r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_completed_parent_provenance.py": "2c95e161dfc3df2e2fa24274681bedb490171c0348c01e958232bdff5261ad40"
+  },
+  "hardware_safe": false,
+  "scope": "Independent fixed-housing open-clutch rotor reference. No common-runtime powered synchronization, measured signals or finite clutch qualification."
+}

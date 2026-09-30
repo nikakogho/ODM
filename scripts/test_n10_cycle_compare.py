@@ -31,6 +31,17 @@ class Tests(unittest.TestCase):
     def test_failure_and_insufficient_hold_never_compared_as_success(self):
         x,y=self.pair();y['passed']=False
         with self.assertRaises(ValueError):a.compare(x,y)
+
+    def test_controller_policy_and_memory_checked(self):
+        x,y=self.pair();y['controller']='integral'
+        with self.assertRaises(ValueError):a.compare(x,y)
+        x,y=self.pair()
+        for d in (x,y):d.update(controller='integral',controller_parameters={'ki':4000.},controller_samples=[dict(time_s=t,integral_N=0.) for t in (0.,.01)])
+        self.assertTrue(a.compare(x,y)['passed'])
+        y['controller_samples'][-1]['integral_N']=.002
+        self.assertFalse(a.compare(x,y)['passed'])
+        y['controller_samples'][-1]['time_s']=.012
+        with self.assertRaises(ValueError):a.compare(x,y)
         x,y=self.pair();y['transfer']['isolated_at_s']=3.5
         with self.assertRaises(ValueError):a.compare(x,y)
 

@@ -91,10 +91,11 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
     frames=[];samples=[];intervals=[];joins=[];checkpoints=[];holding_checks=[];failure=None;terminal=None;last_progress=-1;zero_count=0
     grid=profile.start_s+np.arange(round((transfer.deadline-profile.start_s)/.01)+1)*.01
     parameters=pi.Parameters();memory=pi.Memory(profile.start_s);sample_index=0;controller_samples=[];unload_force=None
+    acceleration_mass=pi.supported_inertia(m,state.drive.q) if controller=='integral' else None
     def command(s):
         mass=m.mechanical.hook_mass+m.mechanical.density/2
         if controller=='integral':return pi.command(parameters,memory,profile,s,length=length,travel=travel,mass=mass,
-            motion_authorized=motion,unload_at=transfer.unload_at_s,unload_force=unload_force)
+            motion_authorized=motion,unload_at=transfer.unload_at_s,unload_force=unload_force,acceleration_mass=acceleration_mass)
         return transfer.command(s,length=length,travel=travel,mass=mass,motion_authorized=motion,loss_fraction=loss_fraction)
     def record(kind,sample=None):
         actual=state if sample is None else sample
@@ -113,6 +114,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
             controller_memory=asdict(memory) if controller=='integral' else None,controller_sample_index=sample_index,
             controller_unload_force_N=unload_force,
+            controller_acceleration_mass_kg=acceleration_mass,
             accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]))
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
@@ -191,6 +193,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
         controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
         controller_memory=asdict(memory) if controller=='integral' else None,controller_samples=controller_samples,controller_unload_force_N=unload_force,
+        controller_acceleration_mass_kg=acceleration_mass,
         initial_thermal_offset_J=offset,physical_energy_reference_J=energy,cycle_index=cp.get('cycle_index',0)+1,hardware_safe=False,
         accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]),
         scope='Guarded supported service cycle with actual transfer clocks. Existing checkpoint retains clock/stores; explicit fresh variant is a separate experiment. Ideal clutch, exact-state control; not endurance or hardware qualification.')

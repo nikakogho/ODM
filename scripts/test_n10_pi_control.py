@@ -1,4 +1,4 @@
-from dataclasses import asdict
+from dataclasses import asdict,replace
 from types import SimpleNamespace
 import unittest
 from scripts import n10_pi_control as c,n10_absolute_schedule as a
@@ -37,6 +37,21 @@ class Tests(unittest.TestCase):
     def test_force_linear_limit(self):
         p=c.Parameters();m=c.Memory(0.,integral_N=7.)
         self.assertAlmostEqual(c.force(p,m,mass=120.,position_error=.01,velocity_error=-.02,acceleration=.1),-1177.2+12.-40.+20.+7.)
+
+    def test_acceleration_inertia_does_not_add_weight(self):
+        p=c.Parameters();m=c.Memory(0.)
+        self.assertEqual(c.force(p,m,mass=120.,position_error=0.,velocity_error=0.,acceleration=0.,acceleration_mass=162.),-1177.2)
+        self.assertAlmostEqual(c.force(p,m,mass=120.,position_error=0.,velocity_error=0.,acceleration=.2,acceleration_mass=162.),-1177.2+32.4)
+
+    def test_actual_reflected_inertia_and_invalid_scope(self):
+        from scripts import run_n10_sink_service as source
+        import numpy as np
+        model,_,state,_,_=source.fixture('healthy');q=np.array(state.drive.q);mm=model.mechanical
+        base=c.supported_inertia(model,q);r=source.core.d.w.winding_radius(mm,q[6])
+        changed=SimpleNamespace(mechanical=replace(mm,motor_axial_inertia=2*mm.motor_axial_inertia),electrical=model.electrical)
+        self.assertAlmostEqual(c.supported_inertia(changed,q)-base,mm.motor_axial_inertia*(model.electrical.gear.ratio/r)**2,delta=1e-10)
+        self.assertGreater(base,120.)
+        with self.assertRaises(ValueError):c.supported_inertia(SimpleNamespace(mechanical=replace(mm,cells=2),electrical=model.electrical),q)
 
 
 if __name__=='__main__':unittest.main()

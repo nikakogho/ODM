@@ -38,6 +38,23 @@ RHS without advancing physical state, reports that preparation separately,
 and still includes it in the 1800 s total budget. The integration interval
 budget and every physical/numerical acceptance gate stay unchanged.
 
+The prepared V2 run reaches motor-stop but fails tracking: it has paid about
+7.7 mm too far, with the actual stop/transfer inhibition preserved. Energy,
+current, preload and release checks pass (`work/n10-pi-descent-v2`, 374.462 s).
+The original collapsed screen omitted drivetrain inertia. The actual one-cell
+mass matrix, projected along rigid-taut paid/payload motion and the geared
+motor/output motion, gives **162.051564 kg effective inertia**, including
+38.535645 kg reflected motor inertia. This is not extra gravitational load:
+the fixed housing's weight stays on its external support.
+
+The next policy uses that initial-configuration inertia for acceleration
+feedforward, while retaining the actual flexible/backlash/current plant and
+the same 120 kg gravitational feedforward. It is an explicit rigid-taut
+controller estimate, not a replacement plant or an exact inverse loss law.
+`work/n10-integral-inertia-screen-v1` passes six direction/loss cases with this
+estimate. The old full-plant failure remains; full-plant qualification and
+its restarted controller history are still required.
+
 Feedback still observes exact state; sampled integral memory alone does not
 complete N12 sensors/control qualification. The clutch is still ideal, and
 re-engagement/synchronization remains a separate unresolved issue.

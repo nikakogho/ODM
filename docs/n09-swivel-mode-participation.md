@@ -75,3 +75,20 @@ every incomplete case. Budget: 300 s including preparation. The question is
 whether implicit nonlinear stage treatment resolves the initial sliding layer
 without accepting an explicit heat overshoot. No event or spatial qualification
 is granted by this test, and no default runtime is changed.
+
+The first implicit diagnostic fails Newton's line search on the initial step
+at all sizes (`work/n09-swivel-implicit-v1`, 164.191 s). No physical interval
+is accepted. Four analytical stiff/nonlinear/heat checks pass, which does not
+resolve that loaded failure. One specific correction follows: initialize the
+implicit stage solve with the rest-linear implicit solution rather than the
+unrelaxed impulse at both stages. This is a Newton predictor only; the exact
+nonlinear residual, heat equation and acceptance gates remain unchanged.
+
+With that predictor, both 1 and 0.5 ms cases complete 20 ms, but fail the
+1 microjoule diagnostic energy gate (3.369/2.337 microjoules). Their maximum
+rate discrepancy is 0.01362, above 0.001; coordinate discrepancy is 5.266e-6.
+The 0.25 ms case reaches 11.75 ms before the overall 300 s budget. V2 is
+therefore **failed**, not adopted. It does demonstrate a completed nonlinear
+trace with much smaller energy error than the explicit-remainder candidate.
+The next decision needs error localization and runtime accounting before
+another method/step change; no blind extension or tolerance sweep is justified.

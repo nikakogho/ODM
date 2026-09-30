@@ -29,6 +29,7 @@ def compare(a,b):
     if (a['tolerance'],b['tolerance'])!=(1e-7,1e-8):raise ValueError('Declared normal/refined tolerance pair required')
     if a.get('controller','loss-inverse')!=b.get('controller','loss-inverse') or a.get('controller_parameters')!=b.get('controller_parameters'):
         raise ValueError('Identical controller policy and parameters required')
+    if a.get('controller_acceleration_mass_kg')!=b.get('controller_acceleration_mass_kg'):raise ValueError('Identical inertial feedforward required')
     n=min(len(a['samples']),len(b['samples']));errors={};end_errors={}
     for key in common.LIMITS:
         x,y=common.values(a['samples'][:n],key),common.values(b['samples'][:n],key)
