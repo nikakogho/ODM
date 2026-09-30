@@ -83,6 +83,27 @@ launcher or lighter custom disconnect is promoted to available hardware.
 
 ## Next use
 
+The evening whole-package admission screen is now executable in
+`work/n10_whole_package_decision.py`, with 144 person/angle/sharing/acceleration
+coordinates and source-bound output `work/n10-whole-package-decision-v1`.
+Fifteen selected decision, sampling and release-window tests pass in 2.439 s.
+The same incomplete 66.743 kg inventory clears the ideal vertical 120 kg +
+0.5 m/s2 coordinate at 87.602 Nm; its ideal 120 Nm angle ceiling there is
+43.112 degrees **before** losses and rotating acceleration. Neither the
+40 kg target nor cheapness/complete-fit claims pass. The equipment envelope
+is 0.700 x 1.235 x 0.836 m. One-line 60-degree gearbox and 45-degree accelerating
+command conflicts remain. The reference is retained for diagnosis, not selected
+for manufacture. Existing heavier electric-brake comparators remain rejected.
+
+The current-input mission adapter uses an explicitly labelled sealed-inventory,
+equivalent-one-cell reduction in N04; it retains the original package and every
+mass, including initial gas, rather than substituting a larger person. It cannot
+enable flowing air or separately moving guide owners under this reduction. Its
+first test receipt retains a real rotor-ownership rejection: the new clutch
+input rotor was initially added to mechanics but not the electrical gear model.
+Both owners must agree before any mission is run. This reduced mission does not
+replace the still-open physical air/clutch/guide joins.
+
 1. Retain the active supported finite-battery/brake campaign unchanged.
 2. **Completed separately from frozen runtime dependencies:** correct the N02
    phase formula and terminology, with regression of this false-negative

@@ -11,7 +11,8 @@ from scripts import continue_n10_service_cycle as cycle,artifact_json
 from work import n10_fixed_bank_benchmark as benchmark
 
 
-def probe(m,env,initial,cp,batch):
+def probe(m,env,initial,cp,batch,tolerance=1e-7):
+    if tolerance not in (1e-7,1e-8,1e-9):raise ValueError('Declared paired diagnostic tolerance required')
     began=time.perf_counter();profile=cycle.absolute.Schedule(**cp['profile']);p=cycle.pi.Parameters(**cp['controller_parameters']);memory=cycle.pi.Memory(**cp['controller_memory']);index=cp['controller_sample_index']
     state=replace(initial,drive=cycle.actuation.release(m,initial.drive,True));start=state.drive.time;end=start+.05;fixed=tuple(cp['fixed'])
     observations=[];ticks=[];intervals=[];samples=[];energy=cycle.core.h.accounted(m,state)+env.potential(state.drive.q)
@@ -27,25 +28,26 @@ def probe(m,env,initial,cp,batch):
         now=state.drive.time;stop=min(now+batch,end)
         times=grid[(grid>now+1e-12)&(grid<=stop+1e-12)]
         state,row=cycle.core.stiff.advance(m,env,state,stop-now,fixed=fixed,command=command,clutch_capacity=120.,brake_capacity=None,
-            isolated=False,tolerance=1e-7,maximum_step=.001,mechanical_jacobian='fixed-bank',sample_times=np.clip(times-now,0.,stop-now),on_sample=record)
+            isolated=False,tolerance=tolerance,maximum_step=.001,mechanical_jacobian='fixed-bank',sample_times=np.clip(times-now,0.,stop-now),on_sample=record)
         intervals.append(row)
         if row['event'] is not None or not row['completed_interval']:raise RuntimeError('Unexpected event: retain failure; no unowned transition')
     memory,index,new=cycle.inactive_sampling.ticks(p,memory,index,profile,state.drive.time,state.drive.q[6],observations,length=cp['length'],travel=cp['travel_m'],motion=False)
     ticks.extend(asdict(r) for r in new)
-    return dict(batch_s=batch,initial=asdict(initial),end=asdict(state),samples=samples,observations=observations,controller_samples=ticks,memory=asdict(memory),index=index,
+    return dict(batch_s=batch,tolerance=tolerance,initial=asdict(initial),end=asdict(state),samples=samples,observations=observations,controller_samples=ticks,memory=asdict(memory),index=index,
         intervals=intervals,elapsed_s=time.perf_counter()-began,energy_error_J=cycle.core.h.accounted(m,state)+env.potential(state.drive.q)-energy)
 
 
-def run(output,input_path):
+def run(output,input_path,tolerance=1e-7):
+    if tolerance not in (1e-7,1e-8,1e-9):raise ValueError('Declared paired diagnostic tolerance required')
     if output.exists():raise ValueError('Fresh output required')
     output.mkdir(parents=True);began=time.perf_counter()
     def manifest():return {**cycle.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,benchmark.__file__)}}
     sources=manifest();protocol=dict(scope=__doc__,sources=sources,input_sha256=hashlib.sha256(input_path.read_bytes()).hexdigest(),input=str(input_path),
-        batches_s=[.01,.05],duration_s=.05,tolerance=1e-7,maximum_step_s=.001,case_budget_s=180.,gates=dict(q=1e-8,v=1e-7,circuit=1e-5,bank_state=1e-5,thermal_energy=1e-5,thermal_export=1e-5,memory_error_m=1e-8,energy_J=1e-6))
+        batches_s=[.01,.05],duration_s=.05,tolerance=tolerance,maximum_step_s=.001,case_budget_s=180.,gates=dict(q=1e-8,v=1e-7,circuit=1e-5,bank_state=1e-5,thermal_energy=1e-5,thermal_export=1e-5,memory_error_m=1e-8,energy_J=1e-6))
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8')
     m,env,state,cp=benchmark.imported(input_path);rows=[]
     for batch in protocol['batches_s']:
-        try:row=probe(m,env,state,cp,batch)
+        try:row=probe(m,env,state,cp,batch,tolerance)
         except Exception as exc:row=dict(error=repr(exc),batch_s=batch)
         rows.append(row);(output/f'{batch:g}.json').write_text(artifact_json.dumps(row),encoding='utf-8')
         print(dict(batch_s=batch,elapsed_s=row.get('elapsed_s'),error=row.get('error')),flush=True)
@@ -67,4 +69,4 @@ def run(output,input_path):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('input',type=Path);a=p.parse_args();run(a.output,a.input)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('input',type=Path);p.add_argument('--tolerance',type=float,choices=(1e-7,1e-8,1e-9),default=1e-7);a=p.parse_args();run(a.output,a.input,a.tolerance)

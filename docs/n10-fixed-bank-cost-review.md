@@ -129,3 +129,11 @@ If the 1800 s run expires before its 13 s arming phase ends, retain the failed
 prefix and review a duration-scaled campaign budget explicitly. That is a
 runtime-accounting decision, not permission to relax physical or numerical
 acceptance or resume a failed prefix as a completed parent mission.
+
+The later current-candidate 1e-8 diagnostic
+(`work/n10-inactive-batch-tight-current-v1`) passes the same five-observation
+state/memory/energy gates: maximum velocity difference 7.998e-9 m/s. This does
+not erase the old 1e-7 failure or qualify mode transitions. Its 143.106/14.649 s
+timings are cold-first versus warm-second and are **not** a paired performance
+gain. Keep batching parked; production still uses 10 ms intervals. No further
+batching campaign is on the four-step critical path.
