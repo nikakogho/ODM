@@ -31,6 +31,12 @@ body/equipment intersections and reduce the approximate two-line weight moment,
 but increase equipment mass to 53.15 kg before unfinished mounting inventory.
 An eight-branch ideal-node load balance passes, but the subsequent geometric
 screen rejects both upper-front strap routes for drivetrain intersections.
+Revised lateral spacing clears that nominal route. An explicit member-level
+frame screen adds 3.25–4.15 kg before joints/fittings and predicts 2.00–0.975 mm
+nominal deflection with ideal rigid joints and clamped crossbar interfaces.
+This is not a complete inventory or a free-body qualification; see
+[member screen](n11-mount-frame-screen.md). The saved figure shows projections
+of those actual geometry inputs, not a motion replay.
 Single-line upright balance remains unresolved. See
 [mounting audit](n11-mount-load-path-audit.md) and
 [layout candidates](n11-layout-candidates.md).

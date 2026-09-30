@@ -378,3 +378,13 @@ a bounded spacing comparison produces three conditional nominal-clearance
 candidates. No frame-member inventory, full harness/contact join or free-body
 qualification is claimed. Continue from these concrete geometry/physics
 findings rather than re-running the rejected two-strap free-release fixture.
+
+The explicit N11 member subassembly now reuses the existing 3D beam solver.
+Twenty/twenty-five mm tube candidates add 3.245/4.146 kg before joints and
+fittings; ideal-clamp nominal deflections are 2.000/0.975 mm. Five focused
+tests pass. Neither is a complete installed frame or free-suspension result.
+The source-bound orthographic figure has been rendered and visually checked.
+Meanwhile the slack profile identifies short-cell velocity/Newton failures,
+not dominant heat errors. The unchanged zero-bending model still needs a
+completed routed slack/re-tension case; local bending sensitivity is separately
+labelled unmeasured and has not been used to hide that numerical failure.
