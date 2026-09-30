@@ -1,0 +1,1431 @@
+{
+  "scope": "Catalogue-front-envelope correction and bounded housing placement screen.\n\nNot CAD: the axial 110 mm envelope includes an explicit unverified allowance.\nDisc-slot shape, mounts, hoses and piston geometry remain unresolved. An AABB\noverlap is a review flag; no overlap is not a manufactured clearance claim.\n",
+  "sources": {
+    "work\\n09-swivel-next-mesh-v3\\100.json": "8c4fe9c6e24894057a398ac07232fa0fb854e1a326efa24dcdc0d2c8ff529469",
+    "work\\r31-light-caliper-source-v1\\pfs47-drawing.pdf": "aab979f2cbe19bd3506f880f8900d7efe208914e53855ca17ed0a679e1b230ba",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_caliper_geometry_screen.py": "992ff922ea0e76bf54d24dc9438aaeee5774ef5f4089e7dae149b1b6efc4165b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n03_package.py": "f1a9c8fb80f471cde80de2ad72be5f39ced7b62c83ebd02d9ee48eea476679c0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\mass_properties.py": "684f6cb8ee54f753eec8fe540d39712d56dfd40179a61298fc8730bbde951901"
+  },
+  "front_width_m": 0.12852399999999997,
+  "front_height_m": 0.1359408,
+  "axial_envelope_assumed_m": 0.11,
+  "braking_radius_m": 0.07950199999999999,
+  "old_calipers": [
+    {
+      "name": "left_caliper_-0.145",
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "radial_distance_m": 0.145,
+      "required_braking_radius_m": 0.07950199999999999
+    },
+    {
+      "name": "left_caliper_0.145",
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "radial_distance_m": 0.145,
+      "required_braking_radius_m": 0.07950199999999999
+    },
+    {
+      "name": "right_caliper_-0.145",
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "radial_distance_m": 0.145,
+      "required_braking_radius_m": 0.07950199999999999
+    },
+    {
+      "name": "right_caliper_0.145",
+      "dimensions_m": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "radial_distance_m": 0.145,
+      "required_braking_radius_m": 0.07950199999999999
+    }
+  ],
+  "cases": [
+    {
+      "direction": -1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.235,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.235,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.235,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.235,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.245,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.245,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.245,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.245,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.255,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.255,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [],
+      "count": 0,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.255,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": -1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 2,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.255,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.025,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.035,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 0.0,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.6995686875814949,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 0.7853981633974483,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 1.5707963267948966,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 4,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7319161542481616,
+        1.19,
+        0.8362211274332223
+      ]
+    },
+    {
+      "direction": 1,
+      "axial_offset_m": 0.045,
+      "angle_rad": 2.356194490192345,
+      "caliper_pairs": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_disc",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_disc",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "non_disc_overlap_flags": [
+        [
+          "left_drum",
+          "left_caliper_-0.145"
+        ],
+        [
+          "left_drum",
+          "left_caliper_0.145"
+        ],
+        [
+          "left_caliper_-0.145",
+          "left_caliper_0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_-0.145"
+        ],
+        [
+          "right_drum",
+          "right_caliper_0.145"
+        ],
+        [
+          "right_caliper_-0.145",
+          "right_caliper_0.145"
+        ]
+      ],
+      "count": 6,
+      "mass_change_kg": 0.0,
+      "envelope_m": [
+        0.7330764190859786,
+        1.19,
+        0.8362211274332223
+      ]
+    }
+  ],
+  "best_index": 0,
+  "best": {
+    "direction": -1,
+    "axial_offset_m": 0.025,
+    "angle_rad": 0.0,
+    "caliper_pairs": [
+      [
+        "left_disc",
+        "left_caliper_-0.145"
+      ],
+      [
+        "left_disc",
+        "left_caliper_0.145"
+      ],
+      [
+        "right_disc",
+        "right_caliper_-0.145"
+      ],
+      [
+        "right_disc",
+        "right_caliper_0.145"
+      ]
+    ],
+    "non_disc_overlap_flags": [],
+    "count": 0,
+    "mass_change_kg": 0.0,
+    "envelope_m": [
+      0.6995686875814949,
+      1.235,
+      0.8362211274332223
+    ]
+  },
+  "package_qualified": false,
+  "hardware_qualified": false,
+  "sources_unchanged": true
+}
