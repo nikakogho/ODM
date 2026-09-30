@@ -55,6 +55,20 @@ controller estimate, not a replacement plant or an exact inverse loss law.
 estimate. The old full-plant failure remains; full-plant qualification and
 its restarted controller history are still required.
 
+The actual inertia-feedforward descent now passes every original single-run
+gate (`work/n10-pi-inertia-descent-v1`, 440.828 s including 94.499 s recorded
+RHS preparation). Paid travel is 0.400414899 m, a 0.415 mm final error.
+No stop window or brake margin was relaxed. The unchanged refined descent,
+fresh-process 0.4-to-2.8 s controller-memory replay and continuous retrieval
+are the next qualification witnesses, not results already established.
+
+The missing-inertia control screen separately reproduces the direction of
+the retained full-plant overshoot (about 6.0 mm versus about 7.7 mm); it is
+not an exact surrogate for elastic/current/rotor dynamics. The corrected
+six-case screen is therefore explanatory evidence, not merely a chosen gain.
+Thirteen new/legacy inertia/controller-comparison tests pass, source-frozen
+(`work/n10-inertia-feedforward-tests-v1`).
+
 Feedback still observes exact state; sampled integral memory alone does not
 complete N12 sensors/control qualification. The clutch is still ideal, and
 re-engagement/synchronization remains a separate unresolved issue.

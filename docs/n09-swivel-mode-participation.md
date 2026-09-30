@@ -92,3 +92,31 @@ therefore **failed**, not adopted. It does demonstrate a completed nonlinear
 trace with much smaller energy error than the explicit-remainder candidate.
 The next decision needs error localization and runtime accounting before
 another method/step change; no blind extension or tolerance sweep is justified.
+
+The localization audit (`work/n09-implicit-error-audit-v2`) identifies cable
+coordinate 64, not guide-spin units, as the largest rate discrepancy. Yaw-rate
+error also exceeds its 0.001 rad/s gate. The fixed-step method is parked.
+V1 of this analysis tool had a list/array conversion error; it is retained.
+
+One prospective existing-solver check tests whether the earlier adaptive
+solver over-resolved coordinates relative to the engineering output contract.
+At rtol=1e-7 allocate q/angle atol=1e-8, cable/ordinary rate=1e-5, yaw rate=1e-6,
+guide spin=1e-4, electrical/heat=1e-9; divide all by ten for refinement. These
+are solver error units, not changed output gates. Keep the original loaded-
+probe energy gate, dense independent heat audit, exact constrained response,
+and 120 s per-interval budget. Preparation remains separately timed; total
+review budget 420 s. Compare the same saved 1 ms output clocks and physical
+position/rate/yaw/guide-speed limits. Neither the old fixed-step failure nor
+the historical spatial/node gate is waived. A completed pair still needs
+force/peak and spatial/event qualification before integration.
+
+The first tool attempt rejects the old state schema before physics; V2
+explicitly rebuilds the current initial state and verifies every old physical
+field instead of bypassing restart checks. The 1e-7 case then accepts the full
+20 ms interval with dense heat audit (117.712 s; interval energy error
+-2.328e-9 J). The 1e-8 run completes mechanical integration but hits 120 s
+during independent heat quadrature. Thus the pair remains incomplete.
+The next run partitions the same 20 ms into four 5 ms accepted intervals,
+preserving the full physical state, global energy origin and 1 ms observations.
+Each interval retains the 120 s review limit; total stays 420 s. This targets
+the audit-work budget, not a change in physical forces or output tolerances.
