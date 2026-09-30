@@ -139,3 +139,17 @@ assuming descent bounds cover lifting.
 The saved-state plot `work/n10-three-cycle-figure-v3/three-cycles.png` has
 explicit all-state parent-continuity checks and source/input hashes. It shows
 paid line and actual current, not a fabricated full-person 3D animation.
+
+Both true-plant loss retrieval pairs now pass unchanged gates. Zero loss:
+556.294/686.962 s normal/refined, -0.400709736 m travel, maximum paired paid
+length error 1.947e-11 m and current 1.109e-7 A. Fraction 0.12 loss:
+430.832/461.840 s, -0.398471124 m, paired paid length error 1.407e-11 m and
+current 2.679e-7 A. The same controller handles both directions at the two
+declared loss endpoints; this is not a continuous uncertain-parameter proof.
+Receipts: `work/n10-pi-retrieve-loss-zero-comparison-v1` and
+`work/n10-pi-retrieve-loss-high-comparison-v1`.
+
+The new [release-pressure audit](n10-air-supply-design-review.md) limits all
+three-cycle hardware interpretations: numerical pad clearance occurs below
+the catalogue full-release pressure. Controller/refinement evidence remains
+valid for its explicit plant, but actual caliper release is not established.

@@ -39,8 +39,9 @@ estimates both fail motor-stop tracking. A sampled integral controller with
 actual reflected-inertia feedforward now passes the full descent temporal
 pair and an exact fresh-process physical/controller-memory motion replay.
 Continuous retrieval, the third consecutive cycle and true plant-loss endpoint
-descents now pass refined comparisons. Loss-bound retrieval pairs remain in
-progress. No new synchronization hardware is selected for the normal cycle. The
+descents now pass refined comparisons. Both loss-bound retrieval pairs also
+pass, completing the declared two-direction endpoint screen. No new
+synchronization hardware is selected for the normal cycle. The
 earlier integral attempt that omitted rotor inertia failed stopping and stays
 retained. N09's explicit-remainder and fixed-step implicit candidates fail;
 the existing adaptive solver's accepted 20 ms heat-audited pair also passes
