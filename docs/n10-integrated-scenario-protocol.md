@@ -257,3 +257,72 @@ errors, hot-energy ownership, worn initialization, and refusal to compare
 different controller estimates even when the physical plant is identical.
 The declared physical robustness campaign is now running; tool passes alone
 do not credit those service cases.
+
+### Retained worn-brake transfer failure
+
+`work/n10-conditioned-campaign-v1/worn_6mm` completes 4 s numerically but
+fails nominal holding/isolation: the 6.096 mm wear plant has 84.167 N m
+pressure-free capacity, yet still has **zero** pad capacity at the fixed
+3.0 s transfer check. Its larger released travel and weaker return spring
+delay closure. Capacity rises to 76.798 N m by 3.15 s and 84.167 N m by the
+endpoint. Motor support is retained throughout; no brake-only hold is claimed.
+Case wall time 451.169 s; campaign 553.738 s including initial screens, all
+sources unchanged. The campaign stops here; its other full cases did not run.
+
+The controller checks holding only once. The corrective candidate will poll
+the same actual holding guard, timestamp successful authorization, start the
+entire 0.3 s unloading ramp from that timestamp, and require the full 0.7 s
+isolated hold afterward. It must not authorize a late transfer with an already
+elapsed ramp. `n10_transfer_timing.py` declares a one-second extra deadline;
+a brake still unavailable within that window remains a failed nominal mission
+with motor support retained when available. This is exact-state sequencing,
+not a measured fault detector or qualified worn-caliper response.
+
+The 7.620 mm wear and fifth-capacity thermal initial states cannot hold the
+loaded fixture at all (41.258 and 51.160 N m). They remain rejected initial
+conditions; changing transfer timing cannot repair that capacity deficit.
+
+## E.3 first continuous-cycle join (prepared)
+
+`continue_n10_service_cycle.py` loads an actual completed, passing isolated
+endpoint. It verifies the source manifest, exact parent-final match, common
+energy reference and absence of latched power faults. No automatic BMS or
+inverter recovery is performed. The holding/reaction/current/mesh checks and
+a conservative 0.001 rad/s relative clutch-speed screen must allow re-engagement.
+That speed is a prospective numerical guard, not a catalogue response guarantee.
+
+Only the ideal isolation command changes at the join. Cable position, rotor
+motion, current, pressure, temperature, chemical energy, accumulated heat and
+absolute time remain unchanged. The existing physical mode selector handles
+any residual clutch slip; no velocity projection or energy deletion is added.
+The same fixed-housing plant and interval solver then execute the next 0.4 m
+movement, reversing direction from the healthy descent, with the same 1.5 s
+profile, 0.9 s settling allowance and actual guards. Each completed cycle can
+supply the next source-bound checkpoint.
+
+Initial scope is the exact 4.0-to-8.0 s continuation, then a return descent
+if accepted. It is not a many-cycle endurance result. Declare 1,800 s/case
+for the continuation, justified by the measured 524/766 s fresh normal/refined
+single-cycle runs plus new join/event cost; retain the 120 s interval review
+and unchanged energy/accuracy gates. A short actual re-engagement check must
+pass before the full continuation. Paired continuation and cross-cycle
+inventory/thermal/air summaries are required before crediting E.3.
+
+Two retained short-join test attempts clarify zero-time events. V1 incorrectly
+requires a complete uninterrupted 2 ms interval; V2 handles the detected
+clutch-zero-slip event but still incorrectly requires its zero-duration mode
+change to advance the clock. V3 instead requires an actual changed mode and
+limits any same-clock chain to four events, retaining the existing physical
+event handler and its explicitly accounted projection work. It does not allow
+an unchanged zero-time state to loop indefinitely. Full cycle runs await that
+source-frozen short-join check.
+
+### Full-battery nominal result (refinement pending)
+
+The first full-battery / healthy-dump service completes all 4 s and all its
+single-run gates in 863.698 s, unchanged sources. Dump heat is 269.785 J and
+chemical energy consumption is 566.802 J. The actual switched dump therefore
+works in this reduced mission, while consuming additional battery energy with
+the inherited 59 V / 58 V hysteresis band. The approximately 270 J dump result
+must not be inferred from a healthy 50 V case that never switches the dump.
+Its tighter run is ongoing; no paired full-battery claim is made yet.
