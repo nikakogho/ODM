@@ -157,3 +157,52 @@ Prospective comparison and restart tools are `compare_n10_service.py` and
 processes loading all phase checkpoints and taking a 2 microsecond
 continuation; that is not a second full mission replay. Qualified full-cycle
 restart equivalence remains a separate obligation.
+
+### Further retained failures and equality-window review
+
+The stable-expression full retrieval v1 passes the earlier quadrature point,
+then stops at 2.89 s on the mechanical-evaluation budget (100,001 calls;
+578.701 s wall). Its chamber gauge pressure is 0.907 micro-Pa. The refined
+v1 hits the 600 s case-review budget at 1.920169 s, with matching motion and
+passed motor-stop gate but before isolation. Neither is a full pass.
+
+The derivative fallback introduced to protect exact equality used a fixed
+1 micro-Pa window. It is now too broad for this late-time, still-resolved
+flow branch. A prospective candidate scales that equality window to
+64 times floating-point epsilon times the pressure scale, keeping the old
+secant only for unresolved equality. The physical flow law remains unchanged.
+At the saved 2.89 s state, a fresh 10 ms reference-backend experiment finishes
+in 1.191 s (normal) / 0.799 s (refined), with identical mechanical endpoints
+and 5.871e-11 maximum pneumatic-state difference. The old method hits the
+120 s interval budget. Fifteen candidate/focused checks pass, including the
+previous worn-pad equilibrium regression. A longer tail is required before
+adopting the candidate; a 10 ms success alone does not establish robustness.
+
+The refined full-case runtime budget also needs a recorded review: cold
+compilation takes about 124 s and the refined movement costs about twice the
+normal movement. A subsequent frozen numerical qualification batch may use
+1,200 s per case, with the same 120 s interval budget and unchanged accuracy
+gates. This is a wall-time budget change, not a repaired failing result.
+
+### Physical low-flow validity is a separate question
+
+The current inviscid nozzle-equivalent restriction has no viscosity or
+declared throat geometry. Numerically resolving arbitrarily small pressure
+differences cannot establish its physical validity. NIST distinguishes
+laminar gas-flow modelling, including viscous and thermal effects, from
+critical-flow venturi treatment ([NIST flow-meter modelling overview](https://www.nist.gov/programs-projects/understanding-flow-meters),
+checked 30 September 2026). That source does not calibrate our valve.
+
+Before long holds/repeated duty, quantify the selected restriction's
+low-flow regime and sensitivity. Any viscous transition must be an explicit
+physical model/input revision with limiting-case and sensitivity evidence,
+not an undocumented pressure deadband installed solely to speed the solver.
+
+The expanded equality-window experiment fails the normal tail's ledger
+quadrature after 117.133 s; the refined tail completes in 132.511 s. The paired
+experiment therefore fails, even though its short 10 ms probe passed. The
+normal descent run also stops at 2.89 s / 503.440 s wall on the evaluation
+budget. Its 1.8 s stop has +2.495 mm position error and -8.982 mm/s payload
+speed, and peak current is 42.3081 A, but it is not a complete mission.
+The proposed next physical-model revision is specified separately in
+[the low-flow contract](n10-low-flow-restriction-contract.md).

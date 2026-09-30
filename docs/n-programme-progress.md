@@ -121,6 +121,18 @@ local interval, without changed physics or gates. Forty-five selected tests
 pass in `work/n10-nozzle-precision-tests-v1` (71.505 s, unchanged sources).
 Fresh full normal/refined missions and executable phase-restart qualification
 are ongoing; the new comparison/restart tools alone are not evidence of a pass.
+The subsequent stable-expression retrieve/descend cases both stop at 2.89 s
+on the integration evaluation budget, despite passed motor-stop/position/
+isolated-hold checks over their accepted prefixes. The refined retrieval
+also hits its 600 s case budget before isolation. A smaller Newton equality
+window passes a 10 ms diagnostic but fails normal-tolerance ledger quadrature
+over the remaining tail (117.133 s); the refined tail completes in 132.511 s.
+That candidate is not adopted as a complete fix. The next bounded change is
+the explicitly provisional [viscous restriction model](n10-low-flow-restriction-contract.md),
+not another pressure threshold. Four analytical composite-law tests pass;
+common-runtime joining and complete mission qualification remain to do.
+Actual-state release/holding/isolation guard helpers and a full isolated-tail
+restart check are prepared, not yet qualified as part of a successful mission.
 
 ## N01 — mission and acceptance contract
 

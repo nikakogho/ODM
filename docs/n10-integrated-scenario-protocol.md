@@ -1,0 +1,68 @@
+# N10E integrated scenario protocol
+
+This subdivides N10E; it does not introduce another roadmap or close N09.
+The common supported fixture is a fixed housing and a 120 kg point load, not
+the 175.21448 kg moving wearer/equipment assembly. Existing single-port tests
+remain credited only at their own source revisions.
+
+## Execution order and decisions
+
+| Checkpoint | Physical experiment | Required decision and evidence |
+|---|---|---|
+| E.1b | Corrected nominal retrieval | Full 3 s trace; guarded stop and isolation; normal/refined common-time comparison; phase checkpoint load/continuation |
+| E.1c | Nominal descent | Same plant, opposite travel, same gates and two tolerances; actual electrical energy direction, no assumed regeneration from speed alone |
+| E.2a | Missing/slow brake release | Preload can pass while pads remain engaged; motion must be inhibited by actual release state, not elapsed time alone |
+| E.2b | Exhaust blocked during transfer | Actual brake cannot recover; no isolation without demonstrated brake reaction/hold; motor support retained when available |
+| E.2c | Inverter-control or pilot-power loss during motion | Preserve inductive current, bus, valve, gas and rotor state; passive bridge and finite brake return determine outcome; no success from an alarm flag |
+| E.2d | Full battery, open dump, hot dump | BMS/dump switching and temperature act on the real sink; report terminal overvoltage or retained stop, not a silently clamped bus |
+| E.2e | Worn/hot brake and controller mismatch | Frozen wear/temperature initial conditions and independent controller loss error; determine preload/release/stop/hold regions |
+| E.3 | Repeated retrieve/descend and longer hold | Carry time, air, thermal stores, chemical energy and wear assumption across cycles; no reinitialization disguised as repeated duty |
+
+Use the E.1 accuracy/energy gates for overlapping outputs. Fault outcomes
+are **safe modeled stop**, **continued motor support**, **inhibited operation**,
+or **failed support/domain limit**; successful numerical integration is a
+separate field. No hardware safety claim follows from the first label.
+
+Every run records which actuator commands change, when, and whether an
+initial condition differs. Failed release is injected before scheduled motion;
+loss during motion uses the same initialized mission prefix. Faults never
+rewrite trajectory history or delete stored energy. Fault injection is not
+calibration and cannot justify changing a component rating.
+
+## Prospective guard audit
+
+The E.1 driver already checks actual preload reaction, material/body speed
+at motor stop, and current/mesh torque before isolation. It still lacks an
+explicit pad-clearance gate at the motion boundary and an explicit actual
+holding-brake reaction gate before motor isolation. These must be added for
+E.2; a single normal run does not qualify fault sequencing.
+
+Check the independent holding reaction **before unloading the motor**, not
+only before its final electrical isolation. The counterfactual load-path
+calculation opens the clutch without resetting current or mechanical state;
+it requires an already stationary, sticking brake and 10% modeled torque
+margin. This numerical screening margin is not a hardware safety factor.
+Failure inhibits unloading. The later isolation guard additionally requires
+current below 1 A and mesh torque below 1 Nm. Release requires positive
+modeled clearance of at least 10 micrometres, zero brake capacity and the open
+brake mode; it does not imply manufactured clearance has been measured.
+
+The current clutch/disconnect uses commanded ideal capacity; actual
+engagement/release dynamics remain a separate D.2 obligation. Moving-housing
+gas/piston coupling, unequal caliper behavior and dynamic wear are also not
+completed by this supported E suite. Select the required detail from the
+chosen package and quantify uncertainty rather than inventing measurements.
+
+## Investigation and runtime boundary
+
+Nominal E.1 uses 600 s/case and 120 s/interval review budgets. A budget failure
+is retained and triggers an explicit method review, not relaxed physics gates.
+Warm compiled execution may be reused for a declared batch, with one-time
+compilation and each case duration reported separately. Additional expensive
+cases require a small falsifiable diagnostic first if the same numerical
+failure has already occurred. Whole-device feasibility is the purpose; a new
+generic solver or unbounded cable-tolerance campaign is not authorized by E.
+
+Before N10 completion, resolve its remaining model joins and qualify the
+actual provisional package. Before N13/N16, return to N09's failed dynamic
+guide/slack cases. N18 cannot be claimed while either remains open.
