@@ -117,7 +117,9 @@ authorize motion, unloading and isolation. The larger motion must pass a
 healthy nominal run before using its fault outcomes as joined evidence.
 
 `scripts/n10_service_schedule.py` makes timing explicit and uses an absolute
-cycle epoch without resetting physical state. It is not integrated yet.
+cycle epoch without resetting physical state. The new
+`scripts/run_n10_sink_service.py` joins this schedule to the existing plant,
+stiff intervals, physical event transitions and actual-state guards.
 The default schedule reproduces the old controller over 301 clocks and all
 release/unload permission combinations. Derivative, peak-speed, continuity,
 epoch-translation and invalid-duration tests also pass.
@@ -140,3 +142,14 @@ Keep actual BMS, bus, thermal and brake events. No bus clamp, current reset,
 automatic safe-stop assertion or invented controller fault response. Compare
 terminal events as well as completed trajectories at both tolerances; an
 overvoltage terminal is a retained model-domain failure, never a pass.
+
+The first hot-initial-condition test caught an incorrect expectation that the
+common generated-heat ledger already contained initial thermal energy. That
+ledger deliberately excludes the constant initial offset to avoid double
+counting its thermal partition. The sink driver now records the 42,750 J
+initial offset and physical initial total separately, adds the constant once
+to physical totals, and leaves the inner restart energy reference in its
+original generated-heat convention. Cooling or subsequently generated heat
+is not added twice. The failed v1 test receipt is retained. Short real hot-state
+integration, all initial-condition restarts and no-false-completion checks are
+part of the tool tests; full trajectories still need their own evidence.
