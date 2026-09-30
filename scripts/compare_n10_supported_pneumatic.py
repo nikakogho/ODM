@@ -26,6 +26,7 @@ def compare(left,right):
     check('event_time_s',max((abs(x['time']-y['time']) for x,y in zip(a,b)),default=0.),1e-6)
     fields={'time_s':1e-6,'paid_length_m':1e-5,'payload_down_m':1e-5,'payload_speed_m_s':1e-4,'brake_heat_J':1e-4,
             'chamber_pressure_Pa':50.,'reservoir_pressure_Pa':50.,'chamber_temperature_K':.01,'reservoir_temperature_K':.01}
+    if left['model'].get('valves') is not None:fields.update(bus_voltage_V=.01,pilot_heat_J=1e-4,supply_fraction=1e-5,exhaust_fraction=1e-5)
     pairs=list(zip(left['frames'],right['frames']))
     if dense:pairs+=list(zip(left['samples'],right['samples']))
     for key,limit in fields.items():check(key,max(abs(x[key]-y[key]) for x,y in pairs),limit)

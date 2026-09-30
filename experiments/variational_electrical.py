@@ -14,6 +14,7 @@ from scripts import n10_drive_loss as losses
 from scripts import n10_mesh as mesh_law
 from scripts import n10_thermal as thermal_law
 from scripts import n10_pneumatic as pneumatic_law
+from scripts import n10_valves as valve_law
 
 
 @dataclass(frozen=True)
@@ -25,12 +26,14 @@ class Model:
     mesh_contact: mesh_law.Parameters | None = None
     thermal: thermal_law.Parameters | None = None
     pneumatic: pneumatic_law.Brake | None = None
+    valves: valve_law.Parameters | None = None
 
     def __post_init__(self):
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
         if self.mesh_contact is not None and not isinstance(self.mesh_contact,mesh_law.Parameters):raise ValueError('Explicit mesh contact parameters required')
         if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
         if self.pneumatic is not None and not isinstance(self.pneumatic,pneumatic_law.Brake):raise ValueError('Explicit pneumatic brake required')
+        if self.valves is not None and (not isinstance(self.valves,valve_law.Parameters) or self.pneumatic is None):raise ValueError('Valve model requires its pneumatic plant')
         if self.drive_loss is not None and (self.drive_loss.traverse_coulomb_Nm or self.drive_loss.traverse_viscous_Nm_s) and not self.mechanical.traverse_rotor_inertia:raise ValueError('Traverse losses require an owned phased rotor')
         if self.numerical_backend not in ('reference','compiled'):raise ValueError('Known numerical backend required')
         if self.mechanical.motor_axial_inertia!=self.electrical.gear.circuit.inertia or self.mechanical.gear_axial_inertia!=self.electrical.gear.output_inertia:
@@ -55,6 +58,7 @@ class State:
     thermal_export: tuple = ()
     pneumatic_state: tuple = ()
     pneumatic_control: pneumatic_law.Control | None = None
+    valve_state: tuple = ()
 
 
 class CapacityTransition(ValueError):
@@ -76,6 +80,7 @@ def initial(m,*,mode='free',**kwargs):
     if m.pneumatic is not None:
         from dataclasses import replace
         result=replace(result,pneumatic_state=tuple(map(float,pneumatic_law.initial(pneumatic_plant(m,q),m.pneumatic.initial_charge_Pa))),pneumatic_control=pneumatic_law.Control())
+    if m.valves is not None:result=replace(result,valve_state=(0.,1.,0.))
     validate(m,result);return result
 
 
@@ -98,6 +103,10 @@ def validate(m,s):
     else:
         if not isinstance(s.pneumatic_state,tuple) or not isinstance(s.pneumatic_control,pneumatic_law.Control):raise ValueError('Complete pneumatic state/control required')
         pneumatic_law.gas(pneumatic_plant(m,s.q),s.pneumatic_state)
+    if not isinstance(s.valve_state,tuple):raise ValueError('Immutable owned valve state required')
+    if m.valves is None:
+        if s.valve_state:raise ValueError('Valve state requires its physical owner')
+    else:valve_law.validate(s.valve_state)
     for i,value in enumerate(s.circuit):finite(value,'circuit state',nonnegative=i>=3)
     c=m.electrical.gear.circuit
     if not 0<s.circuit[1]<c.maximum_bus_voltage or not c.empty_voltage<=s.circuit[2]<=c.full_voltage:raise ValueError('Circuit voltage domain')
@@ -111,7 +120,8 @@ def accounted(m,s):
         mechanical=compiled.mechanical_energy(compiled.parameters(m.mechanical),q,v)
     else:mechanical=w.kinetic(m.mechanical,q,v)+w.potential(m.mechanical,q)
     pneumatic=0. if m.pneumatic is None else pneumatic_law.accounted(pneumatic_plant(m,q),s.pneumatic_state)
-    return float(mechanical+pneumatic+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
+    pilot_heat=0. if m.valves is None else s.valve_state[2]
+    return float(mechanical+pneumatic+pilot_heat+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat+sum(s.drive_loss_heat))
 
 
@@ -208,6 +218,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
     heat_end=2*n+13+(2 if m.drive_loss is not None else 0)
     thermal_count=0 if m.thermal is None else len(thermal_law.NAMES)
     pneumatic_start=heat_end+2*thermal_count
+    pneumatic_end=pneumatic_start+(10 if m.pneumatic is not None else 0)
     plant=None if m.pneumatic is None else pneumatic_plant(m,s.q)
     def electrical_values(y,request_override=None):
         zz=y[:n];uu=y[n:2*n];circuit=y[2*n:2*n+10]
@@ -220,6 +231,9 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             limit=m.electrical.current_limit*scale*m.electrical.gear.ratio*m.electrical.gear.circuit.kt/r
             demand=max(-limit,min(limit,demand))
         output,de=port(e,float(v[-1]*r),r,demand)
+        if m.valves is not None:
+            valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]))[1]
+            de=list(de);de[3]-=valve['bus_current_A']/m.electrical.gear.circuit.bus_capacity
         return q,v,r,e,circuit,output,de
     def electrical_rates(y,request_override=None):
         # The exact same electrical port, without unrelated environment force
@@ -257,7 +271,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
                 acc=compiled.evaluate_raw(compiled.parameters(m.mechanical),q,v,f)[0]
         else:
             acc,reactions=locked.response(zz,uu,f,m.numerical_backend)
-            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:])
+            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end])
             for kind,value in reactions.items():
                 limit=limits[0] if kind=='clutch' else limits[1]
                 if not _event_probe and abs(value)>limit+1e-10:raise CapacityTransition(kind)
@@ -269,20 +283,23 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if m.thermal is not None:
             stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
             result=np.concatenate((result,stored,cooling))
-        if plant is not None:result=np.concatenate((result,pneumatic_law.evaluate(plant,y[pneumatic_start:],s.pneumatic_control)[0]))
+        valve_rates=();fractions=None
+        if m.valves is not None:
+            valve_rates,valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]));fractions=valve['flow_fractions']
+        if plant is not None:result=np.concatenate((result,pneumatic_law.evaluate(plant,y[pneumatic_start:pneumatic_end],s.pneumatic_control,flow_fractions=fractions)[0],valve_rates))
         return result
-    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state))
+    y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state))
     def finish(final,elapsed,check=True):
         z=final[:n];u=final[n:2*n]
         q=z if locked is None else locked.expand(z);v=u if locked is None else locked.mapping(z)@u
         heats=final[2*n+10:heat_end]
-        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:])),pneumatic_control=s.pneumatic_control)
+        result=State(tuple(map(float,q)),tuple(map(float,v)),tuple(map(float,final[2*n:2*n+10])),float(s.time+elapsed),opened,isolated,s.mode,*map(float,heats[:3]),drive_loss_heat=tuple(map(float,heats[3:])) if m.drive_loss is not None else (0.,0.),thermal_energy=tuple(map(float,final[heat_end:heat_end+thermal_count])),thermal_export=tuple(map(float,final[heat_end+thermal_count:pneumatic_start])),pneumatic_state=tuple(map(float,final[pneumatic_start:pneumatic_end])),pneumatic_control=s.pneumatic_control,valve_state=tuple(map(float,final[pneumatic_end:])))
         if check:validate(m,result)
         return result
     rhs.coordinate_count=n
     rhs.electrical_rates=electrical_rates
-    rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,len(y))]
-    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))
+    rhs.ledger_indices=np.r_[np.arange(2*n+3,heat_end),np.arange(heat_end+thermal_count,pneumatic_start),np.arange(pneumatic_start+7,pneumatic_end),np.arange(pneumatic_end+2,len(y))]
+    rhs.ledger_positive_indices=tuple(range(heat_end-(2*n+3)))+((len(rhs.ledger_indices)-1,) if m.valves is not None else ())
     rhs.ledger_rates=lambda y,request_override=None:rhs(y,request_override,_rates_only=True)[rhs.ledger_indices]
     rhs.derivative_scales=np.ones_like(y)
     if plant is not None:

@@ -59,6 +59,12 @@ under the declared dense-v1 protocol, preserving raw discontinuous-root force
 diagnostics. The blocked exhaust produces continued descent (2.968 m/s at
 0.35 s), not a safe-stop pass. See [the scoped bench report](n10-supported-pneumatic-bench.md).
 Finite valve response/pilot-power coupling is next; N10 overall stays open.
+N10D.2d now joins that reduced valve response and actual bus consumption.
+Seventy-two selected checks pass; normal and blocked continuous cases each pass
+paired dense-v1 checks. Valve lag adds a genuine extra slip/recapture episode;
+blocked exhaust still fails to stop the load. See [the valve contract/results](n10-valve-integration-contract.md).
+Full/depleted battery protection events are the next electrical correction;
+wear, service duty, other electrical faults and moving housing remain open.
 
 ## N01 — mission and acceptance contract
 

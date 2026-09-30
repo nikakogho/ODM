@@ -110,12 +110,16 @@ def accounted(p,state):
     return float(y[1]+y[3]+stored+sum(y[7:]))
 
 
-def evaluate(p,state,control):
+def evaluate(p,state,control,*,flow_fractions=None):
     if not isinstance(control,Control):raise ValueError('Explicit pneumatic valve state required')
     y=np.asarray(state);pr,tr,pc,tc=gas(p,y);x,v=y[4:6]
     release=control.release and control.powered
-    supply=mass_flow(p,pr,tr,pc,p.supply_area) if release or control.supply_stuck_open else 0.
-    exhaust_area=(0. if release or control.exhaust_blocked else p.vent_area)+control.leakage_area
+    if flow_fractions is None:fractions=(float(release),float(not release))
+    else:
+        fractions=np.asarray(flow_fractions,dtype=float)
+        if fractions.shape!=(2,) or not np.all(np.isfinite(fractions)) or np.any(fractions<0) or np.any(fractions>1):raise ValueError('Two bounded physical valve area fractions required')
+    supply=mass_flow(p,pr,tr,pc,p.supply_area*(1. if control.supply_stuck_open else fractions[0]))
+    exhaust_area=(0. if control.exhaust_blocked else p.vent_area*fractions[1])+control.leakage_area
     if pc>=p.ambient_pressure:
         vent=mass_flow(p,pc,tc,p.ambient_pressure,exhaust_area);enthalpy=vent*p.cp*tc
     else:
