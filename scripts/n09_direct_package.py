@@ -5,18 +5,20 @@ import numpy as np
 from scripts import n04_model as a,n09_single_layer_route as route,n09_direct_exit_route as direct,n09_rolling_guide as rolling,n09_mesh_contract as mesh,artifact_json
 
 
-def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.):
+def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.,outward_shift=0.,side_shift=0.):
     if contact_cells not in (8,16,32,48):raise ValueError('Declared direct-guide contact meshes required')
     if type(free_cells) is not int or not 1<=free_cells<=40 or 4+contact_cells+free_cells>64:raise ValueError('Bounded independent free-span mesh required')
     if type(ea_N) not in (float,int) or not np.isfinite(ea_N) or ea_N<=0:raise ValueError('Positive finite cable axial rigidity required')
+    if not np.isfinite(outward_shift+side_shift) or min(outward_shift,side_shift)<0:raise ValueError('Finite nonnegative provisional guide/traverse relocation')
     r=route.Route();c=a.reference();c['package']['drum']['width_m']=r.width
     # A local material window around the entire finite bend avoids spending
     # most contact cells on the preceding straight incoming span.
-    L=free_span+direct.geometry(r,free_span)['internal_m']
-    offsets=np.r_[np.linspace(0.,.10,5),np.linspace(.10,.18,contact_cells+1)[1:],np.full(free_cells,.18)]
+    L=free_span+direct.geometry(r,free_span,outward_shift=outward_shift)['internal_m']
+    window_start=.10+outward_shift;window_end=.18+outward_shift
+    offsets=np.r_[np.linspace(0.,window_start,5),np.linspace(window_start,window_end,contact_cells+1)[1:],np.full(free_cells,window_end)]
     fractions=np.r_[np.zeros(5+contact_cells),np.linspace(0.,1.,free_cells+1)[1:]]
-    offsets[-free_cells:]=.18*(1-fractions[-free_cells:])
-    part=mesh.Partition(tuple(offsets),tuple(fractions),.6+direct.geometry(r,.6)['internal_m'],16.+direct.geometry(r,16.)['internal_m'])
+    offsets[-free_cells:]=window_end*(1-fractions[-free_cells:])
+    part=mesh.Partition(tuple(offsets),tuple(fractions),.6+direct.geometry(r,.6,outward_shift=outward_shift)['internal_m'],16.+direct.geometry(r,16.,outward_shift=outward_shift)['internal_m'])
     c['cable'].update(cells=part.cells,partition=asdict(part),ea_N=ea_N,initial_length_m=float(L),initial_stretch=1.,direction=[0.,1.,0.])
     rows=c['package']['components'];template=copy.deepcopy(rows[-1]);active=None
     for row in rows:
@@ -25,7 +27,7 @@ def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.):
         row=copy.deepcopy(template);row.update(name=name,group=group,mass_kg=mass,center_m=list(center),dimensions_m=list(dims),owner='equipment',
             source=source,mass_basis='provisional-catalogue-and-geometry',rotation=np.eye(3).tolist());rows.append(row);return row
     for side,sign in [('left',-1),('right',1)]:
-        center=np.array([sign*.20,0.,0.]);g=direct.geometry(r,free_span if side=='left' else .6)
+        center=np.array([sign*.20,0.,0.]);g=direct.geometry(r,free_span if side=='left' else .6,outward_shift=outward_shift)
         transverse=np.array(g['incoming_direction']);transverse[1]=0.;transverse/=np.linalg.norm(transverse)
         for row in rows:
             if not row['name'].startswith(side+'_'):continue
@@ -43,11 +45,11 @@ def reference(contact_cells=16,free_span=8.,*,free_cells=4,ea_N=250000.):
         mount=add(side+'_guide_mount','guide_mount',.1,G+.03*axis,[.05,.08,.008],'Provisional plate and fastener allocation');mount['rotation']=guide_rotation
         # Mount the carriage on the side of the sheave, not across its groove
         # or the outgoing rope. All these owners translate with the same phase.
-        nut=add(side+'_traverse_nut','traverse_nut',.2,G+.12*axis,[.048,.04,.048],'Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed')
-        carriage=add(side+'_carriage','carriage',.25,G+.055*axis,[.08,.08,.025],'Side-mounted carriage/slide allocation; not strength-rated');carriage['rotation']=guide_rotation
+        nut=add(side+'_traverse_nut','traverse_nut',.2,G+(.12+side_shift)*axis,[.048,.04,.048],'Thomson 16x5 KGF-D mass class; mount/drawing unconfirmed')
+        carriage=add(side+'_carriage','carriage',.25,G+(.055+side_shift)*axis,[.08,.08,.025],'Side-mounted carriage/slide allocation; not strength-rated');carriage['rotation']=guide_rotation
         screw_mass=1.38*.50
         screw=add(side+'_traverse_screw','traverse_screw',screw_mass,[nut['center_m'][0],0.,nut['center_m'][2]],[.016,.50,.016],'16x5 screw class at 1.38 kg/m; uniform-equivalent inertia, no critical-speed qualification')
-        railcenter=G+.09*axis;railcenter[1]=0.
+        railcenter=G+(.09+side_shift)*axis;railcenter[1]=0.
         rails=add(side+'_traverse_rails','traverse_rails',.65,railcenter,[.06,.50,.02],'Provisional side rail/support allocation');rails['rotation']=guide_rotation
         for label,y in [('lower',-.26),('upper',.26)]:
             add(side+'_traverse_bearing_'+label,'traverse_bearings',.175,[nut['center_m'][0],y,nut['center_m'][2]],[.05,.02,.05],'One of two allocated end-bearing blocks; rating and exact machining unconfirmed')

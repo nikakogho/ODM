@@ -86,3 +86,28 @@ This is an analytic limiting-case verification, not a loaded route trajectory.
    changing-inertia physical model. Viewer component poses must also follow yaw.
 
 There is no human-only blocker at this checkpoint. N09 and N10-N18 remain open.
+
+## Rebuilt extended route
+
+The direct-route constructor now accepts a nonnegative incoming-tangent
+extension; the package builder reconstructs both takeoff and guide placement,
+material partition and belt envelope from it. A 120 mm extension adds 120 mm
+to internal deployed rope and removes 120 mm from wound material. The takeoff
+therefore moves axially. For this helical/vertical geometry its axial shift
+exactly cancels the extension's axial component at the guide: the guide height
+is unchanged. Simply translating the old guide along the incoming ray misses
+that cancellation and is not the rebuilt input.
+
+`work/n09-rebuilt-swivel-geometry-v1` repeats 600 poses with the newly derived
+package and transmission envelope, additionally checking shaft and flange
+envelopes. The 120/140 mm outward and 50/75 mm side candidates survive this
+partial screen. A shaft extending all the way to the rope-entry point would
+overlap the guide; its end is therefore explicitly set back 40 mm, with a
+6 mm thick, 50 mm OD flange behind it. This is a changed provisional part,
+not the old shaft subtotal being silently reused. Its shoulder/yoke/retainer
+and connections are still to be inventoried and checked. The earlier long
+uniform shaft mass is not a finished assembly mass.
+
+Eighteen new/legacy route, partition, tangent, phase, and occupied-envelope
+checks pass in 1.24 s at `work/n09-extended-route-tests-v2`. Old fixed-guide
+motion receipts remain unchanged; no new equilibrium or mission is implied.

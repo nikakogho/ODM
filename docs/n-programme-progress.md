@@ -478,3 +478,11 @@ period across 19 cycles and step/tolerance refinement. These verify the new
 state, not retention or the relocated hardware mission. The actual route,
 replacement bracket/keeper, fresh loaded equilibrium and slack qualification
 remain open. Details: [yaw integration](n09-swivel-runtime.md).
+
+The extended route now reconstructs paid/wound inventory, takeoff phase,
+guide position, contact window and belt envelope together. Eighteen focused
+new/legacy checks pass. Six hundred rebuilt guide/pivot/shaft/flange poses
+retain the 120 mm outward / 50 mm side candidate; the projecting shaft needs
+an explicit 40 mm setback to avoid the guide. The updated shoulder/yoke/
+keeper inventory and actual loaded yaw equilibrium are the next integration
+join, not evidence already supplied by that geometry screen.
