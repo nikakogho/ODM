@@ -190,3 +190,12 @@ comparison passing. The actual 1-to-2 ms restart matches every final state
 exactly. A separate fresh-process replay is being run before changing this
 source state. Zero disc friction and sealed gas are explicit limitations;
 this is not yet a complete moving brake lifecycle or flowing pneumatic system.
+
+The first fresh-process replay is retained as a runtime-budget failure:
+no interval is accepted before its 120 s limit. A second replay explicitly
+warms the **unchanged actual saved RHS** without advancing or altering state,
+while charging that work to the same 600 s total budget. Preparation takes
+112.518 s; total fresh replay takes 240.795 s. All three shared full states
+(1, 1.5, 2 ms) match exactly, with unchanged physical sources. Receipts:
+`work/n10-moving-bank-fresh-replay-v1` (failed) and `...-v2` (passed). This
+does not increase any accuracy/energy gate or credit the unfinished attempt.

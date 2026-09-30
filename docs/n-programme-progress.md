@@ -24,6 +24,15 @@ with explicit output-scale error units completes the pair in 406.696 s.
 neither short held-state motion nor component reference tests close them.
 No human-only blocker has been reached.
 
+Latest N09 cost decision: three 196-cell disturbed runs complete, but the
+first adjacent temporal pair misses the internal-node velocity gate
+(0.00532478 versus 0.005 m/s). The tighter pair passes. A saved-data-only
+100-to-196 engineering comparison is within its limits, but is not qualified
+through that failed temporal ladder. One further 3e-8 run fails its 1200 s
+interval budget before any interval is accepted. Tolerance-only retries and
+mesh doubling for this fixture are now parked, not passed; representation/
+cost review is required. See [fine decision](n09-fine-initialization-decision.md).
+
 The supported four-caliper bank now joins the common circuit, physical brake
 capacity, event roots, pressure stops, heat/mass accounting and exact restart.
 The stowed side's calipers never add active-disc torque. A 52-test runtime
@@ -72,6 +81,16 @@ timeout remain retained. Independent two-caliper jam mechanics also pass, but
 that multi-caliper assembly and the regulated supply are not yet one free-body
 mission. Exhaust recoil is too large under the broad bounds to silently omit.
 See [moving-actuator contract](n10-moving-actuator-contract.md).
+
+The independent sealed bank has since joined all one-to-four piston reaction
+paths in common mass, energy, mode selection and impulses. Forty-seven
+selected regression tests pass. The 2 ms four-piston free-body time pair,
+in-process replay and fresh-process exact full-state replay pass; the earlier
+fresh-process runtime failure remains recorded. Gas is sealed and disc
+friction is zero in this trajectory witness. An independent translating
+open-mass flux reference now checks recoil and inertial-frame exports, but
+rotating/separated gas stores, piping and common moving through-flow remain
+open. See [gas-port boundary](n10-moving-gas-port.md).
 
 N09's 100-cell normal trajectory completes, while its first tight attempt
 times out. Its saved normal yaw-rate discrepancy versus 52 cells is 0.006305
