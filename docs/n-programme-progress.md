@@ -29,6 +29,10 @@ owners and exact restart. Twenty-nine focused checks pass in the source-bound
 `work/n10-drive-loss-tests-v1` receipt, including reduced stiff-interval time
 refinement. This does not close N10: backlash, thermal and actuator/fault joins
 follow [the N10 checkpoints](n10-common-runtime-checkpoints.md).
+N10B adds optional non-adhesive backlash consistently to mesh forces, stored
+energy, losses, selection and restart. Twenty-four focused checks pass in
+`work/n10-backlash-tests-v1`, including both engagement directions and a full
+flank reversal. Thermal and actuator/fault integration remain next.
 
 ## N01 — mission and acceptance contract
 

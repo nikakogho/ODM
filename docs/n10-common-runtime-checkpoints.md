@@ -30,10 +30,22 @@ errors or skips, sources unchanged, 136.184 s including compilation.
 
 ## N10B — Backlash and compliance
 
-Join one declared mesh energy/torque/dissipation law to electrical torque,
-common mechanical forces, mode selection, load-dependent loss and accounting.
-Retain the existing zero-backlash limit. Check both flanks, free play,
-engagement/disengagement, reversals, timestep sensitivity and restart.
+Optional `mesh_contact.backlash_rad` declares the total output-side gap. The
+existing R07 non-adhesive flank law is now shared by electrical torque, common
+mechanical forces, mode selection, load-dependent loss and stored-energy/heat
+accounting. The old bilateral law remains unchanged when the option is absent.
+The zero-gap **elastic** limit agrees; arbitrary bilateral separating damping
+is deliberately not claimed equivalent to non-adhesive contact.
+
+The tooth law clips separating damping at zero total contact torque. It retains
+nonnegative dissipated power without permitting the tooth face to pull. Checks
+cover both flanks, free play, engagement at two tolerances, force/heat parity,
+restart and a reversal through both flanks. No selected gearbox backlash value
+or tooth durability has been measured.
+
+Checkpoint receipt: `work/n10-backlash-tests-v1`, 24 checks, zero failures,
+errors or skips, sources unchanged, 65.880 s. This is a reduced integration
+checkpoint, not a distributed mission or gearbox rating.
 
 ## N10C — Thermal ownership and cooling
 

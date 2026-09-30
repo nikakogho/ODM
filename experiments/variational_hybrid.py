@@ -21,7 +21,7 @@ class Transition(Exception):
 
 def system(m,s,environment=None,fixed=()):
     q=np.asarray(s.q);v=np.asarray(s.v);g=m.electrical.gear;c=g.circuit
-    mesh=g.mesh_stiffness*(q[-2]/g.ratio-q[-1])+g.mesh_damping*(v[-2]/g.ratio-v[-1])
+    mesh=drive.mesh_port(m,q,v)['torque']
     f=np.zeros(m.mechanical.size);f[-2]=c.kt*s.circuit[0]-mesh/g.ratio-c.viscous*v[-2];f[-1]=mesh-g.output_viscous*v[-1]
     f+=drive.loss_ports(m,q,v)[0]
     if environment is not None:f+=environment(q,v)[0]

@@ -66,13 +66,14 @@ def accounted(m,s):
             +.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.electrical[5:12]))
 
 
-def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None):
+def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None,mesh_law=None):
     """Stage force/RHS callback with step-frozen switching, reusable by joins.
 
     Caller owns a common-stage integrator and must obey the model timestep
     bound. Returned force is on the gear output, not automatically on a drum.
     """
     g=m.gear;c=g.circuit
+    if mesh_law is not None and not callable(mesh_law):raise ValueError('Explicit passive mesh callback required')
     if type(isolated) is not bool or type(bms_open) is not bool:raise ValueError('Boolean electrical switches required')
     if not isinstance(electrical,tuple) or len(electrical)!=13:raise ValueError('Complete electrical state required')
     for n,value in enumerate(electrical):finite(value,'electrical port state',nonnegative=5<=n<12)
@@ -91,6 +92,10 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None):
         if not 0<v<c.maximum_bus_voltage: raise ValueError('RK stage outside bus voltage domain')
         wo=speed/radius;rate=wm/g.ratio-wo
         torque=g.mesh_stiffness*delta+g.mesh_damping*rate
+        mesh_heat=g.mesh_damping*rate*rate
+        if mesh_law is not None:
+            contact=mesh_law(delta,rate);torque=contact['torque'];mesh_heat=contact['loss']
+            finite(torque,'mesh torque');finite(mesh_heat,'mesh loss',nonnegative=True)
         demand=max(-m.current_limit,min(m.current_limit,request*radius/(g.ratio*c.kt)))
         duty=max(-1.,min(1.,(c.kt*wm+(c.motor_resistance+c.esc_resistance)*demand+m.current_gain*(demand-i))/v)) if duty_override is None else duty_override
         ib=(ocv-v)/c.battery_resistance if connected else 0.
@@ -101,7 +106,7 @@ def electrical_port(m,electrical,*,isolated,bms_open,duty_override=None):
         heats=(c.motor_resistance*i*i+c.viscous*wm*wm,
                0. if isolated else c.esc_resistance*i*i,c.battery_resistance*ib*ib,
                v*v/c.dump_resistance if dump else 0.,c.snubber_resistance*i*i if isolated else 0.,
-               g.mesh_damping*rate*rate,g.output_viscous*wo*wo)
+               mesh_heat,g.output_viscous*wo*wo)
         housing=-c.kt*i+c.viscous*wm+g.output_viscous*wo+torque*(1/g.ratio-1)
         return (torque-g.output_viscous*wo)/radius,(di,dw,rate,dv,-ib/c.chemical_capacity)+heats+(housing,)
 

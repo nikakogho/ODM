@@ -65,7 +65,7 @@ def component(row,doc):
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss','mesh_contact'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -189,7 +189,8 @@ def build(config,backend='compiled'):
     if maximum_radius+mm.diameter/2>geometry['flange_radius_m']:raise ValueError('Continuous-annulus storage exceeds flange allowance')
     electrical=restart.restore(d.electrical.from_inputs(old_electrical()),c['electrical'])
     loss=None if 'drive_loss' not in c else restart.restore(d.losses.Parameters(),c['drive_loss'])
-    m=d.Model(mm,electrical,backend,loss)
+    mesh=None if 'mesh_contact' not in c else restart.restore(d.mesh_law.Parameters(),c['mesh_contact'])
+    m=d.Model(mm,electrical,backend,loss,mesh)
     straps=tuple(e.Spring(e.Point('upper',local(s['chassis_assembly_m'])),
         e.Point('person',tuple(B.T@(human_center+mp.array(s['person_local_m'],(3,))-body.center_m))),
         s['rest_m'],s['stiffness_N_m'],s['damping_N_s_m'],'tension') for s in c['straps'])
