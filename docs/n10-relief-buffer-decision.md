@@ -34,3 +34,13 @@ No exact dimensions, connection-flow capacity, response bound or price is
 inferred from a nominal thread size. The catalogue temperature limit also
 requires comparison with the simulated gas transient, not just room ambient.
 Relief setting/area/response remain provisional; no valve has been selected.
+
+The actual original 50 mL common-runtime trace already reaches **395.930 K
+(122.78 C)** in the manifold during healthy charging; tank temperature stays
+at or below 298.15 K. This exceeds the comparator's 373.15 K medium limit.
+It is a result of the current adiabatic manifold model, not measured vessel
+temperature, but must not be ignored or changed to ambient by assertion.
+Therefore catalogue pressure/mass alone do not qualify these buffers. A
+finite wall/heat-transfer model with bounded parameters, or a verified
+temperature-capable alternative, must resolve charging and fault duty before
+selection. Existing pressure-only survival is not a hardware pass.
