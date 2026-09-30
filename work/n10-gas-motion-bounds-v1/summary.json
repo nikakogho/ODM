@@ -1,0 +1,68 @@
+{
+  "scope": "Conservative conditional recoil bounds from saved finite-supply exports.\n\nNo jet direction, measured gas temperature or free-body qualification is\nimplied. sqrt(2 cp Tmax) is an ideal-gas total-enthalpy speed ceiling, not\nan assumed actual nozzle velocity. All discharged mass is aligned for the\nworst directional bound, with no credit for cancellation or an attached line.\n",
+  "sources": {
+    "work\\n10-regulated-supply-reference-v2\\healthy-1e-08.json": "7590bc6db84b760826755c909b082c106ffdf30aa0b852b10bff8e58e186c726",
+    "work\\n10-regulated-supply-reference-v2\\protocol.json": "834671622144d198a10cb5ad1a9e02c6b009b3274f764580acba528b40205097",
+    "work\\n10-regulated-supply-reference-v2\\summary.json": "ac9b0d00f2e5565fa99496cda9147eb5e8af8dd49d4dc189950ec87b00b279d2",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_gas_motion_bounds.py": "c1a9f3d1594500848acc95b6e9609c81030dd2d31246ef9a3ad0a7e00ed571b7"
+  },
+  "temperature_domain_ceiling_K": 500.0,
+  "observed_sampled_maximum_K": 386.6457845106491,
+  "temperature_domain_measured": false,
+  "lever_assumption_m": 0.4,
+  "cases": [
+    {
+      "time_s": 3.0,
+      "carrier_only": {
+        "export_kg": 0.0038944292175692695,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 3.903521831264431,
+        "free_speed_change_ceiling_m_s": 0.07069742993621295,
+        "angular_impulse_ceiling_N_m_s": 1.5614087325057726
+      },
+      "with_120kg_person": {
+        "export_kg": 0.0038944292175692695,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 3.903521831264431,
+        "free_speed_change_ceiling_m_s": 0.022278534463957722,
+        "angular_impulse_ceiling_N_m_s": 1.5614087325057726
+      }
+    },
+    {
+      "time_s": 6.0,
+      "carrier_only": {
+        "export_kg": 0.00796013983927194,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 7.978724970102265,
+        "free_speed_change_ceiling_m_s": 0.1445042128460191,
+        "angular_impulse_ceiling_N_m_s": 3.1914899880409062
+      },
+      "with_120kg_person": {
+        "export_kg": 0.00796013983927194,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 7.978724970102265,
+        "free_speed_change_ceiling_m_s": 0.045536904085223234,
+        "angular_impulse_ceiling_N_m_s": 3.1914899880409062
+      }
+    },
+    {
+      "time_s": 9.0,
+      "carrier_only": {
+        "export_kg": 0.012099220086851898,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 12.127469036342665,
+        "free_speed_change_ceiling_m_s": 0.21964290954732643,
+        "angular_impulse_ceiling_N_m_s": 4.8509876145370665
+      },
+      "with_120kg_person": {
+        "export_kg": 0.012099220086851898,
+        "speed_ceiling_m_s": 1002.3347744142175,
+        "impulse_ceiling_N_s": 12.127469036342665,
+        "free_speed_change_ceiling_m_s": 0.06921499316918707,
+        "angular_impulse_ceiling_N_m_s": 4.8509876145370665
+      }
+    }
+  ],
+  "conclusion": "Do not discard vent recoil in free-body integration. Directions, gas mass locations and exhaust momentum need an explicit owned port or a demonstrated mission-specific error bound.",
+  "sources_unchanged": true
+}

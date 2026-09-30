@@ -17,6 +17,7 @@ from scripts import n10_pneumatic as pneumatic_law
 from scripts import n10_valves as valve_law
 from scripts import n10_dump as dump_law
 from scripts import n10_inverter as inverter_law
+from scripts import n10_internal_piston_port as piston_law,n10_piston_dynamics as piston_dynamics
 
 
 @dataclass(frozen=True)
@@ -31,12 +32,20 @@ class Model:
     valves: valve_law.Parameters | None = None
     dump: dump_law.Parameters | None = None
     inverter: inverter_law.Parameters | None = None
+    pneumatic_mount: piston_law.Pistons | None = None
 
     def __post_init__(self):
         if self.drive_loss is not None and not isinstance(self.drive_loss,losses.Parameters):raise ValueError('Explicit drive loss parameters required')
         if self.mesh_contact is not None and not isinstance(self.mesh_contact,mesh_law.Parameters):raise ValueError('Explicit mesh contact parameters required')
         if self.thermal is not None and not isinstance(self.thermal,thermal_law.Parameters):raise ValueError('Explicit thermal parameters required')
         if self.pneumatic is not None and not isinstance(self.pneumatic,pneumatic_law.Brake):raise ValueError('Explicit pneumatic brake required')
+        if self.pneumatic_mount is not None:
+            p=self.pneumatic_mount
+            if self.pneumatic is None or not isinstance(p,piston_law.Pistons) or len(p.masses)!=1:raise ValueError('Sealed aggregate mount requires exactly one owned pneumatic piston')
+            plant=self.pneumatic.plant
+            if p.masses[0]!=plant.piston_mass or p.axes[0]!=self.pneumatic.piston_axis_local:raise ValueError('Piston mass and axis must match their pneumatic owner')
+            if plant.supply_area or plant.vent_area:raise ValueError('Moving pneumatic join is sealed-only until advected momentum is owned')
+            piston_law.residual_inventory(p,self.mechanical.dry_mass,np.diag(self.mechanical.dry_inertia))
         if self.valves is not None and (not isinstance(self.valves,valve_law.Parameters) or self.pneumatic is None):raise ValueError('Valve model requires its pneumatic plant')
         if self.dump is not None and (not isinstance(self.dump,dump_law.Parameters) or self.dump.off_voltage_V>=self.electrical.gear.circuit.dump_voltage):raise ValueError('Explicit ordered dump hysteresis required')
         if self.dump is not None and self.dump.thermal_hysteresis_K is not None and (self.thermal is None or self.thermal.shutdown_K[3]<=self.dump.thermal_hysteresis_K):raise ValueError('Dump protection requires owned thermal model and positive recovery temperature')
@@ -118,6 +127,7 @@ def validate(m,s):
     else:
         if not isinstance(s.pneumatic_state,tuple) or not isinstance(s.pneumatic_control,pneumatic_law.Control):raise ValueError('Complete pneumatic state/control required')
         pneumatic_law.gas(pneumatic_plant(m,s.q),s.pneumatic_state)
+        if m.pneumatic_mount is not None and s.pneumatic_control.leakage_area:raise ValueError('Moving sealed reference forbids unowned leakage momentum')
     if not isinstance(s.valve_state,tuple):raise ValueError('Immutable owned valve state required')
     if m.valves is None:
         if s.valve_state:raise ValueError('Valve state requires its physical owner')
@@ -139,6 +149,10 @@ def accounted(m,s):
         mechanical=compiled.mechanical_energy(compiled.parameters(m.mechanical),q,v)
     else:mechanical=w.kinetic(m.mechanical,q,v)+w.potential(m.mechanical,q)
     pneumatic=0. if m.pneumatic is None else pneumatic_law.accounted(pneumatic_plant(m,q),s.pneumatic_state)
+    if m.pneumatic_mount is not None:
+        x,pv=s.pneumatic_state[4:6]
+        _,_,dK,dV=piston_law.correction(m.pneumatic_mount,q[3:6],v[:6],[x],[pv],m.mechanical.gravity)
+        pneumatic+=dK+dV-.5*m.pneumatic.plant.piston_mass*pv*pv
     pilot_heat=0. if m.valves is None else s.valve_state[2]
     return float(mechanical+pneumatic+pilot_heat+mesh_law.evaluate(m.mesh_contact,m.electrical.gear,delta,0.)['energy']
                  +.5*c.inductance*i*i+.5*c.bus_capacity*bus*bus+.5*c.chemical_capacity*(ocv*ocv-c.empty_voltage**2)+sum(s.circuit[3:])+s.clutch_heat+s.brake_heat+s.environment_heat+sum(s.drive_loss_heat))
@@ -173,13 +187,14 @@ def thermal_balance(m,s):
 
 def pneumatic_plant(m,q):
     from dataclasses import replace
+    if m.pneumatic_mount is not None:return replace(m.pneumatic.plant,piston_gravity=0.)
     rotation,_=w.rotation(np.asarray(q)[3:6])
     gravity=float(np.asarray(m.mechanical.gravity)@rotation@np.asarray(m.pneumatic.piston_axis_local))
     return replace(m.pneumatic.plant,piston_gravity=gravity)
 
 
 def supported_pneumatic(m,fixed):
-    if m.pneumatic is not None and not set(range(6))<=set(fixed):raise ValueError('Pneumatic moving-mass join currently requires fixed housing')
+    if m.pneumatic is not None and m.pneumatic_mount is None and not set(range(6))<=set(fixed):raise ValueError('Pneumatic moving-mass join currently requires fixed housing')
 
 
 def capacity_limits(m,stored,caps,pneumatic=()):
@@ -283,7 +298,20 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
             if np.shape(extra)!=(m.mechanical.size,) or not np.all(np.isfinite(extra)) or len(heat)!=2:raise ValueError('Friction force/heat dimensions')
             for value in heat:finite(float(value),'friction heat rate',nonnegative=True)
             f+=extra
-        if _rates_only:
+        valve_rates=();fractions=None;gas_rates=None
+        if m.valves is not None:
+            valve_rates,valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]));fractions=valve['flow_fractions']
+        if plant is not None:gas_rates=pneumatic_law.evaluate(plant,y[pneumatic_start:pneumatic_end],s.pneumatic_control,flow_fractions=fractions)[0]
+        if m.pneumatic_mount is not None and not _rates_only:
+            condensed,_,_=piston_dynamics.reduced(m,q,v,f,y[pneumatic_start:pneumatic_end],gas_rates)
+            if locked is None:
+                acc=np.linalg.solve(condensed.mass,condensed.load);full_acc=acc;reactions={}
+            else:acc,full_acc,reactions=piston_dynamics.constrained(condensed,locked,zz,uu)
+            gas_rates[5]=condensed.recover_acceleration(full_acc)[0]
+            limits=capacity_limits(m,y[heat_end:heat_end+thermal_count],(clutch_capacity,brake_capacity),y[pneumatic_start:pneumatic_end])
+            for kind,value in reactions.items():
+                if not _event_probe and abs(value)>limits[0 if kind=='clutch' else 1]+1e-10:raise CapacityTransition(kind)
+        elif _rates_only:
             # Heat/electrical ports depend on state, not acceleration. Reuse
             # their exact expressions without an unnecessary mass solve.
             acc=np.zeros(n);reactions={}
@@ -307,10 +335,7 @@ def interval(m,s,*,request=0.,clutch_capacity=10.,brake_capacity=10.,isolated=No
         if m.thermal is not None:
             stored,cooling=thermal_law.rates(m.thermal,y[heat_end:heat_end+thermal_count],result[2*n+3:heat_end])
             result=np.concatenate((result,stored,cooling))
-        valve_rates=();fractions=None
-        if m.valves is not None:
-            valve_rates,valve=valve_law.evaluate(m.valves,y[pneumatic_end:],s.pneumatic_control,float(circuit[1]));fractions=valve['flow_fractions']
-        if plant is not None:result=np.concatenate((result,pneumatic_law.evaluate(plant,y[pneumatic_start:pneumatic_end],s.pneumatic_control,flow_fractions=fractions)[0],valve_rates))
+        if plant is not None:result=np.concatenate((result,gas_rates,valve_rates))
         return result
     y=np.concatenate((z,u,s.circuit,(s.clutch_heat,s.brake_heat,s.environment_heat),s.drive_loss_heat if m.drive_loss is not None else (),s.thermal_energy,s.thermal_export,s.pneumatic_state,s.valve_state))
     def finish(final,elapsed,check=True):

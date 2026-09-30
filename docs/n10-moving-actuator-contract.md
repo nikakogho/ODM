@@ -96,3 +96,62 @@ bounded central Newton probes. It does not reset physical state or weaken
 energy/momentum gates. No flow, disc torque or whole-device integration is
 credited by these short sealed references. Next: bound gas transport/vent
 mechanics and join the accepted internal masses into the selected runtime.
+
+## Common generalized-runtime join
+
+The runtime now has an opt-in `pneumatic_mount` for one sealed aggregate
+piston. The gas state remains the sole owner of piston position/velocity;
+the cable coordinate layout is unchanged. Exact internal-coordinate elimination
+modifies the mass/load used by both continuous evolution and clutch/brake mode
+selection. Constraint projection recovers the piston velocity impulse and
+accounts signed full-system kinetic work. Gravity and relative kinetic energy
+are counted once. No new general-purpose solver is introduced.
+
+The old fixed-housing path remains the default. Moving gas flow and leakage
+are explicitly rejected on this new path. A single aggregate piston does not
+represent the independently jammed pair already studied in the separate
+reference. Constant gas mass is still allocated to its housing; gas COM motion
+and through-flow momentum are not silently qualified by this join.
+
+`work/n10-mounted-runtime-tests-v1` passes 38 source-frozen new and legacy
+tests in 190.07 s: independent body-rate mechanics, condensation/saddle solves,
+real mode impulses, exact next-step restart, held-housing equivalence, shared
+RHS/mode mass, electrical and existing supported pneumatic/valve regressions.
+The longer coupled trajectory/restart campaign is a separate required gate.
+
+The first common-runtime trajectory campaign completes both 20 ms free-body
+runs (1e-8 and 1e-9); it then fails in the restart test harness while restoring
+in-memory tuples through a JSON-only parser. It is retained as overall failed
+in `work/n10-mounted-runtime-reference-v1`. The repair serializes through JSON
+and reconstructs the explicit hybrid modes; no physical equation or trajectory
+tolerance is changed. A new v2 campaign reruns both trajectories and restart.
+
+V2 times out during first-interval heat quadrature and remains failed. Reusing
+the already accepted v1 physical pair avoids erasing or repeatedly rerunning
+that work: `work/n10-mounted-runtime-restart-v1` verifies every physical parent
+dependency and permits only the exact two-line JSON/hybrid reconstruction
+repair in the driver. The actual 10-to-20 ms restart passes in 166.40 s, with
+zero differences at the shared saved clocks. The v1 time pair passes the
+declared state gates; its larger energy residual is 1.1234e-7 J and momentum
+residuals remain below 1e-13. No unfinished v2 interval is reused.
+
+This is a 20 ms free-body piston/cable/rotor witness with brake friction set
+to zero. Nonzero brake/clutch impulse and constrained-force joins are covered
+by the separate tests; a full moving brake lifecycle is not claimed from this
+trajectory. N04 component-level piston ownership, independent caliper states,
+moving flow and a full free-body actuator mission remain open.
+
+## Vent-recoil omission is not yet justified
+
+`work/n10-gas-motion-bounds-v1` uses actual exported mass from the supported
+regulated trace and the conditional ideal-gas enthalpy speed ceiling
+`sqrt(2 cp Tmax)`, with a declared 500 K gas-domain ceiling. The sampled maximum
+is 386.646 K, not a measured temperature or a proof of all intersample extrema.
+Three cycles export 12.099 g. Fully aligned exhaust gives an impulse ceiling
+of 12.127 N s. At assumed lower inertial masses of 55.21448 / 175.21448 kg this
+corresponds to 0.220 / 0.0692 m/s; a 0.4 m lever gives 4.851 N m s angular
+impulse. These are intentionally broad conditional bounds, not predicted
+motion, an updated mass inventory, or a demonstration that this disturbance
+will occur. They do not support ignoring exhaust recoil in free-body use.
+An explicit exhaust-direction/momentum port or a tighter mission-specific
+bound is required before opening the moving-flow guard.

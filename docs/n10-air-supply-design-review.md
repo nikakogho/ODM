@@ -112,3 +112,19 @@ impulse recovery. Internal piston velocity must change during a housing
 impulse; projecting only the outer velocity violates internal momentum.
 Nonzero-target impulse work is signed work, not automatically dissipated heat.
 This port is preparation for the common runtime, not an already-completed join.
+
+The numerical pressure-limit root for the fail-open case is 0.409104 s.
+The saved-state figure is `work/n10-regulated-supply-figure-v2/regulated-supply.png`;
+it distinguishes trapped pressure from pad application and does not draw a
+trajectory after that root.
+
+Public relief-valve research found the
+[Parker P3RA102BP catalogue](https://www.parker.com/content/dam/Parker-com/Literature/Literature-Files/pneumatic/Literature/FRL/0700P-E_E-Precision-Regulators.pdf),
+pages E22--E23: a pressure-operated vent with a nominal 40 SCFM rating at
+100 psig and a published pressure/flow curve. That nominal point does not
+establish protection below the caliper maximum or against the regulator's
+worst failed-open flow. Direct download was denied and the web screenshot
+timed out, so the curve was not visually qualified or digitized. No particular
+relief model, pressure setting or response time is selected on that basis.
+The catalogue also prohibits a bottled-gas connection; applicability to the
+proposed compressed-air reservoir arrangement must not be presumed.
