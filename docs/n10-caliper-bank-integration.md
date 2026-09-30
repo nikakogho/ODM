@@ -21,14 +21,22 @@ recorded energy error 4.78e-9 J and maximum interval air-mass imbalance
 2.78e-17 kg. Final payload speed is 0.000953 m/s; final active-disc capacity
 is 251.956 Nm. These are outputs of the assumed supported plant, not ratings.
 
-This is a normal-run result pending temporal comparison and fresh-process
-replay. The 1e-8 case and isolated-tail replay are running. The extended
+This is a normal-run result pending temporal comparison. The 1e-8 case is
+running. The fresh-process isolated-tail replay passes in 163.464 s across
+70 intervals with an **exact all-state final match** and unchanged sources
+(`work/n10-bank-service-restart-v1`). It is not yet every-phase replay.
+The extended
 comparison retains every independent bank state and both tank/manifold plus
 all chamber pressures; 11 comparison/legacy tests pass in 0.414 s, including
 deliberate stowed-side-state and pressure corruptions. Limits were declared
 before the tight run; pressure comparison remains 50 Pa and valve fractions
 1e-5, with mass 1e-8 kg, gas/export energy 0.001 J, piston position 1e-6 m
 and piston speed 1e-4 m/s for the full-state bank comparison.
+
+The source-bound four-panel figure in `work/n10-bank-service-figure-v2` was
+rendered and visually inspected. It shows actual saved motion, each caliper's
+pressure, active-disc capacity and motor current, with explicit fixed-housing
+and unqualified-hardware labels. It is not a simulated free wearer animation.
 
 ## Ownership and domain
 
