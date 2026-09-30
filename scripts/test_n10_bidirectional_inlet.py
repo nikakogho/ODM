@@ -48,20 +48,26 @@ class Tests(unittest.TestCase):
         c=gas.Control(release=True);runs=[];grid=np.linspace(0.,2.,201)
         # Fixed-volume supported reference: piston constraint does zero work.
         def rhs(t,z):
-            r,_=b.evaluate(gas.evaluate,p,z,c,flow_fractions=(1.,0.))
-            r[4:6]=0.;return r
+            full=y.copy();full[:4]=z
+            r,_=b.evaluate(gas.evaluate,p,full,c,flow_fractions=(1.,0.))
+            return r[:4]
+        def jac(t,z):
+            columns=[]
+            for k,h in enumerate(1e-7*np.maximum(abs(z),[.001,1.,.001,1.])):
+                plus=z.copy();minus=z.copy();plus[k]+=h;minus[k]-=h
+                columns.append((rhs(t,plus)-rhs(t,minus))/(2*h))
+            return np.column_stack(columns)
         def entropy(z):
             return sum(m*(p.cv*np.log(u/(m*p.cv))-p.gas_constant*np.log(m/volume))
                 for m,u,volume in ((z[0],z[1],p.reservoir_volume),(z[2],z[3],p.dead_volume)))
         for tolerance,step in ((1e-8,.01),(1e-9,.005)):
-            s=solve_ivp(rhs,(0.,2.),y,method='Radau',rtol=tolerance,atol=tolerance*1e-3,max_step=step,t_eval=grid)
+            s=solve_ivp(rhs,(0.,2.),y[:4],method='Radau',jac=jac,rtol=tolerance,atol=tolerance*1e-3,max_step=step,t_eval=grid)
             self.assertTrue(s.success);runs.append(s.y)
             np.testing.assert_allclose(s.y[0]+s.y[2],y[0]+y[2],rtol=0.,atol=1e-12)
             np.testing.assert_allclose(s.y[1]+s.y[3],y[1]+y[3],rtol=0.,atol=1e-8)
             self.assertGreater(s.y[0,-1],y[0]);self.assertLess(s.y[2,-1],y[2])
             entropies=np.array([entropy(z) for z in s.y.T])
             self.assertGreater(entropies[-1],entropies[0]);self.assertGreaterEqual(min(np.diff(entropies)),-1e-10)
-            np.testing.assert_array_equal(s.y[4:6],np.zeros((2,len(grid))))
         np.testing.assert_allclose(runs[0],runs[1],rtol=1e-7,atol=1e-7)
 
 

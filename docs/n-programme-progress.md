@@ -18,6 +18,12 @@ It remains a conditional component candidate, not a complete service cycle;
 the tighter unreduced timeout and old timing failure remain retained.
 See [arming decision and uncertainty](n10-arming-decision.md).
 
+The ideal one-way inlet assumption now has an explicit
+[real-part/topology audit](n10-inlet-topology-decision.md). A bidirectional
+alternative passes the paired component arming screen and separate reverse-
+transfer conservation/entropy tests, but is not yet in the common mission.
+Real small check valves cannot be credited as lossless, leak-free substitutes.
+
 N09 and N10 are active; N11–N18 are not complete. N01–N08 have the scoped checkpoints
 described below, including reduced rather than final distributed missions.
 Historical package masses and passes below belong to their named snapshots.
