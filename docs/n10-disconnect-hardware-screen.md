@@ -113,3 +113,9 @@ be included before substituting it for the current ideal engaged clutch in
 the power-loss traces; the timing table does not guarantee loaded release.
 The brake remains downstream. An interlock that closes only the brake does
 not, by itself, establish the timing/order of both mechanical load paths.
+
+An additional [custom dog geometry screen](n10-custom-dog-screen.md) now
+retains explicit mass/inertia, phase and necessary stress bounds. Two of 16
+material/load-sharing hypotheses fail even its limited yield-ratio screen.
+Its 1.41649 kg subtotal includes an unrealized actuator allowance and is not
+a selected lighter replacement. No runtime or package promotion is credited.
