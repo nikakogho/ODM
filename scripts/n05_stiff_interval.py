@@ -64,7 +64,7 @@ All attempts share the existing 120-second interval review budget.
         return end,row
 
 
-def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau',ledger_method='global',heat_error_limit=1e-7,wall_budget=120.,mechanical_jacobian='finite',error_scale='uniform',_budget=None):
+def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,brake_capacity=145.,isolated=False,tolerance=1e-8,maximum_step=.002,command=None,state_events=(),diagnostics=None,sample_times=(),on_sample=None,jacobian_step=1e-6,method='Radau',ledger_method='global',heat_error_limit=1e-7,wall_budget=120.,mechanical_jacobian='finite',error_scale='uniform',_budget=None,capacity_release=None):
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
@@ -76,7 +76,11 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if len(sample_times) and not callable(on_sample):raise ValueError('Sample callback required')
     caps=(clutch_capacity,brake_capacity);known=() if state.modes is None else tuple(i for i,k in enumerate(state.modes) if k==0)
     if command is not None and not callable(command):raise ValueError('Pure explicit controller callback required')
-    selected=a.h.select(m,state.drive,caps,known_zero=known,environment=env,fixed=fixed)
+    if capacity_release is None:
+        selected=a.h.select(m,state.drive,caps,known_zero=known,environment=env,fixed=fixed)
+    else:
+        from scripts import n09_capacity_release as release
+        selected=release.select(m,env,state,capacity_release,caps,fixed)
     static=tuple(i for i,k in enumerate(selected) if k==0)
     mode='both' if len(static)==2 else 'clutch' if static==(0,) else 'brake' if static==(1,) else 'free'
     start=replace(state.drive,mode=mode)
@@ -222,6 +226,6 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         nfev=solution.nfev,njev=solution.njev,nlu=solution.nlu,elapsed_s=time.perf_counter()-began,method=method,jacobian_step=jacobian_step,
         mechanical_jacobian=mechanical_jacobian if (free_derivative is not None or prepared is not None or brake_derivative is not None) else 'finite',error_scale=error_scale,
         absolute_tolerance=np.asarray(absolute_tolerance).tolist(),
-        heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,
+        heat_quadrature_correction_J=correction,heat_quadrature=quadrature_info,ledger_method=ledger_method,ledger_calls=ledger_calls,energy_error_J=after-before,selected_modes=selected,capacity_release=capacity_release,
         accepted_midpoint_peak_current_A=current_peak,accepted_midpoint_peak_person_speed_m_s=person_speed_peak,
         accepted_midpoint_diagnostic_peaks=peaks)

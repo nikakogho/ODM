@@ -20,8 +20,11 @@ time comparison now passes after a reviewed exact-state continuation. The
 cable remains taut in that case. The stronger disturbance reaches geometric
 slack at 0.063913 s but stalls numerically after 0.073913 s; re-tension remains
 unqualified. The 810 kN rigidity case reaches the actual 145 N m brake-capacity
-event at 0.346275 s. Its held-brake trajectory correctly stops there; slip and
-event refinement are not yet qualified. The original budget failures remain.
+event at 0.346275 s. An exact-state suffix now slips, pays out 1.2635 mm and
+recaptures at 0.372343 s, completing to 0.4 s with energy accounting intact.
+The full initial-state temporal/event comparison is running; spatial and
+full-case qualification are not yet claimed. The original budget failures remain.
+See [capacity release results](n09-capacity-release-results.md).
 See [direct-route results](n09-direct-route-results.md).
 
 The old free-release fixture is not a finished harness: two collinear straps

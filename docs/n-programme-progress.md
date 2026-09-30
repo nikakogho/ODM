@@ -397,3 +397,10 @@ receipt is retained and further tuning is parked. Seventeen separately selected
 frame/bending/Newton tests pass, with imported work helpers explicitly included
 in the source manifest. No sums of these overlapping test counts are claimed.
 Next is the actual 810 kN brake-capacity transition; N09 remains open.
+
+The actual 810 kN capacity-root suffix now completes to 0.4 s: 1.2635 mm
+payout, 4.0258 J brake heat, and recapture after 26.0681 ms. Its energy error
+is 2.36e-8 J and sources are unchanged. The guarded event join changes no
+physical state and passes the initial five capacity/zero-slip checks. A full
+initial-state baseline/tighter-time campaign is active; no temporal/spatial
+pass or N09 completion is inferred from this development suffix.
