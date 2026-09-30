@@ -36,5 +36,23 @@ class Tests(unittest.TestCase):
             end,_=held.tail(m,e,s,end_s=4.,fixed=f,tolerance=1e-7,mechanical_jacobian='fixed-bank')
         call.assert_called_once();self.assertEqual(end.drive.time,4.)
 
+    def test_tail_keeps_absolute_sample_boundaries_not_accumulated_steps(self):
+        m,e,s,f,_=held.service.fixture('healthy')
+        start=16.139999999999997
+        s=replace(s,drive=replace(s.drive,time=start,isolated=True)); actual=[]
+        def step(mm,ee,state,dt,**kw):
+            actual.append(state.drive.time+dt)
+            return replace(state,drive=replace(state.drive,time=state.drive.time+dt)),dict(event=None,energy_error_J=0.)
+        expected=[];now=start;index=1615
+        while now<16.84-1e-12:
+            if now>=index*.01-1e-12:index+=1
+            now=min(16.84,now+.01,index*.01);expected.append(now)
+        with patch.object(held.service.core.stiff,'advance',side_effect=step):
+            held.tail(m,e,s,end_s=16.84,fixed=f,tolerance=1e-7,controller_grid=(0.,1615,.01))
+        self.assertEqual(actual,expected)
+        legacy=[];now=start
+        while now<16.84-1e-12:now=min(16.84,now+.01);legacy.append(now)
+        self.assertNotEqual(actual,legacy)
+
 
 if __name__=='__main__':unittest.main()

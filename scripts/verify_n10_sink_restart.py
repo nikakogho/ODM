@@ -8,14 +8,22 @@ import time
 from scripts import run_n10_sink_service as service
 
 
-def tail(m,env,state,*,end_s,fixed,tolerance,mechanical_jacobian='finite'):
+def tail(m,env,state,*,end_s,fixed,tolerance,mechanical_jacobian='finite',controller_grid=None):
     if not state.drive.isolated or not state.drive.time<end_s or tolerance not in (1e-7,1e-8):
         raise ValueError('Actual isolated state and later finite endpoint required')
     if mechanical_jacobian not in ('finite','fixed-bank'):raise ValueError('Qualified Jacobian method required')
+    if controller_grid is not None:
+        epoch,index,period=controller_grid
+        if type(index) is not int or index<0 or period!=.01 or epoch<0:raise ValueError('Saved 10 ms absolute control clock required')
+        if not state.drive.time-1e-12<=epoch+index*period<=state.drive.time+period+1e-12:raise ValueError('Next saved control tick required')
     start=state.drive.time;intervals=[]
     while state.drive.time<end_s-1e-12:
         now=state.drive.time
-        state,row=service.core.stiff.advance(m,env,state,min(end_s,now+.01)-now,fixed=fixed,
+        end=min(end_s,now+.01)
+        if controller_grid is not None:
+            if now>=epoch+index*period-1e-12:index+=1
+            end=min(end,epoch+index*period)
+        state,row=service.core.stiff.advance(m,env,state,end-now,fixed=fixed,
             command=lambda s:0.,clutch_capacity=0.,brake_capacity=None,isolated=True,
             tolerance=tolerance,maximum_step=.001,mechanical_jacobian=mechanical_jacobian)
         intervals.append(row)

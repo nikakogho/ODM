@@ -70,3 +70,24 @@ The actual trace was rendered and inspected in
 `work/n10-armed-bidirectional-service-figure-v2/service-trace.png`. V1's legend
 partially obscured the cold exhaust minimum; v2 moves it clear of that result.
 The figure does not animate a failed solver prefix or represent a free wearer.
+
+## Exact isolated-tail replay
+
+The first replay (`work/n10-armed-bidirectional-tail-replay-v1`) completes
+70 intervals with small energy residuals but **fails exact final-state match**.
+Its helper repeatedly added 10 ms; the original sampled controller also clips
+each interval to its absolute next sample clock. Those floating-point schedules
+are not identical. The failure was not excused as “close enough.”
+
+The helper now restores the saved absolute epoch, sample index and sample
+period. An explicit clock-only counterexample checks that it matches the
+original scheduling rule and differs from the old accumulated-step helper.
+Nine selected new/legacy replay checks pass in 0.900 s, unchanged sources:
+`work/n10-absolute-tail-clock-tests-v2`.
+
+The fresh physical replay (`work/n10-armed-bidirectional-tail-replay-v2`)
+then matches **every final physical state exactly**, over all 70 intervals
+from 16.14 to 16.84 s. Maximum interval energy discrepancy is 5.82e-10 J;
+elapsed time is 167.865 s and physical sources are unchanged. The replay now
+also retains its complete final state and expected-state hash for diagnosis.
+This closes this isolated-tail check, not all-phase restart or time refinement.
