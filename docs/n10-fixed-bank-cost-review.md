@@ -59,3 +59,24 @@ preserving every 10 ms observation/memory tick and the same command function.
 Motion-active sampling and all physical event boundaries must remain intact.
 This may remove redundant restarts, not lower the control rate or discard
 state/history. Validate the batch against the unbatched common trajectory.
+
+The service schedule now owns `charge_before_release_s` explicitly (default
+0.2 s preserves the previous timing). New fresh-bank options also record the
+release wait, derivative method and inactive batch interval in results and
+checkpoints. Timing is validated before expensive physical initialization;
+the temporal-pair comparator rejects mismatched numerical settings.
+
+The inactive-memory utility retains each original 10 ms tick. Delayed updates
+must have exactly one accepted physical observation, cannot cross into active
+motion, and leave the integral output unchanged. A tick at an actual event
+boundary uses the current post-event state. Twenty-six selected schedule,
+controller and comparison checks pass in 1.265 s; eleven selected wrapper/
+sampling/comparison checks pass in 0.958 s. These overlapping suites must not
+be summed as unique coverage. The 50 ms common-interval comparison and a
+synthetic released/moving interval comparison are still required.
+
+The moving datum is explicitly synthetic: it sets 0.1 m/s paid/payload motion,
+consistent shaft speeds, an equilibrated 1.8 mm active piston clearance and
+the actual release guard. It does not claim to have performed the release
+transition or reached that motion through a controller. Its sole purpose is
+to challenge the derivative shortcut outside the previously held subspace.

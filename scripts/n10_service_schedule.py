@@ -17,6 +17,7 @@ class Schedule:
     unload_s: float = .3
     hold_s: float = .7
     release_wait_s: float = .2
+    charge_before_release_s: float = .2
 
     def __post_init__(self):
         for name,value in vars(self).items():
@@ -26,7 +27,7 @@ class Schedule:
                 raise ValueError('Phase boundaries must lie on the 10 ms output grid')
 
     @property
-    def release(self):return self.start_s+.2
+    def release(self):return self.start_s+self.charge_before_release_s
     @property
     def motion_start(self):return self.release+self.release_wait_s
     @property

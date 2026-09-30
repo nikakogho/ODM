@@ -5,7 +5,7 @@ parameter/state data is copied exactly, checked for integrity, and both methods
 start a NEW diagnostic. No historical acceptance/source check is overwritten.
 """
 import argparse,hashlib,json,time
-from dataclasses import asdict
+from dataclasses import asdict,replace
 from pathlib import Path
 import numpy as np
 from scripts import continue_n10_service_cycle as cycle,artifact_json
@@ -26,17 +26,35 @@ def imported(path):
     return m,env,state,cp
 
 
-def run(output,inputs):
+def released_motion(m,state):
+    """Declared synthetic moving initial datum, not a completed release path."""
+    d=cycle.core.d;p=m.caliper_bank;g=p.supply.caliper;y=np.array(state.drive.bank_state);x=.0018
+    pressure=g.ambient_pressure+(g.spring_preload+g.spring_stiffness*x)/g.piston_area
+    volume=g.dead_volume+g.piston_area*x
+    for i in p.active_calipers:
+        y[5+8*i]=pressure*volume/(g.gas_constant*g.ambient_temperature)
+        y[6+8*i]=pressure*volume/(g.gamma-1);y[7+8*i]=x;y[8+8*i]=0.
+        y[p.air_size+3*i:p.air_size+3*i+2]=[1.,0.]
+    v=list(state.drive.v);v[6]=v[7]=.1
+    radius=d.w.winding_radius(m.mechanical,state.drive.q[6]);v[-1]=.1/radius;v[-2]=m.electrical.gear.ratio*v[-1]
+    s=replace(state.drive,v=tuple(map(float,v)),bank_state=tuple(map(float,y)),mode='clutch')
+    result=cycle.core.h.State(s,(0,2));d.validate(m,s)
+    if not cycle.core.guards.release_ready(m,result)['passed']:raise ValueError('Synthetic released datum must meet the actual release guard')
+    return result
+
+
+def run(output,inputs,moving=False):
     if output.exists():raise ValueError('Fresh comparison required')
     output.mkdir(parents=True);began=time.perf_counter()
     def manifest():return {**cycle.sources(),str(Path(__file__)):hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     sources=manifest();protocol=dict(scope=__doc__,sources=sources,inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
         methods=['finite','fixed-bank'],tolerance=1e-7,maximum_step_s=.001,duration_s=.01,investigation_budget_s=600.,
-        gates=dict(event_clock_s=1e-8,position=1e-8,velocity=1e-7,electrical=1e-6,bank=1e-6,thermal=1e-6,energy_J=1e-6,mass_kg=1e-10))
+        synthetic_released_motion=moving,gates=dict(event_clock_s=1e-8,position=1e-8,velocity=1e-7,electrical=1e-6,bank=1e-6,thermal=1e-6,energy_J=1e-6,mass_kg=1e-10))
     (output/'protocol.json').write_text(artifact_json.dumps(protocol),encoding='utf-8');cases=[]
     for path in inputs:
         if time.perf_counter()-began>600:break
         m,env,state,cp=imported(path);fixed=tuple(cp['fixed']);schedule=cp['runtime']['payload']['schedule'][0]
+        if moving:state=released_motion(m,state)
         request=schedule['request'];capacity=schedule['clutch_capacity'];isolated=state.drive.isolated
         started=time.perf_counter()
         y,rhs,_=cycle.core.d.interval(m,state.drive,request=request,clutch_capacity=capacity,brake_capacity=None,isolated=isolated,fixed=fixed,environment=env,_event_probe=True)
@@ -60,7 +78,7 @@ def run(output,inputs):
             checks['energy']=max(abs(r['interval']['energy_error_J']) for r in rows)<=1e-6
             checks['mass']=max(r['interval']['pneumatic_mass_error_kg'] for r in rows)<=1e-10
             checks['methods_reported']=[r['interval']['mechanical_jacobian'] for r in rows]==protocol['methods']
-        case=dict(input=str(path),preparation_s=prepare,rows=rows,checks=checks,errors=errors,passed=all(checks.values()))
+        case=dict(input=str(path),synthetic_released_motion=moving,initial=asdict(state),preparation_s=prepare,rows=rows,checks=checks,errors=errors,passed=all(checks.values()))
         cases.append(case);(output/f'{len(cases)}.json').write_text(artifact_json.dumps(case),encoding='utf-8')
     result=dict(cases=cases,elapsed_s=time.perf_counter()-began,sources_unchanged=sources==manifest(),complete=len(cases)==len(inputs))
     result['passed']=result['complete'] and result['sources_unchanged'] and all(c['passed'] for c in cases)
@@ -68,4 +86,4 @@ def run(output,inputs):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('inputs',type=Path,nargs='+');a=p.parse_args();run(a.output,a.inputs)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('inputs',type=Path,nargs='+');p.add_argument('--released-motion',action='store_true');a=p.parse_args();run(a.output,a.inputs,a.released_motion)

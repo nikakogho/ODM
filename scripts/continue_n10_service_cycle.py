@@ -14,6 +14,7 @@ from scripts import run_n10_sink_service as source,n10_transfer_timing as transf
 from scripts import n10_absolute_schedule as absolute,n10_completed_parent_provenance as provenance
 from scripts import n10_pi_control as pi
 from scripts import n10_service_actuation as actuation,artifact_json
+from scripts import n10_inactive_sampling as inactive_sampling
 
 core=source.core
 
@@ -26,7 +27,7 @@ def progress(before,after,row,join,zero_count):
 
 
 def sources():
-    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__,pi.__file__,actuation.__file__,artifact_json.__file__)}}
+    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__,pi.__file__,actuation.__file__,artifact_json.__file__,inactive_sampling.__file__)}}
 
 
 def load(checkpoint):
@@ -61,13 +62,17 @@ def reengage(m,env,state,fixed):
     return replace(state,drive=replace(state.drive,isolated=False)),check
 
 
-def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None,controller='loss-inverse',caliper_bank=False):
+def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None,controller='loss-inverse',caliper_bank=False,initial_charge_s=.2,release_wait_s=None,mechanical_jacobian='finite',inactive_batch_s=.01):
     began=time.perf_counter()
     if output.exists():raise ValueError('Fresh cycle output required')
     if travel not in (-.4,.4) or tolerance not in (1e-7,1e-8) or not 0<budget_s<=1800:
         raise ValueError('Declared cycle direction and numerical budget required')
     if controller not in ('loss-inverse','integral'):raise ValueError('Explicit controller candidate required')
     if type(caliper_bank) is not bool or (caliper_bank and (checkpoint is not None or initial_variant is not None or controller!='integral')):raise ValueError('Bank is a fresh integral-control configuration, never a changed running parent')
+    if mechanical_jacobian not in ('finite','fixed-bank') or inactive_batch_s not in (.01,.05):raise ValueError('Declared service numerical option required')
+    if (mechanical_jacobian!='finite' or inactive_batch_s!=.01 or initial_charge_s!=.2 or release_wait_s is not None) and not caliper_bank:raise ValueError('New arming/numerical options require the fresh bank reference')
+    # Validate user timing before the expensive physical initialization.
+    absolute.Schedule(charge_before_release_s=initial_charge_s,release_wait_s=.2 if release_wait_s is None else release_wait_s)
     if checkpoint is not None:
         if initial_variant is not None:raise ValueError('No physical variant change across a running cycle')
         m,env,prior,cp,input_hash=load(checkpoint);fixed=tuple(cp['fixed'])
@@ -84,7 +89,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         prior=state;offset=source.thermal_offset(m,state)
         cp=dict(condition='healthy',initial_thermal_offset_J=offset,physical_energy_reference_J=core.h.accounted(m,state)+env.potential(state.drive.q)+offset,cycle_index=-1)
         input_hash=None;engagement=dict(initialization=True,initial_check=initial_check)
-    profile=absolute.Schedule(start_s=state.drive.time,motion_duration_s=1.5,settle_s=.9,release_wait_s=1. if m.caliper_bank is not None else .2)
+    profile=absolute.Schedule(start_s=state.drive.time,motion_duration_s=1.5,settle_s=.9,charge_before_release_s=initial_charge_s,release_wait_s=(1. if m.caliper_bank is not None else .2) if release_wait_s is None else release_wait_s)
     transfer=transfer_timing.Transfer(profile)
     output.mkdir(parents=True);manifest=sources();initial=state
     energy=cp['physical_energy_reference_J'];offset=cp['initial_thermal_offset_J'];length=state.drive.q[6]
@@ -117,6 +122,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             controller_memory=asdict(memory) if controller=='integral' else None,controller_sample_index=sample_index,
             controller_unload_force_N=unload_force,
             controller_acceleration_mass_kg=acceleration_mass,
+            mechanical_jacobian=mechanical_jacobian,inactive_batch_s=inactive_batch_s,
             accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]))
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
@@ -133,11 +139,8 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             now=state.drive.time
             if time.perf_counter()-began>budget_s:raise RuntimeError('Continuous cycle review budget')
             if controller=='integral' and now>=profile.start_s+sample_index*parameters.sample_s-1e-12:
-                tick=profile.start_s+sample_index*parameters.sample_s
-                if abs(now-tick)>1e-10:raise RuntimeError('Controller clock skipped')
-                target=profile.target(float(tick),length,travel if motion else 0.)[0]
-                memory=memory.update(parameters,float(tick),state.drive.q[6]-target,active=motion and now<profile.motor_stop-1e-12)
-                controller_samples.append(asdict(memory));sample_index+=1
+                memory,sample_index,updates=inactive_sampling.ticks(parameters,memory,sample_index,profile,now,state.drive.q[6],samples,length=length,travel=travel,motion=motion)
+                controller_samples.extend(asdict(row) for row in updates)
             if now>=profile.release-1e-12 and preload is None:
                 y,rhs,_=core.d.interval(m,state.drive,request=command(state.drive),clutch_capacity=120.,brake_capacity=None,fixed=fixed,environment=env)
                 rhs(y);preload=float(rhs.last_reactions.get('brake',float('inf')));save('preload')
@@ -161,12 +164,13 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
                     isolated=True;isolation_length=state.drive.q[6];state=replace(state,drive=replace(state.drive,isolated=True));save('isolation')
             release=profile.release-1e-12<=now<profile.motor_stop-1e-12 and (release_check is None or motion)
             state=replace(state,drive=actuation.release(m,state.drive,release))
-            end=min(transfer.completion,now+.01,*[b for b in (*boundaries,transfer.isolation_request) if b>now+1e-12])
-            if controller=='integral':end=min(end,profile.start_s+sample_index*parameters.sample_s)
+            batch=controller=='integral' and not motion and now<profile.motion_start-1e-12
+            end=min(transfer.completion,now+(inactive_batch_s if batch else .01),*[b for b in (*boundaries,transfer.isolation_request) if b>now+1e-12])
+            if controller=='integral' and not batch:end=min(end,profile.start_s+sample_index*parameters.sample_s)
             times=np.clip(grid[(grid>samples[-1]['time_s']+1e-12)&(grid>=now-1e-12)&(grid<=end+1e-12)]-now,0.,end-now)
             caps=(0. if isolated else 120.,None)
             state,row=core.stiff.advance(m,env,state,end-now,fixed=fixed,command=command,clutch_capacity=caps[0],brake_capacity=None,
-                isolated=isolated,tolerance=tolerance,maximum_step=.001,sample_times=times,on_sample=lambda s:record('sample',s))
+                isolated=isolated,tolerance=tolerance,maximum_step=.001,sample_times=times,on_sample=lambda s:record('sample',s),mechanical_jacobian=mechanical_jacobian)
             intervals.append(row);record(row['event'] or 'interval')
             if row['event']=='bus_overvoltage' or (row['event'] and row['event'].startswith('bank_')):terminal=row['event'];break
             join=None
@@ -196,6 +200,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
         controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
         controller_memory=asdict(memory) if controller=='integral' else None,controller_samples=controller_samples,controller_unload_force_N=unload_force,
         controller_acceleration_mass_kg=acceleration_mass,
+        mechanical_jacobian=mechanical_jacobian,inactive_batch_s=inactive_batch_s,
         initial_thermal_offset_J=offset,physical_energy_reference_J=energy,cycle_index=cp.get('cycle_index',0)+1,hardware_safe=False,
         accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]),
         scope='Guarded supported service cycle with actual transfer clocks. Existing checkpoint retains clock/stores; explicit fresh variant is a separate experiment. Ideal clutch, exact-state control; not endurance or hardware qualification.')
