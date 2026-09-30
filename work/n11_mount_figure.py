@@ -11,10 +11,14 @@ from scipy.spatial import ConvexHull
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--candidate-json',type=Path);args=p.parse_args()
     if args.output.exists():raise ValueError('Fresh figure required')
     paths=[Path('work/n11-mount-frame-screen-v2/summary.json'),Path('work/n11-strap-route-candidates-v2/input-y0.22-z0.16.json'),Path('work/n11-strap-route-candidates-v2/statics-y0.22-z0.16.json')]
-    frame,config,statics=[json.loads(x.read_text()) for x in paths];frame=frame['candidates']['0.02'];fig,axes=plt.subplots(1,2,figsize=(12,7),sharey=True)
+    if args.candidate_json:
+        paths=[args.candidate_json];candidate=json.loads(args.candidate_json.read_text());frame,config,statics=[candidate[k] for k in ('frame','input','statics')]
+    else:
+        frame,config,statics=[json.loads(x.read_text()) for x in paths];frame=frame['candidates']['0.02']
+    fig,axes=plt.subplots(1,2,figsize=(12,7),sharey=True)
     colors=dict(body='#d7e5ef',equipment='#71808d',frame='#087f5b',strap='#c4580c')
     def corners(center,dimensions,rotation):return np.array(center)+np.array(list(itertools.product((-1,1),repeat=3)))*np.array(dimensions)/2@np.asarray(rotation).T
     for ax,dims,title,label in zip(axes,[(0,1),(2,1)],['Front projection','Side projection'],['Lateral x (m)','Fore/aft z (m)']):

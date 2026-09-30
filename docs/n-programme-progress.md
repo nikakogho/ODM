@@ -404,3 +404,12 @@ is 2.36e-8 J and sources are unchanged. The guarded event join changes no
 physical state and passes the initial five capacity/zero-slip checks. A full
 initial-state baseline/tighter-time campaign is active; no temporal/spatial
 pass or N09 completion is inferred from this development suffix.
+
+The subsequent strap/member screen rejects six previously unchecked pairs.
+The first offset-frame change is also rejected for disc and rear-member
+conflicts. A widened/rear-offset candidate with eight explicit standoffs
+clears nonincident capsule and equipment/body proxy checks, with 3.70965 kg
+of member material and 1.80435 mm ideal-clamp deflection. Thirteen focused
+tests pass after correcting an explicitly retained absolute-vs-body-relative
+geometry assertion; the package builder moves the body 0.184675 mm. Actual
+joints, installed inventory, full load path and moving fit remain open.

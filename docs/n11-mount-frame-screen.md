@@ -65,3 +65,46 @@ of the calculation, not independent measurements of hardware.
 The saved figure in `work/n11-mount-figure-v1` uses the actual input/node
 coordinates in orthographic projections. Projected overlaps are not evidence
 of 3D penetration. It is not a motion replay or a picture of finished hardware.
+
+## Strap/member audit and offset-frame candidate
+
+The subsequent finite-segment capsule check rejects the nominal V2 frame:
+six nonincident strap/frame pairs overlap. The closest centreline distances
+are 15.6–20.0 mm, below the combined circumscribed 20 mm tube radius and
+declared 25 mm strap screening radius. This is a conservative geometry
+screen, not a simulated ribbon or measured contact. No frame/frame
+nonincident overlap is found in that original candidate. Four geometric
+tests include an independent bounded-optimization comparison.
+
+Simply moving rails outward to x=+/-0.27 m is also rejected: it creates
+disc-envelope intersections and rear-junction conflicts. That receipt is
+retained at `work/n11-member-clearance-offset-v1`.
+
+The revised candidate keeps the body-relative strap pickups and rest lengths,
+adds eight explicit eye standoffs, places the side rails at x=+/-0.27 m,
+moves the rear frame plane 60 mm farther behind the body, and widens the
+drum half-spacing from 0.36 to 0.40 m. In
+`work/n11-member-clearance-offset-v3`, there are no nonincident capsule or
+equipment/body proxy intersections. The source-bound input and statics are
+saved with the result. Earlier offset V2 has the same calculation but a less
+complete source manifest; V3 is the retained complete-manifest receipt.
+
+The frame member material mass is now 3.70965 kg before joints/fittings;
+nominal ideal-clamp deflection is 1.80435 mm. These are not complete installed
+mass or load-rating results. Eighty-four incident pair combinations identify
+unresolved actual joint/eye geometry, not 84 independently validated joints.
+Full moving clearance, articulated fit, and the complete assembly load path
+remain open. No old dynamic trajectory has been updated or credited to it.
+
+The first 13-test offset regression retains one failed absolute-eye-location
+assertion: the existing package builder recomputes a provisional fore/aft
+body location when package width changes, shifting the body and all eyes
+by 0.184675 mm. That is **not** identical assembly-frame geometry. The corrected
+test checks the intended unchanged body-relative pickups and physical strap
+rest lengths; it does not hide this layout change or claim identical balance.
+Adding the new frame mass still requires fresh whole-assembly equilibrium.
+
+The updated, visually checked figure is `work/n11-offset-mount-figure-v1/mount.png`.
+The corrected focused regression at `work/n11-offset-frame-regression-v2`
+passes all 13 selected checks with unchanged sources; the failed V1 receipt
+is retained separately.

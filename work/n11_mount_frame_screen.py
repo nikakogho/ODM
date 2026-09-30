@@ -12,16 +12,22 @@ from simulation.src.odm_sim import stage09b2_static_yoke_hardware_3d as beam
 from work import n11_eight_branch_mount as mount
 
 
-def build(width=.02,wall=.002):
-    c,r=mount.build(eye_halfspan=.22,package_widen=.16);body=np.array(c['person']['center_assembly_m']);nodes={};members=[];loads={};fixed=[];connections=[]
+def build(width=.02,wall=.002,*,rail_halfspan=.22,rear_offset=.18,package_widen=.16):
+    if not np.isfinite(rail_halfspan) or rail_halfspan<.22 or not np.isfinite(rear_offset) or rear_offset<.18:raise ValueError('Frame rails cannot be inside the retained eyes')
+    c,r=mount.build(eye_halfspan=.22,package_widen=package_widen);body=np.array(c['person']['center_assembly_m']);nodes={};members=[];loads={};fixed=[];connections=[];rail_nodes={}
     def node(name,point):nodes[name]=tuple(map(float,point));loads[name]=np.zeros(6)
-    def member(name,a,b):members.append(beam.Member(name,a,b,'assumed rigid joint; interface design pending'))
+    def member(name,a,b):members.append(beam.Member(name,rail_nodes.get(a,a),rail_nodes.get(b,b),'assumed rigid joint; interface design pending'))
     for side,sign in (('left',-1),('right',1)):
         branches=[x for x in r['branches'] if x['name'].startswith(side+'_')]
         for row in branches:
             node(row['name'],row['eye']);direction=(row['anchor']-row['eye'])/row['length'];loads[row['name']][:3]+=row['tension_N']*direction
-        for label,point in [('rear_top',[sign*.22,.47,body[2]-.18]),('front_top',[sign*.22,.47,body[2]+.18]),('rear_at_front_upper',[sign*.22,body[1]+.8,body[2]-.18]),
-                            ('rear_at_front_lower',[sign*.22,body[1]+.2,body[2]-.18]),('frame_interface',[sign*.22,.47,-.24130774505123978])]:node(side+'_'+label,point)
+            point=np.array(row['eye']).copy();point[0]=sign*rail_halfspan
+            if row['name'].endswith('_back'):point[2]=body[2]-rear_offset
+            if np.linalg.norm(point-row['eye'])>1e-12:
+                rail_name=row['name']+'_rail';node(rail_name,point);rail_nodes[row['name']]=rail_name
+                members.append(beam.Member(row['name']+'_standoff',row['name'],rail_name,'explicit eye offset; joint and eye detail pending'))
+        for label,point in [('rear_top',[sign*rail_halfspan,.47,body[2]-rear_offset]),('front_top',[sign*rail_halfspan,.47,body[2]+.18]),('rear_at_front_upper',[sign*rail_halfspan,body[1]+.8,body[2]-rear_offset]),
+                            ('rear_at_front_lower',[sign*rail_halfspan,body[1]+.2,body[2]-rear_offset]),('frame_interface',[sign*rail_halfspan,.47,-.24130774505123978])]:node(side+'_'+label,point)
         rear=['lower_back','rear_at_front_lower','upper_back','rear_at_front_upper','rear_top']
         for j,(a,b) in enumerate(zip(rear,rear[1:])):member(side+f'_rear_rail_{j}',side+'_'+a,side+'_'+b)
         member(side+'_front_rail',side+'_lower_front',side+'_upper_front');member(side+'_front_top_rail',side+'_upper_front',side+'_front_top')
@@ -54,7 +60,7 @@ def build(width=.02,wall=.002):
     for multiplier in (1.,3.):
         result=beam.beam_solve(nodes,tuple(members),{k:tuple(v*multiplier) for k,v in loads.items()},section,constrained_dofs=tuple(fixed))
         results.append(dict(load_multiplier=multiplier,**result))
-    return dict(scope=__doc__,nodes=nodes,members=inventory,nodal_loads=loads,clamped_dofs=fixed,assumed_section=section,beam_results=results,
+    return dict(scope=__doc__,nodes=nodes,members=inventory,nodal_loads=loads,clamped_dofs=fixed,assumed_section=section,beam_results=results,rail_halfspan_m=rail_halfspan,rear_offset_m=rear_offset,package_widen_m=package_widen,
                 added_member_mass_kg=sum(x['mass_kg'] for x in inventory),clearance_hits=hits,unintended_clearance_hits=[x for x in hits if not x['intended_connection']],
                 existing_frame_and_connections_qualified=False,complete_inventory=False,missing_inventory=['joint hardware','strap eyes','guards','actual crossbar brackets'],
                 dynamic_mount_qualified=False,body_pose_unchanged=True)
