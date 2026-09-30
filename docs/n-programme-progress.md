@@ -361,3 +361,20 @@ two-collinear-strap fixture: its unbalanced pivot moment is 471.666 N m.
 Do not spend further solver-method sweeps trying to qualify that as a finished
 wearable mount. A revised explicit load path and whole-system balance are
 prerequisites for representative free-wearable missions. N09–N18 remain open.
+
+The supported direct route now also has a ten-second brake-only extension
+with time refinement, and 0.4 s taut unloading with independent 4/8/16
+free-span comparisons plus tighter-time agreement. These are completed
+scoped comparisons, not full N09 or operational endurance. The refined time
+run required one reviewed exact-state suffix; a reporting-join failure was
+fixed with raw-first retention and four focused tests, retaining the old
+failure. At EA=810 kN the same disturbance reaches the actual brake-capacity
+event at 0.346275 s. The stronger 250 kN disturbance reaches slack but stalls
+at 0.073913 s; re-tension and slip/event refinement remain open.
+
+Early N11 work finds force-balanced ideal attachment nodes are insufficient:
+two straight straps intersect the drivetrain. The routes are rejected, and
+a bounded spacing comparison produces three conditional nominal-clearance
+candidates. No frame-member inventory, full harness/contact join or free-body
+qualification is claimed. Continue from these concrete geometry/physics
+findings rather than re-running the rejected two-strap free-release fixture.

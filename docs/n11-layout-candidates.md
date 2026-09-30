@@ -70,3 +70,28 @@ envelopes; routing and actual members must precede acceptance of this mounting.
 Do not add its mathematical pass to a hardware-feasibility tally. It is the
 port-level starting point for the actual N11 structure/contact join, not an
 alternative finished wearable design.
+
+## Straight-strap rejection screen
+
+`work/n11-strap-clearance-v1` checks every ideal straight branch against the
+declared oriented equipment boxes. Both upper-front branches intersect their
+drum, limiter, gear, hub/disconnect and traverse-belt envelopes. The other six
+nominal centerlines do not intersect those boxes or the body interior.
+This rejects the eight-branch geometry as a complete routing solution even
+though its static wrench balance passes. Actual eyes/frame members and finite
+strap width are still absent. Four geometric primitive tests cover crossings,
+touching, misses, frame covariance, reversal, inflation and invalid inputs.
+The next geometry must clear these obstructions and repeat force/moment and
+restoring-stiffness checks; simply keeping the old passing tensions is invalid.
+
+`work/n11-strap-route-candidates-v1` rejects all twelve tested changes to only
+the upper-front eye height/depth: some cannot support the required six-axis
+wrench with positive tensions; the rest still intersect equipment. A second
+nine-case comparison changes lateral eye spacing and equipment spacing.
+Three combinations pass the nominal static balance and centerline screen
+against equipment boxes expanded by 25 mm. The smallest tested package uses
+eye half-spacing 0.22 m and drum half-spacing 0.36 m (0.16 m widening input).
+This is a conditional geometry candidate, **not a finished mount**. The box
+expansion is a conservative clearance proxy, not oriented webbing contact;
+new frame/eye mass, structure, moving routes and free-body behavior remain.
+The original rejected paths and all nonnegative-solver failures are retained.

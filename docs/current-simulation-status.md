@@ -16,9 +16,12 @@ These are source-bound numerical witnesses, not physical validation.
 
 Independent 4/8/16 **free-span** refinements now complete a 0.4 s supported
 unloading/reloading disturbance and both spatial comparisons pass; its tighter
-time run is still active. The cable remains taut in that case. Stronger-slack
-and 810 kN public-class rigidity dynamics are separate active probes, not
-credited results. The 810 kN fresh equilibrium passes the unchanged gate.
+time comparison now passes after a reviewed exact-state continuation. The
+cable remains taut in that case. The stronger disturbance reaches geometric
+slack at 0.063913 s but stalls numerically after 0.073913 s; re-tension remains
+unqualified. The 810 kN rigidity case reaches the actual 145 N m brake-capacity
+event at 0.346275 s. Its held-brake trajectory correctly stops there; slip and
+event refinement are not yet qualified. The original budget failures remain.
 See [direct-route results](n09-direct-route-results.md).
 
 The old free-release fixture is not a finished harness: two collinear straps
@@ -26,6 +29,8 @@ cannot balance its 471.7 N m carrier mounting moment. Its body box also
 intersects the battery/calipers. Early N11 layout changes remove the screened
 body/equipment intersections and reduce the approximate two-line weight moment,
 but increase equipment mass to 53.15 kg before unfinished mounting inventory.
+An eight-branch ideal-node load balance passes, but the subsequent geometric
+screen rejects both upper-front strap routes for drivetrain intersections.
 Single-line upright balance remains unresolved. See
 [mounting audit](n11-mount-load-path-audit.md) and
 [layout candidates](n11-layout-candidates.md).

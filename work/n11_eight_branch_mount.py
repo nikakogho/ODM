@@ -12,12 +12,12 @@ from simulation.src.odm_sim.stage09b1_routed_static_harness_3d import minimum_en
 from work.n11_layout_candidates import candidate
 
 
-def build():
-    c,exit=candidate(reverse=True,widen=.12,relocate=True,outboard=True,balance_body=True);m,env,s,report=a.build(c);mm=m.mechanical
+def build(*,upper_front_eye_y=.8,upper_front_eye_z=.18,eye_halfspan=.32,package_widen=.12):
+    c,exit=candidate(reverse=True,widen=package_widen,relocate=True,outboard=True,balance_body=True);m,env,s,report=a.build(c);mm=m.mechanical
     body=np.array(c['person']['center_assembly_m']);com=np.array(s.drive.q[mm.size-8:mm.size-5]);columns=[];branches=[];EA=100000.
     for sign in (-1,1):
         for name,eye_y,body_y,z in [('upper_front',.8,.2,.08),('upper_back',.7,.2,-.08),('lower_front',.2,-.35,.08),('lower_back',.1,-.35,-.08)]:
-            eye=body+np.array([sign*.32,eye_y,np.sign(z)*.18]);anchor=body+np.array([sign*.20,body_y,z]);delta=eye-anchor;length=np.linalg.norm(delta);u=delta/length
+            eye=body+np.array([sign*eye_halfspan,upper_front_eye_y if name=='upper_front' else eye_y,upper_front_eye_z if name=='upper_front' else np.sign(z)*.18]);anchor=body+np.array([sign*.20,body_y,z]);delta=eye-anchor;length=np.linalg.norm(delta);u=delta/length
             columns.append(tuple(np.r_[u,np.cross(anchor-com,u)]));branches.append(dict(name=('left_' if sign<0 else 'right_')+name,eye=eye,anchor=anchor,length=length))
     target=(0.,mm.person_mass*9.81,0.,0.,0.,0.);solution=minimum_energy_nonnegative_wrench_solution(tuple(columns),tuple(EA/r['length'] for r in branches),target)
     c['straps']=[]

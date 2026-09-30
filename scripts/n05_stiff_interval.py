@@ -68,7 +68,7 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
-    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local'):raise ValueError('Explicit mechanical derivative method')
+    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
     sample_times=np.asarray(sample_times,dtype=float)
@@ -100,8 +100,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)),_rates_only=_rates_only)
     prepared=None;free_derivative=None;brake_derivative=None
-    if mechanical_jacobian=='brake-only-local':
-        from scripts import n09_brake_only_tangent as brake_tangent
+    if mechanical_jacobian in ('brake-only-local','brake-only-branch'):
+        if mechanical_jacobian=='brake-only-branch':from scripts import n09_brake_branch_tangent as brake_tangent
+        else:from scripts import n09_brake_only_tangent as brake_tangent
         if not isolated or command is not None or selected!=(2,0):raise ValueError('Open clutch, isolated drive and held brake required')
         brake_derivative=brake_tangent.Prepared(m,env,start,fixed)
     if mechanical_jacobian in ('held','held-local','held-driven-local'):

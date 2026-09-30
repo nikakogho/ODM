@@ -1,0 +1,198 @@
+{
+  "branches": [
+    {
+      "name": "left_upper_front",
+      "eye": [
+        -0.24,
+        0.35000000000000003,
+        -0.020641734375745124
+      ],
+      "anchor": [
+        -0.2,
+        -0.25,
+        -0.12064173437574512
+      ],
+      "length": 0.6095900261651269,
+      "tension_N": 179.83015569263327,
+      "rest_m": 0.6084957672794452,
+      "extension_m": 0.0010942588856817093
+    },
+    {
+      "name": "left_upper_back",
+      "eye": [
+        -0.24,
+        0.24999999999999994,
+        -0.3806417343757451
+      ],
+      "anchor": [
+        -0.2,
+        -0.25,
+        -0.28064173437574513
+      ],
+      "length": 0.5114684741017769,
+      "tension_N": 104.879466953975,
+      "rest_m": 0.5109326107031774,
+      "extension_m": 0.0005358633985994565
+    },
+    {
+      "name": "left_lower_front",
+      "eye": [
+        -0.24,
+        -0.25,
+        -0.020641734375745124
+      ],
+      "anchor": [
+        -0.2,
+        -0.8,
+        -0.12064173437574512
+      ],
+      "length": 0.5604462507680822,
+      "tension_N": 156.03122313709326,
+      "rest_m": 0.5595731419503504,
+      "extension_m": 0.000873108817731838
+    },
+    {
+      "name": "left_lower_back",
+      "eye": [
+        -0.24,
+        -0.35,
+        -0.3806417343757451
+      ],
+      "anchor": [
+        -0.2,
+        -0.8,
+        -0.28064173437574513
+      ],
+      "length": 0.4627094120503711,
+      "tension_N": 170.43972733621084,
+      "rest_m": 0.461922113260025,
+      "extension_m": 0.0007872987903460582
+    },
+    {
+      "name": "right_upper_front",
+      "eye": [
+        0.24,
+        0.35000000000000003,
+        -0.020641734375745124
+      ],
+      "anchor": [
+        0.2,
+        -0.25,
+        -0.12064173437574512
+      ],
+      "length": 0.6095900261651269,
+      "tension_N": 179.83015569263355,
+      "rest_m": 0.6084957672794452,
+      "extension_m": 0.0010942588856817093
+    },
+    {
+      "name": "right_upper_back",
+      "eye": [
+        0.24,
+        0.24999999999999994,
+        -0.3806417343757451
+      ],
+      "anchor": [
+        0.2,
+        -0.25,
+        -0.28064173437574513
+      ],
+      "length": 0.5114684741017769,
+      "tension_N": 104.87946695397538,
+      "rest_m": 0.5109326107031774,
+      "extension_m": 0.0005358633985994565
+    },
+    {
+      "name": "right_lower_front",
+      "eye": [
+        0.24,
+        -0.25,
+        -0.020641734375745124
+      ],
+      "anchor": [
+        0.2,
+        -0.8,
+        -0.12064173437574512
+      ],
+      "length": 0.5604462507680822,
+      "tension_N": 156.03122313709298,
+      "rest_m": 0.5595731419503504,
+      "extension_m": 0.000873108817731838
+    },
+    {
+      "name": "right_lower_back",
+      "eye": [
+        0.24,
+        -0.35,
+        -0.3806417343757451
+      ],
+      "anchor": [
+        0.2,
+        -0.8,
+        -0.28064173437574513
+      ],
+      "length": 0.4627094120503711,
+      "tension_N": 170.43972733621047,
+      "rest_m": 0.461922113260025,
+      "extension_m": 0.0007872987903460582
+    }
+  ],
+  "force_solver": {
+    "tensions_n": [
+      179.83015569263327,
+      104.879466953975,
+      156.03122313709326,
+      170.43972733621084,
+      179.83015569263355,
+      104.87946695397538,
+      156.03122313709298,
+      170.43972733621047
+    ],
+    "residual_6d_norm": 4.1592931672937876e-14,
+    "strain_energy_twice_j": 1.0485102571509013,
+    "active_mask": 255,
+    "active_branches": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "person_residual": [
+    -8.881784197001252e-15,
+    -7.617018127348274e-11,
+    2.2353674467012752e-11,
+    -1.3777423646388343e-11,
+    8.881784197001252e-16,
+    1.4210854715202004e-14
+  ],
+  "total_internal_force_N": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "total_internal_moment_Nm": [
+    -4.973799150320701e-14,
+    5.201990061777203e-15,
+    6.726859506581276e-15
+  ],
+  "fixed_carrier_body_tangent_minimum_eigenvalue": 1468.79946204995,
+  "tangent_asymmetry": 4.845190960622858e-05,
+  "checks": {
+    "body_static_balance": true,
+    "force_action_reaction": true,
+    "moment_action_reaction": true,
+    "reciprocal_elastic_tangent": true,
+    "locally_restoring_with_carrier_fixed": true,
+    "positive_tensions": true
+  },
+  "passed": true,
+  "full_free_equilibrium": false,
+  "structural_inventory_complete": false,
+  "body_contact_qualified": false,
+  "scope": "Reuse the legacy eight-branch wrench solver on current rigid-body ports.\n\nAn ideal body-attached harness-node statics candidate, NOT routed skin contact\nor an inventoried manufactured yoke. All designed rest lengths remain fixed.\n"
+}

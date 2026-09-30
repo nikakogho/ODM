@@ -245,8 +245,19 @@ cells in 322.14/326.61/345.00 s including setup. Both spatial comparisons pass.
 The complete retained V1 prefixes also agree under the existing output gates;
 those prefix checks do not relabel the old whole-case failures.
 
-Seven strict comparator tests pass. The V2 tighter-time 8-cell case is still
-active. A 1.5 m/s perturbation and an 810 kN material case are separate probes
+Seven strict comparator tests pass. The V2 tighter-time 8-cell case stopped at
+the original 600 s whole-case budget, with an accepted 0.36 s prefix. One
+reviewed exact-state suffix completes 0.4 s at 777.149 s combined cost; its
+strict full-horizon time comparison passes (`work/n09-wave-v2-time-comparison`).
+The first suffix physically finished but lost its raw output to a reporting
+exception: a dense 0.36 s observation was incorrectly required to equal the
+accepted 0.36000000000000015 s state. That failure is retained. The corrected
+combiner checks complete restart state separately from the common observation
+clock and retains raw suffix data before postprocessing. Four focused tests
+cover dense/boundary distinction, full-state identity, clock defects and failed
+postprocessing retention. Original runtime stops are not relabelled passes.
+
+A 1.5 m/s perturbation and an 810 kN material case are separate probes
 aimed at actual unloading into slack; none is a launch or commanded manoeuvre.
 The impulse's added kinetic energy is explicitly included in its initial
 energy reference. A 145 N m brake capacity event terminates as a physical
@@ -256,3 +267,32 @@ The fresh 16-contact/8-free-cell equilibrium at EA=810 kN completes in 105.77 s;
 maximum unlocked acceleration is 7.53e-5 m/s² against 1e-4. The published
 stiffness class is documented in `n09-rope-public-input-review.md`; it is not
 measured rope identity, cyclic behavior, calibration or a load rating.
+
+The 810 kN dynamic run stops at 600 s with accepted time 0.31 s. Its reviewed
+exact-state continuation reaches **brake capacity** at 0.3462752298 s, with
+combined cost 772.351 s and an energy-valid prefix. This is a numerically
+reached physical outcome, not the requested full 0.4 s horizon or an accepted
+holding design. Brake-slip continuation and event refinement are outstanding;
+do not increase the configured 145 N m capacity to hide the result.
+
+The stronger 1.5 m/s, EA=250 kN disturbance reaches geometric free-span slack
+at 0.0639127563 s. It accepts through 0.0739127563 s; the next interval fails
+the unchanged 120 s review budget. The accepted energy discrepancy remains
+2.71e-8 J or less against 0.001934 J. No re-tension pass is earned.
+
+An opt-in contact-branch Newton derivative addresses a specific defect of the
+old 1e-7 m centered stencil: an inactive contact closer than that to its
+boundary gets artificial averaged stiffness. Two primitive tests pass. At
+the saved slack state both old/new guide position blocks are actually zero;
+the corrected whole-guide finite-difference probe agrees on velocity blocks
+to 4.1e-10 relative or better. Thus this is not evidence the defect explains
+the stalled interval. The earlier V1 probe incorrectly added guide heat to
+force; V2 fixes that diagnostic and supersedes its velocity discrepancy.
+The bounded actual interval trial determines whether the branch derivative
+helps during subsequent contact changes. The physical RHS is unchanged.
+That bounded interval **also fails** at trial-relative time 0.002125 s after
+120 s of integration work (252.170 s including explicit warmup), almost the
+same location as the old derivative. Park it as a failed remedy. Eleven
+source-frozen tests pass, including a full assembled derivative and short
+interval equivalence check, continuation guards and box/segment geometry.
+Those algebraic passes do not override the failed slack trajectory.
