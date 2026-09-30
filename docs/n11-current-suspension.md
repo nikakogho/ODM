@@ -1,0 +1,134 @@
+# Current-package suspension correction
+
+1 October 2026. Simulation-only, conditional candidate. **Not a final wearable
+architecture, not a full mission pass, and not a purchase recommendation.**
+
+## What changed and why
+
+The preceding free-body mission failed because its two point straps and
+offset cable pickup could not replace the guides' approximately 438 N lateral
+force and 608 Nm carrier-restraint torque. The old eight-branch candidate
+belonged to a lighter, repositioned layout. It is not silently reused here.
+
+`work/n11_current_suspension.py` instead constructs a fresh input from the
+actual 66.743 kg package. It preserves the 120 kg person's position and every
+existing component, including the corrected battery location. Eight outward-
+running tension-only straps support the actual 122 kg body-plus-harness owner.
+Their rest lengths are explicitly designed once for a preloaded equilibrium;
+they are not refitted during subsequent motion.
+
+An overhead equivalent pickup lies over the combined suspended payload COM.
+Its location is solved including the added frame material and a provisional
+0.5 kg pickup allocation. The person is not moved to achieve balance. The
+current proposed pickup is approximately `[-0.000153, 0.850, -0.162359]` m
+in assembly coordinates. The previous equivalent pickup was approximately
+`[-0.172252, 0.060964, 0.237168]` m.
+
+This relocation is consequential: **the actual internal rope redirect from
+the existing drum/guide to this new point is not implemented or qualified.**
+The following test can establish whether the revised *suspension* is balanced,
+not whether the device already owns the required physical routing hardware.
+
+## Explicit mass and geometry
+
+The candidate uses assumed 30 x 30 x 2 mm hollow square member material,
+represented by four non-overlapping wall boxes per member, with density
+2700 kg/m3. This retains the hollow-section mass and tensor. All these new
+components enter the common N04 carrier inertia exactly once.
+
+- Added material and pickup allocation: **9.86882 kg**.
+- New equipment total: **76.61182 kg**, still incomplete and unpriced.
+- Combined person plus equipment: **196.61182 kg**.
+- The frame extends to y = 0.85 m, 0.45 m above the top of the body proxy.
+- Side rails are at x = +/-0.34 m. A narrower +/-0.32 m candidate intersects
+  the existing disc/frame envelopes and remains rejected.
+
+The added frame is a deliberately explicit diagnostic cost, not an acceptable
+lightweight-design result. The 40 kg aspiration is still failed by a wide
+margin. Do not keep adding heavy parts and then call the wearable objective
+met merely because a numerical test passes.
+
+The initial nonincident capsule check caught side-diagonal/interface crossings.
+These were replaced with actual shared junction nodes and connecting member
+segments, rather than whitelisting the interference. `v4` passes body/old-
+equipment projection screens, straight-strap screens and nonincident member/
+strap capsule screens. Incident tube-end trims, joint hardware, finite strap
+width at the body, guards and fitted-body clearance remain unresolved.
+
+## Static balance in the actual mechanical equations
+
+The input is evaluated in the existing variational runtime. Only the world
+anchor coordinates are fixed; the ideal 145 Nm brake port holds rope length.
+There are **no carrier or person position/attitude guides and no cradle**.
+
+At the constructed equilibrium, the largest carrier/person generalized
+acceleration is below 2.1e-11, the eight strap tensions are positive, and the
+required brake reaction is approximately **95.57 Nm**. A direct KKT solve
+agrees with the reduced constraint solve. Internal strap forces conserve total
+force and moment. Moving the equivalent pickup back to its old offset
+reintroduces a large carrier angular acceleration, as an intentional control.
+
+This is a *new synthetic preloaded equilibrium*, not a continuation of the old
+launch/capture/load-transfer trajectory. A new full launch-to-lift run will
+still be required once the changed pickup has a physical route and structure.
+
+## Member-only structural screen
+
+`work/n11_current_frame_beam.py` reuses the existing beam solver. It applies
+actual strap loads, member gravity and the old carrier's gravity/first moment.
+The latter enters through two existing-frame interfaces with an explicit equal
+force/moment split. That split is not a verified old-frame load-distribution
+model. Assumed rigid joints, E = 69 GPa and Poisson ratio 0.33 remain inputs,
+not measured part properties or a rated assembly.
+
+Only the cable pickup node fixes the beam reference. The applied moment about
+that node is below 2.6e-10 Nm: no hidden clamp couple balances the package.
+The offset-pickup mutation test deliberately fails this condition.
+
+| Proportional load | Peak calculated member stress | Maximum displacement |
+|---|---:|---:|
+| 1x nominal gravity/strap loads | 82.26 MPa | 4.36 mm |
+| 3x the same load pattern | 246.77 MPa | 13.08 mm |
+
+These are **demands, not allowable ratings or safety factors**. The 3x pattern
+is not a complete operating/fault envelope. Tube buckling, weld/joint fatigue,
+local holes/eyes, old-frame strength, deflected clearance and dynamic frame
+compliance remain unqualified. Treating this frame as perfectly rigid in a
+motion experiment therefore remains a declared reduction.
+
+## Checks and retained failures
+
+- `work/n11-current-suspension-tests-v2`: 18 selected tests pass. Covers
+  ownership, unmoved geometry, force/moment balance, positive tensions, direct
+  KKT parity, offset-pickup rejection, narrow-frame rejection, tube inertia,
+  segment/box and segment/segment geometry. V1 retains the failed crossing gate.
+- `work/n11-current-frame-tests-v1`: two selected tests pass, including exact
+  threefold linear beam response and refusal to hide an offset pickup moment.
+- Static candidates v1-v3 remain as earlier, less complete or rejected screens.
+  Only v4 includes the corrected explicit junctions and all stated gates.
+- Release attempt v1 failed before physical advancement because its wrapper
+  used the outer observation interval in a stricter restart-step field. The
+  corrected field uses the model's bounded transfer step; physical integration
+  limits are unchanged.
+- Attempt v2 lost its execution session after compilation and left no physical
+  receipt. Its cause is unconfirmed and no result is credited.
+
+The fresh free-suspension disturbance campaign is recorded separately; the
+static and beam checks above do not imply a dynamic pass.
+
+## Remaining gates
+
+1. Verify local free suspension under equilibrium and pitch/roll/sideways
+   disturbances, temporal refinement and exact restart. Reject at first body
+   intersection; do not treat later interpenetration as valid motion.
+2. Resolve the physical cable redirect, its forces, support and inventory.
+   Reassess whether an overhead frame is compatible with the project's size
+   and mass goals before promoting this candidate to a full mission.
+3. Qualify actual frame/joints and compliance/clearance, including the existing
+   hardware interfaces and harness/body interaction.
+4. Rerun launch, capture, load transfer, retrieval, stop and hold with the new
+   coherent configuration; then complete finite clutch, moving air and cable
+   fidelity joins. Previous supported or component passes are not inherited.
+
+No human-only blocker has been reached. No hardware, supplier or purchasing
+action occurred.
