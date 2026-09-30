@@ -41,10 +41,14 @@ class Parameters:
     restriction_length_m: float = .001
     discharge_coefficient: float = .7
     parallel_flow_paths: int = 1
+    bidirectional_supply: bool = False
 
     def __post_init__(self):
         nonnegative={'spring_preload','spring_stiffness','piston_damping','pad_damping','stop_damping','supply_area','vent_area','reservoir_conductance','chamber_conductance','flow_viscosity_Pa_s','restriction_length_m'}
         for key,value in vars(self).items():
+            if key=='bidirectional_supply':
+                if type(value) is not bool:raise ValueError('Explicit inlet topology boolean required')
+                continue
             if key=='piston_gravity':
                 if type(value) not in (int,float) or not math.isfinite(value):raise ValueError('Finite piston gravity required')
                 continue
@@ -145,7 +149,8 @@ def derivative_steps(p,state,control,steps,*,flow_fractions=None):
     # the original symmetric numerical secant within 1 micro-Pascal instead
     # of treating round-off as a resolved one-sided flow branch. This changes
     # only the Newton approximation, never physical pressure or mass flow.
-    if supply>0 and pr-pc>1e-6:reservoir_gaps.append(pr-pc);chamber_gaps.append(pr-pc)
+    inlet_gap=abs(pr-pc) if p.bidirectional_supply else pr-pc
+    if supply>0 and inlet_gap>1e-6:reservoir_gaps.append(inlet_gap);chamber_gaps.append(inlet_gap)
     if exhaust>0 and abs(pc-p.ambient_pressure)>1e-6:chamber_gaps.append(abs(pc-p.ambient_pressure))
     for index,gaps,vol in ((1,reservoir_gaps,p.reservoir_volume),(3,chamber_gaps,volume)):
         if gaps:
@@ -174,7 +179,9 @@ def evaluate(p,state,control,*,flow_fractions=None):
     else:
         fractions=np.asarray(flow_fractions,dtype=float)
         if fractions.shape!=(2,) or not np.all(np.isfinite(fractions)) or np.any(fractions<0) or np.any(fractions>1):raise ValueError('Two bounded physical valve area fractions required')
-    supply=mass_flow(p,pr,tr,pc,p.supply_area*(1. if control.supply_stuck_open else fractions[0]))
+    inlet_area=p.supply_area*(1. if control.supply_stuck_open else fractions[0])
+    reverse=p.bidirectional_supply and pc>pr
+    supply=-mass_flow(p,pc,tc,pr,inlet_area) if reverse else mass_flow(p,pr,tr,pc,inlet_area)
     exhaust_area=(0. if control.exhaust_blocked else p.vent_area*fractions[1])+control.leakage_area
     if pc>=p.ambient_pressure:
         vent=mass_flow(p,pc,tc,p.ambient_pressure,exhaust_area);enthalpy=vent*p.cp*tc
@@ -184,7 +191,7 @@ def evaluate(p,state,control,*,flow_fractions=None):
     qc=p.chamber_conductance*(p.ambient_temperature-tc)
     pad,stop,contact_heat=contacts(p,x,v)
     force=(pc-p.ambient_pressure)*p.piston_area-p.spring_preload-p.spring_stiffness*x-p.piston_damping*v+pad-stop+p.piston_mass*p.piston_gravity
-    advected=supply*p.cp*tr
+    advected=supply*p.cp*(tc if reverse else tr)
     rates=np.array((-supply,-advected+qr,supply-vent,advected-enthalpy-pc*p.piston_area*v+qc,
                     v,force/p.piston_mass,vent,enthalpy,p.ambient_pressure*p.piston_area*v,
                     -qr-qc+p.piston_damping*v*v+contact_heat))

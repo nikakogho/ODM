@@ -9,6 +9,7 @@ import numpy as np
 
 
 def evaluate(original,p,state,control,*,flow_fractions=None):
+    if getattr(p,'bidirectional_supply',False):raise ValueError('Historical delta oracle requires the one-way base law')
     rates,meta=original(p,state,control,flow_fractions=flow_fractions)
     pr,tr,pc,tc=p_law(p,state)
     if pr>=pc:return rates,{**meta,'supply_topology':'bidirectional'}

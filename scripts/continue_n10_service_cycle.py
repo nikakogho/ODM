@@ -15,6 +15,7 @@ from scripts import n10_absolute_schedule as absolute,n10_completed_parent_prove
 from scripts import n10_pi_control as pi
 from scripts import n10_service_actuation as actuation,artifact_json
 from scripts import n10_inactive_sampling as inactive_sampling
+from scripts import n10_service_budget as service_budget
 
 core=source.core
 
@@ -27,7 +28,7 @@ def progress(before,after,row,join,zero_count):
 
 
 def sources():
-    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__,pi.__file__,actuation.__file__,artifact_json.__file__,inactive_sampling.__file__)}}
+    return {**source.sources(),**{str(Path(p)):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,transfer_timing.__file__,conditioned.__file__,absolute.__file__,provenance.__file__,pi.__file__,actuation.__file__,artifact_json.__file__,inactive_sampling.__file__,service_budget.__file__)}}
 
 
 def load(checkpoint):
@@ -65,10 +66,11 @@ def reengage(m,env,state,fixed):
 def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_variant=None,controller='loss-inverse',caliper_bank=False,initial_charge_s=.2,release_wait_s=None,mechanical_jacobian='finite',inactive_batch_s=.01):
     began=time.perf_counter()
     if output.exists():raise ValueError('Fresh cycle output required')
-    if travel not in (-.4,.4) or tolerance not in (1e-7,1e-8) or not 0<budget_s<=1800:
+    if travel not in (-.4,.4) or tolerance not in (1e-7,1e-8):
         raise ValueError('Declared cycle direction and numerical budget required')
     if controller not in ('loss-inverse','integral'):raise ValueError('Explicit controller candidate required')
     if type(caliper_bank) is not bool or (caliper_bank and (checkpoint is not None or initial_variant is not None or controller!='integral')):raise ValueError('Bank is a fresh integral-control configuration, never a changed running parent')
+    budget_ceiling=service_budget.validate(budget_s,fresh_bank=caliper_bank,initial_charge_s=initial_charge_s,release_wait_s=release_wait_s)
     if mechanical_jacobian not in ('finite','fixed-bank') or inactive_batch_s not in (.01,.05):raise ValueError('Declared service numerical option required')
     if inactive_batch_s!=.01:raise ValueError('50 ms inactive batching is not qualified; retain 10 ms service intervals')
     if (mechanical_jacobian!='finite' or inactive_batch_s!=.01 or initial_charge_s!=.2 or release_wait_s is not None) and not caliper_bank:raise ValueError('New arming/numerical options require the fresh bank reference')
@@ -124,6 +126,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
             controller_unload_force_N=unload_force,
             controller_acceleration_mass_kg=acceleration_mass,
             mechanical_jacobian=mechanical_jacobian,inactive_batch_s=inactive_batch_s,
+            review_budget_s=budget_s,review_budget_ceiling_s=budget_ceiling,
             accepted_historical_controller_sources=cp.get('accepted_historical_controller_sources',[]))
         (output/(name+'.json')).write_text(core.restart.canonical(saved),encoding='utf-8');checkpoints.append(name)
     record('initial' if checkpoint is None else 'reengaged');record('sample',state);save('initial')
@@ -196,6 +199,7 @@ def run(checkpoint,output,*,travel=-.4,tolerance=1e-7,budget_s=1800.,initial_var
     result=dict(passed=all(checks.values()),checks=checks,failure=failure,terminal=terminal,model=asdict(m),prior=asdict(prior),initial=asdict(initial),final=asdict(state),engagement=engagement,
         profile=asdict(profile),travel_m=travel,tolerance=tolerance,start_s=profile.start_s,end_s=state.drive.time,elapsed_s=time.perf_counter()-began,
         preparation_s=preparation_s,
+        review_budget_s=budget_s,review_budget_ceiling_s=budget_ceiling,
         frames=frames,samples=samples,intervals=intervals,joins=joins,checkpoints=checkpoints,source_manifest=manifest,parent_checkpoint=None if checkpoint is None else str(checkpoint),parent_checkpoint_sha256=input_hash,
         transfer=asdict(transfer),holding_checks=holding_checks,initial_variant=initial_variant,controller_loss_fraction=loss_fraction,
         controller=controller,controller_parameters=asdict(parameters) if controller=='integral' else None,
