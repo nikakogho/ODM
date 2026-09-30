@@ -101,6 +101,14 @@ actuation change actual friction limits and motion. Retain real clutch/brake
 slip work and unbroken electrical state across phase boundaries. Qualify power
 loss separately from zero command; cover regeneration and dump/BMS faults.
 
+Current scoped joins: fixed-housing finite gas/piston/pad actuation (D.2a–c),
+finite valve lag and actual pilot power (D.2d), battery boundaries (D.2e), dump
+hysteresis/open/short faults (D.2f.1), passive inverter gate-loss rectification
+(D.2f.2), dump thermal trip/recovery (D.2f.3), and catalogue-matched frozen-wear
+force (D.2g). Receipts and validity boundaries are in the execution ledger.
+These do not complete moving-housing pneumatic coupling, individual-caliper
+asymmetry, all contactor/supply faults, dynamic wear or hardware calibration.
+
 ## N10E — Integrated qualification
 
 Run four-quadrant, repeated-duty and fault scenarios through the joined model.
@@ -108,3 +116,9 @@ Require source-bound traces, energy/refinement/restart checks and outcomes
 separate from numerical success. Return to N09's open distributed-motion gates
 before any N13/N16/N18 integrated acceptance. No physical-use claim follows
 from passing software tests.
+
+The first ongoing useful-motion join is the supported 120 kg point-payload
+service bench in `n10-service-bench-contract.md`. It must stop with the motor
+before applying the holding calipers; residual routine brake slip is reported,
+not automatically accepted as a service-brake capability. The first inherited
+toy configuration failed the preload check and is retained as a counterexample.

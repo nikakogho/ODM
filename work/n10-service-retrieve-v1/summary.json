@@ -1,0 +1,3985 @@
+{
+  "checks": {
+    "completed": false,
+    "preload": false,
+    "isolated": false,
+    "position": false,
+    "final_payload_speed": true,
+    "hold_drift": false,
+    "current": true,
+    "energy": true,
+    "sources_unchanged": true
+  },
+  "passed": false,
+  "failure": "RuntimeError('Preload did not unload brake')",
+  "duration_s": 0.2,
+  "elapsed_s": 47.422485099872574,
+  "travel_m": -0.1,
+  "tolerance": 1e-07,
+  "peaks": {
+    "current_A": 60.0,
+    "energy_J": 8.149072527885437e-10
+  },
+  "source_manifest": {
+    "experiments/benchmark_variational_compiled.py": "8bbfaca12b0e1756c4136251cc25a6c4b970d2cef3eef9fcc242b8bd6393fbee",
+    "experiments/run_harness_fixture.py": "42ba21c07e2bbc72de160bba9c0b861bad84c058ad442795323a96e047fcf687",
+    "experiments/run_rotating_lifecycle.py": "b458e4c1fddcf020a9388a8c1c48f906b160343139488be9146cd49995959ba3",
+    "experiments/run_variational_checks.py": "7332550359dd172a739c9a51485622ebecf4a5b46d1046729a8102eae93e2c64",
+    "experiments/run_variational_tests.py": "777164f9ecc34ffef5335ae3e0b1a85fcd34f3c53a7ed07466b8303e84e6f384",
+    "experiments/test_variational_articulation.py": "4d35bfeae5e6671be30e3201b674e8738ed7e02382f27ed168fd3d06efcb7867",
+    "experiments/test_variational_capture.py": "05354b4c796974797da7418d47b3a4e83286a7a401193038b632ab5911b355a9",
+    "experiments/test_variational_compiled.py": "1592118e166fb793dd4ce083eea49cc9303e68c8b9c040f7b1fb9d98af721dd5",
+    "experiments/test_variational_electrical.py": "e5807da56df9498c8f7718203d376fdb34d747a558d83d8a61f3cae528dbada1",
+    "experiments/test_variational_environment.py": "9a68229f7d57a72230dba969caf788fa7fb6175f7ae6d92413f1e816f9b457de",
+    "experiments/test_variational_harness.py": "4c0b5dc62867f9b0f2f60a8ed2d5b81be48b65337b829695c12edc0132091227",
+    "experiments/test_variational_hybrid.py": "7287026c84dfe5c90ac3db71d16dd7676ad30483b94313ef0ef7697483bda002",
+    "experiments/test_variational_midpoint.py": "3525bd6dc6583fc0e4738fd8b77535754b39859bca87366d03d30aeb6b810d8e",
+    "experiments/test_variational_ports.py": "4986ec39d26cdb78d0dbdb43906756586d9885237e2c8e0157ab18b48519646f",
+    "experiments/test_variational_supervisor.py": "604c8af83f44751edb53738fa748cee66d03734f776162c0a7a5ba7a898f137c",
+    "experiments/test_variational_winding.py": "e2e0f5f4a11da3c23f2abc455f030a1e5d710161702c35a38cfcbef48c1db8a6",
+    "experiments/variational_capture.py": "a34a00b37ec4e2945919be5e9d9e334d4ce7edc6678c68120bec9888e1940a55",
+    "experiments/variational_compiled.py": "b8f562842134b4e3b2754dfaf271aec8993868c8b5604762a5b7c3292b48b124",
+    "experiments/variational_electrical.py": "306ddca3abc4de70cec3b96adc24da6bd865527b63030669353408a5a45d8018",
+    "experiments/variational_environment.py": "3453b848d589350335edb658a6aca3603f90e7a9f33b371d4517f766abcc77e2",
+    "experiments/variational_hybrid.py": "30b901ec5137fa80c26707b048477471b079d6fd2584b58607e527032318ccf8",
+    "experiments/variational_midpoint.py": "b9793c5e7bf254999031a6f9b4110f06fb518727496b849e370d9af936e2b43c",
+    "experiments/variational_ports.py": "3efe383be711d095cdce662335efd7044fd4ca120ecb986f4a1a32a3d6d0e92b",
+    "experiments/variational_supervisor.py": "b640df6485578e261006192eac9312cc4d9af280369467e8e5e1685571a25463",
+    "experiments/variational_winding.py": "f318314bfd44b3970c2ef9fd7d00c51791b7872ce2ee526c07d4d4db9f6aabb9",
+    "scripts/arrow_mass_solve.py": "d7d594f16119aad697a258580b255cc6482a6aecada1120e21613d08fb099bcc",
+    "scripts/cable_bending.py": "e8546d70e6324fbaaa587d5fe100440751257b75d740ce72555bc8bd777d3cde",
+    "scripts/cable_self_contact.py": "f90bc3e3ca5aac15bf0f985da901b6cf5554d2b5707b3227153e8fe2326213c7",
+    "scripts/n09_air_kernel.py": "cd167626ba811eb6e03cf958f8b151c25bf67cf1676c6f4e2628bd54e8628798",
+    "scripts/n09_constraint_solve.py": "1298da2fceac8c25d1d66960214f5992b934a97549057762d7736eb81e59d8a3",
+    "scripts/n09_driven_held_block.py": "8b931d0f24663923f1c8097a00d3af00d546aacedc5ffc176694353a592ac48a",
+    "scripts/n09_error_scales.py": "d0029ac3ba893cb379f38b7552197a7f42117255b1f6cfeae62ca12a6094e1a9",
+    "scripts/n09_free_tangent.py": "0d1a5ea48fc17246c3d5fc92dfac77a0a2cf83c0b2f1f2774869e68379883850",
+    "scripts/n09_guide_profile.py": "196234e0449d9876709685a7e8379d1c99ca9810e0b0aaaaba3466b9c0f0c75f",
+    "scripts/n09_held_block.py": "7271399233124e78dbb93b02afcc0983865a64c1a3a6b03e7144240b5d1c99e0",
+    "scripts/n09_held_tangent.py": "654332f57b0be0d1a519f8fa3467721a5a899d3c5ccfdcac09e8959ce37961e4",
+    "scripts/n09_helix_storage.py": "1120f50308c42e82409bd0f83bdab5bc87131235a20a8f9d41a32cb77cfd92b8",
+    "scripts/n09_initialized_bdf.py": "6d84daa7c908463cc5b79ebff1d12ded2336da22a15d2844fafb64cc273d4751",
+    "scripts/n09_ledger_quadrature.py": "347e399ea5c420bbb16f586c6940c0d48e25d96878cb602a6faf7488c987e35d",
+    "scripts/n09_mesh_contract.py": "860bf0560a8b19cc2f90dd6a20ec3ebc8ae700e7fed5e252b41290a6c84c0308",
+    "scripts/n09_open_frame.py": "35a7f2fb83e2d2a29e9c434f3c061cb07ab99d11a37b309a845b50627bd81b90",
+    "scripts/n09_phased_carriage.py": "9ec396982ea6770f86faa21eca97889c95c80da03063d4843c812b3ed3bd5b37",
+    "scripts/n09_rolling_guide.py": "728a65ce57d66fbae071356c6ce69b35156c93c7da78fde56788f24ac1290a3d",
+    "scripts/n09_rolling_guide_kernel.py": "aa910efa1ed8a6b9c96926b5cb2370532c1e2d429dc7130fc07130c70995ea71",
+    "scripts/n09_rolling_tangent.py": "283bfefb12601e1cdd25a44f83c0d04e8309ad3be84649c0de6ff978658bbc2e",
+    "scripts/n09_single_layer_storage.py": "8739ee17f8cee3e5865e5e7b85e755016947872e66d802dee87131490191e4bb",
+    "scripts/n09_spring_kernel.py": "6c14c7e355207ce2299ccc7683c3e3aaf799c3e4ef8294a5ce1715db9ec700cb",
+    "scripts/n09_swivel_body.py": "c0ec430e910900755200ec0af16e2a8cb86ecb982db67c2aee8141a1bb841f9b",
+    "scripts/n09_viscosity_kernel.py": "05b51e38745c368ce5758938bc2a449a0c24e520be542930051bb7e05cb8ce3c",
+    "scripts/n09_zero_slip_join.py": "ab779de5e6d84918db08c2d1508609ee9477565727b2776af0ac417e8092bf67",
+    "scripts/n10_drive_loss.py": "dde31d8dc5fc41dd46bea675ac3f50c8c1801beff1f3663718e5a6d4a2bd0507",
+    "scripts/n10_dump.py": "25296af808123cb63a69b5a6a78a477f4f9f84851eddb1d825b35c04c3c8639b",
+    "scripts/n10_inverter.py": "8788b5fa6e31e52b4cc2e8232f978216a3050a407611c9f70a3a3ae22ac7f9fc",
+    "scripts/n10_mesh.py": "b5ee51f5ed7799a4219073011fb1dd1047c03cda8098825cdbe1cd2990aa9412",
+    "scripts/n10_pneumatic.py": "391dcaa615682714e5f2855fab8525688789779a64073d778bc06a022c6e8d2a",
+    "scripts/n10_thermal.py": "c0f72cf0aec32eb8fd5ee2ac791480fb17da65f454b39bb111b0e2c6b4a6822b",
+    "scripts/n10_valves.py": "a987f88ade4ca87df170c63a886450089974a6ab2c33a79532d73d0b303dd493",
+    "scripts/passive_rate_quadrature.py": "3c884a5b822fe3c0fe0ae4dd78e43cd1dd6312296fe5c33a61b61eaf1010c8e5",
+    "scripts/physical_increment_jacobian.py": "a76dfbebe9365dbde4c225ca884b00424fc13fdd6003a7f91bfec2cc2197fc4a",
+    "scripts/sparse_winding_mass.py": "5aea614b8b76c5e1b6eba31358ffe8a948b18b47e8cbe13cb03ada1739773218",
+    "scripts/variational_dissipation.py": "602903cb6369ad14e82e56fc18df2d1423b1866c8429b0536d90101b9f06c829",
+    "scripts/variational_restart.py": "a6e3fcc8c88daaa73085398be208bde575987315dde187c262351db85dd9ee08",
+    "simulation/src/odm_sim/__init__.py": "bf8a159a5e88dad5ededbaaebfd458861bbe4c628506a28691f6baccf3e79100",
+    "simulation/src/odm_sim/anchor_a1_launch.py": "b7ea13bdce54efa0f843c615342e7be9684615ca71dee13ad81971592a67955b",
+    "simulation/src/odm_sim/anchor_a2_trajectory.py": "106926656a72762830cda726a746d202d8a2db1d9a476e74d03ea01265887b39",
+    "simulation/src/odm_sim/anchor_a3_contact.py": "0c8001c3d1af0f2f8947b4a39e28915f6baf1b3050de42960769f061fdee46a6",
+    "simulation/src/odm_sim/anchor_a4_control.py": "e2325bf65d7db40cc0ca5c2edcbec0f2d0381020d6b24bb24c1b3bc5d839f68f",
+    "simulation/src/odm_sim/anchor_a5_dual_projectile_3d.py": "13ede0caf6e1c28b07cc760160ec72e9181584664e9a6579380fe7ab5674c74c",
+    "simulation/src/odm_sim/anchor_a5b_continuous_capture_3d.py": "30cab1810b5ea4d210c4da1e9a1a67927e7bb74a4596ec5bdf413bb4fed51b95",
+    "simulation/src/odm_sim/cable_component.py": "1bdf318cfd394549a3f6ebeb7c5637f7d87a7589d8deddfcf4b41e311192d082",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "simulation/src/odm_sim/e03_architecture.py": "4fc8def76c6b7e0b54b9cbe329eacec8a6598616aca89d264a8ab925171f2a32",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/src/odm_sim/integration_i1.py": "22b77cb19490477b6503949ef060622ac2693e8275d54e403985cf2bd12c7f81",
+    "simulation/src/odm_sim/integration_i2_braced_hold_3d.py": "debb5b057ed1bf30be8d28de48b48b761f79d65174edcba2736865cf58f0f6ba",
+    "simulation/src/odm_sim/integration_i2_motion_geometry_3d.py": "d6333486aaf476844938dbf3ce246c8e028b26e90fd4d915cbb5018960692869",
+    "simulation/src/odm_sim/integration_i2_supported_ascent_3d.py": "46dcb52660d9800f3ca4b9d75032778a8dee5bf53b5823c7475b56ea9f7804c3",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "simulation/src/odm_sim/measurement_record.py": "f71ca8d572ac80f1baf4e31098e581760f5617948fb041c4f1e59eb7b0c77d17",
+    "simulation/src/odm_sim/r01_passive_world.py": "cc6a4694124f906d17be52be4c4761e5cd5ae5a3943ceedb567a7b6be3473c74",
+    "simulation/src/odm_sim/r02_finite_guide.py": "05f50ba463612dc0bf7e4729f02c11ee1d64591170d99c368e632bd03141bef0",
+    "simulation/src/odm_sim/r03_friction.py": "789a84912f08e58fcc20e3518fb01c120dbbd7293862faf28e7d9406ca92fb7f",
+    "simulation/src/odm_sim/r04_termination.py": "f70996093e7984fa07df76d87c53dc155c98909f0a9bad2547cc2cc1f0b441d1",
+    "simulation/src/odm_sim/r05_reel.py": "3433470a61ec2f9bcd41d000b603eb3ae97cdbf367f0cc6e0ce9764e49e2fe35",
+    "simulation/src/odm_sim/r05_routing.py": "88a811ca38531257a0643acbb5c486c5947f5f547511d959ce3218ec9ac41c36",
+    "simulation/src/odm_sim/r06_drive.py": "2e0cd13050480de3073ed7255b32e4339801ee0d94be10058be27065c4d42af1",
+    "simulation/src/odm_sim/r07_motor_gear.py": "c06fda053258edd61d630ae1514f1e21578212f3f051da853ad714fadf3f4dc5",
+    "simulation/src/odm_sim/r08_circuit.py": "c59ec9b918f1375867da632bb24dd6ae0978039aaa441226fc99069f3a45f9d3",
+    "simulation/src/odm_sim/r08_geared_circuit.py": "659a8fac7dd3dda7814f26c944c363c1d40a17549d242ebc9d80cba3e34a02a0",
+    "simulation/src/odm_sim/r09_slack_cable.py": "d775b526538f39b7fa7c16bed11616e583dcc1aff336a9be79e5396eea80ab12",
+    "simulation/src/odm_sim/r10_planar_cable.py": "c9865a8d182b2a234464e2d5b516f0a4ffd0689b21939864f9bdc1f8ad018146",
+    "simulation/src/odm_sim/r11_spatial_cable.py": "d713fd9cfac811ba3a158c30fa15b90b9d1324c168994fce2da1ce1098006121",
+    "simulation/src/odm_sim/r11_torsion.py": "3cb16d187b3841c680fa4c9d7f520545fb107c0ed2dde023fa34bd2ec45a9cd4",
+    "simulation/src/odm_sim/r12_contact_events.py": "36a716ea0e31bd791a8bc013084d08dc14d6f51611e15982e9371a2dbcbc2201",
+    "simulation/src/odm_sim/r12_linear_block.py": "0a943f45d7bcd545eefc0bfb7b5cc58509a4985843b3ca2d57d455fdd1f0454c",
+    "simulation/src/odm_sim/r12_subcycling.py": "d73fa14ddb2adda72a939196ca65f4213c294ed8b4a2cf60b30746364ff99d16",
+    "simulation/src/odm_sim/r13_adaptive_trial.py": "62af8a2dd4c34df603ffdc3d6a4fefef86fc8cce37bcdb0eb89581b12f64cc32",
+    "simulation/src/odm_sim/r13_ale_lagrange.py": "e0032dfda8f371aee7964e9934a80092e04710e352a1bfc9752016c1d743edca",
+    "simulation/src/odm_sim/r13_arc_material.py": "3b7597f8d079c9e65ae1ae60328d6e17494172ce1c00d9108a44e469e66dd817",
+    "simulation/src/odm_sim/r13_articulated_hybrid.py": "802e267bf87b8be3ebe58792454dd3648ee5d502b46893f60beb4cc6dd9361a7",
+    "simulation/src/odm_sim/r13_articulated_material.py": "720feb442276f9c14281953e10326384ae7b39e27f33c95a66edf329f7ff96ed",
+    "simulation/src/odm_sim/r13_body_cable.py": "6aa437c6573e67660b8b0332cc0b1251a255f38ab37913bfce851bb8a1a32163",
+    "simulation/src/odm_sim/r13_capstan_helix.py": "1e231086f352f60c3f56ecce6730f94612153751b84dfc91dfe3db428c119f53",
+    "simulation/src/odm_sim/r13_common_assembly.py": "24ce5b35348017e56ca0cd8d5e49e45bc1e0387c2c8fda43ad028fd4a0aa4b1f",
+    "simulation/src/odm_sim/r13_compiled_hermite.py": "7f920e1ab0dab7c233fd575e9d63697a83a53925d5068c99f1a9a04ca26d5367",
+    "simulation/src/odm_sim/r13_contact_mobility.py": "e4b9ae8a79751a15dfe32fb909a4a4a911766438b629bd8c159b56731e211380",
+    "simulation/src/odm_sim/r13_coulomb_modes.py": "05221647f3f4169ae7a26ad4553bfb0f9f5c53c75a78789cda4038def14692ab",
+    "simulation/src/odm_sim/r13_coulomb_traction.py": "57bbbed33996f3de521cc6ef1a9a1548e4ea69113fcd1d355c5ce7f24bd02b35",
+    "simulation/src/odm_sim/r13_drive_world.py": "e1552ee8b0a0140d7e15de7f8a6c18ea5344b6f340d679d7814b7c18590ceb89",
+    "simulation/src/odm_sim/r13_electrical_port.py": "06a95061f585e8bfea1e6e3da7580ca4272d2490a1d37bab8302a0c606e25265",
+    "simulation/src/odm_sim/r13_finite_inventory.py": "a88d169364301272eb107e97305fdb34eff2244413a13eb4e7166fb5d4977324",
+    "simulation/src/odm_sim/r13_fixed_material_engine.py": "c24abccc5ebbd2eac6dddea1f8fb3bff767408522a5d49cfbc2601a7a7e2e7f4",
+    "simulation/src/odm_sim/r13_hermite_span.py": "87319af44c02fa7ef1231b00cfe9a7653ff0927ebba210412c4a9400a523873b",
+    "simulation/src/odm_sim/r13_hybrid_restart.py": "84d1f397f2a48386d93b1ee7c2699bc1e1576cd284434a05b632bf465d43a7e1",
+    "simulation/src/odm_sim/r13_hybrid_traction.py": "10f86ce23cf7dfdcb8fb09306d99e8496e9d670c35018bfb5b764eca538742bd",
+    "simulation/src/odm_sim/r13_inventory_contact.py": "e1650dc4e55d6999db080fec4c0e7128f6dd306b525b07e5fea0ed454525f572",
+    "simulation/src/odm_sim/r13_inventory_impact.py": "f6a5c0112e1443f5065b41cd6d911969a088941bd7ce20f4911fe64ee58d1a31",
+    "simulation/src/odm_sim/r13_inventory_limits.py": "b235cbe477dba1ebf2f6e3a7f6b3cd033e7421e5f3d6fe595ac2f06e7bc32d8c",
+    "simulation/src/odm_sim/r13_penalty_contact.py": "d7e3a279ba48f48184f049eb66253a3b44b2423e631e4cf8bd98f95a4ab916fa",
+    "simulation/src/odm_sim/r13_positive_clutch_reference.py": "590959ec6b6f4d990c24000cd16a730b571be9e1a3747fd9255c0cabfe751f32",
+    "simulation/src/odm_sim/r13_power_topology.py": "c28e62c22c5e6daa661b88ee1cb044cef2f6d4d364e864280a69872d439981a4",
+    "simulation/src/odm_sim/r13_powered_material.py": "136f46fdbd2a828b8551cb1dc620925328e609cf6ba148c93662f84a9301aa26",
+    "simulation/src/odm_sim/r13_reference_solver.py": "aa2ac4aee6813c34da15c80cd9f117fd9eb8edeb358966d7a5809ab738f3bb69",
+    "simulation/src/odm_sim/r13_reporting.py": "bf50920a43ced4f6a0f779390611bada9d17b48bf0007c7a6a16038d1f867bd0",
+    "simulation/src/odm_sim/r13_rotor_carrier.py": "e1a7100e01effed08b5369e167a77de224e8d344f1626c260b66ca03a2427152",
+    "simulation/src/odm_sim/r13_sliding_traction.py": "f3e1f28ab4ec6e96ae42d41a22fe01a235b1fd580e3b659ee35caa51397658a3",
+    "simulation/src/odm_sim/r13_spatial_ale.py": "a7cd12aa517af84eb789c194b0ebb131c59bf5d06873f106daaad6ee0865c21f",
+    "simulation/src/odm_sim/r13_static_traction.py": "01ea912e7fbba93b89e41f2848a3907c6fccd38d910372d99c68e44fbb89f2c1",
+    "simulation/src/odm_sim/r13_storage_chain.py": "df5b773bd6ef9ebc844bcad45648cb28a8f48003a359c55af0a2ab4bffb9cdd5",
+    "simulation/src/odm_sim/r13_support_boundary.py": "00881960c214e92081bcc18c27fed6f5a163f21cfdea13081e0f47c86cdeb4cd",
+    "simulation/src/odm_sim/r13_switched_material.py": "0fc44c93cec20f50b2aedca9d5b66e918e660475f2e05685e9b07daca542b8f1",
+    "simulation/src/odm_sim/r13_taut_quadrature.py": "c690dc3af60632981d69e738bdeaaaed67115d56e01080eb32cfed3558a2d316",
+    "simulation/src/odm_sim/r13_world_hybrid.py": "651a99aeb473023625fdbdf623500192fcb21ea3bdb82c7971cd70dac4b8d15b",
+    "simulation/src/odm_sim/r13_world_orientation.py": "4b21c5397f461f64a105bcf28d54f1b78e75d65f3db5e51205bd5d255ae6e590",
+    "simulation/src/odm_sim/r13_wound_geometry.py": "7af81cfca3f5a4562cea81c326090e8bdfe5a7eefdc6de3091bb3982f5603e0b",
+    "simulation/src/odm_sim/r14_electrical_transfer.py": "1811fd6944fd8c89d9bcacd73c89418e757132bd31f7caeecf88ca97e10d4f15",
+    "simulation/src/odm_sim/r14_transfer_1d.py": "da94be3795d28c953a9e34961622cfe4fccdb45368bbcfcbd67b56c4fe8d01fd",
+    "simulation/src/odm_sim/r24_control.py": "af441fa3531291c07338742ff38feb43b6d5b6ed5a29391cea23e3a88a205624",
+    "simulation/src/odm_sim/r30_winding_inputs.py": "6eafb5756e67b73ed5948b47a07e5775ffa7ae5ab150ccd4513c4b5481878ac7",
+    "simulation/src/odm_sim/r33_analysis.py": "a195ecf089bb6f5af317def7294b0ce59068c2ce5efd3cca0f896de1b68d16d0",
+    "simulation/src/odm_sim/r38_explorer.py": "570c93511b72f29479ea295b7d4bf19d6920a5fbd223a1080c46a1c9566e6a65",
+    "simulation/src/odm_sim/stage01.py": "4384e1e46fee7de8f34b721f6e5a3d9c975f83141e9f0f7796989c4620dfbcba",
+    "simulation/src/odm_sim/stage02.py": "8e0180f03b25bdfb2f2f1ef35998736bf667d5f66911afed9bbe51f8b1329167",
+    "simulation/src/odm_sim/stage02_plot.py": "d237cce2c73e4ebdb5edf7be14fc0ededb8865b0f56e9f0dd35c10493a4ccca7",
+    "simulation/src/odm_sim/stage03.py": "ec4a493c6f074009eaa8e479126b8ed8dd41f6e1c4c2ddf826993836b1d3665f",
+    "simulation/src/odm_sim/stage03_plot.py": "3339975a9a1a79f386b02c45c4e88e1cb4545eb67e4e2d9d984fd460506631cb",
+    "simulation/src/odm_sim/stage04_architecture.py": "30596ad6a3b11998b18a9d6a6416d2dfaef596ce599a5312d1c01511b9d70deb",
+    "simulation/src/odm_sim/stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+    "simulation/src/odm_sim/stage04_sizing.py": "20fa557e43b79e173c2c0edb38c87f6bf28fce653d223da66105a644dcda2679",
+    "simulation/src/odm_sim/stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+    "simulation/src/odm_sim/stage06_two_cable_2d.py": "f5fb38c423c0c3cfc3952d8eb30a2567f60df844a72e40bfd6a15d0803692768",
+    "simulation/src/odm_sim/stage07_articulated_body_2d.py": "63ccfd2e5c5215a12055f555fa1ea9fddd07501727d5a766c7397a91ec43de2b",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation/src/odm_sim/stage08b_coupled_dual_winch_3d.py": "b12064555c982247780d21d8cf00a4008780119a5d89ea44c50cf59ab13cd943",
+    "simulation/src/odm_sim/stage09a_harness_geometry_3d.py": "8eb301a6f5855b7641812aa55412c931b0998f66e67bd17087b97040ac6a4105",
+    "simulation/src/odm_sim/stage09b0_strap_contact_benchmarks.py": "122f8ce3191fe455e4149bf47262600849fe52f785079633db92529035d0f1d4",
+    "simulation/src/odm_sim/stage09b1_routed_static_harness_3d.py": "8d3f0608165516faa66cbe92c7f0722a1178d2c36b15738527de58939eac7d89",
+    "simulation/src/odm_sim/stage09b2_static_yoke_hardware_3d.py": "750d14443dacc24f348dbdba1e16364c52463d4d64f0cc77d4b7bf616c2a4154",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation/src/odm_sim/stage10a_flexible_cable_benchmarks.py": "c619fda314b50e8b145909704617d68fb22b3cc22d35111e12f09dd0e39de769",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "simulation/src/odm_sim/stage11a_environment_structure_contacts.py": "43e6f5495597592a5aedbe5d2f8a154ee25bc64072c3d4bc980b5f2971f8d4aa",
+    "simulation/src/odm_sim/stage11b_sensing_fault_supervision.py": "5b8ffd3798b253783cff47b0ae633ba166f2d203332a423deab0d88d40d7c010",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a3_ale_cable.py": "a8cfc5963fa834c9785c3a9b257a012cd54071e936843ebdfc08dd78284c5c61",
+    "simulation/src/odm_sim/stage12a3_dynamic_cable.py": "461a0fb7d82b0fdf5c52329284dd0cd43cd06ccff2a9251e3f2771c548c2b793",
+    "simulation/src/odm_sim/stage12a3_endpoint_ports.py": "1e3c5550caf6e39ed36600364b61707c61537bcaa01e1a351cfc3389cb096fcf",
+    "simulation/src/odm_sim/stage12a3_guide_boundary.py": "48af554d0a44c6f28712f07b0f13a87b8fc5f25fcf3c520c1e7f5095d48ab7ce",
+    "simulation/src/odm_sim/stage12a3_joined_cable.py": "9271156fa181899408c16ea0dc14276935964914746ae1f91e8199ae92b93cfa",
+    "simulation/src/odm_sim/stage12a3_storage.py": "646f83ad28bc7689a9570c804919b25631dbe093b63962f3bb9d76ca84d61ade",
+    "simulation/src/odm_sim/stage12a3_transport.py": "7b82bc26ad2c21c5ef4f7a2c6ce77e0bfbc079b339c4c11a0ea71d718eccd3a2",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage12a_supported_kernel.py": "b24f955c0001dbdbbedd32c9dd266b8264413abf50b1352c8156deba1dbb1b77",
+    "simulation/src/odm_sim/stage_a6_detailed_attachment_uncertainty.py": "d66ece5ec6cfc3ea4c9a2a2fc8b79a65cd0771c92336427ce99a20d4bfb17cdf",
+    "simulation/src/odm_sim/svg_plot.py": "ffa5734732f5b5dca9d1c8dc395999049696489dd6256a98e7f9c28bd7139f44",
+    "work/r11_self_contact.py": "83b8ae2de7c232670ccbc739f4c1d860359b21c524f4a82d679d45cea83ea0d7",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_n10_service.py": "36f3019ed75b1ce27aafd43a169c370b58d80eddb97c00a64a2571f0ff2683d2",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_n10_supported_pneumatic.py": "d138f291bcd54bc05122aa15107d6379d0f0a3a4a4740ff408f119038fc21e8f",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n05_stiff_interval.py": "c0eb4f3a9bb805a90df846e32ceac6897f299eeb0462d356eb89c092a37c0397",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_capacity_events.py": "231f37f421383b30b552cfde097b6b7bdfa68a893ac573c7c2bf3d0225cb1dd3",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_worn_brake.py": "ef31a612ac80c876dab0ec65826e9a56f80bb28ac81bb5998498b39b73817bdb",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\disc_caliper_screen.py": "dae843d5abdb7d69967e265971ae46c6f1fc6e0b34fd2c5fe904fe77f793aa88",
+    "simulation\\configs\\pfs47-catalogue-screen.json": "05470aa43cd195f91882c39f02fd9932be8b22ea1bfcedd042a95ddd566abbb9"
+  },
+  "model": {
+    "mechanical": {
+      "cells": 1,
+      "ea": 250000.0,
+      "density": 0.015,
+      "hook_mass": 120.0,
+      "dry_mass": 55.0,
+      "dry_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "total_length": 25.0,
+      "core_radius": 0.03,
+      "width": 0.08,
+      "diameter": 0.005,
+      "packing": 0.8,
+      "drum_axial_inertia": 0.0006,
+      "motor_axial_inertia": 0.0002,
+      "gear_axial_inertia": 0.0088,
+      "drum_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlet": [
+        0.04,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gravity": [
+        9.81,
+        0.0,
+        0.0
+      ],
+      "lower_mass": 0.0,
+      "lower_inertia": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "upper_joint": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "lower_joint": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "joint_stiffness": 0.0,
+      "person_mass": 0.0,
+      "person_inertia": [
+        10.0,
+        15.0,
+        10.0
+      ],
+      "person_position": [
+        0.0,
+        -0.3,
+        0.15
+      ],
+      "mesh_offsets": [],
+      "mesh_fractions": [],
+      "mesh_domain": [
+        0.0,
+        0.0
+      ],
+      "guide_axial_inertia": 0.0,
+      "guide_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "winding_pitch": 0.0,
+      "winding_start_axial": 0.0,
+      "winding_radial": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "winding_reference_length": 1.0,
+      "winding_reserve_turns": 0.0,
+      "carriage_mass": 0.0,
+      "carriage_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "carriage_slope": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "carriage_reference_length": 1.0,
+      "traverse_rotor_inertia": 0.001,
+      "traverse_rotor_ratio": 1.1,
+      "swivel_mass": 0.0,
+      "swivel_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "swivel_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "swivel_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "swivel_inertia": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "electrical": {
+      "transfer": {
+        "projectile_mass": 0.45,
+        "radius": 0.03,
+        "output_inertia": 0.0006,
+        "drive_output_referred_inertia": 0.0088,
+        "cable_stiffness": 2000.0,
+        "cable_damping": 2.0,
+        "launch_peak_force": 350.0,
+        "launch_stroke": 0.45,
+        "initial_length": 0.1,
+        "available_length": 25.0,
+        "receiver_position": 3.0,
+        "receiver_stiffness": 4000.0,
+        "receiver_damping": 20.0,
+        "receiver_travel_limit": 0.3,
+        "launch_tail_force": 0.5,
+        "retrieval_tail_force": 0.5,
+        "drag_speed_scale": 0.02,
+        "clutch_capacity_nm": 10.0,
+        "engagement_delay": 0.05,
+        "engagement_ramp": 0.1,
+        "target_tension": 100.0,
+        "drive_force_limit": 250.0,
+        "drive_speed_damping": 200.0,
+        "dt": 0.0001,
+        "winding_width": 0.08,
+        "winding_diameter": 0.005,
+        "winding_packing": 0.8,
+        "winding_density": 0.015,
+        "winding_flange": 0.08,
+        "output_brake_capacity": 10.0,
+        "output_brake_start": 1000000000.0,
+        "output_brake_ramp": 0.03,
+        "drive_off_time": 1000000000.0,
+        "clutch_open_time": 1000000000.0,
+        "automatic_hold_brake": true,
+        "hold_settle_time": 0.1,
+        "hold_speed_limit": 0.01,
+        "hold_tension_tolerance": 2.0
+      },
+      "gear": {
+        "circuit": {
+          "inductance": 0.001,
+          "motor_resistance": 0.15,
+          "esc_resistance": 0.01,
+          "inertia": 0.0002,
+          "viscous": 0.0001,
+          "bus_capacity": 0.01,
+          "battery_capacity_ah": 9.0,
+          "empty_voltage": 42.0,
+          "full_voltage": 58.8,
+          "battery_resistance": 0.1,
+          "discharge_limit": 90.0,
+          "charge_limit": 9.0,
+          "dump_resistance": 2.0,
+          "dump_voltage": 59.0,
+          "maximum_bus_voltage": 80.0,
+          "snubber_resistance": 2.0
+        },
+        "ratio": 16.0,
+        "output_inertia": 0.0088,
+        "mesh_stiffness": 100.0,
+        "mesh_damping": 0.1,
+        "output_viscous": 0.0001
+      },
+      "current_limit": 60.0,
+      "current_gain": 0.5
+    },
+    "numerical_backend": "reference",
+    "drive_loss": {
+      "gear_load_fraction": 0.06,
+      "gear_coulomb_Nm": 0.0,
+      "traverse_coulomb_Nm": 0.02,
+      "traverse_viscous_Nm_s": 0.0001,
+      "speed_scale_rad_s": 0.01
+    },
+    "mesh_contact": {
+      "backlash_rad": 0.002
+    },
+    "thermal": {
+      "capacity_J_K": [
+        700.0,
+        50.0,
+        3000.0,
+        150.0,
+        100.0,
+        400.0,
+        150.0,
+        500.0,
+        100.0
+      ],
+      "conductance_W_K": [
+        6.0,
+        2.0,
+        3.0,
+        4.0,
+        1.0,
+        3.0,
+        1.0,
+        5.0,
+        1.0
+      ],
+      "ambient_K": 298.15,
+      "derate_K": [
+        353.15,
+        353.15,
+        323.15,
+        473.15,
+        473.15,
+        373.15,
+        423.15,
+        423.15,
+        373.15
+      ],
+      "shutdown_K": [
+        373.15,
+        373.15,
+        353.15,
+        573.15,
+        573.15,
+        423.15,
+        573.15,
+        573.15,
+        423.15
+      ]
+    },
+    "pneumatic": {
+      "plant": {
+        "reservoir_volume": 0.001,
+        "dead_volume": 4e-05,
+        "piston_area": 0.021677579340139825,
+        "piston_mass": 0.5,
+        "spring_preload": 9376.851164969134,
+        "spring_stiffness": 2000000.0,
+        "piston_damping": 200.0,
+        "pad_stiffness": 100000000.0,
+        "pad_damping": 400.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 200000000.0,
+        "stop_damping": 400.0,
+        "supply_area": 2e-06,
+        "vent_area": 2e-06,
+        "reservoir_conductance": 0.1,
+        "chamber_conductance": 0.6,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4,
+        "piston_gravity": 0.0
+      },
+      "friction_coefficient": 0.35,
+      "braking_radius_m": 0.079502,
+      "initial_charge_Pa": 586054.369905,
+      "piston_axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "valves": {
+      "release_time_constant_s": 0.005,
+      "return_time_constant_s": 0.01,
+      "coil_power_W": 2.0,
+      "supply_efficiency": 0.9,
+      "dropout_voltage_V": 20.0,
+      "full_drive_voltage_V": 24.0
+    },
+    "dump": {
+      "off_voltage_V": 58.0,
+      "thermal_hysteresis_K": 10.0
+    },
+    "inverter": {
+      "forward_drop_V": 1.2,
+      "resistance_ohm": 0.01
+    }
+  },
+  "initial": {
+    "drive": {
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0447090943000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "circuit": [
+        0.0,
+        50.0,
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time": 0.0,
+      "bms_open": false,
+      "isolated": false,
+      "mode": "both",
+      "clutch_heat": 0.0,
+      "brake_heat": 0.0,
+      "environment_heat": 0.0,
+      "drive_loss_heat": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pneumatic_state": [
+        0.00803163805442159,
+        1718.4484247625003,
+        4.499765878499686e-05,
+        9.627694292636685,
+        -9.192991338205033e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pneumatic_control": {
+        "release": false,
+        "powered": true,
+        "supply_stuck_open": false,
+        "exhaust_blocked": false,
+        "leakage_area": 0.0
+      },
+      "valve_state": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "dump_state": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter_state": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    "modes": [
+      0,
+      0
+    ],
+    "projection_work": 0.0,
+    "events": []
+  },
+  "final": {
+    "drive": {
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0447090942999997,
+        0.0,
+        0.0,
+        -7.908859863684505,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.469954214229195e-14,
+        0.0,
+        0.0,
+        134.20088951409463,
+        0.0
+      ],
+      "circuit": [
+        -60.0,
+        49.98743537979474,
+        49.99912889573007,
+        59.380240040075044,
+        3.9352246338524655,
+        3.5465260439204345,
+        0.0,
+        0.0,
+        1.3744824535488944,
+        0.0
+      ],
+      "time": 0.2,
+      "bms_open": false,
+      "isolated": false,
+      "mode": "both",
+      "clutch_heat": 0.0,
+      "brake_heat": 0.0,
+      "environment_heat": 0.0,
+      "drive_loss_heat": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy": [
+        59.351273939488,
+        3.926294624746286,
+        3.546227066881271,
+        0.0,
+        0.0,
+        1.3737064312723706,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export": [
+        0.028966100588504913,
+        0.008930009106249253,
+        0.0002989770254693606,
+        0.0,
+        0.0,
+        0.0007760228960361085,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pneumatic_state": [
+        0.00803163805442159,
+        1718.4484247625003,
+        4.499765878499686e-05,
+        9.627694292636685,
+        -9.192991338205033e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pneumatic_control": {
+        "release": false,
+        "powered": true,
+        "supply_stuck_open": false,
+        "exhaust_blocked": false,
+        "leakage_area": 0.0
+      },
+      "valve_state": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "dump_state": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter_state": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    "modes": [
+      0,
+      0
+    ],
+    "projection_work": 0.0,
+    "events": []
+  },
+  "wear": {
+    "wear_m": 0.0,
+    "calipers": 2,
+    "normal_force_per_caliper_N": 4596.495669102516,
+    "nominal_torque_Nm": 255.80141907949175,
+    "local_plant": {
+      "reservoir_volume": 0.001,
+      "dead_volume": 2e-05,
+      "piston_area": 0.010838789670069912,
+      "piston_mass": 0.25,
+      "spring_preload": 4688.425582484567,
+      "spring_stiffness": 1000000.0,
+      "piston_damping": 100.0,
+      "pad_stiffness": 50000000.0,
+      "pad_damping": 200.0,
+      "stop_position": 0.002,
+      "stop_stiffness": 100000000.0,
+      "stop_damping": 200.0,
+      "supply_area": 1e-06,
+      "vent_area": 1e-06,
+      "reservoir_conductance": 0.1,
+      "chamber_conductance": 0.3,
+      "ambient_pressure": 101325.0,
+      "ambient_temperature": 298.15,
+      "gas_constant": 287.05,
+      "gamma": 1.4,
+      "piston_gravity": 0.0
+    },
+    "scope": "Frozen wear, local contact datum, catalogue-force-matched preload. Assumed volume, travel and stiffness; no measured actuation or wear-rate prediction."
+  },
+  "preload_Nm": -18.72115529266505,
+  "frames": [
+    {
+      "time_s": 0.0,
+      "kind": "initial",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": 0.0,
+      "paid_speed_m_s": 0.0,
+      "current_A": 0.0,
+      "bus_V": 50.0,
+      "ocv_V": 50.0,
+      "circuit_heat_J": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -0.0,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": 0.0,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.01,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -2.194189020681909e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -0.10994310658702049,
+      "bus_V": 49.99999203311855,
+      "ocv_V": 49.99999999994462,
+      "circuit_heat_J": [
+        2.37861640948967e-06,
+        1.5852372113442944e-07,
+        4.584153182996483e-13,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        2.37859299872532e-06,
+        1.5851643929692882e-07,
+        4.584153406778363e-13,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        2.3413265499570698e-11,
+        7.281986071384177e-12,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -3.1486981146666664,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": 1.1641532182693481e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.02,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -4.388365730944508e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -0.9625133993028498,
+      "bus_V": 49.99939959088926,
+      "ocv_V": 49.99999999130518,
+      "circuit_heat_J": [
+        0.0003922718592865285,
+        2.6114423021071444e-05,
+        5.429193410777454e-09,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.0003922636512257593,
+        2.6111872506957286e-05,
+        5.429185818599082e-09,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        8.20780349581326e-09,
+        2.550496932732827e-09,
+        7.540276944515302e-15,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -22.622256469333333,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -1.1641532182693481e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.03,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -6.582562687818793e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -3.1176959851257586,
+      "bus_V": 49.99307745971268,
+      "ocv_V": 49.99999984596738,
+      "circuit_heat_J": [
+        0.006509786411709664,
+        0.00043254804073410553,
+        1.1136480554780111e-06,
+        0.0,
+        0.0,
+        7.242820757223738e-05,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.006509573458451011,
+        0.0004324819706093884,
+        1.1136456794292736e-06,
+        0.0,
+        0.0,
+        7.242763896119494e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        2.1295312600436446e-07,
+        6.607011389477368e-08,
+        2.386480049620826e-12,
+        0.0,
+        0.0,
+        1.186689505781184e-09,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -68.187685464,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -8.149072527885437e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.04,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -8.776732404415876e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -6.81027366755238,
+      "bus_V": 49.96351829525775,
+      "ocv_V": 49.99999888262704,
+      "circuit_heat_J": [
+        0.04348764749295957,
+        0.0028830052601567257,
+        4.2818690834829815e-05,
+        0.0,
+        0.0,
+        0.000935720355660524,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.043485681521456064,
+        0.002882396481604971,
+        4.281856479149972e-05,
+        0.0,
+        0.0,
+        0.0009356921754064041,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        1.9659713289305628e-06,
+        6.087785379113041e-07,
+        1.2625844417458546e-10,
+        0.0,
+        0.0,
+        2.879835378099445e-08,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -143.47273181866666,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -6.984919309616089e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.05,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -1.097091068349139e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -12.004072704029829,
+      "bus_V": 49.87597803794183,
+      "ocv_V": 49.99999506812476,
+      "circuit_heat_J": [
+        0.17749686878817184,
+        0.011738181782325214,
+        0.0006475922149088759,
+        0.0,
+        0.0,
+        0.005551241694273644,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.17748648440486597,
+        0.011734972963547221,
+        0.000647589740392765,
+        0.0,
+        0.0,
+        0.005551011012948168,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        1.0384382895538505e-05,
+        3.208818748510157e-06,
+        2.4759925415034955e-09,
+        0.0,
+        0.0,
+        2.3129941680923433e-07,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -247.0821083333333,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -3.4924596548080444e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.060000000000000005,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943,
+      "payload_speed_m_s": -1.284103171845871e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -18.450209773217075,
+      "bus_V": 49.68453728698401,
+      "ocv_V": 49.99998422187958,
+      "circuit_heat_J": [
+        0.5305330048136649,
+        0.03500025621659213,
+        0.0053285567183592245,
+        0.0,
+        0.0,
+        0.021586474161029903,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        0.5304944076888867,
+        0.034988355183438874,
+        0.005328531150156559,
+        0.0,
+        0.0,
+        0.021585333040652438,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        3.859712416445573e-05,
+        1.1901033110738538e-05,
+        2.557195533334741e-08,
+        0.0,
+        0.0,
+        1.1417384354778022e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -373.71372364800004,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -4.656612873077393e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.07,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090942999997,
+      "payload_speed_m_s": -1.0144747182412392e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -25.745344385096047,
+      "bus_V": 49.35118171315107,
+      "ocv_V": 49.999959882710016,
+      "circuit_heat_J": [
+        1.2767333541689225,
+        0.08405103895433619,
+        0.02829057346925303,
+        0.0,
+        0.0,
+        0.0623622877903144,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        1.2766208222452522,
+        0.08401641077876318,
+        0.028290406162758575,
+        0.0,
+        0.0,
+        0.062358203249115556,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.00011253192288022649,
+        3.4628175519197776e-05,
+        1.673148896811697e-07,
+        0.0,
+        0.0,
+        4.085159224245353e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -515.2749120026668,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -2.3283064365386963e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.08,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090942999997,
+      "payload_speed_m_s": -3.0725016066932827e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -33.38993129963981,
+      "bus_V": 48.87173988113859,
+      "ocv_V": 49.9999143834724,
+      "circuit_heat_J": [
+        2.6155582826262713,
+        0.1719231509353449,
+        0.10721297304081656,
+        0.0,
+        0.0,
+        0.14339060318960334,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        2.6152838884827547,
+        0.17183885899639245,
+        0.10721219882133616,
+        0.0,
+        0.0,
+        0.14337909705271912,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.0002743941427749917,
+        8.429193889936148e-05,
+        7.742419406473176e-07,
+        0.0,
+        0.0,
+        1.150675506020823e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -661.9986629973332,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -6.984919309616089e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.09,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090942999997,
+      "payload_speed_m_s": 3.9997368531682835e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -40.84647294404134,
+      "bus_V": 48.297520848569015,
+      "ocv_V": 49.999841212474365,
+      "circuit_heat_J": [
+        4.726799699251394,
+        0.31044575158556054,
+        0.3091143984991668,
+        0.0,
+        0.0,
+        0.27386875503291813,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        4.726216700389906,
+        0.31026688510273814,
+        0.30911167829039976,
+        0.0,
+        0.0,
+        0.27384191363501903,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.000582998861679783,
+        0.00017886648281942094,
+        2.720223210544231e-06,
+        0.0,
+        0.0,
+        2.6842016786757532e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -803.5598513519996,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -3.4924596548080444e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.09999999999999999,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090942999997,
+      "payload_speed_m_s": 1.1071980368829615e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -47.59777182910933,
+      "bus_V": 47.74014253690161,
+      "ocv_V": 49.99973811427925,
+      "circuit_heat_J": [
+        7.720672211515749,
+        0.5070827615088596,
+        0.7070700856388666,
+        0.0,
+        0.0,
+        0.44698345587225496,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        7.719562291660209,
+        0.5067424852242185,
+        0.7070624697779688,
+        0.0,
+        0.0,
+        0.4469297900428624,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.0011099198569067587,
+        0.00034027628470383704,
+        7.61584109493539e-06,
+        0.0,
+        0.0,
+        5.366644901618191e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -930.1914666666663,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -4.656612873077393e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.10999999999999999,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943,
+      "payload_speed_m_s": 1.7280081873632543e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -53.20518296900385,
+      "bus_V": 47.34865200718014,
+      "ocv_V": 49.99960975952335,
+      "circuit_heat_J": [
+        11.600201095838598,
+        0.762490848106381,
+        1.3211370256560953,
+        0.0,
+        0.0,
+        0.6360755861848623,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        11.598269331474922,
+        0.7618987285248144,
+        1.3211194307793084,
+        0.0,
+        0.0,
+        0.6359812948394095,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.0019317643653112638,
+        0.0005921195816451276,
+        1.7594848542009415e-05,
+        0.0,
+        0.0,
+        9.42919652028526e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1033.8008431813328,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -8.149072527885437e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.11999999999999998,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": 1.7966131052581764e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -57.36686630192251,
+      "bus_V": 47.256626635503544,
+      "ocv_V": 49.99946842418163,
+      "circuit_heat_J": [
+        16.25103547579181,
+        1.069710948652792,
+        2.0641985629355997,
+        0.0,
+        0.0,
+        0.8022196164858426,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        16.247915162283437,
+        1.0687542311018874,
+        2.0641640836386346,
+        0.0,
+        0.0,
+        0.8020711320529864,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.003120313510167303,
+        0.0009567175509958071,
+        3.447926551724234e-05,
+        0.0,
+        0.0,
+        0.00014848505247210274,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1109.085889536001,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -3.4924596548080444e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.12999999999999998,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000004,
+      "payload_speed_m_s": 1.4016439675715037e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -59.88149626004736,
+      "bus_V": 47.52806735085731,
+      "ocv_V": 49.999331527618125,
+      "circuit_heat_J": [
+        21.465122787118446,
+        1.4154399888104356,
+        2.761844857377065,
+        0.0,
+        0.0,
+        0.9121872296185872,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        21.460389524811713,
+        1.4139877280531197,
+        2.761786131902544,
+        0.0,
+        0.0,
+        0.9119740542989669,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.004733262308141725,
+        0.0014522607573867375,
+        5.8725441949712454e-05,
+        0.0,
+        0.0,
+        0.0002131759389195354,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1154.6513185306642,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -1.1641532182693481e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.13999999999999999,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000004,
+      "payload_speed_m_s": 7.19882668882151e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -59.99983879104374,
+      "bus_V": 48.15946489775239,
+      "ocv_V": 49.9992190758408,
+      "circuit_heat_J": [
+        26.8734034502219,
+        1.7752249269594609,
+        3.2355295482667503,
+        0.0,
+        0.0,
+        0.9571348501970048,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        26.866599016360624,
+        1.7731352669058134,
+        3.235440608042459,
+        0.0,
+        0.0,
+        0.9568512236825506,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.006804433862672964,
+        0.002089660053718047,
+        8.894019871292844e-05,
+        0.0,
+        0.0,
+        0.0002836271337207138,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1174.1248768853336,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -4.656612873077393e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.15,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000004,
+      "payload_speed_m_s": 3.8124766591137185e-16,
+      "paid_speed_m_s": 0.0,
+      "current_A": -59.99999978068876,
+      "bus_V": 48.88083041257886,
+      "ocv_V": 49.999142301439555,
+      "circuit_heat_J": [
+        32.27466381263399,
+        2.1352246342512124,
+        3.4591281952791166,
+        0.0,
+        0.0,
+        0.9620752917431474,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        32.26532511920691,
+        2.132353871621238,
+        3.4590056042776314,
+        0.0,
+        0.0,
+        0.961719612616796,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.009338693428490278,
+        0.002870762630045016,
+        0.00012259098323695196,
+        0.0,
+        0.0,
+        0.0003556797456822931,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -6.984919309616089e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.16,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000004,
+      "payload_speed_m_s": -6.4363539143482335e-15,
+      "paid_speed_m_s": 0.0,
+      "current_A": -59.99999999970165,
+      "bus_V": 49.55285191705411,
+      "ocv_V": 49.99910223508876,
+      "circuit_heat_J": [
+        37.67831095243679,
+        2.4952246338530073,
+        3.5226242416227604,
+        0.0,
+        0.0,
+        0.9763219549301515,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        37.66597526227953,
+        2.491429109839127,
+        3.522466656021865,
+        0.0,
+        0.0,
+        0.9758938282557832,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.012335690158708359,
+        0.003795524013951235,
+        0.000157585584959429,
+        0.0,
+        0.0,
+        0.00042812729385317437,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -3.4924596548080444e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.17,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000004,
+      "payload_speed_m_s": -1.3253949552854945e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -59.999999999999595,
+      "bus_V": 50.05675575664044,
+      "ocv_V": 49.999093094375496,
+      "circuit_heat_J": [
+        43.094341024629195,
+        2.855224633852466,
+        3.5278657655301093,
+        0.0,
+        0.0,
+        1.0389394244634624,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        43.07854495621702,
+        2.8503607470814463,
+        3.5276729137816165,
+        0.0,
+        0.0,
+        1.0384361175537635,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.015796068413657244,
+        0.004863886771090354,
+        0.00019285173415199553,
+        0.0,
+        0.0,
+        0.0005033075293269587,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -2.3283064365386963e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.18000000000000002,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943000001,
+      "payload_speed_m_s": -1.8752805456251054e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -60.0,
+      "bus_V": 50.3125662002048,
+      "ocv_V": 49.99910390009939,
+      "circuit_heat_J": [
+        48.52312567730287,
+        3.2152246338524657,
+        3.532766864816099,
+        0.0,
+        0.0,
+        1.1513794739700483,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        48.50340473274619,
+        3.209148840380112,
+        3.5325387205245917,
+        0.0,
+        0.0,
+        1.1507943028711218,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.01972094455819052,
+        0.006075793472423942,
+        0.00022814427781488652,
+        0.0,
+        0.0,
+        0.0005851717186384862,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": 0.0,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.19000000000000003,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090943,
+      "payload_speed_m_s": -1.8934121024758833e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -60.0,
+      "bus_V": 50.285590004590176,
+      "ocv_V": 49.99912068689927,
+      "circuit_heat_J": [
+        53.95561079576482,
+        3.575224633852466,
+        3.5432654718656815,
+        0.0,
+        0.0,
+        1.278274467962025,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        53.93149976297218,
+        3.56779344714068,
+        3.5430019484464577,
+        0.0,
+        0.0,
+        1.277598172007892,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.024111032794139443,
+        0.0074311867118561515,
+        0.00026352340547269344,
+        0.0,
+        0.0,
+        0.0006762965737913155,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": -2.3283064365386963e-10,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    },
+    {
+      "time_s": 0.2,
+      "kind": "interval",
+      "paid_length_m": 1.0,
+      "payload_down_m": 1.0447090942999997,
+      "payload_speed_m_s": -1.469954214229195e-14,
+      "paid_speed_m_s": 0.0,
+      "current_A": -60.0,
+      "bus_V": 49.98743537979474,
+      "ocv_V": 49.99912889573007,
+      "circuit_heat_J": [
+        59.380240040075044,
+        3.9352246338524655,
+        3.5465260439204345,
+        0.0,
+        0.0,
+        1.3744824535488944,
+        0.0
+      ],
+      "brake_heat_J": 0.0,
+      "clutch_heat_J": 0.0,
+      "drive_loss_heat_J": [
+        0.0,
+        0.0
+      ],
+      "thermal_energy_J": [
+        59.351273939488,
+        3.926294624746286,
+        3.546227066881271,
+        0.0,
+        0.0,
+        1.3737064312723706,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thermal_export_J": [
+        0.028966100588504913,
+        0.008930009106249253,
+        0.0002989770254693606,
+        0.0,
+        0.0,
+        0.0007760228960361085,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "capacity_Nm": 255.80141907949175,
+      "request_N": -1177.273575,
+      "modes": [
+        0,
+        0
+      ],
+      "energy_error_J": 0.0,
+      "isolated": false,
+      "gas": {
+        "reservoir_pressure_Pa": 687379.369905,
+        "chamber_pressure_Pa": 101325.0,
+        "reservoir_temperature_K": 298.15,
+        "chamber_temperature_K": 298.15,
+        "pad_force_N": 9192.991338205033,
+        "supply_flow_kg_s": 0.0,
+        "vent_flow_kg_s": 0.0,
+        "piston_position_m": -9.192991338205033e-05
+      },
+      "dump": {
+        "active": false,
+        "fault": "none",
+        "thermal_tripped": false
+      },
+      "inverter": {
+        "powered": true,
+        "diode_sign": 0
+      }
+    }
+  ],
+  "intervals": [
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.01,
+      "calls": 835,
+      "steps": 43,
+      "nfev": 303,
+      "njev": 1,
+      "nlu": 12,
+      "elapsed_s": 1.1805192998144776,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 2.4013951566734075e-15,
+      "thermal_partition_error_J": 2.501149803355073e-15,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          7.500539740823333e-13,
+          4.9935095307893136e-14,
+          3.5662108733488504e-18,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.136811185167911e-16,
+          1.3796349529278737e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 344,
+        "refinements": 0,
+        "leaves": 43
+      },
+      "ledger_method": "global",
+      "ledger_calls": 344,
+      "energy_error_J": 1.1641532182693481e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 0.10994310658702049,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 835,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 2.4013951566734075e-15
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 491,
+        "rates": 0,
+        "ledger": 344
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.01,
+      "calls": 728,
+      "steps": 22,
+      "nfev": 162,
+      "njev": 2,
+      "nlu": 12,
+      "elapsed_s": 0.975903999991715,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 2.598159859999727e-13,
+      "thermal_partition_error_J": 2.597745190785234e-13,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.0045905390092007e-11,
+          6.6630608804333e-13,
+          1.9495418306575654e-15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.407893480402304e-16,
+          1.3506436661758243e-16,
+          1.010883964229541e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 320,
+        "refinements": 9,
+        "leaves": 31
+      },
+      "ledger_method": "global",
+      "ledger_calls": 320,
+      "energy_error_J": -2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 0.9625133993028498,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 728,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 2.598159859999727e-13
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 408,
+        "rates": 0,
+        "ledger": 320
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999998,
+      "calls": 1092,
+      "steps": 29,
+      "nfev": 280,
+      "njev": 2,
+      "nlu": 44,
+      "elapsed_s": 3.5231294000986964,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 6.180784477299471e-10,
+      "thermal_partition_error_J": 6.180784633289058e-10,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.4453564051202895e-11,
+          9.480977070847287e-13,
+          8.059790708441489e-14,
+          0.0,
+          0.0,
+          1.876306311723057e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.230848460277111e-16,
+          1.6629406832136774e-16,
+          2.400697838769428e-16,
+          0.0,
+          0.0,
+          1.9007781939696677e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 552,
+        "refinements": 20,
+        "leaves": 49
+      },
+      "ledger_method": "global",
+      "ledger_calls": 552,
+      "energy_error_J": -6.984919309616089e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 3.1176959851257586,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 1092,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 6.180784477299471e-10
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 540,
+        "rates": 0,
+        "ledger": 552
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000002,
+      "calls": 628,
+      "steps": 18,
+      "nfev": 134,
+      "njev": 2,
+      "nlu": 10,
+      "elapsed_s": 2.4179565000813454,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 2.046476798244455e-13,
+      "thermal_partition_error_J": 2.0468276774076905e-13,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          4.602225152079524e-11,
+          2.961515066382883e-12,
+          2.8131177691581552e-12,
+          0.0,
+          0.0,
+          6.248139718726374e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.492100120527763e-16,
+          1.430912812790641e-16,
+          2.5732936546056293e-16,
+          0.0,
+          0.0,
+          2.4094236290489656e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 256,
+        "refinements": 7,
+        "leaves": 25
+      },
+      "ledger_method": "global",
+      "ledger_calls": 256,
+      "energy_error_J": 1.1641532182693481e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 6.81027366755238,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 628,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 2.046476798244455e-13
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 372,
+        "rates": 0,
+        "ledger": 256
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000002,
+      "calls": 626,
+      "steps": 16,
+      "nfev": 120,
+      "njev": 2,
+      "nlu": 10,
+      "elapsed_s": 2.3474763999693096,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 1.261181155169655e-12,
+      "thermal_partition_error_J": 1.2613165516922077e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.3430450328255628e-11,
+          8.440419790498553e-13,
+          1.0495824487319482e-11,
+          0.0,
+          0.0,
+          4.121379568189105e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.108828531736375e-16,
+          1.5365296611765093e-16,
+          2.464617237900524e-16,
+          0.0,
+          0.0,
+          1.937091365123212e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 272,
+        "refinements": 9,
+        "leaves": 25
+      },
+      "ledger_method": "global",
+      "ledger_calls": 272,
+      "energy_error_J": 3.4924596548080444e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 12.004072704029829,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 626,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 1.261181155169655e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 354,
+        "rates": 0,
+        "ledger": 272
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000002,
+      "calls": 707,
+      "steps": 17,
+      "nfev": 127,
+      "njev": 2,
+      "nlu": 8,
+      "elapsed_s": 2.4411943999584764,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 2.276239093046417e-12,
+      "thermal_partition_error_J": 2.276237683583593e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.3660865407633116e-11,
+          9.022030084820942e-13,
+          1.1721988173684066e-11,
+          0.0,
+          0.0,
+          9.248486714961632e-13,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.890215548448247e-16,
+          1.6748003948210976e-16,
+          2.261984465884518e-16,
+          0.0,
+          0.0,
+          2.525596137051065e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 344,
+        "refinements": 13,
+        "leaves": 30
+      },
+      "ledger_method": "global",
+      "ledger_calls": 344,
+      "energy_error_J": -1.1641532182693481e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 18.450209773217075,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 707,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 2.276239093046417e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 363,
+        "rates": 0,
+        "ledger": 344
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000002,
+      "calls": 658,
+      "steps": 16,
+      "nfev": 120,
+      "njev": 2,
+      "nlu": 10,
+      "elapsed_s": 2.3494259000290185,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 4.642456558068275e-12,
+      "thermal_partition_error_J": 4.642557172029882e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          6.462320435718372e-11,
+          4.1280051208889e-12,
+          2.5945430781040488e-11,
+          0.0,
+          0.0,
+          1.0559152348061512e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.436761440081716e-16,
+          1.7624389234065598e-16,
+          2.1446037551968803e-16,
+          0.0,
+          0.0,
+          2.0679988792008317e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 304,
+        "refinements": 11,
+        "leaves": 27
+      },
+      "ledger_method": "global",
+      "ledger_calls": 304,
+      "energy_error_J": 2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 25.745344385096047,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 658,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 4.642456558068275e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 354,
+        "rates": 0,
+        "ledger": 304
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 496,
+      "steps": 14,
+      "nfev": 106,
+      "njev": 2,
+      "nlu": 12,
+      "elapsed_s": 2.1949229000601918,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 1.4064999165341874e-11,
+      "thermal_partition_error_J": 1.4065016512576634e-11,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          4.111454354055466e-10,
+          2.606904210729344e-11,
+          8.063275877068579e-11,
+          0.0,
+          0.0,
+          7.855401550592445e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.411037677493326e-16,
+          1.6792788168319087e-16,
+          2.5597645445164357e-16,
+          0.0,
+          0.0,
+          2.0524661809199845e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 160,
+        "refinements": 3,
+        "leaves": 17
+      },
+      "ledger_method": "global",
+      "ledger_calls": 160,
+      "energy_error_J": -4.656612873077393e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 33.38993129963981,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 496,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 1.4064999165341874e-11
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 336,
+        "rates": 0,
+        "ledger": 160
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 559,
+      "steps": 13,
+      "nfev": 99,
+      "njev": 2,
+      "nlu": 12,
+      "elapsed_s": 2.1325425000395626,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 8.016753927364562e-12,
+      "thermal_partition_error_J": 8.016740049576754e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.622112583143931e-10,
+          1.0416425751461067e-11,
+          1.497616423234982e-10,
+          0.0,
+          0.0,
+          2.330080030830961e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.904045478894541e-16,
+          2.1034263300047634e-16,
+          1.596376377018068e-16,
+          0.0,
+          0.0,
+          1.9790223363437282e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 232,
+        "refinements": 8,
+        "leaves": 21
+      },
+      "ledger_method": "global",
+      "ledger_calls": 232,
+      "energy_error_J": 3.4924596548080444e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 40.84647294404134,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 559,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 8.016753927364562e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 327,
+        "rates": 0,
+        "ledger": 232
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 527,
+      "steps": 13,
+      "nfev": 99,
+      "njev": 2,
+      "nlu": 12,
+      "elapsed_s": 2.1092049998696893,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 3.4246272484494966e-11,
+      "thermal_partition_error_J": 3.42463279956462e-11,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.514999618812407e-10,
+          1.0459964274942002e-11,
+          3.523264128363346e-10,
+          0.0,
+          0.0,
+          2.1892617059482422e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.832856594842554e-16,
+          1.589025338719595e-16,
+          2.483721888707079e-16,
+          0.0,
+          0.0,
+          2.227697710069994e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 200,
+        "refinements": 6,
+        "leaves": 19
+      },
+      "ledger_method": "global",
+      "ledger_calls": 200,
+      "energy_error_J": -1.1641532182693481e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 47.59777182910933,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 527,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 3.4246272484494966e-11
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 327,
+        "rates": 0,
+        "ledger": 200
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 499,
+      "steps": 17,
+      "nfev": 127,
+      "njev": 2,
+      "nlu": 10,
+      "elapsed_s": 2.324359899852425,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 8.441913834644765e-12,
+      "thermal_partition_error_J": 8.44213587924969e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          4.017159174751761e-11,
+          2.818537612504779e-12,
+          1.3856229488448668e-10,
+          0.0,
+          0.0,
+          9.955395383932919e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.923116425701972e-16,
+          1.8897029767535583e-16,
+          2.683349885797033e-16,
+          0.0,
+          0.0,
+          2.2742720813725677e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 136,
+        "refinements": 0,
+        "leaves": 17
+      },
+      "ledger_method": "global",
+      "ledger_calls": 136,
+      "energy_error_J": -3.4924596548080444e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 53.20518296900385,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 499,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 8.441913834644765e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 363,
+        "rates": 0,
+        "ledger": 136
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 513,
+      "steps": 15,
+      "nfev": 113,
+      "njev": 2,
+      "nlu": 12,
+      "elapsed_s": 2.2069779001176357,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 3.2032154706485017e-12,
+      "thermal_partition_error_J": 3.2027713814386516e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          1.8975775811780338e-10,
+          1.0199695255064256e-11,
+          6.544741623648598e-10,
+          0.0,
+          0.0,
+          1.436032568899459e-10,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.940258999753353e-16,
+          1.7194091202904493e-16,
+          2.774055666268291e-16,
+          0.0,
+          0.0,
+          2.597862754723148e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 168,
+        "refinements": 3,
+        "leaves": 18
+      },
+      "ledger_method": "global",
+      "ledger_calls": 168,
+      "energy_error_J": 4.656612873077393e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 57.36686630192251,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 513,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 3.2032154706485017e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 345,
+        "rates": 0,
+        "ledger": 168
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999995,
+      "calls": 640,
+      "steps": 24,
+      "nfev": 198,
+      "njev": 2,
+      "nlu": 20,
+      "elapsed_s": 2.893691699951887,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 1.1231016117108084e-12,
+      "thermal_partition_error_J": 1.1235457009206584e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          2.6685807730242317e-10,
+          1.7415237437909403e-11,
+          5.301907185853438e-10,
+          0.0,
+          0.0,
+          3.042852493410908e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.919551789795077e-16,
+          1.505539653855843e-16,
+          2.87674676441985e-16,
+          0.0,
+          0.0,
+          3.2822288478087723e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 192,
+        "refinements": 0,
+        "leaves": 24
+      },
+      "ledger_method": "global",
+      "ledger_calls": 192,
+      "energy_error_J": 2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 59.88149626004736,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 640,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 1.1231016117108084e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 448,
+        "rates": 0,
+        "ledger": 192
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 924,
+      "steps": 42,
+      "nfev": 302,
+      "njev": 2,
+      "nlu": 22,
+      "elapsed_s": 3.660290699917823,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 6.993072787508936e-12,
+      "thermal_partition_error_J": 6.993072787508936e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          8.44092851171041e-12,
+          3.1861666083266016e-14,
+          6.356380959776642e-11,
+          0.0,
+          0.0,
+          3.1937387521933924e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.478703649266058e-16,
+          1.6666982599828142e-16,
+          2.459671446960977e-16,
+          0.0,
+          0.0,
+          1.928350972554404e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 336,
+        "refinements": 0,
+        "leaves": 42
+      },
+      "ledger_method": "global",
+      "ledger_calls": 336,
+      "energy_error_J": -3.4924596548080444e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 59.99983879104374,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 924,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 6.993072787508936e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 588,
+        "rates": 0,
+        "ledger": 336
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 803,
+      "steps": 17,
+      "nfev": 127,
+      "njev": 2,
+      "nlu": 14,
+      "elapsed_s": 2.5180075999815017,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 7.330136497785134e-12,
+      "thermal_partition_error_J": 7.329692408575283e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          3.62444102508519e-12,
+          3.382710778154774e-17,
+          2.7810399816363685e-11,
+          0.0,
+          0.0,
+          1.4160045335857636e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.599727716769753e-16,
+          1.2997042949259435e-16,
+          2.1244279825363417e-16,
+          0.0,
+          0.0,
+          2.0517297916514653e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 440,
+        "refinements": 19,
+        "leaves": 36
+      },
+      "ledger_method": "global",
+      "ledger_calls": 440,
+      "energy_error_J": -2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 59.99999978068876,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 803,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 7.330136497785134e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 363,
+        "rates": 0,
+        "ledger": 440
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 724,
+      "steps": 18,
+      "nfev": 134,
+      "njev": 2,
+      "nlu": 8,
+      "elapsed_s": 2.335054599912837,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 2.312372515689276e-12,
+      "thermal_partition_error_J": 2.312372515689276e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          5.711459083457271e-12,
+          2.862293735361732e-17,
+          3.840456587727442e-11,
+          0.0,
+          0.0,
+          2.2311238655068266e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.641469500410444e-16,
+          1.3522372783146552e-16,
+          1.9523955909489933e-16,
+          0.0,
+          0.0,
+          2.4616418573545273e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 352,
+        "refinements": 13,
+        "leaves": 31
+      },
+      "ledger_method": "global",
+      "ledger_calls": 352,
+      "energy_error_J": 3.4924596548080444e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 59.99999999970165,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 724,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 2.312372515689276e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 372,
+        "rates": 0,
+        "ledger": 352
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 662,
+      "steps": 20,
+      "nfev": 148,
+      "njev": 2,
+      "nlu": 8,
+      "elapsed_s": 2.546084800036624,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 1.595168441781425e-12,
+      "thermal_partition_error_J": 1.595168441781425e-12,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          2.4505536488916846e-12,
+          1.734723475976807e-17,
+          1.4458847242412291e-11,
+          0.0,
+          0.0,
+          9.572217530336852e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.020357180847811e-16,
+          1.3516443552515772e-16,
+          2.0784896800375968e-16,
+          0.0,
+          0.0,
+          2.990648873023912e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 272,
+        "refinements": 7,
+        "leaves": 27
+      },
+      "ledger_method": "global",
+      "ledger_calls": 272,
+      "energy_error_J": 1.1641532182693481e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 59.999999999999595,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 662,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 1.595168441781425e-12
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 390,
+        "rates": 0,
+        "ledger": 272
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 773,
+      "steps": 19,
+      "nfev": 141,
+      "njev": 2,
+      "nlu": 10,
+      "elapsed_s": 2.564586400054395,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 6.488143355909415e-13,
+      "thermal_partition_error_J": 6.488143355909415e-13,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          2.015818068024089e-12,
+          2.0816681711721685e-17,
+          1.3285379627265962e-11,
+          0.0,
+          0.0,
+          7.873870392499649e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.511636290255305e-16,
+          1.5452930276528554e-16,
+          2.4198407814075276e-16,
+          0.0,
+          0.0,
+          2.1807477325948722e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 392,
+        "refinements": 15,
+        "leaves": 34
+      },
+      "ledger_method": "global",
+      "ledger_calls": 392,
+      "energy_error_J": 2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 60.0,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 773,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 6.488143355909415e-13
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 381,
+        "rates": 0,
+        "ledger": 392
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.010000000000000009,
+      "calls": 667,
+      "steps": 19,
+      "nfev": 135,
+      "njev": 1,
+      "nlu": 10,
+      "elapsed_s": 1.9540186999365687,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 5.861977570020827e-14,
+      "thermal_partition_error_J": 5.906386491005833e-14,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          2.7154667403550548e-12,
+          0.0,
+          1.7950368052859975e-11,
+          0.0,
+          0.0,
+          1.0606753756553511e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.722513612803736e-16,
+          1.4865597630902422e-16,
+          2.880192600328399e-16,
+          0.0,
+          0.0,
+          1.9664229859511165e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 392,
+        "refinements": 15,
+        "leaves": 34
+      },
+      "ledger_method": "global",
+      "ledger_calls": 392,
+      "energy_error_J": -2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 60.0,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 667,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 5.861977570020827e-14
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 275,
+        "rates": 0,
+        "ledger": 392
+      }
+    },
+    {
+      "event": null,
+      "completed_interval": true,
+      "duration_s": 0.009999999999999981,
+      "calls": 741,
+      "steps": 19,
+      "nfev": 141,
+      "njev": 2,
+      "nlu": 8,
+      "elapsed_s": 2.554722100030631,
+      "method": "Radau",
+      "jacobian_step": 1e-06,
+      "mechanical_jacobian": "finite",
+      "error_scale": "uniform",
+      "absolute_tolerance": 1e-09,
+      "heat_quadrature_correction_J": 1.4566126083082054e-13,
+      "thermal_partition_error_J": 1.461053500406706e-13,
+      "pneumatic_mass_error_kg": 0.0,
+      "heat_quadrature": {
+        "estimated_error_J": [
+          9.693912339514554e-13,
+          0.0,
+          1.1775989934067355e-11,
+          0.0,
+          0.0,
+          3.785912338835629e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.623444639292873e-16,
+          1.393352257574379e-16,
+          2.473166799393106e-16,
+          0.0,
+          0.0,
+          2.4148464633922794e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_budget_J": 1e-11,
+        "relative_budget": 1e-09,
+        "evaluations": 360,
+        "refinements": 13,
+        "leaves": 32
+      },
+      "ledger_method": "global",
+      "ledger_calls": 360,
+      "energy_error_J": 2.3283064365386963e-10,
+      "selected_modes": [
+        0,
+        0
+      ],
+      "capacity_release": null,
+      "electrical_boundary_correction_J": 0.0,
+      "thermal_boundary_correction_J": 0.0,
+      "accepted_midpoint_peak_current_A": 60.0,
+      "accepted_midpoint_peak_person_speed_m_s": 0.0,
+      "accepted_midpoint_diagnostic_peaks": {},
+      "accepted_attempt_calls": 741,
+      "numerical_attempts": [
+        {
+          "accepted": true,
+          "tolerance": 1e-07,
+          "heat_limit_J": 1e-06,
+          "heat_error_J": 1.4566126083082054e-13
+        }
+      ],
+      "requested_tolerance": 1e-07,
+      "evaluation_counts_including_retries": {
+        "mechanics": 381,
+        "rates": 0,
+        "ledger": 360
+      }
+    }
+  ],
+  "joins": [],
+  "checkpoints": [
+    "preload.json",
+    "failure.json"
+  ],
+  "scope": "Fixed-housing 120 kg point-payload one-cell service bench; exact-state reference controller and provisional actuation. Not free wearer, distributed guide/slack or physical qualification."
+}

@@ -1,0 +1,119 @@
+# N10E.1 supported service-motion integration
+
+This is the next useful-motion join, not another isolated port check. Reuse the
+N10 fixed-housing winch with a 120 kg point payload and a compliant one-cell
+cable. Its 55 kg fixed housing remains supported by the environment and is not
+silently included as a moving wearable mass. The N09 package and N11 wearer
+are distinct, still-open joins.
+
+## Continuous sequence
+
+1. Hold the payload with the pressure-free spring brake; clutch engaged.
+2. Ramp actual motor force to unload the brake. Permit air release only after
+   a measured-in-model reaction check (5 Nm residual); exact-state feedback is
+   explicitly a control reference pending N12 sensor integration.
+3. Let finite valve/gas/piston dynamics release the pads. Command a smooth
+   0.1 m material movement over 1 s, first retrieve and then descend in a
+   separate case. Position/velocity feedback drives the existing actual-current
+   inverter. Do not prescribe payload motion or brake-capacity ramps.
+4. Stop with the motor, wait at the target, vent the release chamber, transfer
+   the load to the spring brake, and ramp motor demand down. Isolate only after
+   actual current and mesh load are small. Continue to a 3 s final clock.
+5. Carry all current, bus, gas inventory, piston, backlash and heat states
+   through every phase; repeat a cycle only from the previous final state.
+
+The initial test boundary uses the reference battery at 50 V, not full, to
+avoid conflating service control with full-battery dump switching. Add full
+battery, gate-power loss, blocked exhaust, hot dump and worn pads as separate
+declared variants after the basic motion is correct. Full-battery switching
+runtime is measured rather than assumed cheap. A reduced/averaged switching
+model would require a separately declared comparison against the event model.
+
+## Prospective checks
+
+- One complete nominal retrieve and descend trace, not merely successful time
+  integration. Preload/release/stop/transfer/hold outcomes must all be reported.
+- 0.1 m target material movement within 0.005 m at the stop, final payload
+  speed below 0.01 m/s, peak phase current at most the configured 100 A, and
+  no accepted bus-domain violation. Final material drift after isolation below
+  0.001 m; payload elasticity and its motion remain visible.
+- Global energy gate 1e-5 J for the reduced bench, pneumatic mass 1e-10 kg,
+  existing per-interval independent heat/thermal-partition checks. Accumulate
+  errors from the initial state; no interval-by-interval reset can hide drift.
+- Compare 1e-7 and 1e-8 time tolerances with common physical-time observations:
+  material/payload position 1e-4 m, velocity 1e-3 m/s, current 0.1 A, heat 0.01 J,
+  phase/event time 1e-4 s. Discontinuous switch-side values are labelled, not
+  silently compared as smooth signals. Retain failing traces.
+- Exact restarts at phase boundaries, including all optional model/state fields.
+- Initial investigation budget 10 minutes/case, 30 minutes per failed-method
+  investigation, with explicit review rather than automatic endless retries.
+
+These are provisional engineering/numerical gates, not human safety limits or
+part ratings. Passing this supported bench cannot close free-suspension,
+distributed guide/slack, full mission duty or physical validation obligations.
+
+Initial clock schedule, declared before the first run: preload ramp 0–0.15 s;
+preload check/release request at 0.2 s; target travel 0.4–1.4 s; stationary
+motor-controlled settling to 1.8 s; brake vent at 1.8 s; motor unloading
+2.0–2.3 s; guarded isolation from 2.3 s; hold until 3 s. The longer settling
+and transfer intervals replace the initial 2 s sketch before any outcomes.
+
+## Development attempt v1 and bounded correction
+
+`work/n10-service-retrieve-v1` stopped at 0.2 s: brake preload residual was
+-18.72 Nm, so air release was inhibited. Energy stayed within 8.15e-10 J and
+sources were unchanged. Runtime 47.422 s. The inherited pneumatic-only bench
+used a 60 A limit, 16:1 gear and 100 Nm/rad mesh. Its actual 56.95 mm winding
+radius requires 61.43 A even for static 120 kg support before added losses;
+the very soft mesh also retained substantial rotor oscillation at the check.
+
+Version 2 uses the already documented N04 provisional service assumptions:
+25:1 gearing, 10,000 Nm/rad mesh stiffness and 100 A current command ceiling.
+These are not inferred measurements or purchased-gear ratings. Other physical
+parameters, target motion and the preload/energy gates remain unchanged.
+The 16:1 failed trace is retained; a passing 25:1 trace cannot qualify it.
+The v2 constructor rejected its inherited explicit-step ceiling; v3 uses
+N04's 1e-5 s ceiling as well. No v2 trajectory exists.
+
+## Service-controller and runtime findings
+
+The source-frozen v3 reference run stopped at the 10-minute review budget:
+1.889397 s simulated, 610.001 s wall, peak current 45.0031 A, maximum cumulative
+energy discrepancy 4.657e-9 J. It passed preload but is not a complete mission.
+The stopped position was about 16 mm short of the requested 100 mm movement.
+The explicit 6% load-dependent gearbox loss creates a steady offset in the
+initial proportional/velocity controller. This is not a solver error.
+
+The independent initial-RHS backend probe in `work/n10-service-backend-v1`
+matches the existing compiled backend to 3.701e-16 absolute derivative error
+and zero energy difference. Compilation/first evaluation took 103.790 s;
+repeated evaluations took 0.777 ms versus 2.078 ms for the reference backend.
+This is a scoped performance probe, not full motion qualification. The compiled
+service trace is compared separately and preserves identical physical inputs.
+
+Next controller correction: invert the explicitly assumed gearbox-loss port
+using an observed gear speed, while retaining the position/velocity loop and
+all physical losses. The assumed controller loss coefficient is separate from
+the plant input so future uncertainty tests can mismatch them. A cheap independent
+lumped-mass/current-lag screen already checks both movement directions, before
+spending on the full pneumatic/cable join. Exact-state observations remain a
+reference-control assumption pending N12, not measured-sensor validation.
+
+Before accepting any nominal service result, enforce the already specified
+motor-stop requirement at the vent boundary: target position within 5 mm and
+both material/payload speeds below 0.01 m/s. The first exploratory launcher
+continued its fixed vent schedule even after undershoot; it cannot receive a
+nominal pass. Preserve that trace rather than reinterpret it as a successful
+service-brake cycle. Add common-clock dense samples and phase restart probes
+for the corrected trajectory's temporal qualification.
+
+The compiled exploratory run (`work/n10-service-retrieve-compiled-v1`) also
+hit the review budget: 2.63 s simulated in 648.519 s, including compilation.
+It held the drum after isolation, stayed below 45.0031 A, and retained a maximum
+4.750e-8 J global energy discrepancy, but failed position and duration gates.
+At the tail, one 10 ms interval required 604 Jacobians / 78,553 mechanical RHS
+calls, versus only 5,024 ledger calls and no quadrature refinements. The chamber
+was only 0.000901 Pa above ambient. The fixed relative internal-energy
+perturbation crosses a much larger pressure range, smearing the square-root
+orifice derivative. This is a specific derivative-resolution hypothesis, not
+a justification to change the physical flow law or loosen the energy gates.

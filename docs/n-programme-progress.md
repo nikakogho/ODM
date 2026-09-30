@@ -96,6 +96,14 @@ partially worn and exhausted pads have different actual hold/slip/heat outcomes.
 This is fixed-wear force matching, not a wear-rate or real travel-geometry fit;
 see [the worn-brake contract](n10-worn-brake-contract.md). Next is the continuous
 [service-motion bench](n10-service-bench-contract.md), not N10 completion.
+N10E.1 exploratory service runs now demonstrate actual preload/release,
+movement, motor stopping and (compiled run) brake transfer/isolation. They are
+**not accepted missions**: the initial controller settles 16 mm short, and both
+backends hit their runtime review budgets. The unchanged physical trajectories
+agree closely over their shared interval. The tail bottleneck is repeated
+pneumatic Jacobian evaluation near ambient pressure, not heat quadrature or
+observed loss of holding. Controller compensation and pressure-resolved
+derivatives are the next bounded corrections; failed traces remain retained.
 
 ## N01 — mission and acceptance contract
 
