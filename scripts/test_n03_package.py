@@ -43,5 +43,5 @@ class Tests(unittest.TestCase):
         for r in output:self.assertAlmostEqual(r['spin_inertia_interval_kg_m2'][1],.75*(.05**2+.05**2))
     def test_nonzero_interface_inertia_changes_launch_decision(self):
         rows=rescreen(reference());low,high=rows[:2]
-        self.assertGreater(max(r['launch_lower_bound_J'] for r in high['samples']),max(r['launch_lower_bound_J'] for r in low['samples']))
+        self.assertGreater(max(r['launch_state_kinetic_J'] for r in high['samples']),max(r['launch_state_kinetic_J'] for r in low['samples']))
         self.assertFalse(high['checks']['launch_energy'])

@@ -84,8 +84,12 @@ launcher or lighter custom disconnect is promoted to available hardware.
 ## Next use
 
 1. Retain the active supported finite-battery/brake campaign unchanged.
-2. Correct legacy phase terminology after the source freeze; regression-test
-   this false-negative reasoning without changing historical receipts.
+2. **Completed separately from frozen runtime dependencies:** correct the N02
+   phase formula and terminology, with regression of this false-negative
+   reasoning. The new 864-coordinate screen has zero all-target survivors and
+   47 excluding provisional mass; old receipts are unchanged. See
+   [the executable correction](n02-whole-device-screen.md). This remains a
+   hypothetical inventory envelope, not the updated package's flight result.
 3. Reuse N06 for the updated launch slice after current rotor/store ownership
    is joined. Do not bypass N04's variable-gas ownership guard or substitute
    a heavier person for equipment mass.

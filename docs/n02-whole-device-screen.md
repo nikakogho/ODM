@@ -6,6 +6,23 @@ Its historical values remain, but must not independently reject a candidate.
 See [the phase-specific counterexample and current mass audit](n10-launch-mass-rescreen-audit.md).
 This does not qualify launch or invalidate unrelated load screens.
 
+The executable is now corrected, not merely annotated. The fresh
+`work/n02-phase-energy-correction-v1` retains all 864 design coordinates:
+**zero meet every target; 47 meet the conditional screens except mass**.
+The earlier 38 count remains historical. The new phase screen is
+`max(requested-state kinetic energy, endpoint projectile potential + declared
+path dissipation)`, never the sum of initial kinetic and later potential peaks.
+The five equal-speed inventory states remain hypothetical design coordinates,
+not a flight trajectory or a universal necessary envelope. Missing trajectory
+physics is still unresolved; this does not qualify the later 66.743 kg package.
+
+The misleading `launch_lower_bound_J` output is removed from new receipts.
+New fields report `launch_phase_screen_J`, `launch_state_kinetic_J`, endpoint
+potential and path dissipation separately. The paid-rope kinetic envelope
+contains kinetic terms only. Thirty-five selected N02/N03/audit checks pass
+in 0.372 s with unchanged sources (`work/n02-phase-energy-correction-tests-v1`),
+including the exact slack-ballistic counterexample. No old receipt is rewritten.
+
 Decision: continue to N03 with direct winding as the **conditional reference**,
 and retain traction plus rotating storage as a comparator. This is a simulation
 choice, not a purchased BOM or a finding that the device is cheap or safe.

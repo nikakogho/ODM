@@ -1,4 +1,4 @@
-"""Common architecture bounds; conditional engineering screen, never a full mission."""
+"""Conditional architecture coordinates; not a launch trajectory or full mission."""
 import argparse,hashlib,itertools,json,math
 from dataclasses import dataclass,asdict
 from pathlib import Path
@@ -45,6 +45,20 @@ def inventory(d,caliper_mass):
         'traction_and_tail_rollers':.8 if d.architecture=='traction_capstan' else 0.}
 
 
+def phase_energy_screen(kinetic_J,potential_J,path_dissipation_J):
+    """Two nonconcurrent requirements, never the sum of their energy peaks.
+
+    The first is an explicitly requested equal projectile/line-speed state.
+    The second is reaching the height after the declared constant path loss,
+    with zero retained kinetic energy as an optimistic endpoint bound. Neither
+    asserts a trajectory connecting them or simultaneous high-speed flight
+    at every inventory slice in the surrounding design envelope.
+    """
+    if any(type(v) not in (float,int) or not math.isfinite(v) or v<0 for v in (kinetic_J,potential_J,path_dissipation_J)):
+        raise ValueError('Finite nonnegative phase energies required')
+    return max(kinetic_J,potential_J+path_dissipation_J)
+
+
 def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.003048,mu=.3,range_m=8.):
     if d.architecture not in ('winding_drum','traction_capstan'):raise ValueError('Architecture')
     for k,v in asdict(d).items():
@@ -73,8 +87,8 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
         limiter_low=torque/.9;limiter_high=min(149.,d.gear_torque_Nm/1.1)
         brake=brakes.assess(spec,disc_diameter_m=d.disc_m,total_pad_wear_m=wear_m,
             friction_coefficient=mu,required_torque_Nm=1.25*hold,count=d.calipers_per_drive)
-        # This is an optimistic energy lower bound at each inventory slice, not
-        # one fictitious transient with all rope simultaneously wound and flying.
+        # Reuse only the rotor-speed screen. Its old additive energy expression
+        # is not a launch trajectory or a valid sum of nonconcurrent demands.
         launch=launch_screen((Rotor('output-spool-and-disc',j,6500.),),(),'output-spool-and-disc',radius_m=radius,
             projectile_mass_kg=d.projectile_mass_kg,launcher_work_j=d.launcher_work_J,desired_line_speed_m_s=d.launch_speed_m_s,
             travel_m=range_m,guide_drag_n=d.guide_drag_N,tail_tension_n=d.tail_launch_N)
@@ -82,7 +96,9 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
         # All paid line at projectile speed is a conservative kinetic envelope,
         # not a lower bound or a real predicted velocity profile.
         rope_kinetic=.5*d.rope_density_kg_m*deployed*d.launch_speed_m_s**2
-        launch_bound=launch['required_energy_lower_bound_j']+grav
+        kinetic=.5*(d.projectile_mass_kg+j/radius**2)*d.launch_speed_m_s**2
+        path_loss=(d.guide_drag_N+d.tail_launch_N)*range_m
+        phase_screen=phase_energy_screen(kinetic,grav,path_loss)
         power=(lines*(voltage*current+tail*.5)+10.)/.97
         discriminant=42.**2-4*.105*power
         bus=(42.+math.sqrt(discriminant))/2 if discriminant>=0 else 0.
@@ -90,7 +106,9 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
             torque_Nm=torque,holding_torque_Nm=hold,current_A=current,voltage_V=voltage,
             motor_rpm=omega*60/(2*math.pi),copper_W=.16*current**2,
             gear_loss_W=max(0.,force-tail)*.5*(1/.85-1),
-            launch_lower_bound_J=launch_bound,launch_kinetic_envelope_J=launch_bound+rope_kinetic,
+            launch_phase_screen_J=phase_screen,launch_state_kinetic_J=kinetic,
+            endpoint_projectile_potential_J=grav,declared_path_dissipation_J=path_loss,
+            launch_kinetic_envelope_J=kinetic+rope_kinetic,
             electrical_power_W=power,bus_voltage_V=bus,bus_current_A=power/bus if bus else None,
             copper_16s_energy_J=.16*current**2*16,
             brake_ratio=brake['nominal_ratio'],limiter_interval_exists=limiter_low<=limiter_high,
@@ -102,14 +120,15 @@ def assess(d,spec,*,person_kg=120.,angle_deg=0.,lines=1,acceleration=.5,wear_m=.
         bus_current=all(s['bus_current_A'] is not None and s['bus_current_A']<=90 for s in samples),motor_speed=max(s['motor_rpm'] for s in samples)<=8000.,
         gear=max(s['torque_Nm'] for s in samples)<=d.gear_torque_Nm,
         limiter=all(s['limiter_interval_exists'] for s in samples),brake=min(s['brake_ratio'] for s in samples)>=1,
-        retention=force<=retention,launch_energy=max(s['launch_lower_bound_J'] for s in samples)<=d.launcher_work_J,
+        retention=force<=retention,launch_energy=max(s['launch_phase_screen_J'] for s in samples)<=d.launcher_work_J,
         ballistic_speed=d.launch_speed_m_s>=speed_min,launch_rotor_speed=all(s['launch_speed_ok'] for s in samples))
     return dict(design=asdict(d),equipment_mass_kg=equipment,mass_inventory_kg=masses,
         scenario=dict(person_kg=person_kg,angle_deg=angle_deg,lines=lines,acceleration=acceleration,range_m=range_m,wear_m=wear_m,mu=mu),
         line_force_N=force,minimum_vacuum_ballistic_speed_m_s=speed_min,
         checks=gates,conditional_candidate=all(gates.values()),
         conditional_except_provisional_mass_goal=all(v for k,v in gates.items() if k!='mass_target'),
-        physical_feasibility_established=False,samples=samples,
+        physical_feasibility_established=False,launch_feasible=None,samples=samples,
+        launch_screen_scope='Separate phase requirements at five hypothetical equal projectile/line-speed inventory states; not evidence that those states occur in a flight or that a trajectory connects them. Screen rejection is not a universal impossibility result.',
         ideal_8m_vertical_energy_J=total*9.81*8,
         unresolved=['thermal duty and current convention','pack sag/regen/topology','rotor torque/speed and drag profiles during launch',
         'launcher force profile and efficiency','rope potential/aerodynamic/recoil work','disc dynamic energy and cyclic rating',
@@ -135,7 +154,7 @@ def campaign(output):
         source_manifest=before,sources_unchanged=all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in before.items()),
         by_architecture={a:sum(r['conditional_candidate'] for r in rows if r['design']['architecture']==a) for a in ('winding_drum','traction_capstan')},
         rejection_counts={k:sum(not r['checks'].get(k,True) for r in rows) for k in sorted({k for r in rows for k in r['checks']})},
-        scope='Common necessary screening bounds. Named mass allocations and missing prices/thermal/capture/structural data prevent physical feasibility claims.')
+        scope='Conditional algebraic design coordinates, including a hypothetical five-inventory speed envelope. Not universal launch bounds. Named mass allocations and missing prices/thermal/capture/structural data prevent physical feasibility claims.')
     for name,obj in [('summary',report),('cases',rows),('survivors',survivors),('over-mass-candidates',over_mass)]:
         (output/f'{name}.json').write_text(json.dumps(obj,indent=2,allow_nan=False),encoding='utf-8')
     print({k:v for k,v in report.items() if k!='source_manifest'})
