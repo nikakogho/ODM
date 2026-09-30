@@ -39,13 +39,15 @@ class Tests(unittest.TestCase):
                        bank_controls=[asdict(x) for x in s.drive.bank_controls],bank_regulator_fault='healthy')]
         packet=a.pack(c,m,e,s,schedule,1e-6,a.energy(m,e,s));restored=a.unpack(a.restart.canonical(packet))
         self.assertEqual(restored[1],m);self.assertEqual(restored[3],s)
-        for error in ('axes','old_proxy','aggregate'):
+        for error in ('axes','old_proxy','aggregate','invalid_count','missing_supply_field'):
             bad=copy.deepcopy(c)
             if error=='axes':bad['caliper_bank']['parameters']['piston_axes_local']=[[0.,1.,0.]]*4
             elif error=='old_proxy':
                 for row in bad['package']['components']:
                     if row['group']=='caliper':row['dimensions_m']=[.09,.09,.08]
-            else:bad['pneumatic']=asdict(a.d.pneumatic_law.Brake())
+            elif error=='aggregate':bad['pneumatic']=asdict(a.d.pneumatic_law.Brake())
+            elif error=='invalid_count':bad['caliper_bank']['parameters']['supply']['count']='4'
+            else:bad['caliper_bank']['parameters']['supply'].pop('count')
             with self.subTest(error=error),self.assertRaises(ValueError):a.build(bad)
 
 

@@ -245,7 +245,7 @@ def build(config,backend='compiled'):
         if pneumatic is not None or valves is not None:raise ValueError('Named bank replaces aggregate pneumatic/valve ownership')
         # Assembly dimensions and orientation, not stale hand-entered body axes,
         # own the mapping. Placeholder unit axes exist only during validation.
-        k=raw['parameters']['supply']['count']
+        k=restart.restore(d.bank_law.supply.Parameters(),raw['parameters']['supply']).count
         parameters=restart.restore(d.bank_law.Parameters(),{**raw['parameters'],'piston_axes_local':[[0.,1.,0.] for _ in range(k)]})
         bank,mount,checks=mounting.build(c,m,report,parameters,raw['mounts'])
         m=replace(m,caliper_bank=bank)
