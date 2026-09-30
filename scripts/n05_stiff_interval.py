@@ -69,10 +69,10 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
     if not 0<duration<=.05+1e-12 or not 1e-11<=tolerance<=1e-6 or not 0<maximum_step<=.05:raise ValueError('Bounded stiff interval settings')
     if method not in ('Radau','BDF') or not 1e-8<=jacobian_step<=1e-3:raise ValueError('Explicit stiff method and physical derivative scale required')
     if ledger_method not in ('global','legacy'):raise ValueError('Explicit ledger quadrature method')
-    if mechanical_jacobian not in ('finite','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
+    if mechanical_jacobian not in ('finite','fixed-bank','held','held-local','held-driven-local','free','held-pose-cable','held-pose-structured','brake-only-local','brake-only-branch'):raise ValueError('Explicit mechanical derivative method')
     if mechanical_jacobian=='held-local' and (not isolated or command is not None):raise ValueError('Held-local derivative requires isolated command-free scope')
     if error_scale not in ('uniform','held-guide-v1','free-guide-v1','brake-guide-v1'):raise ValueError('Explicit numerical error scale')
-    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.physical_brake or m.dump is not None or m.inverter is not None) and (mechanical_jacobian!='finite' or error_scale!='uniform'):raise ValueError('N10 constitutive models currently require full finite derivative and uniform error scale')
+    if (m.drive_loss is not None or m.mesh_contact is not None or m.thermal is not None or m.physical_brake or m.dump is not None or m.inverter is not None) and (mechanical_jacobian not in ('finite','fixed-bank') or error_scale!='uniform'):raise ValueError('N10 constitutive models require finite or fixed-bank derivative and uniform error scale')
     if m.dump is not None and state.drive.circuit[1]>=m.electrical.gear.circuit.maximum_bus_voltage:raise ValueError('Cannot advance a retained bus-overvoltage boundary')
     if m.caliper_bank is not None and min(a.d.bank_law.pressure_margins(m.caliper_bank,state.drive.bank_state))<=1e-6:raise ValueError('Cannot advance a retained caliper-bank pressure boundary')
     if (m.thermal is not None or m.physical_brake) and capacity_release is not None:raise ValueError('Specialized capacity-release helper is not qualified for N10 capacity changes')
@@ -110,6 +110,10 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         actual=origin+change
         return physical(actual,request_override=None if command is None else command(finish(actual,t,check=False)),_rates_only=_rates_only)
     prepared=None;free_derivative=None;brake_derivative=None
+    bank_columns=None
+    if mechanical_jacobian=='fixed-bank':
+        from scripts import n10_fixed_bank_jacobian as bank_jacobian
+        bank_columns=bank_jacobian.mechanical_columns(m,physical,origin,fixed)
     if mechanical_jacobian in ('brake-only-local','brake-only-branch'):
         if mechanical_jacobian=='brake-only-branch':from scripts import n09_brake_branch_tangent as brake_tangent
         else:from scripts import n09_brake_only_tangent as brake_tangent
@@ -129,6 +133,9 @@ def _advance(m,env,state,duration,*,fixed=(),request=0.,clutch_capacity=120.,bra
         if not isolated or command is not None or selected not in ((0,0),(2,0)):raise ValueError('Held-material, no slipping clutch or active command required')
         free_derivative=pose_tangent.Derivative(m,env,start,fixed,caps)
     def derivative(t,z):
+        if bank_columns is not None:
+            return bank_jacobian.evaluate(rhs,lambda t,z:rhs(t,z,_rates_only=True),t,z,
+                physical.derivative_steps(origin+z,jacobian_step),bank_columns)
         if brake_derivative is not None:
             return brake_derivative.evaluate(m,env,finish(origin+z,t,check=False),fixed,initial_dump,before_contact=lambda:count('rates',t))
         if mechanical_jacobian=='held-driven-local':

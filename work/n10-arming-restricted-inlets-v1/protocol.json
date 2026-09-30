@@ -1,0 +1,133 @@
+{
+  "scope": "Bounded two-active-caliper arming study; supported external-50V bench only.\n\nContinuous stores across a declared charge/release schedule. Not the common\nmechanical mission, not a measured delay or permission to change a fixed goal.\n",
+  "charge_s": 3.0,
+  "release_s": 10.0,
+  "parameters": {
+    "supply": {
+      "caliper": {
+        "reservoir_volume": 0.0004,
+        "dead_volume": 0.00014,
+        "piston_area": 0.010838789670069912,
+        "piston_mass": 0.25,
+        "spring_preload": 4686.9,
+        "spring_stiffness": 1000000.0,
+        "piston_damping": 100.0,
+        "pad_stiffness": 50000000.0,
+        "pad_damping": 200.0,
+        "stop_position": 0.002,
+        "stop_stiffness": 100000000.0,
+        "stop_damping": 200.0,
+        "supply_area": 1e-07,
+        "vent_area": 1e-06,
+        "reservoir_conductance": 0.0,
+        "chamber_conductance": 0.3,
+        "ambient_pressure": 101325.0,
+        "ambient_temperature": 298.15,
+        "gas_constant": 287.05,
+        "gamma": 1.4,
+        "piston_gravity": 0.0,
+        "flow_viscosity_Pa_s": 1.85e-05,
+        "restriction_length_m": 0.001,
+        "discharge_coefficient": 0.7,
+        "parallel_flow_paths": 1
+      },
+      "count": 4,
+      "tank_volume": 0.004,
+      "initial_gauge": 1400000.0,
+      "setpoint_gauge": 635000.0,
+      "regulator_area": 4e-07,
+      "regulator_band": 50000.0,
+      "regulator_time": 0.002,
+      "tank_conductance": 0.0,
+      "manifold_conductance": 0.0
+    },
+    "valves": {
+      "release_time_constant_s": 0.005,
+      "return_time_constant_s": 0.01,
+      "coil_power_W": 2.0,
+      "supply_efficiency": 0.9,
+      "dropout_voltage_V": 20.0,
+      "full_drive_voltage_V": 24.0
+    },
+    "active_calipers": [
+      0,
+      1
+    ],
+    "friction_coefficient": 0.35,
+    "braking_radius_m": 0.079502,
+    "maximum_gauge_pressure_Pa": 689475.7293,
+    "minimum_release_gauge_pressure_Pa": 586054.369905,
+    "piston_axes_local": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "relief": {
+      "crack_gauge_Pa": 650000.0,
+      "full_open_band_Pa": 30000.0,
+      "area_m2": 1.6e-05,
+      "time_constant_s": 0.005
+    },
+    "walls": {
+      "capacity_J_K": [
+        143.24,
+        21.720000000000002
+      ],
+      "gas_conductance_W_K": [
+        0.5,
+        0.5
+      ],
+      "ambient_conductance_W_K": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "sources": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_arming_screen.py": "e98294ec588c53c64167e28aab6c9d0fe308cab885b7cf102438544d8eb6d0f9",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_wall_charging_screen.py": "2df8cb128cfb3872af8ec9f4fc124cb52a6197be240c24c3256bf50b4d7b2e52",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_caliper_bank.py": "e628c57bf63ac01289d1a2c958b3eaaa954aa5b5fc31730b26452ad5b230c8bb",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_regulated_supply.py": "f8b71e26f0adef2d974f3665490c48a17a9da3676579fcb31989293ea3e0614a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_pneumatic.py": "9b70e02c3e5de6695e2bbd4d13427822877c4eee0169f9c3a36a4cea6a7ad8df",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_valves.py": "a987f88ade4ca87df170c63a886450089974a6ab2c33a79532d73d0b303dd493",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_relief_port.py": "a6b69023a3a45437d08e5041dd0cdeb67223976521958cc5d2ca32350c929311",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n10_gas_wall.py": "ee267ffd12e679e54cc67ea2bc5bcfe7342cb0d586d8b3e86dab8f007e3f127d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_closed_bank.py": "4dff5e48b1d731ea50b6c693eb1f5b4e3c96470dcb7957f9f1f17594efe72b3e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n10_symmetric_bank.py": "1bc46c8a5d0d4eb101630076b69891e9101e0fb1cddb07bfeea5c13b2231c58d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\run_n10_regulated_supply.py": "8dd0b494f247dbd36b868f457ba67505fa75274f7a929357bd194bbb56f93078",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\artifact_json.py": "4351190da7849ba4ffcc50230e09cdc1ba94bb6e3d5752b757c19bed1f134bc3",
+    "scripts\\n10_viscous_restriction.py": "70156c5ac3d76463efd16538c232fd8c17d530e40247fa31681af0c672708f09"
+  },
+  "budget_per_case_s": 180.0,
+  "tolerances": [
+    1e-07,
+    1e-08
+  ],
+  "maximum_steps_s": [
+    0.01,
+    0.005
+  ],
+  "energy_gate_J": 1e-05,
+  "mass_gate_kg": 1e-10,
+  "sampled_temperature_pair_K": 0.05,
+  "sampled_all_gas_screen_K": 373.15,
+  "readiness_last_window_s": 0.5,
+  "uncertainty": "Effective wall properties, chamber dead volume and restrictions are unmeasured hypotheses; caliper gas rating unknown."
+}

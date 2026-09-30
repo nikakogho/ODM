@@ -35,6 +35,7 @@ def sources():
     paths.append(ROOT/'scripts/n10_valves.py')
     paths.append(ROOT/'scripts/n10_dump.py')
     paths.append(ROOT/'scripts/n10_inverter.py')
+    paths.append(ROOT/'scripts/n10_fixed_bank_jacobian.py')
     paths.extend(ROOT/'scripts'/name for name in ('n10_internal_piston_port.py','n10_internal_condensation.py','n10_piston_dynamics.py'))
     paths.extend(ROOT/'scripts'/name for name in ('n10_caliper_bank.py','n10_regulated_supply.py','n10_relief_port.py','n10_gas_wall.py'))
     paths.append(ROOT/'scripts/n09_guide_profile.py')

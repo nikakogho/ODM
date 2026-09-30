@@ -1,0 +1,34 @@
+test_actual_capacity_uses_only_active_calipers (scripts.test_n10_bank_runtime.Tests.test_actual_capacity_uses_only_active_calipers) ... ok
+test_bank_rhs_is_exact_independent_port_and_draws_common_bus (scripts.test_n10_bank_runtime.Tests.test_bank_rhs_is_exact_independent_port_and_draws_common_bus) ... ok
+test_complete_restart_and_next_step (scripts.test_n10_bank_runtime.Tests.test_complete_restart_and_next_step) ... ok
+test_inlet_pressure_stops_even_with_all_caliper_valves_closed (scripts.test_n10_bank_runtime.Tests.test_inlet_pressure_stops_even_with_all_caliper_valves_closed) ... ok
+test_ledger_and_gravity_do_not_duplicate_mass (scripts.test_n10_bank_runtime.Tests.test_ledger_and_gravity_do_not_duplicate_mass) ... ok
+test_moving_flow_and_duplicate_owners_rejected (scripts.test_n10_bank_runtime.Tests.test_moving_flow_and_duplicate_owners_rejected) ... ok
+test_no_duplicate_battery_and_complete_energy_identity (scripts.test_n10_bank_runtime.Tests.test_no_duplicate_battery_and_complete_energy_identity) ... ok
+test_short_stiff_join_preserves_mass_energy_and_refinement (scripts.test_n10_bank_runtime.Tests.test_short_stiff_join_preserves_mass_energy_and_refinement) ... ok
+test_counts_and_invalid_inputs (scripts.test_n10_fixed_bank_jacobian.Tests.test_counts_and_invalid_inputs) ... ok
+test_full_matrix_parity_with_active_capacity_and_thermal_fade (scripts.test_n10_fixed_bank_jacobian.Tests.test_full_matrix_parity_with_active_capacity_and_thermal_fade) ... ERROR
+test_scoped_guard_rejects_missing_bank_free_housing_or_piston_join (scripts.test_n10_fixed_bank_jacobian.Tests.test_scoped_guard_rejects_missing_bank_free_housing_or_piston_join) ... ok
+
+======================================================================
+ERROR: test_full_matrix_parity_with_active_capacity_and_thermal_fade (scripts.test_n10_fixed_bank_jacobian.Tests.test_full_matrix_parity_with_active_capacity_and_thermal_fade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nikak\source\repos\ODM\scripts\test_n10_fixed_bank_jacobian.py", line 25, in test_full_matrix_parity_with_active_capacity_and_thermal_fade
+    y,rhs,finish=d.interval(m,state,brake_capacity=None,fixed=fixed,state_friction=friction,_event_probe=True)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\experiments\variational_electrical.py", line 285, in interval
+    validate(m,s);finite(request,'request')
+    ~~~~~~~~^^^^^
+  File "C:\Users\nikak\source\repos\ODM\experiments\variational_electrical.py", line 142, in validate
+    for value in values:finite(value,'thermal energy')
+                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nikak\source\repos\ODM\simulation\src\odm_sim\stage12a2_energy_ports.py", line 24, in finite
+    if type(value) not in (int,float) or not math.isfinite(value) or (positive and value<=0) or (nonnegative and value<0): raise EnergyError("invalid "+name)
+                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+simulation.src.odm_sim.stage12a2_energy_ports.EnergyError: invalid thermal energy
+
+----------------------------------------------------------------------
+Ran 11 tests in 101.023s
+
+FAILED (errors=1)

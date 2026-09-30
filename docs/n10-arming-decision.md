@@ -46,6 +46,14 @@ ceiling is 180 s per case because the simulated release interval is over three
 times longer; no accuracy gate is relaxed. Six focused arming/wrapper tests
 pass in 1.192 s, including the supply-only change and invalid-duration checks.
 
+The slower-inlet baseline completes in 30.950 s: sampled readiness begins at
+10.3396 s, peak chamber gas falls to 344.127 K, and manifold gas stays at
+369.791 K. Its tighter repeat, however, reaches the 180 s budget during release.
+The candidate is **not numerically qualified** (`work/n10-arming-restricted-inlets-v1`).
+Do not promote the baseline alone. The next bounded method check uses the
+exact stationary inactive-caliper / identical active-caliper subspace, while
+continuing to evaluate the full bank law and retain every physical ledger.
+
 The first arming harness invocation failed immediately because its closed-bank
 adapter omitted the explicit regulator-fault argument. Its failed receipt and
 exact source are retained at commit `ab5f172c`; no simulation interval was
