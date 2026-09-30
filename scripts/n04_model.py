@@ -65,7 +65,7 @@ def component(row,doc):
 def build(config,backend='compiled'):
     c=copy.deepcopy(config)
     template=reference()
-    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss','mesh_contact','thermal','pneumatic','valves','dump','inverter'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
+    if set(c)-{'guide_rotor','rolling_guide','single_layer','traverse','swivel','drive_loss','mesh_contact','thermal','pneumatic','valves','dump','inverter','caliper_bank'}!=set(template) or c['schema']!='n04-input-v1':raise ValueError('Exact N04 input contract')
     for group in ('cable','person','rotors','provenance'):
         if not isinstance(c[group],dict) or set(c[group])-({'partition'} if group=='cable' else set())!=set(template[group]):raise ValueError('Exact nested input fields: '+group)
     if not isinstance(c['straps'],list) or not c['straps']:raise ValueError('Explicit nonempty strap geometry')
@@ -238,6 +238,25 @@ def build(config,backend='compiled'):
     report['winding_reduction_comparison']=[dict(stored_m=stored,
         annulus_radius_m=math.sqrt(mm.core_radius**2+mm.diameter**2*stored/(4*mm.width*mm.packing)),
         layer_radius_m=drum(barrel_surface,geometry['flange_radius_m'],mm.width,mm.diameter,1.1,stored,mm.density,jd)['radius_m']) for stored in (4.,8.,12.,16.,20.) if stored<=mm.total_length]
+    if 'caliper_bank' in c:
+        from scripts import n10_bank_mount_geometry as mounting
+        raw=c['caliper_bank'];default=asdict(d.bank_law.Parameters())
+        if not isinstance(raw,dict) or set(raw)!={'parameters','mounts'} or not isinstance(raw['parameters'],dict) or set(raw['parameters'])!=set(default)-{'piston_axes_local'}:raise ValueError('Exact named bank inputs; axes are derived from component geometry')
+        if pneumatic is not None or valves is not None:raise ValueError('Named bank replaces aggregate pneumatic/valve ownership')
+        # Assembly dimensions and orientation, not stale hand-entered body axes,
+        # own the mapping. Placeholder unit axes exist only during validation.
+        k=raw['parameters']['supply']['count']
+        parameters=restart.restore(d.bank_law.Parameters(),{**raw['parameters'],'piston_axes_local':[[0.,1.,0.] for _ in range(k)]})
+        bank,mount,checks=mounting.build(c,m,report,parameters,raw['mounts'])
+        m=replace(m,caliper_bank=bank)
+        drive=replace(d.initial(m,length=rope['initial_length_m']),q=tuple(q),v=tuple(v))
+        # d.initial uses the mechanical reference pose. Rebuild the air state
+        # at this actual assembly orientation before exposing the new state.
+        drive=replace(drive,bank_state=tuple(map(float,d.bank_law.initial(bank,d.bank_gravity(m,q)))))
+        state=h.State(drive);d.validate(m,drive)
+        report['caliper_bank']=dict(mounts=asdict(mount),checks=checks,
+            moving_bank_enabled=False,required_fixed_housing_coordinates=list(range(6)),
+            scope='Supported finite-flow bank; piston mount mapping verified but moving mass/flow not enabled. Package gas and supply inventory still require reconciliation.')
     return m,env,state,report
 
 
@@ -247,7 +266,7 @@ def energy(m,env,state):return h.accounted(m,state)+env.potential(state.drive.q)
 def source_manifest():
     from pathlib import Path
     import hashlib
-    names=('scripts/n04_model.py','scripts/n04_runtime.py','scripts/n03_package.py','scripts/n02_feasibility.py','scripts/mass_properties.py')
+    names=('scripts/n04_model.py','scripts/n04_runtime.py','scripts/n03_package.py','scripts/n02_feasibility.py','scripts/mass_properties.py','scripts/n10_bank_mount_geometry.py')
     return {**restart.sources(),**{name:hashlib.sha256((restart.ROOT/name).read_bytes()).hexdigest() for name in names}}
 
 
