@@ -5,6 +5,19 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### N11-S2 numerical and actual-frame findings; S3 not admitted
+
+The [S1/S2/S3 execution record](n11-coupled-suspension.md) now contains finite
+root demands, 84-coordinate floating flexible-support dynamics, independent
+inertia/energy controls, nonlinear slack releases and a fail-closed S3 gate.
+53 selected tests pass. The actual nonlinear disturbance **cases do not yet
+pass** normal/tight velocity convergence, despite exact replay and small
+energy residuals. More importantly, the listed old frame bars supply at most
+about 9,109 Nm/rad in a generous corner screen, not the assumed 1e6 Nm/rad.
+That stiff-root reference is diagnostic, not the current frame validated.
+S3 has not been run: stronger explicit load paths and flexible-state runtime
+ownership remain computer-side work. No human-only blocker is claimed.
+
 ### N11-S1 coupled suspension checkpoint
 
 [The S1/S2/S3 execution record](n11-coupled-suspension.md) now supersedes the

@@ -1,0 +1,101 @@
+{
+  "scope": "Finite root-compliance sensitivity; required interface loads, not a joint rating.",
+  "cases": [
+    {
+      "name": "stiff",
+      "passed": true,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": true,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": true
+      },
+      "displacement_m": 0.008388641670900279,
+      "minimum_strap_N": 11.303921439829068,
+      "maximum_root_force_N": 640.7577055602624,
+      "maximum_root_moment_Nm": 387.66503648151206,
+      "clearance_hits": []
+    },
+    {
+      "name": "nominal_assumption",
+      "passed": true,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": true,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": true
+      },
+      "displacement_m": 0.010672423333365412,
+      "minimum_strap_N": 2.2596324433315065,
+      "maximum_root_force_N": 641.149016247985,
+      "maximum_root_moment_Nm": 387.77327809998775,
+      "clearance_hits": []
+    },
+    {
+      "name": "soft",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": true
+      },
+      "displacement_m": 0.033061820512880195,
+      "minimum_strap_N": 0.0,
+      "maximum_root_force_N": 629.4748364959041,
+      "maximum_root_moment_Nm": 378.33668986353644,
+      "clearance_hits": []
+    },
+    {
+      "name": "very_soft",
+      "passed": false,
+      "checks": {
+        "converged": false,
+        "structural_force_residual": false,
+        "human_force": false,
+        "human_moment": false,
+        "whole_moment": false,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": true
+      },
+      "displacement_m": 0.011909498133127088,
+      "minimum_strap_N": 0.0,
+      "maximum_root_force_N": 36.94613531013197,
+      "maximum_root_moment_Nm": 17.392821449241126,
+      "clearance_hits": []
+    }
+  ],
+  "actual_joint_geometry_qualified": false,
+  "hardware_qualified": false,
+  "load_path": "Each outboard support transfers its full six-component wrench into its existing upper frame-bar root. No ground clamp is admitted in suspended motion.",
+  "missing": [
+    "Root plate/fastener/weld material and mass",
+    "Local tube-wall bearing/tearout and old-frame flexibility",
+    "Supplier or measured joint stiffness and fatigue allowables"
+  ],
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\design.json": "945281af72eed725ab874c348b6c8d2e96096e0d764ecb987704416aa1b0311d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_interface_screen.py": "f3c42b835a4c0e6b22483f1bffd9f304edda135d0d1f15bf30e790c75fc930d2",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_static.py": "8880f6c70cd90cd45ef230fd6857d6ad31f8f7a82286955332b413dbab541d45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_clearance.py": "24ab09f40f7f04dce676ba9e881e4507f549aaf6b6c3d29d106da9e8d1bdad00",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09-swivel-owned-package-v3\\input.json": "9aa5c4a4b67a1f3dab40d1e099976b8bcf954b6874bc724ed54d673ffd40ec16"
+  }
+}

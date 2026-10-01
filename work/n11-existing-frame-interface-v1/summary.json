@@ -1,0 +1,141 @@
+{
+  "scope": "Necessary stiffness screen of the four inventoried solid frame-bar proxies.\n\nEach incident bar's far end and root translation are assumed perfectly fixed.\nThus this is a generous corner-rotation stiffness for those bars alone, not\na whole-frame FE solution. Unlisted parallel load paths cannot be credited.\n",
+  "rows": [
+    {
+      "root": "left_front",
+      "incident_bars": [
+        "frame_bar_left",
+        "frame_bar_front"
+      ],
+      "rotation_stiffness_upper_bound_Nm_rad": [
+        [
+          7331.241063784561,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9109.467973147617,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6714.74970680107
+        ]
+      ],
+      "eigenvalues": [
+        6714.74970680107,
+        7331.241063784561,
+        9109.467973147617
+      ]
+    },
+    {
+      "root": "left_back",
+      "incident_bars": [
+        "frame_bar_left",
+        "frame_bar_back"
+      ],
+      "rotation_stiffness_upper_bound_Nm_rad": [
+        [
+          7331.241063784561,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9109.467973147617,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6714.74970680107
+        ]
+      ],
+      "eigenvalues": [
+        6714.74970680107,
+        7331.241063784561,
+        9109.467973147617
+      ]
+    },
+    {
+      "root": "right_front",
+      "incident_bars": [
+        "frame_bar_right",
+        "frame_bar_front"
+      ],
+      "rotation_stiffness_upper_bound_Nm_rad": [
+        [
+          7331.241063784561,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9109.467973147617,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6714.74970680107
+        ]
+      ],
+      "eigenvalues": [
+        6714.74970680107,
+        7331.241063784561,
+        9109.467973147617
+      ]
+    },
+    {
+      "root": "right_back",
+      "incident_bars": [
+        "frame_bar_right",
+        "frame_bar_back"
+      ],
+      "rotation_stiffness_upper_bound_Nm_rad": [
+        [
+          7331.241063784561,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9109.467973147617,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6714.74970680107
+        ]
+      ],
+      "eigenvalues": [
+        6714.74970680107,
+        7331.241063784561,
+        9109.467973147617
+      ]
+    }
+  ],
+  "assumed_E_Pa": 69000000000.0,
+  "assumed_poisson": 0.33,
+  "largest_corner_stiffness_Nm_rad": 9109.467973147617,
+  "diagnostic_stiff_interface_Nm_rad": 1000000.0,
+  "nominal_assumption_Nm_rad": 100000.0,
+  "stiff_interface_supported_by_listed_frame": false,
+  "full_mission_admitted": false,
+  "hardware_qualified": false,
+  "consequence": "The stiff-root floating reference is useful numerically but cannot represent the four listed bars without a separately inventoried stiffer load path. Redesign and rerun before S3.",
+  "limitations": [
+    "Solid rectangular inventory envelopes treated as structural bars at assumed modulus; not material certificates",
+    "Far-end fixity and polar torsion bound overestimate stiffness for these bars alone",
+    "No joint flexibility, local wall/fastener effects, fatigue or yield rating",
+    "If other parts provide parallel structure, their actual connections and mass must be modeled"
+  ],
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-interfaces-v1\\summary.json": "d63921c2f90375c1f310fcdda2beb4357c5b986a62629992434fc4c06238c185",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_existing_frame_interface.py": "25c96860ac3098a74a4311e8a201e42780c046946d41c45e6b066c7cefcf3c87"
+  }
+}

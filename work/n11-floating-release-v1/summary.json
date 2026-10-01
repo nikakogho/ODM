@@ -1,0 +1,89 @@
+{
+  "scope": "Bounded local floating elastic dynamics with explicit linearization checks.\n\nMidpoint solutions are compared at half step and against expm. The actual\nnonlinear strap law is checked at every observation; leaving the all-taut\nlinearization is a retained failure, not permission to simulate compression.\nThis does not implement launch, spool rotation, capture or control.\n",
+  "cases": {
+    "small_sideways": {
+      "checks": {
+        "step_pair": true,
+        "replay": true,
+        "energy": true,
+        "within_taut_linearization": true,
+        "force_linearization": true
+      },
+      "passed": true,
+      "maximum_coordinate_pair_difference": 8.862060600158908e-09,
+      "maximum_rate_pair_difference": 4.568169453764495e-05,
+      "maximum_force_error_N": 8.643895073179308e-05,
+      "maximum_slack_count": 0,
+      "oracle_errors": [
+        3.4834476392887617e-06,
+        2.344465172344205e-06
+      ]
+    },
+    "small_roll": {
+      "checks": {
+        "step_pair": true,
+        "replay": true,
+        "energy": true,
+        "within_taut_linearization": true,
+        "force_linearization": true
+      },
+      "passed": true,
+      "maximum_coordinate_pair_difference": 4.726968982889385e-09,
+      "maximum_rate_pair_difference": 1.761659277759196e-05,
+      "maximum_force_error_N": 2.9673926123408023e-05,
+      "maximum_slack_count": 0,
+      "oracle_errors": [
+        1.2491681712497677e-06,
+        9.083237007664387e-07
+      ]
+    },
+    "sideways_5cm_s": {
+      "checks": {
+        "step_pair": false,
+        "replay": true,
+        "energy": true,
+        "within_taut_linearization": false,
+        "force_linearization": false
+      },
+      "passed": false,
+      "maximum_coordinate_pair_difference": 4.431030300067856e-06,
+      "maximum_rate_pair_difference": 0.02284084726882296,
+      "maximum_force_error_N": 21.377794312652895,
+      "maximum_slack_count": 1,
+      "oracle_errors": [
+        0.0017417238195137194,
+        0.001172232586131857
+      ]
+    },
+    "roll_0_1rad_s": {
+      "checks": {
+        "step_pair": false,
+        "replay": true,
+        "energy": true,
+        "within_taut_linearization": false,
+        "force_linearization": false
+      },
+      "passed": false,
+      "maximum_coordinate_pair_difference": 4.726968982885685e-06,
+      "maximum_rate_pair_difference": 0.017616592777611594,
+      "maximum_force_error_N": 31.034057210597524,
+      "maximum_slack_count": 2,
+      "oracle_errors": [
+        0.0012491681712399972,
+        0.0009083237008521237
+      ]
+    }
+  },
+  "all_requested_disturbances_passed": false,
+  "sources_unchanged": true,
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\design.json": "945281af72eed725ab874c348b6c8d2e96096e0d764ecb987704416aa1b0311d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-interfaces-v1\\stiff.json": "108bfef0fe53a6d469284db57281d20ca0f80ed71b64b75938a2fd5919f3a119",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_floating_release.py": "32d3a7534d05bc0babd71d9ddae721a8824ccff31e498c4db9c856930e4d6757",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_floating_modes.py": "2b7cceafb6e28829859b56aa5e6dfce630c0ddb09ff9bd8b9bcc0c40d40a5571",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_static.py": "8880f6c70cd90cd45ef230fd6857d6ad31f8f7a82286955332b413dbab541d45"
+  },
+  "full_mission_admitted": false,
+  "limits": "Linearized dynamics about a fixed-length finite-interface equilibrium; nonlinear force/tautness checks detect exit, not repair it. 10 ms observation grid; no continuous collision claim."
+}
