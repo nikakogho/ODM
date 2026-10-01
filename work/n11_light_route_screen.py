@@ -14,7 +14,7 @@ from work import n09_swivel_geometry as swivel,n11_current_suspension as heavy
 DETAIL=Path('work/n09-swivel-owned-package-v3/input.json')
 
 
-def reconstruct(c,b,detail):
+def finite_geometry(c,b,detail):
     b=np.asarray(b,dtype=float)
     if b.shape!=(3,) or not np.isfinite(b).all() or abs(np.linalg.norm(b)-1)>1e-10:
         raise ValueError('Unit finite outgoing direction required')
@@ -33,6 +33,15 @@ def reconstruct(c,b,detail):
             p['rotation']=(Q@np.array(p['rotation'])).tolist();seen.add(p['name'])
     if names!=seen:raise ValueError('Every original swivel-owned mass must be retained once')
     heavy.refresh(moved);mass,com=heavy.payload(moved)
+    return moved,dict(outgoing=b,pivot=E,center=center,exit=exit,arc=arc,radius_m=radius,axis=N,
+        yaw_rad=pose['yaw_rad'],wrap_rad=angle,short_forward_wrap=0.<angle<=math.pi,
+        relocated_com=com,payload_mass_kg=mass)
+
+
+def reconstruct(c,b,detail):
+    moved,state=finite_geometry(c,b,detail)
+    b,E,center,exit,arc,radius,N,angle,com,mass=[state[k] for k in
+        ('outgoing','pivot','center','exit','arc','radius_m','axis','wrap_rad','relocated_com','payload_mass_kg')]
     force=mass*9.81*b;moment=np.cross(exit-com,force)
     rope_radius=c['package']['drum']['rope_diameter_m']/2
     sagitta=radius*(1-math.cos(angle/128))
@@ -55,13 +64,11 @@ def reconstruct(c,b,detail):
     block=next(p for p in moved['package']['components'] if p['name']=='left_guide_block')
     housing_hits=[]
     for part in moved['package']['components']:
-        if part['owner']!='equipment' or part['name'] in names or part['group']=='pneumatic_gas':continue
+        if part['owner']!='equipment' or part['name'] in detail['swivel']['components'] or part['group']=='pneumatic_gas':continue
         if swivel.overlap(dict(center=block['center_m'],rotation=block['rotation'],half=np.array(block['dimensions_m'])/2),
             dict(center=part['center_m'],rotation=part['rotation'],half=np.array(part['dimensions_m'])/2)):
             housing_hits.append(part['name'])
-    return dict(outgoing=b,pivot=E,center=center,exit=exit,arc=arc,radius_m=radius,axis=N,
-        yaw_rad=pose['yaw_rad'],wrap_rad=angle,short_forward_wrap=0.<angle<=math.pi,
-        relocated_com=com,payload_mass_kg=mass,external_force_N=force,external_moment_Nm=moment,
+    return dict(**state,external_force_N=force,external_moment_Nm=moment,
         external_moment_norm_Nm=float(np.linalg.norm(moment)),clearance_hits=[dict(path=p,component=k) for p,k in sorted(hits)],
         housing_hits=housing_hits,tangent_orthogonality=float(N@b),
         arc_endpoint_error_m=float(np.linalg.norm(arc[-1]-exit)),
