@@ -1,0 +1,208 @@
+{
+  "scope": "Bounded S1 fixed-rest-length suspension and brace comparison.",
+  "cases": [
+    {
+      "name": "25x2-cantilever",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": false,
+        "deformed_clearance": true
+      },
+      "equipment_mass_kg": 68.48977915944279,
+      "displacement_m": 0.09298312956110838,
+      "rotation_rad": 0.1757778540776941,
+      "clearance_hits": [],
+      "minimum_tension_N": 0.0,
+      "maximum_tension_N": 404.94648992811506
+    },
+    {
+      "name": "40x3-cantilever",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": true,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 70.81674701133892,
+      "displacement_m": 0.016517013569655216,
+      "rotation_rad": 0.03122348993383666,
+      "clearance_hits": [
+        {
+          "path": "strap_2",
+          "component": "body"
+        },
+        {
+          "path": "strap_5",
+          "component": "body"
+        }
+      ],
+      "minimum_tension_N": 1.828019469025458,
+      "maximum_tension_N": 470.9855420253312
+    },
+    {
+      "name": "50x3-cantilever",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": true,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 71.89073217375251,
+      "displacement_m": 0.008136104737478164,
+      "rotation_rad": 0.015381388422325894,
+      "clearance_hits": [
+        {
+          "path": "strap_1",
+          "component": "body"
+        },
+        {
+          "path": "strap_2",
+          "component": "body"
+        },
+        {
+          "path": "strap_3",
+          "component": "body"
+        },
+        {
+          "path": "strap_4",
+          "component": "body"
+        },
+        {
+          "path": "strap_5",
+          "component": "body"
+        },
+        {
+          "path": "strap_6",
+          "component": "body"
+        },
+        {
+          "path": "strap_7",
+          "component": "body"
+        }
+      ],
+      "minimum_tension_N": 11.688114528112685,
+      "maximum_tension_N": 470.57811380781624
+    },
+    {
+      "name": "25x2-planar",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": true,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 69.78976715131829,
+      "displacement_m": 0.025890893489808452,
+      "rotation_rad": 0.05462534969860152,
+      "clearance_hits": [
+        {
+          "path": "light_left_front_diagonal",
+          "component": "left_traverse_belt_guard"
+        },
+        {
+          "path": "strap_0",
+          "component": "body"
+        },
+        {
+          "path": "strap_1",
+          "component": "body"
+        },
+        {
+          "path": "strap_6",
+          "component": "body"
+        },
+        {
+          "path": "strap_7",
+          "component": "body"
+        }
+      ],
+      "minimum_tension_N": 19.42738232240487,
+      "maximum_tension_N": 456.3838434070149
+    },
+    {
+      "name": "25x2-spatial",
+      "passed": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 71.0770303070889,
+      "displacement_m": 0.0060033847917016925,
+      "rotation_rad": 0.012023876806928162,
+      "clearance_hits": [
+        {
+          "path": "light_left_front_diagonal",
+          "component": "left_traverse_belt_guard"
+        },
+        {
+          "path": "strap_0",
+          "component": "body"
+        },
+        {
+          "path": "strap_1",
+          "component": "body"
+        },
+        {
+          "path": "strap_2",
+          "component": "body"
+        },
+        {
+          "path": "strap_3",
+          "component": "body"
+        },
+        {
+          "path": "strap_6",
+          "component": "body"
+        }
+      ],
+      "minimum_tension_N": 0.0,
+      "maximum_tension_N": 449.6251946695404
+    }
+  ],
+  "hardware_qualified": false,
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\40x3\\design.json": "8b07be1f58a83b571d98db7977bde206b04d02e439115cda6c8879b737101e2b",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_static.py": "8880f6c70cd90cd45ef230fd6857d6ad31f8f7a82286955332b413dbab541d45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_clearance.py": "07f42dcd832ae9a9b91dbf171fdd8ef654576a8b17e864f1ded765266714fd4a",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\25x2\\input.json": "79c48f87520ec8a03a59e7083efa84937d22da855a733264677c060b793bfcb4",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\40x3\\input.json": "dcf282929d1bf6d91fbc6c476aa48d24c0d90b0667bb41149b2c3be9c1145a08",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\design.json": "945281af72eed725ab874c348b6c8d2e96096e0d764ecb987704416aa1b0311d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_campaign.py": "0d0fd0ca3198aa46d85cfafe0735838bc238ed70f7e7b31060b41cc8a582b7ba",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09-swivel-owned-package-v3\\input.json": "9aa5c4a4b67a1f3dab40d1e099976b8bcf954b6874bc724ed54d673ffd40ec16",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n11_tube_inventory.py": "44b9e73d5ab651fb0ed6cba9e8c4531482b38e8d9fc447b544e07f8004d391be",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\25x2\\design.json": "f1cadb57f037160f8380bb381bb3c89243e447647b3e0a2cf724749067b80410"
+  }
+}

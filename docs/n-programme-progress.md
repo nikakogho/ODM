@@ -5,6 +5,17 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### N11-S1 coupled suspension checkpoint
+
+[The S1/S2/S3 execution record](n11-coupled-suspension.md) now supersedes the
+one-pass sensitivity as the current static reference. The 40 and 50 mm
+supports have consistent positive-tension equilibria after person motion and
+frame bending are solved together, without changing strap rest lengths.
+The thin and two braced comparisons fail stated geometry/strain/load gates.
+27 selected tests pass. S1 is complete only as a small-strain nominal static
+reference; S2 finite interfaces/local motion and S3 continuous mission remain
+required. This is not completion of master N11.
+
 ### 1 October: lighter tilted suspension and the flexible-support gate
 
 The lighter comparison is recorded in [the new suspension note](n11-light-suspension.md).
