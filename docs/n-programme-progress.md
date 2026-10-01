@@ -5,6 +5,18 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### N11-S2 repair candidate (not S2 or S3 completion)
+
+The [execution record](n11-coupled-suspension.md) now includes an explicitly
+connected 50 mm hollow replacement frame and a six-branch harness comparison.
+This passes nominal coupled static and clearance checks and local floating
+mode checks; the original eight-branch and heavier/interference failures are
+retained. Equipment is 73.135 kg before detailing the single conditional
+core mount, whose nominal demand is about 1.28 kN / 657 Nm. That mount remains
+unresolved, not a certified or fabricated connection. 68 selected regression
+tests pass. The stiff-decay numerical control does not erase failed release
+convergence. The continuous flexible mission is still unimplemented/not run.
+
 ### N11-S2 numerical and actual-frame findings; S3 not admitted
 
 The [S1/S2/S3 execution record](n11-coupled-suspension.md) now contains finite

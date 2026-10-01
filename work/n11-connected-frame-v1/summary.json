@@ -1,0 +1,164 @@
+{
+  "scope": "Connected replacement frame and outboard suspension, conditional core mount.\n\nThe four old bars are removed and four hollow beams added to the same elastic\nnetwork as the supports. Only ONE declared corner is connected to the carrier;\nthe other three corners are not independently clamped. The remaining core and\nguide are still a rigid body. The single core-mount wrench is a demand for a\nfuture physical connection, not an invented rated connection or mission pass.\n",
+  "cases": [
+    {
+      "name": "50x3-left_front",
+      "nominal_conditional_pass": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": true
+      },
+      "equipment_mass_kg": 73.13499964706473,
+      "maximum_displacement_m": 0.020715294920006316,
+      "maximum_rotation_rad": 0.032097249526854776,
+      "minimum_strap_N": 0.0,
+      "maximum_strap_N": 480.42561662770726,
+      "core_force_N": 1279.1454977966944,
+      "core_moment_Nm": 656.8855403620012,
+      "clearance_hits": []
+    },
+    {
+      "name": "60x3-left_front",
+      "nominal_conditional_pass": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 73.82526932223755,
+      "maximum_displacement_m": 0.016821848702684012,
+      "maximum_rotation_rad": 0.02661739284090168,
+      "minimum_strap_N": 0.0,
+      "maximum_strap_N": 483.1829595053693,
+      "core_force_N": 1285.91704331011,
+      "core_moment_Nm": 659.5939593786476,
+      "clearance_hits": [
+        {
+          "path": "light_frame_front",
+          "component": "left_launcher"
+        },
+        {
+          "path": "light_frame_front",
+          "component": "right_launcher"
+        },
+        {
+          "path": "light_frame_left",
+          "component": "left_limiter"
+        },
+        {
+          "path": "light_frame_right",
+          "component": "right_launcher"
+        },
+        {
+          "path": "light_frame_right",
+          "component": "right_limiter"
+        }
+      ]
+    },
+    {
+      "name": "50x3-left_back",
+      "nominal_conditional_pass": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 73.13499964706473,
+      "maximum_displacement_m": 0.029004559266741503,
+      "maximum_rotation_rad": 0.039405053859935715,
+      "minimum_strap_N": 0.0,
+      "maximum_strap_N": 458.05524478658214,
+      "core_force_N": 1279.1454977965734,
+      "core_moment_Nm": 936.8435783292849,
+      "clearance_hits": [
+        {
+          "path": "light_frame_left",
+          "component": "left_limiter"
+        }
+      ]
+    },
+    {
+      "name": "60x3-left_back",
+      "nominal_conditional_pass": false,
+      "checks": {
+        "converged": true,
+        "structural_force_residual": true,
+        "human_force": true,
+        "human_moment": true,
+        "whole_moment": true,
+        "positive_straps": false,
+        "branch_load_screen": true,
+        "small_rotation": true,
+        "deformed_clearance": false
+      },
+      "equipment_mass_kg": 73.82526932223755,
+      "maximum_displacement_m": 0.022859516446278094,
+      "maximum_rotation_rad": 0.03267942805765831,
+      "minimum_strap_N": 0.0,
+      "maximum_strap_N": 467.2518204360401,
+      "core_force_N": 1285.9170433100298,
+      "core_moment_Nm": 941.6690893275296,
+      "clearance_hits": [
+        {
+          "path": "light_frame_front",
+          "component": "left_launcher"
+        },
+        {
+          "path": "light_frame_front",
+          "component": "right_launcher"
+        },
+        {
+          "path": "light_frame_left",
+          "component": "left_limiter"
+        },
+        {
+          "path": "light_frame_right",
+          "component": "right_launcher"
+        },
+        {
+          "path": "light_frame_right",
+          "component": "right_limiter"
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\design.json": "945281af72eed725ab874c348b6c8d2e96096e0d764ecb987704416aa1b0311d",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_connected_frame.py": "740aede866e0eb110cda1284e232b45bebf1e6b7bbdc4145b2bdc0f025ef7dce",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_frame_replacement_screen.py": "aa4da5efb11f2598edd6a95303fbac519deb463173a1d14a02c01573b008881e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_static.py": "8880f6c70cd90cd45ef230fd6857d6ad31f8f7a82286955332b413dbab541d45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_clearance.py": "24ab09f40f7f04dce676ba9e881e4507f549aaf6b6c3d29d106da9e8d1bdad00",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n11_tube_inventory.py": "44b9e73d5ab651fb0ed6cba9e8c4531482b38e8d9fc447b544e07f8004d391be",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n09-swivel-owned-package-v3\\input.json": "9aa5c4a4b67a1f3dab40d1e099976b8bcf954b6874bc724ed54d673ffd40ec16"
+  },
+  "sources_unchanged": true,
+  "any_physical_core_interface_qualified": false,
+  "full_mission_admitted": false,
+  "limitations": [
+    "Remaining equipment and guide use the existing rigid-core reduction",
+    "Only one finite-stiffness core interface, but its physical bracket/weld/fasteners and mass remain unresolved",
+    "Ideal beam junctions, no local wall/joint deformation or strength certification",
+    "Initial strap rest lengths are retained, not refitted after each solve",
+    "Static small-strain reference only; no new nonlinear release or launch mission"
+  ]
+}

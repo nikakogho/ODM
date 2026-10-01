@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import lu_factor,lu_solve
 from scripts import artifact_json
-from work import n11_coupled_static as coupled,n11_floating_modes as floating,n11_floating_nonlinear as nonlinear
+from work import n11_coupled_static as coupled,n11_floating_modes as floating,n11_floating_nonlinear as nonlinear,n11_stiff_stepper as stiff
 
 
 class Stepper:
@@ -35,17 +35,20 @@ def outputs(model,q,v):
     return dict(positions=positions,velocities=speeds,tensions=actual['tensions'],slack=int(sum(actual['extensions']<=0)))
 
 
-def run(source,output,duration=.2):
+def run(source,output,duration=.2,method='midpoint',kt=1e8,kr=1e6):
     if output.exists():raise ValueError('Fresh midpoint output required')
     if not .1<=duration<=1. or abs(round(duration/.01)*.01-duration)>1e-10:raise ValueError('Bounded observation-aligned horizon')
-    c=json.loads((source/'input.json').read_bytes());d=json.loads((source/'design.json').read_bytes());s=coupled.Model(c,d,json.loads(coupled.route.DETAIL.read_bytes()),1e8,1e6);eq=s.solve()
+    if method not in ('midpoint','sdirk'):raise ValueError('Explicit tested method required')
+    stepper_class=Stepper if method=='midpoint' else stiff.Stepper
+    c=json.loads((source/'input.json').read_bytes());d=json.loads((source/'design.json').read_bytes());s=coupled.Model(c,d,json.loads(coupled.route.DETAIL.read_bytes()),kt,kr);eq=s.solve()
+    if not eq['passed']:raise ValueError('Passing declared nominal equilibrium required before dynamic release')
     model=floating.Model(s,eq);ode=nonlinear.Dynamics(model);lin=model.linearize();n=ode.size;M,_=ode.metric_bias(np.zeros(n),np.zeros(n));A=np.zeros((2*n+1,2*n+1));A[:n,n:2*n]=np.eye(n);A[n:2*n,:n]=-np.linalg.solve(M,lin['stiffness']);A[n:2*n,n:2*n]=-np.linalg.solve(M,lin['damping'])
-    files=(source/'input.json',source/'design.json',Path(__file__),Path(nonlinear.__file__),Path(floating.__file__),Path(coupled.__file__))
+    files=(source/'input.json',source/'design.json',Path(__file__),Path(nonlinear.__file__),Path(floating.__file__),Path(coupled.__file__),Path(stiff.__file__))
     before={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in files};output.mkdir(parents=True);cases={}
     for name,index,speed in [('sideways',0,.05),('roll',5,.1)]:
         pairs=[]
         for label,h in [('normal',.0005),('tight',.00025)]:
-            y=np.zeros(2*n+1);y[n+index]=speed;E0=ode.energy(y);stepper=Stepper(ode,A,h);rows=[y.copy()];start=time.perf_counter();iterations=[];saved=None;error=None
+            y=np.zeros(2*n+1);y[n+index]=speed;E0=ode.energy(y);stepper=stepper_class(ode,A,h);rows=[y.copy()];start=time.perf_counter();iterations=[];saved=None;error=None
             steps=round(duration/h);stride=round(.01/h)
             try:
                 for j in range(steps):
@@ -57,7 +60,7 @@ def run(source,output,duration=.2):
             except Exception as ex:error=repr(ex)
             replay=False
             if error is None:
-                restarted=np.array(json.loads(artifact_json.dumps(saved)));again=Stepper(ode,A,h)
+                restarted=np.array(json.loads(artifact_json.dumps(saved)));again=stepper_class(ode,A,h)
                 for _ in range(stride):restarted,_=again.advance(restarted)
                 replay=bool(np.array_equal(restarted,y))
             energy=max(abs(ode.energy(row)-E0) for row in rows);physical=[outputs(model,row[:n],row[n:2*n]) for row in rows]
@@ -73,11 +76,11 @@ def run(source,output,duration=.2):
             passed=same and a['passed'] and b['passed'] and max(state[:n])<1e-5 and max(state[n:2*n])<1e-3,
             physical_comparison_passed=same and errors['positions']<1e-5 and errors['velocities']<1e-3 and errors['tensions']<1.)
         print(dict(case=name,**cases[name]),flush=True)
-    result=dict(scope=__doc__,cases=cases,passed=all(c['passed'] for c in cases.values()),source_hashes=before,
+    result=dict(scope=__doc__,method=method,root_translation_N_m=kt,root_rotation_Nm_rad=kr,cases=cases,passed=all(c['passed'] and c['physical_comparison_passed'] for c in cases.values()),source_hashes=before,
         sources_unchanged=before=={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},duration_s=duration,
         full_mission_qualified=False,deformed_clearance_review_pending=True)
     (output/'summary.json').write_text(artifact_json.dumps(result),encoding='utf-8')
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=.2);x=p.parse_args();run(x.source,x.output,x.duration)
+    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--duration',type=float,default=.2);p.add_argument('--method',choices=('midpoint','sdirk'),default='midpoint');p.add_argument('--kt',type=float,default=1e8);p.add_argument('--kr',type=float,default=1e6);x=p.parse_args();run(x.source,x.output,x.duration,x.method,x.kt,x.kr)

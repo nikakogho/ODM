@@ -13,6 +13,12 @@ class Tests(unittest.TestCase):
         r=admission.assess(dict(stiff_interface_supported_by_listed_frame=True),dict(passed=True),dict(passed=True),runtime_join=True)
         self.assertTrue(r['admitted']);self.assertFalse(r['launch_started']);self.assertFalse(r['old_supported_mission_reused_as_free'])
 
+    def test_conditional_connected_frame_is_not_a_qualified_mount(self):
+        r=admission.assess(dict(nominal_conditional_pass=True,actual_root_load_path_qualified=False),dict(passed=True),dict(passed=True),runtime_join=True)
+        self.assertFalse(r['admitted']);self.assertEqual(r['failed_checks'],['actual_root_load_path'])
+        r=admission.assess({},dict(passed=True),dict(passed=True),runtime_join=True)
+        self.assertFalse(r['admitted'])
+
     def test_rectangular_bending_and_modulus_scaling(self):
         p=dict(dimensions_m=[.02,.03,.5],rotation=np.eye(3),mass_kg=.81);r=frame.bar_stiffness(p,E=70e9)
         self.assertAlmostEqual(r['rotation_stiffness_Nm_rad'][0,0],4*70e9*.02*.03**3/12/.5,places=8)

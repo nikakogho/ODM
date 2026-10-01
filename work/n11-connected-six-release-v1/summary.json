@@ -1,0 +1,52 @@
+{
+  "scope": "Nonlinear midpoint alternative for bounded floating-structure releases.\n\nRetains raw state differences AND physical endpoint/body errors. A small\nphysical-output error does not erase a failed raw-state gate. No mission pass.\n",
+  "method": "sdirk",
+  "root_translation_N_m": 10000000.0,
+  "root_rotation_Nm_rad": 100000.0,
+  "cases": {
+    "sideways": {
+      "individual_passes": [
+        true,
+        true
+      ],
+      "raw_coordinate_error": 3.775597862604052e-06,
+      "raw_rate_error": 0.009142861834904297,
+      "physical_errors": {
+        "positions": 1.9719619880342876e-06,
+        "velocities": 0.0014474212050574926,
+        "tensions": 0.21719190297085333
+      },
+      "passed": false,
+      "physical_comparison_passed": false
+    },
+    "roll": {
+      "individual_passes": [
+        true,
+        true
+      ],
+      "raw_coordinate_error": 5.104806456913697e-06,
+      "raw_rate_error": 0.009704581566877136,
+      "physical_errors": {
+        "positions": 2.687471175516487e-06,
+        "velocities": 0.0015266336613228518,
+        "tensions": 0.2038645387663678
+      },
+      "passed": false,
+      "physical_comparison_passed": false
+    }
+  },
+  "passed": false,
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-frame-six-v1\\50x3-left_front-six\\input.json": "2bad031b1c60d056470257e776c24d4823ab99289bfe66b6053e403b8c350894",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-frame-six-v1\\50x3-left_front-six\\design.json": "607d2d138cebb9cd37166712c63cf5bdf35da26ad83e1b272e063e638a0fdd33",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_midpoint_release.py": "448b8d874cbd3205fbbafacf3a9e135b22c3d0f7348a61aadfe90703be632a75",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_floating_nonlinear.py": "6c59972d50f75eb14b9a45e31e65af0c154760d36b7006102b28350f46366454",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_floating_modes.py": "2b7cceafb6e28829859b56aa5e6dfce630c0ddb09ff9bd8b9bcc0c40d40a5571",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_coupled_static.py": "8880f6c70cd90cd45ef230fd6857d6ad31f8f7a82286955332b413dbab541d45",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_stiff_stepper.py": "3a2c5e0a0d5df6b19182c089c0b4cbfa452e6e13ae6570e7158fa3a1c3b9fcba"
+  },
+  "sources_unchanged": true,
+  "duration_s": 0.2,
+  "full_mission_qualified": false,
+  "deformed_clearance_review_pending": true
+}

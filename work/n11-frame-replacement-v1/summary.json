@@ -1,0 +1,3716 @@
+{
+  "scope": "Bounded in-place hollow-frame replacement screen, not structural acceptance.\n\nOnly four old frame bars are replaced. Exact wall inventory is used for mass\nand box-overlap tests. Incident frame joints need miter/connection detailing.\nGenerous corner stiffness is an upper bound, never a supplied root spring.\n",
+  "cases": [
+    {
+      "width_m": 0.025,
+      "wall_m": 0.002,
+      "mass_kg": 1.0584135019316476,
+      "mass_change_kg": -0.9415864980683515,
+      "generous_minimum_corner_stiffness_Nm_rad": 9500.280098853698,
+      "corners": [
+        {
+          "name": "left_front",
+          "eigenvalues_Nm_rad": [
+            9500.280098853698,
+            10803.12192960807,
+            17090.83841636339
+          ]
+        },
+        {
+          "name": "left_back",
+          "eigenvalues_Nm_rad": [
+            9500.280098853698,
+            10803.12192960807,
+            17090.83841636339
+          ]
+        },
+        {
+          "name": "right_front",
+          "eigenvalues_Nm_rad": [
+            9500.280098853698,
+            10803.12192960807,
+            17090.83841636339
+          ]
+        },
+        {
+          "name": "right_back",
+          "eigenvalues_Nm_rad": [
+            9500.280098853698,
+            10803.12192960807,
+            17090.83841636339
+          ]
+        }
+      ],
+      "overlaps": [],
+      "newly_intersected_components": [],
+      "existing_overlap_components": [],
+      "passes_necessary_1e5_stiffness_screen": false,
+      "passes_nominal_material_overlap_screen": true,
+      "actual_root_load_path_qualified": false,
+      "frame_members": [
+        {
+          "name": "frame_replacement_left",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.025,
+          "wall_m": 0.002,
+          "mass_kg": 0.23976337548291196
+        },
+        {
+          "name": "frame_replacement_right",
+          "start_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.025,
+          "wall_m": 0.002,
+          "mass_kg": 0.23976337548291196
+        },
+        {
+          "name": "frame_replacement_back",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "outer_width_m": 0.025,
+          "wall_m": 0.002,
+          "mass_kg": 0.289443375482912
+        },
+        {
+          "name": "frame_replacement_front",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.025,
+          "wall_m": 0.002,
+          "mass_kg": 0.289443375482912
+        }
+      ],
+      "material_inventory": [
+        {
+          "name": "mount_frame_replacement_left_top",
+          "group": "mount_structure",
+          "mass_kg": 0.06515309116383475,
+          "center_m": [
+            -0.2798077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.06515309116383475,
+          "center_m": [
+            -0.3028077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_left",
+          "group": "mount_structure",
+          "mass_kg": 0.05472859657762119,
+          "center_m": [
+            -0.2913077450512398,
+            0.45849999999999996,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_right",
+          "group": "mount_structure",
+          "mass_kg": 0.05472859657762119,
+          "center_m": [
+            -0.2913077450512398,
+            0.4815,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_top",
+          "group": "mount_structure",
+          "mass_kg": 0.06515309116383475,
+          "center_m": [
+            0.3028077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.06515309116383475,
+          "center_m": [
+            0.2798077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_left",
+          "group": "mount_structure",
+          "mass_kg": 0.05472859657762119,
+          "center_m": [
+            0.2913077450512398,
+            0.45849999999999996,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_right",
+          "group": "mount_structure",
+          "mass_kg": 0.05472859657762119,
+          "center_m": [
+            0.2913077450512398,
+            0.4815,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_top",
+          "group": "mount_structure",
+          "mass_kg": 0.07865309116383476,
+          "center_m": [
+            0.0,
+            0.4815,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.07865309116383476,
+          "center_m": [
+            0.0,
+            0.45849999999999996,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0660685965776212,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.25280774505123976
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0660685965776212,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.22980774505123977
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_top",
+          "group": "mount_structure",
+          "mass_kg": 0.07865309116383476,
+          "center_m": [
+            0.0,
+            0.4815,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.07865309116383476,
+          "center_m": [
+            0.0,
+            0.45849999999999996,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.025,
+            0.002
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_left",
+          "group": "mount_structure",
+          "mass_kg": 0.0660685965776212,
+          "center_m": [
+            0.0,
+            0.47,
+            0.22980774505123977
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_right",
+          "group": "mount_structure",
+          "mass_kg": 0.0660685965776212,
+          "center_m": [
+            0.0,
+            0.47,
+            0.25280774505123976
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.002,
+            0.021
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width_m": 0.04,
+      "wall_m": 0.003,
+      "mass_kg": 2.55399779813941,
+      "mass_change_kg": 0.5539977981394109,
+      "generous_minimum_corner_stiffness_Nm_rad": 59268.44943961431,
+      "corners": [
+        {
+          "name": "left_front",
+          "eigenvalues_Nm_rad": [
+            59268.44943961431,
+            67396.35876127705,
+            106622.90816910475
+          ]
+        },
+        {
+          "name": "left_back",
+          "eigenvalues_Nm_rad": [
+            59268.44943961431,
+            67396.35876127705,
+            106622.90816910475
+          ]
+        },
+        {
+          "name": "right_front",
+          "eigenvalues_Nm_rad": [
+            59268.44943961431,
+            67396.35876127705,
+            106622.90816910475
+          ]
+        },
+        {
+          "name": "right_back",
+          "eigenvalues_Nm_rad": [
+            59268.44943961431,
+            67396.35876127705,
+            106622.90816910475
+          ]
+        }
+      ],
+      "overlaps": [],
+      "newly_intersected_components": [],
+      "existing_overlap_components": [],
+      "passes_necessary_1e5_stiffness_screen": false,
+      "passes_nominal_material_overlap_screen": true,
+      "actual_root_load_path_qualified": false,
+      "frame_members": [
+        {
+          "name": "frame_replacement_left",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.04,
+          "wall_m": 0.003,
+          "mass_kg": 0.5785594495348525
+        },
+        {
+          "name": "frame_replacement_right",
+          "start_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.04,
+          "wall_m": 0.003,
+          "mass_kg": 0.5785594495348525
+        },
+        {
+          "name": "frame_replacement_back",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "outer_width_m": 0.04,
+          "wall_m": 0.003,
+          "mass_kg": 0.6984394495348525
+        },
+        {
+          "name": "frame_replacement_front",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.04,
+          "wall_m": 0.003,
+          "mass_kg": 0.6984394495348525
+        }
+      ],
+      "material_inventory": [
+        {
+          "name": "mount_frame_replacement_left_top",
+          "group": "mount_structure",
+          "mass_kg": 0.15636741879320337,
+          "center_m": [
+            -0.2728077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.15636741879320337,
+          "center_m": [
+            -0.3098077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_left",
+          "group": "mount_structure",
+          "mass_kg": 0.13291230597422288,
+          "center_m": [
+            -0.2913077450512398,
+            0.45149999999999996,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_right",
+          "group": "mount_structure",
+          "mass_kg": 0.13291230597422288,
+          "center_m": [
+            -0.2913077450512398,
+            0.4885,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_top",
+          "group": "mount_structure",
+          "mass_kg": 0.15636741879320337,
+          "center_m": [
+            0.3098077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.15636741879320337,
+          "center_m": [
+            0.2728077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_left",
+          "group": "mount_structure",
+          "mass_kg": 0.13291230597422288,
+          "center_m": [
+            0.2913077450512398,
+            0.45149999999999996,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_right",
+          "group": "mount_structure",
+          "mass_kg": 0.13291230597422288,
+          "center_m": [
+            0.2913077450512398,
+            0.4885,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_top",
+          "group": "mount_structure",
+          "mass_kg": 0.18876741879320336,
+          "center_m": [
+            0.0,
+            0.4885,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.18876741879320336,
+          "center_m": [
+            0.0,
+            0.45149999999999996,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_left",
+          "group": "mount_structure",
+          "mass_kg": 0.1604523059742229,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.25980774505123977
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_right",
+          "group": "mount_structure",
+          "mass_kg": 0.1604523059742229,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.2228077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_top",
+          "group": "mount_structure",
+          "mass_kg": 0.18876741879320336,
+          "center_m": [
+            0.0,
+            0.4885,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.18876741879320336,
+          "center_m": [
+            0.0,
+            0.45149999999999996,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.04,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_left",
+          "group": "mount_structure",
+          "mass_kg": 0.1604523059742229,
+          "center_m": [
+            0.0,
+            0.47,
+            0.2228077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_right",
+          "group": "mount_structure",
+          "mass_kg": 0.1604523059742229,
+          "center_m": [
+            0.0,
+            0.47,
+            0.25980774505123977
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.034
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width_m": 0.05,
+      "wall_m": 0.003,
+      "mass_kg": 3.244267473312224,
+      "mass_change_kg": 1.2442674733122248,
+      "generous_minimum_corner_stiffness_Nm_rad": 121180.30008790718,
+      "corners": [
+        {
+          "name": "left_front",
+          "eigenvalues_Nm_rad": [
+            121180.30008790718,
+            137798.62737669336,
+            218001.24906830298
+          ]
+        },
+        {
+          "name": "left_back",
+          "eigenvalues_Nm_rad": [
+            121180.30008790718,
+            137798.62737669336,
+            218001.24906830298
+          ]
+        },
+        {
+          "name": "right_front",
+          "eigenvalues_Nm_rad": [
+            121180.30008790718,
+            137798.62737669336,
+            218001.24906830298
+          ]
+        },
+        {
+          "name": "right_back",
+          "eigenvalues_Nm_rad": [
+            121180.30008790718,
+            137798.62737669336,
+            218001.24906830298
+          ]
+        }
+      ],
+      "overlaps": [],
+      "newly_intersected_components": [],
+      "existing_overlap_components": [],
+      "passes_necessary_1e5_stiffness_screen": true,
+      "passes_nominal_material_overlap_screen": true,
+      "actual_root_load_path_qualified": false,
+      "frame_members": [
+        {
+          "name": "frame_replacement_left",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.05,
+          "wall_m": 0.003,
+          "mass_kg": 0.734926868328056
+        },
+        {
+          "name": "frame_replacement_right",
+          "start_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.05,
+          "wall_m": 0.003,
+          "mass_kg": 0.734926868328056
+        },
+        {
+          "name": "frame_replacement_back",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "outer_width_m": 0.05,
+          "wall_m": 0.003,
+          "mass_kg": 0.887206868328056
+        },
+        {
+          "name": "frame_replacement_front",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.05,
+          "wall_m": 0.003,
+          "mass_kg": 0.887206868328056
+        }
+      ],
+      "material_inventory": [
+        {
+          "name": "mount_frame_replacement_left_top",
+          "group": "mount_structure",
+          "mass_kg": 0.19545927349150422,
+          "center_m": [
+            -0.2678077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.19545927349150422,
+          "center_m": [
+            -0.3148077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_left",
+          "group": "mount_structure",
+          "mass_kg": 0.17200416067252375,
+          "center_m": [
+            -0.2913077450512398,
+            0.44649999999999995,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_right",
+          "group": "mount_structure",
+          "mass_kg": 0.17200416067252375,
+          "center_m": [
+            -0.2913077450512398,
+            0.4935,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_top",
+          "group": "mount_structure",
+          "mass_kg": 0.19545927349150422,
+          "center_m": [
+            0.3148077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.19545927349150422,
+          "center_m": [
+            0.2678077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_left",
+          "group": "mount_structure",
+          "mass_kg": 0.17200416067252375,
+          "center_m": [
+            0.2913077450512398,
+            0.44649999999999995,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_right",
+          "group": "mount_structure",
+          "mass_kg": 0.17200416067252375,
+          "center_m": [
+            0.2913077450512398,
+            0.4935,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_top",
+          "group": "mount_structure",
+          "mass_kg": 0.23595927349150428,
+          "center_m": [
+            0.0,
+            0.4935,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.23595927349150428,
+          "center_m": [
+            0.0,
+            0.44649999999999995,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_left",
+          "group": "mount_structure",
+          "mass_kg": 0.20764416067252375,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.2648077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_right",
+          "group": "mount_structure",
+          "mass_kg": 0.20764416067252375,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.2178077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_top",
+          "group": "mount_structure",
+          "mass_kg": 0.23595927349150428,
+          "center_m": [
+            0.0,
+            0.4935,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.23595927349150428,
+          "center_m": [
+            0.0,
+            0.44649999999999995,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.05,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_left",
+          "group": "mount_structure",
+          "mass_kg": 0.20764416067252375,
+          "center_m": [
+            0.0,
+            0.47,
+            0.2178077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_right",
+          "group": "mount_structure",
+          "mass_kg": 0.20764416067252375,
+          "center_m": [
+            0.0,
+            0.47,
+            0.2648077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.044000000000000004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width_m": 0.06,
+      "wall_m": 0.003,
+      "mass_kg": 3.934537148485037,
+      "mass_change_kg": 1.9345371484850378,
+      "generous_minimum_corner_stiffness_Nm_rad": 215873.11559316312,
+      "corners": [
+        {
+          "name": "left_front",
+          "eigenvalues_Nm_rad": [
+            215873.11559316312,
+            245477.35064766236,
+            388351.974747024
+          ]
+        },
+        {
+          "name": "left_back",
+          "eigenvalues_Nm_rad": [
+            215873.11559316312,
+            245477.35064766236,
+            388351.974747024
+          ]
+        },
+        {
+          "name": "right_front",
+          "eigenvalues_Nm_rad": [
+            215873.11559316312,
+            245477.35064766236,
+            388351.974747024
+          ]
+        },
+        {
+          "name": "right_back",
+          "eigenvalues_Nm_rad": [
+            215873.11559316312,
+            245477.35064766236,
+            388351.974747024
+          ]
+        }
+      ],
+      "overlaps": [],
+      "newly_intersected_components": [],
+      "existing_overlap_components": [],
+      "passes_necessary_1e5_stiffness_screen": true,
+      "passes_nominal_material_overlap_screen": true,
+      "actual_root_load_path_qualified": false,
+      "frame_members": [
+        {
+          "name": "frame_replacement_left",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.003,
+          "mass_kg": 0.8912942871212595
+        },
+        {
+          "name": "frame_replacement_right",
+          "start_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.003,
+          "mass_kg": 0.8912942871212595
+        },
+        {
+          "name": "frame_replacement_back",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.003,
+          "mass_kg": 1.0759742871212596
+        },
+        {
+          "name": "frame_replacement_front",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.003,
+          "mass_kg": 1.0759742871212596
+        }
+      ],
+      "material_inventory": [
+        {
+          "name": "mount_frame_replacement_left_top",
+          "group": "mount_structure",
+          "mass_kg": 0.23455112818980509,
+          "center_m": [
+            -0.2628077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.23455112818980509,
+          "center_m": [
+            -0.31980774505123977,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_left",
+          "group": "mount_structure",
+          "mass_kg": 0.21109601537082456,
+          "center_m": [
+            -0.2913077450512398,
+            0.4415,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_right",
+          "group": "mount_structure",
+          "mass_kg": 0.21109601537082456,
+          "center_m": [
+            -0.2913077450512398,
+            0.49849999999999994,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_top",
+          "group": "mount_structure",
+          "mass_kg": 0.23455112818980509,
+          "center_m": [
+            0.31980774505123977,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.23455112818980509,
+          "center_m": [
+            0.2628077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_left",
+          "group": "mount_structure",
+          "mass_kg": 0.21109601537082456,
+          "center_m": [
+            0.2913077450512398,
+            0.4415,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_right",
+          "group": "mount_structure",
+          "mass_kg": 0.21109601537082456,
+          "center_m": [
+            0.2913077450512398,
+            0.49849999999999994,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_top",
+          "group": "mount_structure",
+          "mass_kg": 0.28315112818980503,
+          "center_m": [
+            0.0,
+            0.49849999999999994,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.28315112818980503,
+          "center_m": [
+            0.0,
+            0.4415,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_left",
+          "group": "mount_structure",
+          "mass_kg": 0.25483601537082456,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.2698077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_right",
+          "group": "mount_structure",
+          "mass_kg": 0.25483601537082456,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.21280774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_top",
+          "group": "mount_structure",
+          "mass_kg": 0.28315112818980503,
+          "center_m": [
+            0.0,
+            0.49849999999999994,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.28315112818980503,
+          "center_m": [
+            0.0,
+            0.4415,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.003
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_left",
+          "group": "mount_structure",
+          "mass_kg": 0.25483601537082456,
+          "center_m": [
+            0.0,
+            0.47,
+            0.21280774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_right",
+          "group": "mount_structure",
+          "mass_kg": 0.25483601537082456,
+          "center_m": [
+            0.0,
+            0.47,
+            0.2698077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.003,
+            0.054
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width_m": 0.06,
+      "wall_m": 0.004,
+      "mass_kg": 5.154013574623674,
+      "mass_change_kg": 3.154013574623675,
+      "generous_minimum_corner_stiffness_Nm_rad": 273580.7881244578,
+      "corners": [
+        {
+          "name": "left_front",
+          "eigenvalues_Nm_rad": [
+            273580.7881244578,
+            311098.89192250255,
+            492167.0724445932
+          ]
+        },
+        {
+          "name": "left_back",
+          "eigenvalues_Nm_rad": [
+            273580.7881244578,
+            311098.89192250255,
+            492167.0724445932
+          ]
+        },
+        {
+          "name": "right_front",
+          "eigenvalues_Nm_rad": [
+            273580.7881244578,
+            311098.89192250255,
+            492167.0724445932
+          ]
+        },
+        {
+          "name": "right_back",
+          "eigenvalues_Nm_rad": [
+            273580.7881244578,
+            311098.89192250255,
+            492167.0724445932
+          ]
+        }
+      ],
+      "overlaps": [],
+      "newly_intersected_components": [],
+      "existing_overlap_components": [],
+      "passes_necessary_1e5_stiffness_screen": true,
+      "passes_nominal_material_overlap_screen": true,
+      "actual_root_load_path_qualified": false,
+      "frame_members": [
+        {
+          "name": "frame_replacement_left",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.004,
+          "mass_kg": 1.1675433936559187
+        },
+        {
+          "name": "frame_replacement_right",
+          "start_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.004,
+          "mass_kg": 1.1675433936559187
+        },
+        {
+          "name": "frame_replacement_back",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            -0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.004,
+          "mass_kg": 1.4094633936559189
+        },
+        {
+          "name": "frame_replacement_front",
+          "start_m": [
+            -0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "end_m": [
+            0.2913077450512398,
+            0.47,
+            0.24130774505123978
+          ],
+          "outer_width_m": 0.06,
+          "wall_m": 0.004,
+          "mass_kg": 1.4094633936559189
+        }
+      ],
+      "material_inventory": [
+        {
+          "name": "mount_frame_replacement_left_top",
+          "group": "mount_structure",
+          "mass_kg": 0.31273483758640674,
+          "center_m": [
+            -0.26330774505123977,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.31273483758640674,
+          "center_m": [
+            -0.3193077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_left",
+          "group": "mount_structure",
+          "mass_kg": 0.2710368592415525,
+          "center_m": [
+            -0.2913077450512398,
+            0.44199999999999995,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_left_right",
+          "group": "mount_structure",
+          "mass_kg": 0.2710368592415525,
+          "center_m": [
+            -0.2913077450512398,
+            0.498,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_top",
+          "group": "mount_structure",
+          "mass_kg": 0.31273483758640674,
+          "center_m": [
+            0.3193077450512398,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.31273483758640674,
+          "center_m": [
+            0.26330774505123977,
+            0.47,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_left",
+          "group": "mount_structure",
+          "mass_kg": 0.2710368592415525,
+          "center_m": [
+            0.2913077450512398,
+            0.44199999999999995,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_right_right",
+          "group": "mount_structure",
+          "mass_kg": 0.2710368592415525,
+          "center_m": [
+            0.2913077450512398,
+            0.498,
+            0.0
+          ],
+          "dimensions_m": [
+            0.48261549010247956,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_top",
+          "group": "mount_structure",
+          "mass_kg": 0.3775348375864067,
+          "center_m": [
+            0.0,
+            0.498,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.3775348375864067,
+          "center_m": [
+            0.0,
+            0.44199999999999995,
+            -0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_left",
+          "group": "mount_structure",
+          "mass_kg": 0.32719685924155256,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.2693077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_back_right",
+          "group": "mount_structure",
+          "mass_kg": 0.32719685924155256,
+          "center_m": [
+            0.0,
+            0.47,
+            -0.21330774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_top",
+          "group": "mount_structure",
+          "mass_kg": 0.3775348375864067,
+          "center_m": [
+            0.0,
+            0.498,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_bottom",
+          "group": "mount_structure",
+          "mass_kg": 0.3775348375864067,
+          "center_m": [
+            0.0,
+            0.44199999999999995,
+            0.24130774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.06,
+            0.004
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_left",
+          "group": "mount_structure",
+          "mass_kg": 0.32719685924155256,
+          "center_m": [
+            0.0,
+            0.47,
+            0.21330774505123978
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "mount_frame_replacement_front_right",
+          "group": "mount_structure",
+          "mass_kg": 0.32719685924155256,
+          "center_m": [
+            0.0,
+            0.47,
+            0.2693077450512398
+          ],
+          "dimensions_m": [
+            0.5826154901024796,
+            0.004,
+            0.052
+          ],
+          "owner": "equipment",
+          "mass_basis": "ideal-untrimmed-tube-wall-geometry",
+          "source": "One of four nonoverlapping walls of an assumed-density square tube; no end trim, joint, eye or fitting included",
+          "shape": "uniform_box_proxy",
+          "price": null,
+          "price_status": "unquoted",
+          "dimensions_status": "provisional",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "baseline_overlaps": [],
+  "any_structurally_qualified_candidate": false,
+  "assumptions": [
+    "E=69 GPa, nu=0.33, density=2700 kg/m3 are assumptions, not material certification",
+    "Ideal untrimmed tube walls; joints require miter and connection redesign, not zero-mass ideal intersections",
+    "Square-tube torsion uses polar upper bound, not a validated torsion constant",
+    "Outboard support-to-frame joints omitted from overlap check and explicitly unresolved",
+    "Other equipment is unchanged; overlaps are reported even when inherited from the old frame",
+    "Passing the stiffness upper-bound screen is necessary only; a connected loaded frame FE model is still required"
+  ],
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-light-sections-v1\\50x3\\input.json": "73e73b2fa52d34e1a79f2cdde17e4348ea4889f097ca5c4ff9706422dec21ab1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_frame_replacement_screen.py": "aa4da5efb11f2598edd6a95303fbac519deb463173a1d14a02c01573b008881e",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n11_tube_inventory.py": "44b9e73d5ab651fb0ed6cba9e8c4531482b38e8d9fc447b544e07f8004d391be",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_body_package_screen.py": "847ab3b21c81ebf30293d013f3d683cb986a075d1405c1e1e7bd8860d58d5778"
+  }
+}

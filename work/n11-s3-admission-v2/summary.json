@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "actual_root_load_path": false,
+    "nonlinear_disturbance_pair": false,
+    "sampled_deformed_clearance": true,
+    "continuous_flexible_state_join": false
+  },
+  "admitted": false,
+  "failed_checks": [
+    "actual_root_load_path",
+    "nonlinear_disturbance_pair",
+    "continuous_flexible_state_join"
+  ],
+  "launch_started": false,
+  "old_supported_mission_reused_as_free": false,
+  "hardware_qualified": false,
+  "scope": "Fail-closed admission for the continuous flexible-body mission.\n\nNever replace a missing flexible-state join by exporting only its equilibrium\ngeometry into the old rigid N04 input, or relabel the supported witness.\n",
+  "runtime_join_probe": {
+    "input_rejected": true,
+    "reason": "Exact N04 input contract",
+    "omitted_coordinates_if_rigid_export": 72
+  },
+  "next_required_work": [
+    "Finish the physical core/frame interface: explicitly owned material, geometry, compliance and load demands",
+    "Recompute coupled static and nonlinear-disturbance results for that actual structure",
+    "Implement/validate flexible-state, force, inertia, energy and restart ownership in the mission runtime",
+    "Only then run a fresh continuous launch/retrieve/stop/hold prefix and suffix"
+  ],
+  "source_hashes": {
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-frame-six-v1\\50x3-left_front-six\\summary.json": "cf1ca0644093a8bff7e71a075db7bffaf4e63912b91a84f10288b8b49a64a4e1",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-six-release-v1\\summary.json": "eeb42fba7fd38341369f79f9943624091550d6562998a9b8218b4c5a1f815aa7",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-six-geometry-v1\\summary.json": "1cd427b67eeed685e77d9690b54325ae83ba18a639c8f91851f5319d7a78aa34",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11-connected-frame-six-v1\\50x3-left_front-six\\input.json": "2bad031b1c60d056470257e776c24d4823ab99289bfe66b6053e403b8c350894",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\work\\n11_s3_admission.py": "c26cc2e33031b1d689fcae4244dbf23ebb446a42d5dffb7d491808a0ce4fecc0",
+    "C:\\Users\\nikak\\source\\repos\\ODM\\scripts\\n04_model.py": "2c2acdc7ceb27d9ed5d415a17028c0ec71368a8ff31acda9c9b65d2fd4c86886"
+  }
+}
