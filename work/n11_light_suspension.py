@@ -14,16 +14,17 @@ from work.n11_body_package_screen import separation
 from simulation.src.odm_sim.stage09b1_routed_static_harness_3d import minimum_energy_nonnegative_wrench_solution,Stage09B1Error
 
 
-def build(halfspan=.50,shift=(0.,0.,-.10),verify=False,eye_y=.47,crossed=False,stagger=0.):
+def build(halfspan=.50,shift=(0.,0.,-.10),verify=False,eye_y=.47,crossed=False,stagger=0.,width=.025,wall=.002):
     if (not .36<=halfspan<=.65 or np.shape(shift)!=(3,) or not np.isfinite(shift).all()
         or np.max(np.abs(shift))>.30 or not np.isfinite(eye_y) or not -.25<=eye_y<=.47
-        or type(crossed) is not bool or not np.isfinite(stagger) or not -.15<=stagger<=.15):
+        or type(crossed) is not bool or not np.isfinite(stagger) or not -.15<=stagger<=.15
+        or not .02<=width<=.06 or not .001<=wall<width/2):
         raise ValueError('Bounded finite geometry and explicit boolean crossing required')
     old=json.loads(heavy.SOURCE.read_bytes())['input'];c=copy.deepcopy(old);shift=np.array(shift);body=np.array(old['person']['center_assembly_m'])+shift
     c['person']['center_assembly_m']=body.tolist()
     for p in c['package']['components']:
         if p['owner']=='person_harness':p['center_m']=(np.array(p['center_m'])+shift).tolist()
-    nodes={};members=[];branches=[];template=old['package']['components'][0];width=.025;wall=.002
+    nodes={};members=[];branches=[];template=old['package']['components'][0]
     for side,sign in (('left',-1),('right',1)):
         for face,z in (('front',.24130774505123978),('back',-.24130774505123978)):
             start=np.array([sign*.2913077450512398,.47,z]);end=np.array([sign*halfspan,.47,z]);name=f'{side}_{face}'

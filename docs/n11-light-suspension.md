@@ -48,15 +48,86 @@ The 18 selected geometry/inventory/suspension tests pass. They include an
 independent LP, a direct KKT balance, failed crossing controls and the retained
 finite-guide moment counterexample, not a full repository regression.
 
-## Next computer-side gates
+## Second checkpoint: tangent corrected, support flexibility is material
 
-1. Solve finite-guide tangent direction, swivel mass position and whole-package
-   COM together, then retension the same straps and recheck all geometry.
-2. Check the added support members and report actual loads into the old frame;
-   do not treat clamped-root beam reactions as a qualification of that frame.
-3. Only after those checks, run bounded free-disturbance comparisons with
-   explicit frozen-guide/equivalent-cable limitations.
-4. Join moving guide/contact, air ownership and finite clutch engagement into
-   the continuous mission. The cheap/light package decision is still open.
+The finite-tangent/COM solve removes the 57.2 Nm error without a carrier
+restraint. It moves only declared swivel-owned parts, retaining their mass.
+The first corrected 25 mm input hung at **64.769 deg**, but the original
+minimum-energy strap allocation had one slack branch. This failed input is
+retained at `work/n11-light-tangent-v1`, checkpoint `d45d55a1`.
+
+Rest lengths are design variables, so a separately declared 25 N minimum
+design preload was imposed in the static wrench allocation. This does not
+add a fictitious force or a strap controller: physical spring rest lengths
+are calculated once. Actual spring forces then reproduce the 25--443 N
+allocation and free-carrier/person equilibrium. Runtime input validation
+also exposed a NumPy-scalar/native-float mismatch; it was corrected before
+the successful runtime receipt, not treated as a physical failure.
+
+`work/n11-light-tangent-v3` adds the shifted-guide/body/strap/tube clearance
+checks. It has no nominal conflicts and passes the reduced static equations.
+It still **freezes swivel yaw and replaces the routed rope by an equivalent
+span**. This is not the moving guide/contact integration.
+
+The linear beam calculation changes the design assessment substantially:
+
+| Tube section | Added mass | Whole equipment | Nominal maximum displacement | 3x displacement | Nominal / 3x stress demand |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 25 x 25 x 2 mm | 1.75 kg | 68.49 kg | 102.74 mm | 308.22 mm | 328 / 984 MPa |
+| 40 x 40 x 3 mm | 4.07 kg | 70.82 kg | 16.41 mm | 49.22 mm | 85.2 / 255.7 MPa |
+| 50 x 50 x 3 mm | 5.15 kg | 71.89 kg | 7.96 mm | 23.87 mm | 52.3 / 156.9 MPa |
+| 50 x 50 x 4 mm | 6.69 kg | 73.43 kg | Not run | Not run | Fails fixed 25 N-preload wrench allocation |
+
+These are demands for assumed uniform elastic material and perfectly rigid
+joints, not allowables. Large-deflection thin-member results are a rejection
+screen, not a credible linear prediction of final shape. The four clamps in
+this **substructure calculation** represent old-frame interfaces: their full
+force and moment demands are explicitly reported. They are never allowed as
+world restraints in the free-body model. The old frame and attachments remain
+unqualified.
+
+The 40 mm candidate is merely the lightest of these four whose 3x member
+deflection is below the nominal body projection margin. That comparison has
+only **0.78 mm spare margin** and is not a deflected-clearance guarantee. Even
+the 50 mm candidate must not be promoted just because its margin is larger.
+
+A one-pass sensitivity test applies calculated eye displacement while holding
+the nominal body pose and strap rest lengths fixed. **All eight straps become
+slack in all three evaluated sections.** This is deliberately *not* a new
+equilibrium or a prediction that the person falls. The body/frame/straps would
+respond together. It demonstrates that separately solving a rigid harness and
+then checking beam stress is inadequate here: the deflection is larger than
+the designed elastic strap extension. The next calculation must couple them.
+Long rigid-frame mission testing would obscure this issue rather than fix it.
+
+Evidence: `work/n11-light-sections-v1`, `work/n11-light-arm-beam-v1`,
+`work/n11-arm-strap-sensitivity-v1`. The static 40 mm geometry is shown in
+`work/n11-light-figure-v1/tilted-suspension.png`, rotated into world gravity
+coordinates. Its actual inclination is about 65.2 deg. It is not a trajectory.
+
+`work/n11-light-regression-v2` records 31 selected tests, including independent
+LP/KKT controls, geometry covariance and deliberate failures, actual preload
+realization, beam linearity/resultant checks, zero-deflection recovery and the
+one-pass slack counterexample. It is not a full-suite or hardware receipt.
+
+## Next computer-side gates (same N11, not new programme milestones)
+
+1. **N11-S1: coupled static suspension.** Solve support deflection, strap
+   extension, body pose and guide tangent together. Retain the one-pass
+   counterexample as a regression. Compare braced load paths against the
+   heavier cantilevers, using the same mass ownership and clearance gates.
+2. **N11-S2: interfaces and local motion.** Specify actual root load paths and
+   provisional joint stiffness, sensitivity bounds and contact geometry.
+   Then run bounded free disturbances, tight comparisons and saved-state
+   replay. A rigid-frame result alone cannot admit the flexible assembly.
+3. **N11-S3: continuous free-body mission.** Join a passing suspension to the
+   actual launch/retrieve/stop/hold sequence, retaining the prior supported
+   result and free-body rejection as separate controls.
+4. Complete the existing N09/N10 physical joins: moving guide/contact and cable,
+   air ownership and finite clutch engagement. Do not renumber these as N12;
+   N12 remains measured-signal control and fault response in the master roadmap.
+
+Mass, 65-degree posture, harness fit, unquoted/custom joints and the equipment
+budget remain design problems. There is no selected cheap/light wearable.
 
 Nothing here yet requires a physical action from the user.

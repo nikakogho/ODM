@@ -5,6 +5,28 @@ Approved 29 September 2026. Stable scope and gates are in
 
 ## Current integration boundary
 
+### 1 October: lighter tilted suspension and the flexible-support gate
+
+The lighter comparison is recorded in [the new suspension note](n11-light-suspension.md).
+96 upper-eye and 288 same-face lower-eye variants failed the nonnegative
+wrench solve; 12/81 crossed/staggered candidates passed nominal screens.
+The lightest added only 1.75 kg, but reconstructing the actual guide tangent
+exposed a 57.2 Nm balance error (`497887b1`). The tangent/COM correction and a
+declared one-time preload redesign now restore reduced static balance without
+carrier/person supports; the zero-preload slack control is retained
+(`d45d55a1`). No moving-guide qualification is inferred.
+
+The thin supports are structurally unsuitable in the linear screen. Thicker
+40/50 mm sections reduce nominal displacement to 16.4/8.0 mm, but increase
+equipment to 70.8/71.9 kg. The new one-pass deflection sensitivity makes all
+eight straps slack at a fixed body pose, demonstrating that flexible support
+and harness equilibrium cannot be checked separately. This is not a dynamic
+fall prediction. No long mission has been started on that inconsistent
+rigid-frame assumption. N11 remains open; the next bounded computer-side
+work is N11-S1 coupled static suspension, then N11-S2 interfaces/local motion
+and N11-S3 continuous free-body mission. Master N09/N10 physical joins remain
+open. There is no human-only blocker and no selected cheap/light build.
+
 ### 1 October: current-package suspension prerequisite
 
 `2b6001e6` records a fresh eight-strap/overhead-pickup candidate preserving

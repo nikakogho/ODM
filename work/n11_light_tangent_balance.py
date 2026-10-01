@@ -12,7 +12,8 @@ from scripts import artifact_json
 from work import n11_light_route_screen as route,n11_light_suspension as design
 
 
-def solve(c,detail):
+def solve(c,detail,minimum_tension_N=25.):
+    if not np.isfinite(minimum_tension_N) or not 0.<=minimum_tension_N<=100.:raise ValueError('Bounded finite design pretension required')
     b0=np.array(c['cable']['direction']);basis=np.linalg.qr(np.column_stack((b0,np.eye(3))))[0][:,1:]
     def direction(z):
         b=b0+basis@z;return b/np.linalg.norm(b)
@@ -30,19 +31,41 @@ def solve(c,detail):
         eye=np.array(strap['chassis_assembly_m']);anchor=body+strap['person_local_m'];u=eye-anchor;length=np.linalg.norm(u);u/=length
         branches.append(dict(eye=eye,anchor=anchor,length_m=length));columns.append(tuple(np.r_[u,np.cross(anchor-com,u)]));weights.append(EA/length)
     tensions=None;error=None
-    try:tensions=design.minimum_energy_nonnegative_wrench_solution(tuple(columns),tuple(weights),tuple(np.r_[humanmass*9.81*b,np.zeros(3)]))
+    target=np.r_[humanmass*9.81*b,np.zeros(3)];matrix=np.array(columns).T
+    try:
+        allocation=design.minimum_energy_nonnegative_wrench_solution(tuple(columns),tuple(weights),tuple(target-matrix@np.full(8,minimum_tension_N)))
+        total=np.array(allocation['tensions_n'])+minimum_tension_N
+        tensions=dict(tensions_n=total,residual_6d_norm=float(np.linalg.norm(matrix@total-target)),
+            minimum_design_tension_N=minimum_tension_N,residual_allocation=allocation,
+            interpretation='Rest lengths set once to realize this bounded-preload wrench; no active strap controller')
     except design.Stage09B1Error as e:error=str(e)
     if tensions is not None:
         for strap,branch,T in zip(changed['straps'],branches,tensions['tensions_n']):
-            rest=branch['length_m']/(1+T/EA);strap.update(rest_m=rest,stiffness_N_m=EA/rest);branch['tension_N']=T
+            rest=float(branch['length_m']/(1+T/EA));strap.update(rest_m=rest,stiffness_N_m=EA/rest);branch['tension_N']=float(T)
     changed['provenance']['geometry']+='; finite-guide tangent and yaw-owned mass used for static posture; yaw then frozen, detailed contact NOT dynamically integrated'
     changed['package']['limitations'].append('Static tangent reduction freezes guide yaw/spin; omitted moving internal rope and contact must be joined explicitly')
     design.heavy.refresh(changed)
+    body_margins=[];changed_hits=[];names=set(detail['swivel']['components'])
+    for part in changed['package']['components']:
+        if part['owner']!='equipment' or part['group']=='pneumatic_gas':continue
+        margin=design.separation(body,np.eye(3),np.array(c['person']['dimensions_m'])/2,np.array(part['center_m']),np.array(part['rotation']),np.array(part['dimensions_m'])/2)
+        body_margins.append(dict(component=part['name'],margin_m=margin))
+        if part['name'] not in names:continue
+        for j,branch in enumerate(branches):
+            hit=design.geometry.segment_box(branch['anchor'],branch['eye'],part['center_m'],part['rotation'],np.array(part['dimensions_m'])/2,inflation=.005)
+            if hit and hit['interior']:changed_hits.append(dict(component=part['name'],strap=j))
+        for tube in changed['package']['components']:
+            if not tube['name'].startswith('mount_light_'):continue
+            if route.swivel.overlap(dict(center=part['center_m'],rotation=part['rotation'],half=np.array(part['dimensions_m'])/2),
+                dict(center=tube['center_m'],rotation=tube['rotation'],half=np.array(tube['dimensions_m'])/2)):
+                changed_hits.append(dict(component=part['name'],tube=tube['name']))
     checks=dict(nonlinear_converged=bool(fit.success),external_moment=check['external_moment_norm_Nm']<1e-6,
         forward_short_wrap=check['short_forward_wrap'],rope_and_housing_clear=not check['clearance_hits'] and not check['housing_hits'],
-        wrench_solution=tensions is not None,positive_straps=tensions is not None and min(tensions['tensions_n'])>1.,
+        changed_components_clear=not changed_hits,body_margin=min(row['margin_m'] for row in body_margins)>=.03,
+        wrench_solution=tensions is not None and tensions['residual_6d_norm']<1e-7,positive_straps=tensions is not None and min(tensions['tensions_n'])>1.,
         branch_load_screen=tensions is not None and max(tensions['tensions_n'])<1000.)
     result=dict(scope=__doc__,checks=checks,passed=all(checks.values()),route=check,branches=branches,solution=tensions,wrench_error=error,
+        body_margins=body_margins,changed_component_hits=changed_hits,
         direction_change_deg=math.degrees(math.acos(float(np.clip(b@b0,-1,1)))),tilt_from_upright_deg=math.degrees(math.acos(float(b[1]))),
         fixed_coordinates=[7,8,9],swivel_frozen=True,actual_guide_contact_qualified=False,full_mission_qualified=False,hardware_qualified=False)
     if result['passed']:
