@@ -1,5 +1,8 @@
 # N-programme execution ledger
 
+New conversation: start with [the 23 October continuation handoff](continuation-handoff.md)
+for exact inputs, source files, reproduction commands, next steps and limits.
+
 Approved 29 September 2026. Stable scope and gates are in
 [the roadmap](big-picture-roadmap-2026-09-24.md). No external action is authorized.
 
