@@ -65,6 +65,21 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['revision'], server.snapshot()[1])
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
 
+    def test_evidence_inputs(self):
+        c = self.data['clearance']
+        self.assertEqual([round(m['equipment_kg'], 3) for m in c['by_mass']],
+                         [m['kg'] for m in self.data['masses']])
+        self.assertEqual(c['stats']['unique_scenes'], 72)
+        for m in c['by_mass']:
+            self.assertEqual(sorted(i for s in m['scenes'] for i in s['pose_indices']), list(range(54)))
+            self.assertEqual({(s['height_m'], s['rise_m']) for s in m['scenes']},
+                             {(h, r) for h in (1.25, 1.5, 1.75) for r in (0, .025, .05)})
+        self.assertEqual(self.data['lateral']['fixed']['feasible'], 0)
+        self.assertEqual(self.data['lateral']['relaxed']['feasible'], 1728)
+        self.assertEqual(self.data['body-envelope']['sample_n'], self.data['fit']['sample_n'])
+        self.assertIsNone(self.data['mass-evidence']['measuredTotalKg'])
+        self.assertEqual(self.data['mass-bridge']['rows'], 107)
+
     def test_links_and_totals(self):
         for url in [*server.STATIC, *('/docs/' + f for f in server.SOURCES)]:
             self.assertEqual(self.request(url)[0], 200, url)

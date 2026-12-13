@@ -1,0 +1,16 @@
+{
+  "question": "Can relative motion remove the common-pose obstruction without changing either support length or any strap length?",
+  "scope": "Ideal unoccupied statics only. This is a new hypothetical contact law. No equipment design, fit, stability or rating follows.",
+  "basis": "07e94c65",
+  "grid": "Same equipment-specific centred layouts, 54 poses per layout, 0 and +/-10 and +/-25 mm surrogate COM perturbation as in contact-lateral-v1. Use each centred pose as its own fixed-length reference.",
+  "assumptions": [
+    "All four wall points stay in normal-only contact. Equipment may roll in the wall plane, translating in X and Y on the original taut line constraints. Use the branch near the centred pose.",
+    "The back point on the surrogate can slide on an infinite frictionless plane fixed to the carrier at the old back Z. Forces are equal, opposite and collinear at the displaced point. No other joint reactions.",
+    "Allow relative lateral and vertical translation and pitch about the local lateral axis through the back point. Both seat and upper strap pairs keep their centred lengths. No claims about completeness of this motion family."
+  ],
+  "checks": [
+    "Seek stationary gravitational potential on the constrained branch starting at the centred pose. Independently reconstruct both free bodies with 11 force channels and 12 balance equations. Keep the old nonnegative force, minimum 10 percent row share and 1e-7 residual tests.",
+    "Compare all six lengths to centred within 1e-9 m. Verify centred loads, mirror symmetry and the eliminated constraints, count numerical failures separately. Preserve the largest displacement of the back point along the carrier plane and largest equipment roll. A solution is an existence witness only."
+  ],
+  "stop": "One frozen grid without parameter search. A failed solve does not prove nonexistence. Retain the fixed-geometry and common-rotation failures separately."
+}

@@ -2,7 +2,7 @@
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
   "focus": "Sideways balance",
-  "brief": "Every centred case passed. All 1,728 sideways mass shifts failed at fixed geometry. We are checking whether rotation changes that result.",
+  "brief": "The fixed model fails all 1,728 off-centre cases, even with common rotation. We are testing whether the two virtual bodies can move relative to each other.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,12 +23,22 @@
   ],
   "tasks": [
     {
+      "id": 22,
+      "title": "Test relative motion at fixed lengths",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The common-pose assumption rules out off-centre balance.",
+      "next": "Test an ideal sliding back contact with both line lengths and all four strap lengths fixed.",
+      "source": "contact-rotation.md",
+      "ask": ""
+    },
+    {
       "id": 21,
       "title": "Inspect virtual clearances in 3D",
       "owner": 0,
-      "state": "Active",
-      "finding": "A point-only view hides the closest approach.",
-      "next": "Connect every centred scene to a rotatable view and show the limits of the model.",
+      "state": "Done",
+      "finding": "The Evidence viewer covers all 72 centred scenes. It compares wall points with hypothetical side paths and shows thickness sensitivity.",
+      "next": "Keep these centred scenes separate from any displaced model.",
       "source": "contact-clearance.md",
       "ask": ""
     },
@@ -36,10 +46,10 @@
       "id": 20,
       "title": "Check rotation with fixed lengths",
       "owner": 2,
-      "state": "Active",
-      "finding": "Pure translation alone cannot preserve both original lengths.",
-      "next": "Check the four wall contacts and separate body forces under a shared rotation.",
-      "source": "contact-lateral.md",
+      "state": "Done",
+      "finding": "Common rotation and free height cannot restore balance with the original equal lengths, even when a tilted pose preserves both lengths.",
+      "next": "Test relative motion between the surrogate and carrier as a separate assumption.",
+      "source": "contact-rotation.md",
       "ask": ""
     },
     {
@@ -234,6 +244,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 20,
+      "text": "Common rotation cannot recover off-centre balance in the fixed-length model."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 21,
+      "text": "Added a rotatable view of all 72 centred scenes and their closest approaches."
+    },
     {
       "date": "2026-12-13",
       "id": 17,

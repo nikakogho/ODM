@@ -48,7 +48,7 @@ function overview(){
     <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
       <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="cta" href="#evidence">Compare masses ${icon('arrow')}</a></div>
+      <a class="cta" href="#evidence">Explore the model ${icon('arrow')}</a></div>
       <div class="foot">${icon('info')} Research only · Human use unverified</div>
     </section>
     <section class="card summary">${spend()}
@@ -66,7 +66,7 @@ function work(){
     <select aria-label="Filter by owner" id="owner"><option value="All">All owners</option>${ownerOptions(owner)}</select></div>
     ${rows(tasks.filter(t=>filter==='All'||filter===t.state))}</section>`;
 }
-let trialKg=40;
+let trialKg=5, chooseScene;
 function massView(){
   const r=data.masses.find(x=>x.kg===trialKg);
   const explanation=r.negative?
@@ -86,9 +86,23 @@ function evidence(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
-  return `<div class="columns"><section class="card inset" id="mass-view">${massView()}</section>
-    <aside class="card inset"><div class="eyebrow">Design decision</div><h2 class="big">Match the layout to the equipment</h2>
-    <p>At each equipment mass, moving the two virtual contact rows together recovered all 54 static cases. The layout stayed fixed across wearer masses.</p>
+  const {fixed,relaxed}=data.lateral, widths=data['body-envelope'];
+  const count=n=>n.toLocaleString('en-GB');
+  return `<div class="columns">
+    <section class="card inset wide" id="clearance"></section>
+    <section class="card inset"><div class="line"><h2>What happens off centre?</h2>${source('contact-lateral.md','Study')}</div>
+    <p>Shifting just the surrogate’s centre of mass by 10 or 25 mm to either side breaks the balance of the fixed model.</p>
+    <div class="review">${state('Failed')}<div><b>${fixed.feasible} / ${count(fixed.cases)} balanced with fixed geometry</b>
+    <p>Letting the two bodies rotate together still cannot recover balance with equal, fixed line lengths.</p></div></div>
+    <div class="review">${state('Relaxed')}<div><b>${count(relaxed.feasible)} / ${count(relaxed.cases)} balanced with changed lengths</b>
+    <p>This model also allowed sideways translation. One segment lengthened in every case. This is a mathematical comparison only.</p></div></div>
+    ${source('contact-rotation.md','Why rotation alone fails')}</section>
+    <aside class="card inset"><div class="eyebrow">Body dimensions</div><h2 class="big">The box is too small</h2>
+    <p>${count(widths.ballast_box.either_exceeded_n)} of ${count(widths.sample_n)} profiles exceed the virtual ballast box in torso width or depth. The viewer leaves the body out because the data do not place it in the same 3D pose.</p>
+    ${source('body-envelope.md','Body comparison')}</aside>
+    <section class="card inset" id="mass-view">${massView()}</section>
+    <aside class="card inset"><div class="eyebrow">Centred cases only</div><h2 class="big">Different layouts by mass</h2>
+    <p>At each equipment mass, moving the two virtual contact rows together recovered all 54 centred static cases. The layout stayed fixed across surrogate masses.</p>
     <p class="fine">One shared layout across all eight equipment masses passed ${data.shared.passed} of ${data.shared.cases} cases when optimised for the worst share. Physical clearance and stability are untested.</p>
     <button class="link" data-controls>Try the sizing controls ${icon('arrow')}</button></aside>
     <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
@@ -112,11 +126,17 @@ function evidence(){
 }
 function budget(){
   const options=data['cost-options'];
+  const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   return `<div class="columns"><section class="card inset"><div class="line"><h2>Additional purchases compared</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} The powered comparisons each include the same optional $155 measurement example. These subtotals omit fabrication, testing and delivery.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>${o.currency==='GBP'?o.subtotal.toLocaleString('en-GB',{style:'currency',currency:'GBP'}):money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
    </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
+   <section class="card inset"><div class="line"><h2>What makes up ${bridge.totalKg.toFixed(3)} kg?</h2>${source('mass-bridge.md','Mass audit')}</div>
+   <p>The ${bridge.rows} archived entries exceed the 40 kg trial by ${bridge.gapTo40Kg.toFixed(3)} kg. The estimates include substitutes and unknowns. A lighter package needs its own inventory.</p>
+   ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>
+   <aside class="card inset"><div class="eyebrow">Optional parts</div><h2 class="big">${weights.referenceCount} of ${weights.unitCount} have listed weights</h2>
+   <p>Only the ${weights.modelMotorPairKg} kg motor pair matches a separate model entry. No owned part has a measured mass on file.</p>${source('mass-evidence.md','Supplier weights')}</aside>
    <section class="card inset wide"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Purchase review')}</div><p>${esc(c.paidBasis)}</p>
    ${c.inventory.map(x=>`<div class="item"><div class="line">${link(x.source,x.qty+' × '+x.name)}<b>${money(x.paid)}</b></div><p>${esc(x.note)}</p></div>`).join('')}</section>
    <section class="card inset wide"><h2>Future costs</h2><p>Open a line for the missing information. Unknown amounts stay out of estimates.</p>
@@ -135,7 +155,13 @@ function render(){
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Evidence:evidence,Budget:budget,Team:team}[page])();
-  if(page==='Evidence')mountAdjustment($('#adjustment'),data.adjustment);
+  if(page==='Evidence'){
+    mountAdjustment($('#adjustment'),data.adjustment);
+    chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{
+      trialKg=kg;
+      $('#mass-view').innerHTML=massView();
+    });
+  }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
 }
 function drawer(title,html){
@@ -191,6 +217,7 @@ document.addEventListener('click',e=>{
   if('controls'in d)$('#adjustment').scrollIntoView();
   if(d.kg){
     trialKg=Number(d.kg);
+    chooseScene(trialKg);
     $('#mass-view').innerHTML=massView();
     $('#mass-view [aria-pressed="true"]').focus({preventScroll:true});
   }

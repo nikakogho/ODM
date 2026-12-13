@@ -1,0 +1,45 @@
+.viz-head{margin-bottom:18px}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(335px,1fr);gap:26px}
+.projection{background:radial-gradient(ellipse at center,#1d3b51,#102338);position:relative;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;color:#f5f9ff;padding:13px 15px 16px;overflow:hidden}
+.projection svg{display:block;flex:1;min-height:0;width:100%;height:100%;max-height:365px;touch-action:none;cursor:grab}
+.projection svg:active{cursor:grabbing}
+.viz-tools,.viz-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px}
+.viz-tools button{padding:5px 12px;border-radius:6px;color:#d5e6f5}
+.viz-tools button[aria-pressed=true],.viz-tools button:hover{color:white;background:#385367}
+.viz-tools:after{content:"Drag to rotate";color:#b8cee0;margin-left:auto;font-size:12px}
+.viz-legend{justify-content:center;gap:22px}
+.viz-legend span{display:flex;align-items:center;gap:7px}
+.viz-legend span:before{content:"";width:15px;border-top:3px solid #ff9460}
+.viz-legend span:nth-child(2):before{border-top:2px dashed #82ebd5}
+.viz-legend span:last-child:before{border:2px solid #e0f0ff;border-radius:50%;width:6px;height:6px}
+.viz-panel{align-self:center}
+.viz-inputs label{flex:1;display:grid;gap:6px;color:#516076;font-size:13px;font-weight:550;margin:0}
+.viz-inputs select{width:100%;margin:0;padding:8px}
+.viz-values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 10px}
+.viz-values button{display:block;padding:10px 13px;color:#58697a;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.viz-values button[aria-pressed=true]{background:#eff6fa;border-color:#367599;color:#174f74;box-shadow:inset 0 0 0 1px #367599}
+.viz-values strong{display:block;font-size:clamp(18px,2vw,25px);letter-spacing:-.8px;line-height:1.35;font-variant-numeric:tabular-nums}
+#viz-status{background:#edf3f8;color:#204d6d;padding:9px 12px;border-radius:7px;margin-bottom:18px;font-size:13px}
+#pose-matrix{display:grid;grid-template-columns:1fr repeat(3,1.18fr);gap:6px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;margin-top:7px;align-items:center}
+#pose-matrix span{color:var(--muted);font-size:12px}
+#pose-matrix button{justify-content:center;background:#eff3f6;padding:6px 0;border-radius:5px;color:#274961;font-weight:600}
+#pose-matrix button.short,#viz-status.short{background:#fff0e7;color:#913508}
+#pose-matrix button[aria-pressed=true],#pose-matrix button:hover{box-shadow:inset 0 0 0 2px currentColor}
+.viz-note{margin-top:16px;font-size:13px;color:var(--muted)}
+.viz-note span{color:#30465b}
+@media(max-width:900px){
+ .viz-grid{grid-template-columns:1fr;gap:16px}
+ .projection svg{height:320px;flex:none}
+}
+@media(max-width:600px){
+ .projection{padding:10px 6px 12px}
+ .projection svg{height:auto;aspect-ratio:520/316}
+ .viz-legend,.viz-tools{gap:9px;font-size:11px;justify-content:center}
+ .viz-legend span{gap:4px}
+ .viz-tools button{padding:6px 9px;font-size:12px}
+ .viz-tools:after{display:none}
+ .viz-head{flex-wrap:wrap;gap:5px}
+ .viz-values button{padding:9px}
+ .viz-inputs label{font-size:12px}
+ .viz-panel .line.fine{font-size:12px;flex-wrap:wrap}
+}

@@ -17,10 +17,11 @@ ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'mass-evidence', 'mass-bridge')
-SOURCES = ['contact-lateral.md', 'mass-bridge.md', 'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
+SOURCES = ['contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md', 'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+          '/clearance.js': 'clearance.js', '/clearance.css': 'clearance.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
           '/adjustment-sheet.svg': 'adjustment-sheet.svg', '/adjustment.js': 'adjustment.js'}
 MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
