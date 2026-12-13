@@ -1,0 +1,19 @@
+{
+  "question": "Do the contact results from five median forms hold up across individual sets of survey measurements in the same synthetic drawing?",
+  "sample": "ANSUR II pinned survey via scripts.fit_forms, mass 60 to 120 kg inclusive. Confirm all 5428 and the archived grid totals. Keep individual data in memory only.",
+  "variants": [
+    "independent",
+    "linked"
+  ],
+  "ratio": 0.776504298,
+  "inputs": {
+    "desk/fit-model.js": "9ad7354c8d7bfd478c1ee5ad8b2aadb1258ba3f8bd463213f340093744aca6ca",
+    "desk/fit-intersections.js": "d67b21e7da45c50bb992dc8bdaa8329cd0198b56f9a8e0f3d5bc1bd1069ef324",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "work/fit-forms-v1/protocol.json": "b812e54871640d834d54bb490eb3397c46bee73bc81e8cb798504a0b91616abf",
+    "work/waist-shape-v1/summary.json": "6b6ead2db56605c7baf8719720c596f401604d8c2e6aa93f8f003f6bf5f40c5f"
+  },
+  "check": "Reject nonpositive measurements and unordered torso heights (55 < 0.64 C < C < (C+S)/2 < S-24). Preserve invalid counts and model errors separately. Compare only paired valid cases without retuning.",
+  "metric": "Count any torso triangle contact including touching, by mode, group and part. Cross-tabulate both, neither and each mode alone. A single contact suffices to disprove extending a no-contact observation to all eligible drawings.",
+  "limits": "Descriptive comparison for this model, fixed visual offsets and the same survey. Does not establish physical fit, garment sizing or population coverage."
+}
