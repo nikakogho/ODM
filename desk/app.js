@@ -86,12 +86,14 @@ function evidence(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
-  const {fixed,relaxed}=data.lateral, widths=data['body-envelope'];
+  const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
     <section class="card inset wide" id="clearance"></section>
     <section class="card inset"><div class="line"><h2>What happens off centre?</h2>${source('contact-lateral.md','Study')}</div>
-    <p>Shifting just the surrogate’s centre of mass by 10 or 25 mm to either side breaks the balance of the fixed model.</p>
+    <p>Moving the surrogate’s centre of mass 10 or 25 mm sideways gave different results depending on which parts could move.</p>
+    <div class="review">${state('Model')}<div><b>${count(relative.feasible)} / ${count(relative.cases)} balanced with sliding contact</b>
+    <p>Both support lines and four straps kept their lengths. The largest slide was ${relative.max_slide_mm.toFixed(2)} mm on an ideal frictionless plane. ${source('contact-relative.md','Sliding model')}</p></div></div>
     <div class="review">${state('Failed')}<div><b>${fixed.feasible} / ${count(fixed.cases)} balanced with fixed geometry</b>
     <p>Letting the two bodies rotate together still cannot recover balance with equal, fixed line lengths.</p></div></div>
     <div class="review">${state('Relaxed')}<div><b>${count(relaxed.feasible)} / ${count(relaxed.cases)} balanced with changed lengths</b>

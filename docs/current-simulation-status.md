@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Contact assumption** · [Common rotation](contact-rotation.md) cannot recover fixed-length balance for any of the sideways offsets. [An ideal sliding contact](contact-relative.md) admits static solutions for all 1,728. These are different models. They leave the physical contact law unresolved.
+
 **Latest static comparison** · [None of 1,728 off-centre examples](contact-lateral.md) balanced at fixed geometry. The [equipment-specific layouts](contact-centre.md) recover all 54 centred checks per mass where [the original failed some lighter cases](contact-mass.md). [Virtual side paths](contact-clearance.md) expose a close approach missed by point checks. [Body clearance](body-envelope.md), packaging, passive stability and dynamics remain open.
 
 **Latest numerical result** · [The 120 kg fault case agrees at finer timesteps](contact-convergence.md). This resolves the timestep question for that simulation alone. The coarse failure remains recorded.

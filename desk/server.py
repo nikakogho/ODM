@@ -17,7 +17,8 @@ ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'mass-evidence', 'mass-bridge')
-SOURCES = ['contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md', 'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
+SOURCES = ['contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
+           'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
@@ -123,6 +124,8 @@ class Desk(BaseHTTPRequestHandler):
                 clearance = json.loads((ROOT / 'work/contact-clearance-v1/summary.json').read_bytes())
                 lateral = json.loads((ROOT / 'work/contact-lateral-v1/summary.json').read_bytes())
                 tables['lateral'] = {k: lateral[k]['off_centre'] for k in ('fixed', 'relaxed')}
+                relative = json.loads((ROOT / 'work/contact-relative-v1/summary.json').read_bytes())
+                tables['lateral']['relative'] = relative['off_centre']
                 tables['clearance'] = {k: clearance[k] for k in
                                        ('by_mass', 'historical_gap_mm', 'hypothetical_combined_radii_mm', 'stats')}
                 revised = {t['equipment_kg']: t for t in centre['by_mass']}

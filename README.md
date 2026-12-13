@@ -8,6 +8,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
+| What changed the balance result? | [Relative motion on an ideal sliding plane](docs/contact-relative.md) allowed all 1,728 off-centre cases to balance at unchanged lengths. Real contact behaviour remains unknown. |
 | Does the virtual layout tolerate a sideways mass shift? | [0 of 1,728 off-centre cases](docs/contact-lateral.md) balanced at fixed geometry. [Rotating both bodies together](docs/contact-rotation.md) cannot resolve this with the original lengths. |
 | Can we trust the space around the wall points? | [72 virtual scenes](docs/contact-clearance.md) reveal a 9.8 mm approach to a hypothetical side path. [5,427 of 5,428 survey records](docs/body-envelope.md) exceed the ballast box in width or depth. Physical clearance remains open. |
 | Is the 40 kg example a real package? | [107 archived entries](docs/mass-bridge.md) total 66.743 kg. [The motor estimate](docs/mass-evidence.md) accounts for 2.8 kg. No owned item has a measured mass on file. |

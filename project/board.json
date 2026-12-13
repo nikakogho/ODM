@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Sideways balance",
-  "brief": "The fixed model fails all 1,728 off-centre cases, even with common rotation. We are testing whether the two virtual bodies can move relative to each other.",
+  "focus": "Sliding contact",
+  "brief": "The model balances off centre when the two bodies can slide relative to each other. We are checking the contact surface and nearby paths.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 24,
+      "title": "Check the finite back surface",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The first sliding model puts the plane on the carrier. The archived sketch puts the surface on the surrogate.",
+      "next": "Reverse the surface assumption and check finite face bounds, lengths and forces.",
+      "source": "contact-relative.md",
+      "ask": ""
+    },
+    {
+      "id": 23,
+      "title": "Recheck side paths after displacement",
+      "owner": 2,
+      "state": "Active",
+      "finding": "An off-centre solution changes the support and side path coordinates.",
+      "next": "Replay the original clearance checks using the displaced coordinates, with matched centred controls.",
+      "source": "contact-relative.md",
+      "ask": ""
+    },
+    {
       "id": 22,
       "title": "Test relative motion at fixed lengths",
       "owner": 2,
-      "state": "Active",
-      "finding": "The common-pose assumption rules out off-centre balance.",
-      "next": "Test an ideal sliding back contact with both line lengths and all four strap lengths fixed.",
-      "source": "contact-rotation.md",
+      "state": "Done",
+      "finding": "All 1,728 off-centre cases balanced with all six lengths unchanged on an ideal sliding plane. Largest simulated slide was 3.63 mm. A separate force calculation agreed.",
+      "next": "Reverse which body supplies the contact surface and check the finite surrogate rear face.",
+      "source": "contact-relative.md",
       "ask": ""
     },
     {
@@ -244,6 +264,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 22,
+      "text": "A frictionless sliding plane recovered 1,728 static cases while preserving all six lengths."
+    },
     {
       "date": "2026-12-13",
       "id": 20,

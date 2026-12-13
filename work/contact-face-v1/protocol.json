@@ -1,0 +1,20 @@
+{
+  "question": "Does the relative-motion witness survive reversing which body supplies the back surface?",
+  "scope": "Virtual geometry only. A frictionless carrier point against the finite rear face of the nominal surrogate box. The point is an abstraction. No actual roller dimensions or material properties.",
+  "reference": "docs/contact-fixture-test-plan-2026-10-23.md",
+  "grid": "Repeat the 432 centred and 1,728 displaced contact-relative cases. Retain original six lengths, strap laws, four wall contacts, movement family, numerical checks and equilibrium criteria.",
+  "face_x_m": [
+    -0.15,
+    0.15
+  ],
+  "face_y_m": [
+    -0.45,
+    0.55
+  ],
+  "law": "The back point is fixed to the carrier. Its two surface coordinates may vary on the surrogate. Forces act at that common point along the rotated surrogate normal. The surrogate slides in its own tangential plane. No other reactions.",
+  "checks": [
+    "Independently solve the two length constraints and two free-body compatibility equations from the 3D force matrix. No reliance on a stationary potential gradient for the reversed case. Check the solution against all 12 equations, all six lengths, finite face bounds and mirror symmetry.",
+    "Quantify the mismatch if the original sliding-point solution is applied to a flat rear face in contact with a flat carrier plane. Keep this diagnostic separate from the point contact."
+  ],
+  "stop": "One matched comparison. Keep geometric failures, numerical failures and force failures separate. No material, motion or physical suitability claims."
+}

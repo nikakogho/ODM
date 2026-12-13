@@ -4,6 +4,8 @@
 
 ## Where the mass came from
 
+The [virtual fixture](contact-fixture-test-plan-2026-10-23.md) borrowed this total as a load comparison. It has its own equipment, instrumentation and ballast. The 107 entries below describe the older package only. They cannot establish the mass of the fixture or a future wearable.
+
 The [prior inventory](../work/n10-air-package-screen-v2/candidate.json) had 105 entries totalling 58.759776 kg. Two additions contributed 7.983226 kg. The [updated inventory](../work/n10-disconnect-package-v2/candidate.json) has 107 unique names. All 31 group totals agree with the [archived summary](../work/n10-whole-package-decision-v1/summary.json). The [subsequent relocation](../work/n10-battery-layout-v1/candidate.json) preserved each entry's mass, group and evidence label.
 
 | Evidence recorded in the model | Entries | kg |
