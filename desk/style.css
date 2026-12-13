@@ -9,6 +9,26 @@
 .mass-note{padding:13px 15px;border-radius:8px;background:#e7f1f8;color:#24537a;font-size:14px}
 .mass-note.warn{background:#fff0e7;color:#8c3512}
 #adjustment{scroll-margin:16px}
+.shortcut-card p:last-child{margin-bottom:0}
+.shortcut-row{display:grid;grid-template-columns:100px 1fr 55px;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.shortcut-row progress{margin:0;height:10px}
+.shortcut-row progress::-webkit-progress-value{background:#80a9c1}
+.shortcut-row:nth-child(2) progress::-webkit-progress-value{background:#ec7137}
+.shortcut-row b{text-align:right}
+.shortcut-chart{display:grid;gap:9px;margin:18px 0}
+.trial-invite.card{background:linear-gradient(130deg,#13283a,#1d4057);color:white;display:flex;align-items:flex-start;flex-direction:column;justify-content:center}
+.trial-invite .eyebrow{color:#ff9d70;margin-bottom:14px}
+.trial-invite h2{font-size:26px;letter-spacing:-.75px}
+.trial-invite p{color:#d6e4ef}
+.trial-invite .link{color:#ddf0fd;margin-top:20px}
+#quick:not(:empty){display:flex;align-items:center;font-size:14px;gap:10px;margin:14px 0 4px;color:#455d72}
+#quick button{background:#edf3f8;border:1px solid #ccdde9;color:#174361;font-weight:650;border-radius:7px;padding:6px 14px}
+#quick button[aria-pressed=true]{color:white;background:#164b6b}
+@media(max-width:390px){
+ #quick:not(:empty){gap:6px}
+ #quick button{padding:6px 9px}
+ .top nav a{font-size:12px}
+}
 .sheet-links,.readout{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .try-grid{display:grid;grid-template-columns:minmax(265px,420px) 1fr;gap:clamp(24px,6vw,86px);align-items:center;padding:6px 3%}
 .map{text-align:center}

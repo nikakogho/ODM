@@ -4,10 +4,12 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**[Explore 72 paired scenes in 3D locally](http://127.0.0.1:8765/#evidence)** · [Try the sizing controls](http://127.0.0.1:8765/#controls) · [Printable tabletop prototype](desk/adjustment-sheet.svg) · [Control comparison](docs/adjustment.md)
+**[Try the local adjustment study](http://127.0.0.1:8765/trial.html)** · [Fit dashboard](http://127.0.0.1:8765/#fit) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Paper controls](desk/adjustment-sheet.svg)
 
 | Question | Latest evidence |
 | --- | --- |
+| Can shortcuts replace independent controls? | Keep both controls. [Three shortcuts](docs/adjustment-shortcuts.md) matched 27.7% of survey targets when ranking was tested on held-out records. [The local trial](docs/adjustment-trial.md) compares repeat selections. Human results remain open. |
+| What clears the virtual box? | [21,600 virtual segments](docs/box-clearance.md) cleared the nominal ballast enclosure. Real attachment surfaces, component thickness and body geometry are missing. |
 | What changed the balance result? | [Relative motion on an ideal sliding plane](docs/contact-relative.md) allowed all 1,728 off-centre cases to balance at unchanged lengths. [Reversing the contact](docs/contact-face.md) also worked on a virtual ballast box. |
 | Does the virtual layout tolerate a sideways mass shift? | [0 of 1,728 off-centre cases](docs/contact-lateral.md) balanced at fixed geometry. [Rotating both bodies together](docs/contact-rotation.md) cannot resolve this with the original lengths. |
 | Can we trust the space around the wall points? | The closest hypothetical side path gap fell from [9.8 mm centred](docs/contact-clearance.md) to [5.6 mm off centre](docs/relative-clearance.md). [5,427 of 5,428 survey records](docs/body-envelope.md) exceed the ballast box in width or depth. Physical clearance remains open. |
@@ -26,7 +28,7 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 ## Where work lives
 
 - **Overview** shows the current question, open work, latest changes and decisions needing you. **Work** lets you filter by owner or status and open a task to update it. History records changes. **Team** links responsibilities to assignments.
-- **Evidence** compares sizing options and explains what earlier models established. **Budget** separates the documented order from unknown future costs.
+- **Fit** compares sizing options and opens a local trial with no answer submission. **Evidence** shows the 3D clearance comparisons and explains what earlier models established. **Budget** separates the documented order from unknown future costs.
 - The lead maintains [board.json](project/board.json) and the [budget ledger](project/budget.json). The [fit study](docs/fit-study.md) regenerates [fit.json](project/fit.json). Only task edits write through the UI. The desk runs locally and reads the files when opened or refocused. It does not schedule agents.
 - [Who owns what](docs/operating-model.md) · [Engineering review](docs/evidence-review.md) · [Purchases](docs/cost-review.md) · [Historical work](docs/README.md)
 

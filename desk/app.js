@@ -14,11 +14,11 @@ const paths = {
   plus:'M5 12h14M12 5v14',close:'M5 5l14 14M19 5 5 19',
   check:'M5 12l4 4L19 6',info:'M12 11v6M12 7v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
   calendar:'M3 6h18v15H3zM7 3v6M17 3v6M3 11h18',
-  fit:'M2 7h20v10H2zM6 7v5M10 7v3M14 7v5M18 7v3',
+  Fit:'M2 7h20v10H2zM6 7v5M10 7v3M14 7v5M18 7v3',
   file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5'
 };
 const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
-const pages = ['Overview','Work','Evidence','Budget','Team'];
+const pages = ['Overview','Work','Fit','Evidence','Budget','Team'];
 const short = ['PL','FD','EV','CS'];
 const avatar = i=>`<span class="avatar a${i}">${short[i]}</span>`;
 const link = (url, label) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ${icon('out')}</a>`;
@@ -48,7 +48,7 @@ function overview(){
     <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
       <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="cta" href="#evidence">Explore the model ${icon('arrow')}</a></div>
+      <a class="cta" href="#fit">Explore adjustment ${icon('arrow')}</a></div>
       <div class="foot">${icon('info')} Research only · Human use unverified</div>
     </section>
     <section class="card summary">${spend()}
@@ -82,10 +82,46 @@ function massView(){
     <div class="mass-note ${r.minimum<.1?'warn':''}" role="status"><b>Original layout.</b> ${explanation}</div>
     <p class="fine">Each contact row must carry at least 10% of the total wall reaction in this static model.</p>`;
 }
-function evidence(){
+function fitIntro(){
+  const primary=data['adjustment-shortcuts'].primary;
+  const three=primary.rows.find(row=>row.k===3);
+  const count=n=>n.toLocaleString('en-GB');
+  return `<section class="card inset shortcut-card">
+    <div class="line"><h2>Three shortcuts, all 81 pairs</h2>${source('adjustment-shortcuts.md','Study')}</div>
+    <p>The same three pairs came out on top in all five survey splits. Keep both separate controls for everything else.</p>
+    <div class="shortcut-chart">${primary.rows.filter(r=>[1,3,8,17].includes(r.k)).map(r=>`<div class="shortcut-row">
+      <span>${r.k} shortcut${r.k>1?'s':''}</span>
+      <progress value="${r.hits}" max="${primary.n}" aria-label="Direct matches with ${r.k} shortcuts"></progress>
+      <b>${(100*r.hits/primary.n).toFixed(1)}%</b></div>`).join('')}</div>
+    <p class="fine">${count(three.hits)} of ${count(primary.n)} targets matched a shortcut. We held out records for ranking, using the full sample to set label ranges. Actual usability is unknown.</p>
+  </section><aside class="card inset trial-invite">
+    <div class="eyebrow">Local trial · 24 attempts</div><h2>Can you repeat a setting?</h2>
+    <p>Match six labels twice on two layouts. Compare results at the end. No measurements or saved answers.</p>
+    <div><a href="/trial.html" class="cta">Try the controls ${icon('arrow')}</a></div>
+    ${source('adjustment-trial.md','How scoring works')}</aside>`;
+}
+function fit(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
+  return `<div class="columns">
+    ${fitIntro()}
+    <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
+    <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
+    <div class="filters">${['waistbacklength','waistcircumference'].map((k,i)=>`<button aria-pressed="${k===split}" data-split="${k}">Group by ${i?'waist':'back length'}</button>`).join('')}</div>
+    <div class="legend"><span>One group</span><span>Two groups</span><span>Span in mm</span></div>
+    ${Object.keys(fields).map(k=>`<div class="compare"><b>${fields[k]}</b><div>${[f.one_size.span_mm[k],group.largest_span_mm[k]].map(n=>`<div class="bar"><progress aria-label="${fields[k]} in mm" max="700" value="${n}"></progress>${n}</div>`).join('')}</div></div>`).join('')}
+    <p class="fine">${group.overlap_n.toLocaleString('en-US')} records fall in both groups. These spans describe bodies. Equipment adjustment travel is still unknown.</p>
+    </section>
+    <aside class="card inset"><div class="eyebrow">Same weight · Different shapes</div><h2 class="big">${same.n} people at ${same.kg} kg</h2>
+    <p>Waist circumference varies by ${same.span_mm.waistcircumference/10} cm and back length by ${same.span_mm.waistbacklength/10} cm in this small group.</p>
+    <h3>Outside the listed height range</h3>
+    ${[['Petzl AVAO · all sizes',avao.any_size],['Singing Rock · UNI',tarzan.sizes.UNI],['Singing Rock · both sizes',tarzan.any_size]].map(([name,row])=>`<div class="line fine"><span>${name}</span><b>${row.excluded_n}</b></div>`).join('')}
+    <p>Adding the smaller size closes the height gap. Waist and leg measurement locations remain uncertain. Neither chart verifies fit.</p>
+    ${source('fit-coverage.md','Sizing comparison')}</aside>
+  </div>`;
+}
+function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
@@ -106,20 +142,12 @@ function evidence(){
     <aside class="card inset"><div class="eyebrow">Centred cases only</div><h2 class="big">Different layouts by mass</h2>
     <p>At each equipment mass, moving the two virtual contact rows together recovered all 54 centred static cases. The layout stayed fixed across surrogate masses.</p>
     <p class="fine">One shared layout across all eight equipment masses passed ${data.shared.passed} of ${data.shared.cases} cases when optimised for the worst share. Physical clearance and stability are untested.</p>
-    <button class="link" data-controls>Try the sizing controls ${icon('arrow')}</button></aside>
-    <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
-    <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
-    <div class="filters">${['waistbacklength','waistcircumference'].map((k,i)=>`<button aria-pressed="${k===split}" data-split="${k}">Group by ${i?'waist':'back length'}</button>`).join('')}</div>
-    <div class="legend"><span>One group</span><span>Two groups</span><span>Span in mm</span></div>
-    ${Object.keys(fields).map(k=>`<div class="compare"><b>${fields[k]}</b><div>${[f.one_size.span_mm[k],group.largest_span_mm[k]].map(n=>`<div class="bar"><progress aria-label="${fields[k]} in mm" max="700" value="${n}"></progress>${n}</div>`).join('')}</div></div>`).join('')}
-    <p class="fine">${group.overlap_n.toLocaleString('en-US')} records fall in both groups. These spans describe bodies. Equipment adjustment travel is still unknown.</p>
-    </section>
-    <aside class="card inset"><div class="eyebrow">Same weight · Different shapes</div><h2 class="big">${same.n} people at ${same.kg} kg</h2>
-    <p>Waist circumference varies by ${same.span_mm.waistcircumference/10} cm and back length by ${same.span_mm.waistbacklength/10} cm in this small group.</p>
-    <h3>Outside the listed height range</h3>
-    ${[['Petzl AVAO · all sizes',avao.any_size],['Singing Rock · UNI',tarzan.sizes.UNI],['Singing Rock · both sizes',tarzan.any_size]].map(([name,row])=>`<div class="line fine"><span>${name}</span><b>${row.excluded_n}</b></div>`).join('')}
-    <p>Adding the smaller size closes the height gap. Waist and leg measurement locations remain uncertain. Neither chart verifies fit.</p>
-    ${source('fit-coverage.md','Sizing comparison')}</aside>
+    <a class="link" href="#fit">Try the sizing controls ${icon('arrow')}</a></aside>
+    <section class="card inset wide"><div class="line"><h2>What clears the virtual ballast box?</h2>${source('box-clearance.md','Box study')}</div>
+    <table class="mass-stats"><thead><tr><th>Closest approach</th><th>Centred</th><th>Off centre</th></tr></thead>
+    <tbody>${[['lines','Support line'],['paths','Side path'],['straps','Strap']].map(([key,label])=>`<tr><th>${label}</th>
+      ${['centred','displaced'].map(mode=>`<td>${data.box[mode][key].min_mm.toFixed(1)} mm</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="fine">These distances are to a solid box in the reversed contact model. The 3D viewer compares lines and side paths in the first sliding model. Both omit real part thickness, attachments and the person.</p></section>
     <section class="card inset"><div class="line"><h2>Simulation review</h2>${source('evidence-review.md','Audit')}</div>
     ${[['Keep','Power loss at 120 kg','Two finer comparisons agree. Peak differences fell to 1.629 N and 0.809 N against a 2 N limit. This covers one simulated fault.'],['Failed','Original coarse comparison','The 0.5 ms run missed the energy limit. Its peak differed by 3.299 N from the 0.25 ms run.'],['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
     ${source('contact-convergence.md','Power-loss results')}</section>
@@ -151,14 +179,14 @@ function team(){
   <h3>Independent review</h3><p>A separate reviewer checks decisions that would commit funds, rule out a credible option or expand a claim. You control spending and scope. Workshop ownership stays open until physical work is arranged.</p></section>`;
 }
 function render(){
-  page=location.hash==='#controls'?'Evidence':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=location.hash==='#controls'?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
-  const title={Overview:'Project overview',Work:'All work',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
+  const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
-    ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Evidence:evidence,Budget:budget,Team:team}[page])();
+    ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
+  if(page==='Fit')mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
   if(page==='Evidence'){
-    mountAdjustment($('#adjustment'),data.adjustment);
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{
       trialKg=kg;
       $('#mass-view').innerHTML=massView();
@@ -216,7 +244,6 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const d=btn.dataset;
-  if('controls'in d)$('#adjustment').scrollIntoView();
   if(d.kg){
     trialKg=Number(d.kg);
     chooseScene(trialKg);

@@ -66,6 +66,15 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
 
     def test_evidence_inputs(self):
+        status, raw = self.request('/api/labels')
+        self.assertEqual(status, 200)
+        labels = json.loads(raw)
+        self.assertEqual(set(labels), {'presets', 'linked_path'})
+        self.assertTrue(all(len(stops) == 17 for stops in labels.values()))
+        self.assertEqual(self.request('/api/labels', {'attempt': 1}, origin=self.url)[0], 403)
+        opts = self.data['adjustment-shortcuts']
+        self.assertEqual(opts['exampleLabels'][:3], ['D5', 'C5', 'D6'])
+        self.assertEqual(self.data['box']['displaced']['cases'], 1728)
         c = self.data['clearance']
         self.assertEqual([round(m['equipment_kg'], 3) for m in c['by_mass']],
                          [m['kg'] for m in self.data['masses']])

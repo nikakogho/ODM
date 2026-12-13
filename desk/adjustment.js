@@ -1,5 +1,5 @@
 /* Synthetic labels only. No measurements or user responses are recorded. */
-function mountAdjustment(container,report){
+function mountAdjustment(container,report,shortcuts){
   const grid=report.comparisons.find(g=>g.levels===9);
   const letters='ABCDEFGHI';
   const code=([x,y])=>letters[x]+(y+1);
@@ -11,7 +11,7 @@ function mountAdjustment(container,report){
     {title:'Presets',covered:grid.preset_n,labels:grid.presets,
       detail:'One selector with the 17 most frequent pairs. The two labels can change in any order.'}
   ];
-  let mode=1, target='C6', x=0,y=0,stop=0;
+  let mode=0, target='D5', x=0,y=0,stop=0;
   const keys=[];
   const number=n=>n.toLocaleString('en-US');
   container.innerHTML=`<div class="line"><h2>One control or two?</h2>
@@ -21,7 +21,7 @@ function mountAdjustment(container,report){
       <div class="fine">Waist → &nbsp; · &nbsp; Back length ↑</div></div>
       <div class="prototype"><div class="filters">${modes.map((m,i)=>`<button data-mode="${i}">${m.title}</button>`).join('')}</div>
       <div class="readout"><div><small>Target</small><strong id="goal"></strong></div><div><small>Selected</small><strong id="actual"></strong></div><button class="link" id="restart">Reset</button></div>
-      <div id="axes"></div><div id="response" role="status"></div>
+      <div id="quick"></div><div id="axes"></div><div id="response" role="status"></div>
       <div id="pair-summary"></div></div></div>
     <p class="fine">The square counts represent measurement labels, not wearable fit. No physical tolerances have been established.</p>`;
   const el=s=>container.querySelector(s);
@@ -56,6 +56,7 @@ function mountAdjustment(container,report){
     }
     el('#goal').textContent=target;
     el('#actual').textContent=pair;
+    el('#quick').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===pair));
     const n=keys.find(k=>k.pair===target).n;
     el('#response').textContent=`${n} records · ${!reachable?'Target unavailable in this layout':pair===target?'Exact label match':'Target available' }`;
     el('#response').className=!reachable?'unavailable':pair===target?'matched':'';
@@ -66,6 +67,12 @@ function mountAdjustment(container,report){
   }
   function setup(){
     const m=modes[mode];x=0;y=0;stop=0;
+    el('#quick').innerHTML=m.labels?'':`<span>Quick pairs</span>${shortcuts.map(pair=>`<button>${pair}</button>`).join('')}`;
+    el('#quick').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+      x=letters.indexOf(btn.textContent[0]);y=Number(btn.textContent[1])-1;
+      el('#axes').querySelectorAll('input').forEach((slider,i)=>{slider.value=i?y:x});
+      draw();
+    });
     container.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.mode===mode)));
     el('#axes').innerHTML=m.labels?range('Pair selector',m.labels.length-1,0):range('Waist',8,0)+range('Back length',8,0);
     el('#axes').querySelectorAll('input').forEach((slider,i)=>{

@@ -16,12 +16,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'mass-evidence', 'mass-bridge')
-SOURCES = ['contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
+TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
+          'mass-evidence', 'mass-bridge', 'adjustment-shortcuts')
+SOURCES = ['adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
+           'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+          '/trial.html': 'trial.html', '/trial.js': 'trial.js', '/trial.css': 'trial.css',
           '/clearance.js': 'clearance.js', '/clearance.css': 'clearance.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
           '/adjustment-sheet.svg': 'adjustment-sheet.svg', '/adjustment.js': 'adjustment.js'}
@@ -116,6 +119,10 @@ class Desk(BaseHTTPRequestHandler):
             return self.reply(403, {})
         route = urlsplit(self.path).path
         try:
+            if route == '/api/labels':
+                grids = json.loads((DATA / 'adjustment.json').read_bytes())['comparisons']
+                grid = next(g for g in grids if g['levels'] == 9)
+                return self.reply(200, {k: grid[k] for k in ('presets', 'linked_path')})
             if route == '/api/board':
                 board, revision = snapshot()
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
@@ -126,6 +133,8 @@ class Desk(BaseHTTPRequestHandler):
                 tables['lateral'] = {k: lateral[k]['off_centre'] for k in ('fixed', 'relaxed')}
                 relative = json.loads((ROOT / 'work/contact-relative-v1/summary.json').read_bytes())
                 tables['lateral']['relative'] = relative['off_centre']
+                box = json.loads((ROOT / 'work/box-clearance-v1/summary.json').read_bytes())
+                tables['box'] = {k: box[k] for k in ('centred', 'displaced')}
                 tables['clearance'] = {k: clearance[k] for k in
                                        ('by_mass', 'historical_gap_mm', 'hypothetical_combined_radii_mm', 'stats')}
                 moved = json.loads((ROOT / 'work/relative-clearance-v1/summary.json').read_bytes())

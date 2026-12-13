@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Ballast enclosure** · [21,600 finite segments](box-clearance.md) cleared the nominal box across 2,160 poses. The closest strap was 48.179 mm from the box. The model excludes the side attachment volumes and human body geometry.
+
 **Latest geometry check** · [Reversing the ideal contact](contact-face.md) kept all 1,728 off-centre static solutions inside the nominal box face. For the first sliding model, [matched side path checks](relative-clearance.md) show 96 off-centre cases below the old reference compared with 32 centred. Neither comparison measures real clearance.
 
 **Contact assumption** · [Common rotation](contact-rotation.md) cannot recover fixed-length balance for any of the sideways offsets. [An ideal sliding contact](contact-relative.md) admits static solutions for all 1,728. These are different models. They leave the physical contact law unresolved.

@@ -2,7 +2,7 @@
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
   "focus": "Adjustment controls",
-  "brief": "Separate controls reach every label pair. We are testing how often shortcuts could help and checking the space around the virtual ballast box.",
+  "brief": "Three shortcuts cover 27.7% of survey targets. Keep both separate controls for the rest. A local trial compares repeated settings.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,20 +26,20 @@
       "id": 27,
       "title": "Compare optional adjustment shortcuts",
       "owner": 1,
-      "state": "Active",
-      "finding": "The 17 most frequent presets omit 690 observed records.",
-      "next": "Hold out survey cases and compare shortcut counts without removing independent settings.",
-      "source": "adjustment.md",
+      "state": "Done",
+      "finding": "Three optional shortcuts covered 1,503 of 5,428 held-out targets. The same three ranked highest as a set in each split. Keep both independent selectors.",
+      "next": "Compare the control layouts on selection errors, skipped targets and actual use of shortcuts.",
+      "source": "adjustment-shortcuts.md",
       "ask": ""
     },
     {
       "id": 26,
       "title": "Check the nominal ballast enclosure",
       "owner": 2,
-      "state": "Active",
-      "finding": "The archive defines a box and strap endpoints, but no human surface.",
-      "next": "Check all ten segments against the tilted box in 2,160 virtual poses. Report gaps and omissions.",
-      "source": "contact-face.md",
+      "state": "Done",
+      "finding": "No contact in 21,600 checks against the virtual box. The closest strap segment was 48.179 mm from the box.",
+      "next": "Keep this result separate from body clearance. Side attachment surfaces and real thickness are still missing.",
+      "source": "box-clearance.md",
       "ask": ""
     },
     {
@@ -47,7 +47,7 @@
       "title": "Resolve missing contact geometry",
       "owner": 1,
       "state": "Blocked",
-      "finding": "Both ideal contacts can balance. The closest approach depends on surfaces we do not yet have. The ballast box cannot stand in for a person.",
+      "finding": "The nominal ballast box is resolved. Its side attachments, the real back contact and body surfaces in a common pose are missing.",
       "next": "Reopen when the side surfaces, back contact and a posed body envelope share a coordinate frame. Keep the hardware decision on hold.",
       "source": "contact-face.md",
       "ask": ""
@@ -177,9 +177,9 @@
       "title": "Check adjustment repeatability",
       "owner": 1,
       "state": "Active",
-      "finding": "The A4 study and digital controls are ready. No physical trial has run.",
-      "next": "Prepare a feedback-hidden repeat-selection study, exercise it with software and keep human results separate.",
-      "source": "adjustment.md",
+      "finding": "The local trial hides feedback for two rounds. A synthetic run reproduced all six targets on both layouts. No participant has been observed.",
+      "next": "Distinguish actual use of shortcuts from manual selection, then collect a first anonymous pilot result.",
+      "source": "adjustment-trial.md",
       "ask": ""
     },
     {
@@ -294,6 +294,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 12,
+      "text": "Added a local trial for comparing repeated label selections. Software checks are separate from human results."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 27,
+      "text": "Three shortcuts covered 27.7% of held-out targets while independent access remained available."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 26,
+      "text": "Checked all 21,600 finite segments against the ballast box. Body clearance remains open."
+    },
     {
       "date": "2026-12-13",
       "id": 27,

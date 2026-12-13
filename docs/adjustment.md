@@ -1,5 +1,7 @@
 # Can a single size selector represent waist and back length together?
 
+**Follow-up** · The [shortcut study](adjustment-shortcuts.md) compares shortcuts alongside independent selectors. The [digital trial](adjustment-trial.md) hides feedback until both rounds are complete.
+
 **Keep separate waist and back controls as the first concept.** Compare them against one list of common presets. The tradeoff is one more control versus leaving some combinations out. This is a paper and software prototype of the controls. Physical fit is unknown.
 
 [Try the controls locally](http://127.0.0.1:8765/#controls) · [A4 tabletop sheet](../desk/adjustment-sheet.svg) · [Aggregate counts](../project/adjustment.json)
