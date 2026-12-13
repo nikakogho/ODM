@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "How the climb works",
-  "brief": "Two lines pull the load up. The model also needs support at the wall. We are checking whether that support can stay at one height on the load.",
+  "focus": "What keeps the load upright?",
+  "brief": "The successful simulations move the point where the wall pushes back. Freezing its height relative to the load centre caused excessive tilt. We are double-checking the heaviest case.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,6 +23,16 @@
   ],
   "tasks": [
     {
+      "id": 31,
+      "title": "Check the 120 kg tilt result at a finer timestep",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The 0.5 ms simulation exceeded the 0.02 J mismatch limit. The 0.25 ms run stayed within it.",
+      "next": "Compare the existing 0.25 ms run with a new 0.125 ms simulation under unchanged limits.",
+      "source": "contact-passive.md",
+      "ask": ""
+    },
+    {
       "id": 30,
       "title": "Separate climbing mass from legacy equipment",
       "owner": 3,
@@ -36,10 +46,10 @@
       "id": 29,
       "title": "Test the moving wall contact assumption",
       "owner": 2,
-      "state": "Active",
-      "finding": "Every previous successful climb used an ideal controller that moved the wall reaction.",
-      "next": "Keep the contact height fixed relative to the mass centre and check what changes during ascent, braking and hold.",
-      "source": "contact-first-decision-2026-10-23.md",
+      "state": "Done",
+      "finding": "All five fixed-offset runs hit the tilt limit. At 90 kg the load had risen 24.8 cm at the first recorded fault. The 120 kg coarse run also failed an energy check.",
+      "next": "Keep the successful climb conditional on ideal moving wall support. Check the 120 kg discrepancy at finer resolution.",
+      "source": "contact-passive.md",
       "ask": ""
     },
     {
@@ -47,9 +57,9 @@
       "title": "Replay a supported climb in 3D",
       "owner": 2,
       "state": "Active",
-      "finding": "Seven archived runs include position and force histories.",
+      "finding": "Verified 3,697 recorded frames across seven simulated masses from 60 to 120 kg, all with 66.743 kg of equipment.",
       "next": "Verify the original recordings and show the two lines, moving load, contact point and overshoot on one timeline.",
-      "source": "contact-first-decision-2026-10-23.md",
+      "source": "motion-replay.md",
       "ask": ""
     },
     {
@@ -324,6 +334,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 29,
+      "text": "With the wall force fixed in height relative to the load centre, all five simulated climbs tipped beyond the limit."
+    },
     {
       "date": "2026-12-13",
       "id": 30,

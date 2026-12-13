@@ -1,0 +1,21 @@
+{
+  "question": "Does the 120 kg fixed-height tilt failure repeat within the original numerical limits at 0.25 and 0.125 ms?",
+  "scope": "One simulated E04 preattached ascent with no injected fault. No hardware or human-use claim.",
+  "baseline": "work/contact-passive-v1/summary.json",
+  "baseline_sha256": "9d19f2de665f19a92ab1d0f4e015b332705c14c299855025278714db13bf3d4f",
+  "reference": "work/contact-passive-v1/protocol.json",
+  "person_kg": 120,
+  "saved_dt_s": 0.00025,
+  "new_dt_s": 0.000125,
+  "invariants": "Reuse the frozen contact_passive.simulate fixed-height path. Verify original sources, input, initialization, first frame and COM-relative height. Change dt only. Keep every prior mission, support and numerical check and every old failure.",
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2,
+    "fixed_height_error_m": 1e-10
+  },
+  "decision": "Reuse contact_passive.pair on the original 0.25 ms and single fresh 0.125 ms runs. Require both numerical passes, identical inputs and matching terminal and fault plus both output differences within limits. Report fault timing at saved output resolution. Distinguish numerical agreement from mission success. The old 0.5/0.25 ms failure stands.",
+  "stop": "One new trajectory only, 800 s overall ceiling with original 600 s case guard. No tuning, rerun, other case or further refinement."
+}

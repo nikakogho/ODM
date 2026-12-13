@@ -8,7 +8,8 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
-| Can shortcuts replace independent controls? | Keep both controls. [Three shortcuts](docs/adjustment-shortcuts.md) matched 27.7% of survey targets when ranking was tested on held-out records. [The local trial](docs/adjustment-trial.md) compares repeat selections. Human results remain open. |
+| What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. The 120 kg coarse run also failed a numerical check. |
+| How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |
 | What clears the virtual box? | [21,600 virtual segments](docs/box-clearance.md) cleared the nominal ballast enclosure. Real attachment surfaces, component thickness and body geometry are missing. |
 | What changed the balance result? | [Relative motion on an ideal sliding plane](docs/contact-relative.md) allowed all 1,728 off-centre cases to balance at unchanged lengths. [Reversing the contact](docs/contact-face.md) also worked on a virtual ballast box. |
 | Does the virtual layout tolerate a sideways mass shift? | [0 of 1,728 off-centre cases](docs/contact-lateral.md) balanced at fixed geometry. [Rotating both bodies together](docs/contact-rotation.md) cannot resolve this with the original lengths. |
@@ -18,6 +19,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 | Can the same rig fit different people? | [Two manufacturers’ charts checked against 5,428 profiles](docs/fit-coverage.md). Each single size excluded some heights. Adjustment at donning remains unverified. |
 | Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). [Two finer timestep comparisons](docs/contact-convergence.md) agree for one 120 kg power-loss case. The coarse comparison still fails. |
 | What will it cost? | [Five spending options compared](docs/cost-options.md). No purchase proposed. Full project cost remains unknown. |
+| Do we need a sizing exercise? | No action needed. The optional [label trial](docs/adjustment-trial.md) is parked. [Three shortcuts](docs/adjustment-shortcuts.md) matched 27.7% of held-out survey targets. |
 
 [Current work and owners](project/board.json) · [Board changes](https://github.com/nikakogho/ODM/commits/main/project/board.json) · [Project history](https://github.com/nikakogho/ODM/commits/main/)
 

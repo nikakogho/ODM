@@ -18,7 +18,8 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope')
-SOURCES = ['climb-scope.md', 'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
+SOURCES = ['motion-replay.md', 'contact-passive.md', 'climb-scope.md',
+           'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
@@ -119,6 +120,8 @@ class Desk(BaseHTTPRequestHandler):
             return self.reply(403, {})
         route = urlsplit(self.path).path
         try:
+            if route == '/api/motion':
+                return self.reply(200, (DATA / 'motion-replay.json').read_bytes())
             if route == '/api/labels':
                 grids = json.loads((DATA / 'adjustment.json').read_bytes())['comparisons']
                 grid = next(g for g in grids if g['levels'] == 9)
