@@ -1,7 +1,7 @@
 #system-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
 .system-stage{position:relative;background:radial-gradient(ellipse 24% 4% at 50% 84%,#142d4140,transparent),radial-gradient(circle at 50% 45%,white,#dce8ed);min-height:510px;isolation:isolate}
 .system-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#42597826 1px,transparent 1px) 50% 50% / 22px 22px}
-.system-stage canvas{display:block;position:absolute;left:0;top:100px;height:calc(100% - 115px);width:100%;cursor:grab;touch-action:pan-y}
+.system-stage canvas{display:block;position:absolute;left:0;top:113px;height:calc(100% - 142px);width:100%;cursor:grab;touch-action:pan-y}
 .system-stage canvas:active{cursor:grabbing}
 .sv-tools{display:flex;align-items:center;font-size:13px;color:#27475c}
 .sv-tools{position:absolute;top:14px;left:17px;right:17px;justify-content:space-between;z-index:1;font-weight:600}
@@ -15,6 +15,9 @@
 .sv-options label{font-size:12px;font-weight:650;color:#3b566d}
 .sv-options select{display:block;width:100%;max-width:100%;margin-top:5px;padding:9px 5px;font:inherit;font-size:14px;background:white;border:1px solid #c0d2dd;color:#19344c;border-radius:7px;text-overflow:ellipsis}
 .sv-info .sv-result{font-size:14px;padding:12px;background:#edf6f7;border-radius:8px;color:#214e56}
+.sv-step:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;margin-top:12px;font-size:12px;color:#3b566d}
+.sv-readout{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#ffffffec;border-radius:8px;padding:6px 11px;font-size:12px;color:#254761;white-space:nowrap;font-weight:650}
+.sv-readout.hit{background:#ffebdf;color:#86371b}
 .sv-info{padding:30px 6%;align-self:center}
 .sv-info h2,.harness-study h2{font-size:clamp(23px,2.35vw,32px);letter-spacing:-1.15px;margin:9px 0}
 .sv-info p,.harness-study p{margin:9px 0 16px}
@@ -33,7 +36,8 @@
 @media(max-width:860px){
   #system-view{grid-template-columns:1fr}
   .system-stage{min-height:420px}
-  .sv-info{padding:21px}
+  .sv-info{padding:21px;display:flex;flex-direction:column}
+  .sv-step:not([hidden]){order:-1;margin:0 0 17px}
 }
 @media(max-width:560px){
   .sv-info{padding:17px}

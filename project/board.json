@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Resolve motion at the pelvis",
-  "brief": "The orange chest band follows the torso. The green thigh bands follow each leg. Watch how they move away from the pelvis as the knee lifts. This is a virtual design study.",
+  "focus": "Keep the legs independent",
+  "brief": "Watch the orange chest band and the green thigh bands as a knee lifts. The model compares how they move around the pelvis. Support under load is still unverified.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 73,
+      "title": "Resolve the connection between pelvis and thighs",
+      "owner": 1,
+      "state": "Blocked",
+      "finding": "The bands follow each thigh but can overlap each other. The drawings and recorded markers lack matched body contours and harness movement.",
+      "next": "Compare matched body and harness geometry in more than one posture. The design needs independent evidence before choosing how the regions connect.",
+      "source": "system-scope.md",
+      "ask": "May I send one email to SATRA asking for existing data on harness movement or a public reference? I recommend asking before considering paid work. No attachments or spending."
+    },
+    {
+      "id": 72,
+      "title": "Swap contact positions between matched starts",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Reproduced both initialization hashes. Four matched cases passed. All four swaps failed before motion.",
+      "next": "Do not transfer a prepared start across distributions. Retain both controls.",
+      "source": "body-registration.md",
+      "ask": ""
+    },
+    {
+      "id": 71,
+      "title": "Compare four upper and lower body regions",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The best two-group approximation changed across the two clips. The largest missed movement also depended on grouping.",
+      "next": "Keep all four regions in the model. No physical connection follows from the marker data.",
+      "source": "body-regions.md",
+      "ask": ""
+    },
+    {
       "id": 70,
       "title": "Check sideways motion against recorded climbs",
       "owner": 0,
-      "state": "Active",
-      "finding": "The mannequin bends only in the forward plane.",
-      "next": "Compare its assumption to two existing climbing recordings.",
-      "source": "",
+      "state": "Done",
+      "finding": "Each knee predicted its own thigh marker better than the shared spread in two recordings of one climber. Direction changed the virtual overlap counts.",
+      "next": "Keep left and right thigh movement independent. Require paired measurements before interpreting real contact.",
+      "source": "body-lateral.md",
       "ask": ""
     },
     {
       "id": 69,
       "title": "Check the original starts without rebalancing",
       "owner": 2,
-      "state": "Active",
-      "finding": "The changed split included new preparation.",
-      "next": "Compare both mass splits at the original starts.",
-      "source": "",
+      "state": "Done",
+      "finding": "Both heavy starts failed after changing the mass split in the original pose.",
+      "next": "Keep original and rebalanced results distinct.",
+      "source": "body-start.md",
       "ask": ""
     },
     {
@@ -724,6 +754,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 73,
+      "text": "Identified a possible source for existing harness data. No external contact or spending."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 73,
+      "text": "The next design decision needs matched body contours and harness movement."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 72,
+      "text": "Matched starts passed. All four swaps failed before motion."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 71,
+      "text": "Kept four body regions after comparing movement in two recordings."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 70,
+      "text": "Added inward and outward steps after comparing two recorded climbs."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 69,
+      "text": "Checked the original poses without preparing them again. Both failed after the mass change."
+    },
     {
       "date": "2026-12-13",
       "id": 67,

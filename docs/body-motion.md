@@ -39,6 +39,14 @@ The [results](../project/body-motion.json) retain both errors, the worst zone an
 3. We tried closing the visible transition by blending the upper and lower panel positions into the waist. Some drawn spans near the pelvis shrank to 23% of their standing length and others grew to 170%. The shoulder range was 56–146%. Those are changes in a drawing. No material response was modelled. The viewer keeps the regions separate so this deformation cannot hide the problem.
 4. The [cross-section comparison](body-sections.md) shows why a circumference alone leaves inner thigh clearance uncertain. Changing an assumed shape can reverse the width result.
 
+## What the recorded evidence adds
+
+Two [recorded climbs](body-lateral.md) support modelling each leg's sideways movement separately. They do not include matching harness measurements. [Four distances across the torso and thighs](body-regions.md) also produced different rankings depending on the recording.
+
+An independent [2007 harness study, Table 1](https://stacks.cdc.gov/view/cdc/186266/cdc_186266_DS1.pdf#page=7) used three-dimensional scans of participants standing and suspended. Even after selecting the best-fitting size, 24% of the overhead-style and 31% of the vest-style evaluations failed that study's fit criteria. Both were full-body harnesses. Those rates apply only to the studied products and sample. The paper cannot supply the matched moving surfaces for our step or establish performance of this concept.
+
+The next comparison needs corresponding torso, pelvis, thigh and harness surfaces in the same poses, with measurement uncertainty. A record of a person moving without the harness cannot tell us where the harness moved. A qualified independent review of the whole activity remains outstanding.
+
 ## Reproduce with Node 22 or later
 
 Run from the repository root with the committed aggregate profiles.

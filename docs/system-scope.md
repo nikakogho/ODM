@@ -19,6 +19,16 @@ Before committing money, compare a documented candidate and a specific site on t
 
 The unresolved review needs evidence covering full-body fit across the intended range, the prepared site, motion interruptions, protection and recovery. No person or organisation has accepted that responsibility. The project has no evidence supporting a human trial.
 
+## The next design decision
+
+The [separate thigh regions](body-motion.md) move with the legs. We still cannot tell how they should move relative to the pelvis. The [recorded climbs](body-lateral.md) give us movement without a matched harness. The [shape study](body-sections.md) gives us measurements without corresponding moving surfaces. Combining unrelated people from those sources would give false precision.
+
+The project lead should seek existing, anonymised measurements through a harness manufacturer or qualified test facility. Before arranging any new work, check for paired records of the same body form and identified full-body harness in neutral and bent postures. The useful records would distinguish body contours from garment surfaces, include the left and right sides and identify measurement uncertainty, posture, size and load condition. A chart with one value per size cannot resolve this question.
+
+Fit & design can then compare relative movement at the chest, pelvis and both thighs on withheld postures. Evidence should check whether differences exceed measurement uncertainty and persist across builds. No such records have been identified for this design. This comparison could rule out a geometry. It cannot approve human use.
+
+[SATRA's fall protection team](https://satra.com/spotlight/article.php?id=300) is a possible starting point for a request for existing data or a referral. Whether the team has access to such records is unknown. No testing or assessment has been commissioned.
+
 ## What the system must account for
 
 | Function | What remains unresolved |
@@ -33,7 +43,7 @@ The unresolved review needs evidence covering full-body fit across the intended 
 
 1. **Project lead — define one complete comparison.** Keep preattached, contact-assisted motion as the reference. Account for what moves, what stays at the site and what remains unknown across the full activity. Identify who can independently assess support, protection and recovery. That responsibility is unfilled. Software agents cannot approve human use.
 2. **Fit & design — establish what adjustment must cover.** Keep the [measurement ranges](harness-height.md) and alternative size groupings. Waist and leg definitions, matched body contours, posture, reach and retention of settings remain unresolved. The [drawn waist](fit-perimeter.md) fell short by 49.6 mm at the median. Pause further vest refinements until independent shape evidence can distinguish them.
-3. **Evidence — preserve the counterexample.** [Seven calibrated starts](span-motion.md) completed the simulated climb with 66.743 kg of estimated equipment. A disturbance caused [tilt at 110 and 120 kg](span-refine.md). The recording check also failed on [one status mismatch](phase-boundary.md). Keep both splits and test how preparation affects the comparison. Keep free suspension parked.
+3. **Evidence — preserve the counterexample.** [Seven calibrated starts](span-motion.md) completed the simulated climb with 66.743 kg of estimated equipment. A disturbance caused [tilt at 110 and 120 kg](span-refine.md). The recording check also failed on [one status mismatch](phase-boundary.md). All four [exchanges of contact positions](body-registration.md) failed before movement. Keep both preparations and their limits visible. Keep free suspension parked.
 4. **Cost & sourcing — compare like scope.** [Moving equipment to the site](site-boundary.md) changes the carried subtotal without establishing a saving. The [Flipsky purchase](../project/budget.json) cost $416.29. Reuse is optional. Added cash and complete cost remain unknown. No purchase decision follows from this review.
 
 The [project board](../project/board.json) tracks current decisions under the [existing roles](operating-model.md). A successful drawing, fit comparison or simulated climb closes only its own question.

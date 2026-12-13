@@ -1,0 +1,456 @@
+{
+  "scope": "Cross two stored registrations at each prepared pose. No climb or new fit.",
+  "hashes": {
+    "scripts/body_registration.py": "aa8ced8e152b90966ef839f40b36e4973df7f6c81e3de618793fb07bb01ba88b",
+    "project/body-balance.json": "0d2e9c15196bfe2ef62dec5d82aaabbe183255571b531c31bae25b2d1cb749b0",
+    "scripts/body_start.py": "4ea2dbf0facc11275d9c373d250ecf17a302bc6a7a23dd8fae99fca066291577",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "work/contact-rows-v1/protocol.json": "6c0ffe428d1dbe8140da9a1307738da11f4f4bfc8b1697a0c420f3889b8f14c4",
+    "simulation/scenarios/stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2"
+  },
+  "minimum_share": 0.1,
+  "wrench_limit_si": 1e-07,
+  "cases": [
+    {
+      "kg": 110,
+      "prepared": 0.5,
+      "initialization_hash": "5de0aac08d84a382d752b1bb78feb3745fbe2b67ab4498909eeb2deaecc4d838",
+      "active_initial": {
+        "linear_acceleration": 8.623916298877093e-05,
+        "angular_acceleration": 0.000660072473865538,
+        "joint_gap": 3.722145839155691e-15
+      },
+      "target_N": 192.84706824739388,
+      "target_pitch_Nm": -56.89362634294049,
+      "body_state_26": [
+        -1.722943603713092e-13,
+        0.9197535751453132,
+        7.495110509066042,
+        0.9994204692126155,
+        0.0340400604998798,
+        -9.964459867778431e-15,
+        -2.55686136782369e-13,
+        -1.6319393305659394e-14,
+        -3.745207853701723e-07,
+        4.931306339175301e-06,
+        -8.960474143632223e-05,
+        2.4064111009244275e-14,
+        1.6272638649555416e-14,
+        2.7080547879625495e-13,
+        1.4740104760590815,
+        7.61656969020364,
+        0.9822475381223171,
+        0.18758937563904637,
+        -1.8850439849827237e-14,
+        -5.580056788549739e-13,
+        -1.9112337768207847e-14,
+        -5.603960802144985e-06,
+        -4.086873439438678e-06,
+        6.654910453596535e-05,
+        1.9905804625015617e-14,
+        1.9328920984957102e-15
+      ],
+      "centre_m": [
+        5.762189142715753e-14,
+        1.2073471554791066,
+        7.558133415429833
+      ],
+      "own_local_tips_m": [
+        [
+          1.7923210719337517e-13,
+          0.02275963499047806,
+          0.5071824585871529
+        ],
+        [
+          -2.0400318153590935e-13,
+          0.7715001945055906,
+          0.4636605085193704
+        ]
+      ],
+      "comparisons": [
+        {
+          "registration": 0.5,
+          "loads_N": [
+            39.99865386663826,
+            152.84841438075958
+          ],
+          "residual": {
+            "normal_error_N": 3.950617610826157e-12,
+            "pitch_error_Nm": 3.5456082514429e-12,
+            "max_wrench_error_si": 1.110152496286549e-11,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.20741126235492033,
+            "matched": true
+          },
+          "initial_derivative": {
+            "linear_acceleration": 8.623916297873653e-05,
+            "angular_acceleration": 0.000660072473918905,
+            "joint_gap": 3.722145839155691e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": true
+        },
+        {
+          "registration": 0.55,
+          "loads_N": [
+            0.0,
+            0.0
+          ],
+          "residual": {
+            "normal_error_N": -192.84706824739388,
+            "pitch_error_Nm": 56.89362634294049,
+            "max_wrench_error_si": 192.84706824739388,
+            "lost": [
+              true,
+              true
+            ],
+            "share": 0.0,
+            "matched": false
+          },
+          "initial_derivative": {
+            "linear_acceleration": 1.642187507365088,
+            "angular_acceleration": 9.553092162673915,
+            "joint_gap": 3.722145839155691e-15
+          },
+          "both_unsaturated_and_loaded": false,
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "kg": 110,
+      "prepared": 0.55,
+      "initialization_hash": "55e7dcbe8b62edf03761d4dba4d0a9a66d50e21675728798e5fdb52e6aab9519",
+      "active_initial": {
+        "linear_acceleration": 1.4685427236845298e-05,
+        "angular_acceleration": 5.434534735930962e-05,
+        "joint_gap": 1.7763568394002505e-15
+      },
+      "target_N": 187.06760185075666,
+      "target_pitch_Nm": -37.386844470531564,
+      "body_state_26": [
+        -1.6688872750489059e-13,
+        0.9362085484700703,
+        7.508011413170483,
+        0.9994211389124973,
+        0.034020392338228664,
+        -7.770464751534366e-15,
+        -2.5385534625508067e-13,
+        1.138777648806952e-16,
+        -1.792095565555233e-06,
+        1.686102684313429e-05,
+        -2.013922493855469e-05,
+        4.3325880921277096e-14,
+        -5.537174658005845e-17,
+        2.5921623886381073e-13,
+        1.4972434472381715,
+        7.610375464350509,
+        0.988388845433109,
+        0.1519456818188847,
+        -1.5359588463572582e-14,
+        -5.244994785069505e-13,
+        1.0878401557310118e-14,
+        7.793002174713436e-06,
+        -1.8329434218190033e-05,
+        -0.00010959728119403907,
+        4.5245926481538996e-14,
+        -2.3034154920581583e-14
+      ],
+      "centre_m": [
+        4.094939881187684e-14,
+        1.209860468446482,
+        7.5579407833460035
+      ],
+      "own_local_tips_m": [
+        [
+          1.7920216347082892e-13,
+          0.02198541906537732,
+          0.49604197088287294
+        ],
+        [
+          -2.0406208078023735e-13,
+          0.7704942940095975,
+          0.44870224411513326
+        ]
+      ],
+      "comparisons": [
+        {
+          "registration": 0.5,
+          "loads_N": [
+            233.5302868412576,
+            345.92816193800064
+          ],
+          "residual": {
+            "normal_error_N": 392.39084692850156,
+            "pitch_error_Nm": -56.65065119160949,
+            "max_wrench_error_si": 392.39084692850156,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.40301472406388156,
+            "matched": false
+          },
+          "initial_derivative": {
+            "linear_acceleration": 2.6540789319798836,
+            "angular_acceleration": 12.742713438477164,
+            "joint_gap": 1.7763568394002505e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": false
+        },
+        {
+          "registration": 0.55,
+          "loads_N": [
+            66.0200707923477,
+            121.0475310584094
+          ],
+          "residual": {
+            "normal_error_N": 4.547473508864641e-13,
+            "pitch_error_Nm": -9.583800419932231e-11,
+            "max_wrench_error_si": 9.595169103704393e-11,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.3529209234478701,
+            "matched": true
+          },
+          "initial_derivative": {
+            "linear_acceleration": 1.4685426387638023e-05,
+            "angular_acceleration": 5.434535122249392e-05,
+            "joint_gap": 1.7763568394002505e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "prepared": 0.5,
+      "initialization_hash": "09f0d66d98c9a404ed3c99e9c1807292c04ca3fedca7c91efd1714ddc82b6c00",
+      "active_initial": {
+        "linear_acceleration": 6.190950685931025e-06,
+        "angular_acceleration": 9.039760568573949e-06,
+        "joint_gap": 1.831026719408895e-15
+      },
+      "target_N": 206.50606552933937,
+      "target_pitch_Nm": -70.19204398913632,
+      "body_state_26": [
+        -1.6771888260062325e-13,
+        0.9208795813110524,
+        7.4902394657734,
+        0.9994212424029473,
+        0.03401735195087144,
+        -1.0579593651627448e-14,
+        -2.559317242358906e-13,
+        -2.703085799192407e-14,
+        1.6464537008619367e-07,
+        -5.90494540465759e-07,
+        7.367768873685313e-07,
+        -1.5076167873507308e-14,
+        4.315704422378299e-15,
+        2.928444586294822e-13,
+        1.4707099295397996,
+        7.622220907351968,
+        0.9782147951267945,
+        0.20759531448239296,
+        -1.8573570242234342e-14,
+        -5.922663008286833e-13,
+        -3.4382908467196694e-14,
+        1.2591546435337208e-07,
+        -3.1703913104075103e-07,
+        2.222625323540038e-07,
+        -3.028941310775857e-14,
+        9.237449195141133e-15
+      ],
+      "centre_m": [
+        7.079318477605285e-14,
+        1.2056203787705615,
+        7.558588732135289
+      ],
+      "own_local_tips_m": [
+        [
+          1.7925835648713772e-13,
+          0.023062501822394443,
+          0.5114602454504941
+        ],
+        [
+          -2.039508136480684e-13,
+          0.7719224989971754,
+          0.47004418296148687
+        ]
+      ],
+      "comparisons": [
+        {
+          "registration": 0.5,
+          "loads_N": [
+            31.262253509378723,
+            175.24381201996064
+          ],
+          "residual": {
+            "normal_error_N": 0.0,
+            "pitch_error_Nm": -7.840128546376945e-11,
+            "max_wrench_error_si": 7.841549631848466e-11,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.1513866114743111,
+            "matched": true
+          },
+          "initial_derivative": {
+            "linear_acceleration": 6.190951466762124e-06,
+            "angular_acceleration": 9.039757705614724e-06,
+            "joint_gap": 1.831026719408895e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": true
+        },
+        {
+          "registration": 0.55,
+          "loads_N": [
+            0.0,
+            0.0
+          ],
+          "residual": {
+            "normal_error_N": -206.50606552933937,
+            "pitch_error_Nm": 70.19204398913632,
+            "max_wrench_error_si": 206.50606552933937,
+            "lost": [
+              true,
+              true
+            ],
+            "share": 0.0,
+            "matched": false
+          },
+          "initial_derivative": {
+            "linear_acceleration": 1.7691799711248055,
+            "angular_acceleration": 10.444933014426702,
+            "joint_gap": 1.831026719408895e-15
+          },
+          "both_unsaturated_and_loaded": false,
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "prepared": 0.55,
+      "initialization_hash": "cfdbbb373cab703a2a42b021d5bbf27d01eefac85b0d7bc9ab2299f4d76cad52",
+      "active_initial": {
+        "linear_acceleration": 4.5149639706577225e-05,
+        "angular_acceleration": 0.0003742151119354715,
+        "joint_gap": 1.831026719408895e-15
+      },
+      "target_N": 201.46233755390597,
+      "target_pitch_Nm": -53.065034679696154,
+      "body_state_26": [
+        -1.6846653507451602e-13,
+        0.938099180475057,
+        7.501310782122677,
+        0.9994206508107002,
+        0.034034728339103544,
+        -6.6834535367510625e-15,
+        -2.5341455848613287e-13,
+        -7.703650927905786e-15,
+        -2.1254397495199703e-06,
+        2.0539243884145586e-05,
+        -7.612469579892038e-05,
+        2.647980377445755e-14,
+        9.128924926144334e-15,
+        2.6953743598558176e-13,
+        1.4938623822563808,
+        7.618883474197737,
+        0.9836156266311845,
+        0.18027839317827976,
+        -1.4511856345591746e-14,
+        -5.49372792716428e-13,
+        -3.5779330481574264e-15,
+        6.926018565577521e-06,
+        -2.2035057192498186e-05,
+        -7.714454534683328e-05,
+        2.6257664071898273e-14,
+        -1.4201859602964137e-14
+      ],
+      "centre_m": [
+        4.4289760814865035e-14,
+        1.2080559114983775,
+        7.558420607869441
+      ],
+      "own_local_tips_m": [
+        [
+          1.7917028234877295e-13,
+          0.022399282711120017,
+          0.5019949220199792
+        ],
+        [
+          -2.0409771376222468e-13,
+          0.7710561311892747,
+          0.45705597646644186
+        ]
+      ],
+      "comparisons": [
+        {
+          "registration": 0.5,
+          "loads_N": [
+            197.34729252441667,
+            341.69858003887833
+          ],
+          "residual": {
+            "normal_error_N": 337.58353500938904,
+            "pitch_error_Nm": -51.31726780501529,
+            "max_wrench_error_si": 337.58353500938904,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.3661048207010324,
+            "matched": false
+          },
+          "initial_derivative": {
+            "linear_acceleration": 2.2176925130103617,
+            "angular_acceleration": 10.383811706889949,
+            "joint_gap": 1.831026719408895e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": false
+        },
+        {
+          "registration": 0.55,
+          "loads_N": [
+            55.01958860797625,
+            146.44274894592968
+          ],
+          "residual": {
+            "normal_error_N": -2.842170943040401e-14,
+            "pitch_error_Nm": -1.1041834113711957e-11,
+            "max_wrench_error_si": 1.1041834113711957e-11,
+            "lost": [
+              false,
+              false
+            ],
+            "share": 0.27310111297231665,
+            "matched": true
+          },
+          "initial_derivative": {
+            "linear_acceleration": 4.514963976978603e-05,
+            "angular_acceleration": 0.0003742151115269523,
+            "joint_gap": 1.831026719408895e-15
+          },
+          "both_unsaturated_and_loaded": true,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

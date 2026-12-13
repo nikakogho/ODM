@@ -49,7 +49,7 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
-      <p>Keep waist, back and thigh adjustment separate. The next question is how the upper body and both legs move relative to the pelvis. The climb simulation still fails a contact check at 120 kg.</p>
+      <p>Keep waist, back and thigh adjustment separate. We need body contours and harness movement measured together to choose how the regions connect. The climb model still fails a contact check at 120 kg.</p>
       <div class="motion-links"><a class="link" href="#fit">Compare harness sizes ${icon('arrow')}</a>
         ${source('body-balance.md','Balance results')}</div>
     </section>

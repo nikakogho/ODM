@@ -23,6 +23,8 @@ All seven undisturbed controls completed at both splits. Peak angles fell slight
 
 ## What changed
 
+Follow-up checks kept the [original pose](body-start.md) and then [swapped the contact points](body-registration.md) between both sets of independently settled poses. All four matched starts passed. All four swapped starts failed. The successful runs depend on separate preparation.
+
 The [study plan](../scripts/body_balance.py) changes the lower segment’s share of the modelled person mass from 50% to 55%. That transfers 3–6 kg between segments while keeping total mass, the equipment split, geometry inputs and radii of gyration fixed. The five percentage point change is a sensitivity probe. It has no measured anatomical interpretation.
 
 The [initialisation](../simulation/src/odm_sim/e02_engineering_inputs.py) recalculates inertia and segment positions and settles the model again. The [same rigid pair](../scripts/contact_span.py) is rebalanced at each start and held fixed during motion. The result includes that preparation. It cannot isolate the effect of inertia or predict what an unchanged setting would do. The original `matched_start` flag stays false when the prepared state changes.

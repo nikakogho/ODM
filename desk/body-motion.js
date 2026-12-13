@@ -131,6 +131,32 @@ const bodyMotion=(()=>{
       return {...part,positions,normals};
     });
   }
-  return {pose,proportions,turn,move,chain,register,error,panels,evaluate,scene,layouts};
+  // Extra sensitivity on the separate layout only. Rotate each entire leg
+  // in its pitched frame. The pelvis, torso and opposite leg stay independent.
+  function step(pose,size,degrees){
+    const parts=scene(pose,size,evaluate(pose,size,'free'),'straight');
+    if(!degrees)return parts;
+    for(const part of parts){
+      if(!/^[LR] (upper leg|knee|lower leg|foot|thigh zone|lower accent)$/.test(part.name))continue;
+      const j=Number(part.name.startsWith('R')),side=j?1:-1;
+      const a=side*degrees*rad*Math.min(1,pose.hip[j]/72);
+      if(!a)continue;
+      const c=Math.cos(-pose.hip[j]*rad),s=Math.sin(-pose.hip[j]*rad);
+      const ca=Math.cos(a),sa=Math.sin(a);
+      for(const array of [part.positions,part.normals]){
+        const point=array===part.positions;
+        const X=point?31*side:0,Y=point?size.y(-3)+162:0,Z=point?-4*size.thigh:0;
+        for(let k=0;k<array.length;k+=3){
+          const x=array[k]-X,y=array[k+1]-Y,z=array[k+2]-Z;
+          const p=c*y+s*z,q=-s*y+c*z,b=sa*x+ca*p;
+          array[k]=X+ca*x-sa*p;
+          array[k+1]=Y+c*b-s*q;
+          array[k+2]=Z+s*b+c*q;
+        }
+      }
+    }
+    return parts;
+  }
+  return {pose,proportions,turn,move,chain,register,error,panels,evaluate,scene,step,layouts};
 })();
 if(typeof module!=='undefined')module.exports=bodyMotion;

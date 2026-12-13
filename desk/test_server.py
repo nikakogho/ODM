@@ -57,7 +57,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(persisted['history'][0]['before']['state'], 'Next')
 
     def test_invalid_input_and_cross_site_write(self):
-        self.assertEqual(self.save(origin='https://example.org'), 403)
+        for _ in range(12):
+            self.assertEqual(self.save(origin='https://example.org'), 403)
         for key, value in [('owner', -1), ('state', 'Done'), ('title', ' '),
                            ('source', '../README.md'), ('id', False)]:
             with patch.dict(self.task, {key: value}):
@@ -75,11 +76,13 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(self.data['body-balance']['rows']), 9)
         self.assertEqual(self.data['body-panels']['straight']['free']['any'], 0)
         self.assertEqual(self.data['body-motion']['frames'], 101)
+        self.assertEqual([r['counts']['bands'] for r in self.data['body-step']['variants']], [314, 186, 459])
         for name in ('system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
-                     'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings'):
+                     'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
+                     'body-lateral', 'body-start', 'body-registration', 'body-regions'):
             self.assertEqual(self.request('/docs/'+name+'.md')[0], 200)
 
     def test_vest_viewer(self):

@@ -16,9 +16,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
+TABLES = ('body-step', 'body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['body-balance.md', 'body-sections.md', 'body-motion.md', 'body-crossings.md', 'body-sizes.md', 'system-scope.md', 'full-body-evidence.md', 'full-body-catalogue.md', 'harness-height.md',
+SOURCES = ['body-regions.md', 'body-registration.md', 'body-lateral.md', 'body-start.md', 'body-balance.md', 'body-sections.md', 'body-motion.md', 'body-crossings.md', 'body-sizes.md', 'system-scope.md', 'full-body-evidence.md', 'full-body-catalogue.md', 'harness-height.md',
            'fit-perimeter.md', 'fit-flare.md', 'fit-profile.md', 'fit-sweep.md', 'fit-shell.md', 'fit-forms.md', 'waist-shape.md',
            'phase-boundary.md', 'span-refine.md', 'articulated-overlay.md', 'arm-reach.md', 'arm-width.md',
            'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
@@ -240,6 +240,15 @@ class Desk(BaseHTTPRequestHandler):
         if (self.path != '/api/task' or self.headers.get('Host') != self.host or
                 self.headers.get('Origin') != 'http://' + self.host or
                 self.headers.get_content_type() != 'application/json'):
+            # On Windows, closing with unread POST bytes can reset the connection
+            # before the client receives the rejection. Never parse rejected data.
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+                if 0 < length <= 24000 and 'Transfer-Encoding' not in self.headers:
+                    self.connection.settimeout(.5)
+                    self.rfile.read(length)
+            except (ValueError, OSError):
+                pass
             return self.reply(403, {})
         try:
             length = int(self.headers['Content-Length'])

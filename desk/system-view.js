@@ -43,7 +43,8 @@ const systemView=(()=>{
       <div class="sv-controls">
         <div><button class="sv-play">Play</button><input type="range" min="0" max="${motion.frames-1}" value="40" aria-label="Movement frame"><output></output></div>
         <small>Drag to rotate · Posed model · No forces</small>
-      </div></div>
+      </div>
+      <div class="sv-readout" aria-label="Thigh band check"></div></div>
       <div class="sv-info">
         <div class="eyebrow">Full-body design · Movement study</div>
         <h2>What moves when a leg lifts?</h2>
@@ -52,25 +53,35 @@ const systemView=(()=>{
           <label>Layout<select class="sv-layout">${['free','fixed','half','linked','fit'].map(id=>`<option value="${id}">${bodyMotion.layouts[id]}</option>`).join('')}</select></label>
           <label>Body proportions<select class="sv-profile">${profiles.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label>
         </div>
+        <div class="sv-step"><b>Knee motion</b><div class="fv-group">
+          <button data-step="-10">Inward</button><button data-step="0">Straight</button><button data-step="10">Outward</button>
+        </div></div>
         <p class="sv-result" aria-live="polite"></p>
         <div class="sv-states">${sections.map(([title,status,copy,href,label])=>`<details><summary>${title}<span>${status}</span></summary>
           <p>${copy}</p><a class="link" href="${href}" ${href.startsWith('/')?'target="_blank" rel="noopener"':''}>${label} →</a></details>`).join('')}</div>
-        <div class="motion-links">${source('body-motion.md','Movement results')}${source('system-scope.md','Whole project')}</div>
+        <div class="motion-links">${source('body-motion.md','Layout study')}${source('body-lateral.md','Recorded climbs')}${source('system-scope.md','Whole project')}</div>
       </div>`;
     const canvas=find('canvas'),ctx=canvas.getContext('2d'),slider=find('input'),play=find('.sv-play');
     const layout=find('.sv-layout'),profile=find('.sv-profile');
     const start=2.26;
-    let yaw=saved?.yaw??start,drag=null,frame=0,playing=false,started=0,disposed=false;
+    let yaw=saved?.yaw??start,drag=null,frame=0,playing=false,started=0,disposed=false,spread=saved?.spread??0;
     if(saved){slider.value=saved.pose;profile.value=saved.profile;layout.value=saved.layout}
     function explain(){
+      find('.sv-step').hidden=layout.value!=='free';
+      find('.sv-readout').hidden=layout.value!=='free';
+      root.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.step===spread));
       const counts=panels.straight[layout.value];
       const meaning={free:'Each band follows its body part. This leaves a gap at the pelvis.',
         fixed:'All bands stay with the pelvis. Watch the raised thigh move out of its band.',
         half:'Each moving band turns half as far as the body part.',
         linked:'Each band follows a fixed fraction of the bend, chosen in one pose.',
         fit:'The software repositions every band for each pose.'};
-      find('.sv-result').textContent=meaning[layout.value]+' A band cut through its own body part in '+counts.any+' of '+counts.samples+' checks across all builds. Other overlaps remain.';
+      const variant=data['body-step'].variants.find(v=>v.degrees===spread);
+      find('.sv-result').textContent=layout.value==='free'?
+        `The bands follow each leg, but their connection to the pelvis is unresolved. The two thigh bands touched or crossed in ${variant.counts.bands} of ${variant.samples} poses across all seven builds.`:
+        meaning[layout.value]+' A band cut through its own body part in '+counts.any+' of '+counts.samples+' checks across all builds. Other overlaps remain.';
     }
+    root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{spread=+b.dataset.step;explain();paint()});
     function pause(){playing=false;play.textContent='Play'}
     play.onclick=()=>{
       if(playing)pause();
@@ -94,8 +105,17 @@ const systemView=(()=>{
         }
         const pose=bodyMotion.pose(motion.plan,+slider.value);
         const size=bodyMotion.proportions(profiles[+profile.value],profiles[0]);
-        const results=bodyMotion.evaluate(pose,size,layout.value,motion.ratios);
-        const parts=bodyMotion.scene(pose,size,results,'straight');
+        const parts=layout.value==='free'?bodyMotion.step(pose,size,spread):
+          bodyMotion.scene(pose,size,bodyMotion.evaluate(pose,size,layout.value,motion.ratios),'straight');
+        if(layout.value==='free'){
+          const variant=data['body-step'].variants.find(v=>v.degrees===spread);
+          const flags=variant.rows.find(r=>r.profile===profiles[+profile.value].id).flags[+slider.value];
+          const contact=k=>flags[data['body-step'].types.indexOf(k)]==='1';
+          const label=contact('opposite')?'Band meets opposite thigh':contact('bands')?'Thigh bands meet':'No contact between bands';
+          const note=find('.sv-readout');
+          if(note.textContent!==label)note.textContent=label;
+          note.classList.toggle('hit',contact('opposite')||contact('bands'));
+        }
         find('output').textContent=pose.label;
         slider.setAttribute('aria-valuetext',pose.label+', frame '+slider.value);
         const dpi=drag||playing?1:Math.min(2,Math.max(1.5,devicePixelRatio));
@@ -126,7 +146,7 @@ const systemView=(()=>{
     const observer=new ResizeObserver(paint);
     observer.observe(canvas);paint();
     return ()=>{
-      saved={yaw,pose:slider.value,profile:profile.value,layout:layout.value};
+      saved={yaw,pose:slider.value,profile:profile.value,layout:layout.value,spread};
       disposed=true;observer.disconnect();cancelAnimationFrame(frame);
     };
   }

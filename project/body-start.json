@@ -1,0 +1,223 @@
+{
+  "scope": "Evaluate initial derivatives at two archived starts without taking a time step.",
+  "hashes": {
+    "scripts/body_start.py": "4ea2dbf0facc11275d9c373d250ecf17a302bc6a7a23dd8fae99fca066291577",
+    "project/body-balance.json": "0d2e9c15196bfe2ef62dec5d82aaabbe183255571b531c31bae25b2d1cb749b0",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "work/contact-rows-v1/protocol.json": "6c0ffe428d1dbe8140da9a1307738da11f4f4bfc8b1697a0c420f3889b8f14c4"
+  },
+  "limits": {
+    "linear_acceleration": 0.05,
+    "angular_acceleration": 0.05,
+    "speed": 0.005,
+    "angular_speed": 0.01,
+    "joint_gap": 1e-07
+  },
+  "wrench_limit_si": 1e-07,
+  "minimum_share": 0.1,
+  "cases": [
+    {
+      "kg": 110,
+      "frame_hash": "ba5725ec92c8465191b2805461d68b71ef694deb312dc13215ef212cd06be53a",
+      "original": {
+        "lower_fraction": 0.5,
+        "active_initial": {
+          "linear_acceleration": 8.623916298877093e-05,
+          "angular_acceleration": 0.000660072473865538,
+          "joint_gap": 3.722145839155691e-15,
+          "speed": 3.098240366148661e-06,
+          "angular_speed": 8.960474143632223e-05
+        },
+        "gates": {
+          "linear_acceleration": true,
+          "angular_acceleration": true,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "active_normal_N": 192.84706824739388,
+        "frozen_normal_N": 192.84706824739783,
+        "frozen_derivative": {
+          "linear_acceleration": 8.623916297873653e-05,
+          "angular_acceleration": 0.000660072473918905,
+          "joint_gap": 3.722145839155691e-15
+        },
+        "residual": {
+          "normal_error_N": 3.950617610826157e-12,
+          "pitch_error_Nm": 3.5456082514429e-12,
+          "max_wrench_error_si": 1.110152496286549e-11,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.20741126235492033,
+          "matched": true
+        },
+        "accepted": true
+      },
+      "changed_frozen": {
+        "lower_fraction": 0.55,
+        "active_initial": {
+          "linear_acceleration": 0.6814231003308052,
+          "angular_acceleration": 3.6168500218327626,
+          "joint_gap": 3.722145839155691e-15,
+          "speed": 2.9733321486971277e-06,
+          "angular_speed": 8.960474143632223e-05
+        },
+        "gates": {
+          "linear_acceleration": false,
+          "angular_acceleration": false,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "active_normal_N": 79.45833165738664,
+        "frozen_normal_N": 192.84706824739783,
+        "frozen_derivative": {
+          "linear_acceleration": 0.08140104583409198,
+          "angular_acceleration": 0.6869645781323658,
+          "joint_gap": 3.722145839155691e-15
+        },
+        "residual": {
+          "normal_error_N": 113.38873659001119,
+          "pitch_error_Nm": -12.544798652770197,
+          "max_wrench_error_si": 113.38873659001119,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.20741126235492033,
+          "matched": false
+        },
+        "accepted": false
+      },
+      "changed_rebalanced_record": {
+        "lower_fraction": 0.55,
+        "active_initial": null,
+        "gates": {
+          "linear_acceleration": true,
+          "angular_acceleration": true,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "residual": {
+          "normal_error_N": 4.547473508864641e-13,
+          "pitch_error_Nm": -9.583800419932231e-11,
+          "max_wrench_error_si": 9.595169103704393e-11,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.3529209234478701,
+          "matched": true
+        },
+        "accepted": true
+      }
+    },
+    {
+      "kg": 120,
+      "frame_hash": "af6c2a8171c24376b93cb32417a2b29482187a065d34a121d85404965a1ac368",
+      "original": {
+        "lower_fraction": 0.5,
+        "active_initial": {
+          "linear_acceleration": 6.190950685931025e-06,
+          "angular_acceleration": 9.039760568573949e-06,
+          "joint_gap": 1.831026719408895e-15,
+          "speed": 4.7159212347335417e-07,
+          "angular_speed": 7.367768873685314e-07
+        },
+        "gates": {
+          "linear_acceleration": true,
+          "angular_acceleration": true,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "active_normal_N": 206.50606552933937,
+        "frozen_normal_N": 206.50606552933937,
+        "frozen_derivative": {
+          "linear_acceleration": 6.190951466762124e-06,
+          "angular_acceleration": 9.039757705614724e-06,
+          "joint_gap": 1.831026719408895e-15
+        },
+        "residual": {
+          "normal_error_N": 0.0,
+          "pitch_error_Nm": -7.840128546376945e-11,
+          "max_wrench_error_si": 7.841549631848466e-11,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.1513866114743111,
+          "matched": true
+        },
+        "accepted": true
+      },
+      "changed_frozen": {
+        "lower_fraction": 0.55,
+        "active_initial": {
+          "linear_acceleration": 0.8444286496355832,
+          "angular_acceleration": 4.620820877906629,
+          "joint_gap": 1.831026719408895e-15,
+          "speed": 4.803389238248344e-07,
+          "angular_speed": 7.367768873685314e-07
+        },
+        "gates": {
+          "linear_acceleration": false,
+          "angular_acceleration": false,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "active_normal_N": 79.29027033966918,
+        "frozen_normal_N": 206.50606552933937,
+        "frozen_derivative": {
+          "linear_acceleration": 0.09287954801102105,
+          "angular_acceleration": 0.7847051883370537,
+          "joint_gap": 1.831026719408895e-15
+        },
+        "residual": {
+          "normal_error_N": 127.21579518967019,
+          "pitch_error_Nm": -26.265996063103337,
+          "max_wrench_error_si": 127.21579518967019,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.1513866114743111,
+          "matched": false
+        },
+        "accepted": false
+      },
+      "changed_rebalanced_record": {
+        "lower_fraction": 0.55,
+        "active_initial": null,
+        "gates": {
+          "linear_acceleration": true,
+          "angular_acceleration": true,
+          "speed": true,
+          "angular_speed": true,
+          "joint_gap": true
+        },
+        "residual": {
+          "normal_error_N": -2.842170943040401e-14,
+          "pitch_error_Nm": -1.1041834113711957e-11,
+          "max_wrench_error_si": 1.1041834113711957e-11,
+          "lost": [
+            false,
+            false
+          ],
+          "share": 0.27310111297231665,
+          "matched": true
+        },
+        "accepted": true
+      }
+    }
+  ]
+}
