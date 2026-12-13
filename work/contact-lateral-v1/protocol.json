@@ -1,0 +1,21 @@
+{
+  "question": "Can the centred, symmetric statics conclusion survive an off-centre virtual mass without prescribing equal left and right forces?",
+  "scope": "Static counterexamples on virtual surrogates only. No human or hardware operating parameters.",
+  "basis": "d597c61a",
+  "poses": "Eight equipment-specific layouts times the 54 poses from the frozen centre study. Preserve all prior signs and the minimum row share.",
+  "offsets_mm": [
+    -25,
+    -10,
+    0,
+    10,
+    25
+  ],
+  "offset_mode": "Shift only the surrogate COM in X as a hypothetical perturbation. Hold all other local points fixed. No assumed relationship to survey widths.",
+  "tests": [
+    "Solve all 12 separate body force and moment equations using independent left/right forces. Check original centred equilibrium before interpreting perturbations.",
+    "A: hold all geometry fixed. B: as an intentionally relaxed diagnostic only, permit pure lateral translation of both bodies together, leaving upper endpoints fixed and allowing arbitrary new support line lengths. No new friction, body rotation, or added reactions.",
+    "Derive a necessary condition from whole-system lateral force and moment equilibrium. Test the residual of the full system against 1e-7 in SI units. Treat non-unique point loads explicitly. Use positive feasible solutions for B only if found.",
+    "Compare mirrored cases, reconstruct loads independently, and preserve reported length differences. Branch arrangements in B do not establish compatible fixed lengths or admissible dynamics."
+  ],
+  "stop": "One frozen grid, no parameter tuning or design recommendations. Report mathematical exclusions and unknowns."
+}

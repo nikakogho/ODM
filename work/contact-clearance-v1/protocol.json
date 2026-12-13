@@ -1,0 +1,19 @@
+{
+  "question": "Do the point contacts alone expose the closest virtual approach to a support line?",
+  "scope": "Static virtual geometry only. No measured envelopes, hardware sizing, design changes, dynamics, stability, physical clearance or human use.",
+  "source_commit": "d597c61a",
+  "inputs": {
+    "work/contact-centre-v1/summary.json": "3e958ad403385a5234acce2e611230315b7915850d006a60575eee72ec927359",
+    "work/contact-mass-v1/summary.json": "ffad4604cd205e17669dc741fea80604783dcdc739b44f9b626b67ecfa3a63db",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc"
+  },
+  "poses": "Replay each of eight frozen by_mass shifts at all 54 original poses. Distinguish repeated COM and mass cases from unique geometry. No re-solving, tuning or interpolation.",
+  "axes": "XYZ in metres, X lateral, Y up from initial surrogate centre, Z towards wall Z=0. Rise translates eyes and rows, never anchors.",
+  "objects": "Two closed eye-to-anchor segments against all four fixed wall points and, separately, four hypothetical straight wall-normal segments at those X,Y from the nominal equipment Z plane to the wall. The proxy uses the fixed -0.65 m schematic plane even when COM varies. It is not actual component geometry.",
+  "method": "Clamp line projection for points. For segment pairs minimise squared Euclidean distance on the closed parameter square using boundary candidates and the unconstrained stationary point if interior. Save nearest positions and parameters. Check all proxy results independently by XY projection when the line Z falls within the proxy. Verify mirror symmetry.",
+  "numeric_tolerance_m": 1e-10,
+  "hypothetical_combined_radii_mm": [0, 5, 10, 20],
+  "historical_gap_mm": 10,
+  "decision": "Report centreline separation above numerical tolerance, envelope overlap or touch at distance <= combined radius and shortfall against the archived 10 mm residual gap at distance minus radius < 10 mm. Count point-only misses, flag unresolved finite envelopes. No verdict on physical fit.",
+  "controls": "Check crossing, skew, parallel and endpoint minima, reflection, combined-radius equality, historical nominal unshifted lateral offset and receipt reproducibility. Stop after this fixed sweep."
+}

@@ -23,10 +23,40 @@
   ],
   "tasks": [
     {
+      "id": 18,
+      "title": "Audit the equipment mass",
+      "owner": 3,
+      "state": "Active",
+      "finding": "Bought items have no measured masses on file.",
+      "next": "Separate published reference values from measured mass and unknowns.",
+      "source": "cost-review.md",
+      "ask": ""
+    },
+    {
+      "id": 17,
+      "title": "Test sideways mass shifts",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The prior comparison enforced left-right symmetry.",
+      "next": "Check both bodies in 3D with independent forces. Separate fixed geometry from an intentionally relaxed model.",
+      "source": "contact-centre.md",
+      "ask": ""
+    },
+    {
+      "id": 16,
+      "title": "Check support line clearance",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The static model has point contacts but no physical side structure.",
+      "next": "Compare line-to-point distances against explicit hypothetical side paths in 3D.",
+      "source": "contact-centre.md",
+      "ask": ""
+    },
+    {
       "id": 15,
       "title": "Check whether the layout fits",
       "owner": 1,
-      "state": "Next",
+      "state": "Active",
       "finding": "Ideal contact rows have no packaging limits. The equipment masses are still examples, not measured assemblies.",
       "next": "Compare the virtual contact envelope with supported geometry and clearances. Keep missing bounds explicit. Do not order parts from the static result.",
       "source": "contact-centre.md",
@@ -174,6 +204,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 15,
+      "text": "Started 3D clearance, sideways balance and inventory checks."
+    },
     {
       "date": "2026-12-13",
       "id": 14,
