@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Sliding contact",
-  "brief": "The model balances off centre when the two bodies can slide relative to each other. We are checking the contact surface and nearby paths.",
+  "focus": "Contact and fit",
+  "brief": "Two sliding models balanced off centre. The closest simulated gap shrank from 9.8 to 5.6 mm. Real clearance is still unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 25,
+      "title": "Resolve missing contact geometry",
+      "owner": 1,
+      "state": "Blocked",
+      "finding": "Both ideal contacts can balance. The closest approach depends on surfaces we do not yet have. The ballast box cannot stand in for a person.",
+      "next": "Reopen when the side surfaces, back contact and a posed body envelope share a coordinate frame. Keep the hardware decision on hold.",
+      "source": "contact-face.md",
+      "ask": ""
+    },
+    {
       "id": 24,
       "title": "Check the finite back surface",
       "owner": 2,
-      "state": "Active",
-      "finding": "The first sliding model puts the plane on the carrier. The archived sketch puts the surface on the surrogate.",
-      "next": "Reverse the surface assumption and check finite face bounds, lengths and forces.",
-      "source": "contact-relative.md",
+      "state": "Done",
+      "finding": "The reversed ideal contact remained inside the virtual box face for all 1,728 off-centre cases. Treating both surfaces as flat would invalidate those earlier poses.",
+      "next": "Keep the two point-contact results distinct. Actual contact behaviour and repeatability remain unmeasured.",
+      "source": "contact-face.md",
       "ask": ""
     },
     {
       "id": 23,
       "title": "Recheck side paths after displacement",
       "owner": 2,
-      "state": "Active",
-      "finding": "An off-centre solution changes the support and side path coordinates.",
-      "next": "Replay the original clearance checks using the displaced coordinates, with matched centred controls.",
-      "source": "contact-relative.md",
+      "state": "Done",
+      "finding": "The closest straight side path gap fell from 9.8 to 5.6 mm. Of 1,728 cases, 96 fell below the old reference after displacement, compared with 32 matched centred cases.",
+      "next": "Keep the off-centre examples. Replace hypothetical paths with finite surfaces when supported geometry exists.",
+      "source": "relative-clearance.md",
       "ask": ""
     },
     {
@@ -57,9 +67,9 @@
       "title": "Inspect virtual clearances in 3D",
       "owner": 0,
       "state": "Done",
-      "finding": "The Evidence viewer covers all 72 centred scenes. It compares wall points with hypothetical side paths and shows thickness sensitivity.",
-      "next": "Keep these centred scenes separate from any displaced model.",
-      "source": "contact-clearance.md",
+      "finding": "The viewer pairs 72 centred scenes with the closest shifted examples. Compare the same pose with and without a sideways mass offset.",
+      "next": "Keep the ideal sliding model labelled and separate from the finite-face comparison.",
+      "source": "relative-clearance.md",
       "ask": ""
     },
     {
@@ -264,6 +274,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 23,
+      "text": "The closest simulated gap fell to 5.6 mm off centre. Paired scenes are now available in Evidence."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 24,
+      "text": "Reversing the contact also worked on the virtual box. Real contact behaviour remains open."
+    },
     {
       "date": "2026-12-13",
       "id": 22,

@@ -71,11 +71,19 @@ class DeskTests(unittest.TestCase):
                          [m['kg'] for m in self.data['masses']])
         self.assertEqual(c['stats']['unique_scenes'], 72)
         for m in c['by_mass']:
+            keys = lambda rows: {(s['height_m'], s['rise_m']) for s in rows}
+            self.assertEqual(keys(m['moved']), keys(m['scenes']))
+            self.assertEqual(len(m['moved']), 9)
+            for s in m['moved']:
+                ref = next(v for v in m['scenes'] if s['pose_index'] in v['pose_indices'])
+                self.assertEqual(s['baseline_m'], ref['proxy']['distance_m'])
             self.assertEqual(sorted(i for s in m['scenes'] for i in s['pose_indices']), list(range(54)))
             self.assertEqual({(s['height_m'], s['rise_m']) for s in m['scenes']},
                              {(h, r) for h in (1.25, 1.5, 1.75) for r in (0, .025, .05)})
         self.assertEqual(self.data['lateral']['fixed']['feasible'], 0)
         self.assertEqual(self.data['lateral']['relaxed']['feasible'], 1728)
+        self.assertEqual(self.data['lateral']['relative']['feasible'], 1728)
+        self.assertEqual(c['displaced']['by_radius'][0]['proxy_gap_shortfall'], 96)
         self.assertEqual(self.data['body-envelope']['sample_n'], self.data['fit']['sample_n'])
         self.assertIsNone(self.data['mass-evidence']['measuredTotalKg'])
         self.assertEqual(self.data['mass-bridge']['rows'], 107)

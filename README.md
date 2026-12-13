@@ -4,13 +4,13 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**[Explore 72 scenes in 3D locally](http://127.0.0.1:8765/#evidence)** · [Try the sizing controls](http://127.0.0.1:8765/#controls) · [Printable tabletop prototype](desk/adjustment-sheet.svg) · [Control comparison](docs/adjustment.md)
+**[Explore 72 paired scenes in 3D locally](http://127.0.0.1:8765/#evidence)** · [Try the sizing controls](http://127.0.0.1:8765/#controls) · [Printable tabletop prototype](desk/adjustment-sheet.svg) · [Control comparison](docs/adjustment.md)
 
 | Question | Latest evidence |
 | --- | --- |
-| What changed the balance result? | [Relative motion on an ideal sliding plane](docs/contact-relative.md) allowed all 1,728 off-centre cases to balance at unchanged lengths. Real contact behaviour remains unknown. |
+| What changed the balance result? | [Relative motion on an ideal sliding plane](docs/contact-relative.md) allowed all 1,728 off-centre cases to balance at unchanged lengths. [Reversing the contact](docs/contact-face.md) also worked on a virtual ballast box. |
 | Does the virtual layout tolerate a sideways mass shift? | [0 of 1,728 off-centre cases](docs/contact-lateral.md) balanced at fixed geometry. [Rotating both bodies together](docs/contact-rotation.md) cannot resolve this with the original lengths. |
-| Can we trust the space around the wall points? | [72 virtual scenes](docs/contact-clearance.md) reveal a 9.8 mm approach to a hypothetical side path. [5,427 of 5,428 survey records](docs/body-envelope.md) exceed the ballast box in width or depth. Physical clearance remains open. |
+| Can we trust the space around the wall points? | The closest hypothetical side path gap fell from [9.8 mm centred](docs/contact-clearance.md) to [5.6 mm off centre](docs/relative-clearance.md). [5,427 of 5,428 survey records](docs/body-envelope.md) exceed the ballast box in width or depth. Physical clearance remains open. |
 | Is the 40 kg example a real package? | [107 archived entries](docs/mass-bridge.md) total 66.743 kg. [The motor estimate](docs/mass-evidence.md) accounts for 2.8 kg. No owned item has a measured mass on file. |
 | Can the old fixture simply get lighter? | [432 static checks](docs/contact-mass.md) exposed a problem with the original layout. [A separate virtual layout for each equipment mass](docs/contact-centre.md) recovered all 54 cases per mass. Physical clearance remains unknown. |
 | Can the same rig fit different people? | [Two manufacturers’ charts checked against 5,428 profiles](docs/fit-coverage.md). Each single size excluded some heights. Adjustment at donning remains unverified. |

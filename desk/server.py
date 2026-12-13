@@ -17,7 +17,7 @@ ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'mass-evidence', 'mass-bridge')
-SOURCES = ['contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
+SOURCES = ['contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
@@ -128,6 +128,11 @@ class Desk(BaseHTTPRequestHandler):
                 tables['lateral']['relative'] = relative['off_centre']
                 tables['clearance'] = {k: clearance[k] for k in
                                        ('by_mass', 'historical_gap_mm', 'hypothetical_combined_radii_mm', 'stats')}
+                moved = json.loads((ROOT / 'work/relative-clearance-v1/summary.json').read_bytes())
+                tables['clearance']['displaced'] = moved['displaced']
+                for layout in tables['clearance']['by_mass']:
+                    layout['moved'] = [s for s in moved['viewer_scenes']
+                                       if s['equipment_kg'] == layout['equipment_kg']]
                 revised = {t['equipment_kg']: t for t in centre['by_mass']}
                 tables['masses'] = [dict(kg=round(t['equipment_kg'], 3), passed=t['passed'],
                                          cases=len(t['shares']), minimum=min(t['shares']),

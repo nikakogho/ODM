@@ -93,7 +93,7 @@ function evidence(){
     <section class="card inset"><div class="line"><h2>What happens off centre?</h2>${source('contact-lateral.md','Study')}</div>
     <p>Moving the surrogate’s centre of mass 10 or 25 mm sideways gave different results depending on which parts could move.</p>
     <div class="review">${state('Model')}<div><b>${count(relative.feasible)} / ${count(relative.cases)} balanced with sliding contact</b>
-    <p>Both support lines and four straps kept their lengths. The largest slide was ${relative.max_slide_mm.toFixed(2)} mm on an ideal frictionless plane. ${source('contact-relative.md','Sliding model')}</p></div></div>
+    <p>Both lines and four straps kept their lengths. The largest slide was ${relative.max_slide_mm.toFixed(2)} mm on an ideal frictionless plane. Reversing which body supplies the surface also worked in the model. ${source('contact-relative.md','Sliding model')} · ${source('contact-face.md','Finite face')}</p></div></div>
     <div class="review">${state('Failed')}<div><b>${fixed.feasible} / ${count(fixed.cases)} balanced with fixed geometry</b>
     <p>Letting the two bodies rotate together still cannot recover balance with equal, fixed line lengths.</p></div></div>
     <div class="review">${state('Relaxed')}<div><b>${count(relaxed.feasible)} / ${count(relaxed.cases)} balanced with changed lengths</b>
