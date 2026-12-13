@@ -1,0 +1,19 @@
+{
+  "question": "Does the October preattached 120 kg moving power-loss case agree at finer timesteps under the same limits?",
+  "reference": "docs/contact-first-contract-2026-10-23.md",
+  "configuration": "E02 original pickup, 120 kg person plus unchanged N10 mass subtotal, E04 AuditWorld, dual_drive_power_loss at 2.5 s, unchanged controller and equations. Only dt varies.",
+  "retained_pair_s": [0.0005, 0.00025],
+  "new_steps_s": [0.00025, 0.000125, 0.0000625],
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2.0,
+    "fault_descent_m": 0.15
+  },
+  "each": "Use all existing contact_assisted_screen.assess checks including prescribed fault code and held state. Check actual fault tick at 2.5 s, report phase transitions and peak timing. Report feet screen separately.",
+  "decision": "Compare consecutive fresh steps. Require both individual passes, identical inputs, same expected outcome, aligned fault injection and both output limits on each pair. Report the first pair even if the second disagrees. Only call two-pair agreement if both pass. No extrapolation. Preserve the failed historical pair.",
+  "budget": "Run concurrently on separate cores for at most 360 s simulation wall time. Retain partial findings if the optional 0.0625 ms run times out. No finer steps, model changes or threshold edits.",
+  "scope": "One reduced pad-supported scenario only. No full mass range, physical fit, hardware or fault-envelope claim."
+}

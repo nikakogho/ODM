@@ -23,6 +23,16 @@
   ],
   "tasks": [
     {
+      "id": 11,
+      "title": "Prototype independent adjustments",
+      "owner": 1,
+      "state": "Active",
+      "finding": "Back length and waist vary even at the same mass.",
+      "next": "Compare linked and independent settings on real profiles, then make a scale demonstrator. Keep physical fit separate.",
+      "source": "fit-study.md",
+      "ask": ""
+    },
+    {
       "id": 1,
       "title": "Match fit data to real sizing charts",
       "owner": 1,
@@ -36,7 +46,7 @@
       "id": 2,
       "title": "Check matching body measurements",
       "owner": 2,
-      "state": "Next",
+      "state": "Active",
       "finding": "Stage 9A uses independent torso and pelvis boxes. A circumference does not determine width and depth. There is no validated conversion to the five survey dimensions.",
       "next": "Once candidate limits exist, check all five measurements together for each profile using the same landmarks. Report excluded and unresolved profiles separately. Keep reach and repeatability open.",
       "source": "fit-study.md",
@@ -46,7 +56,7 @@
       "id": 3,
       "title": "Price reuse against alternatives",
       "owner": 3,
-      "state": "Next",
+      "state": "Active",
       "finding": "Owned equipment is optional. The receipt says Dual 75100 with aluminium PCB. The Pro suffix remains unverified.",
       "next": "Compare incremental cost for a common scope, including interfaces, fabrication and testing. Keep uncertain costs unpriced.",
       "source": "cost-review.md",
@@ -56,9 +66,9 @@
       "id": 4,
       "title": "Resolve the 120 kg power-loss result",
       "owner": 2,
-      "state": "Blocked",
+      "state": "Active",
       "finding": "Two numerical resolutions disagree on peak tension by 3.299 N against a 2 N limit. The finer run alone cannot close this.",
-      "next": "Revisit with a predeclared numerical comparison if the drive model carries forward. Keep the fault claim open.",
+      "next": "Run three finer resolutions with the original limits. Compare event timing, energy and peak tension. Preserve the failed October comparison.",
       "source": "evidence-review.md",
       "ask": ""
     },
@@ -124,6 +134,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 11,
+      "text": "Started parallel fit, sizing, simulation and cost checks."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 4,
+      "text": "Fixed the test criteria before rerunning the 120 kg case."
+    },
     {
       "date": "2026-12-13",
       "text": "Set up public progress tracking on GitHub.",
