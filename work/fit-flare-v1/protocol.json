@@ -1,0 +1,20 @@
+{
+  "question": "Does the hip-based rule reduce the number of full drawings with contact at the same mean added lower-section area?",
+  "inputs": {
+    "desk/fit-model.js": "9ad7354c8d7bfd478c1ee5ad8b2aadb1258ba3f8bd463213f340093744aca6ca",
+    "desk/fit-intersections.js": "d67b21e7da45c50bb992dc8bdaa8329cd0198b56f9a8e0f3d5bc1bd1069ef324",
+    "desk/fit-flare.js": "2631632627aaa5d843273a0612055c5342ece8d251163b9003de92498957247b",
+    "work/fit-sweep-v1/summary.json": "1439a7cf186c9f7255208daefa81658f7ff7c758092277d29c41cb68e3052e34",
+    "work/fit-profile-v1/summary.json": "aef67dccb5f435ea7e193535cd7dfcb8c1cdfb73e7523adc8ea53c4c19e34e9f"
+  },
+  "sample": "Same 5428 verified survey inputs and audits as fit-sweep-v1. No individual records persisted. Independent width and depth only.",
+  "variants": [
+    "straight",
+    "fixed",
+    "hip"
+  ],
+  "k": 0.1797427363012976,
+  "change": "In the six elliptical bands, add delta times max(0,-y/44) to the width radius, inserting rings at y=0. Delta in mm is zero, five or k times the positive excess of hip over waist width. The upper binding is entirely above y=0. No other geometry changes.",
+  "check": "Reproduce the original 1535 affected drawings and 1314 with waist contact. Count any vest/torso surface contact and waist contacts by version, paired improvements and regressions against straight and fixed. Preserve exclusions and errors.",
+  "decision": "Prefer hip for the concept view if both total and waist contacts decrease versus both controls without new overall contacts. Otherwise retain straight for comparison. Same survey, same synthetic contours. No physical fit inference."
+}
