@@ -1,0 +1,11 @@
+{
+  "question": "Is changing the distribution of wall pressure alone enough to keep the seven original trajectories unchanged under the prescribed external moment?",
+  "scope": "Counterfactual arithmetic over saved nominal states only. No trajectory rerun or claim about motions that can deviate. Positive 110 and 120 kg tilt observations already known.",
+  "input": "Use all 3697 frames of project/span-replay.json, the recorded half-cosine and both signs of kg times fixture gravity times 0.025 m. Freeze total wall force, all other loads, positions and accelerations. Allow arbitrary redistribution at each saved time.",
+  "tests": [
+    "With unchanged contacts, allow any nonnegative split subject to the original per-point utilization limit and 10 percent minimum share.",
+    "Drop the share constraint to check complete unloading.",
+    "Remove the two points and allow any force height in the original model height gate. This is a necessary condition only. A violation excludes preserving this path under the assumptions regardless of the point spacing."
+  ],
+  "decision": "Report first sampled exclusions, largest shortfall and limiting condition. Cross-check against pressure-weighted heights and original unperturbed trajectories. Ignore apparent violations within 0.001 N m of rounding. No search or extra trajectories. Stop if stored series fail baseline checks."
+}

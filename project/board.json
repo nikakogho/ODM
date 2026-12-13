@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "One spacing worked in seven climbs",
-  "brief": "All seven simulations climbed half a metre and held. The model knew the starting balance for each load. We are testing how much it can change during the climb.",
+  "focus": "Changing balance exposed a limit",
+  "brief": "All seven prepared climbs held. With an added turning force in one direction, the 110 and 120 kg simulations lost pressure at the lower point and tilted. We are checking what a change in pressure could fix.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,12 +23,32 @@
   ],
   "tasks": [
     {
+      "id": 40,
+      "title": "Could a different pressure split keep the original path?",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The two high-mass cases tilted. We can check whether a different pressure split could even preserve the intended path.",
+      "next": "Check the recorded forces against each contact and the model height limit. No new simulated climbs.",
+      "source": "span-sensitivity.md",
+      "ask": ""
+    },
+    {
+      "id": 39,
+      "title": "Can we reuse the old body drawing?",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The older simulation has stand-in shapes for arms. We need to check their coordinates against the lines in the new replay.",
+      "next": "Check registration and look for a clear overlap. Treat the shapes as placeholders only.",
+      "source": "stage-09a.md",
+      "ask": ""
+    },
+    {
       "id": 38,
       "title": "Test changing balance during motion",
       "owner": 2,
-      "state": "Active",
-      "finding": "The first run hit the tilt limit at 110 and 120 kg in one direction. The zero case reproduced both hashes. Two checks compared lists with tuples.",
-      "next": "Repeat the same eight cases and verify both contacts from the saved body states.",
+      "state": "Done",
+      "finding": "All eight motion records repeated exactly. The 110 and 120 kg loads lost lower contact and hit the tilt limit in one direction. Six runs failed the final frame count check.",
+      "next": "Keep the result diagnostic. The coarser tilt runs missed energy limits. No tuning or extra runs.",
       "source": "span-sensitivity.md",
       "ask": ""
     },
@@ -404,6 +424,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 40,
+      "text": "Opened a force balance check using only the saved nominal motion."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 38,
+      "text": "All eight trajectories reproduced. Six final frame counts remain unmatched. Retained both reports and the failed checks."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 39,
+      "text": "Opened a check on whether the older simulated body shapes can be reused in the climb view."
+    },
     {
       "date": "2026-12-13",
       "id": 38,
