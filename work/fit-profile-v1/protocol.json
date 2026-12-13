@@ -1,0 +1,19 @@
+{
+  "question": "At one lower waist section, can the hip measurement reduce both lateral overlap and deviation from a reference gap, at equal average added area?",
+  "sample": "All 5428 survey inputs under the same fit_forms source, hashes and label grid checks. No records saved.",
+  "base": "Separate waist dimensions W,D and measured hip width H. Analyse centred, axis-aligned cross-sections only at y = -44 mm, no mesh change.",
+  "body": "Radii W/2 + alpha*(H-W)/2 and (D/2)*(1+beta). The original synthetic torso interpolation gives alpha=0.44, beta=0.03872. Test the full factorial.",
+  "alpha": [
+    0.25,
+    0.44,
+    0.65
+  ],
+  "beta": [
+    0.02,
+    0.03872,
+    0.08
+  ],
+  "liner": "Radii W/2+10+delta and D/2+10. Straight delta=0. Fixed delta=5 mm. Hip-informed delta=k*max(0,H-W) with k chosen once so mean added ellipse area equals fixed (weight D/2+10).",
+  "metrics": "Count nonpositive gaps by axis and overall, newly affected inputs against straight and fixed, lateral gap deviation from 10 mm (mean absolute, nearest-rank p95 absolute and worst absolute), minimum signed gap and maximum excess. Retain failures and report same-input reversals.",
+  "decision": "Favour hip input for further visual investigation only if it reduces lateral contacts and mean absolute lateral deviation versus fixed under every alpha. Report any worse tail or different overall conclusion. Preserve straight as reference. No independent validation, no physical or coverage inference."
+}
