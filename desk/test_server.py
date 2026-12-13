@@ -67,11 +67,14 @@ class DeskTests(unittest.TestCase):
 
     def test_vest_viewer(self):
         self.assertEqual(len(self.data['fit-forms']['forms']), 5)
-        self.assertEqual(self.data['fitSweep'], dict(total=5428, independent=1535, linked=3465))
+        sample = self.data['fitSweep']
+        self.assertEqual((sample['total'], sample['independent'], sample['linked']), (5428, 1535, 3465))
+        self.assertGreater(sample['k'], 0)
+        self.assertEqual((sample['hip'], sample['fixed'], sample['preferred']), (314, 669, 'hip'))
         self.assertAlmostEqual(self.data['waistShape']['maximumMm'], 38.906452)
         home = self.request('/')[1]
         for asset in ('fit-view.js', 'fit-view.css', 'fit-render.js', 'fit-glb.js',
-                      'fit-intersections.js', 'fit-model.js'):
+                      'fit-intersections.js', 'fit-model.js', 'fit-flare.js'):
             self.assertEqual(self.request('/' + asset)[0], 200)
             if asset != 'fit-intersections.js':
                 self.assertIn(asset.encode(), home)

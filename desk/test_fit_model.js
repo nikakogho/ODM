@@ -6,7 +6,7 @@ const {minimax}=require('../work/waist-shape-v1/summary.json');
 const model=require('./fit-model');
 const {draw}=require('./fit-render');
 const {encode}=require('./fit-glb');
-const {baseline}=require('../scripts/export_fit');
+const {baseline,reference:referenceMesh}=require('../scripts/export_fit');
 const {report,audit}=require('../scripts/fit_intersections');
 const reference=forms.find(f=>f.id==='D5');
 
@@ -66,8 +66,19 @@ test('ten base drawings and GLBs have matching closed geometry and consistent sc
   }
 });
 
-test('committed baseline is the same export as the dashboard default',()=>{
+test('both committed meshes match dashboard exports',()=>{
   assert.ok(fs.readFileSync(require.resolve('../concepts/fit-shell-v1.glb')).equals(baseline()));
+  assert.ok(fs.readFileSync(require.resolve('../concepts/fit-shell-v2.glb')).equals(encode(referenceMesh(true))));
+});
+
+test('wider hips illustration demonstrates a waist crossing and a change of outline',()=>{
+  const f={...reference,hipWidth:reference.waistWidth+80};
+  const parts=model.build(f,model.select(f,'independent',minimax.ratio));
+  const {apply}=require('./fit-flare');
+  const {budget}=require('../work/fit-profile-v1/summary.json');
+  assert.ok(audit(parts).contacts.some(c=>c.part==='Inner liner'));
+  assert.ok(audit(apply(parts,5)).contacts.some(c=>c.part==='Inner liner'));
+  assert.equal(audit(apply(parts,budget.k*80)).contactPairs,0);
 });
 
 test('surface results reproduce, including the three contact cases',()=>{

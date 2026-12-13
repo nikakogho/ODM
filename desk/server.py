@@ -18,7 +18,7 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['fit-sweep.md', 'fit-shell.md', 'fit-forms.md', 'waist-shape.md',
+SOURCES = ['fit-perimeter.md', 'fit-flare.md', 'fit-profile.md', 'fit-sweep.md', 'fit-shell.md', 'fit-forms.md', 'waist-shape.md',
            'phase-boundary.md', 'span-refine.md', 'articulated-overlay.md', 'arm-reach.md', 'arm-width.md',
            'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
            'span-disturbance.md', 'span-bounds.md', 'span-proxy.md', 'span-offset.md', 'frame-audit.md',
@@ -30,6 +30,7 @@ SOURCES = ['fit-sweep.md', 'fit-shell.md', 'fit-forms.md', 'waist-shape.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+          '/fit-flare.js': 'fit-flare.js',
           '/fit-view.css': 'fit-view.css', '/fit-view.js': 'fit-view.js', '/fit-model.js': 'fit-model.js',
           '/fit-glb.js': 'fit-glb.js', '/fit-render.js': 'fit-render.js', '/fit-intersections.js': 'fit-intersections.js',
           '/climb.css': 'climb.css', '/climb.js': 'climb.js', '/climb-scene.js': 'climb-scene.js',
@@ -185,8 +186,11 @@ class Desk(BaseHTTPRequestHandler):
                 tables['climbs'] = climb_comparison()
                 tables['waistShape'] = json.loads((ROOT / 'work/waist-shape-v1/summary.json').read_bytes())['minimax']
                 sweep = json.loads((ROOT / 'work/fit-sweep-v1/summary.json').read_bytes())
+                flare = json.loads((ROOT / 'work/fit-flare-v1/summary.json').read_bytes())
                 tables['fitSweep'] = dict(total=sweep['valid'], independent=sweep['independent']['contact'],
-                                          linked=sweep['linked']['contact'])
+                                          linked=sweep['linked']['contact'], k=flare['k'],
+                                          hip=flare['hip']['contact'], fixed=flare['fixed']['contact'],
+                                          preferred='hip' if flare['preferHipForDrawing'] else 'independent')
                 overlay = json.loads((ROOT / 'work/articulated-overlay-v1/summary.json').read_bytes())
                 runs = overlay['runs']
                 tables['posture'] = dict(plot=overlay['plot'],checks=sum(r['frames']*2 for r in runs),

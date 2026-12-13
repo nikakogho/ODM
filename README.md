@@ -4,11 +4,13 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-![First visual vest concept from the back, side and front](concepts/fit-shell-v1.png)
+![Revised visual vest concept from the back, side and front](concepts/fit-shell-v2.png)
 
-**[Rotate the vest on the local dashboard](http://127.0.0.1:8765/#overview)** · [Download the reference 3D file](concepts/fit-shell-v1.glb?raw=true) · [Read the model notes](docs/fit-shell.md)
+**[Rotate the vest on the local dashboard](http://127.0.0.1:8765/#overview)** · [Download the revised 3D file](concepts/fit-shell-v2.glb?raw=true) · [Read the model notes](docs/fit-shell.md)
 
-The first vest is an editable visual study with no lifting hardware. The [five examples](docs/fit-forms.md) missed a problem. Using the [full set of survey measurements](docs/fit-sweep.md), the vest crossed the mannequin in **1,535 of 5,428 drawings** with separate waist width and depth, and **3,465** with a [fixed proportion](docs/waist-shape.md). Most remaining overlaps involved the waist lining. Physical fit remains unknown.
+The vest is an editable visual study with no lifting hardware. Changing its lower edge to [follow hip width](docs/fit-flare.md) reduced mannequin overlaps from **1,535 to 314 of 5,428 drawings**. The revised vest still crosses the shoulders or back in some cases.
+
+**Physical fit is unknown.** The [mannequin waist](docs/fit-perimeter.md) was about 50 mm smaller around than measured at the median. The model cannot establish fit for the 60–120 kg range.
 
 **The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. [Two finer time steps](docs/span-refine.md) agreed on both failures and both successful controls. The combined check failed because of [one status label at 4.00 s](docs/phase-boundary.md).
 

@@ -52,11 +52,11 @@ function overview(){
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
       <div class="fv-chart">
         <b>Drawings with overlap · ${sample.total.toLocaleString('en-GB')} per version</b>
-        ${[['independent','Separate axes'],['linked','Fixed ratio']].map(([key,name])=>`<div>${name}
+        ${[['hip','Hip width'],['fixed','Same flare'],['independent','Straight edge'],['linked','Fixed ratio']].map(([key,name])=>`<div>${name}
           <progress aria-label="${name} with overlap" value="${sample[key]}" max="${sample.total}"></progress>
           <b>${(100*sample[key]/sample.total).toFixed(1)}%</b></div>`).join('')}
       </div>
-      <div class="motion-links">${source('fit-sweep.md','Full comparison')}${source('fit-forms.md','Torso examples')}
+      <div class="motion-links">${source('fit-perimeter.md','Mannequin limits')}${source('fit-flare.md','Lower edge study')}
         <a class="link" href="#evidence">Tilt results ${icon('arrow')}</a></div>
     </section>
     <section class="card summary">${spend()}

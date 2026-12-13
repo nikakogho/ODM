@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "The waist still needs work",
-  "brief": "The five examples above missed a problem. Across the full survey, 1,535 drawings still overlapped the mannequin with separate width and depth. Most overlaps involved the waist lining. Physical fit remains unknown.",
+  "focus": "The mannequin underestimates waist size",
+  "brief": "Following hip width cut overlaps from 1,535 drawings to 314. But the mannequin measures about 50 mm too small around the waist at the median. Real fit remains unknown. A separate climb simulation still tilted at 110 and 120 kg under disturbance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 57,
+      "title": "Validate the vest against real torso contours",
+      "owner": 1,
+      "state": "Blocked",
+      "finding": "The survey does not release matching 3D scans. Our model shares shape assumptions with the vest and cannot validate real fit.",
+      "next": "A separate assessment needs matched contours, landmarks and posture plus physical garment evidence. Keep this drawing separate from load or stability decisions.",
+      "source": "fit-shell.md",
+      "ask": ""
+    },
+    {
+      "id": 56,
+      "title": "Does the mannequin reproduce a measured waist?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The model waist perimeter fell short in 5,422 of 5,428 comparisons. The median shortfall was 49.6 mm. Even a much smoother outline missed by 49.1 mm at the median.",
+      "next": "Keep the comparison visual. The measurements alone do not locate the missing contour.",
+      "source": "fit-perimeter.md",
+      "ask": ""
+    },
+    {
+      "id": 55,
+      "title": "Compare three lower edges in 3D",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The revised lower edge removed waist crossings from the model. 314 drawings still had shoulder or back crossings.",
+      "next": "Keep this version as the visual default and check the mannequin assumptions.",
+      "source": "fit-flare.md",
+      "ask": ""
+    },
+    {
       "id": 54,
       "title": "Does the lower edge need to follow hip width?",
       "owner": 1,
-      "state": "Active",
-      "finding": "The inner waist lining crossed 1,314 simulated forms.",
-      "next": "Compare two shapes with equal average area across several assumed body contours.",
-      "source": "fit-sweep.md",
+      "state": "Done",
+      "finding": "At equal mean added area, using hip width reduced the average gap error in all nine assumed contour comparisons. Depth changes still broke the model.",
+      "next": "Check the revision in three dimensions.",
+      "source": "fit-profile.md",
       "ask": ""
     },
     {
@@ -564,6 +594,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 56,
+      "text": "Found a 49.6 mm median mismatch between the mannequin waist and the recorded circumference."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 55,
+      "text": "Reduced overlaps from 1,535 to 314 drawings by following hip width."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 54,
+      "text": "Compared side gaps under nine lower waist contour assumptions."
+    },
     {
       "date": "2026-12-13",
       "id": 53,

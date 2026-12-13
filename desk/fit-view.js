@@ -1,12 +1,12 @@
 const fitView=(()=>{
   const names={'D5':'Reference torso','D5-wide':'Wider, flatter waist','D5-deep':'Deeper, narrower waist',
-    'C6':'Longer back','D4':'Shorter back'};
+    'C6':'Longer back','D4':'Shorter back','demo':'Wider hips · illustration'};
   const angles=[['Angled',.54,.16],['Back',0,0],['Side',Math.PI/2,0],['Front',Math.PI,0]];
   function mount(root,data){
     const get=q=>root.querySelector(q);
     const forms=data['fit-forms'].forms,ratio=data.waistShape.ratio;
     let yaw=angles[0][1],pitch=angles[0][2],drag=null,frame=0;
-    let form,meshes,mode='independent',setting,worker,timer,revision=0,highlight=new Set();
+    let form,meshes,mode=data.fitSweep.preferred,setting,worker,timer,revision=0,highlight=new Set();
     const fields=[['width','Waist width'],['depth','Waist depth'],['height','Shoulder height']];
     root.innerHTML=`<div class="fv-stage">
         <div class="fv-tools"><div class="fv-group">${angles.map(([name],i)=>
@@ -17,13 +17,16 @@ const fitView=(()=>{
         <div class="fv-caption"><span>Drag to rotate</span><span>Visual study · No lifting hardware</span></div>
       </div>
       <div class="fv-controls">
-        <div class="eyebrow">Concept 01 · Fit study</div>
-        <h2>The first vest model</h2>
-        <p>The vest changes with the grey mannequin. Try a wider waist, then switch to a fixed ratio to see where the shapes overlap.</p>
+        <div class="eyebrow">Concept 02 · Fit study</div>
+        <h2>Compare vest shapes</h2>
+        <p>Try the wider hips example with a straight lower edge. Orange highlights overlap with the grey mannequin.</p>
         <label>Example torso<select>${Object.entries(names).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select></label>
-        <div class="fv-group" role="group" aria-label="Waist shape">
-          <button data-mode="independent">Separate width &amp; depth</button><button data-mode="linked">Fixed ratio</button>
-        </div>
+        <label>Vest shape<select class="fv-shape">
+          <option value="hip">Follows hip width</option>
+          <option value="fixed">Same flare for everyone</option>
+          <option value="independent">Straight lower edge</option>
+          <option value="linked">Straight edge with fixed waist ratio</option>
+        </select></label>
         <div class="fv-result" aria-live="polite"></div>
         <details><summary>Adjust the drawing</summary>
           ${fields.map(([id,name])=>`<label class="fv-field">${name}<output></output>
@@ -34,6 +37,8 @@ const fitView=(()=>{
         <a class="link" href="/docs/fit-shell.md" target="_blank" rel="noopener">Model notes ↗</a></div>
       </div>`;
     const canvas=get('canvas'),ctx=canvas.getContext('2d'),select=get('select'),torso=get('[type=checkbox]');
+    const shape=get('.fv-shape');
+    shape.value=mode;
     const axes=Array.from(root.querySelectorAll('[data-axis]'));
     function visible(){return torso.checked?meshes:meshes.filter(m=>m.group!=='Torso')}
     function repaint(){
@@ -67,14 +72,15 @@ const fitView=(()=>{
           result.classList.toggle('fv-warn',highlight.size>0);
           const labels={'Shoulder yoke':'shoulders','Waist surround':'waist','Back panel':'back'};
           const areas=[...highlight].map(g=>labels[g]||g).join(', ');
-          note.textContent=highlight.size?'Touches the mannequin at the '+areas+' (orange)':'No overlap detected on the mannequin surface';
+          note.textContent=highlight.size?'Touches the mannequin at the '+areas:'No surface overlap detected · Real fit unknown';
           if(highlight.size)repaint();
         };
         timer=setTimeout(()=>worker.postMessage({id,meshes}),100);
       }catch{failed()}
     }
     function update(){
-      form=forms.find(f=>f.id===select.value);
+      const reference=forms.find(f=>f.id==='D5');
+      form=select.value==='demo'?{...reference,id:'demo',hipWidth:reference.waistWidth+80}:forms.find(f=>f.id===select.value);
       const linked=mode==='linked';
       setting=fitModel.select(form,mode,ratio);
       for(const axis of axes){
@@ -85,7 +91,7 @@ const fitView=(()=>{
         axis.previousElementSibling.textContent=(Math.round(setting[key]*10)/10)+' mm';
         axis.setAttribute('aria-valuetext',axis.previousElementSibling.textContent);
       }
-      root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+      const delta=mode==='hip'?data.fitSweep.k*Math.max(0,form.hipWidth-form.waistWidth):mode==='fixed'?5:0;
       const result=get('.fv-result');
       const fmt=n=>Math.round(n*10)/10;
       result.innerHTML=`<svg viewBox="-210 -170 420 340" role="img" aria-label="Waist from above. Grey is the torso and the outline is the selected waist shape.">
@@ -93,7 +99,7 @@ const fitView=(()=>{
         <ellipse rx="${setting.width/2}" ry="${setting.depth/2}" fill="none" stroke="currentColor" stroke-width="8"/>
         </svg><div><b>${fmt(setting.width)} × ${fmt(setting.depth)} mm</b>
         <span>Waist width × depth</span></div><strong>Checking torso surfaces…</strong>`;
-      meshes=fitModel.build(form,setting);
+      meshes=fitFlare.apply(fitModel.build(form,setting),delta);
       inspect();
       repaint();
     }
@@ -102,7 +108,7 @@ const fitView=(()=>{
     torso.onchange=repaint;
     axes.forEach(a=>a.oninput=update);
     get('[data-reset]').onclick=reset;
-    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;reset()});
+    shape.onchange=()=>{mode=shape.value;reset()};
     root.querySelectorAll('[data-angle]').forEach((b,i)=>b.onclick=()=>{
       [,yaw,pitch]=angles[i];repaint();
     });

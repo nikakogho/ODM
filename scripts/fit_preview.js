@@ -1,12 +1,9 @@
 // Render a static, three-angle preview from the dashboard geometry. Node 22+.
 const {crc32,deflateSync}=require('node:zlib');
 const {writeFileSync}=require('node:fs');
-const {forms}=require('../project/fit-forms.json');
-const {minimax}=require('../work/waist-shape-v1/summary.json');
-const model=require('../desk/fit-model');
 const {draw}=require('../desk/fit-render');
-const form=forms.find(f=>f.id==='D5');
-const meshes=model.build(form,model.select(form,'independent',minimax.ratio));
+const revised=process.argv.includes('--hip');
+const meshes=require('./export_fit').reference(revised);
 const width=480,height=552,stride=9*width+1;
 const rgb=Buffer.alloc(height*stride);
 
@@ -33,6 +30,6 @@ function chunk(name,data){
   return Buffer.concat([number(data.length),content,number(crc32(content))]);
 }
 const header=Buffer.concat([number(width*3),number(height),Buffer.from([8,2,0,0,0])]);
-writeFileSync(__dirname+'/../concepts/fit-shell-v1.png',Buffer.concat([
+writeFileSync(__dirname+'/../concepts/fit-shell-'+(revised?'v2':'v1')+'.png',Buffer.concat([
   Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('IDAT',deflateSync(rgb)),chunk('IEND',Buffer.alloc(0))
 ]));
