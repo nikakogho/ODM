@@ -27,8 +27,8 @@
       "title": "Test changing balance during motion",
       "owner": 2,
       "state": "Active",
-      "finding": "A held pose can rule out a force distribution but cannot show whether the load moves to a new balance.",
-      "next": "Apply the same changes in turning force during the simulated climb. Check motion, contact loss and load sharing separately.",
+      "finding": "The first run hit the tilt limit at 110 and 120 kg in one direction. The zero case reproduced both hashes. Two checks compared lists with tuples.",
+      "next": "Repeat the same eight cases and verify both contacts from the saved body states.",
       "source": "span-sensitivity.md",
       "ask": ""
     },
@@ -404,6 +404,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 38,
+      "text": "Preserved the first eight trajectories as hashes and summaries, including two failed checks on the representation of coordinates."
+    },
     {
       "date": "2026-12-13",
       "id": 35,

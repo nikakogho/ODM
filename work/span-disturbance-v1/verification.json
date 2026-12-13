@@ -1,0 +1,7 @@
+{
+  "purpose": "Resolve container-type comparisons between live Python tuples and lists loaded from nominal JSON. No change to the prescribed simulated conditions or acceptance thresholds.",
+  "trigger": "Run only if live frame prefix or geometry comparison fails despite the zero-couple hashes matching. Retain the original result, including any execution or motion failures.",
+  "verification": "Repeat the same eight cases for verification with unchanged dynamics, controls, geometry, load schedule and resolution. Compare canonical JSON hashes of the complete pre-onset saved frames and the tip vectors. Record prefix digests. Require identical complete sensor and frame hashes against the first run for every case. Keep the two original check flags in the original results. Distinguish measured physical-model outcomes from audit status.",
+  "review": "Store a compact sampled history of the two row forces for analysis, independently reconstruct the force from full precision samples, and compare the resultant to the recorded wall normal. Distinguish extrema over all integrator stages from observed samples.",
+  "stop": "One reproduction only. Stop on unmatched trajectory or failed verification and report unresolved scope. No new mass, tuning, threshold change or extra pitch case. Same original time budget."
+}
