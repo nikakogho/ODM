@@ -1,11 +1,69 @@
+# Private settings and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.npmrc
+/private/
+/secrets/
+
+# Python environments, caches and local builds
+.venv/
+.venv-*/
+venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
-.venv-reports/
-.venv-contact/
-# Engine compiler warnings are recorded/described in probe evidence.
-/MUJOCO_LOG.TXT
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+*.pstats
+/build/
+/dist/
+node_modules/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.vs/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local worktrees, scratch runs, runtime files and temporary exports
 /.experimental/
-/.venv-contact-dev/
-/.venv-r39-check/
+/.worktrees/
+/tmp/
+/scratch/
+/project/tmp*
+*.tmp
+*.bak
+*.pid
+MUJOCO_LOG.TXT
+*.log
+
+# Retain the test evidence that is part of the reproducible record.
+!/simulation/results/**/*.log
+!/work/**/*.log
+
+# Keep source citations and provenance, omit downloaded manuals and page renders.
+/work/**/*.pdf
+/work/*-source*/*.png
+/work/*-catalogue-*/*.png
+/work/contact-fixture-handoff-*/**/*.zip
+/work/reproduction-*/
+/work/*-reproduction-*/
