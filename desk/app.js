@@ -48,7 +48,7 @@ function overview(){
     <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
       <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="cta" href="#evidence">Try the controls ${icon('arrow')}</a></div>
+      <a class="cta" href="#evidence">Compare masses ${icon('arrow')}</a></div>
       <div class="foot">${icon('info')} Research only · Human use unverified</div>
     </section>
     <section class="card summary">${spend()}
@@ -66,11 +66,30 @@ function work(){
     <select aria-label="Filter by owner" id="owner"><option value="All">All owners</option>${ownerOptions(owner)}</select></div>
     ${rows(tasks.filter(t=>filter==='All'||filter===t.state))}</section>`;
 }
+let trialKg=40;
+function massView(){
+  const r=data.masses.find(x=>x.kg===trialKg);
+  const explanation=r.negative?
+    `${r.negative} cases would require the lower row to pull on the wall. The assumed contact breaks down in the model.`:
+    r.minimum<.1?'Both rows remain in compression. The lower row misses the 10% study margin.':
+    'Both rows meet the study margin in all tested poses. Motion and actual hardware remain unverified.';
+  return `<div class="line"><h2>What changes with lighter equipment?</h2>${source('contact-mass.md','Full comparison')}</div>
+    <p>Select an equipment mass in kg. Each trial includes 60 and 120 kg surrogates, separate from the equipment.</p>
+    <div class="filters mass-buttons" aria-label="Equipment mass">${data.masses.map(v=>`<button data-kg="${v.kg}" aria-pressed="${v.kg===r.kg}">${v.kg}${v.kg===66.743?' · Original':''}</button>`).join('')}</div>
+    <div class="mass-stats"><div>Nominal cases<b>${r.nominal} / 6</b></div><div>All static cases<b>${r.passed} / ${r.cases}</b></div>
+    <div>Lowest row share<b>${(r.minimum*100).toFixed(2)}%</b></div></div>
+    <div class="mass-note ${r.minimum<.1?'warn':''}" role="status">${explanation}</div>`;
+}
 function evidence(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
-  return `<div class="columns"><section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
+  return `<div class="columns"><section class="card inset" id="mass-view">${massView()}</section>
+    <aside class="card inset"><div class="eyebrow">Design decision</div><h2 class="big">Recheck the layout</h2>
+    <p>The old fixture relied on the equipment’s weight distribution. A lighter assembly needs a new comparison before buying parts.</p>
+    <p class="fine">The old 66.743 kg figure is a simulation input. These cases give no minimum hardware weight or human rating.</p>
+    <button class="link" data-controls>Try the sizing controls ${icon('arrow')}</button></aside>
+    <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
     <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
     <div class="filters">${['waistbacklength','waistcircumference'].map((k,i)=>`<button aria-pressed="${k===split}" data-split="${k}">Group by ${i?'waist':'back length'}</button>`).join('')}</div>
     <div class="legend"><span>One group</span><span>Two groups</span><span>Span in mm</span></div>
@@ -108,13 +127,14 @@ function team(){
   <h3>Independent review</h3><p>A separate reviewer checks decisions that would commit funds, rule out a credible option or expand a claim. You control spending and scope. Workshop ownership stays open until physical work is arranged.</p></section>`;
 }
 function render(){
-  page=pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=location.hash==='#controls'?'Evidence':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Evidence')mountAdjustment($('#adjustment'),data.adjustment);
+  if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
 }
 function drawer(title,html){
   modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;
@@ -166,6 +186,12 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const d=btn.dataset;
+  if('controls'in d)$('#adjustment').scrollIntoView();
+  if(d.kg){
+    trialKg=Number(d.kg);
+    $('#mass-view').innerHTML=massView();
+    $('#mass-view [aria-pressed="true"]').focus({preventScroll:true});
+  }
   if('close'in d)modal.close();
   if('new'in d)edit(null);
   if(d.id)edit(+d.id);

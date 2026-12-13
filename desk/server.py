@@ -17,7 +17,7 @@ ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment')
-SOURCES = ['adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
+SOURCES = ['contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
@@ -116,6 +116,11 @@ class Desk(BaseHTTPRequestHandler):
             if route == '/api/board':
                 board, revision = snapshot()
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
+                mass = json.loads((ROOT / 'work/contact-mass-v1/summary.json').read_bytes())
+                tables['masses'] = [dict(kg=round(t['equipment_kg'], 3), passed=t['passed'],
+                                         cases=len(t['shares']), minimum=min(t['shares']),
+                                         negative=t['negative_reaction'], nominal=t['nominal_passed'])
+                                    for t in mass['trials']]
                 return self.reply(200, dict(board=board, revision=revision, states=STATES, sources=SOURCES, **tables))
             if route == '/health':
                 return self.reply(200, {'app': 'odm-desk'})

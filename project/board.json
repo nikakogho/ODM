@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Adjustable fit",
-  "brief": "Two independent controls can represent all 54 waist and back label pairs in this sample. How easy are they to reset?",
+  "focus": "Lighter equipment",
+  "brief": "At 40 kg of equipment the old layout passed all six nominal cases but failed six stress cases. Can a different layout close the gap?",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 14,
+      "title": "Compare fixed contact layouts",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Reducing equipment mass changes the contact balance. The result depends on the assumed geometry.",
+      "next": "Check whether a single change to the virtual contact distribution recovers the original screen for every pose without changing the row spacing.",
+      "source": "contact-mass.md",
+      "ask": ""
+    },
+    {
       "id": 13,
       "title": "Check the lighter equipment assumption",
       "owner": 2,
-      "state": "Active",
-      "finding": "The October comparison assumed 66.743 kg of equipment. Actual equipment mass is unknown.",
-      "next": "Repeat the fixed geometry test at lower equipment masses and check whether both contact rows stay engaged.",
-      "source": "evidence-review.md",
+      "state": "Done",
+      "finding": "432 static checks. The 40 kg equipment case passed 48 of 54. Three cases required the lower row to pull on the wall. The older 66.743 kg comparison passed 54 of 54.",
+      "next": "Keep the fixed comparison. Never carry its result into a lighter design without rechecking.",
+      "source": "contact-mass.md",
       "ask": ""
     },
     {
@@ -154,6 +164,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 13,
+      "text": "Lighter equipment exposed a contact assumption in the old model."
+    },
     {
       "date": "2026-12-13",
       "id": 13,

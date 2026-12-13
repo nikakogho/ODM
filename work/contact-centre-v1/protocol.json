@@ -1,0 +1,9 @@
+{
+  "question": "Is shifting both idealised row heights together sufficient to recover the 10% static screen at lower equipment masses? Does one fixed centre cover the entire comparison range?",
+  "scope": "Dimensionless virtual comparison only. No movement during a case, no structural, ergonomic or human-use claims.",
+  "input": "work/contact-mass-v1/summary.json",
+  "invariants": "Use all 54 poses for each mass, all eight mass cases, identical solver, 10% margin and residual tests. Freeze all other inputs, including row spacing, load paths and centres of mass.",
+  "comparison": "Maximise worst row share in three independent comparisons: one common shift per equipment mass, one shift over the whole set, and one fixed shift for all equipment cases from 20 kg through the original. The 20 kg cutoff is a sensitivity example only, not a target. Allow no per-pose or surrogate-dependent adjustment. No subsequent tuning.",
+  "validation": "Compute the optimal translation from extrema of signed low-row share, replay each changed geometry with the two-body solver. Verify original outputs, full rank and independent balances, count any failures. Compare worst actual vs predicted share to 1e-9. Report infeasibility and stop.",
+  "limit": "No extrapolation to real contact, COM changes, stability, dynamic motion or a build recommendation."
+}
