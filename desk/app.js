@@ -49,7 +49,7 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="primary" href="#fit">Compare the drawings ${icon('arrow')}</a>
+      <a class="primary" href="#fit">Compare arm positions ${icon('arrow')}</a>
       <a class="link" href="#evidence">Why the load tilted ${icon('arrow')}</a>
     </section>
     <section class="card summary">${spend()}
@@ -102,6 +102,53 @@ function fitIntro(){
     <p>This checks how easily someone can copy example codes. It tells us nothing about real fit.</p>
     <a href="/trial.html" class="link">Open experiment ${icon('arrow')}</a></details></aside>`;
 }
+function drawPosture(plot,key,angle){
+  const pose=plot.poses[key], rad=angle*Math.PI/180;
+  const xy=([x,y,z])=>[1000*(x*Math.cos(rad)+z*Math.sin(rad)),-1000*y];
+  const dot=(point,r,fill,edge='none',w=0)=>{
+    const [x,y]=xy(point);
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`;
+  };
+  const bar=([a,b],width,color)=>{
+    const [x,y]=xy(a),[u,v]=xy(b);
+    return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+  };
+  const side=['left','right'];
+  const arms=side.map(k=>{
+    const {upper_arm,forearm,hand}=pose[k].parts;
+    return bar(upper_arm.axis,2000*upper_arm.radius_m,'#87c9d8')+
+      bar(forearm.axis,2000*forearm.radius_m,'#b8e2e8')+
+      dot(hand.axis[0],1000*hand.radius_m,'#def5f5')+
+      dot(pose[k].elbow,14,'#123248','#b8e2e8',6);
+  }).join('');
+  const lines=side.map(k=>bar(plot.lines[k],15,'#132e42')+
+    bar(plot.lines[k],7,'#ffad60')+dot(plot.lines[k][0],15,'#ffad60','#132e42',4)).join('');
+  const shoulders=[pose.left.shoulder,pose.right.shoulder];
+  return `<svg viewBox="-620 -235 1240 815" aria-hidden="true" overflow="hidden">
+    ${bar(shoulders,54,'#53758c')}
+    ${bar([[0,.1,0],plot.joint_m],55,'#53758c')}
+    ${dot([0,.123,0],73,'#53758c')}
+    ${dot(plot.joint_m,24,'#132e42','#7494aa',10)}
+    ${arms}${lines}</svg>`;
+}
+function posture(){
+  const {plot,checks,intersections}=data.posture;
+  const reach=data['arm-reach'].total;
+  const diagram=(key,label)=>`<figure><div data-diagram="${key}">${drawPosture(plot,key,0)}</div>
+      <figcaption><strong>${label}</strong><span>${intersections[key]===0?'No intersections':intersections[key]===checks?'Both lines intersect':'Mixed results'}</span></figcaption></figure>`;
+  return `<section class="card inset wide comparison-card">
+    <div class="eyebrow">Arm position · Virtual mannequin</div>
+    <h2>Same mannequin, different result</h2>
+    <p>We kept the elbow bend and the orange lines fixed. Moving the elbows outward put both arms across the lines in all ${(checks/2).toLocaleString('en-GB')} saved frames.</p>
+    <div class="postures">${diagram('closer','Elbows in')}${diagram('wider','Elbows out')}</div>
+    <label class="pose-turn">Turn the view <input type="range" id="pose-angle" min="-65" max="65" value="0" step="1"><output for="pose-angle">0°</output></label>
+    <p class="fine">The drawing shows the start of the ${plot.kg} kg simulation. Blue arms and orange lines use model coordinates. The head and spine are symbols. We checked intersections in 3D. A flat view can hide the distance between objects.</p>
+    <details><summary>What does this tell us about real people?</summary>
+    <p>We also checked ${reach.n.toLocaleString('en-GB')} sets of survey measurements. A thin upper arm pointed straight down missed the line in every case. With unrestricted rotation, all were long enough to reach it at the assumed central shoulder position. A real shoulder has limits, and we don’t know its position relative to the equipment.</p>
+    ${source('arm-reach.md','Survey assumptions')}</details>
+    <div class="motion-links">${source('articulated-overlay.md','Mannequin comparison')}${source('arm-width.md','Width comparison')}</div>
+  </section>`;
+}
 function fit(){
   const {avao,tarzan}=data.coverage.charts;
   const drawing=data['arm-width'];
@@ -109,15 +156,16 @@ function fit(){
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns">
-    <section class="card inset wide comparison-card">
+    ${posture()}
+    <details class="card inset wide comparison-card"><summary>Earlier comparison with fixed arm drawings</summary>
       <div class="eyebrow">Fit study · Simulated lines</div>
-      <h2>Do the lines cross the arms?</h2>
+      <h2>Did the earlier drawings agree?</h2>
       <p>Only in the original drawing. We kept the lines and movement identical across ${drawing.frames.toLocaleString('en-GB')} frames and changed the width of the arm graphics. A front view can make objects look like they touch even when one passes behind the other.</p>
       <table><thead><tr><th>Drawing width</th><th>Overlap in width</th><th>Overlap in 3D</th></tr></thead>
       <tbody>${drawing.rows.map(r=>`<tr><th>${r.width_mm/10} cm${r.name==='Original'?' · Original':''}</th><td>${status(r.projected_overlap)}</td><td>${status(r.inside)}</td></tr>`).join('')}</tbody></table>
       <p>We borrowed the widest seated upper arm and forearm measurements from the survey. Neither tells us where a standing person’s arms would be.</p>
       <div class="motion-links">${source('arm-width.md','How we checked')}${source('span-proxy.md','Original drawing')}</div>
-    </section>
+    </details>
     ${fitIntro()}
     <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
     <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
@@ -337,6 +385,14 @@ document.addEventListener('click',e=>{
   if(d.filter){filter=d.filter;render()}
   if(d.split){split=d.split;render()}
   if('role'in d){owner=d.role;filter='All';location.hash='work'}
+});
+main.addEventListener('input',e=>{
+  if(e.target.id!=='pose-angle')return;
+  const angle=e.target.valueAsNumber;
+  for(const el of main.querySelectorAll('[data-diagram]')){
+    el.innerHTML=drawPosture(data.posture.plot,el.dataset.diagram,angle);
+  }
+  $('.pose-turn output').textContent=angle+'°';
 });
 main.onchange=e=>{if(e.target.id==='owner'){owner=e.target.value;render()}};
 window.onhashchange=()=>{modal.close();if(page==='Work'){filter='All';owner='All'}if(b)render();window.scrollTo(0,0)};

@@ -14,7 +14,7 @@ Each mass used a separately calibrated position and angle. The simulation adds 6
 | --- | --- |
 | Could redistributing pressure keep the same motion? | [At 120 kg](docs/span-bounds.md) even the entire wall force at the upper point fell short in 49 saved frames. |
 | Would shifting both points work? | [Only in an ideal calculation](docs/span-offset.md) with independently chosen forces. A shift with unchanged forces breaks the original balance. |
-| Why is the replay schematic? | [The older arm graphics](docs/span-proxy.md) overlap the simulated lines in every saved frame. [Two narrower drawings](docs/arm-width.md) reverse the result. Real fit remains open. |
+| Where do the arms go? | [Two postures of one mannequin](docs/articulated-overlay.md) gave opposite answers in all 3,697 frames. [Survey arm lengths](docs/arm-reach.md) alone cannot settle real fit. [Compare both poses](http://127.0.0.1:8765/#fit). |
 | Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
 | Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |
 | Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. |

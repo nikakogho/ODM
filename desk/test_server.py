@@ -98,6 +98,14 @@ class DeskTests(unittest.TestCase):
         for name in ('span-disturbance','span-proxy','span-bounds','span-offset','frame-audit'):
             self.assertEqual(self.request('/docs/'+name+'.md')[0],200)
 
+    def test_posture(self):
+        study = self.data['posture']
+        self.assertEqual(study['checks'],7394)
+        self.assertEqual(study['intersections'],{'closer':0,'wider':7394})
+        self.assertEqual(study['plot']['kg'],90)
+        self.assertEqual(set(study['plot']['poses']),{'closer','wider'})
+        self.assertEqual(self.data['arm-reach']['total']['n'],self.data['fit']['sample_n'])
+
     def test_evidence_inputs(self):
         status, raw = self.request('/api/labels')
         self.assertEqual(status, 200)

@@ -1,0 +1,6 @@
+{
+  "question": "At the first recorded tilt event did the two-point overlay lose both reactions already? Is there a visible change in lower-body orientation versus the matched control when the lower reaction first disappears?",
+  "requires": "Proceed only if prospective numerical agreement passed and the four .125 ms full traces match their archived hashes. Reuse them only. No new integrations or parameter choices.",
+  "method": "For the two positive cases and controls from 110 and 120 kg compare every matched 20 ms frame from before onset through the first positive tilt event. Reconstruct lower and upper reactions, linearly measured centre-of-mass height gain and lower-body angular deviation from the supervisor checkpoint, verifying both quaternion representations, saved fault state, logged wall reaction and timestamp. Record first 10% share miss, first zero lower reaction, first tilt and concurrent upper load. Distinguish pressure loss from measured gap. A timeline displays these sampled data, with no interpolation between observations.",
+  "decision": "Resolve ordering only where timestamps and reactions agree. No prediction of trigger time, controller recommendation, physical response or causation. Stop if either trace lacks comparable observations."
+}
