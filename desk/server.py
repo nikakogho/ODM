@@ -16,8 +16,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment')
-SOURCES = ['contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
+TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'mass-evidence')
+SOURCES = ['contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
+           'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
@@ -118,6 +119,9 @@ class Desk(BaseHTTPRequestHandler):
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
                 mass = json.loads((ROOT / 'work/contact-mass-v1/summary.json').read_bytes())
                 centre = json.loads((ROOT / 'work/contact-centre-v1/summary.json').read_bytes())
+                clearance = json.loads((ROOT / 'work/contact-clearance-v1/summary.json').read_bytes())
+                tables['clearance'] = {k: clearance[k] for k in
+                                       ('by_mass', 'historical_gap_mm', 'hypothetical_combined_radii_mm', 'stats')}
                 revised = {t['equipment_kg']: t for t in centre['by_mass']}
                 tables['masses'] = [dict(kg=round(t['equipment_kg'], 3), passed=t['passed'],
                                          cases=len(t['shares']), minimum=min(t['shares']),

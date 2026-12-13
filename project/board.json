@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Lighter equipment",
-  "brief": "At 40 kg of equipment, the revised layout passed all 54 static cases, up from 48. Physical clearance is still unknown.",
+  "focus": "Physical clearance",
+  "brief": "The virtual wall points miss a 9.8 mm approach to a hypothetical side path. We are checking whether the model also depends on perfect left-right balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 19,
+      "title": "Reconcile the original mass budget",
+      "owner": 3,
+      "state": "Active",
+      "finding": "40 kg is a trial value. The older model total is 66.743 kg.",
+      "next": "Check the arithmetic and identify assumptions behind the difference.",
+      "source": "mass-evidence.md",
+      "ask": ""
+    },
+    {
       "id": 18,
       "title": "Audit the equipment mass",
       "owner": 3,
-      "state": "Active",
-      "finding": "Bought items have no measured masses on file.",
-      "next": "Separate published reference values from measured mass and unknowns.",
-      "source": "cost-review.md",
+      "state": "Done",
+      "finding": "Only the motor pair matches a separate model entry at 2.8 kg. No owned item has a scale measurement.",
+      "next": "Reconcile the other entries in the archived equipment model before assuming a lighter total.",
+      "source": "mass-evidence.md",
       "ask": ""
     },
     {
@@ -46,20 +56,20 @@
       "id": 16,
       "title": "Check support line clearance",
       "owner": 2,
-      "state": "Active",
-      "finding": "The static model has point contacts but no physical side structure.",
-      "next": "Compare line-to-point distances against explicit hypothetical side paths in 3D.",
-      "source": "contact-centre.md",
+      "state": "Done",
+      "finding": "The nearest wall point was 354.6 mm away. A hypothetical side path came within 9.8 mm. One of 72 centred scenes missed the old 10 mm comparison even at zero thickness.",
+      "next": "Expose the closest scenes on the desk. Keep physical geometry unresolved.",
+      "source": "contact-clearance.md",
       "ask": ""
     },
     {
       "id": 15,
       "title": "Check whether the layout fits",
       "owner": 1,
-      "state": "Active",
-      "finding": "Ideal contact rows have no packaging limits. The equipment masses are still examples, not measured assemblies.",
-      "next": "Compare the virtual contact envelope with supported geometry and clearances. Keep missing bounds explicit. Do not order parts from the static result.",
-      "source": "contact-centre.md",
+      "state": "Done",
+      "finding": "5,427 of 5,428 records exceed the ballast box in width or depth. The box can represent mass only.",
+      "next": "Find body surfaces and mass centres registered in a common pose before claiming clearance.",
+      "source": "body-envelope.md",
       "ask": ""
     },
     {
@@ -204,6 +214,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 16,
+      "text": "Compared 72 virtual scenes. Point checks missed the closest approach to a side path."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 15,
+      "text": "Ruled out the ballast box as a proxy for body dimensions."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 18,
+      "text": "Matched the motor estimate to the old model and separated supplier weights from measured mass."
+    },
     {
       "date": "2026-12-13",
       "id": 15,
