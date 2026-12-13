@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 38,
+      "title": "Test changing balance during motion",
+      "owner": 2,
+      "state": "Next",
+      "finding": "A held pose can rule out a force distribution but cannot show whether the load moves to a new balance.",
+      "next": "If the shared-spacing climbs pass, compare changes in pitch demand while the model moves.",
+      "source": "span-sensitivity.md",
+      "ask": ""
+    },
+    {
+      "id": 37,
+      "title": "What could stay at the site?",
+      "owner": 3,
+      "state": "Done",
+      "finding": "Assigning the old drive and holding group to the site leaves 31.306 kg of retained estimates moving. Added mass and costs are unknown.",
+      "next": "Keep this as a separate model. Do not transfer results from the 66.743 kg simulation.",
+      "source": "site-boundary.md",
+      "ask": ""
+    },
+    {
       "id": 36,
       "title": "Check how much the initial setting matters",
       "owner": 1,
-      "state": "Active",
-      "finding": "The model knows the starting balance in advance. A weight dial would not have that information.",
-      "next": "Change the turning force at the same wearer mass in seven virtual poses. Compare leaving the setting alone with readjusting the pair.",
-      "source": "contact-start.md",
+      "state": "Done",
+      "finding": "Readjustment recovered 12 of 14 changed starts. At 110 kg one missed the contact share margin. At 120 kg one needed support above the reach of the pair.",
+      "next": "Check whether the simulated load can move to a new balance. These fixed poses do not establish how it moves.",
+      "source": "span-sensitivity.md",
       "ask": ""
     },
     {
@@ -384,6 +404,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 36,
+      "text": "Changing balance at the same mass exposed limits at 110 and 120 kg in fixed poses."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 37,
+      "text": "Separated moving and stationary estimates. Reassigning the drive alone leaves 31.306 kg moving before new parts."
+    },
     {
       "date": "2026-12-13",
       "id": 36,

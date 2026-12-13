@@ -17,8 +17,9 @@ ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
-          'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope')
+          'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
 SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
+           'site-boundary.md', 'span-sensitivity.md',
            'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'contact-span.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',

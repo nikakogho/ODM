@@ -10,6 +10,8 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
+| Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
+| Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |
 | Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. Motion with that arrangement remains untested. |
 | What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. [Two finer runs](docs/contact-refine.md) confirmed the 120 kg tilt failure after the coarse run failed a numerical check. |
 | How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |

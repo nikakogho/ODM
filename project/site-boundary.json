@@ -1,0 +1,89 @@
+{
+  "source": "project/climb-scope.json",
+  "comparisonKg": 40,
+  "retainedKg": 62.14300191,
+  "groupsKg": {
+    "Drive and holding": 30.836784339,
+    "Interfaces and support": 9.483225712,
+    "Release and stored medium": 4.545300373,
+    "Power and electronics": 4.5,
+    "Structure and mounts": 2.65934,
+    "Line management and articulation": 7.518351487,
+    "Harness": 2.0,
+    "Variable line": 0.6
+  },
+  "scope": "Accounting only. Includes all retained line mass on the moving side. Person, new connection, site provision and other additions excluded.",
+  "scenarios": [
+    {
+      "name": "All retained groups carried",
+      "siteGroups": [],
+      "carriedGroups": [
+        "Drive and holding",
+        "Interfaces and support",
+        "Release and stored medium",
+        "Power and electronics",
+        "Structure and mounts",
+        "Line management and articulation",
+        "Harness",
+        "Variable line"
+      ],
+      "carriedKg": 62.14300191,
+      "siteKg": 0.0,
+      "combinedKg": 62.14300191,
+      "marginTo40Kg": -22.14300191,
+      "extraCarriedKg": null,
+      "extraSiteKg": null,
+      "buildKg": null,
+      "additionalCostUsd": null,
+      "totalCostUsd": null
+    },
+    {
+      "name": "Drive and holding at site",
+      "siteGroups": [
+        "Drive and holding"
+      ],
+      "carriedGroups": [
+        "Interfaces and support",
+        "Release and stored medium",
+        "Power and electronics",
+        "Structure and mounts",
+        "Line management and articulation",
+        "Harness",
+        "Variable line"
+      ],
+      "carriedKg": 31.306217571,
+      "siteKg": 30.836784339,
+      "combinedKg": 62.14300191,
+      "marginTo40Kg": 8.693782429,
+      "extraCarriedKg": null,
+      "extraSiteKg": null,
+      "buildKg": null,
+      "additionalCostUsd": null,
+      "totalCostUsd": null
+    },
+    {
+      "name": "Drive, holding and power at site",
+      "siteGroups": [
+        "Drive and holding",
+        "Power and electronics"
+      ],
+      "carriedGroups": [
+        "Interfaces and support",
+        "Release and stored medium",
+        "Structure and mounts",
+        "Line management and articulation",
+        "Harness",
+        "Variable line"
+      ],
+      "carriedKg": 26.806217571,
+      "siteKg": 35.336784339,
+      "combinedKg": 62.14300191,
+      "marginTo40Kg": 13.193782429,
+      "extraCarriedKg": null,
+      "extraSiteKg": null,
+      "buildKg": null,
+      "additionalCostUsd": null,
+      "totalCostUsd": null
+    }
+  ]
+}

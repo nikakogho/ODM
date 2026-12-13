@@ -176,6 +176,19 @@ function evidence(){
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${link('https://www.hse.gov.uk/work-equipment-machinery/lift-persons.htm','HSE workplace guidance')}</aside></div>`;
 }
+function siteOptions(){
+  const estimate=data['site-boundary'];
+  if(!estimate)return '';
+  const drive=estimate.scenarios[1];
+  return `<section class="card inset wide comparison-card">
+    <div class="line"><h2>What if the drive stays at the site?</h2>${source('site-boundary.md','Assumptions')}</div>
+    <p>The moving subtotal falls to ${drive.carriedKg.toFixed(1)} kg on paper. The same ${estimate.retainedKg.toFixed(1)} kg of equipment still has to be accounted for, plus any new parts. Costs and actual weights are unknown.</p>
+    <table><thead><tr><th>At the site</th><th>Moving</th><th>Stationary</th></tr></thead>
+    <tbody>${estimate.scenarios.map((r,i)=>`<tr><th>${['None of these groups','Drive and holding','Also power and electronics'][i]}</th>
+      <td>${r.carriedKg.toFixed(1)} kg</td><td>${r.siteKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
+    <p>The climb simulations used 66.743 kg of equipment. Changing which parts move requires a separate model.</p>
+  </section>`;
+}
 function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
@@ -190,6 +203,7 @@ function budget(){
    ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>
    <aside class="card inset"><div class="eyebrow">Optional parts</div><h2 class="big">${weights.referenceCount} of ${weights.unitCount} have listed weights</h2>
    <p>Only the ${weights.modelMotorPairKg} kg motor pair matches a separate model entry. No owned part has a measured mass on file.</p>${source('mass-evidence.md','Supplier weights')}</aside>
+   ${siteOptions()}
    <section class="card inset wide"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Purchase review')}</div><p>${esc(c.paidBasis)}</p>
    ${c.inventory.map(x=>`<div class="item"><div class="line">${link(x.source,x.qty+' × '+x.name)}<b>${money(x.paid)}</b></div><p>${esc(x.note)}</p></div>`).join('')}</section>
    <section class="card inset wide"><h2>Future costs</h2><p>Open a line for the missing information. Unknown amounts stay out of estimates.</p>

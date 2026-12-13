@@ -1,0 +1,1014 @@
+{
+  "scope": "Same virtual pose and mass, different applied pitch couple. No integration.",
+  "hashes": {
+    "work/span-sensitivity-v1/protocol.json": "66fa0411a918dfa1e07e07e27f6160ce9bec80fe0c8061a8d141824fdabb787c",
+    "work/contact-span-v1/summary.json": "34224cd529b92206d0aa93a4cfafcec8d57d361824f1dd36d4be7dc4416529f9",
+    "project/motion-replay.json": "b3a166080dbf563ea13669cc85b37462ff1fd32b49ebeb42b3f8a60ef2d4fc12",
+    "simulation/scenarios/integration_i2_supported_transition_3d.json": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "scripts/contact_start.py": "c676813f6051ccb3f642e9c858e306f86ba701b87a79ff9625a7fc6759f1f887",
+    "scripts/contact_span.py": "a7ced40a397a937c5b4ae9a723396ba5dcf9b10710fa93b19eda3fd909540fa8",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "scripts/span_sensitivity.py": "3f076cb5fc289a55a129ac6c7ee3ed758ef9bdf96fece58ed3f55c9ffe8b25a6"
+  },
+  "height_gate_m": 0.48,
+  "cases": [
+    {
+      "kg": 60,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -14.709975,
+      "required_height_m": -0.0723219134963704,
+      "midpoint_height_m": 0.06331730598874352,
+      "full_height_interval_m": [
+        -0.31168488920506676,
+        0.4383195011825538
+      ],
+      "share_height_interval_m": [
+        -0.23668445016630474,
+        0.3633190621437918
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": -14.70997500008361,
+        "max_wrench_error_si": 14.709975000087205,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4719097995352589,
+        "matched": false,
+        "utilization": 0.07041589440605364,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": -1.5011991649771517e-11,
+        "max_wrench_error_si": 1.8609114249557024e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.31914722515122695,
+        "matched": true,
+        "utilization": 0.12053652249374455,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 60,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.04224953664298492,
+      "midpoint_height_m": 0.06331730598874352,
+      "full_height_interval_m": [
+        -0.31168488920506676,
+        0.4383195011825538
+      ],
+      "share_height_interval_m": [
+        -0.23668445016630474,
+        0.3633190621437918
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": -8.360956371689099e-11,
+        "max_wrench_error_si": 8.72049099598371e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4719097995352589,
+        "matched": true,
+        "utilization": 0.07041589440605364,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": -8.360956371689099e-11,
+        "max_wrench_error_si": 8.72049099598371e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4719097995352589,
+        "matched": true,
+        "utilization": 0.07041589440605364,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 60,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 14.709975,
+      "required_height_m": 0.15682098678234024,
+      "midpoint_height_m": 0.06331730598874352,
+      "full_height_interval_m": [
+        -0.31168488920506676,
+        0.4383195011825538
+      ],
+      "share_height_interval_m": [
+        -0.23668445016630474,
+        0.3633190621437918
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": 14.709974999916389,
+        "max_wrench_error_si": 14.709974999916389,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4719097995352589,
+        "matched": false,
+        "utilization": 0.07041589440605364,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 1.1993961379630491e-11,
+        "pitch_error_Nm": -4.313349677431688e-11,
+        "max_wrench_error_si": 4.672529030358419e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.37532865064459986,
+        "matched": true,
+        "utilization": 0.26136831130443594,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 70,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -17.161637499999998,
+      "required_height_m": -0.05059527444079146,
+      "midpoint_height_m": 0.06501338037008053,
+      "full_height_interval_m": [
+        -0.30998881482372975,
+        0.4400155755638908
+      ],
+      "share_height_interval_m": [
+        -0.23498837578496773,
+        0.3650151365251288
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 2.538058652135078e-11,
+        "pitch_error_Nm": -17.161637500000623,
+        "max_wrench_error_si": 17.16163750000819,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.49030904989970897,
+        "matched": false,
+        "utilization": 0.12046939213653222,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 2.538058652135078e-11,
+        "pitch_error_Nm": 3.2624569712425e-11,
+        "max_wrench_error_si": 3.2624569712425e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.34585490027095833,
+        "matched": true,
+        "utilization": 0.0843254574016931,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 70,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.07228163528192799,
+      "midpoint_height_m": 0.06501338037008053,
+      "full_height_interval_m": [
+        -0.30998881482372975,
+        0.4400155755638908
+      ],
+      "share_height_interval_m": [
+        -0.23498837578496773,
+        0.3650151365251288
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 2.538058652135078e-11,
+        "pitch_error_Nm": -6.252776074688882e-13,
+        "max_wrench_error_si": 2.538058652135078e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.49030904989970897,
+        "matched": true,
+        "utilization": 0.12046939213653222,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": 2.538058652135078e-11,
+        "pitch_error_Nm": -6.252776074688882e-13,
+        "max_wrench_error_si": 2.538058652135078e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.49030904989970897,
+        "matched": true,
+        "utilization": 0.12046939213653222,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 70,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 17.161637499999998,
+      "required_height_m": 0.19515854500464744,
+      "midpoint_height_m": 0.06501338037008053,
+      "full_height_interval_m": [
+        -0.30998881482372975,
+        0.4400155755638908
+      ],
+      "share_height_interval_m": [
+        -0.23498837578496773,
+        0.3650151365251288
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 2.538058652135078e-11,
+        "pitch_error_Nm": 17.161637499999372,
+        "max_wrench_error_si": 17.161637499999372,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.49030904989970897,
+        "matched": false,
+        "utilization": 0.12046939213653222,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": -1.2505552149377763e-12,
+        "pitch_error_Nm": 2.8105517912990763e-11,
+        "max_wrench_error_si": 2.8478552849264815e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3264725189564618,
+        "matched": true,
+        "utilization": 0.32526424167407997,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 80,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -19.6133,
+      "required_height_m": -0.01985923443744955,
+      "midpoint_height_m": 0.0668249343663887,
+      "full_height_interval_m": [
+        -0.3081772608274216,
+        0.441827129560199
+      ],
+      "share_height_interval_m": [
+        -0.23317682178865956,
+        0.36682669052143696
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.5063505998114124e-11,
+        "pitch_error_Nm": -19.613300000001416,
+        "max_wrench_error_si": 19.61330000000588,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.44292814153918814,
+        "matched": false,
+        "utilization": 0.18271504705524375,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 1.5063505998114124e-11,
+        "pitch_error_Nm": 7.119282940948324e-11,
+        "max_wrench_error_si": 7.119282940948324e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3844212250864027,
+        "matched": true,
+        "utilization": 0.03309872406319599,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 80,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.1096290282331478,
+      "midpoint_height_m": 0.0668249343663887,
+      "full_height_interval_m": [
+        -0.3081772608274216,
+        0.441827129560199
+      ],
+      "share_height_interval_m": [
+        -0.23317682178865956,
+        0.36682669052143696
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.5063505998114124e-11,
+        "pitch_error_Nm": -1.4175327578413999e-12,
+        "max_wrench_error_si": 1.5063505998114124e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.44292814153918814,
+        "matched": true,
+        "utilization": 0.18271504705524375,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": 1.5063505998114124e-11,
+        "pitch_error_Nm": -1.4175327578413999e-12,
+        "max_wrench_error_si": 1.5063505998114124e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.44292814153918814,
+        "matched": true,
+        "utilization": 0.18271504705524375,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 80,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 19.6133,
+      "required_height_m": 0.23911729090374512,
+      "midpoint_height_m": 0.0668249343663887,
+      "full_height_interval_m": [
+        -0.3081772608274216,
+        0.441827129560199
+      ],
+      "share_height_interval_m": [
+        -0.23317682178865956,
+        0.36682669052143696
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 1.5063505998114124e-11,
+        "pitch_error_Nm": 19.61329999999858,
+        "max_wrench_error_si": 19.61329999999858,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.44292814153918814,
+        "matched": false,
+        "utilization": 0.18271504705524375,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": -1.1567635738174431e-11,
+        "pitch_error_Nm": -3.9712233501632e-11,
+        "max_wrench_error_si": 3.9712233501632e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.2702738073301127,
+        "matched": true,
+        "utilization": 0.39852881817337593,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 90,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -22.0649625,
+      "required_height_m": 0.022434271595161735,
+      "midpoint_height_m": 0.06894937402223755,
+      "full_height_interval_m": [
+        -0.30605282117157273,
+        0.44395156921604784
+      ],
+      "share_height_interval_m": [
+        -0.2310523821328107,
+        0.3689511301772858
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -1.9525714378687553e-11,
+        "pitch_error_Nm": -22.064962500002,
+        "max_wrench_error_si": 22.064962500002,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.38266244343722944,
+        "matched": false,
+        "utilization": 0.2615875690738593,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 7.133849067031406e-12,
+        "pitch_error_Nm": -5.119060730862657e-11,
+        "max_wrench_error_si": 5.3290705182007514e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4379801250577079,
+        "matched": true,
+        "utilization": 0.03739045265912141,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 90,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.15695254144428472,
+      "midpoint_height_m": 0.06894937402223755,
+      "full_height_interval_m": [
+        -0.30605282117157273,
+        0.44395156921604784
+      ],
+      "share_height_interval_m": [
+        -0.2310523821328107,
+        0.3689511301772858
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -1.9525714378687553e-11,
+        "pitch_error_Nm": -2.000177801164682e-12,
+        "max_wrench_error_si": 1.9525714378687553e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.38266244343722944,
+        "matched": true,
+        "utilization": 0.2615875690738593,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": -1.9525714378687553e-11,
+        "pitch_error_Nm": -2.000177801164682e-12,
+        "max_wrench_error_si": 1.9525714378687553e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.38266244343722944,
+        "matched": true,
+        "utilization": 0.2615875690738593,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 90,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 22.0649625,
+      "required_height_m": 0.2914708112934077,
+      "midpoint_height_m": 0.06894937402223755,
+      "full_height_interval_m": [
+        -0.30605282117157273,
+        0.44395156921604784
+      ],
+      "share_height_interval_m": [
+        -0.2310523821328107,
+        0.3689511301772858
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -1.9525714378687553e-11,
+        "pitch_error_Nm": 22.064962499997996,
+        "max_wrench_error_si": 22.06496250000376,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.38266244343722944,
+        "matched": false,
+        "utilization": 0.2615875690738593,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 7.133849067031406e-12,
+        "pitch_error_Nm": 9.755751761986176e-12,
+        "max_wrench_error_si": 9.755751761986176e-12,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.20329538143479187,
+        "matched": true,
+        "utilization": 0.48578468548889253,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 100,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -24.516625,
+      "required_height_m": 0.07969126022612559,
+      "midpoint_height_m": 0.07170255236264089,
+      "full_height_interval_m": [
+        -0.3032996428311694,
+        0.4467047475564512
+      ],
+      "share_height_interval_m": [
+        -0.22829920379240737,
+        0.37170430851768915
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -2.0236257114447653e-11,
+        "pitch_error_Nm": -24.51662500002345,
+        "max_wrench_error_si": 24.51662500002345,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3053742886993002,
+        "matched": false,
+        "utilization": 0.3627832173553358,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 2.1373125491663814e-11,
+        "pitch_error_Nm": -4.9741544216885814e-11,
+        "max_wrench_error_si": 5.597655672318069e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.4893484512593413,
+        "matched": true,
+        "utilization": 0.13281876704399326,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 100,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.21766993041304472,
+      "midpoint_height_m": 0.07170255236264089,
+      "full_height_interval_m": [
+        -0.3032996428311694,
+        0.4467047475564512
+      ],
+      "share_height_interval_m": [
+        -0.22829920379240737,
+        0.37170430851768915
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -2.0236257114447653e-11,
+        "pitch_error_Nm": -2.3447910280083306e-11,
+        "max_wrench_error_si": 2.3447910280083306e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3053742886993002,
+        "matched": true,
+        "utilization": 0.3627832173553358,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": -2.0236257114447653e-11,
+        "pitch_error_Nm": -2.3447910280083306e-11,
+        "max_wrench_error_si": 2.3447910280083306e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3053742886993002,
+        "matched": true,
+        "utilization": 0.3627832173553358,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 100,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 24.516625,
+      "required_height_m": 0.3556486005999639,
+      "midpoint_height_m": 0.07170255236264089,
+      "full_height_interval_m": [
+        -0.3032996428311694,
+        0.4467047475564512
+      ],
+      "share_height_interval_m": [
+        -0.22829920379240737,
+        0.37170430851768915
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": -2.0236257114447653e-11,
+        "pitch_error_Nm": 24.516624999976557,
+        "max_wrench_error_si": 24.516624999982454,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3053742886993002,
+        "matched": false,
+        "utilization": 0.3627832173553358,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": -1.41824330057716e-11,
+        "pitch_error_Nm": 4.851585799769964e-11,
+        "max_wrench_error_si": 5.2651216719823424e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.12138039895999236,
+        "matched": true,
+        "utilization": 0.5927476676661988,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 110,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -26.9682875,
+      "required_height_m": 0.15517652985292352,
+      "midpoint_height_m": 0.075587603860783,
+      "full_height_interval_m": [
+        -0.2994145913330273,
+        0.4505897990545933
+      ],
+      "share_height_interval_m": [
+        -0.22441415229426526,
+        0.37558936001583126
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 3.950617610826157e-12,
+        "pitch_error_Nm": -26.968287499996453,
+        "max_wrench_error_si": 26.968287499997587,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.20741126235492033,
+        "matched": false,
+        "utilization": 0.49169899979976006,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": -2.2595258997171186e-11,
+        "pitch_error_Nm": -9.378453569297562e-11,
+        "max_wrench_error_si": 9.378453569297562e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3938813507030084,
+        "matched": true,
+        "utilization": 0.25862754975571334,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 110,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.29501939987988046,
+      "midpoint_height_m": 0.075587603860783,
+      "full_height_interval_m": [
+        -0.2994145913330273,
+        0.4505897990545933
+      ],
+      "share_height_interval_m": [
+        -0.22441415229426526,
+        0.37558936001583126
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 3.950617610826157e-12,
+        "pitch_error_Nm": 3.5456082514429e-12,
+        "max_wrench_error_si": 1.110152496286549e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.20741126235492033,
+        "matched": true,
+        "utilization": 0.49169899979976006,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": 3.950617610826157e-12,
+        "pitch_error_Nm": 3.5456082514429e-12,
+        "max_wrench_error_si": 1.110152496286549e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.20741126235492033,
+        "matched": true,
+        "utilization": 0.49169899979976006,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 110,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 26.9682875,
+      "required_height_m": 0.4348622699068374,
+      "midpoint_height_m": 0.075587603860783,
+      "full_height_interval_m": [
+        -0.2994145913330273,
+        0.4505897990545933
+      ],
+      "share_height_interval_m": [
+        -0.22441415229426526,
+        0.37558936001583126
+      ],
+      "within_pair": true,
+      "within_share_bound": false,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 3.950617610826157e-12,
+        "pitch_error_Nm": 26.968287500003548,
+        "max_wrench_error_si": 26.968287500003548,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.20741126235492033,
+        "matched": false,
+        "utilization": 0.49169899979976006,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": 4.121147867408581e-12,
+        "pitch_error_Nm": 2.12878603633726e-11,
+        "max_wrench_error_si": 2.12878603633726e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.020905281141957506,
+        "matched": false,
+        "utilization": 0.7247704498445295,
+        "compression": true,
+        "share_ok": false,
+        "accepted": false
+      }
+    },
+    {
+      "kg": 120,
+      "equivalent_offset_m": -0.025,
+      "applied_pitch_Nm": -29.41995,
+      "required_height_m": 0.19743775508300324,
+      "midpoint_height_m": 0.07846290410231371,
+      "full_height_interval_m": [
+        -0.29653929109149657,
+        0.453465099296124
+      ],
+      "share_height_interval_m": [
+        -0.22153885205273455,
+        0.378464660257362
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 0.0,
+        "pitch_error_Nm": -29.4199500000784,
+        "max_wrench_error_si": 29.419950000078416,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.1513866114743111,
+        "matched": false,
+        "utilization": 0.5665051032866812,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "normal_error_N": -2.665956344571896e-11,
+        "pitch_error_Nm": 9.470824124946375e-11,
+        "max_wrench_error_si": 1.0228973224002402e-10,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.3413651037639196,
+        "matched": true,
+        "utilization": 0.32906292513761687,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 120,
+      "equivalent_offset_m": 0,
+      "applied_pitch_Nm": 0.0,
+      "required_height_m": 0.339903061971629,
+      "midpoint_height_m": 0.07846290410231371,
+      "full_height_interval_m": [
+        -0.29653929109149657,
+        0.453465099296124
+      ],
+      "share_height_interval_m": [
+        -0.22153885205273455,
+        0.378464660257362
+      ],
+      "within_pair": true,
+      "within_share_bound": true,
+      "within_height_gate": true,
+      "frozen": {
+        "normal_error_N": 0.0,
+        "pitch_error_Nm": -7.840128546376945e-11,
+        "max_wrench_error_si": 7.841549631848466e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.1513866114743111,
+        "matched": true,
+        "utilization": 0.5665051032866812,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      },
+      "refitted": {
+        "normal_error_N": 0.0,
+        "pitch_error_Nm": -7.840128546376945e-11,
+        "max_wrench_error_si": 7.841549631848466e-11,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.1513866114743111,
+        "matched": true,
+        "utilization": 0.5665051032866812,
+        "compression": true,
+        "share_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "kg": 120,
+      "equivalent_offset_m": 0.025,
+      "applied_pitch_Nm": 29.41995,
+      "required_height_m": 0.4823683688602548,
+      "midpoint_height_m": 0.07846290410231371,
+      "full_height_interval_m": [
+        -0.29653929109149657,
+        0.453465099296124
+      ],
+      "share_height_interval_m": [
+        -0.22153885205273455,
+        0.378464660257362
+      ],
+      "within_pair": false,
+      "within_share_bound": false,
+      "within_height_gate": false,
+      "frozen": {
+        "normal_error_N": 0.0,
+        "pitch_error_Nm": 29.4199499999216,
+        "max_wrench_error_si": 29.4199499999216,
+        "lost": [
+          false,
+          false
+        ],
+        "share": 0.1513866114743111,
+        "matched": false,
+        "utilization": 0.5665051032866812,
+        "compression": true,
+        "share_ok": true,
+        "accepted": false
+      },
+      "refitted": {
+        "accepted": false,
+        "reason": "Pitch root not bracketed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "question": "Can the shared pair redistribute pressure during a simulated change of pitch demand without changing its settings?",
+  "scope": "Prepared, unoccupied virtual starts only. This is an imposed external moment, not a shifted person, a physical force calibration or a user test.",
+  "requires": "Proceed only after work/span-motion-v1/summary.json retains all nominal cases. Freeze its code, geometry, settings, numerical limits and controllers. No support through a brace or ground.",
+  "cases_kg_sign_dt_s": [
+    [
+      120,
+      0,
+      0.0005
+    ],
+    [
+      90,
+      1,
+      0.0005
+    ],
+    [
+      110,
+      1,
+      0.0005
+    ],
+    [
+      120,
+      1,
+      0.0005
+    ],
+    [
+      120,
+      -1,
+      0.0005
+    ],
+    [
+      110,
+      1,
+      0.00025
+    ],
+    [
+      120,
+      1,
+      0.00025
+    ],
+    [
+      120,
+      -1,
+      0.00025
+    ]
+  ],
+  "onset_s": 1.5,
+  "ramp_s": 1,
+  "equivalent_offset_m": 0.025,
+  "law": "External world X couple applied to the lower body only. Value zero before onset. Raise over one second with half a cosine wave to sign times person_kg times fixture gravity times 0.025 m and maintain until termination. Use actual RK stage times and integrate angular impulse and work through the existing solver. Do not report disturbance as wall reaction or brace. No alteration of geometry or control law.",
+  "decision": "At 120 kg require a fresh zero-moment sample and frame hash match. Compare with identical nominal trajectories before onset. Audit exposure at each stage, initial state and geometry, force sharing, energy, original climb and hold, no ground or brace, the original 10 percent share and utilization limits. Compare adjacent resolutions by the original 2 mm and 2 N limits and matching outcome. Distinguish missed margin from loss of contact or failed motion. Keep single-resolution results diagnostic.",
+  "stop": "One grid in isolated workers, 600 seconds per case and 1800 seconds total. No further disturbance amplitudes or tuning."
+}

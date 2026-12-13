@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Balance at the same mass** · [Changing the pitch demand](span-sensitivity.md) at each of the seven known poses exposed two limits. Readjustment missed the contact share margin at 110 kg and could not balance the positive change at 120 kg. These are static results.
+
 **One spacing** · [Shifting and tilting one rigid pair](contact-span.md) recovers all seven starting balances when the required force and moment are supplied. Motion with this shared geometry and a practical way to find settings remain untested.
 
 **Starting balance** · [Three simplified settings](contact-start.md) missed at least one of seven prepared poses. Translating both contact points together restored the total wall force but left a pitch imbalance in six cases. This test holds the pose fixed and does not simulate a new ascent.
