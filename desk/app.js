@@ -43,18 +43,26 @@ function spend(){
 }
 function overview(){
   const asks = b.tasks.filter(t=>t.ask);
+  const sample=data.fitSweep;
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
-    <section class="card wide" id="motion" aria-label="Climb replay"></section>
+    <section class="card wide" id="fit-model" aria-label="Interactive vest concept"></section>
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="primary" href="#evidence">See the tilt results ${icon('arrow')}</a>
-      <a class="link" href="#fit">Compare arm positions ${icon('arrow')}</a>
+      <div class="fv-chart">
+        <b>Drawings with overlap · ${sample.total.toLocaleString('en-GB')} per version</b>
+        ${[['independent','Separate axes'],['linked','Fixed ratio']].map(([key,name])=>`<div>${name}
+          <progress aria-label="${name} with overlap" value="${sample[key]}" max="${sample.total}"></progress>
+          <b>${(100*sample[key]/sample.total).toFixed(1)}%</b></div>`).join('')}
+      </div>
+      <div class="motion-links">${source('fit-sweep.md','Full comparison')}${source('fit-forms.md','Torso examples')}
+        <a class="link" href="#evidence">Tilt results ${icon('arrow')}</a></div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    <section class="card wide" id="motion" aria-label="Climb replay"></section>
     <section class="card"><div class="head"><h2>Work queue <small>${queue.length}</small></h2><a class="link" href="#work">View all ${icon('arrow')}</a></div>
       ${rows(queue.slice(0,5))}</section>
     <section class="card"><div class="head"><h2>Recent updates</h2><button class="link" data-log>History ${icon('arrow')}</button></div>${activity(b.history.slice(0,3))}</section>
@@ -322,7 +330,11 @@ function render(){
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
-  if(page==='Overview')releaseMotion=climbPlayer.mount($('#motion'));
+  if(page==='Overview'){
+    const releaseFit=fitView.mount($('#fit-model'),data);
+    const releaseClimb=climbPlayer.mount($('#motion'));
+    releaseMotion=()=>{releaseFit();releaseClimb()};
+  }
   if(page==='Fit')mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
   if(page==='Evidence'){
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{

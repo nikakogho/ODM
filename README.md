@@ -4,6 +4,12 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
+![First visual vest concept from the back, side and front](concepts/fit-shell-v1.png)
+
+**[Rotate the vest on the local dashboard](http://127.0.0.1:8765/#overview)** · [Download the reference 3D file](concepts/fit-shell-v1.glb?raw=true) · [Read the model notes](docs/fit-shell.md)
+
+The first vest is an editable visual study with no lifting hardware. The [five examples](docs/fit-forms.md) missed a problem. Using the [full set of survey measurements](docs/fit-sweep.md), the vest crossed the mannequin in **1,535 of 5,428 drawings** with separate waist width and depth, and **3,465** with a [fixed proportion](docs/waist-shape.md). Most remaining overlaps involved the waist lining. Physical fit remains unknown.
+
 **The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. [Two finer time steps](docs/span-refine.md) agreed on both failures and both successful controls. The combined check failed because of [one status label at 4.00 s](docs/phase-boundary.md).
 
 Each mass used a separately calibrated position and angle. The simulation adds 66.743 kg of equipment. Real fit, cost and performance remain open.
@@ -48,7 +54,7 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 
 Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
 
-On Overview press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
+Below the vest on Overview, press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
 
 Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span scripts.test_span_motion scripts.test_span_replay scripts.test_span_sensitivity scripts.test_span_disturbance scripts.test_span_bounds scripts.test_span_proxy` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 

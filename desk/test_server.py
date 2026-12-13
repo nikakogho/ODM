@@ -65,6 +65,20 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['revision'], server.snapshot()[1])
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
 
+    def test_vest_viewer(self):
+        self.assertEqual(len(self.data['fit-forms']['forms']), 5)
+        self.assertEqual(self.data['fitSweep'], dict(total=5428, independent=1535, linked=3465))
+        self.assertAlmostEqual(self.data['waistShape']['maximumMm'], 38.906452)
+        home = self.request('/')[1]
+        for asset in ('fit-view.js', 'fit-view.css', 'fit-render.js', 'fit-glb.js',
+                      'fit-intersections.js', 'fit-model.js'):
+            self.assertEqual(self.request('/' + asset)[0], 200)
+            if asset != 'fit-intersections.js':
+                self.assertIn(asset.encode(), home)
+        for name in ('fit-shell', 'fit-forms', 'waist-shape'):
+            self.assertEqual(self.request('/docs/'+name+'.md')[0], 200)
+        self.assertEqual(self.request('/scripts/fit_intersections.js')[0], 404)
+
     def test_replays(self):
         comparison = self.data['climbs']
         self.assertTrue(comparison['retained'])
