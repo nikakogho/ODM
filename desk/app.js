@@ -159,7 +159,7 @@ function fit(){
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns">
-    ${systemView.sizing(data['harness-height'])}
+    ${systemView.sizing(data['harness-height'],data['body-sizes'])}
     ${posture()}
     <details class="card inset wide comparison-card"><summary>Earlier comparison with fixed arm drawings</summary>
       <div class="eyebrow">Fit study · Simulated lines</div>

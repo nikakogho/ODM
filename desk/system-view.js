@@ -2,8 +2,17 @@
 const systemView=(()=>{
   const number=n=>n.toLocaleString('en-GB');
   const views=[['Front',Math.PI],['Side',Math.PI/2],['Back',0]];
-  function sizing(study){
+  function sizing(study,sizes){
+    const smaller=sizes.profiles.find(p=>p.id==='smaller-thigh');
+    const larger=sizes.profiles.find(p=>p.id==='larger-thigh');
     return `<section class="card wide inset harness-study">
+      <div class="eyebrow">Design choice · Putting it on</div>
+      <h2>Adjust the waist, thighs and back separately</h2>
+      <p>Two groups had the same median height of ${number(smaller.stature)} mm and similar waist sizes. Their median thigh measurements differed by ${larger.thigh-smaller.thigh} mm. We selected these groups to show the contrast.</p>
+      <p>Even the best lookup by height matched all three size labels in only ${number(sizes.controls.height_lookup_exact_n)} of ${number(sizes.sample_n)} records. These are survey labels. Actual adjustment ranges are still unknown.</p>
+      ${source('body-sizes.md','Compare adjustment options')}
+    </section>
+    <section class="card wide inset harness-study">
       <div class="eyebrow">Full-body harnesses · height only</div>
       <h2>How many heights fall outside the chart?</h2>
       <p>We checked ${number(study.sample_n)} survey records in the ${study.mass_kg.join('–')} kg range. Each column shows the fewest people excluded when we compare every choice of that many sizes within one family.</p>
