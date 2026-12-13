@@ -49,8 +49,8 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <button class="primary" id="show-tilt">Compare both at 90 kg ${icon('arrow')}</button>
-      <a class="link" href="#evidence">All three models ${icon('arrow')}</a>
+      <a class="primary" href="#evidence">Compare all three models ${icon('arrow')}</a>
+      ${source('contact-span.md','Adjustment study')}
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -124,7 +124,6 @@ function fit(){
   </div>`;
 }
 function climbFindings(){
-  if(!data.climbs)return '';
   const {cases,retained}=data.climbs;
   const result=retained?'Two contact points kept the load balanced':'The two-point model missed a check';
   return `<section class="card inset wide comparison-card">
@@ -138,6 +137,9 @@ function climbFindings(){
     </tbody></table>
     <p>The two points start with a different pressure split for each simulated wearer. All runs include 66.743 kg of equipment. The table uses matched timesteps, 0.25 ms at 60 and 120 kg and 0.5 ms at 90 kg. Tilt times are the first recorded fault samples.</p>
     <div class="motion-links">${source('contact-rows.md','Two points')}${source('contact-passive.md','Fixed height')}${source('contact-refine.md','120 kg check')}${source('contact-inverse.md','Force split')}</div>
+    <h3>Can one spacing work for everyone?</h3>
+    <p>Moving both points together restored the total push, but the load was still out of balance in six of seven starting poses. Changing the angle as well recovered all seven with the same spacing. This calculation uses the known balance for each pose. The climbs above used individual settings.</p>
+    <div class="motion-links">${source('contact-start.md','Shared settings')}${source('contact-span.md','One spacing')}</div>
   </section>`;
 }
 function evidence(){
@@ -209,7 +211,7 @@ function render(){
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
-  if(page==='Overview')releaseMotion=climbPlayer.mount($('#motion'),$('#show-tilt'));
+  if(page==='Overview')releaseMotion=climbPlayer.mount($('#motion'));
   if(page==='Fit')mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
   if(page==='Evidence'){
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{

@@ -10,7 +10,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
-| Can everyone start on the same settings? | [Using one unchanged pair of contacts](docs/contact-start.md) left both points clear of the wall at the 110 and 120 kg starting poses. A shared shift restored the total push, but six poses still had a turning imbalance. |
+| Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. Motion with that arrangement remains untested. |
 | What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. [Two finer runs](docs/contact-refine.md) confirmed the 120 kg tilt failure after the coarse run failed a numerical check. |
 | How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |
 | What clears the virtual box? | [21,600 virtual segments](docs/box-clearance.md) cleared the nominal ballast enclosure. Real attachment surfaces, component thickness and body geometry are missing. |
@@ -41,9 +41,9 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 
 Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
 
-On Overview press **Play** to follow the original moving-support simulation. Drag the view to rotate, or use the left and right arrow keys on the illustration. **See what happens with fixed support** freezes the [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison including the new two-point runs.
+On Overview press **Play** to follow the original moving-support simulation. Drag the view to rotate, or use the left and right arrow keys on the illustration. **Compare fixed support at 90 kg** freezes the [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison including the new two-point runs.
 
-Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
+Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 
 Dashboard edits save locally. Commit and push reviewed updates to publish progress. Keep private information out of tasks, including their history. Keep scratch runs under `tmp/` and retain the evidence needed to reproduce decisions.
 

@@ -40,14 +40,13 @@ const climbPlayer=(()=>{
     if(!r.ok)throw Error('Missing replay');
     return r.json();
   }
-  function mount(root,compareButton){
+  function mount(root){
     let stopped=false,dispose;
     const load=()=>{
-      compareButton.disabled=true;
       root.innerHTML='<p class="inset">Loading recorded climbs…</p>';
       bundle??=Promise.all([read('motion'),read('tilt')]);
       bundle.then(([data,tilt])=>{
-        if(!stopped)dispose=player(root,compareButton,data,tilt);
+        if(!stopped)dispose=player(root,data,tilt);
       }).catch(()=>{
         bundle=null;
         if(stopped)return;
@@ -58,7 +57,7 @@ const climbPlayer=(()=>{
     load();
     return ()=>{stopped=true;dispose?.()};
   }
-  function player(root,button,data,tilt){
+  function player(root,data,tilt){
     const get=selector=>root.querySelector(selector);
     const view={angle:.87,detail:false,labels:true,wallZ:data.wall_z_m};
     root.innerHTML=`
@@ -194,7 +193,7 @@ const climbPlayer=(()=>{
       get('.outcome').textContent=compare?
         `At ${run.duration_s.toFixed(2)} s both loads have risen about 25 cm. Only the fixed case has triggered the tilt limit. The replay ends at that first recorded fault.`:
         `The load rises ${cm(run.overshoot_m)} past the target, then settles at ${cm(run.final_rise_m)}.`;
-      change.textContent=compare?'← Back to the full climb':'See what happens with fixed support →';
+      change.textContent=compare?'← Back to the full climb':'Compare fixed support at 90 kg →';
       const jumps=compare?[['Start',0],['3 seconds',3],['Tilt fault',run.duration_s]]:
         [['Start',0],['Highest point',peak(run.frames).t],['Finish',run.duration_s]];
       get('.jump').replaceChildren(...jumps.map(([name,t])=>{
@@ -211,7 +210,6 @@ const climbPlayer=(()=>{
       setup(mode);root.scrollIntoView({block:'start'});play.focus({preventScroll:true});
     }
     change.onclick=()=>toggle(!compare);
-    button.disabled=false;button.onclick=()=>toggle(true);
     setup(false);
     const resize=new ResizeObserver(()=>{
       labels.hidden=moving.clientWidth<250;

@@ -1,5 +1,7 @@
 # Current simulation status
 
+**One spacing** · [Shifting and tilting one rigid pair](contact-span.md) recovers all seven starting balances when the required force and moment are supplied. Motion with this shared geometry and a practical way to find settings remain untested.
+
 **Starting balance** · [Three simplified settings](contact-start.md) missed at least one of seven prepared poses. Translating both contact points together restored the total wall force but left a pitch imbalance in six cases. This test holds the pose fixed and does not simulate a new ascent.
 
 **Two contact points** · [All five forward runs](contact-rows.md) at 60, 90 and 120 kg completed the half-metre climb and hold when two contacts compressed independently. Both stayed loaded. The minimum share was 15.08%. Each mass started with its own calibrated contact positions and compression. The earlier [inverse comparison](contact-inverse.md) matches force and pitch in every archived frame with a small yaw discrepancy.
