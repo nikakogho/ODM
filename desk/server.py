@@ -19,7 +19,7 @@ STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope')
 SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
-           'contact-inverse.md', 'contact-rows.md', 'climb-scope.md',
+           'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',

@@ -2,7 +2,7 @@
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
   "focus": "Two points kept the load balanced",
-  "brief": "With two contacts, the 60, 90 and 120 kg simulations climbed half a metre and held. Each started with its own settings. We are checking whether one adjustment could do the job.",
+  "brief": "Both contacts kept pushing during the 60, 90 and 120 kg climbs. One shared setting missed the starting balance. We are checking whether changing the angle helps.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 34,
+      "title": "Can the same pair of points be repositioned?",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The separate calibrations changed the distance between virtual points.",
+      "next": "Keep the distance from the 90 kg case, change the angle and position, and check all seven starting poses without claiming a climb.",
+      "source": "contact-start.md",
+      "ask": ""
+    },
+    {
       "id": 33,
       "title": "Test a shared starting setup",
       "owner": 2,
-      "state": "Active",
-      "finding": "The successful two-point runs used different settings at each mass.",
-      "next": "Compare a single setting, a shared shift and a weight-based adjustment against the starting balance of all seven virtual cases.",
-      "source": "contact-rows.md",
+      "state": "Done",
+      "finding": "A single setting lost contact at three of seven starting poses. Moving both points together recovered total pressure but left six cases out of balance. A linear weight scale missed all five intermediate poses.",
+      "next": "Check whether changing the angle as well as the position can preserve the distance between points.",
+      "source": "contact-start.md",
       "ask": ""
     },
     {
@@ -354,6 +364,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 33,
+      "text": "Moving both points together restored the push, but the load still had a turning imbalance in six of seven starting poses."
+    },
     {
       "date": "2026-12-13",
       "id": 32,

@@ -1,0 +1,7 @@
+{
+  "question": "Can a single constant distance between the two virtual contacts recover the seven prepared starts under a rigid change of pose?",
+  "scope": "Virtual start geometry only. Do not infer adjustability, fit or physical tolerances. No new motion cases.",
+  "method": "Take the two local coordinates of the 90 kg calibration as a rigid pair. Allow rotation about world X through the pair midpoint and a common translation in world Z. Determine the common translation from the required total normal using the existing two-row law, including velocities. Find pitch balance by bisection in the interval from minus to plus 0.02 rad, chosen as one tenth the model tilt screen. This bound defines a numerical search only. Keep 90 kg as a zero-change control.",
+  "acceptance": "At the original seven prepared states require the same force and moment component tolerance of 1e-7 SI and minimum 10 percent share. Check both forces are positive and uncapped, the unchanged distance to within 1e-12 m, and reconstructed sum of moments about both centres. Preserve no-solution cases.",
+  "stop": "One prescribed comparison at the seven held poses, no free trajectories or further pose fitting. This closes the virtual start study. Actual pose, attachment geometry, material behaviour, equipment mass and calibration method remain unknown."
+}

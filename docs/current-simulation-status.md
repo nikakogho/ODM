@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Starting balance** · [Three simplified settings](contact-start.md) missed at least one of seven prepared poses. Translating both contact points together restored the total wall force but left a pitch imbalance in six cases. This test holds the pose fixed and does not simulate a new ascent.
+
 **Two contact points** · [All five forward runs](contact-rows.md) at 60, 90 and 120 kg completed the half-metre climb and hold when two contacts compressed independently. Both stayed loaded. The minimum share was 15.08%. Each mass started with its own calibrated contact positions and compression. The earlier [inverse comparison](contact-inverse.md) matches force and pitch in every archived frame with a small yaw discrepancy.
 
 **Climb dynamics** · In the [90 kg replay](tilt-replay.md), moving and fixed contact offsets gave almost identical rises after 3.86 seconds. Only the fixed offset had triggered a tilt fault. The fault repeated at smaller steps for both [60 kg](contact-passive.md) and [120 kg](contact-refine.md). The coarse 120 kg simulation exceeded the numerical mismatch limit. The [seven successful recordings](motion-replay.md) all rely on ideal moving wall support.

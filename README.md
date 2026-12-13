@@ -10,6 +10,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
+| Can everyone start on the same settings? | [Using one unchanged pair of contacts](docs/contact-start.md) left both points clear of the wall at the 110 and 120 kg starting poses. A shared shift restored the total push, but six poses still had a turning imbalance. |
 | What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. [Two finer runs](docs/contact-refine.md) confirmed the 120 kg tilt failure after the coarse run failed a numerical check. |
 | How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |
 | What clears the virtual box? | [21,600 virtual segments](docs/box-clearance.md) cleared the nominal ballast enclosure. Real attachment surfaces, component thickness and body geometry are missing. |
@@ -32,7 +33,7 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 ## Where work lives
 
 - **Overview** shows the current question, open work, latest changes and decisions needing you. **Work** lets you filter by owner or status and open a task to update it. History records changes. **Team** links responsibilities to assignments.
-- **Fit** compares sizing options and opens a local trial with no answer submission. **Evidence** shows the 3D clearance comparisons and explains what earlier models established. **Budget** separates the documented order from unknown future costs.
+- **Fit** compares sizing options. **Evidence** compares wall support during motion and shows the 3D clearance studies. **Budget** separates the documented order from unknown future costs.
 - The lead maintains [board.json](project/board.json) and the [budget ledger](project/budget.json). The [fit study](docs/fit-study.md) regenerates [fit.json](project/fit.json). Only task edits write through the UI. The desk runs locally and reads the files when opened or refocused. It does not schedule agents.
 - [Who owns what](docs/operating-model.md) · [Engineering review](docs/evidence-review.md) · [Purchases](docs/cost-review.md) · [Historical work](docs/README.md)
 
