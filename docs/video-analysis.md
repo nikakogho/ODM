@@ -59,7 +59,8 @@ line tension rather than treating the motors as unrestricted speed sources.
 | [11:07](https://www.youtube.com/watch?v=8ouS7G6k04A&t=667) | Approximately 60 ft of line and a 35 ft test distance are claimed. | Video-analysis report; medium-high | Spool capacity and changing effective radius matter. Exact usable loaded length remains unknown. |
 | [12:46](https://www.youtube.com/watch?v=8ouS7G6k04A&t=766) | The wearer attempts to use the moving line for physical balance. | Video-analysis report; high | Human-in-the-loop commands, bracing, and hand clearance are coupled; raw handheld throttles are a weak control interface for this task. |
 | [13:06](https://www.youtube.com/watch?v=8ouS7G6k04A&t=786) | Heat is mentioned, and an attachment/portion of the prepared wall fails. | Video-analysis report; medium-high | Thermal state and anchor/support capacity are independent constraints. “Motor can pull” does not mean the load path can carry the force. |
-| [14:24](https://www.youtube.com/watch?v=8ouS7G6k04A&t=864) | A roughly two-storey ascent is shown, with body/foot interaction and entry through an opening. | Video and illustrated summary; high | This is an assisted climb/lift scenario, not clean free-flight. Contact forces must be included if we later reproduce it. |
+| [15:27](https://www.youtube.com/watch?v=8ouS7G6k04A&t=927) | The wearer braces a hand against the interior wall. | Frame checked 13 December 2026 | An ideal torso pad does not capture hand bracing. |
+| [16:32](https://www.youtube.com/watch?v=8ouS7G6k04A&t=992) and [16:38](https://www.youtube.com/watch?v=8ouS7G6k04A&t=998) | The wearer's boot meets the exterior wall below the opening. | Frames checked 13 December 2026. These replace the earlier 14:24 pointer for exterior contact. | Keep wall interaction in scope. The images cannot quantify forces, height or repeatability. |
 
 ## Reference-build inventory
 

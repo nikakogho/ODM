@@ -1,6 +1,8 @@
 # ODM Gear Project
 
-Current execution plan: [remaining R programme](r-through-r39-execution.md).
+Use the [project desk](../README.md) and [verified inventory](cost-review.md) for current decisions. The [team build and budget reset](team-build-plan-2026-10-23.md) records earlier assumptions.
+The [remaining R programme](r-through-r39-execution.md) is historical context,
+not the automatic next task.
 The [engineering-model reset, E01–E07](engineering-model-reset.md) is retained
 as reduced-model evidence, not completion of the full distributed 3D programme.
 The detailed capstan research is parked, not qualified. Historical stage
@@ -10,9 +12,11 @@ records below remain valid only within their stated model boundaries.
 A wearable mechatronics system using a dual-motor cable-winding mechanism for rapid line deployment and high-torque retraction. Powered by BLDC motors, planetary gearboxes, and VESC controllers.
 
 ## Current Components
+
+All purchased items are optional. Reuse depends on compatibility, evidence and the additional cost of each option.
+
 * 2x Flipsky 63100 140KV BLDC motors: Purchased drivers for the cable drums.
-* Flipsky Dual 75100 Pro VESC: Purchased dual-channel motor controller; exact
-  board label, SKU, hardware revision, and firmware still need confirmation.
+* Flipsky Dual 75100 with aluminium PCB. The purchase record does not confirm the earlier “Pro” designation. Physical label, revision and firmware remain unverified.
 * Flipsky VX1 Pro wireless remote: Handheld throttle and braking.
 * Flipsky Bluetooth module: Telemetry and tuning.
 
@@ -55,7 +59,7 @@ verification boundary. Neither architecture has a final approved parts list.
 
 ## Design Status
 
-Only items in **Current Components** are treated as bought constraints. Their
+Only items in **Current Components** are recorded as bought. Their
 exact variants and measured properties must still be recorded where relevant.
 All items in **Current simulation candidates — not bought** are provisional:
 the project is free to
