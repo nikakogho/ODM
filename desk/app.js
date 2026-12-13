@@ -49,7 +49,7 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
-      <p>We’re comparing existing full-body harnesses before considering a custom design. The actual mass worn, the site requirements and an independent assessment of protection and recovery are still missing.</p>
+      <p>We’re testing whether the waist, back and thighs can share a setting, how the design moves during a step and whether a different weight distribution changes the climb.</p>
       <div class="motion-links"><a class="link" href="#fit">Compare harness sizes ${icon('arrow')}</a>
         ${source('full-body-catalogue.md','Manufacturer evidence')}</div>
     </section>

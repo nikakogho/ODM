@@ -1,0 +1,18 @@
+{
+  "scope": "Virtual mannequin only. Pelvis fixed in the view. No force, safety, human motion or physical fit predictions.",
+  "poses_deg": [
+    {"label":"Stand","torso":0,"hip":[0,0],"knee":[0,0],"reach":[0,0],"elbow":[0,0]},
+    {"label":"Reach","torso":10,"hip":[0,0],"knee":[0,0],"reach":[105,20],"elbow":[24,15]},
+    {"label":"High step","torso":18,"hip":[0,72],"knee":[0,88],"reach":[118,28],"elbow":[18,32]},
+    {"label":"Bend","torso":32,"hip":[46,46],"knee":[68,68],"reach":[58,58],"elbow":[25,25]},
+    {"label":"Other side","torso":18,"hip":[72,0],"knee":[88,0],"reach":[28,118],"elbow":[32,18]},
+    {"label":"Stand","torso":0,"hip":[0,0],"knee":[0,0],"reach":[0,0],"elbow":[0,0]}
+  ],
+  "samples_per_interval": 20,
+  "profiles": "All aggregate profiles in body-sizes. Scale proportions relative to the middle reference. No individual scan data.",
+  "alternatives": "Pelvis fixed. Compare one rigid assembly, independent upper and thigh panels, and a planar least-squares compromise for each panel. Also test rotating by half of the joint angle.",
+  "loss": "For each panel take the larger of two RMS distances on held-out marker pairs, body mismatch and separation at the pelvic boundary. Divide by mannequin height. Retain the worst panel and frame. Show both components.",
+  "decision": "Prefer a geometry for further modelling only if its worst score beats both extreme controls on every profile. Compare to simple half rotation. Preserve any reversal under different priorities.",
+  "boundary_weights": [0.5,1,2],
+  "priority_ratios": [0.5,1,2]
+}
