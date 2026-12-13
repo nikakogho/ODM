@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "question": "How much full-axis mismatch remains if every virtual waist ellipse must share one depth-to-width ratio?",
+  "inputs": "Use the two hash-pinned ANSUR II survey files from scripts/fit_study.py via scripts/body_envelope.py sample. Preserve paired waistbreadth and waistdepth in millimetres for 600 <= weightkg <= 1200, expecting 5428 records. Process in memory only.",
+  "scope": "Non-load-bearing drawing comparison only. Two measured projections do not identify a contour or prove fit. No physical adjustment ranges, tolerance or pass criterion.",
+  "error": "For each record take the larger of absolute width and depth errors in mm. These are full axes, not radii. Give each alternative both exact measurements and unconstrained positive dimensions.",
+  "oneScalar": "For fixed r = depth / width, give every record its own best continuous scale. Predicted width is (w+d)/(1+r), predicted depth is r times that width. Per-record error is abs(d-r*w)/(1+r).",
+  "primary": "Minimize the largest per-record error over one common r > 0 on the full sample. Use q=r/(1+r). Verify the minimum with an independent intersection-of-intervals test over q and an active two-observation lower bound. Report r, mean, nearest-rank median and 95th percentile, and maximum error.",
+  "sensitivity": "Compare a second common ratio optimized for mean absolute error via the lowest weighted median of d/(w+d) weighted by w+d. This checks how much the worst-case objective trades away typical accuracy.",
+  "twoScalars": "Allow independent continuous width and depth. Report zero measurement reconstruction error by construction, without inferring a real contour.",
+  "stop": "One in-sample minimax and sensitivity comparison. Offline tests on synthetic records and saved aggregate checks. Keep hashes and aggregate statistics only. No individual data or identifying witnesses in output."
+}
