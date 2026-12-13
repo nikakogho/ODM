@@ -1,0 +1,59 @@
+{
+  "question": "Can the same virtual pair complete a preattached half-metre climb after a rigid adjustment at each prepared start?",
+  "scope": "Simulation only. Keep the 66.743 kg equipment estimate separate. No hardware, physical adjustment, fault, fit or continuous coverage claim.",
+  "cases_kg_dt_s": [
+    [
+      60,
+      0.0005
+    ],
+    [
+      70,
+      0.0005
+    ],
+    [
+      80,
+      0.0005
+    ],
+    [
+      90,
+      0.0005
+    ],
+    [
+      100,
+      0.0005
+    ],
+    [
+      110,
+      0.0005
+    ],
+    [
+      120,
+      0.0005
+    ],
+    [
+      60,
+      0.00025
+    ],
+    [
+      120,
+      0.00025
+    ]
+  ],
+  "geometry": "Use the 90 kg local tips from the two-row reference and the archived rotation and translation at each mass from work/contact-span-v1/summary.json with scripts/contact_span.posed. A zero transform at 90 kg may use the original geometry exactly. Keep the pair fixed relative to the lower body during integration. No per-case recalibration, replay forcing or pressure control.",
+  "reference": "work/contact-rows-v1/summary.json",
+  "settings": "work/contact-span-v1/summary.json",
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2,
+    "initial_wrench_tolerance_si": 1e-7,
+    "minimum_row_share": 0.1,
+    "maximum_power_difference_W": 1e-9,
+    "maximum_utilization": 0.8,
+    "maximum_span_error_m": 1e-12
+  },
+  "decision": "Compare inputs, initial state and initial wrench with original archived starts. Retain only if every original nominal climb, hold, energy and two-contact check passes with both contacts loaded, maximum utilization and power differences within limits and fixed span. Compare the 90 kg result with the original at the same resolution, and endpoints at adjacent resolutions using existing output limits. Report any 90 kg trajectory differences explicitly. Keep the feet-only screen separate. Preserve all failures.",
+  "stop": "One grid of nine nominal trajectories in isolated workers. 600 seconds per case and 1800 seconds total. No retuning or other runs under this protocol."
+}

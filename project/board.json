@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Two contacts kept the load upright",
-  "brief": "The two-point model climbed and held at 60, 90 and 120 kg with separate settings. One spacing worked in all seven starting poses when we changed the angle and position. Actual fit and hardware remain open.",
+  "focus": "Will the same spacing work in motion?",
+  "brief": "We are testing seven simulated climbs from 60 to 120 kg. The pair can shift and tilt at the start, then stays fixed on the load.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,26 @@
     }
   ],
   "tasks": [
+    {
+      "id": 36,
+      "title": "Check how much the initial setting matters",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The model knows the starting balance in advance. A weight dial would not have that information.",
+      "next": "Test errors in the starting settings independently of the climb checks.",
+      "source": "contact-start.md",
+      "ask": ""
+    },
+    {
+      "id": 35,
+      "title": "Climb with one shared contact spacing",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Seven starting poses balanced with the same spacing, using a different position and angle for each.",
+      "next": "Test all seven full climbs and repeat the two endpoints at a finer timestep. Preserve failed cases.",
+      "source": "contact-span.md",
+      "ask": ""
+    },
     {
       "id": 34,
       "title": "Can the same pair of points be repositioned?",
@@ -364,6 +384,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 35,
+      "text": "Started the full climb comparison with one shared spacing and seven starting settings."
+    },
     {
       "date": "2026-12-13",
       "id": 34,
