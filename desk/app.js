@@ -49,9 +49,9 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
-      <p>We’re testing whether the waist, back and thighs can share a setting, how the design moves during a step and whether a different weight distribution changes the climb.</p>
+      <p>Keep waist, back and thigh adjustment separate. The next question is how the upper body and both legs move relative to the pelvis. The climb simulation still fails a contact check at 120 kg.</p>
       <div class="motion-links"><a class="link" href="#fit">Compare harness sizes ${icon('arrow')}</a>
-        ${source('full-body-catalogue.md','Manufacturer evidence')}</div>
+        ${source('body-balance.md','Balance results')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -341,7 +341,7 @@ function render(){
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
-    const releaseMap=systemView.mount($('#system-view'),data['harness-height'],b);
+    const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
     releaseMotion=()=>{releaseMap();releaseClimb()};
   }

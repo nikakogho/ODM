@@ -4,19 +4,23 @@ The goal is a low-cost, full-body system for contact-assisted climbing. A wearer
 
 **[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
-![Full-body study areas on a mannequin viewed from three angles](concepts/full-body-map.png)
+![Virtual full-body comparison with separate bands, standing, stepping and bending](concepts/full-body-motion.png)
 
-The colours show the body regions under study. The illustration has no load-bearing design or fitting instructions. No harness has been selected. The project remains at the research stage.
+Play the step on the dashboard and compare five layouts across seven builds. The [movement study](docs/body-motion.md) poses a virtual mannequin. The separate [climb simulation](docs/body-balance.md) models two moving segments. Neither validates a load-bearing design.
 
 ## Current decision
 
-**Compare existing full-body harnesses first.** Three [commercial families](docs/full-body-catalogue.md) offer separate adjustments and multiple sizes. The best two-size combinations in both [height charts](docs/harness-height.md) still missed 403 of 5,428 survey records. With three sizes the EXPERT chart missed 11. Height alone cannot establish fit.
+**Keep independent waist, back and thigh dimensions.** Even the best [height lookup](docs/body-sizes.md) reproduced only 889 of 5,428 three-label combinations. The [commercial comparisons](docs/full-body-catalogue.md) remain benchmarks. None is selected.
+
+**Keep the chest and thighs moving separately in the model.** A drawing that followed only part of each bend scored well but cut through its own body regions in 34 of 49 checks. The revised separate bands avoided those crossings. [Opposite-leg overlap](docs/body-motion.md) and [uncertain body shape](docs/body-sections.md) remain open.
 
 **Independent assessment remains open.** Actual mass worn, whole-system protection, recovery and site requirements remain unresolved. No purchase is proposed.
 
 The [vest viewer](http://127.0.0.1:8765/#vest) is an optional [torso study](docs/fit-shell.md). Its [mannequin](docs/fit-perimeter.md) understated waist circumference by about 50 mm at the median. This work is parked.
 
 ## What the motion model shows
+
+**The mass split changes the result.** After changing the lower share of simulated person mass from 50% to 55% and rebalancing, [all nine new climbs](docs/body-balance.md) finished. At 120 kg the less loaded contact fell to 4.23% of the total reaction, below the model's 10% check. The new split is hypothetical.
 
 **The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. [Two finer time steps](docs/span-refine.md) agreed on both failures and both successful controls. The combined check failed because of [one status label at 4.00 s](docs/phase-boundary.md).
 

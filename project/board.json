@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Test the full-body design in motion",
-  "brief": "We are comparing how the upper body, pelvis and thighs move together and how to adjust the design for different builds. The goal is 60–120 kg. Physical fit remains open.",
+  "focus": "Resolve motion at the pelvis",
+  "brief": "The orange chest band follows the torso. The green thigh bands follow each leg. Watch how they move away from the pelvis as the knee lifts. This is a virtual design study.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 70,
+      "title": "Check sideways motion against recorded climbs",
+      "owner": 0,
+      "state": "Active",
+      "finding": "The mannequin bends only in the forward plane.",
+      "next": "Compare its assumption to two existing climbing recordings.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 69,
+      "title": "Check the original starts without rebalancing",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The changed split included new preparation.",
+      "next": "Compare both mass splits at the original starts.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 68,
+      "title": "Check how thigh shape changes overlap",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Two circles exceeded hip breadth in 5,392 of 5,428 survey cases. Deeper ellipses reversed the median result.",
+      "next": "Require matched contours to distinguish actual shapes.",
+      "source": "body-sections.md",
+      "ask": ""
+    },
+    {
       "id": 67,
       "title": "Compare full-body layouts through a step",
       "owner": 0,
-      "state": "Active",
-      "finding": "The earlier drawing could not move its limbs independently.",
-      "next": "Check movement at the upper body and each thigh against the pelvis.",
-      "source": "",
+      "state": "Done",
+      "finding": "Only separate bands avoided crossings with their own body regions across 49 revised checks. Opposing bands still met in 314 of 714 samples.",
+      "next": "Keep the separate layout as a geometry reference. Check lateral motion and the unresolved transition at the pelvis.",
+      "source": "body-motion.md",
       "ask": ""
     },
     {
       "id": 66,
       "title": "Retest tilt with a different mass distribution",
       "owner": 2,
-      "state": "Active",
-      "finding": "Two heavier models tilted after a disturbance.",
-      "next": "Compare matched simulated climbs and keep any failed starts.",
-      "source": "",
+      "state": "Done",
+      "finding": "Changing the lower share from 50% to 55% and rebalancing removed both tilt faults. The 120 kg case still fell below the 10% contact check at 4.23%.",
+      "next": "Separate the effect of rebalancing from the mass change.",
+      "source": "body-balance.md",
       "ask": ""
     },
     {
@@ -694,6 +724,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 67,
+      "text": "Added a moving full-body comparison. Kept three independent adjustment dimensions and separate moving bands."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 68,
+      "text": "Checked alternative thigh shapes against paired survey measurements."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 66,
+      "text": "Ran nine new climbs. The 120 kg case finished but failed a contact check."
+    },
     {
       "date": "2026-12-13",
       "id": 65,

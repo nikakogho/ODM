@@ -1,0 +1,13 @@
+{
+  "source": "CMU Graphics Lab motion capture, subject 01. Playground climbs 01_02 and 01_04. NSF EIA-0196217.",
+  "review": "Marker names, missingness and marginal distributions in both recordings were inspected before specifying the models. No joint prediction results examined.",
+  "files": {
+    "01_02": "63648cb9ed553fd84763f0f0afef17e604698762f2c74857991ffb06fcc0e3ea",
+    "01_04": "f14f750210181ec1bcf276542d4b70cb96049db962c0568233f1996150eacec4"
+  },
+  "axis": "RBWT minus LBWT. Sensitivity removes its component along the line from RBWT to RFWT. Compare on matched complete frames, report excluded counts. Ignore numbered duplicates.",
+  "targets": "Outward projection of each THI marker relative to the midpoint of the two BWT markers. Inputs are same-frame KNE projections only.",
+  "models": "Fixed training means, symmetric spread from mean of both knee projections, separate predictions from each corresponding knee projection. Free intercepts and linear least squares for each side. Also report a cross-side negative control.",
+  "decision": "Only retain independent lateral motion if its pooled RMS beats constant and symmetric alternatives in both transfer directions on both axes. Check each side and report failures. These are two clips of one subject. No physical validation or joint reconstruction.",
+  "stop": "One comparison. Aggregate results only, no raw trajectories in git, no threshold tuning."
+}

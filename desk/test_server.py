@@ -71,10 +71,15 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(chart['charts']['expert']['best']['3']['excluded_n'], 11)
         self.assertEqual(chart['charts']['avao']['best']['2']['excluded_n'], 403)
         home = self.request('/')[1]
-        for name in ('system-view.js', 'body-map.js', 'system-view.css'):
+        self.assertEqual(len(self.data['body-sizes']['profiles']), 7)
+        self.assertEqual(len(self.data['body-balance']['rows']), 9)
+        self.assertEqual(self.data['body-panels']['straight']['free']['any'], 0)
+        self.assertEqual(self.data['body-motion']['frames'], 101)
+        for name in ('system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height'):
+        for name in ('full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
+                     'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings'):
             self.assertEqual(self.request('/docs/'+name+'.md')[0], 200)
 
     def test_vest_viewer(self):

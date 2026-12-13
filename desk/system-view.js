@@ -1,5 +1,6 @@
 // Overview and Fit use the same aggregate chart data.
 const systemView=(()=>{
+  let saved=null;
   const number=n=>n.toLocaleString('en-GB');
   const views=[['Front',Math.PI],['Side',Math.PI/2],['Back',0]];
   function sizing(study,sizes){
@@ -23,12 +24,15 @@ const systemView=(()=>{
       <div class="motion-links">${source('harness-height.md','Sizes and assumptions')}${source('full-body-catalogue.md','Manufacturer evidence')}</div>
     </section>`;
   }
-  function mount(root,study,board){
+  function mount(root,data){
+    const study=data['harness-height'],board=data.board,motion=data['body-motion'];
+    const profiles=data['body-sizes'].profiles,panels=data['body-panels'];
+    const heavy=data['body-balance'].rows.find(r=>r.kg===120&&r.sign===1);
     const find=q=>root.querySelector(q);
     const least=Math.min(...Object.values(study.charts).map(c=>c.best[3].excluded_n));
     const sections=[
       ['Body support','Sizing open',`Even the broadest three-size height chart we checked excludes ${number(least)} of ${number(study.sample_n)} survey records. A height match alone cannot confirm fit.`,'#fit','Compare sizes'],
-      ['Climb and balance','Tilt observed','Seven prepared climbs worked in simulation. When balance changed, the 110 and 120 kg cases tilted. The model assumed an already attached, supported start.','#evidence','Review the failures'],
+      ['Climb and balance','120 kg unresolved',`A disturbance tilted the original 110 and 120 kg models. Changing the mass split and rebalancing prevented those tilt faults. At 120 kg one contact carried only ${(100*heavy.changed.support.minimum_share).toFixed(2)}% of the wall reaction at its lowest point. Our simulation check requires 10%.`,'/docs/body-balance.md','Compare the two simulations'],
       ['Protection and recovery','Unassessed','No independent assessment covers a loss of support, interruption, descent or recovery. A simulated hold cannot resolve these questions.','/docs/system-scope.md','Review scope'],
       ['Site and equipment','Cost unknown','The study assumes a prepared site. We have estimates for moving equipment, but the actual weight worn by the person and the full cost remain unknown.','#budget','Review budget']
     ];
@@ -36,30 +40,72 @@ const systemView=(()=>{
       <div class="sv-tools"><div class="fv-group">${views.map(([label],i)=>`<button data-view="${i}">${label}</button>`).join('')}</div>
       <button class="sv-reset">Reset view</button></div>
       <canvas tabindex="0" aria-label="Schematic full-body mannequin. Drag or use left and right arrows to rotate."></canvas>
-      <div class="sv-key"><span>Upper body</span><span>Pelvis &amp; thighs</span></div>
-      <div class="sv-caption">Drag to rotate · Illustration only</div></div>
+      <div class="sv-controls">
+        <div><button class="sv-play">Play</button><input type="range" min="0" max="${motion.frames-1}" value="40" aria-label="Movement frame"><output></output></div>
+        <small>Drag to rotate · Posed model · No forces</small>
+      </div></div>
       <div class="sv-info">
-        <div class="eyebrow">Full system · Research stage</div>
-        <h2>Full-body climbing assistance</h2>
+        <div class="eyebrow">Full-body design · Movement study</div>
+        <h2>What moves when a leg lifts?</h2>
         <p>${esc(board.brief)}</p>
-        <div class="sv-states">${sections.map(([title,status,copy,href,label],i)=>`<details ${i===0?'open':''}><summary>${title}<span>${status}</span></summary>
+        <div class="sv-options">
+          <label>Layout<select class="sv-layout">${['free','fixed','half','linked','fit'].map(id=>`<option value="${id}">${bodyMotion.layouts[id]}</option>`).join('')}</select></label>
+          <label>Body proportions<select class="sv-profile">${profiles.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label>
+        </div>
+        <p class="sv-result" aria-live="polite"></p>
+        <div class="sv-states">${sections.map(([title,status,copy,href,label])=>`<details><summary>${title}<span>${status}</span></summary>
           <p>${copy}</p><a class="link" href="${href}" ${href.startsWith('/')?'target="_blank" rel="noopener"':''}>${label} →</a></details>`).join('')}</div>
-        <div class="motion-links">${source('system-scope.md','Whole project')}${source('full-body-evidence.md','Earlier simulations')}</div>
+        <div class="motion-links">${source('body-motion.md','Movement results')}${source('system-scope.md','Whole project')}</div>
       </div>`;
-    const canvas=find('canvas'),ctx=canvas.getContext('2d'),parts=bodyMap.scene();
-    const start=Math.PI-.38;
-    let yaw=start,drag=null,frame=0;
+    const canvas=find('canvas'),ctx=canvas.getContext('2d'),slider=find('input'),play=find('.sv-play');
+    const layout=find('.sv-layout'),profile=find('.sv-profile');
+    const start=2.26;
+    let yaw=saved?.yaw??start,drag=null,frame=0,playing=false,started=0,disposed=false;
+    if(saved){slider.value=saved.pose;profile.value=saved.profile;layout.value=saved.layout}
+    function explain(){
+      const counts=panels.straight[layout.value];
+      const meaning={free:'Each band follows its body part. This leaves a gap at the pelvis.',
+        fixed:'All bands stay with the pelvis. Watch the raised thigh move out of its band.',
+        half:'Each moving band turns half as far as the body part.',
+        linked:'Each band follows a fixed fraction of the bend, chosen in one pose.',
+        fit:'The software repositions every band for each pose.'};
+      find('.sv-result').textContent=meaning[layout.value]+' A band cut through its own body part in '+counts.any+' of '+counts.samples+' checks across all builds. Other overlaps remain.';
+    }
+    function pause(){playing=false;play.textContent='Play'}
+    play.onclick=()=>{
+      if(playing)pause();
+      else{
+        if(+slider.value===+slider.max)slider.value=0;
+        playing=true;play.textContent='Pause';started=performance.now()-slider.value*85;
+      }
+      paint();
+    };
+    slider.oninput=()=>{pause();paint()};
+    layout.onchange=()=>{explain();paint()};
+    profile.onchange=paint;
+    explain();
     function paint(){
-      if(frame)return;
-      frame=requestAnimationFrame(()=>{
+      if(frame||disposed)return;
+      frame=requestAnimationFrame(now=>{
         frame=0;
-        const dpi=drag?1:Math.min(2,Math.max(1.5,devicePixelRatio));
+        if(playing){
+          slider.value=Math.round((now-started)/85);
+          if(+slider.value>=+slider.max)pause();
+        }
+        const pose=bodyMotion.pose(motion.plan,+slider.value);
+        const size=bodyMotion.proportions(profiles[+profile.value],profiles[0]);
+        const results=bodyMotion.evaluate(pose,size,layout.value,motion.ratios);
+        const parts=bodyMotion.scene(pose,size,results,'straight');
+        find('output').textContent=pose.label;
+        slider.setAttribute('aria-valuetext',pose.label+', frame '+slider.value);
+        const dpi=drag||playing?1:Math.min(2,Math.max(1.5,devicePixelRatio));
         const w=Math.round(canvas.clientWidth*dpi),h=Math.round(canvas.clientHeight*dpi);
         if(!w||!h)return;
         if(canvas.width!==w)canvas.width=w;
         if(canvas.height!==h)canvas.height=h;
         ctx.putImageData(new ImageData(fitRender.draw(parts,w,h,yaw,.045),w,h),0,0);
         root.querySelectorAll('[data-view]').forEach((b,i)=>b.setAttribute('aria-pressed',Math.cos(yaw-views[i][1])>.99999));
+        if(playing)paint();
       });
     }
     root.querySelectorAll('[data-view]').forEach((b,i)=>b.onclick=()=>{yaw=views[i][1];paint()});
@@ -79,7 +125,10 @@ const systemView=(()=>{
     canvas.onlostpointercapture=()=>{drag=null;paint()};
     const observer=new ResizeObserver(paint);
     observer.observe(canvas);paint();
-    return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
+    return ()=>{
+      saved={yaw,pose:slider.value,profile:profile.value,layout:layout.value};
+      disposed=true;observer.disconnect();cancelAnimationFrame(frame);
+    };
   }
   return {mount,sizing};
 })();

@@ -1,15 +1,20 @@
 #system-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
 .system-stage{position:relative;background:radial-gradient(ellipse 24% 4% at 50% 84%,#142d4140,transparent),radial-gradient(circle at 50% 45%,white,#dce8ed);min-height:510px;isolation:isolate}
 .system-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#42597826 1px,transparent 1px) 50% 50% / 22px 22px}
-.system-stage canvas{display:block;position:absolute;left:0;top:42px;height:calc(100% - 92px);width:100%;cursor:grab;touch-action:pan-y}
+.system-stage canvas{display:block;position:absolute;left:0;top:100px;height:calc(100% - 115px);width:100%;cursor:grab;touch-action:pan-y}
 .system-stage canvas:active{cursor:grabbing}
-.sv-tools,.sv-key{display:flex;align-items:center;font-size:13px;color:#27475c}
+.sv-tools{display:flex;align-items:center;font-size:13px;color:#27475c}
 .sv-tools{position:absolute;top:14px;left:17px;right:17px;justify-content:space-between;z-index:1;font-weight:600}
 .sv-tools .fv-group{background:white}
-.sv-key{position:absolute;bottom:33px;gap:20px;width:100%;justify-content:center;font-weight:600;pointer-events:none}
-.sv-key span:before{content:'';display:inline-block;border-radius:4px;width:10px;height:10px;background:#ec6c30;margin-right:7px}
-.sv-key span+span:before{background:#079887}
-.sv-caption{text-align:center;color:#445968;position:absolute;bottom:10px;width:100%;font-size:12px}
+.sv-controls{position:absolute;top:58px;left:5%;width:90%;text-align:center;font-size:14px;color:#294962}
+.sv-controls div{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.sv-controls input{flex:1;min-width:45px;accent-color:#08796a;cursor:pointer}
+.sv-controls output{width:6em;text-align:right;font-weight:600}
+.sv-controls .sv-play{display:block;width:73px;background:#16364e;color:white;padding:10px;border-radius:8px;text-align:center}
+.sv-options{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px}
+.sv-options label{font-size:12px;font-weight:650;color:#3b566d}
+.sv-options select{display:block;width:100%;max-width:100%;margin-top:5px;padding:9px 5px;font:inherit;font-size:14px;background:white;border:1px solid #c0d2dd;color:#19344c;border-radius:7px;text-overflow:ellipsis}
+.sv-info .sv-result{font-size:14px;padding:12px;background:#edf6f7;border-radius:8px;color:#214e56}
 .sv-info{padding:30px 6%;align-self:center}
 .sv-info h2,.harness-study h2{font-size:clamp(23px,2.35vw,32px);letter-spacing:-1.15px;margin:9px 0}
 .sv-info p,.harness-study p{margin:9px 0 16px}
@@ -38,7 +43,7 @@
   .harness-study :is(th,td){padding:10px 4px;font-size:12px}
   .harness-study td{font-size:15px}
   .harness-study th:first-child{width:40%}
-  .sv-key{font-size:12px}
+  .sv-options{grid-template-columns:1fr}
   .sv-tools{left:12px;right:12px}
 }
 @media(max-width:395px){.sv-info summary span{float:none;display:inline-block;margin-left:6px}.sv-info summary{line-height:1.9}}

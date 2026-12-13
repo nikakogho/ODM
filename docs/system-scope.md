@@ -2,7 +2,7 @@
 
 The goal is a low-cost, full-body system for contact-assisted climbing that a person weighing 60–120 kg can adjust while putting it on. People of the same mass can have different proportions. Track wearer mass, body dimensions, moving equipment and site equipment separately.
 
-**Compare existing full-body harnesses before considering a custom design.** Keep the climb simulation and the torso drawing as separate research tools. Neither describes a complete system. The simulated climb assumes a prepared site and lines already attached. It covers a half-metre ascent and hold. Descent, interruption and recovery remain open for the complete system.
+**The first full-body design comparison is virtual.** The [moving mannequin](body-motion.md) separates chest, pelvis and both thighs. It retains three [independent size dimensions](body-sizes.md). Existing products remain benchmarks. The [climb simulation](body-balance.md) is a separate model with two moving segments. It assumes a prepared site and lines already attached. It covers a half-metre ascent and hold. Descent, interruption and recovery remain open for the complete system.
 
 ## What we can decide today
 
@@ -11,7 +11,7 @@ The goal is a low-cost, full-body system for contact-assisted climbing that a pe
 | Can we promise one adjustable size? | No. The best single size in the [two distinct height charts](harness-height.md) missed 1,346 of 5,428 survey heights. Keep base size selection separate from adjustment when putting the harness on. |
 | Which harness should we buy? | None yet. Three [commercial families](full-body-catalogue.md) offer useful comparisons. No published chart covers all measured heights and confirms waist and leg fit. |
 | Is the complete wearer mass known? | No. The [prepared simulation](span-motion.md) adds an estimated 66.743 kg. A [different accounting scenario](site-boundary.md) assigns 31.306 kg to moving equipment. It includes the full variable line. Neither number measures what the person wears. |
-| Does the full-body illustration establish stability? | No. It is a new diagram for the dashboard. The [archived models](full-body-evidence.md) are separate and the two tilt failures remain open. |
+| Does the full-body illustration establish stability? | No. A different mass split and rebalanced start changed the two tilt outcomes, but the 120 kg case still failed the contact share check. The mannequin only models geometry. |
 
 ## What would change the decision
 
@@ -33,7 +33,7 @@ The unresolved review needs evidence covering full-body fit across the intended 
 
 1. **Project lead — define one complete comparison.** Keep preattached, contact-assisted motion as the reference. Account for what moves, what stays at the site and what remains unknown across the full activity. Identify who can independently assess support, protection and recovery. That responsibility is unfilled. Software agents cannot approve human use.
 2. **Fit & design — establish what adjustment must cover.** Keep the [measurement ranges](harness-height.md) and alternative size groupings. Waist and leg definitions, matched body contours, posture, reach and retention of settings remain unresolved. The [drawn waist](fit-perimeter.md) fell short by 49.6 mm at the median. Pause further vest refinements until independent shape evidence can distinguish them.
-3. **Evidence — preserve the counterexample.** [Seven calibrated starts](span-motion.md) completed the simulated climb with 66.743 kg of estimated equipment. A change in balance caused [tilt at 110 and 120 kg](span-refine.md). The recording check also failed on [one status mismatch](phase-boundary.md). Reopen motion work when a changed assumption can be tested against both failures and their controls. Keep free suspension parked.
+3. **Evidence — preserve the counterexample.** [Seven calibrated starts](span-motion.md) completed the simulated climb with 66.743 kg of estimated equipment. A disturbance caused [tilt at 110 and 120 kg](span-refine.md). The recording check also failed on [one status mismatch](phase-boundary.md). Keep both splits and test how preparation affects the comparison. Keep free suspension parked.
 4. **Cost & sourcing — compare like scope.** [Moving equipment to the site](site-boundary.md) changes the carried subtotal without establishing a saving. The [Flipsky purchase](../project/budget.json) cost $416.29. Reuse is optional. Added cash and complete cost remain unknown. No purchase decision follows from this review.
 
 The [project board](../project/board.json) tracks current decisions under the [existing roles](operating-model.md). A successful drawing, fit comparison or simulated climb closes only its own question.
