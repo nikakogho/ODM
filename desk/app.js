@@ -157,13 +157,14 @@ function evidence(){
 function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
+  const scope=data['climb-scope'];
   return `<div class="columns"><section class="card inset"><div class="line"><h2>Additional purchases compared</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} The powered comparisons each include the same optional $155 measurement example. These subtotals omit fabrication, testing and delivery.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>${o.currency==='GBP'?o.subtotal.toLocaleString('en-GB',{style:'currency',currency:'GBP'}):money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
    </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
    <section class="card inset"><div class="line"><h2>What makes up ${bridge.totalKg.toFixed(3)} kg?</h2>${source('mass-bridge.md','Mass audit')}</div>
-   <p>The ${bridge.rows} archived entries exceed the 40 kg trial by ${bridge.gapTo40Kg.toFixed(3)} kg. The estimates include substitutes and unknowns. A lighter package needs its own inventory.</p>
+   <p>The ${bridge.rows} archived entries exceed the 40 kg trial by ${bridge.gapTo40Kg.toFixed(3)} kg. Setting aside four entries for the earlier stage still leaves ${scope.retainedKg.toFixed(3)} kg. The amount actually carried and the cost of fixed supports remain unknown. ${source('climb-scope.md','Climb-only comparison')}</p>
    ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>
    <aside class="card inset"><div class="eyebrow">Optional parts</div><h2 class="big">${weights.referenceCount} of ${weights.unitCount} have listed weights</h2>
    <p>Only the ${weights.modelMotorPairKg} kg motor pair matches a separate model entry. No owned part has a measured mass on file.</p>${source('mass-evidence.md','Supplier weights')}</aside>
