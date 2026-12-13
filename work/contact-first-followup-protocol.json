@@ -1,0 +1,9 @@
+{
+  "reason": "120 kg power-loss at 0.5 ms fails existing interface mismatch limit: 0.02876029522426354 J > 0.02 J",
+  "baseline": "work/contact-first-power-loss-v1/contact-first-original-120kg-dual_drive_power_loss.json",
+  "change": "dt_s only: 0.0005 to 0.00025",
+  "keep": ["physical inputs", "controller", "fault at 2.5 seconds", "all acceptance limits", "failed coarse receipt"],
+  "hypothesis": "Halving the step reduces explicit body-drive splitting error below the existing 0.02 J gate without changing the fault-held outcome",
+  "output_comparisons": {"final_rise_difference_m": 0.002, "peak_tension_difference_N": 2.0},
+  "effort": "One case, at most 600 seconds, no solver or threshold changes"
+}
