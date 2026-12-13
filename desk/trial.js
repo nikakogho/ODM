@@ -5,6 +5,7 @@ const numbers = [...'123456789'];
 const names = {separate:'Separate',hybrid:'With shortcuts',presets:'Presets',linked:'Linked'};
 const direct = ['D5','C5','D6'];
 const pool = other=>other==='hybrid'?[...direct,'C6','B5','D4']:targets;
+const quantity=(n,word,plural=word+'s')=>n+' '+(n===1?word:plural);
 
 function layouts(grid) {
   const toPair=([i,j])=>letters[i]+numbers[j];
@@ -37,12 +38,15 @@ function order(other, random=Math.random){
 }
 
 function start(grid,other,random){
-  return {options:layouts(grid),other,steps:order(other,random),answers:[],picked:['','']};
+  const steps=order(other,random);
+  return {options:layouts(grid),other,steps,answers:[],picked:['',''],
+    counts:steps.map(()=>({marks:0,edits:0,shortcuts:0}))};
 }
 
 function choose(run,axis,value){
   const step=run.steps[run.answers.length];
   if(!step)throw Error('Trial complete');
+  const before=run.picked.slice();
   if(step.mode==='hybrid'&&axis===2){
     if(!direct.includes(value))throw Error('Invalid shortcut');
     run.picked=[...value];
@@ -53,6 +57,10 @@ function choose(run,axis,value){
     if(!run.options[step.mode].includes(value))throw Error('Invalid pair');
     run.picked=[...value];
   }
+  const c=run.counts[run.answers.length];
+  c.marks++;
+  if(step.mode==='hybrid'&&axis===2)c.shortcuts++;
+  if(before.some((v,i)=>v&&v!==run.picked[i]))c.edits++;
 }
 
 function advance(run,action){
@@ -80,7 +88,13 @@ function score(run){
     const completed=eligible.filter(r=>!r.skipped);
     const firstCorrect=completed.filter(r=>r.first===r.target);
     const missing=rows.filter(r=>!r.present);
+    const actions=run.steps.flatMap((step,i)=>step.mode===mode&&shared.includes(step.target)?
+      [{...run.counts[i],target:step.target,answer:run.answers[i]}]:[]);
+    const onePress=actions.filter(a=>a.shortcuts===1&&a.marks===1&&a.answer===a.target).length;
     return {mode,rows,shared:eligible.length,completed:completed.length,
+      marks:actions.reduce((n,a)=>n+a.marks,0),edits:actions.reduce((n,a)=>n+a.edits,0),
+      used:actions.filter(a=>a.shortcuts).length,onePress,
+      opportunities:actions.filter(a=>direct.includes(a.target)).length,
       both:firstCorrect.filter(r=>r.second===r.target).length,
       correctFirst:firstCorrect.length,lost:firstCorrect.filter(r=>r.second!==r.target).length,
       sameWrong:completed.filter(r=>r.first===r.second&&r.first!==r.target).length,
@@ -89,7 +103,13 @@ function score(run){
   });
 }
 
-if(typeof module!=='undefined')module.exports={targets,direct,pool,layouts,order,start,choose,advance,score};
+function summary(run){
+  const text=score(run).map(s=>`${names[s.mode]} ${s.both}/${s.shared} twice, ${s.skipped} incomplete, ${s.correctFirst?'missed returns '+s.lost+'/'+s.correctFirst:'no correct starts on completed pairs'}, ${quantity(s.marks,'press','presses')}, ${quantity(s.edits,'change')}`+
+    (s.mode==='hybrid'?`, shortcut used on ${quantity(s.used,'attempt')}, ${s.onePress}/${s.opportunities} exact one-press hits`:'')+
+    (s.missing?`, ${s.recognised}/${s.missing} missing pairs recognised twice`:''));
+  return `ODM labels v1 · ${names[run.steps[0].mode]} first · ${text.join(' · ')}`;
+}
+if(typeof module!=='undefined')module.exports={targets,direct,pool,layouts,order,start,choose,advance,score,summary};
 else launch();
 
 async function launch(){
@@ -117,7 +137,7 @@ async function launch(){
       <label><input type="radio" name="compare" value="linked"><span><b>Linked</b>17 stops on one scale</span></label></fieldset>
       <p>If you can’t make a pair, choose <b>Not available</b>. Use <b>Skip</b> to leave an attempt unanswered.</p>
       <button class="primary" id="start">Start trial →</button>
-      <p class="fine">Abstract labels only. No body measurements. Answers stay in this tab and disappear when you leave or reload.</p>
+      <p class="fine">Abstract labels only. No body measurements. Answers and button counts stay in this tab and disappear when you leave or reload.</p>
     </div>`;
     get('#start').onclick=()=>{run=start(grid,get('input:checked').value);draw()};
   }
@@ -161,10 +181,13 @@ async function launch(){
       <p>Only targets available on both layouts count here. A skipped round leaves a target incomplete.</p>
       <div class="score-grid">${summaries.map(s=>`<section><b>${names[s.mode]}</b>
         <strong>${s.both} / ${s.shared}</strong>exact in both rounds
-        <p>${s.skipped} incomplete · ${s.sameWrong} repeated errors<br>
-        ${s.lost} missed returns after ${s.correctFirst} correct starts on completed pairs</p>
+        <p>${s.skipped} incomplete · ${quantity(s.sameWrong,'repeated error')}<br>
+        ${quantity(s.lost,'missed return')} after ${quantity(s.correctFirst,'correct start')} on completed pairs</p>
+        <p>${quantity(s.marks,'label press','label presses')} · ${quantity(s.edits,'change')}</p>
+        ${s.mode==='hybrid'?`<p>Shortcut used on ${quantity(s.used,'attempt')}. ${s.onePress} of ${s.opportunities} shortcut targets matched in one press.</p>`:''}
         ${s.missing?`<p>${s.recognised} of ${s.missing} unavailable targets identified both times</p>`:''}
       </section>`).join('')}</div>
+      <label>Session summary<textarea readonly rows="4" id="trial-summary">${summary(run)}</textarea></label>
       <details><summary>Review each attempt</summary>
       ${summaries.map(s=>`<table><caption>${names[s.mode]}</caption><thead><tr><th>Target</th><th>First</th><th>Second</th></tr></thead>
         <tbody>${s.rows.map(r=>`<tr><th>${r.target}${r.comparable?'':r.present?' †':' ‡'}</th><td>${r.first}</td><td>${r.second}</td></tr>`).join('')}</tbody></table>`).join('')}
@@ -173,6 +196,7 @@ async function launch(){
       <button id="clear" class="primary">Clear results</button>
     </div>`;
     get('h1').focus({preventScroll:true});
+    get('#trial-summary').onclick=e=>e.target.select();
     get('#clear').onclick=intro;
   }
   window.addEventListener('pagehide',intro);

@@ -44,6 +44,7 @@ function spend(){
 function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
+  const trialPending=queue.some(t=>t.source==='adjustment-trial.md'&&t.state==='Blocked');
   return `<div class="columns">
     <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
       <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
@@ -53,6 +54,7 @@ function overview(){
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
+    trialPending?`<a class="request pending" href="/trial.html">Try the label test ${icon('arrow')}</a>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
     <section class="card"><div class="head"><h2>Work queue <small>${queue.length}</small></h2><a class="link" href="#work">View all ${icon('arrow')}</a></div>
       ${rows(queue.slice(0,5))}</section>

@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {start,choose,advance,score,pool,direct,order,layouts}=require('./trial.js');
+const {start,choose,advance,score,summary,pool,direct,order,layouts}=require('./trial.js');
 const grid=require('../project/adjustment.json').comparisons.find(row=>row.levels===9);
 const alternatives=['presets','hybrid','linked'];
 const pick=(run,pair)=>{
@@ -92,6 +92,36 @@ test('skips, false unavailability, wrong returns and consistent errors stay sepa
     assert.deepEqual([r.both,r.shared,r.completed,r.correctFirst,r.lost,r.skipped,r.sameWrong,r.recognised],
                      [0,3,2,1,1,1,1,0]);
   }
+});
+
+test('identical accuracy distinguishes shortcuts from manual selections',()=>{
+  for(const use of [true,false]){
+    const run=start(grid,'hybrid',()=>.7);
+    assert.throws(()=>summary(run));
+    for(const t of run.steps){
+      if(use&&t.mode==='hybrid'&&direct.includes(t.target))choose(run,2,t.target);
+      else pick(run,t.target);
+      advance(run,'record');
+    }
+    const [base,hybrid]=score(run);
+    assert.equal(base.both,hybrid.both);
+    assert.equal(base.marks,24);
+    assert.equal(hybrid.marks,use?18:24);
+    assert.equal(hybrid.edits,0);
+    assert.equal(hybrid.onePress,use?6:0);
+    assert.equal(hybrid.used,use?6:0);
+    assert.equal(hybrid.opportunities,6);
+    assert.doesNotMatch(summary(run),/\b[A-I][1-9]\b/);
+  }
+});
+
+test('changes, repeated presses and skipped attempts count separately',()=>{
+  const run=start(grid,'hybrid',()=>.7);
+  for(const pair of ['D5','D5','C5'])choose(run,2,pair);
+  choose(run,0,'B');
+  for(const t of run.steps)advance(run,'skip');
+  const s=score(run)[1];
+  assert.deepEqual([s.marks,s.edits,s.used,s.onePress,s.skipped],[4,2,1,0,6]);
 });
 
 test('trial code uses a single label read and no answer transport or storage',()=>{

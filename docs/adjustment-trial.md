@@ -23,6 +23,10 @@ The shortcut trial deliberately includes three shortcut hits and three fallback 
 - Missing pairs on the linked strip are excluded from both layouts' shared score. The trial counts how often they were correctly identified in both rounds. Selecting the wrong pair for an impossible target cannot lower a shared score.
 - Review the two rounds side by side before clearing. A single session cannot show that one layout works better in general. This selection task leaves reach, donning, clothing, comfort and load effects untested.
 
+The session summary counts label presses on shared targets, including repeats and work before skipping. Record, Skip and Not available are excluded from the press count. Changing a previously selected mark counts as one change per press even if both marks change. A change need not be a mistake. Shortcut use counts attempts with at least one shortcut press. A one-press hit needs an exact recorded answer with a single shortcut press and no other selections. Its denominator is the six attempts with a shortcut available. Six correct returns are possible without ever using a shortcut.
+
+The read-only summary contains only layout order and aggregate counts. Click the text to select it. The page never sends it anywhere. A result with no correct first selections has no opportunity for a missed return.
+
 ## Local data and verification
 
 The [page](../desk/trial.html) requests only two lists of anonymous label pairs from the local desk. Answers exist in the open page's memory. There is no save or submission. Clear results, leave the page or reload to discard them. The trial never edits the project board. Synthetic software runs are excluded from human evidence.
