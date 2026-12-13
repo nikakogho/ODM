@@ -27,9 +27,9 @@
       "title": "Can two contact points balance the load?",
       "owner": 2,
       "state": "Active",
-      "finding": "One fixed point failed. Two points could shift the net force as their compression changes.",
-      "next": "Check whether both can push throughout the recorded motion. If so, simulate independent contacts without steering their forces.",
-      "source": "contact-passive.md",
+      "finding": "Two points could share the recorded wall force in all 3,697 frames. The smaller share stayed above 15%. This checks pitch balance only.",
+      "next": "Simulate two independent contacts. Check whether the load completes the climb with both points still pushing.",
+      "source": "contact-inverse.md",
       "ask": ""
     },
     {
@@ -344,6 +344,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 32,
+      "text": "Both points could push throughout the recorded climbs. Started the independent motion test."
+    },
     {
       "date": "2026-12-13",
       "id": 28,
