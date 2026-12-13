@@ -48,7 +48,7 @@ function overview(){
     <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
       <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="cta" href="#evidence">Explore fit study ${icon('arrow')}</a></div>
+      <a class="cta" href="#evidence">Try the controls ${icon('arrow')}</a></div>
       <div class="foot">${icon('info')} Research only · Human use unverified</div>
     </section>
     <section class="card summary">${spend()}
@@ -70,7 +70,7 @@ function evidence(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
-  return `<div class="columns"><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
+  return `<div class="columns"><section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
     <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
     <div class="filters">${['waistbacklength','waistcircumference'].map((k,i)=>`<button aria-pressed="${k===split}" data-split="${k}">Group by ${i?'waist':'back length'}</button>`).join('')}</div>
     <div class="legend"><span>One group</span><span>Two groups</span><span>Span in mm</span></div>
@@ -84,8 +84,8 @@ function evidence(){
     <p>Adding the smaller size closes the height gap. Waist and leg measurement locations remain uncertain. Neither chart verifies fit.</p>
     ${source('fit-coverage.md','Sizing comparison')}</aside>
     <section class="card inset"><div class="line"><h2>Simulation review</h2>${source('evidence-review.md','Audit')}</div>
-    ${[['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Failed','Power loss at 120 kg','Peak tension differed by 3.299 N between numerical resolutions. The limit was 2 N.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
-    ${source('contact-first-decision-2026-10-23.md','Motion results')}</section>
+    ${[['Keep','Power loss at 120 kg','Two finer comparisons agree. Peak differences fell to 1.629 N and 0.809 N against a 2 N limit. This covers one simulated fault.'],['Failed','Original coarse comparison','The 0.5 ms run missed the energy limit. Its peak differed by 3.299 N from the 0.25 ms run.'],['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
+    ${source('contact-convergence.md','Power-loss results')}</section>
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${link('https://www.hse.gov.uk/work-equipment-machinery/lift-persons.htm','HSE workplace guidance')}</aside></div>`;
 }
@@ -114,6 +114,7 @@ function render(){
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Evidence:evidence,Budget:budget,Team:team}[page])();
+  if(page==='Evidence')mountAdjustment($('#adjustment'),data.adjustment);
 }
 function drawer(title,html){
   modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;
@@ -179,7 +180,9 @@ window.onhashchange=()=>{modal.close();if(page==='Work'){filter='All';owner='All
 async function loadBoard(){
   const response=await fetch('/api/board');
   if(!response.ok)throw Error('Unable to load the project files.');
-  data=await response.json(); b=data.board; c=data.budget; f=data.fit;
+  const fresh=await response.json();
+  if(data && !modal.open && JSON.stringify(data)===JSON.stringify(fresh))return;
+  data=fresh; b=data.board; c=data.budget; f=data.fit;
   render();
 }
 function offline(){main.innerHTML='<h2>Project unavailable</h2><p>Reopen Open ODM.cmd and check the files in project/.</p><a href="/">Retry</a>'}

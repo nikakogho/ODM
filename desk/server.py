@@ -16,11 +16,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('fit', 'budget', 'coverage', 'cost-options')
-SOURCES = ['fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
+TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment')
+SOURCES = ['adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
-          '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg'}
+          '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
+          '/adjustment-sheet.svg': 'adjustment-sheet.svg', '/adjustment.js': 'adjustment.js'}
 MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
         '.svg': 'image/svg+xml', '.md': 'text/plain'}
 LOCK = threading.Lock()
@@ -96,7 +97,10 @@ class Desk(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        csp = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        if self.path == '/adjustment-sheet.svg':
+            csp += "; style-src 'unsafe-inline'"  # Fixed SVG contains A4 print rules.
+        self.send_header('Content-Security-Policy', csp)
         self.end_headers()
         self.wfile.write(data)
 

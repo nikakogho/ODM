@@ -1,0 +1,43 @@
+{
+  "question": "Does the fixed October static comparison remain valid when equipment mass alone is reduced?",
+  "scope": "Unoccupied virtual contact fixture. No equipment design, rating, human use or manufacturing inference.",
+  "baseline": "work/contact-fixture-v2/summary.json",
+  "config": "simulation/configs/contact-fixture-v1.json",
+  "equipment_trials_kg": [
+    5,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+  ],
+  "include_original_mass": true,
+  "surrogate_kg": [
+    60,
+    120
+  ],
+  "heights_m": [
+    1.25,
+    1.75
+  ],
+  "surrogate_z_m": [
+    -0.475,
+    -0.425
+  ],
+  "equipment_z_m": [
+    -0.675,
+    -0.625
+  ],
+  "rise_m": [
+    0,
+    0.025,
+    0.05
+  ],
+  "checks": [
+    "Repeat both nominal endpoints and every historical uncertainty corner at each of the three static offsets. Retain the original sign, residual and minimum 10 percent share tests and full rank.",
+    "Cross-check row reactions against whole-system moment balance. Bound the admissible equipment mass interval over the tested poses at fixed geometry using affine constraints. Report any counterexample, even at the original mass.",
+    "A missing positive contact rules out directly transferring the old comparison. No claim that extra ballast or different geometry is necessary for other layouts."
+  ],
+  "stop": "One frozen geometry. No adjustment of geometry or limits, no dynamic or physical trials."
+}

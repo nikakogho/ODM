@@ -1,5 +1,7 @@
 # What carries forward
 
+**Follow-up on 13 December** · [Two finer numerical comparisons](contact-convergence.md) now pass for the specified 120 kg fault. The original coarse failure below remains part of the record.
+
 Reviewed 13 December 2026 for contact-assisted climbing. **Adjustability at donning remains unproven.** The project has varied the mass of a simulated person. It has yet to demonstrate that the same equipment accommodates different bodies, including people of equal mass with different proportions.
 
 ## Keep
