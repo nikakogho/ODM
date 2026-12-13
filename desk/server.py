@@ -18,13 +18,14 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope')
-SOURCES = ['motion-replay.md', 'contact-passive.md', 'climb-scope.md',
+SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+          '/climb.css': 'climb.css', '/climb.js': 'climb.js', '/climb-scene.js': 'climb-scene.js',
           '/trial.html': 'trial.html', '/trial.js': 'trial.js', '/trial.css': 'trial.css',
           '/clearance.js': 'clearance.js', '/clearance.css': 'clearance.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg',
@@ -122,6 +123,8 @@ class Desk(BaseHTTPRequestHandler):
         try:
             if route == '/api/motion':
                 return self.reply(200, (DATA / 'motion-replay.json').read_bytes())
+            if route == '/api/tilt':
+                return self.reply(200, (DATA / 'tilt-replay.json').read_bytes())
             if route == '/api/labels':
                 grids = json.loads((DATA / 'adjustment.json').read_bytes())['comparisons']
                 grid = next(g for g in grids if g['levels'] == 9)

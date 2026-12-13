@@ -45,11 +45,12 @@ function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
-    <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
-      <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
+    <section class="card wide" id="motion" aria-label="Climb replay"></section>
+    <section class="card inset decision">
+      <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="cta" href="#evidence">See the model ${icon('arrow')}</a></div>
-      <div class="foot">${icon('info')} Research only · Human use unverified</div>
+      <button class="primary" id="show-tilt">Compare both at 90 kg ${icon('arrow')}</button>
+      ${source('contact-passive.md','Results')}
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -94,11 +95,12 @@ function fitIntro(){
       <progress value="${r.hits}" max="${primary.n}" aria-label="Direct matches with ${r.k} shortcuts"></progress>
       <b>${(100*r.hits/primary.n).toFixed(1)}%</b></div>`).join('')}</div>
     <p class="fine">${count(three.hits)} of ${count(primary.n)} targets matched a shortcut. We held out records for ranking, using the full sample to set label ranges. Actual usability is unknown.</p>
-  </section><aside class="card inset trial-invite">
-    <div class="eyebrow">Local trial · 24 attempts</div><h2>Can you repeat a setting?</h2>
-    <p>Match six labels twice on two layouts. Compare results at the end. No measurements or saved answers.</p>
-    <div><a href="/trial.html" class="cta">Try the controls ${icon('arrow')}</a></div>
-    ${source('adjustment-trial.md','How scoring works')}</aside>`;
+  </section><aside class="card inset">
+    <h2>Keep both adjustments</h2>
+    <p>A letter represents waist size and a number represents back length. Most combinations still need the two separate controls.</p>
+    <details><summary>Optional label experiment · parked</summary>
+    <p>This checks how easily someone can copy example codes. It tells us nothing about real fit.</p>
+    <a href="/trial.html" class="link">Open experiment ${icon('arrow')}</a></details></aside>`;
 }
 function fit(){
   const {avao,tarzan}=data.coverage.charts;
@@ -179,13 +181,17 @@ function team(){
   ${b.roles.map((r,i)=>`<button data-role="${i}" class="role">${avatar(i)}<div><b>${esc(r.name)}</b><p>${esc(r.brief)}</p></div>${icon('right')}</button>`).join('')}
   <h3>Independent review</h3><p>A separate reviewer checks decisions that would commit funds, rule out a credible option or expand a claim. You control spending and scope. Workshop ownership stays open until physical work is arranged.</p></section>`;
 }
+let releaseMotion;
 function render(){
+  releaseMotion?.();
+  releaseMotion=null;
   page=location.hash==='#controls'?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
+  if(page==='Overview')releaseMotion=climbPlayer.mount($('#motion'),$('#show-tilt'));
   if(page==='Fit')mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
   if(page==='Evidence'){
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{

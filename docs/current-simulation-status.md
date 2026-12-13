@@ -1,6 +1,6 @@
 # Current simulation status
 
-**Climb dynamics** · In the [90 kg comparison](contact-passive.md), moving and fixed contact offsets gave almost identical rises after 3.86 seconds. Only the fixed offset had triggered a tilt fault. At 60 kg the fault repeated with a halved timestep. The coarse 120 kg simulation exceeded the numerical mismatch limit. The [seven successful recordings](motion-replay.md) all rely on ideal moving wall support.
+**Climb dynamics** · In the [90 kg replay](tilt-replay.md), moving and fixed contact offsets gave almost identical rises after 3.86 seconds. Only the fixed offset had triggered a tilt fault. The fault repeated at smaller steps for both [60 kg](contact-passive.md) and [120 kg](contact-refine.md). The coarse 120 kg simulation exceeded the numerical mismatch limit. The [seven successful recordings](motion-replay.md) all rely on ideal moving wall support.
 
 **Ballast enclosure** · [21,600 finite segments](box-clearance.md) cleared the nominal box across 2,160 poses. The closest strap was 48.179 mm from the box. The model excludes the side attachment volumes and human body geometry.
 

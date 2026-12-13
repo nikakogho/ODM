@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "What keeps the load upright?",
-  "brief": "The successful simulations move the point where the wall pushes back. Freezing its height relative to the load centre caused excessive tilt. We are double-checking the heaviest case.",
+  "focus": "One fixed point failed",
+  "brief": "The model tipped when we fixed the height of the wall force above the load centre. We are testing whether two contact points can share the force and keep the load balanced.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 32,
+      "title": "Can two contact points balance the load?",
+      "owner": 2,
+      "state": "Active",
+      "finding": "One fixed point failed. Two points could shift the net force as their compression changes.",
+      "next": "Check whether both can push throughout the recorded motion. If so, simulate independent contacts without steering their forces.",
+      "source": "contact-passive.md",
+      "ask": ""
+    },
+    {
       "id": 31,
       "title": "Check the 120 kg tilt result at a finer timestep",
       "owner": 2,
-      "state": "Active",
-      "finding": "The 0.5 ms simulation exceeded the 0.02 J mismatch limit. The 0.25 ms run stayed within it.",
-      "next": "Compare the existing 0.25 ms run with a new 0.125 ms simulation under unchanged limits.",
-      "source": "contact-passive.md",
+      "state": "Done",
+      "finding": "Both finer 120 kg simulations passed the numerical checks and failed the climb. They hit the tilt limit at the same saved time and lost wall contact.",
+      "next": "Retain the original coarse failure and rule out this single fixed offset.",
+      "source": "contact-refine.md",
       "ask": ""
     },
     {
@@ -56,10 +66,10 @@
       "id": 28,
       "title": "Replay a supported climb in 3D",
       "owner": 2,
-      "state": "Active",
-      "finding": "Verified 3,697 recorded frames across seven simulated masses from 60 to 120 kg, all with 66.743 kg of equipment.",
-      "next": "Verify the original recordings and show the two lines, moving load, contact point and overshoot on one timeline.",
-      "source": "motion-replay.md",
+      "state": "Done",
+      "finding": "Replay seven simulated climbs and compare both support models at 90 kg. At 3.86 seconds the fixed case has tilted 11.7 degrees and is still rising.",
+      "next": "Use the paired view to explain why height alone misses the tilt fault.",
+      "source": "tilt-replay.md",
       "ask": ""
     },
     {
@@ -334,6 +344,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 28,
+      "text": "The overview now replays the climb and shows both 90 kg cases at the first tilt fault."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 31,
+      "text": "Two finer simulations confirmed that the 120 kg fixed-offset case tipped and lost wall contact."
+    },
     {
       "date": "2026-12-13",
       "id": 29,

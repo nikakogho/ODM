@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', *server.TABLES):
+        for name in ('board', 'motion-replay', 'tilt-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -64,6 +64,15 @@ class DeskTests(unittest.TestCase):
                 self.assertEqual(self.save(), 400)
         self.assertEqual(self.data['revision'], server.snapshot()[1])
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
+
+    def test_replays(self):
+        for key in ('motion', 'tilt'):
+            status, content = self.request('/api/' + key)
+            self.assertEqual(status, 200)
+            self.assertEqual(content, (self.folder / (key + '-replay.json')).read_bytes())
+            self.assertNotIn(key, self.data)
+        for asset in ('climb-scene.js', 'climb.js', 'climb.css'):
+            self.assertEqual(self.request('/' + asset)[0], 200)
 
     def test_evidence_inputs(self):
         status, raw = self.request('/api/labels')

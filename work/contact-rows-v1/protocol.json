@@ -1,0 +1,39 @@
+{
+  "question": "Can two independent compressive contacts reproduce a useful climb without commanding the point of application during motion?",
+  "scope": "Simulated preattached E04 study only. The two virtual rows borrow vertical offsets from the static fixture. Its geometry, fit, hardware and results are not transferred.",
+  "inverse": "Use all 3697 archived moving-contact frames at the seven wearer masses. At time zero register two markers at world x=0, z=wall plane and y=mean eye y plus the two roller_rows_y_m offsets relative to eye_y_m in simulation/configs/contact-fixture-v1.json. Follow the rotating lower rigid body. Recover loads by matching total normal and pitch moment at each sample. Require horizontal symmetry. Report min share and the existing 10 percent static study margin separately from compression. Reject the forward study if a nonpositive force is needed or if rows cross. This check does not model contact deformation.",
+  "forward": "Start from the same prepared equilibrium as work/contact-passive-v1. Replace the entire applied wall wrench during integration with the two normal reactions. Split the original wall stiffness, closing damping and capacity equally. Set the initial free tip z to wall plane plus preload depth from each initial inverse reaction, accounting for initial closing speed. This one-time per-case ideal preload uses the initial force and moment. No later command, retuning or replay. Rotate free tips with the lower body. Apply each compressive normal only at positive penetration. Use the original closing-only damping and force clamp on each. Combine actual wrenches and recompute utilization. No ground or brace.",
+  "cases_kg_dt_s": [
+    [
+      60,
+      0.0005
+    ],
+    [
+      90,
+      0.0005
+    ],
+    [
+      120,
+      0.0005
+    ],
+    [
+      60,
+      0.00025
+    ],
+    [
+      120,
+      0.00025
+    ]
+  ],
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2,
+    "initial_wrench_tolerance_si": 1e-7,
+    "minimum_row_share": 0.1
+  },
+  "decision": "Keep original numerical, support, tilt, completion, rise, speed and hold checks. Require matching initialization, initial wrench, no row loss, the 10 percent share screen and converged endpoint pairs to retain as a candidate for further modelling. Report step agreement separately from success. 90 kg is a single resolution. Record every failed check. Original feet-only screen remains separate. Passing would not prove physical passivity, fit, adjustability or hardware feasibility.",
+  "stop": "One inverse check, at most five nominal trajectories in isolated workers with existing 600 second case guard, 1800 seconds total. No parameter search, other equipment masses, new fault injections or hardware actions."
+}
