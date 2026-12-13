@@ -23,11 +23,9 @@ The unresolved review needs evidence covering full-body fit across the intended 
 
 The [separate thigh regions](body-motion.md) move with the legs. We still cannot tell how they should move relative to the pelvis. The [recorded climbs](body-lateral.md) give us movement without a matched harness. The [shape study](body-sections.md) gives us measurements without corresponding moving surfaces. Combining unrelated people from those sources would give false precision.
 
-The project lead should seek existing, anonymised measurements through a harness manufacturer or qualified test facility. Before arranging any new work, check for paired records of the same body form and identified full-body harness in neutral and bent postures. The useful records would distinguish body contours from garment surfaces, include the left and right sides and identify measurement uncertainty, posture, size and load condition. A chart with one value per size cannot resolve this question.
+Use public research and design records. Check for paired records of the same body form and identified full-body harness in neutral and bent postures. The useful records would distinguish body contours from garment surfaces, include the left and right sides and identify measurement uncertainty, posture, size and load condition. A chart with one value per size cannot resolve this question.
 
 Fit & design can then compare relative movement at the chest, pelvis and both thighs on withheld postures. Evidence should check whether differences exceed measurement uncertainty and persist across builds. No such records have been identified for this design. This comparison could rule out a geometry. It cannot approve human use.
-
-[SATRA's fall protection team](https://satra.com/spotlight/article.php?id=300) is a possible starting point for a request for existing data or a referral. Whether the team has access to such records is unknown. No testing or assessment has been commissioned.
 
 ## What the system must account for
 

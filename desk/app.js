@@ -289,7 +289,7 @@ function evidence(){
     ${[['Keep','Power loss at 120 kg','Two finer comparisons agree. Peak differences fell to 1.629 N and 0.809 N against a 2 N limit. This covers one simulated fault.'],['Failed','Original coarse comparison','The 0.5 ms run missed the energy limit. Its peak differed by 3.299 N from the 0.25 ms run.'],['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
     ${source('contact-convergence.md','Power-loss results')}</section>
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
-    ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${link('https://www.hse.gov.uk/work-equipment-machinery/lift-persons.htm','HSE workplace guidance')}</aside></div>`;
+    ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${source('system-scope.md','Full project scope')}</aside></div>`;
 }
 function siteOptions(){
   const estimate=data['site-boundary'];
