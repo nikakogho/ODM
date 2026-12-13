@@ -50,7 +50,7 @@ function overview(){
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
       <button class="primary" id="show-tilt">Compare both at 90 kg ${icon('arrow')}</button>
-      ${source('contact-passive.md','Results')}
+      <a class="link" href="#evidence">All three models ${icon('arrow')}</a>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -123,10 +123,28 @@ function fit(){
     ${source('fit-coverage.md','Sizing comparison')}</aside>
   </div>`;
 }
+function climbFindings(){
+  if(!data.climbs)return '';
+  const {cases,retained}=data.climbs;
+  const result=retained?'Two contact points kept the load balanced':'The two-point model missed a check';
+  return `<section class="card inset wide comparison-card">
+    <div class="eyebrow">Wall support · Simulation only</div>
+    <h2>${result}</h2>
+    <p>Each run starts with two lines already attached. The first model chooses where the wall pushes. The second holds that height fixed above the load centre. In the third, two points push independently as they compress.</p>
+    <table><thead><tr><th>Support model</th>${cases.map(r=>`<th>${r.kg} kg</th>`).join('')}</tr></thead><tbody>
+    <tr><th>Moving force</th>${cases.map(r=>`<td>${r.moving_ok?'Held':'Check failed'}</td>`).join('')}</tr>
+    <tr><th>Fixed height</th>${cases.map(r=>`<td class="tilted">${r.fixed_tilt_s==null?'See results':'Tilt at '+r.fixed_tilt_s.toFixed(2)+' s'}</td>`).join('')}</tr>
+    <tr><th>Two points</th>${cases.map(r=>`<td>${r.pair_ok?'Held at '+(r.pair_rise_m*100).toFixed(1)+' cm':'Check failed'}</td>`).join('')}</tr>
+    </tbody></table>
+    <p>The two points start with a different pressure split for each simulated wearer. All runs include 66.743 kg of equipment. The table uses matched timesteps, 0.25 ms at 60 and 120 kg and 0.5 ms at 90 kg. Tilt times are the first recorded fault samples.</p>
+    <div class="motion-links">${source('contact-rows.md','Two points')}${source('contact-passive.md','Fixed height')}${source('contact-refine.md','120 kg check')}${source('contact-inverse.md','Force split')}</div>
+  </section>`;
+}
 function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
+    ${climbFindings()}
     <section class="card inset wide" id="clearance"></section>
     <section class="card inset"><div class="line"><h2>What happens off centre?</h2>${source('contact-lateral.md','Study')}</div>
     <p>Moving the surrogate’s centre of mass 10 or 25 mm sideways gave different results depending on which parts could move.</p>

@@ -19,7 +19,7 @@ STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope')
 SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
-           'contact-inverse.md', 'climb-scope.md',
+           'contact-inverse.md', 'contact-rows.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
            'contact-clearance.md', 'body-envelope.md', 'mass-evidence.md',
@@ -97,6 +97,26 @@ def update(payload):
         Path(out.name).unlink(missing_ok=True)
 
 
+def climb_comparison():
+    """Compare like timesteps. Exclude the numerically rejected coarse 120 kg result."""
+    single = json.loads((ROOT / 'work/contact-passive-v1/summary.json').read_bytes())
+    double = json.loads((ROOT / 'work/contact-rows-v1/summary.json').read_bytes())
+    rows = []
+    for kg, dt in [(60, .00025), (90, .0005), (120, .00025)]:
+        def match(cases):
+            case, = [r for r in cases if r['kg'] == kg and r['dt_s'] == dt]
+            return case
+        moving, fixed, pair = map(match, [single['active'], single['fixed'], double['rows']])
+        fault = next((s for s in fixed['transitions'] if s['state'][1] == 'BODY_TILT_LIMIT'), None)
+        rows.append(dict(kg=kg, step_ms=dt*1000,
+                         moving_ok=moving['decision']['reduced_pad_case_passed'],
+                         fixed_tilt_s=fault['sampled_s'] if fault else None,
+                         pair_ok=all(pair['checks'].values()),
+                         pair_rise_m=pair['summary'].get('achieved_rise_m'),
+                         pair_minimum=pair['summary'].get('row_audit', {}).get('minimum_share')))
+    return dict(cases=rows, retained=double['retain_for_modelling'])
+
+
 class Desk(BaseHTTPRequestHandler):
     def reply(self, code, data, mime='application/json'):
         if not isinstance(data, bytes):
@@ -133,6 +153,7 @@ class Desk(BaseHTTPRequestHandler):
             if route == '/api/board':
                 board, revision = snapshot()
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
+                tables['climbs'] = climb_comparison()
                 mass = json.loads((ROOT / 'work/contact-mass-v1/summary.json').read_bytes())
                 centre = json.loads((ROOT / 'work/contact-centre-v1/summary.json').read_bytes())
                 clearance = json.loads((ROOT / 'work/contact-clearance-v1/summary.json').read_bytes())

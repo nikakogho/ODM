@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "One fixed point failed",
-  "brief": "The model tipped when we fixed the height of the wall force above the load centre. We are testing whether two contact points can share the force and keep the load balanced.",
+  "focus": "Two points kept the load balanced",
+  "brief": "With two contacts, the 60, 90 and 120 kg simulations climbed half a metre and held. Each started with its own settings. We are checking whether one adjustment could do the job.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 33,
+      "title": "Test a shared starting setup",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The successful two-point runs used different settings at each mass.",
+      "next": "Compare a single setting, a shared shift and a weight-based adjustment against the starting balance of all seven virtual cases.",
+      "source": "contact-rows.md",
+      "ask": ""
+    },
+    {
       "id": 32,
       "title": "Can two contact points balance the load?",
       "owner": 2,
-      "state": "Active",
-      "finding": "Two points could share the recorded wall force in all 3,697 frames. The smaller share stayed above 15%. This checks pitch balance only.",
-      "next": "Simulate two independent contacts. Check whether the load completes the climb with both points still pushing.",
-      "source": "contact-inverse.md",
+      "state": "Done",
+      "finding": "All five two-point simulations at 60, 90 and 120 kg completed the climb and hold. Both points kept pushing, with at least 15.08% of the wall force each. Starting positions and compression varied by mass.",
+      "next": "Keep the two-point model as a candidate. Test whether simpler settings can reproduce the calibrated starts.",
+      "source": "contact-rows.md",
       "ask": ""
     },
     {
@@ -344,6 +354,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 32,
+      "text": "Two contacts kept the load upright in all five climbs. Each simulated wearer mass had its own starting setup."
+    },
     {
       "date": "2026-12-13",
       "id": 32,

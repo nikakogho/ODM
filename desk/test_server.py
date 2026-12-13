@@ -66,6 +66,16 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
 
     def test_replays(self):
+        comparison = self.data['climbs']
+        self.assertTrue(comparison['retained'])
+        cases = comparison['cases']
+        self.assertEqual([(r['kg'], r['step_ms']) for r in cases],
+                         [(60, .25), (90, .5), (120, .25)])
+        self.assertEqual([round(r['fixed_tilt_s'], 2) for r in cases], [4.42, 3.86, 3.58])
+        for case in cases:
+            self.assertTrue(case['moving_ok'] and case['pair_ok'])
+            self.assertGreater(case['pair_minimum'], .1)
+            self.assertAlmostEqual(case['pair_rise_m'], .5, delta=.01)
         for key in ('motion', 'tilt'):
             status, content = self.request('/api/' + key)
             self.assertEqual(status, 200)

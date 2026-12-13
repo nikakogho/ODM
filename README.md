@@ -4,6 +4,8 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
+**Two contact points kept the simulated load upright.** With the lines already attached above the load, [five simulations](docs/contact-rows.md) covering 60, 90 and 120 kg reached the half-metre target and settled within 5 mm. Both points kept pushing against the wall without a controller moving the contact point. Each mass had its own starting setup. Fit, cost and real-world performance remain open.
+
 **[Open project overview](http://127.0.0.1:8765/)** · [Supported motion](docs/contact-first-decision-2026-10-23.md) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Fit research](http://127.0.0.1:8765/#fit)
 
 | Question | Latest evidence |
@@ -38,7 +40,7 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 
 Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
 
-On Overview press **Play** to follow the climb. Drag the view to rotate, or use the left and right arrow keys on the illustration. **See why the load tips** freezes the [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Replay it to see the two runs diverge.
+On Overview press **Play** to follow the original moving-support simulation. Drag the view to rotate, or use the left and right arrow keys on the illustration. **See what happens with fixed support** freezes the [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison including the new two-point runs.
 
 Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 

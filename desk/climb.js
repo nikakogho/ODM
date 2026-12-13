@@ -187,14 +187,14 @@ const climbPlayer=(()=>{
       get('h2').textContent=compare?'Why the load tips':'A half-metre climb';
       get('.explain').textContent=compare?
         'On the left, the wall force shifts up and down to balance the load. On the right, it stays at one height above the moving centre of mass.':
-        'Two lines already attached above the load pull it up. The model shifts where the wall pushes back to keep the load upright.';
+        'Two lines already attached above the load pull it up. In this reference run the model chooses where the wall pushes back to keep the load upright.';
       chart=graph(run,compare,compare?tilt.limit_rad:run.target_m);
       get('.plot').innerHTML=chart.html;
       cursor=get('#motion-cursor');dot=get('#motion-point');
       get('.outcome').textContent=compare?
         `At ${run.duration_s.toFixed(2)} s both loads have risen about 25 cm. Only the fixed case has triggered the tilt limit. The replay ends at that first recorded fault.`:
         `The load rises ${cm(run.overshoot_m)} past the target, then settles at ${cm(run.final_rise_m)}.`;
-      change.textContent=compare?'← Back to the full climb':'See why the load tips at 90 kg →';
+      change.textContent=compare?'← Back to the full climb':'See what happens with fixed support →';
       const jumps=compare?[['Start',0],['3 seconds',3],['Tilt fault',run.duration_s]]:
         [['Start',0],['Highest point',peak(run.frames).t],['Finish',run.duration_s]];
       get('.jump').replaceChildren(...jumps.map(([name,t])=>{

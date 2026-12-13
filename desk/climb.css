@@ -44,6 +44,12 @@
 .decision{display:flex;flex-wrap:wrap;align-content:center;align-items:center;row-gap:5px}
 .decision h2,.decision p,.decision .eyebrow{width:100%}
 .decision p{margin-top:4px}
+.comparison-card h2{margin-top:8px;font-size:23px}
+.comparison-card table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.comparison-card th,.comparison-card td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.comparison-card thead{background:#f0f5f9}
+.comparison-card .tilted{color:#ab461c}
+.motion-links{display:flex;gap:10px 22px;flex-wrap:wrap}
 @media(max-width:900px){
  #motion{grid-template-columns:minmax(0,1fr)}
  .readings{padding:21px}
@@ -51,6 +57,8 @@
  .plot{max-width:410px;margin:auto}
 }
 @media(max-width:520px){
+ .comparison-card table{table-layout:fixed;font-size:12px}
+ .comparison-card th,.comparison-card td{padding:10px 3px}
  .motion-tools{padding:10px 9px}
  .motion-tools button,.jump button{font-size:12px;padding:8px}
  .motion-tools button{gap:5px}

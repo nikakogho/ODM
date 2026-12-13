@@ -1,0 +1,16 @@
+{
+  "question": "Do the two-contact simulations admit a common starting setup or a simple one-variable adjustment at the same seven prepared poses?",
+  "scope": "Offline initial state only. No new trajectory, tolerance for real hardware or recommendation for adjustment on a person.",
+  "cases_kg": [
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+  ],
+  "source": "Original 0.5 ms archived initial states from project/motion-replay.json source paths with the verified two-row force law and same fixture offsets as work/contact-rows-v1. Use full-precision body states and the original total normal and pitch moment at t=0.",
+  "controls": "Recreate each mass-specific calibration. Verify local coordinates against saved forward records where available. Evaluate the 90 kg setting unchanged at every mass. Then allow the same world-wall-normal translation of both 90 kg tips to restore the total normal at each pose, with no change to their separation. Lastly interpolate both body-local tips linearly by mass between the calibrated 60 and 120 kg settings. Only endpoints are inputs to this interpolation.",
+  "decision": "Report every contact loss, smaller share, normal error and moment error about centre of mass. Only reproduce an exact prepared start if the original 1e-7 SI wrench tolerance and 10 percent margin hold. Distinguish failure to reproduce a start from failure to climb. Do not infer how many adjustments hardware needs. No retuning, optimization or additional trajectories."
+}
