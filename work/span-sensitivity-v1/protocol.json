@@ -1,0 +1,23 @@
+{
+  "question": "Can one weight setting recover the same initial force and moment under different pitch demands at identical mass?",
+  "scope": "Virtual fixed-pose sensitivity. Apply pure external pitch couples only. No change to body coordinates, mass, inertia, line or wall force. No claims about observed people, hardware, tolerances, motion or stability.",
+  "inputs": "Seven full precision archived E04 starts, 66.743 kg equipment, 90 kg rigid contact pair, stored start transforms. Borrow only the magnitude of the plus or minus 25 mm person centre sensitivity from docs/contact-fixture-contract-2026-10-23.md and gravity from simulation/configs/contact-fixture-v1.json. Do not mix the static fixture and E04 geometry.",
+  "cases_kg": [
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+  ],
+  "equivalent_offsets_m": [
+    -0.025,
+    0,
+    0.025
+  ],
+  "law": "Apply an external pitch moment person mass times gravity times signed offset, with positive Z toward wall. Require the opposite change to wall pitch about each original origin. Compare the mass-specific frozen setting to a fresh shift and tilt fit for each target, using the unchanged 90 kg reference and contact_span.solve range and limits.",
+  "diagnostic": "At each target, compute required vertical resultant above mass centre, maximum admissible interval from the existing utilization screen, and the best possible height range of a pair centred at its recorded midpoint with unchanged distance, given minimum force shares. Report theoretical limits separately from solved configurations and from loss of compression. Report the smaller load share and signed pitch error wherever solved.",
+  "decision": "Keep the 1e-7 SI component bound, unchanged span, both contacts in compression, at least 10 percent share and utilization at most 0.80. Report failures separately. Zero offsets must reproduce all matched starts. If changing demand at identical mass changes the required response, weight alone cannot choose the exact setting for these hypothetical starts.",
+  "stop": "21 starts, including 7 controls. No integration, tuning, extrapolation to real variation, or physical procedures."
+}
