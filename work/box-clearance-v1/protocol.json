@@ -1,0 +1,18 @@
+{
+  "question": "Do the previously modelled finite segments intersect the nominal ballast enclosure when the reversed sliding contact is used?",
+  "scope": "Retrospective virtual statics only. No physical clearance, human fit or hardware inference. No swept motion between cases.",
+  "inputs": {
+    "docs/contact-fixture-test-plan-2026-10-23.md": "c3a88f5d6b715431f19d8d130c76aaa1787064d32dc1087c026b8839410de369",
+    "work/contact-face-v1/summary.json": "499d8a1cb98c72620283cb1d603a026e39093ee5b1136a3f76a42337b2722881",
+    "work/contact-clearance-v1/protocol.json": "dc789507ec099e49e93bab52388c0d0cd860c147fc537a61670872cb3bde1daa"
+  },
+  "cases": "Replay contact-face-v1 and its hashed sources unchanged. Eight fixed layouts, 54 reference poses each, 0 and +/-10 and +/-25 mm surrogate mass offsets. Require all 432 centred and 1728 displaced cases to remain feasible before interpreting clearance. Do not search for new poses.",
+  "frame": "Local coordinates from the centreline reference on the rear face of the nominal box, axes lateral X, up Y, wallward Z. The archived 0.30 m width and 0.20 m depth extend from rear Z=-0.55 m to front Z=-0.35 m. COM perturbations change mass distribution only. The carrier contact point has local coordinates (-q,-y,0) with orientation R P as defined by contact_face.model.",
+  "box_min_m": [-0.15, -0.45, 0.0],
+  "box_max_m": [0.15, 0.55, 0.20],
+  "segments": "Two eye-to-anchor lines, four straight side paths from the nominal Z=-0.65 m plane to the wall at the displaced roller coordinates, and four surrogate-to-carrier straps. Include endpoints. No thickness. Exclude the intended rear contact. The side attachments extending to X=+/-0.20 m have no surface model and are outside the box. No person geometry.",
+  "method": "Transform finite segments into box coordinates. Partition [0,1] at face crossings. Minimise the squared distance to the solid box on each interval using its quadratic coefficients, including interval ends. Count distances at or below 1e-10 m as touching or intersecting. Report minima and witnesses separately for each segment family in centred and displaced cases.",
+  "tolerance_m": 1e-10,
+  "checks": "Check all distances using a world-space separating-plane lower bound from the nearest points against both segment ends and all eight transformed box vertices. Check intended rear point, strap registration, centred coordinates and reflected segment distances. Independently minimise over the segment fraction for each family minimum in each group, retaining both endpoints, within 1e-8 m. Include hand analytic, face, edge, corner, crossing, tangent, degenerate and rotated test cases.",
+  "stop": "One fixed grid. Preserve any failures. No optimisation of layout or physical recommendation."
+}

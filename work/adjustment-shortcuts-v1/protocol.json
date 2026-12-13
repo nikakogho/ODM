@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "question": "How often can exact synthetic label pairs be selected directly while retaining all 81 pairs?",
+  "sources": "scripts/fit_study.py pinned ANSUR II CSVs with file hashes, original row order and inclusive 600 to 1200 filter on weightkg",
+  "folds": 5,
+  "split": "Within each source file, sort eligible original zero-based data row indices by SHA256 of ASCII odm-shortcuts-v1:NAME:INDEX, with NAME FEMALE or MALE. Fold = zero-based sorted position modulo five. Pool both sources. Each fold is held out once.",
+  "primary": "Freeze the existing nine-level waist/back grid from project/adjustment.json. Its extrema use the whole survey, including held-out rows. The test is unseen only for frequency ranking.",
+  "sensitivity": "Recompute both ranges on each training set only. Use the same nearest-label, midpoint-up rule. Report test rows outside either range separately, with no clipping. Also report within-range changes in held-out labels compared with the frozen grid.",
+  "ranking": "Descending training frequency for observed pairs only. Ties break by ascending back row then ascending waist column. Refit on each training set. Held-out frequency ranking is a hindsight comparison only.",
+  "shortcuts": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 17],
+  "thresholdsPercent": [50, 75, 90],
+  "metrics": "Pool held-out direct hits over all observations within range. Report counts, per-fold rates, overlap of training and test top-k lists, and hindsight direct-hit advantage. Scan every k from 0 to 81 for the first pooled crossing of each threshold, descriptive only. Compare with a fixed central E5 shortcut.",
+  "alternatives": "Independent = zero shortcuts. Hybrid = one selection on a shortcut hit or two direct independent selections otherwise. Presets only at the same k use one selection on a hit, miss is unavailable. All results assume an empty start, exact labels, perfect knowledge, no search, no navigation overhead and no mistakes.",
+  "checks": "Verify source hashes, complete fixed-grid histogram, split partition, training complements, fold-local range handling, tie rules, monotonicity, selection arithmetic and reproducibility from aggregate histograms. No raw records stored.",
+  "stop": "One pooled five-fold comparison and its prespecified sensitivity, no user test or spending. No usability, speed, physical adjustment or fit inference."
+}
