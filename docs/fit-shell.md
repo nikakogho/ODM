@@ -4,7 +4,7 @@ This drawing asks where the vest and the mannequin overlap. It has no lifting ha
 
 ![Back, side and front views](../concepts/fit-shell-v2.png)
 
-[Open the local viewer](http://127.0.0.1:8765/#overview) · [Revised GLB](../concepts/fit-shell-v2.glb) · [Original GLB](../concepts/fit-shell-v1.glb) · [Source geometry](../desk/fit-model.js)
+[Open the local viewer](http://127.0.0.1:8765/#vest) · [Revised GLB](../concepts/fit-shell-v2.glb) · [Original GLB](../concepts/fit-shell-v1.glb) · [Source geometry](../desk/fit-model.js)
 
 ## Reading the viewer
 

@@ -65,6 +65,18 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['revision'], server.snapshot()[1])
         self.assertEqual(self.request('/docs/../README.md')[0], 404)
 
+    def test_full_body_overview(self):
+        chart = self.data['harness-height']
+        self.assertEqual(chart['sample_n'], self.data['fit']['sample_n'])
+        self.assertEqual(chart['charts']['expert']['best']['3']['excluded_n'], 11)
+        self.assertEqual(chart['charts']['avao']['best']['2']['excluded_n'], 403)
+        home = self.request('/')[1]
+        for name in ('system-view.js', 'body-map.js', 'system-view.css'):
+            self.assertIn(name.encode(), home)
+            self.assertEqual(self.request('/'+name)[0], 200)
+        for name in ('full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height'):
+            self.assertEqual(self.request('/docs/'+name+'.md')[0], 200)
+
     def test_vest_viewer(self):
         self.assertEqual(len(self.data['fit-forms']['forms']), 5)
         sample = self.data['fitSweep']

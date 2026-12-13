@@ -17,9 +17,9 @@ const fitView=(()=>{
         <div class="fv-caption"><span>Drag to rotate</span><span>Visual study · No lifting hardware</span></div>
       </div>
       <div class="fv-controls">
-        <div class="eyebrow">Concept 02 · Fit study</div>
-        <h2>Compare vest shapes</h2>
-        <p>Try the wider hips example with a straight lower edge. Orange highlights overlap with the grey mannequin.</p>
+        <div class="eyebrow">Accessory study · Parked</div>
+        <h2>Torso drawing only</h2>
+        <p>This vest has no lifting function. Orange highlights show where its surfaces touch the mannequin.</p>
         <label>Example torso<select>${Object.entries(names).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select></label>
         <label>Vest shape<select class="fv-shape">
           <option value="hip">Follows hip width</option>

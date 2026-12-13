@@ -1,0 +1,44 @@
+#system-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+.system-stage{position:relative;background:radial-gradient(ellipse 24% 4% at 50% 84%,#142d4140,transparent),radial-gradient(circle at 50% 45%,white,#dce8ed);min-height:510px;isolation:isolate}
+.system-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#42597826 1px,transparent 1px) 50% 50% / 22px 22px}
+.system-stage canvas{display:block;position:absolute;left:0;top:42px;height:calc(100% - 92px);width:100%;cursor:grab;touch-action:pan-y}
+.system-stage canvas:active{cursor:grabbing}
+.sv-tools,.sv-key{display:flex;align-items:center;font-size:13px;color:#27475c}
+.sv-tools{position:absolute;top:14px;left:17px;right:17px;justify-content:space-between;z-index:1;font-weight:600}
+.sv-tools .fv-group{background:white}
+.sv-key{position:absolute;bottom:33px;gap:20px;width:100%;justify-content:center;font-weight:600;pointer-events:none}
+.sv-key span:before{content:'';display:inline-block;border-radius:4px;width:10px;height:10px;background:#ec6c30;margin-right:7px}
+.sv-key span+span:before{background:#079887}
+.sv-caption{text-align:center;color:#445968;position:absolute;bottom:10px;width:100%;font-size:12px}
+.sv-info{padding:30px 6%;align-self:center}
+.sv-info h2,.harness-study h2{font-size:clamp(23px,2.35vw,32px);letter-spacing:-1.15px;margin:9px 0}
+.sv-info p,.harness-study p{margin:9px 0 16px}
+.sv-info details{padding:13px 0}
+.sv-info summary{font-size:16px;font-weight:650;line-height:1.65}
+.sv-info summary span{font-size:12px;color:#435e75;background:#edf3f6;border-radius:6px;padding:3px 9px;float:right}
+.sv-info details:nth-child(2) span{color:#933c21;background:#fff1e7}
+.sv-info details p{font-size:14px;margin:8px 0}
+.sv-info .motion-links{padding-top:15px;border-top:1px solid var(--line)}
+.harness-study table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.harness-study :is(th,td){padding:13px 10px;border-top:1px solid var(--line)}
+.harness-study tr th:first-child{text-align:left}
+.harness-study thead{color:var(--muted);font-size:13px}
+.harness-study td{font-size:19px;font-weight:600}
+.harness-study tbody tr:last-child{background:#f2f7f9}
+@media(max-width:860px){
+  #system-view{grid-template-columns:1fr}
+  .system-stage{min-height:420px}
+  .sv-info{padding:21px}
+}
+@media(max-width:560px){
+  .sv-info{padding:17px}
+  .sv-info summary{font-size:14px}
+  .sv-info summary span{font-size:11px;padding:2px 5px}
+  .sv-info details{padding:12px 0}
+  .harness-study :is(th,td){padding:10px 4px;font-size:12px}
+  .harness-study td{font-size:15px}
+  .harness-study th:first-child{width:40%}
+  .sv-key{font-size:12px}
+  .sv-tools{left:12px;right:12px}
+}
+@media(max-width:395px){.sv-info summary span{float:none;display:inline-block;margin-left:6px}.sv-info summary{line-height:1.9}}

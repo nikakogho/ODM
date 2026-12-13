@@ -1,0 +1,39 @@
+# ODM as a complete climbing system
+
+The goal is a low-cost, full-body system for contact-assisted climbing that a person weighing 60–120 kg can adjust while putting it on. People of the same mass can have different proportions. Track wearer mass, body dimensions, moving equipment and site equipment separately.
+
+**Compare existing full-body harnesses before considering a custom design.** Keep the climb simulation and the torso drawing as separate research tools. Neither describes a complete system. The simulated climb assumes a prepared site and lines already attached. It covers a half-metre ascent and hold. Descent, interruption and recovery remain open for the complete system.
+
+## What we can decide today
+
+| Question | Decision and evidence |
+| --- | --- |
+| Can we promise one adjustable size? | No. The best single size in the [two distinct height charts](harness-height.md) missed 1,346 of 5,428 survey heights. Keep base size selection separate from adjustment when putting the harness on. |
+| Which harness should we buy? | None yet. Three [commercial families](full-body-catalogue.md) offer useful comparisons. No published chart covers all measured heights and confirms waist and leg fit. |
+| Is the complete wearer mass known? | No. The [prepared simulation](span-motion.md) adds an estimated 66.743 kg. A [different accounting scenario](site-boundary.md) assigns 31.306 kg to moving equipment. It includes the full variable line. Neither number measures what the person wears. |
+| Does the full-body illustration establish stability? | No. It is a new diagram for the dashboard. The [archived models](full-body-evidence.md) are separate and the two tilt failures remain open. |
+
+## What would change the decision
+
+Before committing money, compare a documented candidate and a specific site on the same scope. Identify which mass is worn, which moves separately and which stays at the site. Require a source for each value and leave unknowns visible. Preserve the distinction between the manufacturer's scope for one product and an independent assessment of the complete activity.
+
+The unresolved review needs evidence covering full-body fit across the intended range, the prepared site, motion interruptions, protection and recovery. No person or organisation has accepted that responsibility. The project has no evidence supporting a human trial.
+
+## What the system must account for
+
+| Function | What remains unresolved |
+| --- | --- |
+| Full-body support | Which harness options cover the target body dimensions and how the torso, pelvis and legs are supported throughout movement. A size chart alone cannot establish support. |
+| Fall protection and recovery | What protects the person if normal support or motion fails, and how the person can be recovered. A simulated stop or hold gives no assurance of either. No qualified independent assessment is recorded. |
+| Climbing assistance | How the wearer, moving equipment, wall contact, drive, controls and power interact. The assumed mass distribution and prepared start have no verified physical counterpart. |
+| Site | What fixed support, connections and services the scenario assumes. Their availability, compatibility and cost are unresolved. |
+| Torso accessory | The optional [vest drawing](fit-shell.md) explores shape and adjustment. It has no assigned role in supporting a person or protecting against falls. Its compatibility with full-body support remains unknown. |
+
+## Priorities and ownership
+
+1. **Project lead — define one complete comparison.** Keep preattached, contact-assisted motion as the reference. Account for what moves, what stays at the site and what remains unknown across the full activity. Identify who can independently assess support, protection and recovery. That responsibility is unfilled. Software agents cannot approve human use.
+2. **Fit & design — establish what adjustment must cover.** Keep the [measurement ranges](harness-height.md) and alternative size groupings. Waist and leg definitions, matched body contours, posture, reach and retention of settings remain unresolved. The [drawn waist](fit-perimeter.md) fell short by 49.6 mm at the median. Pause further vest refinements until independent shape evidence can distinguish them.
+3. **Evidence — preserve the counterexample.** [Seven calibrated starts](span-motion.md) completed the simulated climb with 66.743 kg of estimated equipment. A change in balance caused [tilt at 110 and 120 kg](span-refine.md). The recording check also failed on [one status mismatch](phase-boundary.md). Reopen motion work when a changed assumption can be tested against both failures and their controls. Keep free suspension parked.
+4. **Cost & sourcing — compare like scope.** [Moving equipment to the site](site-boundary.md) changes the carried subtotal without establishing a saving. The [Flipsky purchase](../project/budget.json) cost $416.29. Reuse is optional. Added cash and complete cost remain unknown. No purchase decision follows from this review.
+
+The [project board](../project/board.json) tracks current decisions under the [existing roles](operating-model.md). A successful drawing, fit comparison or simulated climb closes only its own question.

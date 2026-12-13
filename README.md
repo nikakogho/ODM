@@ -1,16 +1,22 @@
-# ODM · wearable climbing assistance
+# ODM · full-body climbing assistance
 
-The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who can adjust the fit while putting it on. Account for the equipment separately. Minimise added cost. All owned parts are optional. Current evidence supports research only. No person-lifting or physical test approval is implied.
+The goal is a low-cost, full-body system for contact-assisted climbing. A wearer in the 60–120 kg range should be able to adjust it when putting it on. Equipment mass is separate. Owned parts are optional.
 
-## Progress
+**[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
-![Revised visual vest concept from the back, side and front](concepts/fit-shell-v2.png)
+![Full-body study areas on a mannequin viewed from three angles](concepts/full-body-map.png)
 
-**[Rotate the vest on the local dashboard](http://127.0.0.1:8765/#overview)** · [Download the revised 3D file](concepts/fit-shell-v2.glb?raw=true) · [Read the model notes](docs/fit-shell.md)
+The colours show the body regions under study. The illustration has no load-bearing design or fitting instructions. No harness has been selected. The project remains at the research stage.
 
-The vest is an editable visual study with no lifting hardware. Changing its lower edge to [follow hip width](docs/fit-flare.md) reduced mannequin overlaps from **1,535 to 314 of 5,428 drawings**. The revised vest still crosses the shoulders or back in some cases.
+## Current decision
 
-**Physical fit is unknown.** The [mannequin waist](docs/fit-perimeter.md) was about 50 mm smaller around than measured at the median. The model cannot establish fit for the 60–120 kg range.
+**Compare existing full-body harnesses first.** Three [commercial families](docs/full-body-catalogue.md) offer separate adjustments and multiple sizes. The best two-size combinations in both [height charts](docs/harness-height.md) still missed 403 of 5,428 survey records. With three sizes the EXPERT chart missed 11. Height alone cannot establish fit.
+
+**Independent assessment remains open.** Actual mass worn, whole-system protection, recovery and site requirements remain unresolved. No purchase is proposed.
+
+The [vest viewer](http://127.0.0.1:8765/#vest) is an optional [torso study](docs/fit-shell.md). Its [mannequin](docs/fit-perimeter.md) understated waist circumference by about 50 mm at the median. This work is parked.
+
+## What the motion model shows
 
 **The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. [Two finer time steps](docs/span-refine.md) agreed on both failures and both successful controls. The combined check failed because of [one status label at 4.00 s](docs/phase-boundary.md).
 
@@ -56,9 +62,9 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 
 Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
 
-Below the vest on Overview, press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
+Below the project summary on Overview, press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
 
-Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span scripts.test_span_motion scripts.test_span_replay scripts.test_span_sensitivity scripts.test_span_disturbance scripts.test_span_bounds scripts.test_span_proxy` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
+Run `python -B -m unittest desk.test_server scripts.test_harness_height scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span scripts.test_span_motion scripts.test_span_replay scripts.test_span_sensitivity scripts.test_span_disturbance scripts.test_span_bounds scripts.test_span_proxy` and `node --test desk/test_body_map.js desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 
 Dashboard edits save locally. Commit and push reviewed updates to publish progress. Keep private information out of tasks, including their history. Keep scratch runs under `tmp/` and retain the evidence needed to reproduce decisions.
 

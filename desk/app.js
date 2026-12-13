@@ -43,21 +43,15 @@ function spend(){
 }
 function overview(){
   const asks = b.tasks.filter(t=>t.ask);
-  const sample=data.fitSweep;
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
-    <section class="card wide" id="fit-model" aria-label="Interactive vest concept"></section>
+    <section class="card wide" id="system-view" aria-label="Full-body project overview"></section>
     <section class="card inset decision">
-      <div class="eyebrow">What we learned</div>
-      <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <div class="fv-chart">
-        <b>Drawings with overlap · ${sample.total.toLocaleString('en-GB')} per version</b>
-        ${[['hip','Hip width'],['fixed','Same flare'],['independent','Straight edge'],['linked','Fixed ratio']].map(([key,name])=>`<div>${name}
-          <progress aria-label="${name} with overlap" value="${sample[key]}" max="${sample.total}"></progress>
-          <b>${(100*sample[key]/sample.total).toFixed(1)}%</b></div>`).join('')}
-      </div>
-      <div class="motion-links">${source('fit-perimeter.md','Mannequin limits')}${source('fit-flare.md','Lower edge study')}
-        <a class="link" href="#evidence">Tilt results ${icon('arrow')}</a></div>
+      <div class="eyebrow">Current decision</div>
+      <h2>${esc(b.focus)}</h2>
+      <p>We’re comparing existing full-body harnesses before considering a custom design. The actual mass worn, the site requirements and an independent assessment of protection and recovery are still missing.</p>
+      <div class="motion-links"><a class="link" href="#fit">Compare harness sizes ${icon('arrow')}</a>
+        ${source('full-body-catalogue.md','Manufacturer evidence')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -158,12 +152,14 @@ function posture(){
   </section>`;
 }
 function fit(){
+  const sample=data.fitSweep;
   const {avao,tarzan}=data.coverage.charts;
   const drawing=data['arm-width'];
   const status=n=>n===0?'None':n===drawing.frames*2?'Every frame':n.toLocaleString('en-GB')+' checks';
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns">
+    ${systemView.sizing(data['harness-height'])}
     ${posture()}
     <details class="card inset wide comparison-card"><summary>Earlier comparison with fixed arm drawings</summary>
       <div class="eyebrow">Fit study · Simulated lines</div>
@@ -184,10 +180,24 @@ function fit(){
     </section>
     <aside class="card inset"><div class="eyebrow">Same weight · Different shapes</div><h2 class="big">${same.n} people at ${same.kg} kg</h2>
     <p>Waist circumference varies by ${same.span_mm.waistcircumference/10} cm and back length by ${same.span_mm.waistbacklength/10} cm in this small group.</p>
-    <h3>Outside the listed height range</h3>
-    ${[['Petzl AVAO · all sizes',avao.any_size],['Singing Rock · UNI',tarzan.sizes.UNI],['Singing Rock · both sizes',tarzan.any_size]].map(([name,row])=>`<div class="line fine"><span>${name}</span><b>${row.excluded_n}</b></div>`).join('')}
+    <h3>Earlier height study · different products</h3>
+    ${[['Petzl AVAO · all sizes',avao.any_size],['TARZAN ECONOMIC · UNI',tarzan.sizes.UNI],['TARZAN ECONOMIC · both sizes',tarzan.any_size]].map(([name,row])=>`<div class="line fine"><span>${name}</span><b>${row.excluded_n}</b></div>`).join('')}
     <p>Adding the smaller size closes the height gap. Waist and leg measurement locations remain uncertain. Neither chart verifies fit.</p>
-    ${source('fit-coverage.md','Sizing comparison')}</aside>
+    ${source('fit-coverage.md','Earlier sizing comparison')}</aside>
+    <section class="card wide" id="fit-model" aria-label="Interactive vest concept"></section>
+    <section class="card inset wide decision">
+      <div class="eyebrow">Optional torso study · parked</div>
+      <h2>Why the vest cannot establish fit</h2><p>The mannequin underestimated waist circumference by about 50 mm at the median. The chart measures surface overlap in a drawing. The vest has no role in supporting a person.</p>
+      <div class="fv-chart">
+        <b>Drawings with overlap · ${sample.total.toLocaleString('en-GB')} per version</b>
+        ${[['hip','Hip width'],['fixed','Same flare'],['independent','Straight edge'],['linked','Fixed ratio']].map(([key,name])=>`<div>${name}
+          <progress aria-label="${name} with overlap" value="${sample[key]}" max="${sample.total}"></progress>
+          <b>${(100*sample[key]/sample.total).toFixed(1)}%</b></div>`).join('')}
+      </div>
+      <div class="motion-links">${source('fit-perimeter.md','Mannequin limits')}${source('fit-flare.md','Lower edge study')}
+        <a class="link" href="#evidence">Tilt results ${icon('arrow')}</a></div>
+    </section>
+
   </div>`;
 }
 function balanceFinding(){
@@ -324,18 +334,22 @@ let releaseMotion;
 function render(){
   releaseMotion?.();
   releaseMotion=null;
-  page=location.hash==='#controls'?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
-    const releaseFit=fitView.mount($('#fit-model'),data);
+    const releaseMap=systemView.mount($('#system-view'),data['harness-height'],b);
     const releaseClimb=climbPlayer.mount($('#motion'));
-    releaseMotion=()=>{releaseFit();releaseClimb()};
+    releaseMotion=()=>{releaseMap();releaseClimb()};
   }
-  if(page==='Fit')mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
+  if(page==='Fit'){
+    releaseMotion=fitView.mount($('#fit-model'),data);
+    if(location.hash==='#vest')requestAnimationFrame(()=>$('#fit-model')?.scrollIntoView());
+    mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
+  }
   if(page==='Evidence'){
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{
       trialKg=kg;
