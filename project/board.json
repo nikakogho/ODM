@@ -2,7 +2,7 @@
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
   "focus": "Lighter equipment",
-  "brief": "At 40 kg of equipment the old layout passed all six nominal cases but failed six stress cases. Can a different layout close the gap?",
+  "brief": "At 40 kg of equipment, the revised layout passed all 54 static cases, up from 48. Physical clearance is still unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 15,
+      "title": "Check whether the layout fits",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Ideal contact rows have no packaging limits. The equipment masses are still examples, not measured assemblies.",
+      "next": "Compare the virtual contact envelope with supported geometry and clearances. Keep missing bounds explicit. Do not order parts from the static result.",
+      "source": "contact-centre.md",
+      "ask": ""
+    },
+    {
       "id": 14,
       "title": "Compare fixed contact layouts",
       "owner": 2,
-      "state": "Active",
-      "finding": "Reducing equipment mass changes the contact balance. The result depends on the assumed geometry.",
-      "next": "Check whether a single change to the virtual contact distribution recovers the original screen for every pose without changing the row spacing.",
-      "source": "contact-mass.md",
+      "state": "Done",
+      "finding": "Each of eight equipment-specific layouts passed all 54 static cases. One fixed layout across the eight equipment masses cannot pass the entire screen. This is a model comparison only.",
+      "next": "Check the available physical space and actual mass distribution before carrying these layouts forward.",
+      "source": "contact-centre.md",
       "ask": ""
     },
     {
@@ -164,6 +174,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 14,
+      "text": "A layout matched to each equipment mass recovered all 54 static cases."
+    },
     {
       "date": "2026-12-13",
       "id": 13,

@@ -1,7 +1,11 @@
 *{box-sizing:border-box}
 .mass-buttons button{background:#edf2f6}
-.mass-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:24px 0;font-size:13px;color:var(--muted)}
-.mass-stats b{display:block;color:var(--ink);font-size:clamp(19px,2.2vw,29px);letter-spacing:-.75px}
+.mass-stats{width:100%;border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums;text-align:right}
+.mass-stats th:first-child{text-align:left}
+.mass-stats th,.mass-stats td{padding:8px 2px;border-bottom:1px solid var(--line)}
+.mass-stats th{font-size:13px;color:var(--muted);font-weight:550}
+.mass-stats td{font-size:clamp(15px,1.7vw,21px);font-weight:630;letter-spacing:-.55px}
+.mass-stats tbody tr:last-child td{color:#116545}
 .mass-note{padding:13px 15px;border-radius:8px;background:#e7f1f8;color:#24537a;font-size:14px}
 .mass-note.warn{background:#fff0e7;color:#8c3512}
 #adjustment{scroll-margin:16px}

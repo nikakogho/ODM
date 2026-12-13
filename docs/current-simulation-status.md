@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Latest static comparison** · [The fixed layout fails some lighter cases](contact-mass.md). [Equipment-specific layouts](contact-centre.md) recover all 54 static checks per mass in the idealised model. Packaging, passive stability, dynamics and fit remain open.
+
 **Latest numerical result** · [The 120 kg fault case agrees at finer timesteps](contact-convergence.md). This resolves the timestep question for that simulation alone. The coarse failure remains recorded.
 
 **13 December 2026** · [Evidence review and verification](evidence-review.md) · [Project desk](../README.md). The [fit comparison](fit-study.md) is a separate body measurement study. It leaves the simulation results unchanged.

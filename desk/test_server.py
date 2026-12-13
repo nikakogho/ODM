@@ -79,6 +79,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(self.data['masses']), 8)
         self.assertTrue(all(r['cases']==54 for r in self.data['masses']))
         self.assertEqual(self.data['masses'][-1]['passed'], 54)
+        self.assertTrue(all(r['revised']==54 and r['revised_min']>=.1 for r in self.data['masses']))
+        self.assertLess(self.data['shared']['minimum_share'], .1)
         for option in self.data['cost-options']['options']:
             self.assertAlmostEqual(sum(x['unit'] * x['qty'] for x in option['items']), option['subtotal'])
             self.assertIsNone(option['total'])

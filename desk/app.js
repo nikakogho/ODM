@@ -73,21 +73,23 @@ function massView(){
     `${r.negative} cases would require the lower row to pull on the wall. The assumed contact breaks down in the model.`:
     r.minimum<.1?'Both rows remain in compression. The lower row misses the 10% study margin.':
     'Both rows meet the study margin in all tested poses. Motion and actual hardware remain unverified.';
-  return `<div class="line"><h2>What changes with lighter equipment?</h2>${source('contact-mass.md','Full comparison')}</div>
+  return `<div class="line"><h2>What changes with lighter equipment?</h2>${source('contact-centre.md','Full comparison')}</div>
     <p>Select an equipment mass in kg. Each trial includes 60 and 120 kg surrogates, separate from the equipment.</p>
     <div class="filters mass-buttons" aria-label="Equipment mass">${data.masses.map(v=>`<button data-kg="${v.kg}" aria-pressed="${v.kg===r.kg}">${v.kg}${v.kg===66.743?' · Original':''}</button>`).join('')}</div>
-    <div class="mass-stats"><div>Nominal cases<b>${r.nominal} / 6</b></div><div>All static cases<b>${r.passed} / ${r.cases}</b></div>
-    <div>Lowest row share<b>${(r.minimum*100).toFixed(2)}%</b></div></div>
-    <div class="mass-note ${r.minimum<.1?'warn':''}" role="status">${explanation}</div>`;
+    <table class="mass-stats"><thead><tr><th>Layout</th><th>Cases passed</th><th>Lowest share</th></tr></thead>
+    <tbody><tr><th>Original</th><td>${r.passed} / ${r.cases}</td><td>${(r.minimum*100).toFixed(2)}%</td></tr>
+    <tr><th>Mass-specific</th><td>${r.revised} / ${r.cases}</td><td>${(r.revised_min*100).toFixed(2)}%</td></tr></tbody></table>
+    <div class="mass-note ${r.minimum<.1?'warn':''}" role="status"><b>Original layout.</b> ${explanation}</div>
+    <p class="fine">Each contact row must carry at least 10% of the total wall reaction in this static model.</p>`;
 }
 function evidence(){
   const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns"><section class="card inset" id="mass-view">${massView()}</section>
-    <aside class="card inset"><div class="eyebrow">Design decision</div><h2 class="big">Recheck the layout</h2>
-    <p>The old fixture relied on the equipment’s weight distribution. A lighter assembly needs a new comparison before buying parts.</p>
-    <p class="fine">The old 66.743 kg figure is a simulation input. These cases give no minimum hardware weight or human rating.</p>
+    <aside class="card inset"><div class="eyebrow">Design decision</div><h2 class="big">Match the layout to the equipment</h2>
+    <p>At each equipment mass, moving the two virtual contact rows together recovered all 54 static cases. The layout stayed fixed across wearer masses.</p>
+    <p class="fine">One shared layout across all eight equipment masses passed ${data.shared.passed} of ${data.shared.cases} cases when optimised for the worst share. Physical clearance and stability are untested.</p>
     <button class="link" data-controls>Try the sizing controls ${icon('arrow')}</button></aside>
     <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
     <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>

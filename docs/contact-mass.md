@@ -38,6 +38,6 @@ Keep the original as a reference case. Require a fresh mass distribution and con
 Run from the repository root with NumPy installed and a fresh output path. The offline tests also recompute all 432 cases.
 
 ```powershell
-python -B -m scripts.contact_mass --output tmp/mass-check.json
+python -B -m scripts.contact_mass --output mass-check.tmp
 python -B -m unittest scripts.test_contact_mass
 ```
