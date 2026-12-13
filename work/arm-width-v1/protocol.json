@@ -1,0 +1,6 @@
+{
+  "question": "Does the old line versus arm-graphic overlap persist at both seated width references?",
+  "baseline": "All 7394 line versus arm checks overlapped at the original 1000 mm illustrative width. Eye coordinates are around 355 mm either side. The narrower reference is expected to separate laterally.",
+  "method": "Keep pose, arm height, depth, and line endpoints. Rescale only X in the upper frame about the midline, testing original width, largest survey seated bideltoid width and largest seated forearm breadth. They are separate reference spans. Invert the X transformation on the line. Test against the finite arm capsule at every nominal replay frame, comparing with the one-axis projection and an independent piecewise quadratic minimum. Classify within 1e-7 m in the original drawing coordinate system as unresolved.",
+  "decision": "If the two reference extremes disagree with the legacy case, the drawing overlap cannot be transferred to arbitrary arm graphics. Even unanimous overlap is limited to these assumed shapes. No claim about standing poses, actual clearance, hardware or continuous motion. Stop after this archive check."
+}
