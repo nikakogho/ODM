@@ -49,8 +49,8 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="primary" href="#fit">Compare arm positions ${icon('arrow')}</a>
-      <a class="link" href="#evidence">Why the load tilted ${icon('arrow')}</a>
+      <a class="primary" href="#evidence">See the tilt results ${icon('arrow')}</a>
+      <a class="link" href="#fit">Compare arm positions ${icon('arrow')}</a>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -139,7 +139,7 @@ function posture(){
   return `<section class="card inset wide comparison-card">
     <div class="eyebrow">Arm position · Virtual mannequin</div>
     <h2>Same mannequin, different result</h2>
-    <p>We kept the elbow bend and the orange lines fixed. Moving the elbows outward put both arms across the lines in all ${(checks/2).toLocaleString('en-GB')} saved frames.</p>
+    <p>Both poses use the same elbow bend and the same orange line positions in each frame. Moving the elbows outward put both arms across the lines in all ${(checks/2).toLocaleString('en-GB')} saved frames.</p>
     <div class="postures">${diagram('closer','Elbows in')}${diagram('wider','Elbows out')}</div>
     <label class="pose-turn">Turn the view <input type="range" id="pose-angle" min="-65" max="65" value="0" step="1"><output for="pose-angle">0°</output></label>
     <p class="fine">The drawing shows the start of the ${plot.kg} kg simulation. Blue arms and orange lines use model coordinates. The head and spine are symbols. We checked intersections in 3D. A flat view can hide the distance between objects.</p>
@@ -203,8 +203,19 @@ function balanceFinding(){
         <text x="300" y="126" text-anchor="end" fill="#a34218">Tilt limit at 4 s</text>
       </svg></figure>
     </div>
-    <p class="fine">Early results only. The coarser tilt runs missed energy checks. Animation frames and sensor samples differed in count at the end of ${r.incomplete} of 8 runs.</p>
-    <div class="motion-links">${source('span-disturbance.md','Test notes')}${source('span-bounds.md','Why pressure alone fell short')}${source('span-offset.md','Could the points move?')}${source('span-proxy.md','Why the drawing is schematic')}</div>
+    <h3>Did the tilt happen again?</h3>
+    <p>Yes. At both finer time steps, the original climbs held and the same change in balance triggered a tilt fault. The chart above shows the earlier comparison of opposite directions.</p>
+    <table><thead><tr><th>Simulated load</th><th>Original</th><th>Balance changed</th></tr></thead>
+    <tbody>${r.refined.pairs.filter(p=>p.sign===1).map(p=>`<tr><th>${p.kg} kg</th>
+      <td>${r.refined.pairs.find(c=>c.kg===p.kg && c.sign===0).both_missions_passed?'Held':'Check failed'}</td>
+      <td class="tilted">Tilt at ${p.tilt_s.toFixed(2)} s</td></tr>`).join('')}</tbody></table>
+    <p><b>One recording check failed.</b> At ${r.refined.conflict.t_s.toFixed(2)} s the angle exceeded the model limit. The sensor recorded the tilt warning. The animation frame still showed the status from before that update.</p>
+    <details><summary>What the checks cover</summary>
+      <p>The 0.25 and 0.125 ms runs agreed on the outcome and met the numerical limits. At 120 kg, the angle was ${r.refined.conflict.angle_rad.toFixed(6)} radians against a limit of ${r.refined.limit.toFixed(2)}. Both labels showed tilt at the next saved frame. We kept the disagreement on record.</p>
+      <p>The earlier coarse tilt runs missed energy checks. ${r.incomplete} of the original 8 runs had unmatched final counts. Simulation alone cannot establish physical fit or stability.</p>
+      <div class="motion-links">${source('span-disturbance.md','Original test')}${source('span-bounds.md','Why pressure alone fell short')}${source('span-offset.md','Could the points move?')}</div>
+    </details>
+    <div class="motion-links">${source('span-refine.md','Finer simulations')}${source('phase-boundary.md','Why the labels differed')}</div>
   </section>`;
 }
 function climbFindings(){

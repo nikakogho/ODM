@@ -4,7 +4,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. Numerical and final sample checks remain incomplete.
+**The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. [Two finer time steps](docs/span-refine.md) agreed on both failures and both successful controls. The combined check failed because of [one status label at 4.00 s](docs/phase-boundary.md).
 
 Each mass used a separately calibrated position and angle. The simulation adds 66.743 kg of equipment. Real fit, cost and performance remain open.
 

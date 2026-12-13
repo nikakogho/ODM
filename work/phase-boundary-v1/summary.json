@@ -1,0 +1,269 @@
+{
+  "scope": "Offline diagnostic of frame versus sensor status on the refined traces.\n\nThis preserves both streams and never updates or approves an earlier audit.\n",
+  "hashes": {
+    "scripts/phase_boundary.py": "2d5577e08bccdafd4f8a74236814fdd200a56b119bfff8c03f2b7da385007dc4",
+    "work/span-refine-v1/summary.json": "b3fdbf96e837aef295cdf2904c7cbd52b6a131226acfabedcb1ed2ea587d2c87",
+    "simulation/results/integration_i2/candidate_braced_hold_3d/i2_1_checkpoint.json": "eb7913e0885b9329264f41631e6ecb40e42c0450e8df4b411f8f3939a9e69b07",
+    "simulation/scenarios/integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf"
+  },
+  "reference_q": [
+    0.999421240221757,
+    0.03401741603363172,
+    6.163428929933261e-13,
+    -1.2791866273622525e-13
+  ],
+  "limit_rad": 0.2,
+  "traces": [
+    {
+      "kg": 110.0,
+      "sign": 0,
+      "paired": 519,
+      "events": [
+        {
+          "tick": 8800,
+          "t_s": 1.1,
+          "frame": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9994204643512001,
+            0.034040203231349465,
+            -5.721102817930225e-14,
+            -2.570878959727566e-13
+          ],
+          "angle_rad": 4.5600805035499184e-05
+        },
+        {
+          "tick": 43520,
+          "t_s": 5.44,
+          "frame": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sensor": [
+            "TARGET_SETTLE",
+            "NONE"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9994468570237189,
+            0.03325627738352586,
+            4.903063217595775e-11,
+            -1.2890978261646753e-10
+          ],
+          "angle_rad": 0.0015231392493924502
+        }
+      ]
+    },
+    {
+      "kg": 120.0,
+      "sign": 0,
+      "paired": 515,
+      "events": [
+        {
+          "tick": 8800,
+          "t_s": 1.1,
+          "frame": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9994212432857577,
+            0.034017326014112836,
+            -8.916571362756958e-14,
+            -2.595111010315048e-13
+          ],
+          "angle_rad": 1.8014329718779678e-07
+        }
+      ]
+    },
+    {
+      "kg": 110.0,
+      "sign": 1,
+      "paired": 461,
+      "events": [
+        {
+          "tick": 8800,
+          "t_s": 1.1,
+          "frame": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9994204643512001,
+            0.034040203231349465,
+            -5.721102817930225e-14,
+            -2.570878959727566e-13
+          ],
+          "angle_rad": 4.5600805035499184e-05
+        },
+        {
+          "tick": 42080,
+          "t_s": 5.26,
+          "frame": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": false,
+          "lower_q": [
+            0.9911694272229116,
+            0.13260153294213942,
+            7.163511335870433e-11,
+            -1.0543092109159566e-10
+          ],
+          "angle_rad": 0.1979385050072753
+        },
+        {
+          "tick": 42240,
+          "t_s": 5.28,
+          "frame": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "sensor": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "different": false,
+          "lower_q": [
+            0.990791307763297,
+            0.13539787465354008,
+            7.504269454976914e-11,
+            -1.1001328476259811e-10
+          ],
+          "angle_rad": 0.2035820877615604
+        },
+        {
+          "tick": 42400,
+          "t_s": 5.3,
+          "frame": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "sensor": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "different": false,
+          "lower_q": [
+            0.9903899201568519,
+            0.1383033117886365,
+            7.862514295512431e-11,
+            -1.1480133873113227e-10
+          ],
+          "angle_rad": 0.20944815394727057
+        }
+      ]
+    },
+    {
+      "kg": 120.0,
+      "sign": 1,
+      "paired": 394,
+      "events": [
+        {
+          "tick": 8800,
+          "t_s": 1.1,
+          "frame": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9994212432857577,
+            0.034017326014112836,
+            -8.916571362756958e-14,
+            -2.595111010315048e-13
+          ],
+          "angle_rad": 1.8014329718779678e-07
+        },
+        {
+          "tick": 31840,
+          "t_s": 3.98,
+          "frame": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sensor": [
+            "ASCENT",
+            "NONE"
+          ],
+          "different": false,
+          "lower_q": [
+            0.991471017435212,
+            0.130327363151356,
+            1.1409327926611021e-11,
+            -1.7737608155909852e-11
+          ],
+          "angle_rad": 0.19335034319602157
+        },
+        {
+          "tick": 32000,
+          "t_s": 4.0,
+          "frame": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sensor": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "different": true,
+          "lower_q": [
+            0.9910109380820867,
+            0.13378086784612597,
+            1.1963848913009677e-11,
+            -1.8514862841667955e-11
+          ],
+          "angle_rad": 0.20031837877753828
+        },
+        {
+          "tick": 32160,
+          "t_s": 4.0200000000000005,
+          "frame": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "sensor": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "different": false,
+          "lower_q": [
+            0.9905187651901772,
+            0.1373774938122203,
+            1.2547324715702626e-11,
+            -1.9326996256737224e-11
+          ],
+          "angle_rad": 0.20757867270191252
+        }
+      ]
+    }
+  ]
+}

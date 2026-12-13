@@ -1,5 +1,9 @@
 # Current simulation status
 
+**Finer recordings** · [All four numerical comparisons](span-refine.md) passed at 0.25 and 0.125 ms. The original 110 and 120 kg cases held, and both cases with added turning moment tilted. A [status mismatch](phase-boundary.md) at 4.00 s in the 120 kg case still fails the full check. The angle exceeded the limit when the controller updated. The recorded frame retained the earlier status.
+
+**Fit** · [Two poses of the same mannequin](articulated-overlay.md) reversed every line intersection result. [Upper arm length alone](arm-reach.md) cannot rule out the line being in reach in a freely rotating model. The shoulder placement and actual contact surfaces remain unknown.
+
 **Changing balance during the climb** · The [110 and 120 kg simulations](span-disturbance.md) lost pressure at one contact, reached the tilt limit and later lost both wall reactions under a positive pitch change. The negative 120 kg case held. Motion hashes repeated but six terminal sample counts differed, and the coarser tilt runs failed energy checks. At 120 kg, [changing the pressure split alone](span-bounds.md) cannot preserve all of the original motion. [Legacy arm graphics](span-proxy.md) conflict with the nominal replay and remain excluded.
 
 **Balance at the same mass** · [Changing the pitch demand](span-sensitivity.md) at each of the seven known poses exposed two limits. Readjustment missed the contact share margin at 110 kg and could not balance the positive change at 120 kg. These are static results.

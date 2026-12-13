@@ -89,6 +89,12 @@ class DeskTests(unittest.TestCase):
         series = self.data['climbs']['balance']
         self.assertFalse(series['verified'])
         self.assertEqual(series['incomplete'],6)
+        refined = series['refined']
+        self.assertFalse(refined['accepted'])
+        self.assertEqual(refined['conflict']['t_s'],4)
+        self.assertGreater(refined['conflict']['angle_rad'],refined['limit'])
+        self.assertTrue(all(p['agreement'] for p in refined['pairs']))
+        self.assertEqual([p['tilt_s'] for p in refined['pairs']],[None,None,5.28,4.0])
         self.assertEqual((series['zero'],series['tilt']),(2.18,4.0))
         for direction in ('positive','negative'):
             self.assertEqual([t for t,_ in series[direction]],[i/50 for i in range(75,201)])

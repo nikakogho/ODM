@@ -1,0 +1,1280 @@
+{
+  "scope": "New prospective numerical comparison only. Unoccupied model with the shared pair, 66.743 kg of estimated equipment and prepared starts. Prior verification failures stand. No recovery or reclassification of missing historical frames.",
+  "hashes": {
+    "work/span-motion-v1/summary.json": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910",
+    "work/span-disturbance-v1/protocol.json": "0f4bbbb57b81970a6ba05321a39fc0a438d955f4b8b9b24d9de833afc0458171",
+    "work/span-disturbance-v1/control-result.json": "b28662e5436c94fe61ec62bd6b4183f1a805f1ff11751cf6bf7f5eb277feeb90",
+    "scripts/span_disturbance.py": "6e9c9f9f56a5e66c1969465857784e308817f24c835a9a1f0f8d1c802920a460",
+    "work/span-disturbance-v1/summary.json": "f61c122745382c26530e5d9b6101e8e3bebc1821eca90808b5483c90a6bf305f",
+    "work/span-disturbance-v1/verification.json": "0ecd248df355a97554d7342f29551db73fdb24afbbb25429caa6a60cab0b1ff9",
+    "scripts/span_replay.py": "ea62c6ce78bbe2abacb7ec32d942a3dda87a9736978445f01e86b7407920e6dd",
+    "work/span-refine-v1/protocol.json": "d63ea36cdb8704f2a25b63f30e761d1cc9ce020cb435941c67933cd2c36caab9",
+    "work/span-disturbance-v1/verified.json": "95dbd62f9fdef4b6d53a5d703e87654174dde351e5eda550facbe03b10d0bfac",
+    "scripts/span_refine.py": "975239ee8dd9c3df5936cbc0c528460a690c82d1d45a9ed3aba752fbdc342cb2",
+    "scripts/frame_audit.py": "a24993843a2e05383e914a7d227360f623f3e271ec19d5e9dd95c9ade13c238d"
+  },
+  "sources_unchanged": true,
+  "rows": [
+    {
+      "name": "contact-first-original-110kg-none",
+      "dt_s": 0.000125,
+      "failure": null,
+      "execution_completed": true,
+      "summary": {
+        "case": "contact-first-original-110kg-none",
+        "terminal_state": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+        "fault_code": "NONE",
+        "completed": true,
+        "initial_absolute_time_s": 76.3352000000032,
+        "final_absolute_time_s": 86.68519999975845,
+        "elapsed_time_s": 10.349999999755255,
+        "checkpoint_import_max_abs_error": 0.0,
+        "runtime_tension_diagnostic_mismatch_n": 0.0,
+        "initial_com_m": [
+          5.762189142715753e-14,
+          1.2073471554791066,
+          7.558133415429833
+        ],
+        "final_com_m": [
+          2.4893371738901823e-07,
+          1.7048572004910527,
+          7.558556947866595
+        ],
+        "commanded_rise_m": 0.5,
+        "achieved_rise_m": 0.49751004501194607,
+        "final_rise_error_m": 0.002489954988053933,
+        "maximum_rise_m": 0.557535462802059,
+        "maximum_height_overshoot_m": 0.05753546280205901,
+        "minimum_rise_m": -2.003975269282421e-06,
+        "final_com_speed_m_per_s": 9.985945184094321e-05,
+        "final_body_angular_speed_rad_per_s": 0.0006598374464080926,
+        "final_left_tension_n": 881.9659028993558,
+        "final_right_tension_n": 881.9663313967926,
+        "final_static_support_target_n": 881.8176443135031,
+        "maximum_tension_n": 888.177867994414,
+        "minimum_tension_during_motion_n": 868.773414302658,
+        "maximum_tension_tracking_error_n": 10.136303346377986,
+        "maximum_tension_overshoot_n": 10.136303346377986,
+        "maximum_left_right_tension_mismatch_n": 0.0023329428059923885,
+        "final_wall_normal_n": 225.7558863881154,
+        "minimum_wall_normal_during_motion_n": 192.84431442483674,
+        "maximum_wall_contact_force_n": 228.2556269440671,
+        "maximum_wall_penetration_m": 0.010651628027906312,
+        "maximum_wall_utilization": 0.5035249954307708,
+        "maximum_ground_normal_n": 0.0,
+        "maximum_axis_surface_speed_m_per_s": 0.1477842874385573,
+        "maximum_phase_current_a": 26.75734649595308,
+        "maximum_body_speed_m_per_s": 0.15052541988185583,
+        "maximum_body_angular_speed_rad_per_s": 0.020243791738472933,
+        "maximum_joint_position_gap_m": 3.2953244754398605e-14,
+        "maximum_joint_velocity_gap_m_per_s": 2.1594853658323313e-13,
+        "maximum_cable_transport_or_endpoint_residual": 1.822760253256088e-12,
+        "maximum_linear_momentum_residual_n_s": 2.238218329966245e-13,
+        "maximum_angular_momentum_residual_n_m_s": 1.508718996117373e-11,
+        "maximum_mechanical_energy_residual_j": 3.131798621325288e-06,
+        "maximum_electrical_power_residual_w": 1.993072373807081e-12,
+        "battery_energy_residual_j": 1.5463612612620636e-09,
+        "bus_axis_energy_residual_j": -3.5483935789670795e-09,
+        "maximum_thermal_energy_residual_j": 3.6835479111374525e-10,
+        "thermal_energy_residuals_j": {
+          "left_motor_j": 3.4208369470434263e-10,
+          "left_esc_j": -8.832046205498045e-11,
+          "right_motor_j": -3.398525905140559e-11,
+          "right_esc_j": -1.1731060567399254e-10,
+          "battery_j": -3.6835479111374525e-10
+        },
+        "receiver_seated_throughout": true,
+        "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+        "mechanical_limiter_ever_tripped": false,
+        "battery_regen_limited": false,
+        "final_battery_soc": 0.7975993627969128,
+        "peak_motor_temperature_deg_c": 26.29458122123842,
+        "peak_esc_temperature_deg_c": 25.793062153824376,
+        "holding_brakes_applied_at_terminal": true,
+        "fault_descent_m": 0.0,
+        "support_release_occurred": false,
+        "wall_support_lost_during_ascent": false,
+        "ground_used_during_ascent": false,
+        "body_position_prescribed": false,
+        "clutch_unlock_occurred": false,
+        "model_boundaries": {
+          "body": "continuous 26-state articulated-body RK4",
+          "motion": "force-driven from cable, gravity, wall and joint forces; no prescribed body coordinate",
+          "wall": "two independent unilateral normals on lower body",
+          "ground": "explicitly disabled for I2-2C; the evaluator supplies exactly zero ground reaction",
+          "retained_projectiles": "rigid keeper constraints at exact sealed poses with reactions recomputed every force evaluation",
+          "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown"
+        },
+        "contact_audit": {
+          "evaluations": 331201,
+          "minimum_contact_height_m": 0.20304776851298234,
+          "maximum_contact_height_m": 0.30211499728222635,
+          "maximum_brace_force_N": 0.0,
+          "maximum_brace_torque_Nm": 0.0,
+          "maximum_ground_force_N": 0.0,
+          "maximum_wall_normal_N": 228.25562696860413,
+          "minimum_wall_normal_N": 192.82158420937662,
+          "foot_region_violation_count": 331201
+        },
+        "row_audit": {
+          "initial_y_m": [
+            0.9079514332809568,
+            1.6579180853988227
+          ],
+          "initial_normals_N": [
+            39.99865386663826,
+            152.84841438075958
+          ],
+          "initial_compressions_m": [
+            0.0026661776688285954,
+            0.010189894292050639
+          ],
+          "angle_rad": 0.00656470702157094,
+          "translation_m": 0.01580587554315798,
+          "reference_span_m": 0.7500043903876206,
+          "span_evaluations": 414001,
+          "maximum_span_error_m": 4.440892098500626e-16,
+          "minimum_vertical_separation_m": 0.7499618318450515,
+          "local_tips_m": [
+            [
+              1.7923210719337517e-13,
+              0.02275963499047806,
+              0.5071824585871529
+            ],
+            [
+              -2.0400318153590935e-13,
+              0.7715001945055906,
+              0.4636605085193704
+            ]
+          ],
+          "initial_wrench_error": 1.110152496286549e-11,
+          "evaluations": 414001,
+          "minimum_share": 0.19832431907856846,
+          "minimum_normal_N": [
+            39.18421699639296,
+            152.41541745162124
+          ],
+          "loss_evaluations": [
+            0,
+            0
+          ],
+          "below_share_evaluations": 0,
+          "max_power_difference_W": 2.7755575615628914e-16,
+          "maximum_utilization": 0.5035249954703773,
+          "max_abs_lateral_offset_m": 1.6542232101397044e-07,
+          "max_abs_yaw_moment_Nm": 3.734502813406467e-05,
+          "expected_evaluations": 414001
+        },
+        "moment_audit": {
+          "evaluations": 414001,
+          "expected": 414001,
+          "reached_plateau": true,
+          "derivatives": 414001,
+          "peak_Nm": 0.0,
+          "amplitude_Nm": 0.0,
+          "clock_error_s": 2.447446689757271e-10,
+          "impulse_Nms": 0.0,
+          "impulse_error_Nms": 0.0,
+          "work_J": 0.0
+        }
+      },
+      "energy": {
+        "material_flux_j": 0.15160472025084415,
+        "motor_work_j": 987.0870825088606,
+        "drive_work_j": 822.4940547673721,
+        "load_work_j": 822.4934867213394,
+        "brake_work_j": 0.0005680460298766991,
+        "gearbox_loss_j": 94.75500174160554,
+        "motor_friction_j": 69.83802599989764,
+        "tail_work_j": 39.183409216993645,
+        "rotor_kinetic_change_j": -6.963047230605394e-14,
+        "maximum_rotor_residual_j": 9.43600753089413e-12,
+        "maximum_body_residual_j": 3.131798621325288e-06,
+        "maximum_interface_mismatch_j": 0.000755802951069012,
+        "interface_mismatch_j": -0.00035266267133858336
+      },
+      "numerical_gates": {
+        "maximum_body_residual_j": true,
+        "maximum_rotor_residual_j": true,
+        "maximum_interface_mismatch_j": true
+      },
+      "passed_numerical_gates": true,
+      "kg": 110.0,
+      "decision": {
+        "checks": {
+          "completed": true,
+          "terminal_brakes": true,
+          "numerical": true,
+          "expected_outcome": true,
+          "final_speed": true,
+          "final_angular_speed": true,
+          "no_ground": true,
+          "no_brace": true,
+          "retained_wall": true,
+          "rise_error": true,
+          "overshoot": true
+        },
+        "reduced_pad_case_passed": true,
+        "foot_region_necessary_screen": false,
+        "physical_foot_contact_implemented": false,
+        "hardware_selected": false,
+        "full_60_to_120kg_range_proven": false
+      },
+      "input_hash": "e4b10eb88a31d5dbc31cf024629137a32c0c934de7a510f3ff1bf7f784979d7c",
+      "initialization_hash": "5de0aac08d84a382d752b1bb78feb3745fbe2b67ab4498909eeb2deaecc4d838",
+      "initial_frame_hash": "ba5725ec92c8465191b2805461d68b71ef694deb312dc13215ef212cd06be53a",
+      "trajectory_hash": "47e51bef03991524bcdd9c20e2a7f93926e4c702a76a5721db09e9b21c6ecae6",
+      "transitions": [
+        {
+          "state": [
+            "I2_2C_VERIFY",
+            "NONE"
+          ],
+          "sampled_s": 0.0,
+          "rise_m": 0.0
+        },
+        {
+          "state": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sampled_s": 0.76,
+          "rise_m": -1.4486287589488e-06
+        },
+        {
+          "state": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sampled_s": 1.1,
+          "rise_m": -1.9949844403122086e-06
+        },
+        {
+          "state": [
+            "TARGET_SETTLE",
+            "NONE"
+          ],
+          "sampled_s": 5.44,
+          "rise_m": 0.49019582956013164
+        },
+        {
+          "state": [
+            "BRAKE_HOLD",
+            "NONE"
+          ],
+          "sampled_s": 9.02,
+          "rise_m": 0.4974952008354332
+        }
+      ],
+      "sign": 0,
+      "trace": {
+        "file": "110kg-control-0.125ms.json",
+        "sha256": "141a3a8db0736e28ee9c16a639a36cfcaa6b6eaf40503d456348b745db0ac197",
+        "frames": "1bcb48903db9618123ba17e054e95497eba8bd3af6970727babbaf6009cef8fd",
+        "samples": "47e51bef03991524bcdd9c20e2a7f93926e4c702a76a5721db09e9b21c6ecae6"
+      },
+      "elapsed_s": 324.43290149999666,
+      "checks": {
+        "matched_start": true,
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "prefix": {
+        "count": 76,
+        "hash": "aefc6e353c2a9c9af8d56304f6e39bb2b4c5333160f31866467f47a6b2c8bdc5"
+      },
+      "verification": {
+        "matched_start": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "power": true,
+        "span": true,
+        "geometry": true,
+        "no_other_support": true,
+        "prefix_count": true,
+        "exposure": true,
+        "trace": true,
+        "nominal": true
+      },
+      "alignment": {
+        "kind": "paired",
+        "paired": 519,
+        "last_sample_s": 10.35,
+        "terminal_s": 10.35,
+        "terminal_sensor_available": true,
+        "frames_hash": "1bcb48903db9618123ba17e054e95497eba8bd3af6970727babbaf6009cef8fd",
+        "trajectory_hash": "47e51bef03991524bcdd9c20e2a7f93926e4c702a76a5721db09e9b21c6ecae6",
+        "first_lower_zero_s": null,
+        "max_error_N": 0.0,
+        "gap_s": 0.0
+      }
+    },
+    {
+      "name": "contact-first-original-120kg-none",
+      "dt_s": 0.000125,
+      "failure": null,
+      "execution_completed": true,
+      "summary": {
+        "case": "contact-first-original-120kg-none",
+        "terminal_state": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+        "fault_code": "NONE",
+        "completed": true,
+        "initial_absolute_time_s": 76.3352000000032,
+        "final_absolute_time_s": 86.61519999976011,
+        "elapsed_time_s": 10.27999999975691,
+        "checkpoint_import_max_abs_error": 0.0,
+        "runtime_tension_diagnostic_mismatch_n": 0.0,
+        "initial_com_m": [
+          7.079318477605285e-14,
+          1.2056203787705615,
+          7.558588732135289
+        ],
+        "final_com_m": [
+          5.57897183749705e-07,
+          1.703361143400849,
+          7.559870414249807
+        ],
+        "commanded_rise_m": 0.5,
+        "achieved_rise_m": 0.4977407646302876,
+        "final_rise_error_m": 0.002259235369712398,
+        "maximum_rise_m": 0.5557364024731193,
+        "maximum_height_overshoot_m": 0.055736402473119284,
+        "minimum_rise_m": -7.366161014488171e-10,
+        "final_com_speed_m_per_s": 3.2336792650918464e-05,
+        "final_body_angular_speed_rad_per_s": 3.911012783218143e-05,
+        "final_left_tension_n": 931.8376170829354,
+        "final_right_tension_n": 931.8386570513303,
+        "final_static_support_target_n": 931.9305466441567,
+        "maximum_tension_n": 940.4498395395665,
+        "minimum_tension_during_motion_n": 918.440109027004,
+        "maximum_tension_tracking_error_n": 9.563543877417374,
+        "maximum_tension_overshoot_n": 9.563543877417374,
+        "maximum_left_right_tension_mismatch_n": 0.005161144566386611,
+        "final_wall_normal_n": 241.8152656701498,
+        "minimum_wall_normal_during_motion_n": 206.50689255224285,
+        "maximum_wall_contact_force_n": 245.35548863576616,
+        "maximum_wall_penetration_m": 0.012333946280339347,
+        "maximum_wall_utilization": 0.5671483162122489,
+        "maximum_ground_normal_n": 0.0,
+        "maximum_axis_surface_speed_m_per_s": 0.14801120749888727,
+        "maximum_phase_current_a": 28.548472746547294,
+        "maximum_body_speed_m_per_s": 0.1505679178922398,
+        "maximum_body_angular_speed_rad_per_s": 0.004216277767407194,
+        "maximum_joint_position_gap_m": 2.8546336281444334e-14,
+        "maximum_joint_velocity_gap_m_per_s": 2.195642242435987e-13,
+        "maximum_cable_transport_or_endpoint_residual": 1.8260810070624996e-12,
+        "maximum_linear_momentum_residual_n_s": 4.867219765910689e-13,
+        "maximum_angular_momentum_residual_n_m_s": 1.3481633266337939e-11,
+        "maximum_mechanical_energy_residual_j": 3.4895397220680024e-06,
+        "maximum_electrical_power_residual_w": 1.98596694644948e-12,
+        "battery_energy_residual_j": 1.5729142432974186e-09,
+        "bus_axis_energy_residual_j": -3.497007128316909e-09,
+        "maximum_thermal_energy_residual_j": 6.120001727616398e-10,
+        "thermal_energy_residuals_j": {
+          "left_motor_j": 1.7116974504460813e-10,
+          "left_esc_j": 1.5971579614415532e-10,
+          "right_motor_j": 2.4769519768597092e-11,
+          "right_esc_j": 7.51612105887034e-11,
+          "battery_j": -6.120001727616398e-10
+        },
+        "receiver_seated_throughout": true,
+        "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+        "mechanical_limiter_ever_tripped": false,
+        "battery_regen_limited": false,
+        "final_battery_soc": 0.7974789598328097,
+        "peak_motor_temperature_deg_c": 26.396280047381843,
+        "peak_esc_temperature_deg_c": 25.801113872909955,
+        "holding_brakes_applied_at_terminal": true,
+        "fault_descent_m": 0.0,
+        "support_release_occurred": false,
+        "wall_support_lost_during_ascent": false,
+        "ground_used_during_ascent": false,
+        "body_position_prescribed": false,
+        "clutch_unlock_occurred": false,
+        "model_boundaries": {
+          "body": "continuous 26-state articulated-body RK4",
+          "motion": "force-driven from cable, gravity, wall and joint forces; no prescribed body coordinate",
+          "wall": "two independent unilateral normals on lower body",
+          "ground": "explicitly disabled for I2-2C; the evaluator supplies exactly zero ground reaction",
+          "retained_projectiles": "rigid keeper constraints at exact sealed poses with reactions recomputed every force evaluation",
+          "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown"
+        },
+        "contact_audit": {
+          "evaluations": 328961,
+          "minimum_contact_height_m": 0.26608495791443465,
+          "maximum_contact_height_m": 0.34028898974384725,
+          "maximum_brace_force_N": 0.0,
+          "maximum_brace_torque_Nm": 0.0,
+          "maximum_ground_force_N": 0.0,
+          "maximum_wall_normal_N": 245.35548874411808,
+          "minimum_wall_normal_N": 206.50573217777824,
+          "foot_region_violation_count": 328961
+        },
+        "row_audit": {
+          "initial_y_m": [
+            0.9091118008891443,
+            1.6590547648566059
+          ],
+          "initial_normals_N": [
+            31.262253509378723,
+            175.24381201996064
+          ],
+          "initial_compressions_m": [
+            0.0020841502339585816,
+            0.01168292080133071
+          ],
+          "angle_rad": 0.009377053987336693,
+          "translation_m": 0.021148923078388414,
+          "reference_span_m": 0.7500043903876206,
+          "span_evaluations": 411201,
+          "maximum_span_error_m": 5.551115123125783e-16,
+          "minimum_vertical_separation_m": 0.7499413477823329,
+          "local_tips_m": [
+            [
+              1.7925835648713772e-13,
+              0.023062501822394443,
+              0.5114602454504941
+            ],
+            [
+              -2.039508136480684e-13,
+              0.7719224989971754,
+              0.47004418296148687
+            ]
+          ],
+          "initial_wrench_error": 7.841549631848466e-11,
+          "evaluations": 411201,
+          "minimum_share": 0.15081837683556265,
+          "minimum_normal_N": [
+            31.26189277644187,
+            175.23969748825863
+          ],
+          "loss_evaluations": [
+            0,
+            0
+          ],
+          "below_share_evaluations": 0,
+          "max_power_difference_W": 2.498001805406602e-16,
+          "maximum_utilization": 0.5671483162397455,
+          "max_abs_lateral_offset_m": 4.3050554592752675e-07,
+          "max_abs_yaw_moment_Nm": 0.00010410281296113762,
+          "expected_evaluations": 411201
+        },
+        "moment_audit": {
+          "evaluations": 411201,
+          "expected": 411201,
+          "reached_plateau": true,
+          "derivatives": 411201,
+          "peak_Nm": 0.0,
+          "amplitude_Nm": 0.0,
+          "clock_error_s": 2.430891044014061e-10,
+          "impulse_Nms": 0.0,
+          "impulse_error_Nms": 0.0,
+          "work_J": 0.0
+        }
+      },
+      "energy": {
+        "material_flux_j": 0.16944675551905394,
+        "motor_work_j": 1041.6252745773872,
+        "drive_work_j": 872.1560919193553,
+        "load_work_j": 872.1549930162305,
+        "brake_work_j": 0.001098903125931528,
+        "gearbox_loss_j": 99.89060432481939,
+        "motor_friction_j": 69.57857833322427,
+        "tail_work_j": 39.218003312751826,
+        "rotor_kinetic_change_j": 1.4194825503412833e-14,
+        "maximum_rotor_residual_j": 6.59383658785373e-12,
+        "maximum_body_residual_j": 3.4895397220680024e-06,
+        "maximum_interface_mismatch_j": 0.0007720010467582195,
+        "interface_mismatch_j": -0.0003736742213277217
+      },
+      "numerical_gates": {
+        "maximum_body_residual_j": true,
+        "maximum_rotor_residual_j": true,
+        "maximum_interface_mismatch_j": true
+      },
+      "passed_numerical_gates": true,
+      "kg": 120.0,
+      "decision": {
+        "checks": {
+          "completed": true,
+          "terminal_brakes": true,
+          "numerical": true,
+          "expected_outcome": true,
+          "final_speed": true,
+          "final_angular_speed": true,
+          "no_ground": true,
+          "no_brace": true,
+          "retained_wall": true,
+          "rise_error": true,
+          "overshoot": true
+        },
+        "reduced_pad_case_passed": true,
+        "foot_region_necessary_screen": false,
+        "physical_foot_contact_implemented": false,
+        "hardware_selected": false,
+        "full_60_to_120kg_range_proven": false
+      },
+      "input_hash": "b92a4d8efd6c2d6f96644af7ae77e9fd80a5527295ee514ad96adf82e7cf8ad4",
+      "initialization_hash": "09f0d66d98c9a404ed3c99e9c1807292c04ca3fedca7c91efd1714ddc82b6c00",
+      "initial_frame_hash": "af6c2a8171c24376b93cb32417a2b29482187a065d34a121d85404965a1ac368",
+      "trajectory_hash": "e39c262ca89f92256abc6361271f5acefe68c8a8f7e35a5df573757a2a0fff63",
+      "transitions": [
+        {
+          "state": [
+            "I2_2C_VERIFY",
+            "NONE"
+          ],
+          "sampled_s": 0.0,
+          "rise_m": 0.0
+        },
+        {
+          "state": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sampled_s": 0.76,
+          "rise_m": 6.499507598789478e-10
+        },
+        {
+          "state": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sampled_s": 1.1,
+          "rise_m": 8.663483264115257e-10
+        },
+        {
+          "state": [
+            "TARGET_SETTLE",
+            "NONE"
+          ],
+          "sampled_s": 5.44,
+          "rise_m": 0.49216972028370987
+        },
+        {
+          "state": [
+            "BRAKE_HOLD",
+            "NONE"
+          ],
+          "sampled_s": 8.94,
+          "rise_m": 0.4977610658897136
+        }
+      ],
+      "sign": 0,
+      "trace": {
+        "file": "120kg-control-0.125ms.json",
+        "sha256": "08f8d5897c50f7fa2d40879e3058a3eb44dfed5c1dca56646cc805429af2cb29",
+        "frames": "de017bc87519cef7c439135da4d1bb84e3ad4141372b3f4ae1aeb8ef4cbc2715",
+        "samples": "e39c262ca89f92256abc6361271f5acefe68c8a8f7e35a5df573757a2a0fff63"
+      },
+      "elapsed_s": 322.2723327999993,
+      "checks": {
+        "matched_start": true,
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "prefix": {
+        "count": 76,
+        "hash": "da758c981b9e652b86b47dfd0acd602dd4cae338b94ffc3acd5b9e3b29df9e51"
+      },
+      "verification": {
+        "matched_start": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "power": true,
+        "span": true,
+        "geometry": true,
+        "no_other_support": true,
+        "prefix_count": true,
+        "exposure": true,
+        "trace": true,
+        "nominal": true
+      },
+      "alignment": {
+        "kind": "duplicate",
+        "paired": 515,
+        "last_sample_s": 10.28,
+        "terminal_s": 10.28,
+        "terminal_sensor_available": true,
+        "frames_hash": "de017bc87519cef7c439135da4d1bb84e3ad4141372b3f4ae1aeb8ef4cbc2715",
+        "trajectory_hash": "e39c262ca89f92256abc6361271f5acefe68c8a8f7e35a5df573757a2a0fff63",
+        "first_lower_zero_s": null,
+        "max_error_N": 0.0,
+        "gap_s": 0.0
+      }
+    },
+    {
+      "name": "contact-first-original-110kg-none",
+      "dt_s": 0.000125,
+      "failure": null,
+      "execution_completed": true,
+      "summary": {
+        "case": "contact-first-original-110kg-none",
+        "terminal_state": "I2_2C_FAULT_BRAKE_HELD",
+        "fault_code": "BODY_TILT_LIMIT",
+        "completed": false,
+        "initial_absolute_time_s": 76.3352000000032,
+        "final_absolute_time_s": 85.54619999978539,
+        "elapsed_time_s": 9.210999999782189,
+        "checkpoint_import_max_abs_error": 0.0,
+        "runtime_tension_diagnostic_mismatch_n": 0.0,
+        "initial_com_m": [
+          5.762189142715753e-14,
+          1.2073471554791066,
+          7.558133415429833
+        ],
+        "final_com_m": [
+          -2.494277355440579e-10,
+          1.6196238304702149,
+          8.166553316179133
+        ],
+        "commanded_rise_m": 0.5,
+        "achieved_rise_m": 0.4122766749911082,
+        "final_rise_error_m": 0.0877233250088918,
+        "maximum_rise_m": 0.5326155694083907,
+        "maximum_height_overshoot_m": 0.03261556940839072,
+        "minimum_rise_m": -2.003975269282421e-06,
+        "final_com_speed_m_per_s": 0.03373441173543352,
+        "final_body_angular_speed_rad_per_s": 1.4859595792885747,
+        "final_left_tension_n": 868.2701786925346,
+        "final_right_tension_n": 868.2701783438678,
+        "final_static_support_target_n": 881.394841992852,
+        "maximum_tension_n": 1761.194392239856,
+        "minimum_tension_during_motion_n": 877.6929678526102,
+        "maximum_tension_tracking_error_n": 907.1727654946218,
+        "maximum_tension_overshoot_n": 854.0216267452341,
+        "maximum_left_right_tension_mismatch_n": 1.9951126887463033e-05,
+        "final_wall_normal_n": 815.5440893353527,
+        "minimum_wall_normal_during_motion_n": 0.0,
+        "maximum_wall_contact_force_n": 3000.0,
+        "maximum_wall_penetration_m": 0.09304076283670426,
+        "maximum_wall_utilization": 1.0,
+        "maximum_ground_normal_n": 0.0,
+        "maximum_axis_surface_speed_m_per_s": 0.2454079899113879,
+        "maximum_phase_current_a": 47.55593735311737,
+        "maximum_body_speed_m_per_s": 1.0188103266616582,
+        "maximum_body_angular_speed_rad_per_s": 6.110140368290001,
+        "maximum_joint_position_gap_m": 8.262573337018308e-13,
+        "maximum_joint_velocity_gap_m_per_s": 4.0423491204408866e-11,
+        "maximum_cable_transport_or_endpoint_residual": 1.8471924715040497e-12,
+        "maximum_linear_momentum_residual_n_s": 9.819124753502028e-13,
+        "maximum_angular_momentum_residual_n_m_s": 6.80484957869429e-11,
+        "maximum_mechanical_energy_residual_j": 6.077912939872476e-05,
+        "maximum_electrical_power_residual_w": 1.9699797348948778e-12,
+        "battery_energy_residual_j": 3.772719026073901e-09,
+        "bus_axis_energy_residual_j": -8.797996997600421e-09,
+        "maximum_thermal_energy_residual_j": 4.4112424824049867e-10,
+        "thermal_energy_residuals_j": {
+          "left_motor_j": 2.8252600259293104e-10,
+          "left_esc_j": 1.503863700236252e-10,
+          "right_motor_j": 2.197779735979566e-10,
+          "right_esc_j": 1.0088285762321902e-10,
+          "battery_j": 4.4112424824049867e-10
+        },
+        "receiver_seated_throughout": true,
+        "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+        "mechanical_limiter_ever_tripped": false,
+        "battery_regen_limited": false,
+        "final_battery_soc": 0.7975478032132262,
+        "peak_motor_temperature_deg_c": 26.191965497373197,
+        "peak_esc_temperature_deg_c": 25.793230695820807,
+        "holding_brakes_applied_at_terminal": true,
+        "fault_descent_m": 0.07468688549253644,
+        "support_release_occurred": false,
+        "wall_support_lost_during_ascent": true,
+        "ground_used_during_ascent": false,
+        "body_position_prescribed": false,
+        "clutch_unlock_occurred": false,
+        "model_boundaries": {
+          "body": "continuous 26-state articulated-body RK4",
+          "motion": "force-driven from cable, gravity, wall and joint forces; no prescribed body coordinate",
+          "wall": "two independent unilateral normals on lower body",
+          "ground": "explicitly disabled for I2-2C; the evaluator supplies exactly zero ground reaction",
+          "retained_projectiles": "rigid keeper constraints at exact sealed poses with reactions recomputed every force evaluation",
+          "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown"
+        },
+        "contact_audit": {
+          "evaluations": 294753,
+          "minimum_contact_height_m": -0.0895563990305539,
+          "maximum_contact_height_m": 0.5892199480462688,
+          "maximum_brace_force_N": 0.0,
+          "maximum_brace_torque_Nm": 0.0,
+          "maximum_ground_force_N": 0.0,
+          "maximum_wall_normal_N": 3000.0,
+          "minimum_wall_normal_N": 0.0,
+          "foot_region_violation_count": 294753
+        },
+        "row_audit": {
+          "initial_y_m": [
+            0.9079514332809568,
+            1.6579180853988227
+          ],
+          "initial_normals_N": [
+            39.99865386663826,
+            152.84841438075958
+          ],
+          "initial_compressions_m": [
+            0.0026661776688285954,
+            0.010189894292050639
+          ],
+          "angle_rad": 0.00656470702157094,
+          "translation_m": 0.01580587554315798,
+          "reference_span_m": 0.7500043903876206,
+          "span_evaluations": 368441,
+          "maximum_span_error_m": 1.4432899320127035e-15,
+          "minimum_vertical_separation_m": -0.7500043902369855,
+          "local_tips_m": [
+            [
+              1.7923210719337517e-13,
+              0.02275963499047806,
+              0.5071824585871529
+            ],
+            [
+              -2.0400318153590935e-13,
+              0.7715001945055906,
+              0.4636605085193704
+            ]
+          ],
+          "initial_wrench_error": 1.110152496286549e-11,
+          "evaluations": 368441,
+          "minimum_share": 0.0,
+          "minimum_normal_N": [
+            0.0,
+            0.0
+          ],
+          "loss_evaluations": [
+            265378,
+            126097
+          ],
+          "below_share_evaluations": 288339,
+          "max_power_difference_W": 5.4569682106375694e-12,
+          "maximum_utilization": 1.0,
+          "max_abs_lateral_offset_m": 1.2578425812893473e-09,
+          "max_abs_yaw_moment_Nm": 3.6337217670448757e-06,
+          "expected_evaluations": 368441
+        },
+        "moment_audit": {
+          "evaluations": 368441,
+          "expected": 368441,
+          "reached_plateau": true,
+          "derivatives": 368441,
+          "peak_Nm": 26.9682875,
+          "amplitude_Nm": 26.9682875,
+          "clock_error_s": 2.178115465767405e-10,
+          "impulse_Nms": 194.46832116272859,
+          "impulse_error_Nms": 2.2859580894873943e-10,
+          "work_J": 105.45481284631174
+        }
+      },
+      "energy": {
+        "material_flux_j": 0.18588956916075564,
+        "motor_work_j": 1241.6232262794756,
+        "drive_work_j": 1077.3374756630815,
+        "load_work_j": 1017.2688920869532,
+        "brake_work_j": 60.06858357612074,
+        "gearbox_loss_j": 93.68151962287598,
+        "motor_friction_j": 70.60423099353541,
+        "tail_work_j": 49.03071596773281,
+        "rotor_kinetic_change_j": -3.890978996791937e-14,
+        "maximum_rotor_residual_j": 1.0366818514739862e-11,
+        "maximum_body_residual_j": 6.077912939872476e-05,
+        "maximum_interface_mismatch_j": 0.0064636733642506865,
+        "interface_mismatch_j": -0.0054043042062906265
+      },
+      "numerical_gates": {
+        "maximum_body_residual_j": true,
+        "maximum_rotor_residual_j": true,
+        "maximum_interface_mismatch_j": true
+      },
+      "passed_numerical_gates": true,
+      "kg": 110.0,
+      "decision": {
+        "checks": {
+          "completed": false,
+          "terminal_brakes": true,
+          "numerical": true,
+          "expected_outcome": false,
+          "final_speed": false,
+          "final_angular_speed": false,
+          "no_ground": true,
+          "no_brace": true,
+          "retained_wall": false,
+          "rise_error": false,
+          "overshoot": true
+        },
+        "reduced_pad_case_passed": false,
+        "foot_region_necessary_screen": false,
+        "physical_foot_contact_implemented": false,
+        "hardware_selected": false,
+        "full_60_to_120kg_range_proven": false
+      },
+      "input_hash": "e4b10eb88a31d5dbc31cf024629137a32c0c934de7a510f3ff1bf7f784979d7c",
+      "initialization_hash": "5de0aac08d84a382d752b1bb78feb3745fbe2b67ab4498909eeb2deaecc4d838",
+      "initial_frame_hash": "ba5725ec92c8465191b2805461d68b71ef694deb312dc13215ef212cd06be53a",
+      "trajectory_hash": "5ad963dd3a2ccaf19e8a67393ebb8e40c3f1ad8b87a9e66f1d6681f75f80f3ad",
+      "transitions": [
+        {
+          "state": [
+            "I2_2C_VERIFY",
+            "NONE"
+          ],
+          "sampled_s": 0.0,
+          "rise_m": 0.0
+        },
+        {
+          "state": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sampled_s": 0.76,
+          "rise_m": -1.4486287589488e-06
+        },
+        {
+          "state": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sampled_s": 1.1,
+          "rise_m": -1.9949844403122086e-06
+        },
+        {
+          "state": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "sampled_s": 5.28,
+          "rise_m": 0.46761288860429207
+        }
+      ],
+      "sign": 1,
+      "trace": {
+        "file": "110kg-positive-0.125ms.json",
+        "sha256": "1a56e7bc7fed14027463dd302acc5a9845f5989e9184baa8315fad4c0ff69116",
+        "frames": "78ca3dcda2f424a7ab34e4e69784487b70b188265e832782c670fef3819ad5ae",
+        "samples": "5ad963dd3a2ccaf19e8a67393ebb8e40c3f1ad8b87a9e66f1d6681f75f80f3ad"
+      },
+      "elapsed_s": 309.1703984999913,
+      "checks": {
+        "matched_start": true,
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": false,
+        "row_share": false,
+        "power": true,
+        "utilization": false,
+        "span": true
+      },
+      "prefix": {
+        "count": 76,
+        "hash": "aefc6e353c2a9c9af8d56304f6e39bb2b4c5333160f31866467f47a6b2c8bdc5"
+      },
+      "verification": {
+        "matched_start": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "power": true,
+        "span": true,
+        "geometry": true,
+        "no_other_support": true,
+        "prefix_count": true,
+        "exposure": true,
+        "trace": true,
+        "matched_prefix": true
+      },
+      "alignment": {
+        "kind": "unsampled_fault",
+        "paired": 461,
+        "last_sample_s": 9.200000000000001,
+        "terminal_s": 9.211,
+        "terminal_sensor_available": false,
+        "frames_hash": "78ca3dcda2f424a7ab34e4e69784487b70b188265e832782c670fef3819ad5ae",
+        "trajectory_hash": "5ad963dd3a2ccaf19e8a67393ebb8e40c3f1ad8b87a9e66f1d6681f75f80f3ad",
+        "first_lower_zero_s": 2.42,
+        "max_error_N": 0.0,
+        "gap_s": 0.010999999999999233
+      }
+    },
+    {
+      "name": "contact-first-original-120kg-none",
+      "dt_s": 0.000125,
+      "failure": null,
+      "execution_completed": true,
+      "summary": {
+        "case": "contact-first-original-120kg-none",
+        "terminal_state": "I2_2C_FAULT_BRAKE_HELD",
+        "fault_code": "BODY_TILT_LIMIT",
+        "completed": false,
+        "initial_absolute_time_s": 76.3352000000032,
+        "final_absolute_time_s": 84.19882499981725,
+        "elapsed_time_s": 7.86362499981405,
+        "checkpoint_import_max_abs_error": 0.0,
+        "runtime_tension_diagnostic_mismatch_n": 0.0,
+        "initial_com_m": [
+          7.079318477605285e-14,
+          1.2056203787705615,
+          7.558588732135289
+        ],
+        "final_com_m": [
+          -3.7146410536623856e-11,
+          1.4539163903944414,
+          8.19326218741692
+        ],
+        "commanded_rise_m": 0.5,
+        "achieved_rise_m": 0.24829601162387993,
+        "final_rise_error_m": 0.25170398837612007,
+        "maximum_rise_m": 0.34365069656040337,
+        "maximum_height_overshoot_m": 0.0,
+        "minimum_rise_m": -7.366161014488171e-10,
+        "final_com_speed_m_per_s": 0.04991223641353049,
+        "final_body_angular_speed_rad_per_s": 1.5237445135711574,
+        "final_left_tension_n": 920.1859755195916,
+        "final_right_tension_n": 920.1859754690954,
+        "final_static_support_target_n": 930.3788298842235,
+        "maximum_tension_n": 1782.718429268692,
+        "minimum_tension_during_motion_n": 927.5084688864526,
+        "maximum_tension_tracking_error_n": 922.2943467894976,
+        "maximum_tension_overshoot_n": 812.0241561712246,
+        "maximum_left_right_tension_mismatch_n": 2.656437345649465e-06,
+        "final_wall_normal_n": 892.3631594981334,
+        "minimum_wall_normal_during_motion_n": 0.0,
+        "maximum_wall_contact_force_n": 3000.0,
+        "maximum_wall_penetration_m": 0.09645203842687344,
+        "maximum_wall_utilization": 1.0,
+        "maximum_ground_normal_n": 0.0,
+        "maximum_axis_surface_speed_m_per_s": 0.2506077112096888,
+        "maximum_phase_current_a": 54.286530323739704,
+        "maximum_body_speed_m_per_s": 0.9872733092033796,
+        "maximum_body_angular_speed_rad_per_s": 6.143391060980528,
+        "maximum_joint_position_gap_m": 1.497082601959703e-11,
+        "maximum_joint_velocity_gap_m_per_s": 7.334657004650419e-10,
+        "maximum_cable_transport_or_endpoint_residual": 1.8550473296364454e-12,
+        "maximum_linear_momentum_residual_n_s": 1.325987022768013e-12,
+        "maximum_angular_momentum_residual_n_m_s": 2.679031177597705e-10,
+        "maximum_mechanical_energy_residual_j": 7.378978580163675e-05,
+        "maximum_electrical_power_residual_w": 2.0516921495072893e-12,
+        "battery_energy_residual_j": 3.831466699466546e-09,
+        "bus_axis_energy_residual_j": -8.468305168207735e-09,
+        "maximum_thermal_energy_residual_j": 1.847138553223715e-10,
+        "thermal_energy_residuals_j": {
+          "left_motor_j": 7.423039960485767e-11,
+          "left_esc_j": 1.4445333818002837e-11,
+          "right_motor_j": 2.3511859126301715e-11,
+          "right_esc_j": 1.3667289522345527e-11,
+          "battery_j": 1.847138553223715e-10
+        },
+        "receiver_seated_throughout": true,
+        "minimum_receiver_stop_margin_rad": 0.21283181194590545,
+        "mechanical_limiter_ever_tripped": false,
+        "battery_regen_limited": false,
+        "final_battery_soc": 0.7977924247460038,
+        "peak_motor_temperature_deg_c": 26.099834785523463,
+        "peak_esc_temperature_deg_c": 25.771336278589338,
+        "holding_brakes_applied_at_terminal": true,
+        "fault_descent_m": 0.04920136835135058,
+        "support_release_occurred": false,
+        "wall_support_lost_during_ascent": true,
+        "ground_used_during_ascent": false,
+        "body_position_prescribed": false,
+        "clutch_unlock_occurred": false,
+        "model_boundaries": {
+          "body": "continuous 26-state articulated-body RK4",
+          "motion": "force-driven from cable, gravity, wall and joint forces; no prescribed body coordinate",
+          "wall": "two independent unilateral normals on lower body",
+          "ground": "explicitly disabled for I2-2C; the evaluator supplies exactly zero ground reaction",
+          "retained_projectiles": "rigid keeper constraints at exact sealed poses with reactions recomputed every force evaluation",
+          "physical_rotor_angular_momentum": "not claimed; component inertias remain unknown"
+        },
+        "contact_audit": {
+          "evaluations": 251637,
+          "minimum_contact_height_m": -0.08081337529539678,
+          "maximum_contact_height_m": 0.5850463248431119,
+          "maximum_brace_force_N": 0.0,
+          "maximum_brace_torque_Nm": 0.0,
+          "maximum_ground_force_N": 0.0,
+          "maximum_wall_normal_N": 3000.0,
+          "minimum_wall_normal_N": 0.0,
+          "foot_region_violation_count": 251637
+        },
+        "row_audit": {
+          "initial_y_m": [
+            0.9091118008891443,
+            1.6590547648566059
+          ],
+          "initial_normals_N": [
+            31.262253509378723,
+            175.24381201996064
+          ],
+          "initial_compressions_m": [
+            0.0020841502339585816,
+            0.01168292080133071
+          ],
+          "angle_rad": 0.009377053987336693,
+          "translation_m": 0.021148923078388414,
+          "reference_span_m": 0.7500043903876206,
+          "span_evaluations": 314546,
+          "maximum_span_error_m": 1.4432899320127035e-15,
+          "minimum_vertical_separation_m": -0.7500043895893665,
+          "local_tips_m": [
+            [
+              1.7925835648713772e-13,
+              0.023062501822394443,
+              0.5114602454504941
+            ],
+            [
+              -2.039508136480684e-13,
+              0.7719224989971754,
+              0.47004418296148687
+            ]
+          ],
+          "initial_wrench_error": 7.841549631848466e-11,
+          "evaluations": 314546,
+          "minimum_share": 0.0,
+          "minimum_normal_N": [
+            0.0,
+            0.0
+          ],
+          "loss_evaluations": [
+            220950,
+            126774
+          ],
+          "below_share_evaluations": 239387,
+          "max_power_difference_W": 5.4569682106375694e-12,
+          "maximum_utilization": 1.0,
+          "max_abs_lateral_offset_m": 1.720303457364565e-10,
+          "max_abs_yaw_moment_Nm": 4.978177556575327e-07,
+          "expected_evaluations": 314546
+        },
+        "moment_audit": {
+          "evaluations": 314546,
+          "expected": 314546,
+          "reached_plateau": true,
+          "derivatives": 314546,
+          "peak_Nm": 29.41995,
+          "amplitude_Nm": 29.41995,
+          "clock_error_s": 1.8594992212683792e-10,
+          "impulse_Nms": 172.50755431835282,
+          "impulse_error_Nms": 3.97193389289896e-10,
+          "work_J": 113.97717368454569
+        }
+      },
+      "energy": {
+        "material_flux_j": 0.15006929224472762,
+        "motor_work_j": 963.5570472991503,
+        "drive_work_j": 839.0450538263502,
+        "load_work_j": 783.025050149625,
+        "brake_work_j": 56.02000367671807,
+        "gearbox_loss_j": 72.96043946316017,
+        "motor_friction_j": 51.55155400964875,
+        "tail_work_j": 35.79969028447842,
+        "rotor_kinetic_change_j": -1.061008140341383e-13,
+        "maximum_rotor_residual_j": 1.1254996934439987e-11,
+        "maximum_body_residual_j": 7.378978580163675e-05,
+        "maximum_interface_mismatch_j": 0.006559058963932789,
+        "interface_mismatch_j": -0.0017571079960333818
+      },
+      "numerical_gates": {
+        "maximum_body_residual_j": true,
+        "maximum_rotor_residual_j": true,
+        "maximum_interface_mismatch_j": true
+      },
+      "passed_numerical_gates": true,
+      "kg": 120.0,
+      "decision": {
+        "checks": {
+          "completed": false,
+          "terminal_brakes": true,
+          "numerical": true,
+          "expected_outcome": false,
+          "final_speed": false,
+          "final_angular_speed": false,
+          "no_ground": true,
+          "no_brace": true,
+          "retained_wall": false,
+          "rise_error": false,
+          "overshoot": true
+        },
+        "reduced_pad_case_passed": false,
+        "foot_region_necessary_screen": false,
+        "physical_foot_contact_implemented": false,
+        "hardware_selected": false,
+        "full_60_to_120kg_range_proven": false
+      },
+      "input_hash": "b92a4d8efd6c2d6f96644af7ae77e9fd80a5527295ee514ad96adf82e7cf8ad4",
+      "initialization_hash": "09f0d66d98c9a404ed3c99e9c1807292c04ca3fedca7c91efd1714ddc82b6c00",
+      "initial_frame_hash": "af6c2a8171c24376b93cb32417a2b29482187a065d34a121d85404965a1ac368",
+      "trajectory_hash": "708f49b0a20873b49620d186df4bf4ea13f65e5f9d8781ec4d2db08e4d7ce5d6",
+      "transitions": [
+        {
+          "state": [
+            "I2_2C_VERIFY",
+            "NONE"
+          ],
+          "sampled_s": 0.0,
+          "rise_m": 0.0
+        },
+        {
+          "state": [
+            "BRAKE_RELEASE",
+            "NONE"
+          ],
+          "sampled_s": 0.76,
+          "rise_m": 6.499507598789478e-10
+        },
+        {
+          "state": [
+            "ASCENT",
+            "NONE"
+          ],
+          "sampled_s": 1.1,
+          "rise_m": 8.663483264115257e-10
+        },
+        {
+          "state": [
+            "FAULT_STOP",
+            "BODY_TILT_LIMIT"
+          ],
+          "sampled_s": 4.0,
+          "rise_m": 0.27802567587657956
+        }
+      ],
+      "sign": 1,
+      "trace": {
+        "file": "120kg-positive-0.125ms.json",
+        "sha256": "1e1113040bb290cbb00705bfcc2e054e0260dea4ab741ff641524d4b4ae7ad44",
+        "frames": "aa890fefd0a4a16460f4e2a6f74bb70deca2d8ec4f190f4836429bba59768b55",
+        "samples": "708f49b0a20873b49620d186df4bf4ea13f65e5f9d8781ec4d2db08e4d7ce5d6"
+      },
+      "elapsed_s": 286.08813629997894,
+      "checks": {
+        "matched_start": true,
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": false,
+        "row_share": false,
+        "power": true,
+        "utilization": false,
+        "span": true
+      },
+      "prefix": {
+        "count": 76,
+        "hash": "da758c981b9e652b86b47dfd0acd602dd4cae338b94ffc3acd5b9e3b29df9e51"
+      },
+      "verification": {
+        "matched_start": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "power": true,
+        "span": true,
+        "geometry": true,
+        "no_other_support": true,
+        "prefix_count": true,
+        "exposure": true,
+        "trace": false,
+        "matched_prefix": true
+      },
+      "alignment_error": "Sampled states disagree"
+    }
+  ],
+  "comparisons": [
+    {
+      "kg": 110.0,
+      "agreement": true,
+      "checks": {
+        "same_inputs": true,
+        "same_outcome": true,
+        "numerical": true,
+        "rise": true,
+        "peak": true
+      },
+      "rise_difference_m": 1.8356298061572573e-06,
+      "peak_difference_n": 0.014747283146107293,
+      "both_missions_passed": true,
+      "sign": 0,
+      "reference_dt_s": 0.00025,
+      "dt_s": 0.000125,
+      "reference_tilt_s": null,
+      "tilt_s": null,
+      "reference_lower_zero_s": null,
+      "lower_zero_s": null
+    },
+    {
+      "kg": 120.0,
+      "agreement": true,
+      "checks": {
+        "same_inputs": true,
+        "same_outcome": true,
+        "numerical": true,
+        "rise": true,
+        "peak": true
+      },
+      "rise_difference_m": 1.5382919424933306e-06,
+      "peak_difference_n": 0.012767720508691127,
+      "both_missions_passed": true,
+      "sign": 0,
+      "reference_dt_s": 0.00025,
+      "dt_s": 0.000125,
+      "reference_tilt_s": null,
+      "tilt_s": null,
+      "reference_lower_zero_s": null,
+      "lower_zero_s": null
+    },
+    {
+      "kg": 110.0,
+      "agreement": true,
+      "checks": {
+        "same_inputs": true,
+        "same_outcome": true,
+        "numerical": true,
+        "rise": true,
+        "peak": true
+      },
+      "rise_difference_m": 7.152624045825284e-05,
+      "peak_difference_n": 0.07475726595907872,
+      "both_missions_passed": false,
+      "sign": 1,
+      "reference_dt_s": 0.00025,
+      "dt_s": 0.000125,
+      "reference_tilt_s": 5.28,
+      "tilt_s": 5.28,
+      "reference_lower_zero_s": 2.42,
+      "lower_zero_s": 2.42
+    },
+    {
+      "kg": 120.0,
+      "agreement": true,
+      "checks": {
+        "same_inputs": true,
+        "same_outcome": true,
+        "numerical": true,
+        "rise": true,
+        "peak": true
+      },
+      "rise_difference_m": 3.976338701638937e-06,
+      "peak_difference_n": 0.438773526273053,
+      "both_missions_passed": false,
+      "sign": 1,
+      "reference_dt_s": 0.00025,
+      "dt_s": 0.000125,
+      "reference_tilt_s": 4.0,
+      "tilt_s": 4.0,
+      "reference_lower_zero_s": 2.18,
+      "lower_zero_s": null
+    }
+  ],
+  "numerical_agreement": false,
+  "both_positive_missions_passed": false
+}

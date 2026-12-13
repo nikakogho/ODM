@@ -18,7 +18,8 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['articulated-overlay.md', 'arm-reach.md', 'arm-width.md', 'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
+SOURCES = ['phase-boundary.md', 'span-refine.md', 'articulated-overlay.md', 'arm-reach.md', 'arm-width.md',
+           'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
            'span-disturbance.md', 'span-bounds.md', 'span-proxy.md', 'span-offset.md', 'frame-audit.md',
            'site-boundary.md', 'span-sensitivity.md', 'span-motion.md', 'span-replay.md',
            'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'contact-span.md', 'climb-scope.md',
@@ -108,7 +109,12 @@ def balance_comparison():
         history = row['reactions']['time_and_forces_s_N_N']
         return [[t,round(100*low/(low+high),3)] for t,low,high in history if 1.5<=t<=fault]
     positive, negative = series(trials[1]), series(trials[-1])
+    finer = json.loads((ROOT / 'work/span-refine-v1/summary.json').read_bytes())
+    diagnostic = json.loads((ROOT / 'work/phase-boundary-v1/summary.json').read_bytes())
+    conflict, = [e for r in diagnostic['traces'] for e in r['events'] if e['sensor'][1]!=e['frame'][1]]
     return dict(positive=positive,negative=negative,tilt=fault,
+                refined=dict(accepted=finer['numerical_agreement'],conflict=conflict,
+                             limit=diagnostic['limit_rad'],pairs=finer['comparisons']),
                 zero=next(t for t,p in positive if p==0),verified=study['verified'],
                 incomplete=sum(not r['checks']['reconstruction'] for r in study['rows']))
 
