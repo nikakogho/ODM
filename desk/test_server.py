@@ -85,6 +85,19 @@ class DeskTests(unittest.TestCase):
         for asset in ('climb-scene.js', 'climb.js', 'climb.css'):
             self.assertEqual(self.request('/' + asset)[0], 200)
 
+    def test_mid_climb_balance(self):
+        series = self.data['climbs']['balance']
+        self.assertFalse(series['verified'])
+        self.assertEqual(series['incomplete'],6)
+        self.assertEqual((series['zero'],series['tilt']),(2.18,4.0))
+        for direction in ('positive','negative'):
+            self.assertEqual([t for t,_ in series[direction]],[i/50 for i in range(75,201)])
+        self.assertEqual(series['positive'][0],series['negative'][0])
+        self.assertEqual(series['positive'][-1][1],0)
+        self.assertAlmostEqual(series['negative'][-1][1],38.7,delta=.1)
+        for name in ('span-disturbance','span-proxy','span-bounds'):
+            self.assertEqual(self.request('/docs/'+name+'.md')[0],200)
+
     def test_evidence_inputs(self):
         status, raw = self.request('/api/labels')
         self.assertEqual(status, 200)

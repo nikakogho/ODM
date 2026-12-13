@@ -1,5 +1,7 @@
 # Current simulation status
 
+**Changing balance during the climb** · The [110 and 120 kg simulations](span-disturbance.md) lost pressure at one contact, reached the tilt limit and later lost both wall reactions under a positive pitch change. The negative 120 kg case held. Motion hashes repeated but six terminal sample counts differed, and the coarser tilt runs failed energy checks. At 120 kg, [changing the pressure split alone](span-bounds.md) cannot preserve all of the original motion. [Legacy arm graphics](span-proxy.md) conflict with the nominal replay and remain excluded.
+
 **Balance at the same mass** · [Changing the pitch demand](span-sensitivity.md) at each of the seven known poses exposed two limits. Readjustment missed the contact share margin at 110 kg and could not balance the positive change at 120 kg. These are static results.
 
 **One spacing** · [Shifting and tilting one rigid pair](contact-span.md) recovers all seven starting balances when the required force and moment are supplied. [All seven climbs](span-motion.md) then passed, with additional timestep checks at both ends. The [replay](span-replay.md) shows the force at each point. A practical way to find the settings remains untested.

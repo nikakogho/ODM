@@ -4,12 +4,16 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**One spacing worked in seven simulated climbs.** With the lines already attached above the load, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. Each mass used a separately calibrated position and angle. This is a virtual comparison with 66.743 kg of equipment. Real fit, cost and performance remain open.
+**The prepared climbs worked. Changing balance exposed a limit.** With the lines already attached, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. With [a turning moment during the climb](docs/span-disturbance.md), the 110 and 120 kg models lost pressure at the lower point and tilted in one direction. Numerical and final sample checks remain incomplete.
+
+Each mass used a separately calibrated position and angle. The simulation adds 66.743 kg of equipment. Real fit, cost and performance remain open.
 
 **[Open project overview](http://127.0.0.1:8765/)** · [Supported motion](docs/contact-first-decision-2026-10-23.md) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Fit research](http://127.0.0.1:8765/#fit)
 
 | Question | Latest evidence |
 | --- | --- |
+| Could redistributing pressure keep the same motion? | [At 120 kg](docs/span-bounds.md) even the entire wall force at the upper point fell short in 49 saved frames. |
+| Why is the replay schematic? | [The older arm graphics](docs/span-proxy.md) overlap the simulated lines in every saved frame. A real body in a known pose remains unmeasured. |
 | Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
 | Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |
 | Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. |
@@ -45,7 +49,7 @@ Read the board before choosing work. Keep one accountable owner per task. For a 
 
 On Overview press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
 
-Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
+Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span scripts.test_span_motion scripts.test_span_replay scripts.test_span_sensitivity scripts.test_span_disturbance scripts.test_span_bounds scripts.test_span_proxy` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 
 Dashboard edits save locally. Commit and push reviewed updates to publish progress. Keep private information out of tasks, including their history. Keep scratch runs under `tmp/` and retain the evidence needed to reproduce decisions.
 

@@ -1,0 +1,6 @@
+{
+  "question": "Even granting ideal independent pressure control, could the same constant vertical offset of both force application points accommodate both pitch directions and the nominal path at all seven masses?",
+  "scope": "Mathematical counterfactual only over 3697 archived frames. Preserve each frame's vertical gap, total applied force, body pose and acceleration. Allow ideal redistribution, one common world vertical offset, no adjustment of the offset in flight. Do not infer rigid registration, hardware travel or feasibility.",
+  "method": "Intersect the closed vertical offset intervals imposed by the 10 percent minimum, the per-point force cap and the existing height gate for every frame and all three moment histories in span-bounds-v1. Keep limiting observations. Also test the original pressure split unchanged at zero disturbance. Independently check both endpoints and midpoint by direct force and moment reconstruction and test out-of-range counterexamples.",
+  "decision": "An empty intersection rules out even this ideal common translation. A nonempty interval leaves an algebraic possibility only. Determine whether unchanged passive loads can implement it with the same depth and velocities. Do not choose an operating point. No new geometry sweeps or integrations."
+}

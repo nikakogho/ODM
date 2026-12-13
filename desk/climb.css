@@ -51,6 +51,11 @@
 .comparison-card thead{background:#f0f5f9}
 .comparison-card .tilted{color:#ab461c}
 .motion-links{display:flex;gap:10px 22px;flex-wrap:wrap}
+.balance{display:grid;grid-template-columns:1fr minmax(310px,42%);align-items:center;gap:24px}
+.balance figure{margin:0;background:#f5f9fa;border-radius:12px;padding:14px}
+.balance figcaption{font-size:14px;font-weight:650;text-align:center}
+.balance svg{display:block;width:100%;font-size:11px;fill:#435869}
+@media(max-width:800px){.balance{grid-template-columns:1fr;gap:4px}.balance figure{padding:10px 4px}}
 @media(max-width:900px){
  #motion{grid-template-columns:minmax(0,1fr)}
  .readings{padding:21px}

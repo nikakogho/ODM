@@ -1,0 +1,19 @@
+{
+  "question": "Can the two unchanged Stage 9A upper-body arm graphics be overlaid on the shared-spacing replay without either recorded line entering its same-side capsule?",
+  "prior": "Exploratory witness before this protocol. At 120 kg and time zero the line crosses the arm-centre plane about 79.19 mm from the centre, inside the provisional 100 mm radius. This check audits that observation and its scope. It is not a blinded discovery.",
+  "scope": "Unoccupied graphics consistency only. Apply one legacy pose without scaling to every recorded mass. Different mass allocations and lower-body reference offsets preclude importing the old body model. No inference about people, physical fit, clearance, operation or the cause of a simulated failure.",
+  "sources": [
+    "simulation/scenarios/stage_09a_harness_geometry_3d.json",
+    "simulation/scenarios/stage_08a_multibody_3d.json",
+    "simulation/src/odm_sim/stage09a_harness_geometry_3d.py",
+    "simulation/src/odm_sim/stage09b1_routed_static_harness_3d.py",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py",
+    "project/span-replay.json",
+    "work/span-motion-v1/summary.json",
+    "scripts/span_replay.py",
+    "scripts/motion_replay.py"
+  ],
+  "registration": "Use the common upper-body joint offset, right-handed coordinates and local-to-world Hamilton orientations only. Check the parent, units and shape, joint and body poses, finite line endpoints and replay provenance. Stop if these are incompatible. Use the actual lower-frame eyes and anchors from E04. Exclude legacy lower-body proxies, harness paths and dynamics.",
+  "method": "For both sides at all 3697 nominal frames, take the finite eye-to-anchor segment in upper coordinates. Compute distance from this segment to the finite capsule axis minus its radius. Cross-check nearest points with the original Stage 9B1 signed distance in world space. Also count the independent arm-centre-plane witnesses. Reconcile the committed replay against verified full-precision traces. Treat absolute gaps at or below 1e-7 m as unresolved and require classifications to survive replay rounding. A single strict interior witness rules out conflict-free reuse.",
+  "stop": "One audit of the seven recorded 0.5 ms nominal runs. No changes to geometry, alternative poses, additional trajectories, disturbance cases or parameter search. No conclusions about intervening times."
+}

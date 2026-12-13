@@ -19,6 +19,7 @@ STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
 SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
+           'span-disturbance.md', 'span-bounds.md', 'span-proxy.md',
            'site-boundary.md', 'span-sensitivity.md', 'span-motion.md', 'span-replay.md',
            'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'contact-span.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
@@ -98,6 +99,20 @@ def update(payload):
         Path(out.name).unlink(missing_ok=True)
 
 
+def balance_comparison():
+    """Draw only matched samples through the first tilt at the finer step."""
+    study = json.loads((ROOT / 'work/span-disturbance-v1/verified.json').read_bytes())
+    trials = {r['sign']:r for r in study['rows'] if r['kg']==120 and r['dt_s']==.00025}
+    fault = next(s['sampled_s'] for s in trials[1]['transitions'] if s['state'][1]=='BODY_TILT_LIMIT')
+    def series(row):
+        history = row['reactions']['time_and_forces_s_N_N']
+        return [[t,round(100*low/(low+high),3)] for t,low,high in history if 1.5<=t<=fault]
+    positive, negative = series(trials[1]), series(trials[-1])
+    return dict(positive=positive,negative=negative,tilt=fault,
+                zero=next(t for t,p in positive if p==0),verified=study['verified'],
+                incomplete=sum(not r['checks']['reconstruction'] for r in study['rows']))
+
+
 def climb_comparison():
     """Compare like timesteps. Exclude the numerically rejected coarse 120 kg result."""
     single = json.loads((ROOT / 'work/contact-passive-v1/summary.json').read_bytes())
@@ -115,7 +130,7 @@ def climb_comparison():
                          pair_ok=all(pair['checks'].values()),
                          pair_rise_m=pair['summary'].get('achieved_rise_m'),
                          pair_minimum=pair['summary'].get('row_audit', {}).get('minimum_share')))
-    return dict(cases=rows, retained=double['retain_for_modelling'],
+    return dict(cases=rows, retained=double['retain_for_modelling'], balance=balance_comparison(),
                 masses=[int(r['kg']) for r in double['rows']
                         if r['dt_s']==.0005 and all(r['checks'].values())])
 

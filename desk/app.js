@@ -49,8 +49,8 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="primary" href="#evidence">Compare all three models ${icon('arrow')}</a>
-      ${source('contact-span.md','Adjustment study')}
+      <a class="primary" href="#evidence">See what changed ${icon('arrow')}</a>
+      ${source('span-disturbance.md','Read the test notes')}
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -123,9 +123,34 @@ function fit(){
     ${source('fit-coverage.md','Sizing comparison')}</aside>
   </div>`;
 }
+function balanceFinding(){
+  const r = data.climbs.balance;
+  const x=t=>40+(t-1.5)*108, y=p=>137-p*2.8;
+  const points=list=>list.map(([t,p])=>`${x(t).toFixed(2)},${y(p).toFixed(2)}`).join(' ');
+  return `<section class="card inset wide comparison-card">
+    <div class="eyebrow">Change in balance · 120 kg simulation</div>
+    <div class="balance">
+      <div><h2>The lower point stopped pushing first</h2>
+      <p>We applied a turning force during the climb. In one direction the lower point first registered zero pressure at ${r.zero.toFixed(2)} s. The first tilt warning appeared at ${r.tilt.toFixed(2)} s. Reversing the force let it finish the climb.</p>
+      <p>The 110 kg model also tilted. At 90 kg it held. Each started with its own settings.</p></div>
+      <figure><figcaption>Lower point’s share of wall pressure</figcaption>
+      <svg viewBox="0 0 330 166" role="img" aria-label="From 1.5 to 4 seconds the lower share falls from 15 percent to zero in one direction and rises to 39 percent in the other.">
+        ${[0,10,20,30,40].map(n=>`<path d="M40 ${y(n)} H310" stroke="#d3dfe6"/><text x="32" y="${y(n)+4}" text-anchor="end">${n}%</text>`).join('')}
+        ${[1.5,2,2.5,3,3.5,4].map(n=>`<text x="${x(n)}" y="157" text-anchor="middle">${n} s</text>`).join('')}
+        <polyline fill="none" stroke="#087463" stroke-width="3" points="${points(r.negative)}"/>
+        <polyline fill="none" stroke="#b3491a" stroke-width="3" points="${points(r.positive)}"/>
+        <circle cx="${x(r.zero)}" cy="137" r="4" fill="#b3491a"/>
+        <text x="300" y="53" text-anchor="end" fill="#087463">Reversed · held</text>
+        <text x="300" y="126" text-anchor="end" fill="#a34218">Tilt limit at 4 s</text>
+      </svg></figure>
+    </div>
+    <p class="fine">Early results only. The coarser tilt runs missed energy checks. Animation frames and sensor samples differed in count at the end of ${r.incomplete} of 8 runs.</p>
+    <div class="motion-links">${source('span-disturbance.md','Test notes')}${source('span-bounds.md','Why pressure alone fell short')}${source('span-proxy.md','Why the drawing is schematic')}</div>
+  </section>`;
+}
 function climbFindings(){
   const {cases,retained}=data.climbs;
-  const result=retained?'Two contact points kept the load balanced':'The two-point model missed a check';
+  const result=retained?'All seven prepared climbs held':'The two-point model missed a check';
   return `<section class="card inset wide comparison-card">
     <div class="eyebrow">Wall support · Simulation only</div>
     <h2>${result}</h2>
@@ -147,6 +172,7 @@ function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
+    ${balanceFinding()}
     ${climbFindings()}
     <section class="card inset wide" id="clearance"></section>
     <section class="card inset"><div class="line"><h2>What happens off centre?</h2>${source('contact-lateral.md','Study')}</div>

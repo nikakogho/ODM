@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Changing balance exposed a limit",
-  "brief": "All seven prepared climbs held. With an added turning force in one direction, the 110 and 120 kg simulations lost pressure at the lower point and tilted. We are checking what a change in pressure could fix.",
+  "focus": "The lower contact lost pressure first",
+  "brief": "All seven prepared climbs held. When we changed the balance mid-climb, the 110 and 120 kg models tilted in one direction. At 120 kg, shifting pressure between the two points could not keep the original path.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 41,
+      "title": "Can one change in contact height cover both directions?",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The 120 kg case exceeded the two points but stayed inside the model height limit while moving.",
+      "next": "Check all saved positions with ideal pressure control. Then check whether the passive force law can supply it.",
+      "source": "span-bounds.md",
+      "ask": ""
+    },
+    {
       "id": 40,
       "title": "Could a different pressure split keep the original path?",
       "owner": 2,
-      "state": "Active",
-      "finding": "The two high-mass cases tilted. We can check whether a different pressure split could even preserve the intended path.",
-      "next": "Check the recorded forces against each contact and the model height limit. No new simulated climbs.",
-      "source": "span-sensitivity.md",
+      "state": "Done",
+      "finding": "Keeping the original motion at 120 kg would require the wall force above the upper point in 49 frames, even if the lower point could unload completely.",
+      "next": "Separate a limit of these assumed positions from a limit of the model overall.",
+      "source": "span-bounds.md",
       "ask": ""
     },
     {
       "id": 39,
       "title": "Can we reuse the old body drawing?",
       "owner": 1,
-      "state": "Active",
-      "finding": "The older simulation has stand-in shapes for arms. We need to check their coordinates against the lines in the new replay.",
-      "next": "Check registration and look for a clear overlap. Treat the shapes as placeholders only.",
-      "source": "stage-09a.md",
+      "state": "Done",
+      "finding": "The old arm graphics intersect both simulated lines in every saved frame. These placeholder shapes cannot establish real interference.",
+      "next": "Keep the replay schematic until posed geometry is available.",
+      "source": "span-proxy.md",
       "ask": ""
     },
     {
@@ -49,7 +59,7 @@
       "state": "Done",
       "finding": "All eight motion records repeated exactly. The 110 and 120 kg loads lost lower contact and hit the tilt limit in one direction. Six runs failed the final frame count check.",
       "next": "Keep the result diagnostic. The coarser tilt runs missed energy limits. No tuning or extra runs.",
-      "source": "span-sensitivity.md",
+      "source": "span-disturbance.md",
       "ask": ""
     },
     {
@@ -424,6 +434,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 41,
+      "text": "Opened a mathematical comparison of ideal redistribution and unchanged contact pressure. No extra simulated climbs."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 40,
+      "text": "Pressure redistribution alone cannot preserve the original 120 kg motion in one direction. The broader model height limit still permits that force height."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 39,
+      "text": "Kept the replay schematic after 7,394 checks found overlap with the older arm graphics."
+    },
     {
       "date": "2026-12-13",
       "id": 40,
