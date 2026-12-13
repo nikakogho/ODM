@@ -18,7 +18,8 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['harness-research.md', 'harness-measurements.md', 'harness-chart.md', 'harness-motion-sources.md',
+SOURCES = ['rig-profiles.md', 'rig-poses.md',
+           'harness-research.md', 'harness-measurements.md', 'harness-chart.md', 'harness-motion-sources.md',
            'harness-design-sources.md', 'harness-shoulders.md',
            'body-regions.md', 'body-registration.md', 'body-lateral.md', 'body-start.md', 'body-balance.md', 'body-sections.md', 'body-motion.md', 'body-crossings.md', 'body-sizes.md', 'system-scope.md', 'full-body-evidence.md', 'full-body-catalogue.md', 'harness-height.md',
            'fit-perimeter.md', 'fit-flare.md', 'fit-profile.md', 'fit-sweep.md', 'fit-shell.md', 'fit-forms.md', 'waist-shape.md',

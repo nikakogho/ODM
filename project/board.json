@@ -23,6 +23,26 @@
   ],
   "tasks": [
     {
+      "id": 82,
+      "title": "Look for motion missed by the typical poses",
+      "owner": 2,
+      "state": "Active",
+      "finding": "A group median can hide brief crossings.",
+      "next": "Replay time samples from each recording separately.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 81,
+      "title": "Test what must adjust at donning",
+      "owner": 1,
+      "state": "Active",
+      "finding": "Dimensions vary even at the same weight.",
+      "next": "Compare shared, thigh-only and individual reference shapes.",
+      "source": "",
+      "ask": ""
+    },
+    {
       "id": 80,
       "title": "Compare full-body panel movement",
       "owner": 0,
@@ -36,20 +56,20 @@
       "id": 79,
       "title": "Reconstruct simultaneous reaches and steps",
       "owner": 2,
-      "state": "Active",
-      "finding": "The earlier poses only estimated torso and shoulder movement.",
-      "next": "Derive grouped three-dimensional poses from both recorded climbs.",
-      "source": "",
+      "state": "Done",
+      "finding": "7,910 complete frames from one performer give 16 grouped poses. Eight groups can be compared across recordings.",
+      "next": "Check for extremes lost in the grouped poses.",
+      "source": "rig-poses.md",
       "ask": ""
     },
     {
       "id": 78,
       "title": "Build paired full-body profiles",
       "owner": 1,
-      "state": "Active",
-      "finding": "Chest, back and thigh dimensions vary independently.",
-      "next": "Expand the seven examples with height, mass and shape contrasts.",
-      "source": "",
+      "state": "Done",
+      "finding": "Two groups near 80 kg differ by 40 mm in median hip width and 67 mm around the thigh. The model now has 13 body examples.",
+      "next": "Keep both shapes in every panel comparison.",
+      "source": "rig-profiles.md",
       "ask": ""
     },
     {
@@ -824,6 +844,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 79,
+      "text": "Reconstructed reaches, turns and steps with all four limbs moving relative to the pelvis."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 78,
+      "text": "Added 13 sets of paired measurements, including two distinct builds near 80 kg."
+    },
     {
       "date": "2026-12-13",
       "id": 80,
