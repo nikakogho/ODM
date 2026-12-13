@@ -8,8 +8,9 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
+| Does the virtual layout tolerate a sideways mass shift? | [0 of 1,728 off-centre cases](docs/contact-lateral.md) balanced at fixed geometry. Every relaxed solution changed the line lengths. |
 | Can we trust the space around the wall points? | [72 virtual scenes](docs/contact-clearance.md) reveal a 9.8 mm approach to a hypothetical side path. [5,427 of 5,428 survey records](docs/body-envelope.md) exceed the ballast box in width or depth. Physical clearance remains open. |
-| Is the 40 kg example a real package? | [Mass audit](docs/mass-evidence.md) links only a 2.8 kg motor estimate to the previous model. No owned item has a measured mass on file. |
+| Is the 40 kg example a real package? | [107 archived entries](docs/mass-bridge.md) total 66.743 kg. [The motor estimate](docs/mass-evidence.md) accounts for 2.8 kg. No owned item has a measured mass on file. |
 | Can the old fixture simply get lighter? | [432 static checks](docs/contact-mass.md) exposed a problem with the original layout. [A separate virtual layout for each equipment mass](docs/contact-centre.md) recovered all 54 cases per mass. Physical clearance remains unknown. |
 | Can the same rig fit different people? | [Two manufacturers’ charts checked against 5,428 profiles](docs/fit-coverage.md). Each single size excluded some heights. Adjustment at donning remains unverified. |
 | Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). [Two finer timestep comparisons](docs/contact-convergence.md) agree for one 120 kg power-loss case. The coarse comparison still fails. |

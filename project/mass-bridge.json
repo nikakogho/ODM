@@ -1,0 +1,108 @@
+{
+  "scope": "Historical equipment only. Positive gap = archived mass above trial.",
+  "sources": {
+    "before": "work/n10-air-package-screen-v2/candidate.json",
+    "inventory": "work/n10-disconnect-package-v2/candidate.json",
+    "relocated": "work/n10-battery-layout-v1/candidate.json",
+    "summary": "work/n10-whole-package-decision-v1/summary.json",
+    "comparison": "work/contact-mass-v1/summary.json"
+  },
+  "rows": 107,
+  "groupCount": 31,
+  "priorKg": 58.759776198,
+  "addedKg": 7.983225712,
+  "retainedInsidePriorKg": 1.5,
+  "totalKg": 66.74300191,
+  "catalogueKg": 43.777225712,
+  "gapTo40Kg": 26.74300191,
+  "basis": [
+    {
+      "name": "Catalogue references",
+      "tags": [
+        "published_family",
+        "published_class",
+        "historical_catalogue",
+        "published_comparator"
+      ],
+      "rows": 19,
+      "kg": 43.777225712
+    },
+    {
+      "name": "Geometry estimates",
+      "tags": [
+        "geometry",
+        "ideal-untrimmed-tube-wall-geometry"
+      ],
+      "rows": 32,
+      "kg": 6.776124339
+    },
+    {
+      "name": "Mixed provisional estimates",
+      "tags": [
+        "provisional-catalogue-and-geometry",
+        "provisional-explicit-geometry-or-catalogue"
+      ],
+      "rows": 42,
+      "kg": 7.518351487
+    },
+    {
+      "name": "Allowances",
+      "tags": [
+        "allocated"
+      ],
+      "rows": 8,
+      "kg": 8.6
+    },
+    {
+      "name": "Initial gas",
+      "tags": [
+        "ideal_gas_initial_state"
+      ],
+      "rows": 6,
+      "kg": 0.071300373
+    }
+  ],
+  "scenarios": [
+    {
+      "equipmentKg": 5,
+      "gapKg": 61.74300191,
+      "belowCatalogue": true
+    },
+    {
+      "equipmentKg": 10,
+      "gapKg": 56.74300191,
+      "belowCatalogue": true
+    },
+    {
+      "equipmentKg": 20,
+      "gapKg": 46.74300191,
+      "belowCatalogue": true
+    },
+    {
+      "equipmentKg": 30,
+      "gapKg": 36.74300191,
+      "belowCatalogue": true
+    },
+    {
+      "equipmentKg": 40,
+      "gapKg": 26.74300191,
+      "belowCatalogue": true
+    },
+    {
+      "equipmentKg": 50,
+      "gapKg": 16.74300191,
+      "belowCatalogue": false
+    },
+    {
+      "equipmentKg": 60,
+      "gapKg": 6.74300191,
+      "belowCatalogue": false
+    },
+    {
+      "equipmentKg": 66.74300191,
+      "gapKg": 0.0,
+      "belowCatalogue": false
+    }
+  ],
+  "limits": "Catalogue entries include proxies. Physical overlap, omitted costs and missing mass remain unresolved. No hardware lower bound."
+}

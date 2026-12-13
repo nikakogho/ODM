@@ -1,6 +1,6 @@
 # Current simulation status
 
-**Latest static comparison** · [The fixed layout fails some lighter cases](contact-mass.md). [Equipment-specific layouts](contact-centre.md) recover all 54 static checks per mass in the idealised model. Packaging, passive stability, dynamics and fit remain open.
+**Latest static comparison** · [None of 1,728 off-centre examples](contact-lateral.md) balanced at fixed geometry. The [equipment-specific layouts](contact-centre.md) recover all 54 centred checks per mass where [the original failed some lighter cases](contact-mass.md). [Virtual side paths](contact-clearance.md) expose a close approach missed by point checks. [Body clearance](body-envelope.md), packaging, passive stability and dynamics remain open.
 
 **Latest numerical result** · [The 120 kg fault case agrees at finer timesteps](contact-convergence.md). This resolves the timestep question for that simulation alone. The coarse failure remains recorded.
 
