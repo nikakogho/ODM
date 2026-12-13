@@ -1,0 +1,30 @@
+{
+  "question": "Do the two positive turning-moment cases and their nominal controls agree at 0.25 and 0.125 ms on outcome, rise and peak tension while meeting the existing numerical limits?",
+  "scope": "New prospective numerical comparison only. Unoccupied model with the shared pair, 66.743 kg of estimated equipment and prepared starts. Prior verification failures stand. No recovery or reclassification of missing historical frames.",
+  "cases_kg_sign_dt_s": [
+    [110, 0, 0.000125],
+    [120, 0, 0.000125],
+    [110, 1, 0.000125],
+    [120, 1, 0.000125]
+  ],
+  "reference_dt_s": 0.00025,
+  "references": [
+    "work/span-disturbance-v1/control-result.json",
+    "work/span-motion-v1/summary.json",
+    "work/span-disturbance-v1/verified.json"
+  ],
+  "method": "Use the original shared-contact model and frozen settings. Run two nominal controls and two positive cases with scripts.span_disturbance.Disturbed, changing only integration step from the corresponding 0.25 ms case. Keep the original 1.5 s onset and 1 s half-cosine ramp to person mass times fixture gravity times 0.025 m, held thereafter. No resampling of dynamics. Compare each positive case to its same-resolution zero control through onset, including the initial state, tip geometry and all 76 recorded pre-change frames. Require matching inputs, initialization, first frame and tip geometry against each original reference. Compare first recorded lower unload and tilt fault as diagnostics.",
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2,
+    "maximum_clock_error_s_exclusive": 1e-8,
+    "maximum_impulse_error_Nms_exclusive": 1e-7,
+    "maximum_wall_error_N_exclusive": 1e-8
+  },
+  "trace_check": "Retain all four raw traces locally before reduction. Check complete frame and sample digests, classify with scripts.frame_audit.classify, and compare reconstructed wall reactions at all paired timestamps. Accept a directly paired end, an exact repeated last frame, or an unsampled fault pose less than 20 ms beyond the final reading. Report the category and gap. Never supply a missing force. Reject unexplained mismatches. Historical comparison uses saved metrics and paired observations only.",
+  "decision": "Require all four adjacent pairs to agree in terminal state and fault, numerical gates at both steps, rise within 2 mm and peak tension within 2 N. Require matching controls, complete exposure audits, original unchanged nominal gates and passed trace checks on the new logs. Keep numerical agreement separate from mission success. Record all motion and contact failures including the 10 percent share and utilization checks. Agreement on a fault is still a failed climb. No claim of broad convergence, physical stability, fit or human use.",
+  "stop": "One grid of four new integrations in isolated workers only. Bound cases to 600 s each and the grid to 1800 s. Preserve failures and stop with incomplete evidence on timeout or discrepancy. No retries, other amplitudes, additional cases or tuning. Do not replay the earlier experiment."
+}

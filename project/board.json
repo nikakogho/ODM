@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "The arm drawing changed the result",
-  "brief": "The lines crossed the old arm graphics but missed both narrower versions. Real fit is still open. The separate tilt problem at 110 and 120 kg remains unresolved.",
+  "focus": "Does moving an arm change the answer?",
+  "brief": "We are checking how posture affects the picture and whether the 110 and 120 kg tilt failures repeat at a finer time step. No measurements or purchases needed.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,36 @@
     }
   ],
   "tasks": [
+    {
+      "id": 46,
+      "title": "Can arm length alone rule out line contact?",
+      "owner": 0,
+      "state": "Active",
+      "finding": "The survey provides shoulder breadth, height and upper arm length for the same records.",
+      "next": "Check an ideal reach bound using the recorded climbs. Keep the registration assumptions visible.",
+      "source": "body-envelope.md",
+      "ask": ""
+    },
+    {
+      "id": 45,
+      "title": "Does arm posture change the drawing?",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The existing arm shapes are fixed. A jointed example can separate width from posture.",
+      "next": "Check two poses of one reference mannequin at identical replay positions.",
+      "source": "arm-width.md",
+      "ask": ""
+    },
+    {
+      "id": 44,
+      "title": "Check the two tilt failures at a finer timestep",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The original coarse runs missed energy limits. We can now separate terminal frames from sensor readings.",
+      "next": "Check fresh controls and a smaller time step. Preserve all earlier failed checks.",
+      "source": "span-disturbance.md",
+      "ask": ""
+    },
     {
       "id": 43,
       "title": "Does the arm overlap depend on the drawing?",
@@ -454,6 +484,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 45,
+      "text": "Testing whether posture and assumed shoulder position affect the drawing."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 44,
+      "text": "Opened a separate numerical check with intact frame records and unchanged pitch demand."
+    },
     {
       "date": "2026-12-13",
       "id": 43,
