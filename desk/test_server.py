@@ -95,7 +95,7 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(series['positive'][0],series['negative'][0])
         self.assertEqual(series['positive'][-1][1],0)
         self.assertAlmostEqual(series['negative'][-1][1],38.7,delta=.1)
-        for name in ('span-disturbance','span-proxy','span-bounds'):
+        for name in ('span-disturbance','span-proxy','span-bounds','span-offset','frame-audit'):
             self.assertEqual(self.request('/docs/'+name+'.md')[0],200)
 
     def test_evidence_inputs(self):

@@ -25,4 +25,6 @@ Use the [shared pair](span-motion.md) and the same calibrated starts, with 66.74
 
 Stop this experiment with the mismatches recorded. Keep the prepared replay as a reference and leave robustness open. No claim of physical fit, human use or coverage between the tested cases.
 
+A [separate check of 16 intact logs](frame-audit.md) shows examples of both terminal frame patterns. It cannot recover missing records from this experiment.
+
 Run `python -B -m unittest scripts.test_span_disturbance scripts.test_span_bounds` to check the saved evidence offline. [Experiment code](../scripts/span_disturbance.py) · [Control result](../work/span-disturbance-v1/control-result.json).
