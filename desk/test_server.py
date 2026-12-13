@@ -127,6 +127,10 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['lateral']['relative']['feasible'], 1728)
         self.assertEqual(c['displaced']['by_radius'][0]['proxy_gap_shortfall'], 96)
         self.assertEqual(self.data['body-envelope']['sample_n'], self.data['fit']['sample_n'])
+        drawing = self.data['arm-width']
+        self.assertEqual(drawing['frames'],3697)
+        self.assertEqual([r['inside'] for r in drawing['rows']],[7394,0,0])
+        self.assertEqual(self.request('/docs/arm-width.md')[0],200)
         self.assertIsNone(self.data['mass-evidence']['measuredTotalKg'])
         self.assertEqual(self.data['mass-bridge']['rows'], 107)
 

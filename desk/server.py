@@ -16,9 +16,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
+TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
+SOURCES = ['arm-width.md', 'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
            'span-disturbance.md', 'span-bounds.md', 'span-proxy.md', 'span-offset.md', 'frame-audit.md',
            'site-boundary.md', 'span-sensitivity.md', 'span-motion.md', 'span-replay.md',
            'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'contact-span.md', 'climb-scope.md',

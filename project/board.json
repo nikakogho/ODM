@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "The lower contact lost pressure first",
-  "brief": "All seven prepared climbs held. Changing the balance made the 110 and 120 kg models tilt in one direction. We need the actual contact and body shapes before judging fit.",
+  "focus": "The arm drawing changed the result",
+  "brief": "The lines crossed the old arm graphics but missed both narrower versions. Real fit is still open. The separate tilt problem at 110 and 120 kg remains unresolved.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,10 +26,10 @@
       "id": 43,
       "title": "Does the arm overlap depend on the drawing?",
       "owner": 1,
-      "state": "Active",
-      "finding": "The old drawing is a metre wide across the arms. We can test how much that matters using the existing survey.",
-      "next": "Compare the same lines with two narrower drawings across the seven saved climbs.",
-      "source": "span-proxy.md",
+      "state": "Done",
+      "finding": "The lines intersected the old arm drawings in all 3,697 frames. Neither narrower drawing showed a 3D intersection. Neither represents a measured standing pose.",
+      "next": "Keep the display schematic. Use a common 3D pose to judge physical fit when available.",
+      "source": "arm-width.md",
       "ask": ""
     },
     {
@@ -207,9 +207,9 @@
       "title": "Resolve missing contact geometry",
       "owner": 1,
       "state": "Blocked",
-      "finding": "The older arm graphics overlap both lines in every nominal frame. The ballast box lacks the side fittings, back contact and posed body surfaces needed for a fit decision.",
+      "finding": "Changing the width of the arm drawings reversed the apparent collision. Width alone cannot resolve actual fit. The back contact, side fittings and posed body surfaces are still missing.",
       "next": "Use an existing dimensioned drawing or CAD model showing those surfaces in one pose if available. Keep hardware and human use on hold.",
-      "source": "contact-face.md",
+      "source": "arm-width.md",
       "ask": ""
     },
     {
@@ -454,6 +454,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 43,
+      "text": "Compared three drawing widths across 3,697 frames. Apparent overlap in width does not always mean a 3D intersection."
+    },
     {
       "date": "2026-12-13",
       "id": 43,

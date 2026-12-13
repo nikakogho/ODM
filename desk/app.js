@@ -49,8 +49,8 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">What we learned</div>
       <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
-      <a class="primary" href="#evidence">See what changed ${icon('arrow')}</a>
-      ${source('span-disturbance.md','Read the test notes')}
+      <a class="primary" href="#fit">Compare the drawings ${icon('arrow')}</a>
+      <a class="link" href="#evidence">Why the load tilted ${icon('arrow')}</a>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -104,9 +104,20 @@ function fitIntro(){
 }
 function fit(){
   const {avao,tarzan}=data.coverage.charts;
+  const drawing=data['arm-width'];
+  const status=n=>n===0?'None':n===drawing.frames*2?'Every frame':n.toLocaleString('en-GB')+' checks';
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns">
+    <section class="card inset wide comparison-card">
+      <div class="eyebrow">Fit study · Simulated lines</div>
+      <h2>Do the lines cross the arms?</h2>
+      <p>Only in the original drawing. We kept the lines and movement identical across ${drawing.frames.toLocaleString('en-GB')} frames and changed the width of the arm graphics. A front view can make objects look like they touch even when one passes behind the other.</p>
+      <table><thead><tr><th>Drawing width</th><th>Overlap in width</th><th>Overlap in 3D</th></tr></thead>
+      <tbody>${drawing.rows.map(r=>`<tr><th>${r.width_mm/10} cm${r.name==='Original'?' · Original':''}</th><td>${status(r.projected_overlap)}</td><td>${status(r.inside)}</td></tr>`).join('')}</tbody></table>
+      <p>We borrowed the widest seated upper arm and forearm measurements from the survey. Neither tells us where a standing person’s arms would be.</p>
+      <div class="motion-links">${source('arm-width.md','How we checked')}${source('span-proxy.md','Original drawing')}</div>
+    </section>
     ${fitIntro()}
     <section class="card inset wide" id="adjustment"></section><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
     <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
