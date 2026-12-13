@@ -1,0 +1,24 @@
+{
+  "question": "Does the E04 nominal preattached 0.5 m ascent still meet its existing checks with wall contact height held at the initial equilibrium offset?",
+  "scope": "One simulated control ablation. Constant vertical offset above the moving system COM is neither a fixed world point nor a body-mounted or physically passive contact. No hardware, human-use, fault-envelope or fit claim.",
+  "reference": "docs/contact-first-contract-2026-10-23.md",
+  "active_archives": {
+    "endpoints": "work/contact-first-original-v1",
+    "middle": "work/contact-first-mass-range-v1",
+    "refinement": "work/contact-first-refinement-v1"
+  },
+  "fixed_cases_kg_dt_s": [[60, 0.0005], [90, 0.0005], [120, 0.0005], [60, 0.00025], [120, 0.00025]],
+  "fresh_active_control_kg_dt_s": [90, 0.0005],
+  "invariants": "Same E02 preparation, original eye layout, N10 load subtotal, controller, integrator, ideal wall normal law, zero ground and brace, no injected fault. Check active source hashes, compare initialized inputs and first state against each matching archive and replay the unaltered 90 kg control.",
+  "intervention": "After initialization read the actual initial wall centre Y minus system COM Y. Hold this offset for all loaded evaluations including RK stages, retaining the original wall plane, X and normal. Recompute moments about COM and lower centre and pad utilization before the body derivative and energy accounting. No restart or retuning. Audit applied height from the actual wrench.",
+  "limits": {
+    "maximum_body_residual_j": 0.001,
+    "maximum_rotor_residual_j": 1e-8,
+    "maximum_interface_mismatch_j": 0.02,
+    "absolute_achieved_rise_difference_m": 0.002,
+    "absolute_peak_tension_difference_n": 2,
+    "fixed_height_error_m": 1e-10
+  },
+  "decision": "Apply all original contact_assisted_screen.assess checks individually, including no fault, hold, 10 mm rise error, 75 mm overshoot, speed, support and numerical gates. At 60 and 120 compare adjacent steps within each law for identical input, matching terminal and fault, rise and peak tension limits and numerical validity. Distinguish a repeated mission failure from numerical disagreement. The middle is a single-step diagnostic. Preserve all failures. Report feet-only screening separately.",
+  "stop": "One grid in isolated workers. At most 600 s per trajectory and 1800 s for the investigation. No other heights, model edits, parameter search or fault cases."
+}

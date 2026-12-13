@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Adjustment controls",
-  "brief": "Three shortcuts match 27.7% of survey targets. The next check is whether people use them and can repeat their settings.",
+  "focus": "How the climb works",
+  "brief": "Two lines pull the load up. The model also needs support at the wall. We are checking whether that support can stay at one height on the load.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,36 @@
     }
   ],
   "tasks": [
+    {
+      "id": 30,
+      "title": "Separate climbing mass from legacy equipment",
+      "owner": 3,
+      "state": "Active",
+      "finding": "66.743 kg is a comparison load. The short climb starts already attached.",
+      "next": "Check which costs and mass entries actually apply to the narrower mission and preserve unknowns.",
+      "source": "mass-bridge.md",
+      "ask": ""
+    },
+    {
+      "id": 29,
+      "title": "Test the moving wall contact assumption",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Every previous successful climb used an ideal controller that moved the wall reaction.",
+      "next": "Keep the contact height fixed relative to the mass centre and check what changes during ascent, braking and hold.",
+      "source": "contact-first-decision-2026-10-23.md",
+      "ask": ""
+    },
+    {
+      "id": 28,
+      "title": "Replay a supported climb in 3D",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Seven archived runs include position and force histories.",
+      "next": "Verify the original recordings and show the two lines, moving load, contact point and overshoot on one timeline.",
+      "source": "contact-first-decision-2026-10-23.md",
+      "ask": ""
+    },
     {
       "id": 27,
       "title": "Compare optional adjustment shortcuts",
@@ -176,9 +206,9 @@
       "id": 12,
       "title": "Check adjustment repeatability",
       "owner": 1,
-      "state": "Blocked",
-      "finding": "The pilot records repeat accuracy, changes and actual shortcut use in the open tab. Only software has exercised it. No human results are recorded.",
-      "next": "Run the default Shortcuts comparison once and return the session summary. Check whether shortcuts are used, and compare errors and presses on the shared targets before further changes.",
+      "state": "Parked",
+      "finding": "A digital label exercise cannot show how a real adjustment is reached or retained. It is optional and does not block mechanism work.",
+      "next": "Revisit when an actual adjustment concept needs a usability comparison.",
       "source": "adjustment-trial.md",
       "ask": ""
     },
@@ -294,6 +324,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 29,
+      "text": "Reopened the supported climb to isolate the role of the moving wall reaction."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 12,
+      "text": "Parked the label exercise. It is optional and does not block climbing research."
+    },
     {
       "date": "2026-12-13",
       "id": 12,

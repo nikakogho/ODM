@@ -4,7 +4,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**[Try the local adjustment study](http://127.0.0.1:8765/trial.html)** · [Fit dashboard](http://127.0.0.1:8765/#fit) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Paper controls](desk/adjustment-sheet.svg)
+**[Open project overview](http://127.0.0.1:8765/)** · [Supported motion](docs/contact-first-decision-2026-10-23.md) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Fit research](http://127.0.0.1:8765/#fit)
 
 | Question | Latest evidence |
 | --- | --- |
