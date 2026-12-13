@@ -136,10 +136,11 @@ function climbFindings(){
     <tr><th>Two points</th>${cases.map(r=>`<td>${r.pair_ok?'Held at '+(r.pair_rise_m*100).toFixed(1)+' cm':'Check failed'}</td>`).join('')}</tr>
     </tbody></table>
     <p>The two points start with a different pressure split for each simulated wearer. All runs include 66.743 kg of equipment. The table uses matched timesteps, 0.25 ms at 60 and 120 kg and 0.5 ms at 90 kg. Tilt times are the first recorded fault samples.</p>
-    <div class="motion-links">${source('contact-rows.md','Two points')}${source('contact-passive.md','Fixed height')}${source('contact-refine.md','120 kg check')}${source('contact-inverse.md','Force split')}</div>
-    <h3>Can one spacing work for everyone?</h3>
-    <p>Moving both points together restored the total push, but the load was still out of balance in six of seven starting poses. Changing the angle as well recovered all seven with the same spacing. This calculation uses the known balance for each pose. The climbs above used individual settings.</p>
-    <div class="motion-links">${source('contact-start.md','Shared settings')}${source('contact-span.md','One spacing')}</div>
+    <div class="motion-links">${source('span-motion.md','Seven climbs')}${source('contact-passive.md','Fixed height')}${source('contact-refine.md','120 kg check')}${source('span-replay.md','Force split')}</div>
+    <h3>Can we use the same spacing?</h3>
+    <p>Yes, in ${data.climbs.masses.length} simulated climbs with different starting positions and angles. We used the target balance for each pose to set up the model. We still need a way to find those settings when putting it on.</p>
+    <p>When we changed the turning force at the same mass, readjustment recovered 12 of 14 starting balances. One contact carried too little at 110 kg. The required position was out of reach at 120 kg.</p>
+    <div class="motion-links">${source('contact-start.md','Shared settings')}${source('contact-span.md','One spacing')}${source('span-sensitivity.md','Changes in balance')}</div>
   </section>`;
 }
 function evidence(){

@@ -44,9 +44,9 @@ const climbPlayer=(()=>{
     let stopped=false,dispose;
     const load=()=>{
       root.innerHTML='<p class="inset">Loading recorded climbs…</p>';
-      bundle??=Promise.all([read('motion'),read('tilt')]);
-      bundle.then(([data,tilt])=>{
-        if(!stopped)dispose=player(root,data,tilt);
+      bundle??=Promise.all([read('span'),read('motion'),read('tilt')]);
+      bundle.then(([data,reference,tilt])=>{
+        if(!stopped)dispose=player(root,data,reference,tilt);
       }).catch(()=>{
         bundle=null;
         if(stopped)return;
@@ -57,7 +57,7 @@ const climbPlayer=(()=>{
     load();
     return ()=>{stopped=true;dispose?.()};
   }
-  function player(root,data,tilt){
+  function player(root,data,reference,tilt){
     const get=selector=>root.querySelector(selector);
     const view={angle:.87,detail:false,labels:true,wallZ:data.wall_z_m};
     root.innerHTML=`
@@ -71,7 +71,7 @@ const climbPlayer=(()=>{
           <button id="captions" aria-pressed="true">Labels</button>
         </div>
         <div class="panes">
-          <div><div class="pane-title"></div><canvas tabindex="0" aria-label="Moving wall support. Drag or use arrow keys to rotate the view."></canvas></div>
+          <div><div class="pane-title"></div><canvas tabindex="0" aria-label="Virtual wall support. Drag or use arrow keys to rotate the view."></canvas></div>
           <div hidden><div class="pane-title"></div><canvas tabindex="0" aria-label="Fixed support height relative to the mass centre."></canvas></div>
         </div>
         <div class="transport">
@@ -96,15 +96,17 @@ const climbPlayer=(()=>{
       <details class="instruments"><summary>Forces, assumptions and source data</summary>
         <div class="measurements"></div>
         <p>Two connected masses stand in for the load. The shell shapes and arrows are illustrations. Positions, rotations and forces come from the simulation. There are no feet in this model. Physical fit and human use remain unverified.</p>
-        <a href="/docs/motion-replay.md" target="_blank" rel="noopener" class="link">Climb recordings ↗</a>
+        <a href="/docs/span-replay.md" target="_blank" rel="noopener" class="link">Contact forces ↗</a>
+        <a href="/docs/motion-replay.md" target="_blank" rel="noopener" class="link">Original runs ↗</a>
         <a href="/docs/tilt-replay.md" target="_blank" rel="noopener" class="link">Tilt comparison ↗</a>
+        <button class="link" id="original"></button>
       </details>`;
     const [moving,fixed]=root.querySelectorAll('canvas');
     const titles=root.querySelectorAll('.pane-title');
     const range=get('input'),select=get('select'),play=get('#roll'),labels=get('#captions');
     const change=get('#switch-mode'),metric=get('.live strong'),status=get('.live span');
     const controls=root.querySelectorAll('[data-camera]');
-    let compare=false,active,run,frame,chart,cursor,dot,kg=90,request,baseTime,drag;
+    let compare=false,original=false,active,run,frame,chart,cursor,dot,kg=90,request,baseTime,drag;
     function draw(){
       const paired=compare?active.frames[nearest(active.frames,frame.t)]:frame;
       climbScene.draw(moving,paired,view);
@@ -126,6 +128,7 @@ const climbPlayer=(()=>{
       cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
       dot.setAttribute('cx',x);dot.setAttribute('cy',chart.y(compare?frame.tilt_rad:frame.rise));
       get('.measurements').textContent=`${compare?'Fixed case · ':''}Rise ${cm(frame.rise)} · Left line ${Math.round(frame.left_n)} N · Right line ${Math.round(frame.right_n)} N · Wall push ${Math.round(frame.wall_n)} N · Contact ${cm(frame.cop[1]-frame.com[1])} above the mass centre`;
+      if(frame.high_contact)get('.measurements').textContent+=` · Upper ${frame.high_n.toFixed(1)} N · Lower ${frame.low_n.toFixed(1)} N`;
       draw();
     }
     function pause(){
@@ -178,22 +181,24 @@ const climbPlayer=(()=>{
       compare=mode;
       select.value=compare?tilt.person_kg:kg;
       select.disabled=compare;
-      active=data.runs.find(r=>r.person_kg===+select.value);
+      active=(compare||original?reference:data).runs.find(r=>r.person_kg===+select.value);
       run=compare?tilt.fixed:active;
       range.max=run.frames.length-1;
       fixed.parentElement.hidden=!compare;
       root.classList.toggle('paired',compare);
-      get('h2').textContent=compare?'Why the load tips':'A half-metre climb';
+      get('#original').textContent=original||compare?'Show the two-point climb':'Replay the original moving support';
+      get('h2').textContent=compare?'Why the load tips':original?'Original reference':'A half-metre climb';
       get('.explain').textContent=compare?
-        'On the left, the wall force shifts up and down to balance the load. On the right, it stays at one height above the moving centre of mass.':
-        'Two lines already attached above the load pull it up. In this reference run the model chooses where the wall pushes back to keep the load upright.';
+        'Two earlier simulations at 90 kg. On the left the model moves the wall force to balance the load. On the right its height above the mass centre stays fixed.':
+        original?'Two lines lift the load. In this earlier run the model chooses where the wall pushes back to keep the load upright.':
+        'Two lines lift the load. The two green points share the push from the wall. Watch the percentages change as the load rises.';
       chart=graph(run,compare,compare?tilt.limit_rad:run.target_m);
       get('.plot').innerHTML=chart.html;
       cursor=get('#motion-cursor');dot=get('#motion-point');
       get('.outcome').textContent=compare?
         `At ${run.duration_s.toFixed(2)} s both loads have risen about 25 cm. Only the fixed case has triggered the tilt limit. The replay ends at that first recorded fault.`:
         `The load rises ${cm(run.overshoot_m)} past the target, then settles at ${cm(run.final_rise_m)}.`;
-      change.textContent=compare?'← Back to the full climb':'Compare fixed support at 90 kg →';
+      change.textContent=compare?'← Back to the full climb':'Why one fixed point failed →';
       const jumps=compare?[['Start',0],['3 seconds',3],['Tilt fault',run.duration_s]]:
         [['Start',0],['Highest point',peak(run.frames).t],['Finish',run.duration_s]];
       get('.jump').replaceChildren(...jumps.map(([name,t])=>{
@@ -210,6 +215,11 @@ const climbPlayer=(()=>{
       setup(mode);root.scrollIntoView({block:'start'});play.focus({preventScroll:true});
     }
     change.onclick=()=>toggle(!compare);
+    get('#original').onclick=()=>{
+      original=!original&&!compare;
+      get('.instruments').open=false;
+      toggle(false);
+    };
     setup(false);
     const resize=new ResizeObserver(()=>{
       labels.hidden=moving.clientWidth<250;

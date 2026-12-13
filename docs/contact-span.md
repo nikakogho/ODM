@@ -2,7 +2,7 @@
 
 **Yes, in the model, if the pair can shift and tilt together.** We took the same two virtual contact points from the 90 kg simulation and kept the distance between them constant. At each of the seven recorded starting poses, adjusting the position and angle of the pair recovered the original forces and moments. The 90 kg case required no change.
 
-This is a fit to **known equilibrium states**. It does not predict the right setting from weight, show how to find balance while putting on equipment or demonstrate motion with the shared geometry. The [five climbs](contact-rows.md) used separate, individually calibrated pairs. The dashboard animation shows the earlier [moving-support reference](motion-replay.md).
+This is a fit to **known equilibrium states**. It does not predict the right setting from weight or show how to find balance while putting on equipment. The [earlier five climbs](contact-rows.md) used separate, individually calibrated pairs. The [follow-up study](span-motion.md) tested the shared geometry in motion and supplies the [dashboard replay](span-replay.md).
 
 ## Why the angle matters
 

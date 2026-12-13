@@ -4,6 +4,24 @@ const scene=require('./climb-scene.js');
 const {nearest,peak,graph}=require('./climb.js');
 const data=require('../project/motion-replay.json');
 const tilt=require('../project/tilt-replay.json');
+const shared=require('../project/span-replay.json');
+
+test('the primary replay shows two distinct contacts with complementary shares',()=>{
+  assert.deepEqual(shared.runs.map(r=>r.person_kg),[60,70,80,90,100,110,120]);
+  for(const r of shared.runs){
+    assert.equal(r.frames.at(-1).phase,'BRAKE_HOLD');
+    for(const f of r.frames){
+      const upper=Math.round(100*f.high_n/f.wall_n);
+      assert.equal(100-upper,Math.round(100*f.low_n/f.wall_n));
+      assert.ok(Math.abs(f.wall_n-f.high_n-f.low_n)<.000002);
+      for(const detail of [true,false]){
+        const {project}=scene.camera(320,310,.87,detail,f,shared.wall_z_m);
+        const [x,y]=project(f.high_contact),[u,v]=project(f.low_contact);
+        assert.ok(0<x && x<320 && 0<u && u<320 && 0<y && y<v && v<310);
+      }
+    }
+  }
+});
 
 test('playback selects real samples, including the final partial interval',()=>{
   for(const run of [...data.runs,tilt.fixed]){

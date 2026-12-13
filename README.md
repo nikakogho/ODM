@@ -4,7 +4,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 ## Progress
 
-**Two contact points kept the simulated load upright.** With the lines already attached above the load, [five simulations](docs/contact-rows.md) covering 60, 90 and 120 kg reached the half-metre target and settled within 5 mm. Both points kept pushing against the wall without a controller moving the contact point. Each mass had its own starting setup. Fit, cost and real-world performance remain open.
+**One spacing worked in seven simulated climbs.** With the lines already attached above the load, [all seven masses from 60 to 120 kg](docs/span-motion.md) climbed half a metre and settled within 5 mm of the target. Each mass used a separately calibrated position and angle. This is a virtual comparison with 66.743 kg of equipment. Real fit, cost and performance remain open.
 
 **[Open project overview](http://127.0.0.1:8765/)** · [Supported motion](docs/contact-first-decision-2026-10-23.md) · [72 paired scenes in 3D](http://127.0.0.1:8765/#evidence) · [Fit research](http://127.0.0.1:8765/#fit)
 
@@ -12,7 +12,7 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 | --- | --- |
 | Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
 | Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |
-| Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. Motion with that arrangement remains untested. |
+| Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. |
 | What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. [Two finer runs](docs/contact-refine.md) confirmed the 120 kg tilt failure after the coarse run failed a numerical check. |
 | How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |
 | What clears the virtual box? | [21,600 virtual segments](docs/box-clearance.md) cleared the nominal ballast enclosure. Real attachment surfaces, component thickness and body geometry are missing. |
@@ -43,7 +43,7 @@ Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](O
 
 Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
 
-On Overview press **Play** to follow the original moving-support simulation. Drag the view to rotate, or use the left and right arrow keys on the illustration. **Compare fixed support at 90 kg** freezes the [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison including the new two-point runs.
+On Overview press **Play** to watch [the two contacts share the wall force](docs/span-replay.md). Drag the view to rotate, or use the left and right arrow keys on the illustration. **Why one fixed point failed** freezes an earlier [90 kg comparison](docs/tilt-replay.md) at the first recorded fault. Open [Evidence](http://127.0.0.1:8765/#evidence) for the three-model comparison.
 
 Run `python -B -m unittest desk.test_server scripts.test_fit_study scripts.test_motion_replay scripts.test_tilt_replay scripts.test_contact_passive scripts.test_contact_refine scripts.test_contact_inverse scripts.test_contact_rows scripts.test_contact_start scripts.test_contact_span` and `node --test desk/test_climb.js desk/test_trial.js` for offline desk and comparison checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
 

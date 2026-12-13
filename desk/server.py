@@ -19,7 +19,7 @@ STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
 SOURCES = ['motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
-           'site-boundary.md', 'span-sensitivity.md',
+           'site-boundary.md', 'span-sensitivity.md', 'span-motion.md', 'span-replay.md',
            'contact-inverse.md', 'contact-rows.md', 'contact-start.md', 'contact-span.md', 'climb-scope.md',
            'adjustment-trial.md', 'adjustment-shortcuts.md', 'box-clearance.md',
            'contact-face.md', 'relative-clearance.md', 'contact-relative.md', 'contact-rotation.md', 'contact-lateral.md', 'mass-bridge.md',
@@ -101,7 +101,7 @@ def update(payload):
 def climb_comparison():
     """Compare like timesteps. Exclude the numerically rejected coarse 120 kg result."""
     single = json.loads((ROOT / 'work/contact-passive-v1/summary.json').read_bytes())
-    double = json.loads((ROOT / 'work/contact-rows-v1/summary.json').read_bytes())
+    double = json.loads((ROOT / 'work/span-motion-v1/summary.json').read_bytes())
     rows = []
     for kg, dt in [(60, .00025), (90, .0005), (120, .00025)]:
         def match(cases):
@@ -115,7 +115,9 @@ def climb_comparison():
                          pair_ok=all(pair['checks'].values()),
                          pair_rise_m=pair['summary'].get('achieved_rise_m'),
                          pair_minimum=pair['summary'].get('row_audit', {}).get('minimum_share')))
-    return dict(cases=rows, retained=double['retain_for_modelling'])
+    return dict(cases=rows, retained=double['retain_for_modelling'],
+                masses=[int(r['kg']) for r in double['rows']
+                        if r['dt_s']==.0005 and all(r['checks'].values())])
 
 
 class Desk(BaseHTTPRequestHandler):
@@ -145,6 +147,8 @@ class Desk(BaseHTTPRequestHandler):
         try:
             if route == '/api/motion':
                 return self.reply(200, (DATA / 'motion-replay.json').read_bytes())
+            if route == '/api/span':
+                return self.reply(200, (DATA / 'span-replay.json').read_bytes())
             if route == '/api/tilt':
                 return self.reply(200, (DATA / 'tilt-replay.json').read_bytes())
             if route == '/api/labels':

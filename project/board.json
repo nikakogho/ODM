@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Will the same spacing work in motion?",
-  "brief": "We are testing seven simulated climbs from 60 to 120 kg. The pair can shift and tilt at the start, then stays fixed on the load.",
+  "focus": "One spacing worked in seven climbs",
+  "brief": "All seven simulations climbed half a metre and held. The model knew the starting balance for each load. We are testing how much it can change during the climb.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,9 +26,9 @@
       "id": 38,
       "title": "Test changing balance during motion",
       "owner": 2,
-      "state": "Next",
+      "state": "Active",
       "finding": "A held pose can rule out a force distribution but cannot show whether the load moves to a new balance.",
-      "next": "If the shared-spacing climbs pass, compare changes in pitch demand while the model moves.",
+      "next": "Apply the same changes in turning force during the simulated climb. Check motion, contact loss and load sharing separately.",
       "source": "span-sensitivity.md",
       "ask": ""
     },
@@ -56,10 +56,10 @@
       "id": 35,
       "title": "Climb with one shared contact spacing",
       "owner": 2,
-      "state": "Active",
-      "finding": "Seven starting poses balanced with the same spacing, using a different position and angle for each.",
-      "next": "Test all seven full climbs and repeat the two endpoints at a finer timestep. Preserve failed cases.",
-      "source": "contact-span.md",
+      "state": "Done",
+      "finding": "All seven simulated climbs held within 5 mm of the target. Both contacts stayed loaded. Finer runs agreed at the endpoints. Every start still used a known balance.",
+      "next": "Use the recorded runs as the baseline for testing changes in balance.",
+      "source": "span-motion.md",
       "ask": ""
     },
     {
@@ -404,6 +404,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 35,
+      "text": "The same spacing worked in seven simulated climbs. Play now shows the two wall contacts and the percentage carried by each."
+    },
     {
       "date": "2026-12-13",
       "id": 36,

@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'motion-replay', 'tilt-replay', *server.TABLES):
+        for name in ('board', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -76,7 +76,8 @@ class DeskTests(unittest.TestCase):
             self.assertTrue(case['moving_ok'] and case['pair_ok'])
             self.assertGreater(case['pair_minimum'], .1)
             self.assertAlmostEqual(case['pair_rise_m'], .5, delta=.01)
-        for key in ('motion', 'tilt'):
+        self.assertEqual(comparison['masses'], list(range(60,121,10)))
+        for key in ('motion', 'tilt', 'span'):
             status, content = self.request('/api/' + key)
             self.assertEqual(status, 200)
             self.assertEqual(content, (self.folder / (key + '-replay.json')).read_bytes())

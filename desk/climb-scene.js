@@ -133,8 +133,21 @@ const climbScene=(()=>{
       poly([[-.085,-.09],[.085,-.09],[.085,.09],[-.085,.09]].map(([dx,dy])=>P([x+dx,y+dy,z])), '#102536','#98b1c3');
       disc(p,4,accent,'#1c2433',1.4);
     };
-    // The cyan marker represents resultant force, not a physical part.
-    const contact=f.cop;
+    // The shared-spacing replay has two measured model reactions. The older
+    // comparison has only one resultant. Never invent a split for that data.
+    const split=f.high_contact && f.low_contact;
+    const contact=split?null:f.cop;
+    if(split){
+      for(const row of ['low','high']){
+        const p=f[row+'_contact'];
+        const share=f[row+'_n']/f.wall_n;
+        const r=(detail?8:5)+7*share;
+        edge(p,[p[0],p[1],f.com[2]],aqua,1.6,[4,4]);
+        disc(p,r+3,'#53e3d029');
+        disc(p,r,'#114552',aqua,2);
+        disc(p,r*.39,aqua);
+      }
+    }
     if(contact&&f.wall_n>0){
       const [x,y,z]=contact;
       poly([[-.14,-.125],[.14,-.125],[.14,.125],[-.14,.125]].map(([a,b])=>P([x+a,y+b,z])),
@@ -169,6 +182,11 @@ const climbScene=(()=>{
       const side=f.left_eye,along=detail?.243:.62;
       label(add(side,mul(sub(f.left_anchor,side),along)),-1,-12,small?'Line pull':'Lines pull up',accent);
       if(contact&&f.wall_n>0)label(contact,1,-29,small?'Wall push':'Wall pushes back',aqua);
+      if(split){
+        const top=Math.round(100*f.high_n/f.wall_n);
+        label(f.high_contact,1,-20,'Upper '+top+'%',aqua);
+        label(f.low_contact,1,14,'Lower '+(100-top)+'%',aqua);
+      }
       label(f.lower,-1,27,small?'Load':'Test load','#e4eef7');
       if(!detail)label(f.right_anchor,1,8,small?'Fixed':'Fixed points','#d0e0eb');
     }
