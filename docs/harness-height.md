@@ -24,7 +24,7 @@ The optional sensitivity column moves each end of each size interval inward by 1
 
 ## Source and method
 
-- [Petzl AVAO European Version](https://www.petzl.com/GB/en/Professional/Harnesses/AVAO-European-Version), References, stature in cm. Size 0 spans 160–180, size 1 spans 165–185 and size 2 spans 175–200.
+- [Petzl AVAO European Version](https://www.petzl.com/INT/en/Professional/Harnesses/AVAO-European-Version), References, stature in cm. Size 0 spans 160–180, size 1 spans 165–185 and size 2 spans 175–200.
 - [Singing Rock EXPERT 3D STANDARD](https://es.singingrock.com/data/downloads/katalogove_listy/kl_w0078d_expert_3d_standard_en.pdf), W0078DR/DB, May 2024 sheet, page 1, dimension C in cm. S spans 150–170, M/L spans 160–180 and XL spans 175–205.
 - The [existing survey comparison](fit-coverage.md) supplies the pinned ANSUR II files and measured mass filter of 60–120 kg inclusive. Heights range from 144.7 to 199.3 cm. This military sample cannot establish population coverage.
 

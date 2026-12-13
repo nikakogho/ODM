@@ -49,9 +49,9 @@ function overview(){
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
-      <p>Keep waist, back and thigh adjustment separate. We need body contours and harness movement measured together to choose how the regions connect. The climb model still fails a contact check at 120 kg.</p>
-      <div class="motion-links"><a class="link" href="#fit">Compare harness sizes ${icon('arrow')}</a>
-        ${source('body-balance.md','Balance results')}</div>
+      <p>A size label hides differences in the waist, thighs and back. We’ll keep those dimensions separate in the model. Movement under load remains unresolved, and the 120 kg climb still fails a contact check.</p>
+      <div class="motion-links"><a class="link" href="#fit">Compare measurements ${icon('arrow')}</a>
+        ${source('harness-research.md','Research summary')}${source('body-balance.md','Balance results')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -159,7 +159,7 @@ function fit(){
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns">
-    ${systemView.sizing(data['harness-height'],data['body-sizes'])}
+    ${systemView.sizing(data['harness-height'],data['body-sizes'],data['harness-chart'],data['harness-omit'])}
     ${posture()}
     <details class="card inset wide comparison-card"><summary>Earlier comparison with fixed arm drawings</summary>
       <div class="eyebrow">Fit study · Simulated lines</div>
@@ -346,6 +346,7 @@ function render(){
     releaseMotion=()=>{releaseMap();releaseClimb()};
   }
   if(page==='Fit'){
+    systemView.measures(main,data['harness-omit']);
     releaseMotion=fitView.mount($('#fit-model'),data);
     if(location.hash==='#vest')requestAnimationFrame(()=>$('#fit-model')?.scrollIntoView());
     mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));

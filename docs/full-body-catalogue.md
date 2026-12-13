@@ -8,7 +8,7 @@ Dimensions in centimetres. The Petzl references in each row share the same chart
 
 | Family and size | Exact references | Stature | Waist | Leg loop |
 | --- | --- | ---: | ---: | ---: |
-| [AVAO European](https://www.petzl.com/GB/en/Professional/Harnesses/AVAO-European-Version) / [ASTRO European](https://www.petzl.com/GB/en/Professional/Harnesses/ASTRO-European-Version) 0 | C071AB00 / C083AB00 | 160–180 | 65–80 | 44–59 |
+| [AVAO European](https://www.petzl.com/INT/en/Professional/Harnesses/AVAO-European-Version) / [ASTRO European](https://www.petzl.com/INT/en/Professional/Harnesses/ASTRO-European-Version) 0 | C071AB00 / C083AB00 | 160–180 | 65–80 | 44–59 |
 | AVAO / ASTRO 1 | C071AB01 / C083AB01 | 165–185 | 70–93 | 47–62 |
 | AVAO / ASTRO 2 | C071AB02 / C083AB02 | 175–200 | 83–120 | 50–65 |
 | [EXPERT 3D STANDARD](https://es.singingrock.com/data/downloads/katalogove_listy/kl_w0078d_expert_3d_standard_en.pdf) S | W0078DR02 / W0078DB02 | 150–170 | 65–80 | 45–60 |
@@ -19,8 +19,8 @@ The [2026 Singing Rock dimensions](https://www.singingrock.com/data/downloads/pd
 
 ## What can change when putting it on
 
-- [AVAO European](https://www.petzl.com/GB/en/Professional/Harnesses/AVAO-European-Version) is a work-at-height harness. Its shoulder, waist and leg adjustments have separate self-locking buckles.
-- [ASTRO European](https://www.petzl.com/GB/en/Professional/Harnesses/ASTRO-European-Version) is a rope-access harness. Its shoulder opening and length adjustment are separate. The leg closures retain their settings when opened, and the waist adjusts independently.
+- [AVAO European](https://www.petzl.com/INT/en/Professional/Harnesses/AVAO-European-Version) is a work-at-height harness. Its shoulder, waist and leg adjustments have separate self-locking buckles.
+- [ASTRO European](https://www.petzl.com/INT/en/Professional/Harnesses/ASTRO-European-Version) is a rope-access harness. Its shoulder opening and length adjustment are separate. The leg closures retain their settings when opened, and the waist adjusts independently.
 - [EXPERT 3D STANDARD](https://www.singingrock.com/expert-3d-standard) is a rope-access harness with Easy-lock adjustments. The manufacturer's sheet also lists positioning, restraint and fall arrest for the full-body product.
 
 These examples distinguish choosing a base size, adjusting proportions and retaining settings between uses. The charts provide no measurement of repeatability, reach or compatibility with the project.

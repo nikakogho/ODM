@@ -10,7 +10,7 @@ The 60–120 kg records span 144.7–199.3 cm in measured stature. An exclusion 
 
 | Manufacturer and size | Stature, cm | Excluded | Unresolved |
 | --- | ---: | ---: | ---: |
-| [Petzl AVAO European](https://www.petzl.com/GB/en/Professional/Harnesses/AVAO-European-Version) 0 | 160–180 | 1,395 | 4,033 |
+| [Petzl AVAO European](https://www.petzl.com/INT/en/Professional/Harnesses/AVAO-European-Version) 0 | 160–180 | 1,395 | 4,033 |
 | AVAO 1 | 165–185 | 1,346 | 4,082 |
 | AVAO 2 | 175–200 | 3,276 | 2,152 |
 | **AVAO, any size** | **160–200** | **403** | **5,025** |

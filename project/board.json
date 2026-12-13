@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Keep the legs independent",
+  "focus": "Use size as a starting point",
   "brief": "Watch the orange chest band and the green thigh bands as a knee lifts. The model compares how they move around the pelvis. Support under load is still unverified.",
   "roles": [
     {
@@ -23,23 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 77,
+      "title": "Check reaching against observed shoulder movement",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The waist reference gave larger errors with both elbows raised on both clips. The best reference changed across recordings.",
+      "next": "Keep asymmetric reaches and raised arms as separate comparisons. No motion result establishes fit.",
+      "source": "harness-shoulders.md",
+      "ask": ""
+    },
+    {
+      "id": 76,
+      "title": "Find which measurements we can leave out",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Predicting a missing waist from five other measurements still gave a 90th percentile error of 6.9 cm. The corresponding thigh error was 4.4 cm.",
+      "next": "Keep the single example selector in the dashboard. Preserve independent dimensions behind it.",
+      "source": "harness-chart.md",
+      "ask": ""
+    },
+    {
       "id": 75,
       "title": "Compare published size charts with a mass-only shortcut",
       "owner": 2,
-      "state": "Active",
-      "finding": "A published study offers both rules for the same full-body harness.",
-      "next": "Compare assignments and within-group variation across all eligible survey records.",
-      "source": "",
+      "state": "Done",
+      "finding": "Omitting stature changed 89 to 104 of 5,428 region assignments. The middle region still included wide variation in thigh, back and waist measurements.",
+      "next": "Use size for grouping only. Keep independent dimensions in the virtual model.",
+      "source": "harness-chart.md",
       "ask": ""
     },
     {
       "id": 74,
       "title": "Find reusable harness research and designs",
       "owner": 0,
-      "state": "Active",
-      "finding": "Public evidence can inform the model without contacting anyone.",
-      "next": "Verify licences, measurement definitions and which results can be compared.",
-      "source": "",
+      "state": "Done",
+      "finding": "Found open research, published size models and four licensed visual assets. No full-body release was verified with editable source, reuse rights and matching test evidence.",
+      "next": "Keep the current editable model. Track movement, pressure and fit as separate outcomes.",
+      "source": "harness-research.md",
       "ask": ""
     },
     {
@@ -48,8 +68,8 @@
       "owner": 1,
       "state": "Blocked",
       "finding": "The bands follow each thigh but can overlap each other. The drawings and recorded markers lack matched body contours and harness movement.",
-      "next": "Check public design records, body measurements and harness studies before deciding what remains unknown.",
-      "source": "system-scope.md",
+      "next": "Use public studies for comparison. Keep physical validation open until relative movement is measured on the same harness and body.",
+      "source": "harness-motion-sources.md",
       "ask": ""
     },
     {
@@ -774,6 +794,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 76,
+      "text": "Added an interactive comparison of missing measurements to Fit."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 77,
+      "text": "Compared four shoulder references across two climbing recordings."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 75,
+      "text": "Applied both published sizing rules to 5,428 survey records."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 74,
+      "text": "Checked public designs, licences and international harness studies. Retained the editable mannequin."
+    },
     {
       "date": "2026-12-13",
       "id": 74,

@@ -10,6 +10,10 @@ Play the step on the dashboard and compare five layouts across seven builds. The
 
 ## Current decision
 
+**[What public harness research gives us](docs/harness-research.md).** We checked climbing, industrial, rescue, bungee and parachute sources. Published models let us test size selection. [Downloadable models](docs/harness-design-sources.md) provided no verified match between an editable full-body design and physical tests of that version.
+
+Try the [measurement comparison](http://127.0.0.1:8765/#fit). On 5,428 survey records a mass-only rule and a [published two-input chart](docs/harness-chart.md) disagreed on 89–104 labels. Even within the same middle size the central 80% of thigh measurements spanned 11.1 cm in one group and 11.7 cm in the other. A small label difference can hide substantial variation in build.
+
 **Keep independent waist, back and thigh dimensions.** Even the best [height lookup](docs/body-sizes.md) reproduced only 889 of 5,428 three-label combinations. The [commercial comparisons](docs/full-body-catalogue.md) remain benchmarks. None is selected.
 
 **Keep the chest and thighs moving separately in the model.** A drawing that followed only part of each bend scored well but cut through its own body regions in 34 of 49 checks. The revised separate bands avoided those crossings. [Opposite-leg overlap](docs/body-motion.md) and [uncertain body shape](docs/body-sections.md) remain open.

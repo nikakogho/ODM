@@ -3,15 +3,31 @@ const systemView=(()=>{
   let saved=null;
   const number=n=>n.toLocaleString('en-GB');
   const views=[['Front',Math.PI],['Side',Math.PI/2],['Back',0]];
-  function sizing(study,sizes){
+  function sizing(study,sizes,chart,omit){
+    const d=chart.summary;
+    const metrics=[['waistcircumference','Waist'],['thighcircumference','Thigh'],
+      ['waistbacklength','Back length'],['chestdepth','Chest depth']];
+    const modes=[['mass','Mass'],['basic','Height + mass'],['remaining','All other fields']];
     const smaller=sizes.profiles.find(p=>p.id==='smaller-thigh');
     const larger=sizes.profiles.find(p=>p.id==='larger-thigh');
     return `<section class="card wide inset harness-study">
+      <div class="eyebrow">Full-body sizing · ${number(d.n)} survey records</div>
+      <h2>Which measurements can we skip?</h2>
+      <p>For a first size estimate, mass alone changed ${d.min_changed}–${d.max_changed} labels compared with a published height and mass chart. In the same middle size, the central 80% of recorded waists still spanned ${chart.files.FEMALE.regions.M.span_mm.waistcircumference/10}–${chart.files.MALE.regions.M.span_mm.waistcircumference/10} cm across the two survey groups.</p>
+      <div class="measure-panel">
+        <div class="measure-top"><b>How far off were the estimates?</b>
+        <label>Inputs <select id="measure-mode">${modes.map(([id,label])=>`<option value="${id}" ${id==='basic'?'selected':''}>${label}</option>`).join('')}</select></label></div>
+        <div id="measure-results" aria-live="polite">${metrics.map(([key,label])=>`<div class="measure-row"><span>${label}</span><meter data-key="${key}" aria-label="${label} error in centimetres" min="0" max="10" value="${omit.results[key].basic.overall.p90/10}"></meter><b>${(omit.results[key].basic.overall.p90/10).toFixed(1)} cm</b></div>`).join('')}</div>
+        <small>About one in ten estimates missed by more than the amount shown. “All other fields” uses height, mass and the other three measurements. These errors say nothing about acceptable fit.</small>
+      </div>
+      <div class="motion-links">${source('harness-chart.md','Chart and calculations')}${source('harness-measurements.md','Manufacturer guides')}${source('harness-design-sources.md','Design files and licences')}</div>
+    </section>
+    <section class="card wide inset harness-study">
       <div class="eyebrow">Design choice · Putting it on</div>
-      <h2>Adjust the waist, thighs and back separately</h2>
+      <h2>Keep the waist, thighs and back separate</h2>
       <p>Two groups had the same median height of ${number(smaller.stature)} mm and similar waist sizes. Their median thigh measurements differed by ${larger.thigh-smaller.thigh} mm. We selected these groups to show the contrast.</p>
       <p>Even the best lookup by height matched all three size labels in only ${number(sizes.controls.height_lookup_exact_n)} of ${number(sizes.sample_n)} records. These are survey labels. Actual adjustment ranges are still unknown.</p>
-      ${source('body-sizes.md','Compare adjustment options')}
+      <div class="motion-links">${source('body-sizes.md','Adjustment options')}${source('harness-shoulders.md','Shoulder movement')}${source('harness-motion-sources.md','Pressure and slip')}</div>
     </section>
     <section class="card wide inset harness-study">
       <div class="eyebrow">Full-body harnesses · height only</div>
@@ -23,6 +39,16 @@ const systemView=(()=>{
       <p><b>Inside a height range still means fit is unknown.</b> Waist and thigh measurements may be taken at different points. Adjustability, reach and comfort under movement remain unverified.</p>
       <div class="motion-links">${source('harness-height.md','Sizes and assumptions')}${source('full-body-catalogue.md','Manufacturer evidence')}</div>
     </section>`;
+  }
+  function measures(root,omit){
+    const input=root.querySelector('#measure-mode');
+    input.onchange=()=>{
+      root.querySelectorAll('.measure-row').forEach(row=>{
+        const meter=row.querySelector('meter'),value=omit.results[meter.dataset.key][input.value].overall.p90/10;
+        meter.value=value;
+        row.querySelector('b').textContent=value.toFixed(1)+' cm';
+      });
+    };
   }
   function mount(root,data){
     const study=data['harness-height'],board=data.board,motion=data['body-motion'];
@@ -150,5 +176,5 @@ const systemView=(()=>{
       disposed=true;observer.disconnect();cancelAnimationFrame(frame);
     };
   }
-  return {mount,sizing};
+  return {mount,sizing,measures};
 })();

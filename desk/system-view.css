@@ -33,6 +33,17 @@
 .harness-study thead{color:var(--muted);font-size:13px}
 .harness-study td{font-size:19px;font-weight:600}
 .harness-study tbody tr:last-child{background:#f2f7f9}
+.measure-panel{padding:18px 20px;margin:16px 0;background:#f1f6f8;border-radius:12px;color:#25455c}
+.measure-top,.measure-top label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px}
+.measure-top label{font-size:13px;font-weight:600}
+.measure-top select{padding:7px;background:white;border:1px solid #bed2de;border-radius:7px;color:#19344c;font:inherit}
+.measure-row{display:grid;grid-template-columns:7em 1fr 4.75em;align-items:center;gap:10px;font-size:14px;margin:14px 0}
+.measure-row b{text-align:right;font-variant-numeric:tabular-nums}
+.measure-row meter{width:100%;min-width:0;height:18px}
+.measure-row meter::-webkit-meter-bar{border:none;background:#dce6eb}
+.measure-row meter::-webkit-meter-optimum-value{background:#226589;border-radius:7px}
+.measure-row meter::-moz-meter-bar{background:#226589}
+.measure-panel small{display:block;font-size:13px;line-height:1.5}
 @media(max-width:860px){
   #system-view{grid-template-columns:1fr}
   .system-stage{min-height:420px}
@@ -40,6 +51,8 @@
   .sv-step:not([hidden]){order:-1;margin:0 0 17px}
 }
 @media(max-width:560px){
+  .measure-panel{padding:12px}
+  .measure-row{font-size:12px;gap:4px}
   .sv-info{padding:17px}
   .sv-info summary{font-size:14px}
   .sv-info summary span{font-size:11px;padding:2px 5px}
