@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'fit', 'budget'):
+        for name in ('board', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -76,3 +76,9 @@ class DeskTests(unittest.TestCase):
         self.assertAlmostEqual(sum(x['paid'] for x in budget['inventory']), budget['paid'])
         self.assertAlmostEqual(budget['target'] - budget['paid'], budget['headroom'])
         self.assertEqual(self.data['fit']['sample_n'], self.data['fit']['one_size']['n'])
+        for option in self.data['cost-options']['options']:
+            self.assertAlmostEqual(sum(x['unit'] * x['qty'] for x in option['items']), option['subtotal'])
+            self.assertIsNone(option['total'])
+        for chart in self.data['coverage']['charts'].values():
+            line = chart['any_size']
+            self.assertEqual(line['excluded_n'] + line['unresolved_n'], self.data['fit']['sample_n'])

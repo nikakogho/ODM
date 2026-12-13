@@ -6,9 +6,9 @@ The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who
 
 | Question | Latest evidence |
 | --- | --- |
-| Can the same rig fit different people? | [5,428 body profiles compared](docs/fit-study.md). Adjustment at donning remains unverified. |
+| Can the same rig fit different people? | [Two manufacturers’ charts checked against 5,428 profiles](docs/fit-coverage.md). Each single size excluded some heights. Adjustment at donning remains unverified. |
 | Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). The 120 kg power-loss comparison remains unresolved. |
-| What will it cost? | [Inventory and budget](docs/cost-review.md). Full project cost remains unknown. |
+| What will it cost? | [Five spending options compared](docs/cost-options.md). No purchase proposed. Full project cost remains unknown. |
 
 [Current work and owners](project/board.json) · [Board changes](https://github.com/nikakogho/ODM/commits/main/project/board.json) · [Project history](https://github.com/nikakogho/ODM/commits/main/)
 

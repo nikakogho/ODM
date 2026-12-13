@@ -67,6 +67,7 @@ function work(){
     ${rows(tasks.filter(t=>filter==='All'||filter===t.state))}</section>`;
 }
 function evidence(){
+  const {avao,tarzan}=data.coverage.charts;
   const group=f.two_sizes[split],same=f.same_mass;
   const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
   return `<div class="columns"><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
@@ -78,8 +79,10 @@ function evidence(){
     </section>
     <aside class="card inset"><div class="eyebrow">Same weight · Different shapes</div><h2 class="big">${same.n} people at ${same.kg} kg</h2>
     <p>Waist circumference varies by ${same.span_mm.waistcircumference/10} cm and back length by ${same.span_mm.waistbacklength/10} cm in this small group.</p>
-    <h3>Working choice</h3><p>Evaluate one base with independent adjustments first. Add sizes if a measured limit rules people out and a second size closes the gap.</p>
-    <h3>Still unknown</h3><p>Can wearers reach, set and repeat the adjustments when putting it on? Only five records are at 60 kg and two at 120 kg. Universal fit remains unproven.</p></aside>
+    <h3>Outside the listed height range</h3>
+    ${[['Petzl AVAO · all sizes',avao.any_size],['Singing Rock · UNI',tarzan.sizes.UNI],['Singing Rock · both sizes',tarzan.any_size]].map(([name,row])=>`<div class="line fine"><span>${name}</span><b>${row.excluded_n}</b></div>`).join('')}
+    <p>Adding the smaller size closes the height gap. Waist and leg measurement locations remain uncertain. Neither chart verifies fit.</p>
+    ${source('fit-coverage.md','Sizing comparison')}</aside>
     <section class="card inset"><div class="line"><h2>Simulation review</h2>${source('evidence-review.md','Audit')}</div>
     ${[['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Failed','Power loss at 120 kg','Peak tension differed by 3.299 N between numerical resolutions. The limit was 2 N.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
     ${source('contact-first-decision-2026-10-23.md','Motion results')}</section>
@@ -87,9 +90,14 @@ function evidence(){
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${link('https://www.hse.gov.uk/work-equipment-machinery/lift-persons.htm','HSE workplace guidance')}</aside></div>`;
 }
 function budget(){
-  return `<div class="columns"><section class="card inset"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Cost review')}</div><p>${esc(c.paidBasis)}</p>
+  const options=data['cost-options'];
+  return `<div class="columns"><section class="card inset"><div class="line"><h2>Additional purchases compared</h2>${source('cost-options.md','Cost review')}</div>
+   <p>${esc(options.recommendation)} The powered comparisons each include the same optional $155 measurement example. These subtotals omit fabrication, testing and delivery.</p>
+   ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>${o.currency==='GBP'?o.subtotal.toLocaleString('en-GB',{style:'currency',currency:'GBP'}):money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
+   ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
+   </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
+   <section class="card inset wide"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Purchase review')}</div><p>${esc(c.paidBasis)}</p>
    ${c.inventory.map(x=>`<div class="item"><div class="line">${link(x.source,x.qty+' × '+x.name)}<b>${money(x.paid)}</b></div><p>${esc(x.note)}</p></div>`).join('')}</section>
-   <aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>That difference excludes any unrecorded costs. No new spending is proposed. Compare reuse with replacement including custom work and verification.</p></div></aside>
    <section class="card inset wide"><h2>Future costs</h2><p>Open a line for the missing information. Unknown amounts stay out of estimates.</p>
    ${c.costs.map(x=>`<details><summary>${esc(x.name)} <span>${money(x.estimate)}</span></summary><p>${esc(x.phase)} · ${esc(x.note)}</p></details>`).join('')}</section></div>`;
 }

@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-SOURCES = ['fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
+TABLES = ('fit', 'budget', 'coverage', 'cost-options')
+SOURCES = ['fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
           '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg'}
@@ -110,7 +111,7 @@ class Desk(BaseHTTPRequestHandler):
         try:
             if route == '/api/board':
                 board, revision = snapshot()
-                tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in ('fit', 'budget')}
+                tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
                 return self.reply(200, dict(board=board, revision=revision, states=STATES, sources=SOURCES, **tables))
             if route == '/health':
                 return self.reply(200, {'app': 'odm-desk'})
