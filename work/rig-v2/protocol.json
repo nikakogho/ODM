@@ -1,0 +1,13 @@
+{
+  "scope": "Unoccupied geometry comparison. No design for supporting a person, material properties, pressure, load, rigging or dynamic stability predictions.",
+  "inputs": "All grouped profiles and poses, including reach and leg asymmetry. Use one common standing pose per body as neutral. Separate every person dimension from equipment.",
+  "alternatives": {
+    "separate": "Control with no surface joining chest to waist or pelvis to legs. Excluded from winner selection because it omits coverage.",
+    "direct": "Neutral surface displaced by interpolating the two ends. Check how much apparent continuity costs.",
+    "whole": "Both ends follow the body, internal mesh distances relaxed as a single surface.",
+    "split": "Identical neutral coverage. Duplicate the central column so each half can move independently. Same distance constraints within each half."
+  },
+  "outcomes": "Compare peak elongation, shortening and body crossings at equal coverage. Record panel self-crossings, other panel crossings, degenerate faces, separation between former seam neighbours, and pre-existing thigh overlap. Compare upper and lower regions separately. Count one body-pose pair once per outcome.",
+  "primary": "Promote a replacement for further modelling only if peak elongation improves on both recordings without worse worst shortening, new openings, or additional crossing cases. Keep failures visible. No pass threshold for physical fit.",
+  "sensitivity": "Check iteration count and equal-circumference thigh shape at the neutral and challenging poses, including same-mass contrasts. Apply no force calibration. Do not optimize against recorded test outcomes."
+}
