@@ -1,0 +1,10 @@
+{
+  "reason": "The original nominal grid has no 110 kg run at 0.25 ms. An exact pre-onset comparison at that step needs one additional zero-couple control.",
+  "condition": "Only after the shared-spacing study passes. This addendum is separate from and does not change the original nine-case grid.",
+  "extra_nominal_kg_dt_s": [
+    110,
+    0.00025
+  ],
+  "decision": "Run one unmodified 110 kg fine nominal control through the frozen span_motion.run_case path. Require its mission and numerical gates and agreement against the archived 110 kg coarse nominal within the original rise and tension budgets. Use it for the disturbed 110 kg fine matched prefix only. Preserve a failure and stop if that control fails.",
+  "stop": "One extra nominal control. The 600 s case guard and 1800 s overall limit still apply. No additional disturbed conditions."
+}
