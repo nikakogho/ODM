@@ -1,0 +1,20 @@
+{
+  "question": "For one fixed-size virtual mannequin, does moving the elbows outward change overlap with either recorded support line?",
+  "scope": "Drawing sensitivity only. Unoccupied kinematic overlay. No anatomical registration, population coverage, physical fit, controller, contact, tilt or safety inference.",
+  "source": {
+    "attribution": "Google DeepMind dm_control suite humanoid. Only numerical kinematic parameters used. Independent calculation, no upstream code or XML bundled.",
+    "commit": "21a9dec6f27944d357ac10dd67188de049e6ac70",
+    "model": "https://raw.githubusercontent.com/google-deepmind/dm_control/21a9dec6f27944d357ac10dd67188de049e6ac70/dm_control/suite/humanoid.xml",
+    "model_sha256": "3aea178a6030ad10fde4889a0806085ee5d2cf69c4b5996577a7f7f8cfa39451",
+    "license": "https://raw.githubusercontent.com/google-deepmind/dm_control/21a9dec6f27944d357ac10dd67188de049e6ac70/LICENSE",
+    "license_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "license_name": "Apache-2.0",
+    "replay": "project/span-replay.json",
+    "replay_sha256": "eda0b779fe8bd036f768355a6f8336d9b905f209862f6692adf2c1876e98d4c1",
+    "summary_sha256": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910"
+  },
+  "registration": "Hypothesis only. Anchor the common abdomen_y and abdomen_z pivot at rest to the replay's single joint. Use its upper orientation and metre units. Native forward, left, up map to replay upper-local right, up, forward by (-y,z,x). This is an explicit reflection of points after native rotations. Never apply it as a quaternion. Verify side labels, mirror symmetry, joint offsets, lengths and recorded coordinates. Abort on mismatch.",
+  "poses": "Only two bilateral poses. Native joint order shoulder1, shoulder2, elbow. Set b = atan(1/sqrt(2)) in degrees. Right angles for elbows closer are [45,-b,-b], elbows wider [0,-b,-b]. Left mirrors with opposite shoulder signs and unchanged elbow sign. At shoulder1 zero this puts the upper arm in the lateral-vertical plane. The closer pose changes shoulder1 alone. Chosen by inspecting mannequin joints in isolation, before measuring overlap.",
+  "comparison": "All 3697 nominal replay frames, seven masses. Both finite eye-to-anchor segments against both upper-arm and forearm capsules and hand spheres. Count each line once per pose and frame, show signed minimum per segment and nearest witnesses. Compare paired changes, smallest gaps, both sides. Validate segment minima independently. Absolute gap within 1e-7 m unresolved. Store one plot example per pose from the 90 kg initial frame.",
+  "stop": "One paired comparison on the frozen replay. No other poses, dimensions, movements, parameter fitting, new trajectories or physical tests. Results limited to sampled times. Stop on unsupported source, registration or geometry."
+}
