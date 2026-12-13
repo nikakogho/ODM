@@ -19,3 +19,5 @@ For each recorded state keep the total normal force, other loads, pose and accel
 The [predeclared comparison](../work/span-bounds-v1/protocol.json) uses all 3,697 nominal samples in the [replay](span-replay.md). The [calculation](../scripts/span_bounds.py) checks the two extremes of the permitted split. [Independent tests](../scripts/test_span_bounds.py) solve for both forces directly. The rounding allowance is 0.001 N·m. [Saved results](../work/span-bounds-v1/summary.json) include the first exclusion and worst deficit for each mass and sign.
 
 This is a necessary condition for retaining a particular motion. It cannot rule out a different motion or predict what a physical device would do. A different contact layout would also change compression and dynamics. No material dimensions, fit or hardware follow from this test.
+
+The [follow-up comparison](span-offset.md) finds a mathematical interval for both force positions if ideal pressure control is available. Moving the two forces without changing their magnitudes fails the original balance.

@@ -13,6 +13,7 @@ Each mass used a separately calibrated position and angle. The simulation adds 6
 | Question | Latest evidence |
 | --- | --- |
 | Could redistributing pressure keep the same motion? | [At 120 kg](docs/span-bounds.md) even the entire wall force at the upper point fell short in 49 saved frames. |
+| Would shifting both points work? | [Only in an ideal calculation](docs/span-offset.md) with independently chosen forces. A shift with unchanged forces breaks the original balance. |
 | Why is the replay schematic? | [The older arm graphics](docs/span-proxy.md) overlap the simulated lines in every saved frame. A real body in a known pose remains unmeasured. |
 | Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
 | Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |

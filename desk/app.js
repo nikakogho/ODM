@@ -145,7 +145,7 @@ function balanceFinding(){
       </svg></figure>
     </div>
     <p class="fine">Early results only. The coarser tilt runs missed energy checks. Animation frames and sensor samples differed in count at the end of ${r.incomplete} of 8 runs.</p>
-    <div class="motion-links">${source('span-disturbance.md','Test notes')}${source('span-bounds.md','Why pressure alone fell short')}${source('span-proxy.md','Why the drawing is schematic')}</div>
+    <div class="motion-links">${source('span-disturbance.md','Test notes')}${source('span-bounds.md','Why pressure alone fell short')}${source('span-offset.md','Could the points move?')}${source('span-proxy.md','Why the drawing is schematic')}</div>
   </section>`;
 }
 function climbFindings(){

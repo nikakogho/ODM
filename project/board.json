@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 42,
+      "title": "Explain the extra final frame",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Some replay files include a final frame after the last sensor sample.",
+      "next": "Check intact archived traces and build a strict timestamp check. Preserve the six incomplete records.",
+      "source": "span-disturbance.md",
+      "ask": ""
+    },
+    {
       "id": 41,
       "title": "Can one change in contact height cover both directions?",
       "owner": 1,
-      "state": "Active",
-      "finding": "The 120 kg case exceeded the two points but stayed inside the model height limit while moving.",
-      "next": "Check all saved positions with ideal pressure control. Then check whether the passive force law can supply it.",
-      "source": "span-bounds.md",
+      "state": "Done",
+      "finding": "One common change of height works in the equations if the two pressures can be chosen at every instant. Keeping the old pressures breaks the original balance.",
+      "next": "Keep the ideal calculation for comparison. A new contact model needs measured geometry and a force response.",
+      "source": "span-offset.md",
       "ask": ""
     },
     {
@@ -434,6 +444,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 42,
+      "text": "Found both identical final frames and later unsampled positions in archived runs. Checking how to distinguish them without inventing readings."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 41,
+      "text": "An ideal pressure split can satisfy the force equations across all 11,091 conditions. The passive model cannot simply move both points and keep the old forces."
+    },
     {
       "date": "2026-12-13",
       "id": 41,
