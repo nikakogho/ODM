@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "mission": "Contact-assisted climbing",
-  "focus": "Changing balance still caused tilt",
-  "brief": "Both 110 and 120 kg simulations held in the original setup and tilted when we changed the balance. The finer runs repeated the result. One status label disagreed. Real fit remains open.",
+  "focus": "Designing the first fit model",
+  "brief": "We are drawing the wearable around example torso shapes. This separates the fit study from the unresolved tilt failures in the climb simulation.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,36 @@
     }
   ],
   "tasks": [
+    {
+      "id": 51,
+      "title": "Check whether one waist control is enough",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The same waist circumference can conceal different widths and depths.",
+      "next": "Compare a fixed outline with independent axes on survey measurements.",
+      "source": "fit-study.md",
+      "ask": ""
+    },
+    {
+      "id": 50,
+      "title": "Make an editable 3D concept",
+      "owner": 0,
+      "state": "Active",
+      "finding": "A fit shell needs to be inspectable from every angle without a CAD installation.",
+      "next": "Build a rotatable view and a portable 3D export. Check the geometry against the dashboard.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 49,
+      "title": "Choose example torso shapes",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The earlier waist and back codes group people with different body shapes.",
+      "next": "Derive aggregate forms for a visual mockup and check variation within a label.",
+      "source": "adjustment.md",
+      "ask": ""
+    },
     {
       "id": 48,
       "title": "Why did one frame disagree with the sensor?",
@@ -254,12 +284,12 @@
     },
     {
       "id": 25,
-      "title": "Resolve missing contact geometry",
+      "title": "Draw the first wearable from scratch",
       "owner": 1,
-      "state": "Blocked",
-      "finding": "The same virtual arms can miss or intersect the lines depending on posture. We lack a measured standing pose and the back and side fitting shapes.",
-      "next": "Use an existing dimensioned drawing or CAD model showing those surfaces in one pose if available. Keep hardware and human use on hold.",
-      "source": "articulated-overlay.md",
+      "state": "Active",
+      "finding": "There is no existing assembly. We can model a waist surround and back panel on a virtual torso in one coordinate system.",
+      "next": "Create a non-load-bearing fit study with editable shape and clear model limits. Keep actual fit open.",
+      "source": "arm-width.md",
       "ask": ""
     },
     {
@@ -504,6 +534,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-13",
+      "id": 25,
+      "text": "Started a new wearable concept from scratch. Existing drawings are no longer a dependency."
+    },
     {
       "date": "2026-12-13",
       "id": 48,

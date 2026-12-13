@@ -1,0 +1,26 @@
+{
+  "question": "In the existing nine by nine grid, how much body shape variation does a shared waist and back label conceal?",
+  "scope": "Aggregate inputs for an illustrative, unoccupied and non-load-bearing drawing only. No individual profiles, physical fit, hardware dimensions or population coverage.",
+  "sources": {
+    "revision": "da756f4cf2561eb049459232f5fe376f214f8c0a",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/adjustment_study.py": "ac5b0813e6e562873ba2b2b40fd8f06fb474983762b3c5f91bd69cac17af2e00",
+    "project/adjustment.json": "3a44369cfc13fe3705ec210f233680c592297fdeb422a2fdea87e48218c6b88c"
+  },
+  "selection": "Verify both original file hashes and counts in memory. Measured weightkg 600 through 1200 inclusive. Reproduce all 81 cell counts using the archived boundaries and midpoint-up labels. Stop on discrepancy. Retain aggregates only.",
+  "mm": {
+    "waistWidth": "waistbreadth",
+    "waistDepth": "waistdepth",
+    "chestWidth": "chestbreadth",
+    "chestDepth": "chestdepth",
+    "hipWidth": "hipbreadth",
+    "shoulderWidth": "biacromialbreadth",
+    "waistCircumference": "waistcircumference",
+    "backLength": "waistbacklength",
+    "chestHeight": "chestheight - waistheightomphalion",
+    "shoulderHeight": "acromialheight - waistheightomphalion"
+  },
+  "forms": "Fieldwise medians in C6, D5 and D4. Also two D5 groups at or below the first quartile and at or above the third quartile of waist depth divided by breadth. Include ties. Check for disjoint groups of at least 30 observations each and report if median contrasts fail to follow their labels. All ratios and height differences computed on intact records before aggregation. The two groups are descriptive extremes selected for contrast.",
+  "summaries": "For the full sample and each of three cells report count, minimum, p10, median, p90 and maximum. Use nearest ranks for quantiles and average the middle two for even medians. For cells with at least 30 observations report sample-weighted median within-cell p90 minus p10 and count of eligible cells and observations. To separate label rounding from shape differences, also report median and p90 absolute differences over all distinct unordered pairs with identical measured waist circumference and back length, weighted by pair. Report the pair and represented record counts only.",
+  "stop": "One descriptive analysis, no rebinning, alternate cutoffs, fitted surfaces or pose assumptions. Keep synthetic median forms separate from recorded people and exact matches separate from coarse labels."
+}
