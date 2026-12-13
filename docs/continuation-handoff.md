@@ -1,6 +1,34 @@
-# Continuation handoff — 23 October 2026
+# Historical handoff — 23 October 2026
 
-## Start here
+Start new work in the [project desk](../README.md). The notes below record earlier priorities. The [December review](evidence-review.md) explains what still applies.
+
+**Latest user correction:** use a team-built route: user/friends' labour,
+an available CNC machinist and selective sourcing/fabrication from China.
+Read [the team build plan](team-build-plan-2026-10-23.md) first. The recalled
+USD 2,000 end-to-end cost is a target to test against a real cash ledger, not
+a confirmed estimate. Paid turnkey company/lab development is not the default.
+Do not treat the earlier 18-channel fixture as the mandatory first purchase.
+
+**Earlier bounded task complete; facility route no longer the default:** the user approved preparing a physical
+experiment. Read the [contact/harness test plan](contact-fixture-test-plan-2026-10-23.md)
+and [facility brief](contact-fixture-lab-brief-2026-10-23.md). A fixed-roller,
+four-strap candidate passes separate-body static screening, including the
+60–120 kg interval at fixed geometry. The next missing evidence is the real
+fixture's load sharing, deformation, migration and stability. No physical
+execution, component purchase or facility contact has occurred. Site rig and
+fixture construction still require the facility's engineering. Do not treat
+the historical statement below that there is no physical blocker as the
+priority for this narrower experiment; do not resume N11 automatically.
+
+**Superseded execution priority later on 23 October:** the user approved an
+architecture-first assessment, then chose **contact-assisted climb first**
+for **60–120 kg people**. They did not set a mass/cost ceiling. Read
+[the new decision](contact-first-decision-2026-10-23.md) before following the
+historical sequence below. Do not automatically resume the 73 kg free-suspension
+frame or interpret a reduced pad-supported climb as feet-only motion. The
+old S1/S2/S3 results and their failed/unimplemented gates remain unchanged.
+
+## Earlier N11 instructions (parked)
 
 The current work is **N11-S2: a physically defensible suspension/frame and its
 local dynamics**. N11-S1 is complete only as a nominal static reference.

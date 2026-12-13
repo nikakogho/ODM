@@ -1,5 +1,37 @@
 # N-programme execution ledger
 
+The [project desk](../README.md) sets current priorities. This ledger preserves historical decisions and unresolved checks.
+
+## 23 October: team-build and cash-budget correction
+
+The user clarified that friends provide labour, a CNC machinist is available,
+and selected work can be sourced from China. The [team build plan](team-build-plan-2026-10-23.md)
+replaces the paid-facility default with one reusable drive module and a passive
+contact mockup. USD 2,000 is the recalled whole-project target to investigate;
+no priced complete BOM establishes it yet. Prior numerical failures and the
+60–120 kg person requirement are unchanged.
+
+## 23 October: physical experiment specification delivered
+
+The [contact/harness fixture plan](contact-fixture-test-plan-2026-10-23.md)
+defines the next unoccupied experiment. Fixed rollers and four tension straps
+pass the declared separate-body static screen; a feet alternative fails at
+60 kg. This is an experiment candidate, not a rated wearable. Static physical
+holds precede a 50 mm traverse. The [facility brief](contact-fixture-lab-brief-2026-10-23.md)
+is prepared but unsent. No purchase or physical test occurred. Prior N11 and
+E04 failures remain open. More full-machine simulation is not the next task.
+
+## 23 October: contact-assisted objective takes priority
+
+The user requests contact-assisted climbing first for 60–120 kg people; no
+weight or price ceiling was specified. The [contact-first decision](contact-first-decision-2026-10-23.md)
+uses existing E02/E04 dynamics for a bounded geometry and mass comparison.
+This is feedback to N02/N11, not completion or renumbering of the N programme.
+The 73.135 kg free-suspension candidate is preserved and parked for this first
+objective. Reduced pad contact must not be relabelled as feet or a fabricated
+support. Consult the new report for actual passes, failed initialization,
+numerical failures and physical-contact limits before advancing any old task.
+
 New conversation: start with [the 23 October continuation handoff](continuation-handoff.md)
 for exact inputs, source files, reproduction commands, next steps and limits.
 

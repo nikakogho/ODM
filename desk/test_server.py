@@ -1,0 +1,78 @@
+"""Use a temporary copy so the real project is never edited by these tests."""
+import http.client
+import json
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from desk import server
+
+
+class DeskTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        for name in ('board', 'fit', 'budget'):
+            path = server.DATA / (name + '.json')
+            (self.folder / path.name).write_bytes(path.read_bytes())
+        override = patch.object(server, 'DATA', self.folder)
+        override.start()
+        self.addCleanup(override.stop)
+        self.http = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Desk)
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        self.addCleanup(self.http.server_close)
+        self.addCleanup(self.http.shutdown)
+        self.url = 'http://127.0.0.1:' + str(self.http.server_port)
+        self.data = json.loads(self.request('/api/board')[1])
+        self.task = dict(title='Desk test', owner=1, state='Next', finding='', ask='',
+                         next='Verify', source='')
+
+    def request(self, path, payload=None, origin=None):
+        conn = http.client.HTTPConnection('127.0.0.1', self.http.server_port, timeout=3)
+        try:
+            headers = {'Content-Type': 'application/json', 'Origin': origin or self.url}
+            conn.request('POST' if payload else 'GET', path,
+                         json.dumps(payload) if payload else None, headers)
+            res = conn.getresponse()
+            return res.status, res.read()
+        finally:
+            conn.close()
+
+    def save(self, **kwargs):
+        return self.request('/api/task', dict(revision=self.data['revision'], task=self.task),
+                            **kwargs)[0]
+
+    def test_persistence_conflict_and_history(self):
+        self.assertEqual(self.save(), 200)
+        self.assertEqual(self.save(), 409)
+        self.data = json.loads(self.request('/api/board')[1])
+        self.task = self.data['board']['tasks'][-1]
+        self.task.update(state='Done', finding='Recorded')
+        self.assertEqual(self.save(), 200)
+        persisted = json.loads((self.folder / 'board.json').read_bytes())
+        self.assertEqual(persisted['tasks'][-1]['finding'], 'Recorded')
+        self.assertEqual(persisted['history'][0]['before']['state'], 'Next')
+
+    def test_invalid_input_and_cross_site_write(self):
+        self.assertEqual(self.save(origin='https://example.org'), 403)
+        for key, value in [('owner', -1), ('state', 'Done'), ('title', ' '),
+                           ('source', '../README.md'), ('id', False)]:
+            with patch.dict(self.task, {key: value}):
+                self.assertEqual(self.save(), 400)
+        self.assertEqual(self.data['revision'], server.snapshot()[1])
+        self.assertEqual(self.request('/docs/../README.md')[0], 404)
+
+    def test_links_and_totals(self):
+        for url in [*server.STATIC, *('/docs/' + f for f in server.SOURCES)]:
+            self.assertEqual(self.request(url)[0], 200, url)
+        board = self.data['board']
+        self.assertTrue(all(t['source'] in ['', *server.SOURCES] for t in board['tasks']))
+        self.assertEqual(len(board['tasks']), len({t['id'] for t in board['tasks']}))
+        self.assertTrue(all(t['owner'] in range(len(board['roles'])) for t in board['tasks']))
+        budget = self.data['budget']
+        self.assertAlmostEqual(sum(x['paid'] for x in budget['inventory']), budget['paid'])
+        self.assertAlmostEqual(budget['target'] - budget['paid'], budget['headroom'])
+        self.assertEqual(self.data['fit']['sample_n'], self.data['fit']['one_size']['n'])

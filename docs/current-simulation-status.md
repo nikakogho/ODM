@@ -1,5 +1,25 @@
 # Current simulation status
 
+**13 December 2026** · [Evidence review and verification](evidence-review.md) · [Project desk](../README.md). The [fit comparison](fit-study.md) is a separate body measurement study. It leaves the simulation results unchanged.
+
+## October 2026 record
+
+Latest execution direction: [team-built prototype and cash-budget reset](team-build-plan-2026-10-23.md).
+User/friends supply labour and have a CNC machinist; selective component and
+fabrication sourcing replaces the paid turnkey/facility default. Existing
+model results below are unchanged. No new physical evidence exists.
+
+Latest deliverable: [unoccupied contact/harness physical test plan](contact-fixture-test-plan-2026-10-23.md)
+and [facility brief](contact-fixture-lab-brief-2026-10-23.md). Fixed rollers and
+four straps pass separate-body statics under the stated assumptions. Physical
+load sharing, stability and slip are unmeasured; fixture construction/rating
+remain unresolved for whichever workshop executes it. A test facility is now
+an optional route. Existing dynamic failures are not closed.
+
+Latest priority and evidence: [23 October contact-first decision](contact-first-decision-2026-10-23.md).
+The first target is now contact-assisted climbing over 60–120 kg person mass.
+The dated status entries below remain historical, source-specific records.
+
 Planning audit: [24 September big-picture roadmap](big-picture-roadmap-2026-09-24.md)
 defines proposed N01–N22 execution milestones mapped to the existing R programme.
 Approved 29 September; [execution ledger](n-programme-progress.md) tracks the

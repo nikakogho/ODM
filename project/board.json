@@ -1,0 +1,168 @@
+{
+  "updated": "2026-12-13",
+  "mission": "Contact-assisted climbing",
+  "focus": "Adjustable fit",
+  "brief": "Can people weighing 60–120 kg adjust the same rig to fit their body when they put it on?",
+  "roles": [
+    {
+      "name": "Project lead",
+      "brief": "Choose the next decision, check evidence, maintain the board and bring you only consequential tradeoffs."
+    },
+    {
+      "name": "Fit & design",
+      "brief": "Own the experience of putting the rig on, the body measurements it must accommodate and the alternatives."
+    },
+    {
+      "name": "Evidence",
+      "brief": "Reproduce results, keep failures visible and identify which claims each comparison can support."
+    },
+    {
+      "name": "Cost & sourcing",
+      "brief": "Compare reuse and replacement on total added cost. Track actual purchases separately from estimates."
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Match fit data to real sizing charts",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The first published chart uses stature and leg loops alongside a waist belt. Four study dimensions are absent. The waist landmark may differ. The five-field study alone cannot establish fit.",
+      "next": "Map the chart definitions to the survey measurement protocol, including stature and leg circumference. Keep ambiguous matches unresolved and report which dimensions can actually be compared.",
+      "source": "fit-study.md",
+      "ask": ""
+    },
+    {
+      "id": 2,
+      "title": "Check matching body measurements",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Stage 9A uses independent torso and pelvis boxes. A circumference does not determine width and depth. There is no validated conversion to the five survey dimensions.",
+      "next": "Once candidate limits exist, check all five measurements together for each profile using the same landmarks. Report excluded and unresolved profiles separately. Keep reach and repeatability open.",
+      "source": "fit-study.md",
+      "ask": ""
+    },
+    {
+      "id": 3,
+      "title": "Price reuse against alternatives",
+      "owner": 3,
+      "state": "Next",
+      "finding": "Owned equipment is optional. The receipt says Dual 75100 with aluminium PCB. The Pro suffix remains unverified.",
+      "next": "Compare incremental cost for a common scope, including interfaces, fabrication and testing. Keep uncertain costs unpriced.",
+      "source": "cost-review.md",
+      "ask": ""
+    },
+    {
+      "id": 4,
+      "title": "Resolve the 120 kg power-loss result",
+      "owner": 2,
+      "state": "Blocked",
+      "finding": "Two numerical resolutions disagree on peak tension by 3.299 N against a 2 N limit. The finer run alone cannot close this.",
+      "next": "Revisit with a predeclared numerical comparison if the drive model carries forward. Keep the fault claim open.",
+      "source": "evidence-review.md",
+      "ask": ""
+    },
+    {
+      "id": 5,
+      "title": "Review the simulation archive",
+      "owner": 2,
+      "state": "Done",
+      "finding": "29 focused tests passed. Regenerated statics and reaggregated motion summaries matched the originals. No new trajectories were run.",
+      "next": "Use the seven pad-assisted samples as a conditional baseline only. All seven miss the feet-only screen.",
+      "source": "evidence-review.md",
+      "ask": ""
+    },
+    {
+      "id": 6,
+      "title": "Reconcile the Flipsky order",
+      "owner": 3,
+      "state": "Done",
+      "finding": "The March confirmation and dispatch agree on $416.29 of purchases. The cost to finish is unknown.",
+      "next": "Check the controller label if reuse remains competitive.",
+      "source": "cost-review.md",
+      "ask": ""
+    },
+    {
+      "id": 7,
+      "title": "Assign project responsibilities",
+      "owner": 0,
+      "state": "Done",
+      "finding": "One lead, three specialist roles and independent review when a decision warrants it.",
+      "next": "Open a new role only when a decision lacks an accountable owner.",
+      "source": "operating-model.md",
+      "ask": ""
+    },
+    {
+      "id": 9,
+      "title": "Compare one size with two",
+      "owner": 1,
+      "state": "Done",
+      "finding": "In 5,428 profiles, grouping by back length reduced the largest within-group back span from 212 to 122 mm. Waist span still reached 653 mm. These are body measurements only.",
+      "next": "Keep both options open until adjustment limits and costs can be compared.",
+      "source": "fit-study.md",
+      "ask": ""
+    },
+    {
+      "id": 10,
+      "title": "Set up public project history",
+      "owner": 0,
+      "state": "Done",
+      "finding": "The public repository tracks the project desk, engineering evidence and earlier progress. Historical commit IDs are mapped in docs/history-map.tsv. Downloaded manuals and local scratch files stay out.",
+      "next": "Review each milestone for private information before committing and pushing the board together with its evidence.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 8,
+      "title": "Free-suspension frame",
+      "owner": 0,
+      "state": "Parked",
+      "finding": "Local dynamics failed acceptance. The continuous mission was never run.",
+      "next": "Reopen only if free suspension becomes a goal or changes the contact-assisted choice.",
+      "source": "evidence-review.md",
+      "ask": ""
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "text": "Set up public progress tracking on GitHub.",
+      "id": 10
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Defined the fit check. Candidate sizing limits are missing.",
+      "id": 1
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Compared one size with two across 5,428 body profiles.",
+      "id": 9
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Prioritised fit adjustment when putting on the rig.",
+      "id": 1
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Verified $416.29 in Flipsky purchases.",
+      "id": 6
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Rechecked the saved evidence and 29 software tests.",
+      "id": 5
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Assigned four project responsibilities.",
+      "id": 7
+    },
+    {
+      "date": "2026-10-23",
+      "text": "Prioritised contact-assisted climbing. Parked free suspension.",
+      "id": 8
+    }
+  ]
+}

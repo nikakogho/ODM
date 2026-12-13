@@ -1,0 +1,34 @@
+# ODM · wearable climbing assistance
+
+The first goal is contact-assisted climbing. Design for a 60–120 kg wearer who can adjust the fit while putting it on. Account for the equipment separately. Minimise added cost. All owned parts are optional. Current evidence supports research only. No person-lifting or physical test approval is implied.
+
+## Progress
+
+| Question | Latest evidence |
+| --- | --- |
+| Can the same rig fit different people? | [5,428 body profiles compared](docs/fit-study.md). Adjustment at donning remains unverified. |
+| Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). The 120 kg power-loss comparison remains unresolved. |
+| What will it cost? | [Inventory and budget](docs/cost-review.md). Full project cost remains unknown. |
+
+[Current work and owners](project/board.json) · [Board changes](https://github.com/nikakogho/ODM/commits/main/project/board.json) · [Project history](https://github.com/nikakogho/ODM/commits/main/)
+
+## Open the local dashboard
+
+Clone the repository. With Python 3.10+ installed, double-click [Open ODM.cmd](Open%20ODM.cmd) on Windows or run `python desk/server.py --open`. The dashboard needs no extra packages. Keep the server running while using [the local app](http://127.0.0.1:8765/). Press Ctrl+C to stop it.
+
+## Where work lives
+
+- **Overview** shows the current question, open work, latest changes and decisions needing you. **Work** lets you filter by owner or status and open a task to update it. History records changes. **Team** links responsibilities to assignments.
+- **Evidence** compares sizing options and explains what earlier models established. **Budget** separates the documented order from unknown future costs.
+- The lead maintains [board.json](project/board.json) and the [budget ledger](project/budget.json). The [fit study](docs/fit-study.md) regenerates [fit.json](project/fit.json). Only task edits write through the UI. The desk runs locally and reads the files when opened or refocused. It does not schedule agents.
+- [Who owns what](docs/operating-model.md) · [Engineering review](docs/evidence-review.md) · [Purchases](docs/cost-review.md) · [Historical work](docs/README.md)
+
+## Continuing the project
+
+Read the board before choosing work. Keep one accountable owner per task. For a change in direction, update the focus, brief, date and history together. Record the result and what would reopen it. A closed investigation can have a negative result. Reuse a model only within its documented limits.
+
+Run `python -B -m unittest desk.test_server scripts.test_fit_study` for offline desk and fit checks. The [engineering review](docs/evidence-review.md) lists separate simulation checks.
+
+Dashboard edits save locally. Commit and push reviewed updates to publish progress. Keep private information out of tasks, including their history. Keep scratch runs under `tmp/` and retain the evidence needed to reproduce decisions.
+
+One historical audit input uses Git LFS. Run `git lfs pull` for that input if needed. The desk works without it. Downloaded supplier manuals and page images stay local. Their source notes remain in the archive. The [commit index](docs/history-map.tsv) maps original IDs in older reports to the corresponding public commits.

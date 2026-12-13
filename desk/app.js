@@ -1,0 +1,179 @@
+const $ = s => document.querySelector(s);
+const main = $('main'), modal = $('dialog');
+const esc = v => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => v == null ? 'Unknown' : v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits: v%1?2:0});
+const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const paths = {
+  Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  Work:'M9 5h12M9 12h12M9 19h12M2 4l2 2 2-3M2 11l2 2 2-3M2 18l2 2 2-3',
+  Evidence:'M5 3v18h16M9 16l4-5 3 2 5-7',
+  Budget:'M3 7v12a2 2 0 0 0 2 2h16V7H5a2 2 0 0 1 0-4h13v4M21 11h-6v6h6',
+  Team:'M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4q6 3 0 6M17 13q5 1 5 7',
+  history:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v6l3 2',
+  right:'M9 5l7 7-7 7',arrow:'M4 12h16M13 5l7 7-7 7', out:'M6 18 18 6M7 6h11v11',
+  plus:'M5 12h14M12 5v14',close:'M5 5l14 14M19 5 5 19',
+  check:'M5 12l4 4L19 6',info:'M12 11v6M12 7v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+  calendar:'M3 6h18v15H3zM7 3v6M17 3v6M3 11h18',
+  fit:'M2 7h20v10H2zM6 7v5M10 7v3M14 7v5M18 7v3',
+  file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5'
+};
+const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
+const pages = ['Overview','Work','Evidence','Budget','Team'];
+const short = ['PL','FD','EV','CS'];
+const avatar = i=>`<span class="avatar a${i}">${short[i]}</span>`;
+const link = (url, label) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ${icon('out')}</a>`;
+const source = (file,label='Read source')=>link('/docs/'+file,label);
+const state = s=>`<span class="tag ${s}">${s}</span>`;
+const button = `<button class="primary" data-new>${icon('plus')} New task</button>`;
+let data,b,c,f,page,filter='All',owner='All',split='waistbacklength',toastTimer;
+const sorted = () => [...b.tasks].sort((a,z)=>data.states.indexOf(a.state)-data.states.indexOf(z.state));
+function rows(tasks) {
+  return tasks.map(t=>`<button class="task" data-id="${t.id}"><span class="tt">${esc(t.title)}${t.ask?' <small>Decision needed</small>':''}</span>
+    <span class="owner">${avatar(t.owner)}${esc(b.roles[t.owner].name)}</span>${state(t.state)}${icon('right')}</button>`).join('') || '<p class="inset">No tasks here.</p>';
+}
+function activity(list) {
+  return `<div class="timeline">${list.map(e=>`<button data-id="${e.id}"><time>${date(e.date)}</time>${esc(e.text)}</button>`).join('')}</div>`;
+}
+function spend(){
+  return `<div class="spend"><div class="line"><h2>Budget</h2><a href="#budget" aria-label="Open budget">${icon('out')}</a></div>
+    <div class="amount">${money(c.paid)} <span>spent</span></div>
+    <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with historical target"></progress>
+    <div class="line fine"><span>Historical target</span><b>${money(c.target)} USD</b></div>
+    <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div></div>`;
+}
+function overview(){
+  const asks = b.tasks.filter(t=>t.ask);
+  const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
+  return `<div class="columns">
+    <section class="hero"><img src="/rig.svg" alt="Concept sketch of back and waist adjustment areas">
+      <div class="copy"><div class="eyebrow"><i></i> Current focus</div>
+      <h2>${esc(b.focus)}</h2><p>${esc(b.brief)}</p>
+      <a class="cta" href="#evidence">Explore fit study ${icon('arrow')}</a></div>
+      <div class="foot">${icon('info')} Research only · Human use unverified</div>
+    </section>
+    <section class="card summary">${spend()}
+    ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
+    `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    <section class="card"><div class="head"><h2>Work queue <small>${queue.length}</small></h2><a class="link" href="#work">View all ${icon('arrow')}</a></div>
+      ${rows(queue.slice(0,5))}</section>
+    <section class="card"><div class="head"><h2>Recent updates</h2><button class="link" data-log>History ${icon('arrow')}</button></div>${activity(b.history.slice(0,3))}</section>
+  </div>`;
+}
+function work(){
+  const tasks=sorted().filter(t=>(owner==='All'||t.owner===+owner));
+  return `<section class="card"><div class="controls"><div class="filters">${['All',...data.states].map(s=>
+    `<button aria-pressed="${s===filter}" data-filter="${s}">${s} <small>${tasks.filter(t=>s==='All'||s===t.state).length}</small></button>`).join('')}</div>
+    <select aria-label="Filter by owner" id="owner"><option value="All">All owners</option>${ownerOptions(owner)}</select></div>
+    ${rows(tasks.filter(t=>filter==='All'||filter===t.state))}</section>`;
+}
+function evidence(){
+  const group=f.two_sizes[split],same=f.same_mass;
+  const fields={waistbacklength:'Back waist length',biacromialbreadth:'Shoulder breadth',chestcircumference:'Chest circumference',waistcircumference:'Waist circumference',hipbreadth:'Hip breadth'};
+  return `<div class="columns"><section class="card inset"><div class="line"><h2>One size or two?</h2>${source('fit-study.md','Method')}</div>
+    <p>${f.sample_n.toLocaleString('en-US')} US Army records in the 60–120 kg range. Compare the full spread of each body measurement with the widest spread in either of two overlapping groups.</p>
+    <div class="filters">${['waistbacklength','waistcircumference'].map((k,i)=>`<button aria-pressed="${k===split}" data-split="${k}">Group by ${i?'waist':'back length'}</button>`).join('')}</div>
+    <div class="legend"><span>One group</span><span>Two groups</span><span>Span in mm</span></div>
+    ${Object.keys(fields).map(k=>`<div class="compare"><b>${fields[k]}</b><div>${[f.one_size.span_mm[k],group.largest_span_mm[k]].map(n=>`<div class="bar"><progress aria-label="${fields[k]} in mm" max="700" value="${n}"></progress>${n}</div>`).join('')}</div></div>`).join('')}
+    <p class="fine">${group.overlap_n.toLocaleString('en-US')} records fall in both groups. These spans describe bodies. Equipment adjustment travel is still unknown.</p>
+    </section>
+    <aside class="card inset"><div class="eyebrow">Same weight · Different shapes</div><h2 class="big">${same.n} people at ${same.kg} kg</h2>
+    <p>Waist circumference varies by ${same.span_mm.waistcircumference/10} cm and back length by ${same.span_mm.waistbacklength/10} cm in this small group.</p>
+    <h3>Working choice</h3><p>Evaluate one base with independent adjustments first. Add sizes if a measured limit rules people out and a second size closes the gap.</p>
+    <h3>Still unknown</h3><p>Can wearers reach, set and repeat the adjustments when putting it on? Only five records are at 60 kg and two at 120 kg. Universal fit remains unproven.</p></aside>
+    <section class="card inset"><div class="line"><h2>Simulation review</h2>${source('evidence-review.md','Audit')}</div>
+    ${[['Keep','Fixed geometry','Static checks at 61 masses. Physical stability and slip remain unmeasured.'],['Keep','Supported motion','7 of 7 sampled masses completed a simulated half-metre climb on an ideal controlled pad. Zero met the feet-only screen.'],['Failed','Power loss at 120 kg','Peak tension differed by 3.299 N between numerical resolutions. The limit was 2 N.'],['Parked','Free suspension','Local dynamics failed acceptance. No continuous mission ran.']].map(([s,t,n])=>`<div class="review">${state(s)}<div><b>${t}</b><p>${n}</p></div></div>`).join('')}
+    ${source('contact-first-decision-2026-10-23.md','Motion results')}</section>
+    <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
+    ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${link('https://www.hse.gov.uk/work-equipment-machinery/lift-persons.htm','HSE workplace guidance')}</aside></div>`;
+}
+function budget(){
+  return `<div class="columns"><section class="card inset"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Cost review')}</div><p>${esc(c.paidBasis)}</p>
+   ${c.inventory.map(x=>`<div class="item"><div class="line">${link(x.source,x.qty+' × '+x.name)}<b>${money(x.paid)}</b></div><p>${esc(x.note)}</p></div>`).join('')}</section>
+   <aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>That difference excludes any unrecorded costs. No new spending is proposed. Compare reuse with replacement including custom work and verification.</p></div></aside>
+   <section class="card inset wide"><h2>Future costs</h2><p>Open a line for the missing information. Unknown amounts stay out of estimates.</p>
+   ${c.costs.map(x=>`<details><summary>${esc(x.name)} <span>${money(x.estimate)}</span></summary><p>${esc(x.phase)} · ${esc(x.note)}</p></details>`).join('')}</section></div>`;
+}
+function team(){
+  return `<section class="card inset"><div class="line"><h2>Responsibilities</h2>${source('operating-model.md','Operating model')}</div>
+  <p>One lead assigns work as needed. Roles show who owns each decision. Agents run only when assigned a task.</p>
+  ${b.roles.map((r,i)=>`<button data-role="${i}" class="role">${avatar(i)}<div><b>${esc(r.name)}</b><p>${esc(r.brief)}</p></div>${icon('right')}</button>`).join('')}
+  <h3>Independent review</h3><p>A separate reviewer checks decisions that would commit funds, rule out a credible option or expand a claim. You control spending and scope. Workshop ownership stays open until physical work is arranged.</p></section>`;
+}
+function render(){
+  page=pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
+  const title={Overview:'Project overview',Work:'All work',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
+  document.title='ODM · '+title[page];
+  main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
+    ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Evidence:evidence,Budget:budget,Team:team}[page])();
+}
+function drawer(title,html){
+  modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+}
+function historyPanel(){drawer('Change history',activity(b.history))}
+const ownerOptions = selected=>b.roles.map((r,i)=>`<option value="${i}" ${i===+selected?'selected':''}>${esc(r.name)}</option>`).join('');
+function edit(id){
+  const t = b.tasks.find(t=>t.id===id)||{id:null,title:'',owner:0,state:'Next',finding:'',next:'',ask:'',source:''};
+  const options=(keys,selected)=>keys.map(s=>`<option ${s===selected?'selected':''}>${esc(s)}</option>`).join('');
+  drawer(id?'Task '+String(id).padStart(2,'0'):'New task',`<form class="inset">
+    <label>Task<input name="title" required maxlength="100" value="${esc(t.title)}"></label>
+    <div class="pair"><label>Owner<select name="owner">${ownerOptions(t.owner)}</select></label>
+    <label>Status<select name="state">${options(data.states,t.state)}</select></label></div>
+    <label>Finding or blocker<textarea rows="4" maxlength="1200" name="finding">${esc(t.finding)}</textarea></label>
+    <label>Next step or reopening condition<textarea required rows="3" maxlength="800" name="next">${esc(t.next)}</textarea></label>
+    <label>Evidence<select name="source"><option value="">No source yet</option>${options(data.sources,t.source)}</select></label>
+    <div id="read">${t.source?source(t.source):''}</div>
+    <label>Decision needed from you <small>Optional</small><textarea rows="2" maxlength="500" name="ask" placeholder="Only for a decision that needs your input">${esc(t.ask)}</textarea></label>
+    <div role="alert"></div><div class="line"><button type="button" data-close>Cancel</button><button class="primary" type="submit">${id?'Save changes':'Create task'}</button></div>
+  </form>`);
+  const form=modal.querySelector('form');
+  form.elements.source.onchange=e=>$('#read').innerHTML=e.target.value?source(e.target.value):'';
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const task=Object.fromEntries(new FormData(form));
+    task.id=t.id;
+    task.owner=Number(task.owner);
+    const save=form.querySelector('[type=submit]');
+    save.disabled=true;
+    try{
+      const res=await fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:data.revision,task})});
+      if(!res.ok)throw Error((await res.json()).error||'Save refused. Refresh the page.');
+      modal.close();
+      if(page==='Work'){filter='All';owner='All'}
+      await loadBoard();
+      toast('Task saved');
+    }catch(err){form.querySelector('[role=alert]').textContent=err.message;save.disabled=false}
+  };
+}
+function toast(text){
+  $('#toast').textContent=text; $('#toast').hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3000);
+}
+$('#log').innerHTML=icon('history')+' History';
+$('#log').onclick=()=>{if(b)historyPanel()};
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  const d=btn.dataset;
+  if('close'in d)modal.close();
+  if('new'in d)edit(null);
+  if(d.id)edit(+d.id);
+  if('log'in d)historyPanel();
+  if('asks'in d)drawer('Your decisions',b.tasks.filter(t=>t.ask).map(t=>`<button class="role" data-id="${t.id}"><div><b>${esc(t.title)}</b><p>${esc(t.ask)}</p></div>${icon('right')}</button>`).join(''));
+  if(d.filter){filter=d.filter;render()}
+  if(d.split){split=d.split;render()}
+  if('role'in d){owner=d.role;filter='All';location.hash='work'}
+});
+main.onchange=e=>{if(e.target.id==='owner'){owner=e.target.value;render()}};
+window.onhashchange=()=>{modal.close();if(page==='Work'){filter='All';owner='All'}if(b)render();window.scrollTo(0,0)};
+async function loadBoard(){
+  const response=await fetch('/api/board');
+  if(!response.ok)throw Error('Unable to load the project files.');
+  data=await response.json(); b=data.board; c=data.budget; f=data.fit;
+  render();
+}
+function offline(){main.innerHTML='<h2>Project unavailable</h2><p>Reopen Open ODM.cmd and check the files in project/.</p><a href="/">Retry</a>'}
+loadBoard().catch(offline);
+window.addEventListener('focus',()=>{if(b&&!modal.open)loadBoard().catch(()=>toast('Offline. Showing the last loaded board.'))});

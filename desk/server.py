@@ -1,0 +1,172 @@
+"""Loopback-only project desk. Run with Python 3.10+ from any directory."""
+import argparse
+import hashlib
+import json
+import os
+import tempfile
+import threading
+import urllib.request
+import webbrowser
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = ROOT / 'project'
+STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
+SOURCES = ['fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
+           'contact-first-decision-2026-10-23.md', 'stage-09a.md']
+STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+          '/rig.svg': 'rig.svg', '/mark.svg': 'mark.svg'}
+MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+        '.svg': 'image/svg+xml', '.md': 'text/plain'}
+LOCK = threading.Lock()
+
+
+def snapshot():
+    raw = (DATA / 'board.json').read_bytes()
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+
+
+def update(payload):
+    """Called while holding LOCK. Reject stale edits, including manual file changes."""
+    board, revision = snapshot()
+    if payload.get('revision') != revision:
+        raise RuntimeError('The board changed. Refresh before saving again.')
+    item = payload['task']
+    if not isinstance(item, dict):
+        raise ValueError()
+    task = {}
+    for key, limit in [('title', 100), ('finding', 1200), ('next', 800), ('ask', 500)]:
+        value = item[key]
+        if not isinstance(value, str) or len(value) > limit:
+            raise ValueError()
+        task[key] = value.strip()
+    if not task['title'] or not task['next']:
+        raise ValueError('Enter a task and a next step.')
+    if item['state'] not in STATES or item['source'] not in ['', *SOURCES]:
+        raise ValueError()
+    if type(item['owner']) is not int or not 0 <= item['owner'] < len(board['roles']):
+        raise ValueError()
+    if item['state'] == 'Done' and not task['finding']:
+        raise ValueError('Record the result before closing a task.')
+    if item['state'] in ('Done', 'Parked') and task['ask']:
+        raise ValueError('Clear the decision request before closing or parking this task.')
+    task.update({key: item[key] for key in ['owner', 'state', 'source']})
+    items = board['tasks']
+    old = None
+    if item.get('id') is None:
+        task['id'] = max((t['id'] for t in items), default=0) + 1
+        items.append(task)
+        change = 'Added'
+    else:
+        if type(item['id']) is not int:
+            raise ValueError()
+        old = next((t for t in items if t['id'] == item['id']), None)
+        if not old:
+            raise ValueError()
+        task['id'] = old['id']
+        if old == task:
+            return
+        items[items.index(old)] = task
+        change = 'Updated' if old['state'] == task['state'] else old['state'] + ' → ' + task['state']
+    board['updated'] = datetime.now(timezone.utc).date().isoformat()
+    event = dict(date=board['updated'], text=change + ' · ' + task['title'], id=task['id'])
+    if old:
+        event['before'] = old
+    board['history'].insert(0, event)
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', delete=False, dir=DATA) as out:
+        json.dump(board, out, ensure_ascii=False, indent=2)
+        out.write('\n')
+    try:
+        os.replace(out.name, DATA / 'board.json')
+    finally:
+        Path(out.name).unlink(missing_ok=True)
+
+
+class Desk(BaseHTTPRequestHandler):
+    def reply(self, code, data, mime='application/json'):
+        if not isinstance(data, bytes):
+            data = json.dumps(data).encode()
+        self.send_response(code)
+        self.send_header('Content-Type', mime + '; charset=utf-8')
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        self.end_headers()
+        self.wfile.write(data)
+
+    @property
+    def host(self):
+        return '127.0.0.1:' + str(self.server.server_port)
+
+    def do_GET(self):
+        if self.headers.get('Host') != self.host:
+            return self.reply(403, {})
+        route = urlsplit(self.path).path
+        try:
+            if route == '/api/board':
+                board, revision = snapshot()
+                tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in ('fit', 'budget')}
+                return self.reply(200, dict(board=board, revision=revision, states=STATES, sources=SOURCES, **tables))
+            if route == '/health':
+                return self.reply(200, {'app': 'odm-desk'})
+            if route in STATIC:
+                path = HERE / STATIC[route]
+            elif route.removeprefix('/docs/') in SOURCES and route.startswith('/docs/'):
+                path = ROOT / route[1:]
+            else:
+                return self.reply(404, {})
+            self.reply(200, path.read_bytes(), MIME[path.suffix])
+        except (OSError, ValueError):
+            self.reply(500, {'error': 'Check the project files. A source is missing or unreadable.'})
+
+    def do_POST(self):
+        if (self.path != '/api/task' or self.headers.get('Host') != self.host or
+                self.headers.get('Origin') != 'http://' + self.host or
+                self.headers.get_content_type() != 'application/json'):
+            return self.reply(403, {})
+        try:
+            length = int(self.headers['Content-Length'])
+            if not 0 < length <= 24000:
+                raise ValueError()
+            payload = json.loads(self.rfile.read(length))
+            if not isinstance(payload, dict):
+                raise ValueError()
+            with LOCK:
+                update(payload)
+            self.reply(200, {'saved': True})
+        except RuntimeError as err:
+            self.reply(409, {'error': str(err)})
+        except (ValueError, TypeError, KeyError) as err:
+            self.reply(400, {'error': str(err) or 'Check all fields and try again.'})
+        except OSError:
+            self.reply(500, {'error': 'Could not save the board. Check file permissions.'})
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--open', action='store_true')
+    parser.add_argument('--port', type=int, default=8765)
+    args = parser.parse_args()
+    url = f'http://127.0.0.1:{args.port}/'
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', args.port), Desk)
+    except OSError:
+        if args.open:
+            with urllib.request.urlopen(url + 'health', timeout=2) as result:
+                if json.load(result) == {'app': 'odm-desk'}:
+                    webbrowser.open(url)
+                    return
+        raise
+    print(url, flush=True)
+    if args.open:
+        webbrowser.open(url)
+    server.serve_forever()
+
+
+if __name__ == '__main__':
+    main()
