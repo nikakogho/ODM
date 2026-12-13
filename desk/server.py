@@ -16,9 +16,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('fit', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
+TABLES = ('fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary')
-SOURCES = ['phase-boundary.md', 'span-refine.md', 'articulated-overlay.md', 'arm-reach.md', 'arm-width.md',
+SOURCES = ['fit-forms.md', 'waist-shape.md', 'phase-boundary.md', 'span-refine.md', 'articulated-overlay.md', 'arm-reach.md', 'arm-width.md',
            'motion-replay.md', 'tilt-replay.md', 'contact-passive.md', 'contact-refine.md',
            'span-disturbance.md', 'span-bounds.md', 'span-proxy.md', 'span-offset.md', 'frame-audit.md',
            'site-boundary.md', 'span-sensitivity.md', 'span-motion.md', 'span-replay.md',
@@ -180,6 +180,7 @@ class Desk(BaseHTTPRequestHandler):
                 board, revision = snapshot()
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
                 tables['climbs'] = climb_comparison()
+                tables['waistShape'] = json.loads((ROOT / 'work/waist-shape-v1/summary.json').read_bytes())['minimax']
                 overlay = json.loads((ROOT / 'work/articulated-overlay-v1/summary.json').read_bytes())
                 runs = overlay['runs']
                 tables['posture'] = dict(plot=overlay['plot'],checks=sum(r['frames']*2 for r in runs),
