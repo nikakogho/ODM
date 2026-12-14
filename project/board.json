@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One layout balanced only with an optimistic weight assumption",
-  "brief": "The short 60 kg model balanced at rest when we put the missing weight beyond the front boxes. Keeping it within their reach ruled out every layout in this search. We will check for unused space beside the body.",
+  "focus": "One layout still puts the gear too far back",
+  "brief": "Using the space beside the arms did not solve the balance problem on the short 60 kg model. Next we will check whether moving the boxes for each body shape helps.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 278,
+      "title": "Would changing the layout at donning help?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "One layout had to clear all three shapes. That restriction may push the equipment farther back than needed on the short model.",
+      "next": "Test the short shape alone first. Keep the front edge, centred lower load and 1 mm allowance. Stop at an exclusion or a triangle-checked static candidate. Identify which shared positions would have to move.",
+      "source": "side-study.md",
+      "ask": ""
+    },
+    {
       "id": 277,
       "title": "Can the boxes use gaps beside the torso?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The rear grid treats everything beyond the rearmost body surface as occupied. That can hide usable space beside a moving arm.",
-      "next": "Compare against the three-profile 1 mm occupancy masks. Allow gaps within the depth range. Keep the four front boxes fixed, constrain unassigned upper weight to the front edge, and verify candidates against triangles. Stop at a geometric exclusion or a new balance candidate.",
-      "source": "rear-study.md",
+      "state": "Done",
+      "finding": "With four fixed front boxes, sharing the other seven positions across three shapes misses the balance condition even with gaps beside the body. With 1 mm around each rear box, the bounds miss by 1.82 and 5.26 mm.",
+      "next": "Separate body shapes to see what adjustment could recover.",
+      "source": "side-study.md",
       "ask": ""
     },
     {
@@ -2794,6 +2804,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 278,
+      "text": "Prioritised the effect of adjustment before adding a new moving mechanism or running another climb."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 277,
+      "text": "Checked continuous positions beside the body. Both mass estimates miss the shared balance condition. The lightest case with touching boxes is within 0.06 mm of the cutoff, smaller than our dimensional uncertainty."
+    },
     {
       "date": "2026-12-14",
       "id": 277,

@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Can the gear tuck in beside the arms?](docs/side-study.md)** Allowing space beside the body still leaves a shared layout too far back for the short 60 kg model with the four front boxes fixed. The lightest case misses by less than a tenth of a millimetre in the calculation. Next we will check whether the boxes need to move when the wearer changes.
+
 **[Compare the rear layouts](http://127.0.0.1:8765/#carried).** One of 12 cases balanced at rest on the short 60 kg model. The [rear study](docs/rear-study.md) found that even this result depends on unassigned weight extending beyond the existing front boxes. We have no complete layout or evidence of safe use.
 
 **[Compare the front layouts](docs/front-share.md).** Two arrangements cleared the recorded movement. The [four smaller boxes](docs/front-share.md) cannot recover the remaining balance gap alone with a shared layout.

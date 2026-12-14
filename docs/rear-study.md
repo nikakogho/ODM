@@ -49,7 +49,7 @@ Five of the six grids fall below the necessary score. Even the 1 mm lighter grid
 
 The four fixed front boxes extend 263.5 mm forward. Suppose the still-unassigned upper mass has to stay behind that front edge. Even in the lightest, zero-allowance grid, the score drops by at least `0.74 (350 - 263.5) / 24 = 2.67 mm`. That is enough to rule out the only remaining grid by 1.47 mm. Even at maximum height, the unassigned mass centre would have to reach at least 311.26 mm forward for that grid to remain open. We have no evidence for such a placement.
 
-**Next decision.** Check whether allowing depth gaps beside the moving body changes the 1 mm result with the remaining weight kept within the current front edge. Keep the heavier endpoint, the allowance for missing mass and the current front arrangement visible. A single favourable equilibrium is insufficient grounds to run another climb.
+**Follow-up.** The [side clearance study](side-study.md) allows gaps beside moving arms while keeping the remaining weight inside the front edge. It checks both mass estimates and both zero and 1 mm allowances.
 
 ## Reproduce
 
