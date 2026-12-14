@@ -19,6 +19,11 @@ const packView=(()=>{
       </div>
       <label class="pack-adjust"><input type="checkbox"> Align the bottom edges instead of the centres</label>
       <div class="pack-results" aria-live="polite"></div>
+      <div class="pack-mass">
+        <label>Wearer <select aria-label="Wearer mass">${Object.keys(data['pack-offset']).map(k=>`<option value="${k}">${k} kg</option>`).join('')}</select></label>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="motion-links">${source('pack-frames.md','All frames')}${source('pack-offset.md','Mass assumptions')}</div>
       <p class="fine">The larger boxes can hold the estimated pieces as loose rectangular shapes. Working connections, support and real equipment sizes remain unknown. The red highlight marks a crossing in this drawing.</p>
       <a class="link" href="#carried">Compare equipment mass</a>
     </section>`;
@@ -36,7 +41,8 @@ const packView=(()=>{
     const volume=data['block-volume'],options={viewer:{mm:volume.viewerMm,litres:volume.pairLitres},...data['block-fit']};
     let pose='stand',choice='turned';
     const align=root.querySelector('.pack-adjust input');
-    align.onchange=render;
+    const mass=root.querySelector('.pack-mass'),wearer=mass.querySelector('select');
+    wearer.onchange=align.onchange=render;
     function render(){
       const q=pose==='stand'?standing:data['rig-poses'].poses.find(q=>q.id==='left-bent');
       const scene=q===standing?stand:build(q);
@@ -69,9 +75,17 @@ const packView=(()=>{
       const offset=align.checked?'bottom':'centre';
       const count=k=>(k==='viewer'?counts[k].any:data['pack-height'].recorded[k][offset]).toLocaleString('en-GB');
       const bend=data['pack-height']['left-bent'][choice][offset].toLocaleString('en-GB');
-      root.querySelector('.pack-results').innerHTML=`<p>In two recorded climbs, the larger boxes crossed the body or harness in <b>${count(choice)} of ${counts[choice].n.toLocaleString('en-GB')}</b> drawings. The original pair showed <b>${count('viewer')}</b>.</p>
+      const deep=choice==='turned',all=data['pack-frames'];
+      const full=all.pivot[offset].any.toLocaleString('en-GB');
+      const result=deep
+        ? `<p>The deep boxes overlapped the body or harness in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings. ${align.checked?'All involved the left shoulder strip between sampled frames. A second way of estimating hip orientation found none on the subset it could check.':'Most involved the left thigh. Try raising the boxes with the checkbox above.'}</p>`
+        : `<p>Sampling every twelfth frame, the larger boxes overlapped the body or harness in <b>${count(choice)} of ${counts[choice].n.toLocaleString('en-GB')}</b> drawings. The original pair showed <b>${count('viewer')}</b>.</p>`;
+      mass.hidden=!deep;
+      const d=data['pack-offset'][wearer.value];
+      mass.querySelector('span').textContent=`Raising the deep boxes shifts the combined centre of mass up by about ${Math.round(d.up)} mm in the standing model. This assumes 35.3 kg in the boxes and 62.1 kg of gear in total.`;
+      root.querySelector('.pack-results').innerHTML=`${result}
         <p>In the bent-elbow pose, the larger boxes overlapped on <b>${bend} of 5,428</b> survey models.</p>
-        <p class="fine">The preview shows the middle build. The counts use 13 example builds and 662 moments from one climber. Both boxes turn with the back panels.</p>`;
+        <p class="fine">The preview shows the middle build. The counts use 13 builds and ${deep?'all 7,910 complete':'662 sampled'} moments from one climber. Both boxes turn with the back panels.</p>`;
     }
     for(const type of ['size','pose']){
       const options=root.querySelectorAll('[data-pack-'+type+']');

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the larger boxes throughout each climb",
-  "brief": "The old equipment boxes had about one sixth of the space in our estimates. Larger ones crossed the thighs. Moving the deeper pair up cleared the sampled poses. Next we'll check the moments in between. Real equipment size and balance remain open.",
+  "focus": "Find the lowest position that clears the thighs and pelvis",
+  "brief": "Raising the boxes stopped the thigh overlaps in the replay. We found 18 shoulder overlaps that depend on how we track the hips. Next we will check whether a smaller lift works with less change to the centre of mass.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 206,
+      "title": "How far do the boxes need to rise to clear the thighs and pelvis?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The halfway position crossed the pelvis in two sampled drawings with panel rotation. It crossed the left thigh on 138 survey models in the bent-elbow pose. The highest position moved a large mass up and left a few shoulder flags.",
+      "next": "Compare intermediate heights on the full recordings and the survey poses. Find the lowest tested rise that matches the thigh and pelvis results on both grids under both motions. Count any new shoulder or waist cases and compare the change in centre of mass.",
+      "source": "pack-frames.md",
+      "ask": ""
+    },
+    {
+      "id": 205,
+      "title": "Do the shoulder crossings depend on how the hips are tracked?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 18 occurred at three moments in the first climb. An extra waist marker changed the estimate to zero crossings on the same 41,912 drawings. The second climb lacks that marker.",
+      "next": "Keep both results. A change in estimated orientation cannot settle whether the equipment clears the shoulder.",
+      "source": "pack-frames.md",
+      "ask": ""
+    },
+    {
+      "id": 204,
+      "title": "Does the ranking survive changes in assumed mass?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With a quarter more or less on each of nine estimates, the closest nominal centre could move from 1.97 to 21.31 mm off centre. Another arrangement kept its worst offset to 15.69 mm.",
+      "next": "Keep the alternatives provisional until installed sizes and mass estimates improve.",
+      "source": "pack-offset.md",
+      "ask": ""
+    },
+    {
+      "id": 203,
+      "title": "Can the same boxes hold a more even split?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Of 1,085 possible splits after basic checks, 132 had verified loose arrangements. The first arrangement differed by 5.58 kg between bins. Another differed by 43 g but its centre was still 12.56 mm from the midpoint.",
+      "next": "Keep the mass difference and the position of the contents separate.",
+      "source": "pack-offset.md",
+      "ask": ""
+    },
+    {
+      "id": 202,
+      "title": "How much does raising the gear move the combined centre?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "For the same 35.3 kg contents, raising the pair moves the combined standing centre up about 40, 32 or 27 mm for 60, 90 or 120 kg wearers with 62.1 kg total estimated equipment.",
+      "next": "Use the displacement to compare heights. The motion model cannot establish stability.",
+      "source": "pack-offset.md",
+      "ask": ""
+    },
+    {
       "id": 201,
       "title": "Do the larger boxes stay clear between sampled moments?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The current count covers 662 sampled moments. The earlier complete replay used smaller boxes and a different harness drawing.",
-      "next": "Replay the deeper boxes at every complete time in both clips on the 13 examples. Keep both motion assumptions, pair the centred control and verify the sampled subset. If new conflicts appear, identify the affected regions. Otherwise examine how extra depth changes the balance assumptions.",
-      "source": "block-volume.md",
+      "state": "Done",
+      "finding": "With panel rotation the higher pair crossed the left shoulder strip in 18 of 102,830 drawings. All were between samples. Following the torso gave one waist overlap. Both grids agree on the raised cases.",
+      "next": "Retain every flag and compare how the pelvis direction was estimated.",
+      "source": "pack-frames.md",
       "ask": ""
     },
     {
@@ -2034,6 +2084,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 205,
+      "text": "Compared two estimates of pelvis orientation while keeping the same limb directions. Retained the original shoulder and waist cases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 204,
+      "text": "Tested 4,224 fixed variants against 512 combinations at each of two mass changes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 203,
+      "text": "Compared the mass split and centre for 132 loose arrangements in the same outer boxes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 202,
+      "text": "Separated the change in height from the assumption of equal mass at the centres of deeper boxes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 201,
+      "text": "Replayed 7,910 complete moments on 13 builds. The earlier sample missed all 13 short runs of raised box overlaps."
+    },
     {
       "date": "2026-12-14",
       "id": 200,

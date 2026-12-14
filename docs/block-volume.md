@@ -2,6 +2,8 @@
 
 **The old blocks are much too small for the archived estimates.** Together they hold 5.71 L. Even the two drum placeholders alone take 18.27 L. Retain the small pair as a control. The larger alternatives reveal body and harness crossings that the old comparison missed.
 
+**Follow-up.** The [full replay](pack-frames.md) found 18 left shoulder crossings between the sampled times with the raised deep pair. The [mass comparison](pack-offset.md) covers the change in centre of mass.
+
 [Compare the equipment sizes](http://127.0.0.1:8765/#packsize). The same build and camera show both sizes. The bent-elbow example shows a block crossing the left thigh. Several limbs and the torso change pose together, so the elbow itself cannot explain the effect.
 
 ## What is being compared?
@@ -71,7 +73,7 @@ The first comparison held the block centre fixed. We then moved the enlarged pai
 
 **Carry Deep with the bottom aligned into the next virtual comparison.** This was the only larger shape with zero overlaps at the sampled times under both motions and both grids. All three cleared the selected bent-elbow pose with the bottom aligned, and all retained zero standing and right-step conflicts. The dashboard displays the original grid with panel rotation. Its checkbox changes the larger pair's vertical alignment.
 
-The extra depth and height could change balance and motion relative to the wearer. The model checks neither the feasibility of staying in that position nor the inertia of the new arrangement. Check all complete frames before relying on the sampled counts. Keep the original boxes for comparison. Any assessment of the rest of the harness, contact-assisted climbing and recovery remains separate.
+The extra depth and height could change balance and motion relative to the wearer. The model checks neither the feasibility of staying in that position nor the inertia of the new arrangement. The [complete replay](pack-frames.md) found overlaps missed here. Keep the original boxes for comparison. Any assessment of the rest of the harness, contact-assisted climbing and recovery remains separate.
 
 ## Repeat
 
