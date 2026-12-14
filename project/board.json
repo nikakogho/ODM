@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "A lighter drive is worth testing in simulation",
-  "brief": "Three examples put the partial rig near 24 kg and $1,350 including past spending. Battery and control costs are missing. The sellers disagree about torque and braking, so we will test the effect of 25 kg of gear with the existing simulated drive.",
+  "focus": "Five kilos less made a small difference",
+  "brief": "With 25 kg of gear, all 24 simulated climbs finished. At 120 kg the peak turning load on one side fell about 3%. That still leaves the cheaper drive unverified. Next we will check where the feet meet the floor on return.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 334,
+      "title": "Where would the feet meet the floor?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The original supported return ends near its starting height but the simulation has no ground reaction. Body height alone cannot show when either foot would reach the floor.",
+      "next": "Use the existing 30 kg return and the foot surfaces of the full-body drawings. Compare the earliest floor crossing and lowest clearance for both wearer masses and both steps relative to each starting sole height. Keep body alignment and leg posture explicit. Stop at a mismatch or a bounded geometric result.",
+      "source": "return-trip.md",
+      "ask": ""
+    },
+    {
       "id": 333,
       "title": "Does reducing assumed gear to 25 kg change the climb?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The compact catalogue estimates justify testing a lighter load. The 120 kg steady calculation is sensitive to how much line the wearer carries.",
-      "next": "Keep the original simulated drive and four contacts. Change only the assumed gear mass with the same proportional split. Recheck the initial balance, then the original straight and sideways climbs at 60 and 120 kg and both steps. Report line torque while taking up line. Stop at a failed prerequisite or a matched comparison.",
-      "source": "geared-screen.md",
+      "state": "Done",
+      "finding": "Both 25 kg distributions completed 24 virtual climbs in all. At 120 kg, peak line torque fell from 22.05 to 21.30 Nm. It remained above 20 Nm for at least 89% of line travel. Assigning the harness and full rope below required revisiting the lower weight share.",
+      "next": "Keep the compact drive comparison provisional. Stop changing gear mass alone. Check the missing floor interaction on the existing return traces.",
+      "source": "light-gear.md",
       "ask": ""
     },
     {
@@ -3354,6 +3364,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 333,
+      "text": "Compared 24 new 25 kg runs with the original 12 climbs. Checked two weight distributions because the harness and rope alone exceeded the proportional lower allowance. Preserved the separate angular momentum diagnostic."
+    },
     {
       "date": "2026-12-14",
       "id": 332,

@@ -260,8 +260,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check what one simulated drive would have to do to replace two.</span></li>
-    <li><b>Next test</b><span>Compare the combined demand with the assumptions behind the weight and price estimates.</span></li>
+    <li><b>Weight check</b><span>Compared 25 and 30 kg of gear in simulation. The full parts list is still open.</span></li>
+    <li class="now"><b>Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
   </ol>`;
 }
@@ -1351,6 +1351,21 @@ function gearedResult(index){
     <div><span>Including past spending</span><strong>${money(price.withPaidUsd)}</strong></div></div>
     <p>${label} The earlier simulation with 30 kg of gear reached ${d.peakNm.toFixed(2)} Nm of line load on one side during ascent.</p>`;
 }
+function gearLoads(person){
+  const estimates=data['light-gear'][person];
+  const labels=['30 kg reference','25 kg, same split','25 kg, more below'];
+  const rows=estimates.map((r,i)=>{
+    if(!r.complete)return `<div>${labels[i]} · Incomplete comparison</div>`;
+    return `<div class="load-row"><span>${labels[i]}</span>
+      <div class="load-track"><svg viewBox="0 0 25 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${r.peak}" height="1"/></svg></div>
+      <strong>${r.peak.toFixed(2)} Nm</strong></div>`;
+  });
+  const last=estimates[2];
+  const share=[...new Set(last.fraction.map(v=>Math.round(100*v)+'%'))].join(' to ');
+  return `${rows.join('')}<p class="fine">The marker shows 20 Nm for comparison. ${last.complete?
+    `With 6.19 kg on the lower body, the share of line travel above that mark was ${share} across sides and runs.`:
+    'The second weight split needs further review.'} This compares simulated loads only.</p>`;
+}
 function gearedPanel(){
   const d=data['geared-screen'];
   return `<section class="card inset wide" id="geared-study">
@@ -1360,6 +1375,12 @@ function gearedPanel(){
     <select id="geared-choice">${d.integrated.map((r,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(r.seller)}</option>`).join('')}</select>
     <div id="geared-result" aria-live="polite">${gearedResult(1)}</div>
     <p class="fine">The listings disagree. Braking performance and fit are unknown. Battery and control costs remain open. These figures are for comparison only.</p>
+    <div class="load-study">
+      <div class="line"><h3>Peak line torque during ascent</h3>${source('light-gear.md','Simulation')}</div>
+      <label for="load-person">Simulated wearer</label>
+      <select id="load-person"><option value="120">120 kg</option><option value="60">60 kg</option></select>
+      <div id="load-result" aria-live="polite">${gearLoads('120')}</div>
+    </div>
   </section>`;
 }
 function pairLimits(index,which){
@@ -1529,6 +1550,7 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    $('#load-person').onchange=e=>$('#load-result').innerHTML=gearLoads(e.target.value);
     $('#geared-choice').onchange=e=>$('#geared-result').innerHTML=gearedResult(e.target.value);
     const stock=$('#basket-choice'),pairs=$('#pair-choice');
     const updateLimits=()=>$('#pair-result').innerHTML=pairLimits(stock.value,pairs.value);

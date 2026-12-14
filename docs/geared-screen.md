@@ -41,7 +41,7 @@ A [Kendrion BFK557-08](https://www.kendrion.com/en/productfinder/group/product/b
 - The [EGL34-G16](https://www.frankhumotor.com/egl-series-planetary-gearbox-gear-ratio-16-1-backlash-15arc-min-for-nema-34-stepper-motor) lists $120 each and 90 Nm rated. The pair would leave $332.05 to $388.05 under the same assumptions. A corresponding mass is missing. Both gears and all uncounted mass would need to fit within 6.21 kg to reach 30 kg.
 - The [ZPLF90](https://www.frankhumotor.com/zplf90-low-backlash-precision-right-angle-planetary-gearbox-8-arcmin-for-80mm-servo-motor) page shows $199 and 6.1 kg for the two-stage family that includes the 16:1 entry. The price for that precise variant is unconfirmed. Even this lighter brake mass leaves the combination at 35.99 kg.
 
-**Next comparison.** Keep the original simulated drive, two lines and four contacts. Change only the equipment mass, with the same proportional split, and check whether the supported start and half-metre climb still work. Measure the resulting line loads at both wearer endpoints before pursuing more parts. This tests mass sensitivity alone. There is no component selection or human-use recommendation.
+The [25 kg follow-up](light-gear.md) tested both the same split and a revised weight distribution. At 120 kg the simulated line torque stayed above 20 Nm for at least 89% of the counted travel. Both trials kept the original simulated drives. There is no component selection or human-use recommendation.
 
 ## Reproduce
 

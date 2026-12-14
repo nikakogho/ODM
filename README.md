@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Test 25 kg of equipment next.** The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. The next simulation changes mass alone. No hardware has been selected.
+**[Reducing gear to 25 kg](docs/light-gear.md)** cut peak line torque at 120 kg from 22.05 to 21.30 Nm in the simulation. The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. Both weight splits kept the original simulated drives. No hardware has been selected. Next, check where the drawn feet would meet a floor in the earlier return simulation.
 
 [Separate brakes and gearboxes](docs/basket-limits.md) weigh more. Counting the same example harness, rope and drive puts the partial estimate at 32.11 to 32.31 kg and $2,411.31 including $416.29 spent. The [budget view](http://127.0.0.1:8765/#budget) shows what is left for replacements and unfinished work as you change the harness stock. No purchase proposed.
 
