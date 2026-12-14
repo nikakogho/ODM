@@ -56,9 +56,43 @@ const balanceView=(()=>{
       <thead><tr><th scope="col">Gear on lower segment</th>${names.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead>
       <tbody>${results.join('')}</tbody></table>${example(data,kg)}`;
   }
+  function limits(data,kg){
+    const pairs=data['segment-results'];
+    if(!pairs)return chart(data,kg);
+    const depth=data['segment-depth'],gap=11;
+    const labels={boxes:'Rear boxes',linked:'With supports'};
+    const rows=Object.entries(labels).map(([key,label])=>{
+      const v=data['segment-inventory'][key];
+      const cells=signs.map(sign=>{
+        const r=pairs.find(p=>p.assignment===key&&p.kg===kg&&p.sign===sign);
+        if(r?.terminalFaults?.every(f=>f==='BODY_TILT_LIMIT')&&r.terminalFaults.length===2){
+          return '<td class="balance-cell below"><b>Tilt stop</b><small>Unverified</small></td>';
+        }
+        if(!r?.agreement||!r.same_start||!['met','contact'].includes(r.status)||
+           !r.minimum?.every(Number.isFinite)||r.minimum.length!==2)return cell(null);
+        return cell(r.minimum[1]);
+      }).join('');
+      return `<tr><th scope="row">${label}<small>${v.upperKg.toFixed(1)} kg above</small></th>${cells}</tr>`;
+    });
+    const closest=depth.minimum+gap;
+    const upper=depth.cases.filter(v=>v.personKg===kg);
+    const best=Math.max(...upper.map(v=>v.bestUniformLimitMm));
+    const bar=(text,v)=>`<div class="depth-row"><span>${text}</span><b>${v.toFixed(1)} mm</b>
+      <svg aria-hidden="true" height="9"><rect width="${(v/320*100).toFixed(2)}%" height="9" rx="3"/></svg></div>`;
+    return `<table class="balance-table" aria-label="Minimum contact share for ${kg} kg, two equipment assumptions">
+      <thead><tr><th scope="col">Upper gear</th>${names.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead>
+      <tbody>${rows.join('')}</tbody></table>
+      <p class="fine">Both cases assign all remaining gear to the lower body. The second counts 9.5 kg of interfaces and supports with the boxes. Each number uses the finer simulation step.</p>
+      ${pairs.some(p=>p.kg===kg&&p.status==='unverified')?'<p class="fine">Both time steps recorded a tilt stop in the forward test with supports. The coarser run failed two numerical checks, so the result remains unverified.</p>':''}
+      <div class="depth-check"><h3>Can the model represent the position of the boxes?</h3>
+      <p>The model and drawing disagree at ${kg} kg. Even the nearest midpoint between the raised boxes sits ${(closest-best).toFixed(1)} mm farther back than the model can represent under these assumptions.</p>
+      ${bar('Closest midpoint in the drawing',closest)}${bar('Farthest midpoint the model allows',best)}
+      <p class="fine">Both distances start at the assumed joint depth. We used the 11 mm gap and the most favourable of 4,224 packing variants. The joint position and equipment masses are estimates.</p></div>
+      <details><summary>Earlier 40%, 45% and 50% comparisons</summary>${chart(data,kg)}</details>`;
+  }
   function panel(data){
     return `<div id="balance-study">
-      <div class="line"><h3>Does the direction matter?</h3>
+      <div class="line"><h3>What happens during a disturbance?</h3>
         <div class="filters mass-buttons" role="group" aria-label="Simulated person mass">
           <button type="button" data-balance="60" aria-pressed="false">60 kg</button>
           <button type="button" data-balance="110" aria-pressed="false">110 kg</button>
@@ -66,17 +100,17 @@ const balanceView=(()=>{
         </div>
       </div>
       <p>The model has two wall contacts. Each cell shows the smallest share of wall force carried by either contact during one simulated climb. The line marks the 10% minimum. Bars run from 0 to 50%.</p>
-      <div class="balance-chart" aria-live="polite">${chart(data,120)}</div>
-      <p>Each row assigns a different share of the same 62.143 kg equipment estimate to the lower segment. We recalculated the starting balance for each row. The actual split is unknown.</p>
+      <div class="balance-chart" aria-live="polite">${limits(data,120)}</div>
+      <p class="fine">The simulations use an estimated 62.1 kg of gear. We recalculated the starting balance for each split. These checks cannot establish physical performance.</p>
     </div>`;
   }
   function mount(root,data){
     const buttons=root.querySelectorAll('[data-balance]');
     for(const button of buttons)button.onclick=()=>{
       for(const b of buttons)b.setAttribute('aria-pressed',b===button);
-      root.querySelector('.balance-chart').innerHTML=chart(data,+button.dataset.balance);
+      root.querySelector('.balance-chart').innerHTML=limits(data,+button.dataset.balance);
     };
   }
-  return {mount,panel,chart,lookup};
+  return {mount,panel,chart,lookup,limits};
 })();
 if(typeof module!=='undefined')module.exports=balanceView;

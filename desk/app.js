@@ -151,7 +151,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Check the equipment mass and balance ${icon('arrow')}</a>
+        <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
         <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a></div>
@@ -165,7 +166,7 @@ function overview(){
         <a class="link" href="#joins">Waist close-up</a>
         <a class="link" href="#torso">Torso motion</a>
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
-        <a class="link" href="#carried">Compare balance</a></div></details>
+      </div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
         ${source('block-volume.md','Equipment size')}${source('belt-front.md','Belt shapes')}${source('chest-rim.md','Chest joins')}${source('panel-opposition.md','Panel motion')}${source('panel-share.md','Panel lengths')}${source('path-clips.md','Recorded sizes')}${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
@@ -439,15 +440,16 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Drive and power travel with the wearer</h2>${source('carried-mass.md','Mass assumptions')}</div>
+    <div class="line"><h2>Can the climb model carry the gear we drew?</h2>${source('segment-results.md','Study')}</div>
+    <p>The drawing puts ${estimate.driveAndPowerKg.toFixed(1)} kg in the rear boxes. The other estimates add ${estimate.otherRetainedKg.toFixed(1)} kg. The earlier simulation put up to half the gear on the lower body. That leaves too little on the upper body for both boxes.</p>
+    ${balanceView.panel(data)}
     <a class="link" href="#packsize">Compare the space needed for this equipment</a>
-    <p>The archived drive, holding system and electrical groups account for ${estimate.driveAndPowerKg.toFixed(1)} kg. The other retained entries add ${estimate.otherRetainedKg.toFixed(1)} kg. Actual equipment mass is unknown.</p>
+    <details><summary>Earlier equipment totals</summary>
     <table><thead><tr><th>Person</th><th>Estimated gear</th><th>Combined</th></tr></thead>
     <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
       <td>${r.equipmentKg.toFixed(1)} kg</td><td>${r.combinedKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
     <p>These are comparison loads from an earlier inventory. The estimate includes the entire line. The motor pair is counted once.</p>
-    ${balanceView.panel(data)}
-    <p>These are the finer time step results. The simulations cannot establish a physical arrangement. ${source('carried-middle.md','110 kg and mass assumptions')} ${source('carried-reverse.md','60 and 120 kg')}</p>
+    ${source('carried-mass.md','Mass assumptions')} ${source('carried-middle.md','110 kg and mass assumptions')} ${source('carried-reverse.md','60 and 120 kg')}</details>
     <details><summary>Earlier comparison including 90 kg</summary>
       <p>Minimum share of wall force at the less loaded contact. The model checks for at least 10% with and without a simulated forward disturbance.</p>
       <table><thead><tr><th>Person</th><th>Steady</th><th>Disturbed</th></tr></thead>

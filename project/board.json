@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check where the equipment mass moves",
-  "brief": "Small tilts brought back shoulder and waist overlaps. If the rear boxes move entirely with the upper body, the only 120 kg case that passed the forward disturbance check assumes too much equipment on the lower body.",
+  "focus": "Put the gear in the right place in the simulation",
+  "brief": "The simulation keeps the weight closer to the body than the drawing does. Neither equipment split passed the forward test at 120 kg. Next we will model where the gear sits separately from body weight.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 221,
+      "title": "Can we account for where the gear sits on the body?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "Adding gear currently changes segment mass while leaving centre and radii fixed. This hides the effect of carrying equipment behind the body.",
+      "next": "Build a virtual comparison that combines separate body and equipment centres and inertias. Reproduce the centred control and check contact coordinates and products of inertia before rerunning climbs.",
+      "source": "segment-results.md",
+      "ask": ""
+    },
+    {
+      "id": 220,
+      "title": "Could a different mass split explain the drawing?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With 11 mm added, putting all gear on the upper segment still leaves too little mass for the drawn depth at 60 through 90 kg in the uniform model. The conclusion at 90 kg depends on internal weight distribution.",
+      "next": "Separate the gear position from body mass before using the climb comparison to rank drawings.",
+      "source": "segment-results.md",
+      "ask": ""
+    },
+    {
+      "id": 219,
+      "title": "Does the climb simulation represent the rear boxes?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Neither split can match the drawn depth under the two assumed joint positions. The closest miss is just 2.26 mm before adding a gap.",
+      "next": "Check whether changing the split alone could reconcile the two models.",
+      "source": "segment-results.md",
+      "ask": ""
+    },
+    {
+      "id": 218,
+      "title": "Can either equipment split keep both contacts loaded?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Fifteen of 18 comparisons passed. One 120 kg forward case fell to 5.67%. Two forward cases recorded tilt stops but failed numerical verification.",
+      "next": "Keep the stopped pairs unverified. Check whether the simulated mass properties match the drawing.",
+      "source": "segment-results.md",
+      "ask": ""
+    },
+    {
       "id": 217,
       "title": "Which equipment moves with each body segment?",
       "owner": 0,
-      "state": "Next",
-      "finding": "Of the three equipment splits tested at 120 kg under a forward disturbance, only one met the contact criterion. It cannot represent the full rear group moving with the upper segment.",
-      "next": "Audit the 103 retained entries and their evidence. Separate known assignments, shared items and unknowns. Bound the possible splits before choosing any further unoccupied simulations.",
-      "source": "pack-tilt.md",
+      "state": "Done",
+      "finding": "None of the 103 entries has a measured segment assignment. Counting the boxes on the upper segment leaves at most 43.14% of the gear on the lower segment. Including their supports reduces this to 27.88%.",
+      "next": "Compare the two limits in the same unoccupied climb.",
+      "source": "segment-results.md",
       "ask": ""
     },
     {
@@ -2194,6 +2234,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 220,
+      "text": "Solved for the minimum upper mass across seven wearer masses, retaining the sensitivity to internal gear distribution."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 219,
+      "text": "Compared the upper mass distribution with 4,224 packing variants on 13 standing examples at two assumed joint positions."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 218,
+      "text": "Completed 36 virtual runs with quiet controls and two time steps. Neither 120 kg split produced a verified forward result above 10%."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 217,
+      "text": "Accounted for all 103 gear estimates and separated shared and distributed mass from the two rear group assumptions."
+    },
     {
       "date": "2026-12-14",
       "id": 216,

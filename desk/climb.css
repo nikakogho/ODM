@@ -64,6 +64,11 @@
 .comparison-card th,.comparison-card td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 .comparison-card thead{background:#f0f5f9}
 #balance-study{border-top:1px solid var(--line);margin:20px 0 0;padding-top:16px}
+#balance-study .depth-check{margin:18px 0;padding:16px;border-radius:12px;background:#f1f6fa}
+#balance-study .depth-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin:14px 0}
+#balance-study .depth-row svg{grid-column:1/-1;width:100%;background:#dce6ec;border-radius:3px;fill:#206782}
+#balance-study .depth-row+.depth-row svg{fill:#a55529}
+#balance-study .depth-check p:last-child{margin-bottom:0}
 #balance-study .line{flex-wrap:wrap}
 #balance-study h3{margin:0}
 #balance-study .balance-table{table-layout:fixed}

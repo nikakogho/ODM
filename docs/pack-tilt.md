@@ -1,5 +1,7 @@
 # Does the gap survive movement?
 
+The [follow-up study](segment-results.md) checks the position of the boxes against the climb model.
+
 **A small tilt brings the overlaps back.** The [earlier position](pack-rise.md) cleared every tested drawing at a fixed distance. After a two-degree tilt, 438 survey models had a crossing under one estimate of hip movement and zero under another. The difference matters more than the apparent precision of the gap.
 
 [Try the movement comparison](http://127.0.0.1:8765/#packsize). The two pictures show the middle example in the starting position. The bars count models where at least one of the selected movements introduced an overlap.
