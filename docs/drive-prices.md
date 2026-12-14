@@ -39,7 +39,7 @@ We [checked the recorded travel](../project/shared-travel.json) in nine [earlier
 
 For each side subtract the recorded paid length from its initial length. The average travel at each instant minimises the larger absolute error of reproducing both with one value. That error is half the left–right difference. The largest recorded difference was **0.000576 mm** rounded, in the finer 120 kg case. The finer run showed a larger difference than the coarser one. This measures near symmetry of the model, with no physical precision claim.
 
-We did not simulate a shared drive. Off-centre movement, unequal loading, independent control, interruptions and recovery remain unresolved. No component or saving can be removed from the estimate on this evidence. Next, Evidence will compare a recorded turn with a mirrored control and vary the assumed virtual endpoints. Stop if the coordinate frames cannot be matched.
+We did not simulate a shared drive. Off-centre movement, unequal loading, independent control, interruptions and recovery remain unresolved. No component or saving can be removed from the estimate on this evidence. The [turn comparison](turn-travel.md) checks a mirrored control and varies the assumed virtual endpoints. Equal movement leaves a median peak error of 43.1 mm per side in the matched windows.
 
 ## Reproduce
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Do we need two independent drives?",
-  "brief": "Our example parts exceed the old $2,000 target before we even count the harness. The two sides moved almost identically in a straight simulated climb. Next we will check a turn.",
+  "focus": "Could one central pull replace two?",
+  "brief": "When the waist turned, one side often needed to move farther. Forcing both sides to move equally left a typical peak mismatch of 4.3 cm per side in the virtual model. We still need to check the forces.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 298,
+      "title": "Can one central pull reproduce the effect of two lines?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "A fixed ratio cannot preserve the two geometric lengths during the sampled turns. The straight ascent was nearly symmetric. Neither test establishes the need for two powered units.",
+      "next": "Compare the combined force and moment from the two lines with an ideal central pull in the archived straight geometry, then break symmetry using the registered turn windows. Keep force assumptions explicit and separate unavoidable moment error from direction error. No actuator or savings claims.",
+      "source": "turn-travel.md",
+      "ask": ""
+    },
+    {
       "id": 297,
       "title": "How much independent movement do the two sides need in a turn?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The straight simulation barely tests the difference between left and right. We have recorded turns and an earlier two-line geometry.",
-      "next": "Replay off-centre motion with both virtual line endpoints. Separate the common movement from the difference between sides, check a mirrored control and report sensitivity to uncertain attachment locations. Stop if the reference frames cannot be matched. No cost savings or shared-drive claims from geometry alone.",
-      "source": "drive-prices.md",
+      "state": "Done",
+      "finding": "Of 49 scheduled windows, 16 had complete waist markers and kept both virtual endpoints on the wearer side of the wall across ten checks. Equal travel left a median peak mismatch of 43.1 mm per side. Even fitting a different fixed ratio and start in each window left 22.3 mm. Six disjoint windows gave 21.6 mm. Geometry only.",
+      "next": "Keep unequal movement in the model. Check if changing the number of pull points could avoid the need for paired motion.",
+      "source": "turn-travel.md",
       "ask": ""
     },
     {
@@ -2994,6 +3004,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 297,
+      "text": "One shared movement missed the left and right distances in recorded turns. The simple fixed ratio comparison cannot tell us how many motors we need."
+    },
     {
       "date": "2026-12-14",
       "id": 296,

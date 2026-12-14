@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Does each side need its own drive?](docs/drive-prices.md)** The three component pairs, rope and prior spending total $2,091.32 before a harness, already over the old $2,000 comparison. The two sides moved almost identically in nine archived straight climbs. We will check a recorded turn before considering a shared drive. [Compare harness costs](http://127.0.0.1:8765/#budget).
+**[Could one central pull replace two?](docs/turn-travel.md)** In 16 matched windows from recorded turns, equal movement missed the virtual distances by a median peak of 43.1 mm per side. Even fitting the ratio and starting offset separately in each window left 22.3 mm. We will compare forces and turning effects before deciding how many pull points to model.
+
+**[Why revisit the drive?](docs/drive-prices.md)** The three component pairs, rope and prior spending total $2,091.32 before a harness, already over the old $2,000 comparison. The two sides moved almost identically in nine archived straight climbs. [Compare harness costs](http://127.0.0.1:8765/#budget).
 
 We paused the [layout search](docs/system-screen.md). With one example full-body harness, 40 m of rope and the earlier frame and roller estimates, separate parts reach 31.93–32.27 kg before all functions are covered. A compact commercial pair weighs 8.91 kg with example batteries but lists for $5,000 before batteries. Neither is a complete rig.
 

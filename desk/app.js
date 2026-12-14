@@ -150,10 +150,33 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the two sides need to move independently before pricing a shared drive.</span></li>
+    <li class="now"><b>Working now</b><span>Check if a single central pull can reproduce the forces and turning effects of two lines.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
+}
+function turnChart(key){
+  const v=data['turn-travel'].matched[key];
+  const rows=[['Equal movement',v.errorMm],['Adjusted start',v.bestBiasMm],['Best fixed ratio',v.freeRatioMm]];
+  return `<p>Median of the largest distance errors per side in each of ${v.n} one-second windows. Shorter bars mean closer agreement.</p>
+    ${rows.map(([name,measure])=>`<div class="turn-bar"><span>${name}</span>
+      <svg aria-hidden="true" viewBox="0 0 60 8" preserveAspectRatio="none"><rect width="60" height="8" fill="#edf2f5"/><rect width="${measure.median}" height="8" fill="#246d79"/></svg>
+      <b>${measure.median.toFixed(1)} mm</b></div>`).join('')}
+    <p>Even choosing the ratio and starting difference separately for every window leaves a worst error of ${v.freeRatioMm.max.toFixed(1)} mm per side. This measures geometry only.</p>`;
+}
+function turnPanel(){
+  const d=data['turn-travel'];
+  const names={reference:'Original geometry',rotate:'Rotation only',translate:'Translation only',
+    narrow:'25% narrower spacing',wide:'25% wider spacing',lower:'Different pivot',
+    yawLeft:'Initial heading −15°',yawRight:'Initial heading +15°',light:'60 kg starting pose',heavy:'120 kg starting pose'};
+  return `<details class="source-list turn-panel"><summary>Why the two sides differ in a turn</summary>
+    <p>We replayed one climber’s waist movement. The distance to each fixed point changes as the waist turns. How well could one movement match both sides?</p>
+    <label for="turn-case">Change the virtual geometry</label>
+    <select id="turn-case">${Object.entries(names).map(([value,name])=>`<option value="${value}">${name}</option>`).join('')}</select>
+    <div id="turn-result" aria-live="polite">${turnChart('reference')}</div>
+    <p>Of ${d.planned} windows, ${d.planned-d.n} lacked waist markers and ${d.n-d.matched.reference.n} placed an endpoint at or beyond the wall in at least one comparison. The remaining windows overlap. No motor or force was simulated.</p>
+    ${source('turn-travel.md','Methods and limitations')}
+  </details>`;
 }
 function systemScreen(){
   return `<details class="source-list system-screen"><summary>Compare weight and earlier prices</summary>
@@ -184,6 +207,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${turnPanel()}
       ${systemScreen()}
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
@@ -991,6 +1015,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='turn-case')$('#turn-result').innerHTML=turnChart(e.target.value);
   if(e.target.matches('[data-frame],[data-rope]'))
     $('#screen-result').innerHTML=screenResult($('[data-frame]').checked,$('[data-rope]').checked);
 });
