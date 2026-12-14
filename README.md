@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare belt shapes](http://127.0.0.1:8765/#beltfront).** Lowering the top of the belt in front cleared seven virtual drawings with crossings across three poses. Both shapes left [forearm crossings](docs/belt-front.md) in 29 drawings from two climbs. Next we need to check whether the blocks in the model represent enough space for the carried equipment.
+**[Compare equipment sizes](http://127.0.0.1:8765/#packsize).** The original blocks on the back hold 5.7 litres together. The [earlier drive and power estimates](docs/block-volume.md) occupy about 34.5 litres as rectangular shapes. The larger boxes exposed thigh and arm crossings that the original viewer missed. The actual installed size remains unknown.
+
+**[Compare belt shapes](http://127.0.0.1:8765/#beltfront).** Lowering the top of the belt in front cleared seven virtual drawings with crossings across three poses. Both shapes left [forearm crossings](docs/belt-front.md) in 29 drawings from two climbs. Both belt shapes used the original small equipment blocks.
 
 **[Compare chest joins](http://127.0.0.1:8765/#chestjoin).** Ending the upper panels at the chest band's lower edge cleared panel crossings there in two sampled climbs. Local length errors rose. In a right step, [the same three models](docs/chest-rim.md) showed belt crossings across six panel layouts. The original drawing stays in the viewer.
 

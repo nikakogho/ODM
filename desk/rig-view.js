@@ -91,7 +91,8 @@ const rigView=(()=>{
     </div>
     <div class="sv-info"><div class="eyebrow">Full body · Wearer carries drive and power</div>
       <h2 class="rig-heading">Where does the gear fit?</h2>
-      <p class="rig-intro">The blocks represent the drive and power supply. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
+      <a class="link" href="#packsize">See larger equipment on the middle build</a>
+      <p class="rig-intro">These small placeholders understate the space in the archived equipment estimate. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
       <details id="panels" ${showPanels?'open':''}>
         <summary>What changes when we redraw the panel?</summary>
         <p class="panel-build"></p>
@@ -430,7 +431,7 @@ const rigView=(()=>{
       const comparing=combined&&panelCheck.open;
       find('.rig-heading').textContent=comparing?'How much does the back panel change?':
         latest&&showBelt?'Does the belt clear the thigh?':'Where does the gear fit?';
-      const intro=pack.value==='off'?'Equipment hidden for this view. ':'The blocks represent the drive and power supply. ';
+      const intro=pack.value==='off'?'Equipment hidden for this view. ':'These small placeholders understate the space in the archived equipment estimate. ';
       find('.rig-intro').textContent=latest&&showBelt?
         'Switch between the two edges to see where the belt curves up. The hip panels stay in place. Drag to turn the model.':
         intro+'Drag to turn or press Play to move from standing. Red marks an overlap or fold.';

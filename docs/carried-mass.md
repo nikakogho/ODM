@@ -36,6 +36,10 @@ Totals use unrounded entries. The [purchase review](mass-evidence.md) matches th
 
 These two groups alone leave a difference of 4.663 kg to the historical trial. Including the old harness allowance of 2.000 kg and full variable line allowance of 0.600 kg reduces the difference to **2.063 kg**. The other carrier entries total **24.206 kg**. The unchanged ledger therefore cannot reproduce the 40 kg trial. A different inventory could weigh more or less.
 
+## How much space does that subtotal take?
+
+The [size comparison](block-volume.md) uses the same 17 provisional entries in the drive, holding and electrical groups. Their boxes occupy 34.55 litres in the saved arrangement after subtracting overlaps. The remaining 26.806 kg has no space allocation in that check. Neither the mass nor the volume is a measured equipment specification.
+
 ## What remains unknown
 
 The current drive and power inventory, its measured mass and its distribution remain unresolved. The full line travels in this comparison by convention. Its actual travelling fraction, the wearable interface, contact equipment, independent restraint, site provision and preattached connection lack a reconciled allocation. Some functions may replace older estimates. Adding them all to the existing subtotal would risk double counting. The [separate 57.161 kg study](n11-owned-mount-inventory.md) used another incomplete inventory and supplies no mass credit here.

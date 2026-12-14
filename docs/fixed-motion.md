@@ -1,5 +1,7 @@
 # How should the drawing move with the back?
 
+**Update.** The [equipment size comparison](block-volume.md) found that this pair of blocks holds only 5.71 litres. The archived drive and power estimates occupy about 34.55 litres as rectangular proxies. The overlap counts below apply to the smaller blocks. Larger blocks revealed new conflicts.
+
 **Use Turn only as the default view. Keep Torso for comparison.** Both kept the drawn blocks clear across all 7,910 complete recorded frames on all 13 builds. Turning with the panels reduced their movement relative to the blocks in both clips. When the waist moves independently the advantage can disappear.
 
 ![Same right step, following the torso, following both the turn and slide of the panels, and following just the turn](../concepts/fixed-motion.png)

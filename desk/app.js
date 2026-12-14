@@ -151,7 +151,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#packsize">Compare equipment sizes ${icon('arrow')}</a>
+        <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
         <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a></div>
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
@@ -166,12 +167,13 @@ function overview(){
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('belt-front.md','Belt shapes')}${source('chest-rim.md','Chest joins')}${source('panel-opposition.md','Panel motion')}${source('panel-share.md','Panel lengths')}${source('path-clips.md','Recorded sizes')}${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('block-volume.md','Equipment size')}${source('belt-front.md','Belt shapes')}${source('chest-rim.md','Chest joins')}${source('panel-opposition.md','Panel motion')}${source('panel-share.md','Panel lengths')}${source('path-clips.md','Recorded sizes')}${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    ${location.hash==='#packsize'?packView.panel(data,source):''}
     ${location.hash==='#beltfront'?frontView.panel(source):''}
     ${location.hash==='#chestjoin'?joinPanel():''}
     ${location.hash==='#sharing'?sharePanel():''}
@@ -438,6 +440,7 @@ function carriedMass(){
   };
   return `<section id="carried" class="card inset wide comparison-card">
     <div class="line"><h2>Drive and power travel with the wearer</h2>${source('carried-mass.md','Mass assumptions')}</div>
+    <a class="link" href="#packsize">Compare the space needed for this equipment</a>
     <p>The archived drive, holding system and electrical groups account for ${estimate.driveAndPowerKg.toFixed(1)} kg. The other retained entries add ${estimate.otherRetainedKg.toFixed(1)} kg. Actual equipment mass is unknown.</p>
     <table><thead><tr><th>Person</th><th>Estimated gear</th><th>Combined</th></tr></thead>
     <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
@@ -494,6 +497,10 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
+    if(location.hash==='#packsize'){
+      packView.mount($('#packsize'),data);
+      requestAnimationFrame(()=>$('#packsize')?.scrollIntoView({block:'start'}));
+    }
     if(location.hash==='#beltfront'){
       frontView.mount($('#beltfront'),data);
       requestAnimationFrame(()=>$('#beltfront')?.scrollIntoView({block:'start'}));
