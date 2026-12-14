@@ -153,6 +153,48 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function climbReading(kg,i){
+  const rows=data['continuous-climb'][kg];
+  const r=rows[i],x=100*i/(rows.length-1);
+  const y=Math.max(0,100-r.riseMm/5.4);
+  return `<div class="climb-reading"><span>Body rise <strong>${(r.riseMm/10).toFixed(1)} cm</strong></span>
+    <span>Feet above floor <strong>${(Math.max(0,r.gapMm)/10).toFixed(1)} cm</strong></span>
+    <span>Floor force <strong>${Math.max(r.loadN,0).toFixed(0)} N</strong></span></div>
+    <div class="height-plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="25" height="100" fill="#e1e9ef"/>
+        <rect x="91.667" width="8.333" height="100" fill="#e1e9ef"/>
+        <path d="M0 7.407H100M0 53.704H100M0 100H100" stroke="#9cb1bd" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+        <polyline points="${rows.map((p,j)=>`${100*j/(rows.length-1)},${100-p.riseMm/5.4}`).join(' ')}" stroke="#167568" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
+        <path d="M${x} 0V100" stroke="#172e44" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        <path d="M${x} ${y}h.001" stroke="white" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path class="climb-marker" d="M${x} ${y}h.001" stroke="#167568" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span>50 cm</span><span>25 cm</span><span>0 cm</span>
+    </div>
+    <div class="timed-row"><span>0 s</span><span>6 s</span><span>12 s</span></div>`;
+}
+function climbSequence(){
+  return `<section id="sequence-study">
+    <h3>One continuous climb</h3>
+    <p>Both lines start taut. The shaded sections show the first movement off the floor and the pause at the top. The motors stay active throughout.</p>
+    <label>Wearer mass<select id="sequence-mass">${[60,90,120].map(v=>`<option value="${v}" ${v===90?'selected':''}>${v} kg</option>`).join('')}</select></label>
+    <p>Each run adds 30 kg of assumed equipment.</p>
+    <div id="sequence-result">${climbReading(90,120)}</div>
+    <label for="sequence-index">Elapsed time <output id="sequence-time">12.0 s</output></label>
+    <input id="sequence-index" type="range" min="0" max="120" value="120" aria-valuetext="12.0 seconds">
+    <div class="sequence-jumps">${[[0,'Start'],[30,'Feet clear'],[70,'Midway'],[120,'Finish']].map(([i,n])=>`<button data-moment="${i}" aria-pressed="${i===120}">${n}</button>`).join('')}</div>
+    ${source('continuous-climb.md','Read the simulation checks and limits')}
+  </section>`;
+}
+function updateSequence(i){
+  const time=(i/10).toFixed(1),slider=$('#sequence-index');
+  slider.value=i;
+  slider.setAttribute('aria-valuetext',time+' seconds');
+  $('#sequence-time').textContent=time+' s';
+  $('#sequence-result').innerHTML=climbReading($('#sequence-mass').value,i);
+  for(const button of document.querySelectorAll('[data-moment]'))button.setAttribute('aria-pressed',String(Number(button.dataset.moment)===i));
+}
 function timedResult(kg,index){
   const drive=data['drive-transfer'][kg];
   const rows=drive?drive.trace:data['timed-floor'][kg];
@@ -1267,7 +1309,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${timedPanel()}
+      ${climbSequence()}
+      <details class="source-list earlier-timed"><summary>Compare the first three seconds</summary>${timedPanel()}</details>
       <details class="source-list earlier-slip"><summary>Why line length alone is ambiguous</summary>${slipPanel()}</details>
       <details class="source-list earlier-transfer"><summary>Compare free and fixed feet</summary>${transferPanel()}</details>
       <details class="source-list earlier-floor"><summary>Why the lift needs a different start</summary>${startPanel()}</details>
@@ -2252,6 +2295,7 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const d=btn.dataset;
+  if('moment' in d){updateSequence(Number(d.moment));return}
   if(d.kg){
     trialKg=Number(d.kg);
     chooseScene(trialKg);
@@ -2268,6 +2312,7 @@ document.addEventListener('click',e=>{
   if('role'in d){owner=d.role;filter='All';location.hash='work'}
 });
 main.addEventListener('input',e=>{
+  if(['sequence-index','sequence-mass'].includes(e.target.id))updateSequence($('#sequence-index').valueAsNumber);
   if(['timed-index','timed-mass'].includes(e.target.id)){
     const slider=$('#timed-index'),time=(slider.valueAsNumber*.025).toFixed(3);
     $('#timed-result').innerHTML=timedResult($('#timed-mass').value,slider.valueAsNumber);

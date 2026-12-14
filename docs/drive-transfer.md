@@ -1,6 +1,6 @@
 # The drive lifts from a tensioned stance
 
-**Use the length correction in the next virtual climb.** Both drive variants lifted the 90 kg example with 30 kg of assumed equipment. Correcting accumulated length error reduced the largest miss by about two thirds. This three-second test starts with tension already in both lines. It leaves pickup from slack unresolved.
+**The [continuous climb](continuous-climb.md) uses length correction.** Both drive variants lifted the 90 kg example with 30 kg of assumed equipment. Correcting accumulated length error reduced the largest miss by about two thirds. This three-second test starts with tension already in both lines. It leaves pickup from slack unresolved.
 
 ## Why the start changed
 
@@ -25,7 +25,7 @@ The [drive replays](../project/drive-transfer.json) evolve one shared motion for
 - Both drive variants went from sticking to sliding to release at 0.50 and 0.25 ms. Neither reloaded the floor. The weaker row carried at least 30% of total wall load while the feet were free. Current requests stayed inside the model's clipping bounds. Halving the step changed the first unloaded time by at most 1.25 ms and final clearance by less than 0.008 mm.
 - On the finer grid the two drives drew 248.7 J from the bus with speed alone and 200.6 J with length correction. The difference came mainly during pauses. The corrected model kept moving slightly during the pauses, while the speed-only model often held still under current. The gearbox model changes behaviour near zero speed. Treat energy use here as sensitive to that assumption.
 - The corrected run included about 0.99 J of work from the assumed tail tension, accounted for separately. The battery model does not explain the supply of this work. In the motor runs peak body energy imbalance stayed below 0.001 J and the drive ledger closed within 0.00000001 J. These checks cover numerical consistency only.
-- This test does not establish hardware performance, physical fit or human safety. Next, follow the same state into a longer virtual climb and check whether support persists.
+- This test does not establish hardware performance, physical fit or human safety. The continuous climb checks how the same state evolves through the next nine seconds.
 
 ## Reproduce
 

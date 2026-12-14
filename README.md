@@ -12,14 +12,14 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The drive model lifted the 90 kg example about 1 cm](docs/drive-transfer.md)** with 30 kg of assumed gear. Both lines were already under tension. Starting from slack remains open. The [earlier simulation](docs/timed-floor.md) set line lengths directly for 60, 90 and 120 kg.
+**[All three virtual wearers climbed about half a metre from standing](docs/continuous-climb.md)** in one continuous simulation per case. Each used 30 kg of assumed gear, the same body dimensions and lines already under tension. Next we will check whether the model can come back down and transfer weight to its feet.
 
 | Major step | Where it stands |
 | --- | --- |
 | Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
 | Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
 | Simulate supported travel | [Three straight climbs](docs/lower-ascent.md) reached half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. |
-| Connect standing and climbing | The simulated drive starts with tension and runs separately from the half-metre climb. The [earlier controller stops on floor contact](docs/floor-response.md). Connecting them, landing and recovery remain open. |
+| Connect standing and climbing | The drive model now continues from a tensioned stance through the climb. Starting from slack, landing and recovery remain open. |
 | Select hardware | Open. [Partial estimates](docs/line-inventory.md) reach 24.7–25.5 kg. The complete weight and cost are unknown. No human use has been approved. |
 
 <details>

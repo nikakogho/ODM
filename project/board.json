@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The drive model can lift from a tensioned start",
-  "brief": "The 90 kg example with 30 kg of gear lifted about 1 cm with simulated motors. The lines already carried some weight at the start. We still need to connect this first movement to the longer climb.",
+  "focus": "The model climbed half a metre from standing",
+  "brief": "The 60, 90 and 120 kg examples lifted off and kept climbing without a reset. Each used 30 kg of assumed gear and started with taut lines. Next we need to see whether the feet can take the weight back.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 373,
+      "title": "Can the model come back down and put weight on its feet?",
+      "owner": 2,
+      "state": "Next",
+      "source": "continuous-climb.md",
+      "ask": "",
+      "finding": "The earlier round trip ended in suspension. The new continuous simulation ends at the top with active motors.",
+      "next": "Extend the 90 kg virtual case from the same evolving state. Test descent and transfer back to the floor with two time steps. Check contact, energy, clearance and whether the original floor load returns. Retain the first failure. Keep pickup from slack and power loss separate."
+    },
+    {
+      "id": 372,
+      "title": "Does the climb also work at the mass endpoints?",
+      "owner": 2,
+      "state": "Done",
+      "source": "continuous-climb.md",
+      "ask": "",
+      "finding": "With the same body geometry and 30 kg of assumed gear, both endpoint masses finished within 7 mm of half a metre. The feet stayed clear after release. Grip, starting tension and support from the line tails remain assumptions.",
+      "next": "Check a return to the ground before testing more starting conditions."
+    },
+    {
       "id": 371,
       "title": "Can the model keep climbing after lift-off without a reset?",
       "owner": 2,
-      "state": "Next",
-      "source": "drive-transfer.md",
+      "state": "Done",
+      "source": "continuous-climb.md",
       "ask": "",
-      "finding": "The drive can lift from a tensioned stance. The separate half-metre simulation starts with the body already supported and the wall loaded.",
-      "next": "Use the 90 kg case with 30 kg of gear. Continue the evolving state through the longer rise, pause and check floor clearance, wall support, drive response and numerical agreement. Record the first stop or mismatch before widening to the mass endpoints. The initial tension source and landing remain open."
+      "finding": "The 90 kg example continued for nine seconds beyond the earlier lift-off. All 121 samples from the first three seconds matched at both resolutions. The centre of mass finished 506.3 mm above its starting height. The motors stayed active.",
+      "next": "Repeat the same motion at 60 and 120 kg."
     },
     {
       "id": 370,
@@ -3734,6 +3754,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 372,
+      "text": "Repeated the continuous climb at 60 and 120 kg. All six unoccupied runs reached about half a metre with tension already in the lines. Added a mass selector and time trace."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 371,
+      "text": "Connected lift-off to a longer virtual rise at 90 kg. Both time steps reproduced the original three seconds and continued without resetting the drive or body."
+    },
     {
       "date": "2026-12-14",
       "id": 370,

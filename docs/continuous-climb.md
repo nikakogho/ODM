@@ -1,0 +1,42 @@
+# The virtual climb starts on the floor
+
+**The simulation carried one evolving state from standing to about half a metre above its initial height.** Both lines already carried some load when it started. The motors stayed active through the final pause. The model has yet to return to the floor.
+
+[Explore the climb](http://127.0.0.1:8765/#overview) · [90 kg simulation](../project/continuous-climb.json) · [60 and 120 kg simulations](../project/climb-range.json)
+
+## What moved
+
+The body model has two moving segments and one set of dimensions. The wearer masses are separate from 30 kg of assumed gear, distributed as 7.01 kg below and 22.99 kg above. Each run begins with the feet supporting most of the weight and with tension in both lines. The first three seconds follow the [short drive comparison](drive-transfer.md). At 90 kg we checked the full set of 121 recorded samples and cumulative energy values at three seconds against that earlier run at each resolution.
+
+We then asked for another 490 mm of line travel over eight seconds, followed by one second with a constant length request. This changes the request alone. The simulation continues to evolve body position, velocity, line stretch, motor current, shaft speed and battery charge. The body can rise by a different amount from the length taken in. The table reports the finer 0.25 ms calculation, with rise measured at the combined centre of mass and clearance at the lowest point of either foot.
+
+| Wearer | First step with no floor force | Final rise | Final foot clearance | Minimum weaker wall row share after release |
+| --- | ---: | ---: | ---: | ---: |
+| 60 kg | 1.625 s | 506.30 mm | 506.30 mm | 24.8% |
+| 90 kg | 1.639 s | 506.28 mm | 506.25 mm | 30.2% |
+| 120 kg | 1.675 s | 505.87 mm | 505.63 mm | 40.6% |
+
+## What we checked
+
+- All three cases completed 12 seconds at both 0.50 and 0.25 ms time steps. The feet briefly slid, then left the floor and stayed clear. A step with zero floor force is a contact event. The separate clearance measurement checks actual separation.
+- After release the weaker wall row carried at least 24.7% of the total wall load across the six runs. At the 25 ms recorded samples without floor force, total wall load was at least 57.7 N and the weaker row carried at least 21.8 N. These sampled force minima can miss events between samples.
+- The simulated centre of mass rose roughly 6 mm farther than half a metre. During the one-second pause, its sampled height varied by less than 0.09 mm. The motors were still active. The recorded peak vertical speed during this pause is for the lower segment only.
+- At common sample times the maximum discrepancy between time steps was under 0.004 mm for body rise and foot clearance, and under 1.28 N per line. The largest line length tracking error across all steps was below 0.11 mm. The peak mechanical energy discrepancy fell with the smaller step, from at most 0.00156 J to under 0.00078 J.
+- The simulated battery supplied about 1.16, 1.73 and 2.41 kJ respectively on the finer grid. These numbers depend on the drive assumptions and exclude the separate source of tail tension.
+
+## What remains open
+
+- Both drives share a symmetric motion, with perfect measurements and an assumed floor friction coefficient of 0.3. These examples do not test sideways motion, changes of posture, fit under load or a population of different body shapes.
+- The lines start tensioned. The drive also assumes constant tension on the loose end of each line. That adds about 40 J across both drives during the run. The model tracks this contribution separately. The mechanism, mass, price and energy needed to provide it on a wearable rig remain unresolved.
+- The [earlier half-metre simulation](lower-ascent.md) used a different supervisor and initial state. Its completion criteria do not transfer to this experiment. A one-second pause with active motors gives no evidence for holding with the brake, handling a power loss or human use.
+- Next, check whether the unoccupied model can return weight to its feet without a reset. The [earlier return](return-trip.md) reached the starting height without modelling the floor.
+
+## Reproduce
+
+Use the [balance study dependencies](posture-path.md) and fresh output paths. The endpoint runs check the committed 90 kg result and its inputs before starting.
+
+```sh
+python -B -m scripts.continuous_climb --output tmp/check-continuous-climb.json
+python -B -m scripts.climb_range --output tmp/check-climb-range.json
+python -B -m unittest scripts.test_continuous_climb scripts.test_drive_transfer
+```
