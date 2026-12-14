@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The virtual system can climb half a metre and hold](docs/wide-contact.md)** with four wall points and an assumed 30 kg of gear at both wearer mass endpoints. Next, check whether it can return to the start without resetting the simulation. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
+**[The virtual system completed a climb and return](docs/return-trip.md)** at 60 and 120 kg with an assumed 30 kg of gear. Both models finished within 7 mm of the starting height. The lighter case fell below an older line tension threshold. Next, check an interruption during descent. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
 
 ### Earlier fit comparisons
 

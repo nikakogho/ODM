@@ -146,13 +146,58 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function returnPanel(){
+  return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
+    <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
+      <svg viewBox="0 0 334 157" role="img" aria-label="Height of the centre of mass during one virtual climb and return"></svg>
+      <div><b class="pulse-shared">Simulated height</b><b class="pulse-separate">Return target</b></div>
+      <label>Time<input id="trip-time" type="range" min="0" step="1"></label>
+      <output for="trip-time trip-kg"></output>
+    </figure><div>
+    <label>Wearer <select id="trip-kg"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+    <p id="trip-note"></p>
+    <p>Both runs use 30 kg of assumed gear. The model stays supported throughout. Ground contact is disabled. Landing and physical fit are open.</p>
+    ${source('return-trip.md','Read the results and limits')}</div></div>
+  </details>`;
+}
+function mountReturn(){
+  const panel=$('.trip-panel'),mass=$('#trip-kg'),slider=$('#trip-time');
+  const svg=panel.querySelector('svg'),out=panel.querySelector('output');
+  function update(){
+    const r=data['return-trip'][mass.value],rows=r.plot;
+    const x=t=>48+t*12,y=v=>127-v*.2;
+    const line=(series,i)=>series.map(row=>x(row[0])+','+y(row[i])).join(' ');
+    const times=[0,5,10,15,20];
+    svg.innerHTML=`<path d="M48 27H320 M48 77H320 M48 127H320" stroke="#c7d6dc" fill="none"/>
+      ${[0,250,500].map(h=>`<text x="42" y="${y(h)+4}" text-anchor="end">${h/10} cm</text>`).join('')}
+      ${times.map(t=>`<text x="${x(t)}" y="151" text-anchor="middle">${t} s</text>`).join('')}
+      <polyline fill="none" stroke="#99501f" stroke-dasharray="5 3" stroke-width="2" points="${line(rows.filter(p=>p[0]>=r.returnS),1)}"/>
+      <polyline fill="none" stroke="#11645a" stroke-width="2.6" points="${line(rows,2)}"/>
+      <path data-time stroke="#485e70" d="M0 12V133"/>
+      <circle data-position r="4.5" fill="#11645a" stroke="white" stroke-width="1.5"/>`;
+    slider.max=rows.length-1;
+    slider.value=slider.max;
+    slider.oninput=()=>{
+      const [t,target,h]=rows[Number(slider.value)];
+      svg.querySelector('[data-time]').setAttribute('transform',`translate(${x(t)},0)`);
+      svg.querySelector('[data-position]').setAttribute('transform',`translate(${x(t)},${y(h)})`);
+      out.textContent=`${t.toFixed(2)} s / ${(h/10).toFixed(1)} cm`+
+        (t>=r.returnS?` / Target ${(target/10).toFixed(1)} cm`:'');
+    };
+    slider.oninput();
+    const note=r.tension.meetsOldLimit?'':` Line tension started at ${Math.round(r.tension.startN)} N, below the older ${r.tension.oldLimitN} N threshold.`;
+    $('#trip-note').textContent=`The model dipped ${Math.abs(r.minRiseMm).toFixed(1)} mm below its start, then settled ${Math.abs(r.returnErrorMm).toFixed(1)} mm below it.${note}`;
+  }
+  mass.onchange=update;
+  update();
+}
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the simulated climb can return to its starting height.</span></li>
-    <li><b>Next test</b><span>Keep the same load and contacts through ascent, hold and descent.</span></li>
-    <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
+    <li class="now"><b>Working now</b><span>Test a power interruption during the simulated descent.</span></li>
+    <li><b>Next test</b><span>Measure how far the model drops and whether it holds at both weights.</span></li>
+    <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
   </ol>`;
 }
 function turnChart(key){
@@ -639,6 +684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${returnPanel()}
       ${guidedView.panel()}
       ${rollPanel()}
       ${routeGapPanel()}
@@ -1290,6 +1336,7 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     drawRoutes();
+    mountReturn();
     guidedView.mount($('.guided-panel'),data);
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
     if(location.hash==='#packsize'){

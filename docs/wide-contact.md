@@ -4,6 +4,8 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Recorded results](../project/wide-contact.json) | [Two-point comparison](light-pulse-response.md)
 
+The [straight return test](return-trip.md) continues from the top hold without resetting the simulation.
+
 ## What changed
 
 The [earlier dynamic model](contact-rows.md) represented each wall contact row by a single point at its centre. The [static fixture](../simulation/configs/contact-fixture-v1.json) had two points per row. We tried that lateral spacing, 40 cm each side of centre, with the same two row centres as the 30 kg simulation. Each point gets half its former row's stiffness, compression damping and force cap. All four rotate with the lower body. A point that separates contributes zero force.

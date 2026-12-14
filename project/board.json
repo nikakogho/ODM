@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the simulated climber come back down?",
-  "brief": "The model climbed half a metre and held at both 60 and 120 kg, assuming 30 kg of equipment. We still need to check the return trip. The old harness dimensions disagree with all 13 body drawings, so physical fit remains open.",
+  "focus": "The simulation climbed and came back down",
+  "brief": "Both virtual wearers finished within 7 mm of their starting height with 30 kg of assumed gear. The lighter case dipped 14 mm below the start and missed an earlier line tension threshold. We have yet to test a landing.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 328,
+      "title": "What happens if power cuts out during descent?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The model can finish a planned return. Earlier interruptions tested different equipment or motion.",
+      "next": "Compare a virtual interruption near peak downward speed with the same uninterrupted trip at 60 and 120 kg. Keep the starting state and check the recorded drop, retained contact, final motion and numerical agreement. Preserve any early stop.",
+      "source": "return-trip.md",
+      "ask": ""
+    },
+    {
       "id": 327,
       "title": "Can the model return to its starting height?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The four-contact simulation ends after climbing half a metre and holding for a second. A complete trip still needs a return.",
-      "next": "Trace the existing model through the hold. Check whether it can represent a controlled descent without resetting any state. Compare the two wearer mass endpoints or identify the first missing capability. Keep all experiments virtual and unoccupied.",
-      "source": "wide-contact.md",
+      "state": "Done",
+      "finding": "The straight climb, hold and return ran continuously at 60 and 120 kg. Both finished within 7 mm of the start and held for one second. At 60 kg the model dipped 14 mm below the start, and tension fell below an older 600 N threshold.",
+      "next": "Keep the return as the normal comparison. Ground contact was disabled. Check an interruption separately.",
+      "source": "return-trip.md",
       "ask": ""
     },
     {
@@ -3294,6 +3304,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 327,
+      "text": "Completed four continuous virtual round trips. Verified the outward frame hashes, both holds, energy and contacts. Added an interactive return chart and retained the older tension shortfall."
+    },
     {
       "date": "2026-12-14",
       "id": 326,
