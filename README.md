@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A rear waist path cleared the movement screen](docs/waist-route.md)**. The original side links crossed the forearms on all 13 standing drawings. At 30 cm back, the rear links and lines had no crossings in the retained movement scenes. Much of the recording fell outside the virtual wall. Check startup balance next. The drawing omits support thickness and equipment volume.
+**[The rear layout failed before the climb](docs/rear-start.md)**. Moving the pull back by 30 cm kept both wearer models rotating. Raising it alone passed startup. The [earlier clearance drawings](docs/waist-route.md) placed the line ends 10 cm from the simulated endpoints. Recheck those paths before choosing another layout.
 
 ### Why this is the next decision
 

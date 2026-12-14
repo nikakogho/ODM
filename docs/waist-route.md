@@ -1,6 +1,8 @@
 # One rear waist route cleared the movement screen
 
-**Take the rear comparison into a virtual balance test.** The link between the belt and the pull assembly crossed the forearms even while standing. Changing width alone did not fix it. Moving the link behind the arms and shifting the outer points back by 30 cm removed the observed surface crossings in this replay. This result says nothing about how the rig would balance or whether there is room for a physical support.
+**[Update from the balance test](rear-start.md)**. The rear layout failed startup at both masses. The drawings here end the lines at the fixture centres, 10 cm from the simulated endpoints. Recheck clearance before reuse.
+
+The link between the belt and the pull assembly crossed the forearms even while standing. Changing width alone did not fix it. Moving the link behind the arms and shifting the outer points back by 30 cm removed the observed surface crossings in this replay. This result says nothing about how the rig would balance or whether there is room for a physical support.
 
 [Compare the paths from above](http://127.0.0.1:8765/#overview) | [All results](../project/waist-route.json) | [Shoulder models](shoulder-travel.md)
 
@@ -34,7 +36,7 @@ A scene pairs one drawn body shape with one recorded frame. A crossing in any of
 - We used all 13 [synthetic profiles](rig-profiles.md), wrist midpoint and hand marker directions, fixed shoulders, and two [moving shoulder estimates](shoulder-travel.md) trained on the other recording. The latter are sensitivity checks. They cannot establish the actual motion of a joint. Each start keeps its prior 40 kg virtual equipment allowance. Wearer mass does not determine body shape.
 - A scene must keep the drawn body and route endpoints on the near side of the wall for every compared option. The width and rear comparisons use separate common sets. The rear set included at least one drawing for 1,337 and 1,412 distinct frames. Missing and rejected frames remain unknown. A separate check of the 16 pooled poses retained 69 and 79 of 208 drawings, respectively. None of those retained drawings flagged the 30 cm case.
 - We test finite segments against body triangles, including forearms, hands, thumbs, torso, head and legs. Doubling circumference sampling from 32 to 64 kept the 30 cm count at zero in 15,168 and 15,910 matched scenes. The 20 cm counts stayed at 201 and 214. A second test checked 84 cases by traversing meshes directly in world coordinates.
-- Zero-thickness segments can miss inadequate gaps, containment, movement between samples and conflicts with other equipment. The selected offset was one of four rear comparisons. There is no claim that it is minimal, safe or practical. The virtual contact model must next check the changed pull direction, turning moment and initial balance before a climb.
+- Zero-thickness segments can miss inadequate gaps, containment, movement between samples and conflicts with other equipment. The selected offset was one of four rear comparisons. There is no claim that it is minimal, safe or practical. The follow-up stopped at startup.
 
 ## Reproduce
 

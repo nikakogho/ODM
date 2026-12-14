@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One rear path cleared the movement screen",
-  "brief": "Side links crossed the forearms even while standing. Moving the links behind the waist removed those crossings in the usable drawings. Now we need to see whether the simulated wearer can balance with the pull coming from farther back.",
+  "focus": "The rear layout tipped before the climb",
+  "brief": "Moving the pull behind the arms left both simulated wearers rotating. Raising the pull points without moving them back worked at startup. We also found a 10 cm error in the earlier line drawings and are checking which results change.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 311,
+      "title": "Which earlier results change with the actual line ends?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The replay drew each line to the fixture centre, 10 cm from where the simulation applies the force. The corrected static calculation matches both reference wall loads.",
+      "next": "Verify the actual endpoints against the saved starts. Recheck the forearm conflicts and free lines on matched scenes, then check the earlier moment and travel conclusions before reusing them. Keep the balanced pull points fixed for the next route comparison.",
+      "source": "rear-start.md",
+      "ask": ""
+    },
+    {
       "id": 310,
       "title": "Can the rear layout balance at startup?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Moving the outer points behind the waist changed the direction and turning effect of the pull. The previous moving model never used this geometry.",
-      "next": "Transfer the rear path into the contact simulation at both wearer endpoints with the unchanged carried mass. Check the initial force and moment balance, startup and contact history before any climb. Keep the earlier starts as controls. If it fails, isolate the cause before considering another geometry.",
-      "source": "waist-route.md",
+      "state": "Done",
+      "finding": "The rear path failed before the climb. Both masses kept rotating at both settling steps. Raising the pull points alone passed startup. Moving them back alone failed.",
+      "next": "Keep the raised start as a control. Check the actual line ends before changing the links.",
+      "source": "rear-start.md",
       "ask": ""
     },
     {
@@ -3124,6 +3134,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 310,
+      "text": "The rear layout failed both virtual starts. Isolated the setback as the cause and corrected a 10 cm endpoint discrepancy in the balance calculation."
+    },
     {
       "date": "2026-12-14",
       "id": 309,

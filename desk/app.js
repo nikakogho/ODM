@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Test whether the rear layout can balance at startup.</span></li>
-    <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
+    <li class="now"><b>Working now</b><span>Check arm clearance again using the actual line ends from the simulation.</span></li>
+    <li><b>Next test</b><span>Keep the pull points that balance and test a different path around the arms.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -229,17 +229,27 @@ function waistDrawing(option){
   ${['60','120'].map(kg=>{
     const c=rear[kg], hits=c.hits[option];
     return `<div class="waist-count"><span>${kg} kg start</span><b>${number(hits)} of ${number(c.scenes)}</b></div>`;
-  }).join('')}`;
+  }).join('')}
+    <div class="pitch-check"><strong>Could the wall balance the pull?</strong>
+      <p>Height of the push needed relative to the centre of mass. The model permits up to ${Math.round(data['rear-start']['60'].height*100)} cm above or below.</p>
+      ${['60','120'].map(kg=>{
+        const c=data['rear-start'][kg], need=c.need[Math.max(0,option-1)];
+        const outside=Math.abs(need)>c.height;
+        return `<div class="waist-count"><span>${kg} kg start</span><b class="${outside?'outside':''}">${Math.round(Math.abs(need)*100)} cm ${need<0?'below':'above'} · ${outside?'Too far':'Within range'}</b></div>`;
+      }).join('')}
+      ${option===4 && ['60','120'].every(kg=>!data['rear-start'][kg].ready)?'<p>Both simulations kept rotating. We stopped before the climb.</p>':'<p>This checks one standing pose. Being within range alone cannot confirm balance.</p>'}
+    </div>`;
 }
 function waistPanel(){
-  return `<details class="source-list waist-path"><summary>What changed at the waist?</summary>
+  return `<details class="source-list waist-path"><summary>Why did the rear layout fail?</summary>
     <p>Looking down at a standing drawing, the side links run through the arms. Move the links toward the back to compare the replay results.</p>
     <label>Virtual path<select id="waist-option">
       <option value="0">Original side links</option><option value="1">Rear belt, same outer points</option>
       <option value="2">10 cm back</option><option value="3">20 cm back</option><option value="4" selected>30 cm back</option>
     </select></label>
     <div id="waist-result" aria-live="polite">${waistDrawing(4)}</div>
-    <p>Each count covers the whole path. A crossing in any of three shoulder models counts once per body shape and frame. The lines have no thickness. Missing movement and balance remain open.</p>
+    <p>The crossing counts use earlier drawings with thin lines ending at the fixture centres. The balance test uses the simulated line ends, 10 cm away. We need to recheck those drawings.</p>
+    ${source('rear-start.md','Check the startup results')}
     ${source('waist-route.md','See all paths and coverage')}
   </details>`;
 }
