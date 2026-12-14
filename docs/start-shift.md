@@ -29,6 +29,8 @@ The two failure modes matter. Checking only the instant after the shift would mi
 - Repeat with preparation steps of 1 and 0.5 ms. A complete run checks 20,001 or 40,001 evaluations including the endpoint. A separate 13 evaluations support the initialization audit. These are hold tests only. There is no ascent or descent.
 - The [earlier two-point test](loaded-study.md) started from a different pose. This test leaves open how the body first reaches a balanced start. The samples do not define a continuous tolerance, a physical adjustment specification or a validated fit. Only two wearer masses and a smooth virtual wall were tested.
 
+The [softer contact comparison](soft-contact.md) kept the original starting forces by doubling compression. A [single adjustment for both rows](shared-depth.md) then let us compare the same shape at different depths.
+
 ## Reproduce
 
 Generate the archived inputs using the [lighter gear instructions](light-gear.md#reproduce) including the earlier four-point runs. Use a fresh output path. The tests read only public summaries.

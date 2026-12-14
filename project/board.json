@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "A 2 mm shift broke upper contact for the 60 kg model",
-  "brief": "The earlier climbs started in balance. Shifting the lighter body 2 mm away from the wall immediately unloaded both upper points, even with less gear. The heavier body held. We will test whether this depends on how stiff the virtual contacts are.",
+  "focus": "One adjustment kept both rows loaded in all 12 virtual holds",
+  "brief": "The fixed frame missed four cases. Moving both rows together worked at 60 and 120 kg, but we knew each starting position in advance. Next we will predict the setting for a 90 kg model.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 341,
+      "title": "Can we predict a setting for a 90 kg model?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The four starting settings came from the same cases used to test them. The intermediate result is unknown.",
+      "next": "Freeze the mean frame and use the midpoint of the 60 and 120 kg offsets for each gear load. Prepare independent 90 kg starts without using their contact positions to tune the frame. Check zero and both 2 mm shifts at both steps. Stop at failure or a complete comparison before ascent.",
+      "source": "shared-depth.md",
+      "ask": ""
+    },
+    {
+      "id": 340,
+      "title": "Can both rows share one adjustment?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "One common frame with both rows moving together held for four seconds in 12 of 12 cases at both time steps. The fixed average held in eight. Each setting came from its own balanced start.",
+      "next": "Keep one adjustment in the virtual comparison. Check an unseen wearer mass without using that start to select the setting.",
+      "source": "shared-depth.md",
+      "ask": ""
+    },
+    {
       "id": 339,
       "title": "Would softer contacts keep all four points loaded?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The upper points on the 60 kg model start with only 1.43 to 1.77 mm of compression. The original contact stiffness is an assumption.",
-      "next": "Compare the current wall model with half the stiffness at matched initial force and unchanged damping. Check both wearer weights with 30 kg and the allocated 25 kg load. Stop if either 2 mm direction fails at either time step or the unchanged start no longer holds. Report the extra compression before considering another climb.",
-      "source": "start-shift.md",
+      "state": "Done",
+      "finding": "All 24 holds passed with softer contacts and separately adjusted rows. At 60 kg with 25 kg of gear, the weaker row carried as little as 12.24%. At 2.2 mm away it would already be below 10% at the start.",
+      "next": "Keep this as a comparison. Test whether both rows can move together instead of requiring two independent settings.",
+      "source": "soft-contact.md",
       "ask": ""
     },
     {
@@ -3414,6 +3434,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 340,
+      "text": "The fixed average missed four of 12 cases. A shared depth adjustment held all 12 at both time steps. The four settings spanned 17.88 mm and relied on the calibrated starts."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 339,
+      "text": "Halving the simulated contact stiffness and doubling initial compression kept all four points loaded in 24 holds. Each row was matched separately for every prepared start."
+    },
     {
       "date": "2026-12-14",
       "id": 283,

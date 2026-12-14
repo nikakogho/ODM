@@ -715,6 +715,36 @@ function contactComparison(){
     <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. The forces came from virtual points. Their supporting frame was absent.</p>
     ${source('wide-contact.md','See the motion and contact checks')}`;
 }
+function depthResult(kg,mode){
+  const variants={...data['soft-contact'][kg][mode],...data['shared-depth'][kg][mode]};
+  const rows=[['fixed','Fixed'],['translated','Together'],['separate','Separate']].map(([id,label])=>{
+    const cells=[-2,0,2].map(mm=>{
+      const {status,share}=variants[id][mm];
+      const value=status==='passed'?(share*100).toFixed(1)+'%':({separation:'Lost',share:'Low'}[status]||'Check');
+      return `<td class="shift-${status}">${value}</td>`;
+    });
+    return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
+  });
+  return `<table aria-label="Weakest row share at ${kg} kg with ${mode==='allocated'?25:30} kg of gear">
+    <thead><tr><th scope="col">Rows</th><th scope="col">2 mm away</th><th scope="col">Start</th><th scope="col">2 mm closer</th></tr></thead>
+    <tbody>${rows.join('')}</tbody></table>`;
+}
+function depthPanel(){
+  if(!data['shared-depth']||!data['soft-contact'])return '';
+  return `<section class="shift-panel depth-panel">
+    <h3>Can the two rows move together?</h3>
+    <p>We tried softer wall contacts on the balanced model. We left the rows fixed, moved both together or set each separately. Then we shifted the body.</p>
+    <div class="pulse-choices">
+      <label>Wearer <select id="depth-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+      <label>Gear <select id="depth-load"><option value="allocated">25 kg B</option><option value="reference">30 kg</option></select></label>
+    </div>
+    <div id="depth-result" aria-live="polite">${depthResult('60','allocated')}</div>
+    <p>Each percentage shows the smallest share of wall force carried by either row during a four-second hold. Both time steps had to pass. <b>Low</b> means below 10%. <b>Lost</b> means a point unloaded.</p>
+    <p>Moving both rows together held in all 12 cases. The model used a different setting for each wearer and gear combination. We still need a way to choose it without knowing the balanced position first.</p>
+    ${source('shared-depth.md','Compare the three settings')}
+    ${source('soft-contact.md','How the softer model works')}
+  </section>`;
+}
 function shiftTable(kg){
   const grid=data['start-shift'][kg];
   const label={passed:'Held',separation:'Lost',share:'Low'};
@@ -762,6 +792,7 @@ function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Wall contact, fit and climbing motion</summary>
     ${contactFit()}
     ${contactComparison()}
+    ${depthPanel()}
     ${shiftPanel()}
     <h3>Earlier tests with two wall contacts</h3>
     ${loadComparison()}
@@ -1798,6 +1829,8 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(['depth-person','depth-load'].includes(e.target.id))
+    $('#depth-result').innerHTML=depthResult($('#depth-person').value,$('#depth-load').value);
   if(e.target.id==='shift-person')$('#shift-result').innerHTML=shiftTable(Number(e.target.value));
   if(['roll-person','roll-mode'].includes(e.target.id))
     $('#roll-result').innerHTML=rollResult(Number($('#roll-person').value),$('#roll-mode').value);

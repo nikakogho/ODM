@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[One adjustment for both rows](docs/shared-depth.md)** kept all four wall points loaded in 12 of 12 simulated holds after [softening the contacts](docs/soft-contact.md). The fixed average held in eight. Each setting used prior knowledge of the balanced position. Next we will check a prediction for 90 kg.
+
 **[Starting position matters](docs/start-shift.md)**. Shifting the already balanced 60 kg model 2 mm away from the wall immediately unloaded both upper points with all three gear loads. The 120 kg model held at that shift. Next we will test how much this depends on the assumed contact stiffness.
 
 **[Where the feet end up](docs/sole-return.md)** depends on the floor and the leg position. In the original 30 kg simulation all 13 standing drawings cleared the ground with the waist at the joint. At the starting sole height, the feet crossed a hypothetical floor by 7 to 14 mm on return. Holding a left step kept them clear. In [20 follow-up simulations](docs/floor-response.md), all eight standing returns with a reacting floor stopped on unexpected ground support. Landing remains open.

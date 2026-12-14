@@ -1,0 +1,1018 @@
+{
+  "plan": {
+    "modes": [
+      "reference",
+      "allocated"
+    ],
+    "kg": [
+      60,
+      120
+    ],
+    "dt": [
+      0.001,
+      0.0005
+    ],
+    "shiftsMm": [
+      0,
+      -2,
+      2
+    ],
+    "ratio": 0.5,
+    "seconds": 4,
+    "share": 0.1,
+    "scope": "Recalibrate once per balanced start. No ascent."
+  },
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/high_cases.py": "eb35c304394168a750f96faacbd74181bec68d917315b0d4e3bcb2fa9d8c41d1",
+    "project/high-start.json": "a3888c91a5b1788f17b4d4f397419860c0eca18db19eb36b23d21d7449f296c6",
+    "project/high-response.json": "b0acbb8d1ba50114374349d21335d93e1fd78d15b75a3bfb1286643edd41ebc8",
+    "scripts/light_pulse_cases.py": "65c0d8683b560a5d10063d0fa9ccdfa269983e35e9f94aa701839324c14b406a",
+    "scripts/light_pulse_response.py": "7912e49cb175206c70eee55f4817454d47ef5ce2e963c90b74d42d2092bd537a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "project/light-pulse-response.json": "9fd9aa20a7c8729aafd7bbf01974954dfb2a4719b8ee07f4db61a8e1740acf0b",
+    "scripts/wide_contact_cases.py": "cbe7fa1abc7dccb9159eefa6a606955313adee15aeee35e08543688dc558841d",
+    "scripts/wide_contact.py": "e1ca586086d7d815d3fed6c38e245fd5798e9091aa3b6261f2c4c6143b467090",
+    "project/basket-inputs.json": "b4b153ba64ef6f5b842466fb10b7ccb9225f05c7cfa65e14a7b0b6b9c6080a4d",
+    "project/drive-prices.json": "69d6c45936cb613f80300df1f20bfe1da4fcfe561c9fa3aed840ecf4311c3ad8",
+    "project/system-screen.json": "f5eb82bc7fcda63630b8b8da87cf59c2b3fa49e5f1419e3233f163a5cf929366",
+    "project/drive-comparison.json": "994b06c37425cdcdfd0d0cf3bc07fc69c5ceaed093b73b6156081db59c499653",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/price-inputs.json": "02e2e686227565f852c062b244cddc9e8d43804645bc5ac9cb893a8bf26ba31d",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "scripts/basket_limits.py": "c003dba63f6917d27d9192364b7865efca2e1cdd9e4677acf9828a7faba6e331",
+    "project/geared-inputs.json": "481c26a99a4d754fdcf59d8a574b0ca4fb6cf1de528bc951c4aba3540a17f723",
+    "project/basket-limits.json": "32b364f5e64fcaada1390d74cfb10b45f884edcb3bde21aa17358212411d4216",
+    "project/wide-contact.json": "3163076fdc61a14a53ceaed9b8999f3c48dd4feeffb8afdc46d0405c593fb867",
+    "scripts/geared_screen.py": "0c1b5fee4b9967c350b11bde4d442cb3dd4fbda62e0929f1513ef2ecfa4c9845",
+    "scripts/light_gear_cases.py": "c65183c717fffe54ecce005da0aa31abc00f1e330598f747b99212d99cf8c34e",
+    "scripts/allocated_cases.py": "f1f6ec6596b17032aacc09f4cd1c0914e760eec101e29d8d138b4b01f53cd260",
+    "project/traction-support.json": "e9ace4ad5642eefb95810705bbdb08cb1f95e08d1289b54d7ccc19a6fae3d2a0",
+    "scripts/light_gear.py": "8c87e57a5a0b3a133e63920487b177395919f617fa648f221286d30a0d05e57c",
+    "scripts/gear_yaw.py": "e7b385a459de70437dfe9c15039a24f14a209923e029d1a28f6d3895a2e96fdc",
+    "project/geared-screen.json": "db55ff413be1b8f7b5923732158bcddc3669adc46a7952b27ba9985a7e6a4b47",
+    "project/traction-ledger.json": "00eb3271edc408c944b0f4f24641f31227752f0a4c58f5fb1325f98b63db5888",
+    "project/light-gear.json": "6a07c8f8d56d559fe7433dc2e33f95349602b150190bfb7308326fb7adacf1f2",
+    "scripts/start_shift.py": "b13ac64506b0d9dfb36b2c12f978f2c3d475e403fb29f8d5af69009741fe9ad9",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/scenarios/stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2",
+    "simulation/scenarios/integration_i2_supported_transition_3d.json": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+    "project/start-shift.json": "d8df8d894e08ed6061306449e34d56aba5faa953e8c0bc2a2a51aa9e472d4ff6",
+    "scripts/soft_contact.py": "81a7bd663354ea9bda29b1cabddc855f4c2b52cafe2ad3f8b092ba83e21b9d99"
+  },
+  "starts": [
+    {
+      "offsetMm": [
+        4.058225154397022,
+        1.7716986903106857
+      ],
+      "tips": [
+        [
+          1.798838034128502e-13,
+          0.02113967183082865,
+          0.48367294751668316
+        ],
+        [
+          -2.029088100422526e-13,
+          0.7690938438713064,
+          0.42811372921978036
+        ]
+      ],
+      "depthMm": [
+        8.116450308794043,
+        3.5433973806213714
+      ],
+      "loadsN": [
+        30.436688658077582,
+        30.436688657884403,
+        13.287740177430063,
+        13.287740177230223
+      ],
+      "wrenchError": 1.5720758028692242e-10,
+      "stiffness": 15000.0,
+      "damping": 2000.0,
+      "mode": "reference",
+      "kg": 60,
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40"
+    },
+    {
+      "offsetMm": [
+        5.390621337699741,
+        4.71712805948421
+      ],
+      "tips": [
+        [
+          1.790724392901365e-13,
+          0.022028277985784706,
+          0.4967346769759265
+        ],
+        [
+          -2.0400925906159024e-13,
+          0.7702049444189305,
+          0.44439327667674605
+        ]
+      ],
+      "depthMm": [
+        10.781242675399483,
+        9.43425611896842
+      ],
+      "loadsN": [
+        40.42966003282133,
+        40.42966003268145,
+        35.378460446204855,
+        35.37846044606496
+      ],
+      "wrenchError": 1.1191580995273441e-10,
+      "stiffness": 15000.0,
+      "damping": 2000.0,
+      "mode": "reference",
+      "kg": 120,
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157"
+    },
+    {
+      "offsetMm": [
+        4.054607289292633,
+        1.4261828001593813
+      ],
+      "tips": [
+        [
+          1.8007079195743871e-13,
+          0.0209449379282271,
+          0.4808073743324786
+        ],
+        [
+          -2.0267768219352853e-13,
+          0.7688515087899955,
+          0.4245661731683658
+        ]
+      ],
+      "depthMm": [
+        8.109214578585267,
+        2.852365600316986
+      ],
+      "loadsN": [
+        30.40955466979467,
+        30.40955466960149,
+        10.696371001288618,
+        10.69637100109544
+      ],
+      "wrenchError": 1.5986589829708694e-10,
+      "stiffness": 15000.0,
+      "damping": 2000.0,
+      "mode": "allocated",
+      "kg": 60,
+      "startHash": "b4702a6fb7e36a92218402c6c87991e950a75c491fa51f73a5b67dc27743431d"
+    },
+    {
+      "offsetMm": [
+        5.9220482928772356,
+        3.6991045809937617
+      ],
+      "tips": [
+        [
+          1.7928722389328995e-13,
+          0.021725376263909957,
+          0.4922684204744394
+        ],
+        [
+          -2.0362919684893834e-13,
+          0.7696881989895902,
+          0.43683354104661154
+        ]
+      ],
+      "depthMm": [
+        11.844096585754471,
+        7.398209161987523
+      ],
+      "loadsN": [
+        44.4153621966592,
+        44.415362196505995,
+        27.743284357526488,
+        27.743284357379938
+      ],
+      "wrenchError": 1.1990763937319578e-10,
+      "stiffness": 15000.0,
+      "damping": 2000.0,
+      "mode": "allocated",
+      "kg": 120,
+      "startHash": "0fdf1a55085a631504215716019f70f378c264fc3640c51ae49df0f9714f80d9"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": 0,
+      "calls": 20014,
+      "minShare": 0.3038968828437749,
+      "minPointN": 13.287695962338475,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.3881317890172014e-21,
+      "peakUse": 0.17972652275819495,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        30.436688658077582,
+        30.436688657884403,
+        13.287740177430063,
+        13.287740177230223
+      ],
+      "startShare": 0.3038973985773184,
+      "endSpeed": 5.2789179524457093e-14,
+      "endSpin": 9.357440652539767e-14,
+      "passed": true,
+      "maxDepthMm": 8.116456465378619,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": -2,
+      "calls": 20014,
+      "minShare": 0.20149191513994766,
+      "minPointN": 5.787740177227718,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.3306690738754696e-16,
+      "peakUse": 0.307732897380831,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        22.93668865808174,
+        22.9366886578819,
+        5.787740177427558,
+        5.787740177227718
+      ],
+      "startShare": 0.20149191513994766,
+      "endSpeed": 8.810528896572424e-10,
+      "endSpin": 6.953240370141555e-09,
+      "passed": true,
+      "maxDepthMm": 8.156107121829237,
+      "originalPassed": false
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": 2,
+      "calls": 20014,
+      "minShare": 0.2661605349087088,
+      "minPointN": 11.192103181607571,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 8.881784197001252e-16,
+      "peakUse": 0.22598456001455677,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        37.93668865808009,
+        37.93668865788025,
+        20.787740177425906,
+        20.787740177226066
+      ],
+      "startShare": 0.3539879499828874,
+      "endSpeed": 7.934256687827514e-10,
+      "endSpin": 5.017134429399596e-09,
+      "passed": true,
+      "maxDepthMm": 10.116450308821356,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": 0,
+      "calls": 40014,
+      "minShare": 0.30389688284485306,
+      "minPointN": 13.287695963937196,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 6.776263578034403e-21,
+      "peakUse": 0.1797265227563468,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        30.436688658077582,
+        30.436688657884403,
+        13.287740177430063,
+        13.287740177230223
+      ],
+      "startShare": 0.3038973985773184,
+      "endSpeed": 3.5917291149871745e-13,
+      "endSpin": 3.0054790977298234e-14,
+      "passed": true,
+      "maxDepthMm": 8.11645646537329,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": -2,
+      "calls": 40014,
+      "minShare": 0.20149191513994766,
+      "minPointN": 5.787740177227718,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.3306690738754696e-16,
+      "peakUse": 0.307732897380831,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        22.93668865808174,
+        22.9366886578819,
+        5.787740177427558,
+        5.787740177227718
+      ],
+      "startShare": 0.20149191513994766,
+      "endSpeed": 8.810347989965378e-10,
+      "endSpin": 6.9533039652574725e-09,
+      "passed": true,
+      "maxDepthMm": 8.156102151449574,
+      "originalPassed": false
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": 2,
+      "calls": 40014,
+      "minShare": 0.2661632356483822,
+      "minPointN": 11.192210740755826,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.1102230246251565e-15,
+      "peakUse": 0.22598128326249783,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        37.93668865808009,
+        37.93668865788025,
+        20.787740177425906,
+        20.787740177226066
+      ],
+      "startShare": 0.3539879499828874,
+      "endSpeed": 7.934210390896111e-10,
+      "endSpin": 5.01718104210385e-09,
+      "passed": true,
+      "maxDepthMm": 10.116450308821356,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": 0,
+      "calls": 20014,
+      "minShare": 0.46668431063382376,
+      "minPointN": 35.3773993433859,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 4.336808689942018e-19,
+      "peakUse": 0.07283877842952777,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        40.42966003282133,
+        40.42966003268145,
+        35.378460446204855,
+        35.37846044606496
+      ],
+      "startShare": 0.46668431063382376,
+      "endSpeed": 2.299802718939935e-09,
+      "endSpin": 1.1113971171995817e-08,
+      "passed": true,
+      "maxDepthMm": 10.781242675419023,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": -2,
+      "calls": 20014,
+      "minShare": 0.44993601853350534,
+      "minPointN": 27.87846044606246,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 4.440892098500626e-16,
+      "peakUse": 0.11167363669136288,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        32.929660032825495,
+        32.92966003267894,
+        27.878460446202347,
+        27.87846044606246
+      ],
+      "startShare": 0.45846607700715053,
+      "endSpeed": 9.674387372164036e-07,
+      "endSpin": 8.106740437783003e-06,
+      "passed": true,
+      "maxDepthMm": 11.008918640690979,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": 2,
+      "calls": 20014,
+      "minShare": 0.43855085404801897,
+      "minPointN": 32.46720358550892,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.7763568394002505e-15,
+      "peakUse": 0.13207333170643673,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        47.92966003282384,
+        47.92966003267729,
+        42.878460446207356,
+        42.87846044606081
+      ],
+      "startShare": 0.47218751164555256,
+      "endSpeed": 1.1751636656547124e-06,
+      "endSpin": 9.538102153318486e-06,
+      "passed": true,
+      "maxDepthMm": 12.78124267541969,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": 0,
+      "calls": 40014,
+      "minShare": 0.46668431063382376,
+      "minPointN": 35.37739938739737,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 4.336808689942018e-19,
+      "peakUse": 0.07283877843447417,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        40.42966003282133,
+        40.42966003268145,
+        35.378460446204855,
+        35.37846044606496
+      ],
+      "startShare": 0.46668431063382376,
+      "endSpeed": 2.299820291431975e-09,
+      "endSpin": 1.1113937629556336e-08,
+      "passed": true,
+      "maxDepthMm": 10.781242675419023,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": -2,
+      "calls": 40014,
+      "minShare": 0.4499398994331568,
+      "minPointN": 27.87846044606246,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 6.661338147750939e-16,
+      "peakUse": 0.11167020425332057,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        32.929660032825495,
+        32.92966003267894,
+        27.878460446202347,
+        27.87846044606246
+      ],
+      "startShare": 0.45846607700715053,
+      "endSpeed": 9.67439808440641e-07,
+      "endSpin": 8.106736509469074e-06,
+      "passed": true,
+      "maxDepthMm": 11.008917078948244,
+      "originalPassed": true
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": 2,
+      "calls": 40014,
+      "minShare": 0.43855121427818744,
+      "minPointN": 32.46728697756218,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.9984014443252818e-15,
+      "peakUse": 0.13207114402959297,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        47.92966003282384,
+        47.92966003267729,
+        42.878460446207356,
+        42.87846044606081
+      ],
+      "startShare": 0.47218751164555256,
+      "endSpeed": 1.1751611543851189e-06,
+      "endSpin": 9.538103251813055e-06,
+      "passed": true,
+      "maxDepthMm": 12.78124267541969,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": 0,
+      "calls": 20014,
+      "minShare": 0.2602144638807454,
+      "minPointN": 10.696356526873618,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.0164395367051604e-20,
+      "peakUse": 0.20822795660303317,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        30.40955466979467,
+        30.40955466960149,
+        10.696371001288618,
+        10.69637100109544
+      ],
+      "startShare": 0.26021481882761377,
+      "endSpeed": 2.1859465294056065e-13,
+      "endSpin": 7.563322260865415e-14,
+      "passed": true,
+      "maxDepthMm": 8.109219106383847,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": -2,
+      "calls": 20014,
+      "minShare": 0.12243852378530383,
+      "minPointN": 3.1963710010929347,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.3306690738754696e-16,
+      "peakUse": 0.38044784619652217,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        22.909554669798826,
+        22.909554669598986,
+        3.196371001292775,
+        3.1963710010929347
+      ],
+      "startShare": 0.12243852378530383,
+      "endSpeed": 3.449744971941888e-11,
+      "endSpin": 2.9642421385613516e-10,
+      "passed": true,
+      "maxDepthMm": 8.140024840027849,
+      "originalPassed": false
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.001,
+      "mm": 2,
+      "calls": 20014,
+      "minShare": 0.21586644569060823,
+      "minPointN": 8.425437492087795,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.1102230246251565e-15,
+      "peakUse": 0.2627788995847491,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        37.909554669797174,
+        37.909554669597334,
+        18.196371001291123,
+        18.196371001091283
+      ],
+      "startShare": 0.3243217322164726,
+      "endSpeed": 1.5626881893314464e-10,
+      "endSpin": 1.232819537563788e-09,
+      "passed": true,
+      "maxDepthMm": 10.10921457861258,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": 0,
+      "calls": 40014,
+      "minShare": 0.26021446388080305,
+      "minPointN": 10.696356526873618,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.0164395367051604e-20,
+      "peakUse": 0.2082279566029625,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        30.40955466979467,
+        30.40955466960149,
+        10.696371001288618,
+        10.69637100109544
+      ],
+      "startShare": 0.26021481882761377,
+      "endSpeed": 2.9423903711060575e-13,
+      "endSpin": 5.439252997977395e-14,
+      "passed": true,
+      "maxDepthMm": 8.109219106366083,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": -2,
+      "calls": 40014,
+      "minShare": 0.12243852378530383,
+      "minPointN": 3.1963710010929347,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.3306690738754696e-16,
+      "peakUse": 0.38044784619652217,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        22.909554669798826,
+        22.909554669598986,
+        3.196371001292775,
+        3.1963710010929347
+      ],
+      "startShare": 0.12243852378530383,
+      "endSpeed": 3.4476054466531846e-11,
+      "endSpin": 2.964331755699432e-10,
+      "passed": true,
+      "maxDepthMm": 8.140022727671337,
+      "originalPassed": false
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "dt": 0.0005,
+      "mm": 2,
+      "calls": 40014,
+      "minShare": 0.21586930005382127,
+      "minPointN": 8.425477838447382,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 8.881784197001252e-16,
+      "peakUse": 0.26277784186355735,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        37.909554669797174,
+        37.909554669597334,
+        18.196371001291123,
+        18.196371001091283
+      ],
+      "startShare": 0.3243217322164726,
+      "endSpeed": 1.5625847201943917e-10,
+      "endSpin": 1.2328587772192913e-09,
+      "passed": true,
+      "maxDepthMm": 10.10921457861258,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": 0,
+      "calls": 20014,
+      "minShare": 0.3844719259976274,
+      "minPointN": 27.74187657281102,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 2.710505431213761e-19,
+      "peakUse": 0.02961057592342017,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        44.4153621966592,
+        44.415362196505995,
+        27.743284357526488,
+        27.743284357379938
+      ],
+      "startShare": 0.3844762295628387,
+      "endSpeed": 3.1787923625851053e-10,
+      "endSpin": 3.245575806375295e-09,
+      "passed": true,
+      "maxDepthMm": 11.844096585775787,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": -2,
+      "calls": 20014,
+      "minShare": 0.3541596167486926,
+      "minPointN": 20.243284357377433,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 6.661338147750939e-16,
+      "peakUse": 0.0525821913447185,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        36.9153621966567,
+        36.915362196510145,
+        20.243284357523983,
+        20.243284357377433
+      ],
+      "startShare": 0.3541596167486926,
+      "endSpeed": 1.5278823338737175e-07,
+      "endSpin": 1.2474218946706776e-06,
+      "passed": true,
+      "maxDepthMm": 12.063496269000495,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.001,
+      "mm": 2,
+      "calls": 20014,
+      "minShare": 0.35585128413209055,
+      "minPointN": 25.403773897394455,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.7763568394002505e-15,
+      "peakUse": 0.049167570976325445,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        51.915362196655046,
+        51.9153621965085,
+        35.24328435752233,
+        35.243284357375785
+      ],
+      "startShare": 0.40435786638335725,
+      "endSpeed": 3.4737203567811805e-07,
+      "endSpin": 2.7718296078927094e-06,
+      "passed": true,
+      "maxDepthMm": 13.844096585774679,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": 0,
+      "calls": 40014,
+      "minShare": 0.38447192615684483,
+      "minPointN": 27.7418765287063,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 3.2526065174565133e-19,
+      "peakUse": 0.029610575920394355,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        44.4153621966592,
+        44.415362196505995,
+        27.743284357526488,
+        27.743284357379938
+      ],
+      "startShare": 0.3844762295628387,
+      "endSpeed": 3.17905617061372e-10,
+      "endSpin": 3.245547871458592e-09,
+      "passed": true,
+      "maxDepthMm": 11.844096585775787,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": -2,
+      "calls": 40014,
+      "minShare": 0.3541596167486926,
+      "minPointN": 20.243284357377433,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 4.440892098500626e-16,
+      "peakUse": 0.0525821913447185,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        36.9153621966567,
+        36.915362196510145,
+        20.243284357523983,
+        20.243284357377433
+      ],
+      "startShare": 0.3541596167486926,
+      "endSpeed": 1.527887062057455e-07,
+      "endSpin": 1.2474189437207002e-06,
+      "passed": true,
+      "maxDepthMm": 12.06349002824858,
+      "originalPassed": true
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "dt": 0.0005,
+      "mm": 2,
+      "calls": 40014,
+      "minShare": 0.35585136485162544,
+      "minPointN": 25.40365426050739,
+      "first": null,
+      "firstState": null,
+      "maxPowerError": 1.9984014443252818e-15,
+      "peakUse": 0.049166348132310134,
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startN": [
+        51.915362196655046,
+        51.9153621965085,
+        35.24328435752233,
+        35.243284357375785
+      ],
+      "startShare": 0.40435786638335725,
+      "endSpeed": 3.473721299701188e-07,
+      "endSpin": 2.7718266864758728e-06,
+      "passed": true,
+      "maxDepthMm": 13.844096585774679,
+      "originalPassed": true
+    }
+  ]
+}
