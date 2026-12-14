@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the revised short layout](http://127.0.0.1:8765/#carried).** The short 60 kg model balances at rest with both equipment mass estimates when the remaining upper weight sits by the front boxes. The [joint placement study](docs/packed-study.md) reproduced the wall adjustment without vertical movement. With the heavier estimate only two of nine settings balanced. Next we will check whether the moving model can start from this state.
+**[Compare gear weights](http://127.0.0.1:8765/#carried).** The [JLaser footage](docs/reference-weight.md) shows several versions and gives no verified equipment weight. Our old winding estimate was 62.1 kg. The current simulation uses a 60 kg person plus 40 kg of equipment, including about 14 kg still unassigned. Next we will check how much of the roughly 16 kg for gear units, brakes and limiters is specific to our assumptions.
+
+The [revised layout](docs/packed-study.md) balances at rest in the short model. In the [startup study](docs/loaded-study.md), one wall contact lost all load before the model settled. We have no successful climb with this layout.
 
 ### Earlier studies
 

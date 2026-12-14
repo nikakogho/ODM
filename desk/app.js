@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See what balanced at 60 kg ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare gear weights ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -431,8 +431,27 @@ function evidence(){
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${source('system-scope.md','Full project scope')}</aside></div>`;
 }
+function gearWeight(){
+  const ledger=data['traction-ledger'],trial=ledger.trialKg;
+  const pair=ledger.cases.find(c=>c.name==='PLE080');
+  const assigned=pair.endpoints.map(r=>r.subtotalKg+ledger.archived.limits.kg);
+  const mid=(Math.min(...assigned)+Math.max(...assigned))/2;
+  return `<div id="gear-weight">
+    <div class="line"><h2>How heavy is the gear?</h2>${source('reference-weight.md','Video comparison')}</div>
+    <p>JLaser shows a compact waist rig, then more equipment at the hips. I found no total weight in the video. ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=382s','Early drive')}  ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=861s','Later rig')}</p>
+    <div class="traction-plot">
+      <h3>60 kg wearer + ${trial} kg simulated gear</h3>
+      <svg class="traction-track" aria-hidden="true" viewBox="0 0 ${trial} 20" preserveAspectRatio="none">
+        <rect width="${trial}" height="20" fill="#91b9ce"/><rect width="${mid}" height="20" fill="#206782"/>
+      </svg>
+      <div class="traction-key"><span>About ${Math.round(mid)} kg assigned to parts</span><span>About ${Math.round(trial-mid)} kg unassigned</span></div>
+    </div>
+    <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
+  </div>`;
+}
 function carriedMass(){
   const estimate=data['carried-mass'];
+  const starts=data['loaded-start'];
   const runs=data['carried-balance'].rows;
   const share=(person,sign)=>{
     const row=runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained').case;
@@ -440,7 +459,17 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>The new layout balances at rest</h2>${source('packed-study.md','Latest study')}</div>
+    ${gearWeight()}
+    <div class="line"><h3>One contact loses its load during setup</h3>${source('loaded-study.md','Start study')}</div>
+    <div id="loaded-check">
+      <p>We put the short model directly into the balanced pose. All ${starts.matched} tests matched the calculation. Then we tried starting from the original pose with the wall contacts fixed in advance.</p>
+      <p>Both contacts need to carry at least <b>10% of the wall force</b>. Here is how much the weaker contact carried.</p>
+      <table><thead><tr><th>Gear estimate</th><th>Lowest during setup</th><th>After 4 seconds</th></tr></thead>
+        <tbody>${starts.rows.map((r,i)=>`<tr><td>${i?'Heavier':'Lighter'}</td><td><strong class="tilted">${(r.minimum*100).toFixed(0)}%</strong></td><td>${(r.final*100).toFixed(2)}%</td></tr>`).join('')}</tbody>
+      </table>
+      <p>The final pose looks balanced, but at least one contact lost all load on the way there. We need a starting pose that keeps both contacts loaded. No climb was run.</p>
+    </div>
+    <div class="line"><h3>What balanced at rest</h3>${source('packed-study.md','Layout study')}</div>
     ${dividedView.packed(data)}
     <div class="line"><h3>Why the boxes need to move</h3>${source('adjust-study.md','Earlier study')}</div>
     ${dividedView.adjust(data)}

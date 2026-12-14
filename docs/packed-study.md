@@ -27,7 +27,7 @@ The test keeps 16 kg centred below and 24 kg above. For the main comparison we a
 
 The two estimates share the +15 and +20 mm settings at different solved pitches. At +15 mm the heavier estimate gives only 10.00093%. At +20 mm the closest modelled box remains over 200 mm from the wall in both solutions. Force, moment, joint and contact residuals are below 0.0000001 in their respective units. All the main solutions use the hip reference. The waist convention misses the necessary depth. Failure to find a root at one sampled setting by itself cannot exclude other settings.
 
-**Scope.** These are unoccupied equilibrium calculations. The movement drawings check geometry separately. We have not initialized the moving model with the new load distribution, demonstrated stability after a disturbance, established the adjustment mechanism or accounted for all installed mass. The 16 kg lower allowance still includes 13.4 kg without a layout. This is insufficient evidence for human use.
+**Scope.** These are unoccupied equilibrium calculations. The movement drawings check geometry separately. This study did not demonstrate stability after a disturbance, establish the adjustment mechanism or account for all installed mass. The 16 kg lower allowance still includes 13.4 kg without a layout. This is insufficient evidence for human use.
 
 ## How we checked the grid optimum
 
@@ -42,9 +42,9 @@ The [joint search](../scripts/packed_search.py) maximises this score on the [arc
 
 The [refinement](../scripts/packed_clip.js) clips each triangle to the selected padded rectangles and takes the most restrictive depth across mirrored partners, poses and resolutions. It rounds back to 0.01 mm and checks the boxes again. This changes the depth constraint, so the earlier grid exclusion no longer applies. No optimum is claimed over arbitrary continuous placements.
 
-## Next check
+## Follow-up
 
-Rebuild the short model's initial state using the revised mass centres and inertia, keeping the lower assumption explicit. Compare its recovered contact positions and forces with these equilibria before running any timed simulation.
+The [moving model](loaded-study.md) reproduced all four imposed starting poses. Starting from the original geometry exposed a loss of load at one contact before the model settled.
 
 ## Reproduce
 

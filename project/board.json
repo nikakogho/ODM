@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The short model balances at rest",
-  "brief": "The new layout cleared the movement drawings and balanced with both gear weight estimates. With the heavier estimate only two of nine settings worked. Next we will check whether the climb simulation can start in that pose.",
+  "focus": "How much lighter can the gear be?",
+  "brief": "Our old estimate was 62.1 kg. The simulation uses 40 kg of gear, with about 26 kg assigned to parts. JLaser shows a compact rig but gives no verified weight. We are checking the heaviest assumptions first.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 285,
+      "title": "How much of the 16 kg drive estimate depends on our assumptions?",
+      "owner": 3,
+      "state": "Next",
+      "finding": "Gear units, brakes and limiters total 15.96 to 16.16 kg in the virtual layout. A 30 kg comparison leaves about 4 kg for all remaining functions.",
+      "next": "Compare integrated and separate drive groups against the same list of functions, mass and cost. Document omissions and avoid double counting. Stop at a supported mass range or a specific missing datum. Preserve the 40 kg control and test implications for the 60 to 120 kg wearer range.",
+      "source": "reference-weight.md",
+      "ask": ""
+    },
+    {
+      "id": 284,
+      "title": "Was JLaser carrying 60 kg of equipment?",
+      "owner": 0,
+      "state": "Done",
+      "finding": "The transcript gives no total. The compact reel test precedes the larger integrated rig. The 62.1 kg figure came from our earlier winding inventory.",
+      "next": "Keep the footage as packaging evidence. Compare complete equipment groups separately.",
+      "source": "reference-weight.md",
+      "ask": ""
+    },
+    {
+      "id": 283,
+      "title": "How close must the starting pose be to keep both contacts loaded?",
+      "owner": 2,
+      "state": "Parked",
+      "finding": "The start can be imposed but the original pose fails during preparation. A change in gear mass could change the balanced pose.",
+      "next": "After the weight comparison, test offsets from the solved poses at both time steps. Check the 10% threshold throughout. Stop before a climb.",
+      "source": "loaded-study.md",
+      "ask": ""
+    },
+    {
+      "id": 282,
+      "title": "Can the model reach balance without losing contact?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With fixed contacts the weaker share fell below 10% at 69 ms, then reached zero. Checking the final state alone missed this loss at both time steps.",
+      "next": "Keep the failed starts as controls. No ascent with this layout.",
+      "source": "loaded-study.md",
+      "ask": ""
+    },
+    {
       "id": 281,
       "title": "Can the moving model start in the new balanced pose?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The short 60 kg case uses the hip reference and the unassigned upper mass at the front group centre. Moving the unassigned 0.54 kg back by 13 mm would rule out the heavier case at the same height.",
-      "next": "Reconstruct the 24 kg upper centre and inertia from the refined layout. Keep 16 kg centred below and reproduce the old control first. Compare the frozen initial state, contact loads, pose and residuals at both estimates with the depth-only static results. Stop at a matched initialization or the first incompatible assumption before timed motion.",
-      "source": "packed-study.md",
+      "state": "Done",
+      "finding": "All four imposed balance poses matched the equations of motion at the start. The experimental import is separate from the archived checkpoint.",
+      "next": "Compare starting from the original pose with imposing the balanced pose.",
+      "source": "loaded-study.md",
       "ask": ""
     },
     {
@@ -2834,6 +2874,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 284,
+      "text": "Separated the earlier 62.1 kg inventory from the 60 kg wearer and 40 kg simulation allowance. About 26 kg is assigned in the current layout."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 282,
+      "text": "One contact lost all load before the moving model settled. The original preparation also failed the load split."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 281,
+      "text": "The short virtual body reproduced both static settings at both gear estimates. This checks only the initial state."
+    },
     {
       "date": "2026-12-14",
       "id": 281,
