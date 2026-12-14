@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See the balance test ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare rear and side boxes ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,9 +440,12 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Can the model balance before climbing?</h2>${source('spatial-start.md','Study')}</div>
+    <div class="line"><h2>Where can the equipment go?</h2>${source('posture.md','Study')}</div>
+    ${postureView.panel(data)}
+    <details id="prior-start"><summary>Earlier balance tests with the rear boxes</summary>
+    ${source('spatial-start.md','Starting balance')}
     <p>The original simulation counted the weight of the boxes at the centre of the upper body. Moving that same ${estimate.driveAndPowerKg.toFixed(1)} kg behind the body left the model rotating after four seconds. We stopped before the climb.</p>
-    ${balanceView.panel(data)}
+    ${balanceView.panel(data)}</details>
     <a class="link" href="#packsize">Compare the space needed for this equipment</a>
     <details><summary>Earlier equipment totals</summary>
     <table><thead><tr><th>Person</th><th>Estimated gear</th><th>Combined</th></tr></thead>
@@ -576,8 +579,11 @@ function render(){
     });
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
-  if(page==='Budget')balanceView.mount($('#balance-study'),data);
-  if(location.hash==='#carried')requestAnimationFrame(()=>$('#balance-study')?.scrollIntoView({block:'center'}));
+  if(page==='Budget'){
+    balanceView.mount($('#balance-study'),data);
+    postureView.mount($('#posture-check'),data);
+  }
+  if(location.hash==='#carried')requestAnimationFrame(()=>$('#carried')?.scrollIntoView({block:'start'}));
 }
 function drawer(title,html){
   modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;

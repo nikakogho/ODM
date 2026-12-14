@@ -39,7 +39,7 @@ Here y and z are the upper centre coordinates relative to the joint. The [joint 
 
 With the boxes behind the torso the upper angle would have to change by 26–37 degrees, beyond the model's soft limit in all six cases. We then kept the other external loads fixed and allowed the two contacts to share their original total normal force freely. The change in gravity moment divided by that force would move the centre of pressure down 1.21–1.42 m. The contacts are only about 0.75 m apart. Every solution requires a negative upper force. We reconstructed the reference force from elastic compression at rest, reproducing the recorded minimum share to within 0.0001. This approximation is small compared with the deficit.
 
-This rules out **reusing that lower pose and those loads** in the simplified model. A different posture or a different distribution of mass could change the result. The next check should allow the lower body to rotate and test whether the combined equations admit an equilibrium before another timed simulation.
+This rules out **reusing that lower pose and those loads** in the simplified model. A different posture or a different distribution of mass could change the result. The [follow-up comparison](posture.md) lets the lower body rotate and checks both rear and side positions for balance.
 
 ## Mass properties and checks
 

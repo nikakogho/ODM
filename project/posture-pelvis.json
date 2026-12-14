@@ -1,0 +1,593 @@
+{
+  "sources": {
+    "scripts/segment_inventory.py": "1d11134151c6caec44bce060c3098d6052ad8fd43ec3c13b766d2354c0e59c0f",
+    "scripts/segment_scope.py": "ffdcaaa841e297f4eaadfaf5a08590cde49d0103441ef957dcac681f44d7d40e",
+    "project/segment-scope.json": "13e96552859e81f25c68e4c543b4674acccacc05b57e94982e65a8d370282c38",
+    "scripts/carried_mass.py": "1a1d53fd9e0bae275a3facb81b11bd2836015316fce1c4979222924bc830132c",
+    "scripts/climb_scope.py": "50b9f0cf78f34c85679a3b03a225836831b24d5231dabee87ab2c78453470e1a",
+    "scripts/mass_bridge.py": "434e703fe58a8508ab004308d421e1a34acdd81e250c59d203ecf4ea3cd19044",
+    "project/carried-mass.json": "1930977ed85b5c9c762312d67be440c2b6774b1b4c2490379de9c6bc15315a7f",
+    "project/climb-scope.json": "1008c6a7dde5f16eeb5b39a3ff6176798f101f8ac413a99eacf94edd74f814c2",
+    "work/n10-disconnect-package-v2/candidate.json": "d6dee110c5249c0b0a8465630c946f600dfc54d9228faaabc13bb8ed1954cc7c",
+    "scripts/block_volume.py": "227e9681db2f55cfa60536c729eb10c32e4bff13abc2606c7e82a57dac8d0f90",
+    "scripts/block_volume.js": "a5261efa3799ae96a4fa8aff176b6c57eba771c445e89179decce2bba65f6a8b",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "work/n10-battery-layout-v1/candidate.json": "5d52e310cd4d2fdaf48174df5d6fe495b5a9f806d2fdf75028a1bbdd6a4698ea",
+    "scripts/block_fit.py": "a7c6836aa8c31897a46b5fd2d25b5bbc403ff684b8636997258e7aa42f7ae6f5",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a",
+    "scripts/pack_distribution.py": "e9f2362cb5b82871626846a51c8b1f2f52f326ae19ae71b2be7a644b00ed078b",
+    "project/block-fit.json": "8a63703598d4767c6604f3b05dc5ac4a02157b5f98e2769a0ee856f83cbcac26",
+    "scripts/pack_uncertainty.py": "887dda3d1fe93f734873de70608dbaba4df51194fe7d40c2a3aa267db442e081",
+    "project/pack-distribution.json": "82d85eeb692fdd35c96c702e138be9a2990c81a2c55e9d5edb87c4822b3e4a46",
+    "scripts/segment_depth.py": "43a9d8fc6f945b538d6bfb6dd5ab6e7586c365f0ba67c81a6ea80b8ace267c70",
+    "scripts/segment_depth.js": "d5069f364f35322de052c938572b7945d4317d97b5f2bc7296cfe310c8ba2210",
+    "project/segment-inventory.json": "e4a3f0f1cb77ed3055a798c446d6228cc137b4fc500ad28675fffb272556554b",
+    "scripts/segment_cases.py": "022959d00423acba62fb0efae326176bf59412f5f47bb53f96b9432adf8f0c72",
+    "project/pack-uncertainty.json": "f66156f9f5a4a6e7f2d106d9b6002b840a59a32aa43272b5fec5d8e030d797a9",
+    "scripts/pack_height.js": "48b1d6d09ba27d68beeac21eb594ff519c401db247cdf8823b99f938557ead39",
+    "scripts/pack_motion.js": "e7ea7cc1b3469f3b76b2b4131f1ad06a81349cc721653006030e22f0f5dbaab9",
+    "desk/pack-size.js": "b0cb63680c00ef71c7bf146c2174cb88a8dcd3e9c6b6685b8147e3204a920b9e",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/carried_reverse.py": "4046030d466ae0b3ae7bf45cba0bda3b110fe6ee201475a3bdf57ac1c33426c4",
+    "scripts/reverse_report.py": "4c1d144c43eb8440e4f44fa969e90b068c566ba77389bd1ea88f27a5f5552152",
+    "scripts/carried_peak.py": "31abaf4f6f10d6d14affde235150b912a1403a813d3a62b29bd86947503a9102",
+    "scripts/carried_balance.py": "568fcefda119e2c66185ad2efc9d2cf2d2dc833046b7bfafebce897df429e543",
+    "scripts/spatial_body.py": "2d1553570007dbc5b9a87a433918b42e77d9715db9e30fe9f665202f5886e2e7",
+    "scripts/spatial_body.js": "987dbe8a621f88e5c52c7061e8baf22587b8367b2ed40f9df73dd40829c63e99",
+    "project/segment-depth.json": "9c2fae81a882c58fa031d18893849a7fdc75e16dd805f81286149d39ead7ead0",
+    "project/segment-results.json": "440ecf3145aae26d380d9ab653851da7e1f6a3df7881faf3b96be4700281aab4",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "simulation/scenarios/e02_supported_reference.json": "e17032f0978f63e30dd6f6386e6d27e4449028302cb6cc696bf43c608a4d360e",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "scripts/spatial_start.py": "e9238da6464eb23796fb0f081081a98f70f641fe70becab559ab3b658f2ffbb2",
+    "simulation/scenarios/stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2",
+    "scripts/spatial_wall.py": "4e51fccfd04869e8ddd3688bb298f79c166dad1d5580003ceaeb58c4dfdebc40",
+    "scripts/spatial_sweep.py": "fba39df7fd1a32e3f24875ce26860c81fefff26e4a68c9f269656b7d1a175f46",
+    "simulation/scenarios/stage_08a_multibody_3d.json": "185c87d7cc1f64523ecd652bbc2f09813e2ab5b8fdd29e8dbf277397a559e261",
+    "project/spatial-sweep.json": "527b35bbcd03275d1f5369971e38afcf1b76578a2c30b6b57d5b378f0c460121",
+    "scripts/spatial_report.py": "98f7ea82e04fc87960fbf5e798360111d64639834b52ffe22e8ee8c20f449df3",
+    "simulation/scenarios/integration_i2_supported_transition_3d.json": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "scripts/contact_span.py": "a7ced40a397a937c5b4ae9a723396ba5dcf9b10710fa93b19eda3fd909540fa8",
+    "scripts/posture_controls.py": "d4d321d3396227a99002fbe2ef4895cf374a7cedd1b1276e9ce97b5299820e5c",
+    "project/spatial-start.json": "86bf3cb3c2ce50ad58c0c2bdd238a6cca7d52f45a43b02c51a14f72a3e90d84f",
+    "simulation/results/integration_i2/candidate_braced_hold_3d/i2_1_checkpoint.json": "eb7913e0885b9329264f41631e6ecb40e42c0450e8df4b411f8f3939a9e69b07",
+    "simulation/scenarios/integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+    "work/contact-rows-v1/summary.json": "19bf09b376553106f122d1aa53eea002ff3f6819f82fad9b3a6ef8c00659dffa",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "project/posture-controls.json": "e0caf03e21f5a403c118ef096e3cf53dfda752cd120d75bd4f09c95511b52583",
+    "scripts/posture_balance.py": "06073ddb6831e3d521340cb38f71b9de9ba4b03c1957193c78a8de506fbec255",
+    "scripts/posture_bounds.py": "ad0286055332dce6bbd2027e1e7a3f6e8b0cf82e099231579af982e6fcc84fc3",
+    "scripts/posture_pelvis.py": "33437a65134006042c6805b42e51b62ae79e85bdb3c55f6f700f4db83c7e2f12",
+    "project/posture-bounds.json": "59d21c2701586a672d5e46464f373b79a787bf43cd2477be8d3e1b5902ac8295"
+  },
+  "plan": {
+    "gaps": [
+      0,
+      11
+    ],
+    "share": 0.1,
+    "radius": 0.016,
+    "intervals": 400,
+    "angles": [
+      "registered",
+      "free"
+    ],
+    "registeredRad": 0.02
+  },
+  "rows": [
+    {
+      "kg": 60,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.0951013504513257,
+      "momentCeilingNm": -49.8986,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.0951013504513257,
+      "momentCeilingNm": -53.6933,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.0951013504513257,
+      "momentCeilingNm": -57.2797,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.0951013504513257,
+      "momentCeilingNm": -61.0743,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -3.2061,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -6.8819,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -19.4239,
+      "excluded": true
+    },
+    {
+      "kg": 60,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -23.0996,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.09596836029665028,
+      "momentCeilingNm": -46.9804,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.09596836029665028,
+      "momentCeilingNm": -50.7748,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.09596836029665028,
+      "momentCeilingNm": -54.4045,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.09596836029665028,
+      "momentCeilingNm": -58.1988,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 3.329,
+      "excluded": false
+    },
+    {
+      "kg": 70,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -0.3468,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -12.8888,
+      "excluded": true
+    },
+    {
+      "kg": 70,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -16.5645,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.09683545287831541,
+      "momentCeilingNm": -43.7574,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.09683545287831541,
+      "momentCeilingNm": -47.5515,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.09683545287831541,
+      "momentCeilingNm": -51.2245,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.09683545287831541,
+      "momentCeilingNm": -55.0185,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 10.4874,
+      "excluded": false
+    },
+    {
+      "kg": 80,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 6.8116,
+      "excluded": false
+    },
+    {
+      "kg": 80,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -5.7304,
+      "excluded": true
+    },
+    {
+      "kg": 80,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -9.4062,
+      "excluded": true
+    },
+    {
+      "kg": 90,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.0977026264589274,
+      "momentCeilingNm": -40.1719,
+      "excluded": true
+    },
+    {
+      "kg": 90,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.0977026264589274,
+      "momentCeilingNm": -43.9656,
+      "excluded": true
+    },
+    {
+      "kg": 90,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.0977026264589274,
+      "momentCeilingNm": -47.6819,
+      "excluded": true
+    },
+    {
+      "kg": 90,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.0977026264589274,
+      "momentCeilingNm": -51.4757,
+      "excluded": true
+    },
+    {
+      "kg": 90,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 18.3595,
+      "excluded": false
+    },
+    {
+      "kg": 90,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 14.6837,
+      "excluded": false
+    },
+    {
+      "kg": 90,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 2.1417,
+      "excluded": false
+    },
+    {
+      "kg": 90,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": -1.534,
+      "excluded": true
+    },
+    {
+      "kg": 100,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.09856987988748535,
+      "momentCeilingNm": -36.1511,
+      "excluded": true
+    },
+    {
+      "kg": 100,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.09856987988748535,
+      "momentCeilingNm": -39.9445,
+      "excluded": true
+    },
+    {
+      "kg": 100,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.09856987988748535,
+      "momentCeilingNm": -43.7042,
+      "excluded": true
+    },
+    {
+      "kg": 100,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.09856987988748535,
+      "momentCeilingNm": -47.4976,
+      "excluded": true
+    },
+    {
+      "kg": 100,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 27.0481,
+      "excluded": false
+    },
+    {
+      "kg": 100,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 23.3723,
+      "excluded": false
+    },
+    {
+      "kg": 100,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 10.8303,
+      "excluded": false
+    },
+    {
+      "kg": 100,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 7.1546,
+      "excluded": false
+    },
+    {
+      "kg": 110,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.09943721243044346,
+      "momentCeilingNm": -31.6028,
+      "excluded": true
+    },
+    {
+      "kg": 110,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.09943721243044346,
+      "momentCeilingNm": -35.3959,
+      "excluded": true
+    },
+    {
+      "kg": 110,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.09943721243044346,
+      "momentCeilingNm": -39.1989,
+      "excluded": true
+    },
+    {
+      "kg": 110,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.09943721243044346,
+      "momentCeilingNm": -42.9919,
+      "excluded": true
+    },
+    {
+      "kg": 110,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 36.6672,
+      "excluded": false
+    },
+    {
+      "kg": 110,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 32.9914,
+      "excluded": false
+    },
+    {
+      "kg": 110,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 20.4494,
+      "excluded": false
+    },
+    {
+      "kg": 110,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 16.7736,
+      "excluded": false
+    },
+    {
+      "kg": 120,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.1003046236580292,
+      "momentCeilingNm": -26.4082,
+      "excluded": true
+    },
+    {
+      "kg": 120,
+      "mode": "registered",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.1003046236580292,
+      "momentCeilingNm": -30.2009,
+      "excluded": true
+    },
+    {
+      "kg": 120,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.1003046236580292,
+      "momentCeilingNm": -34.0473,
+      "excluded": true
+    },
+    {
+      "kg": 120,
+      "mode": "registered",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.1003046236580292,
+      "momentCeilingNm": -37.84,
+      "excluded": true
+    },
+    {
+      "kg": 120,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 47.3389,
+      "excluded": false
+    },
+    {
+      "kg": 120,
+      "mode": "free",
+      "origin": "hip",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 43.6631,
+      "excluded": false
+    },
+    {
+      "kg": 120,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 0,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 31.1211,
+      "excluded": false
+    },
+    {
+      "kg": 120,
+      "mode": "free",
+      "origin": "waist",
+      "gapMm": 11,
+      "upperAngleRad": 0.2680479603813431,
+      "momentCeilingNm": 27.4454,
+      "excluded": false
+    }
+  ]
+}

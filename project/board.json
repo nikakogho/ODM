@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Find a balanced starting posture",
-  "brief": "With the boxes behind the torso, the model kept rotating at 60, 110 and 120 kg. We stopped before the climb. Next we will check whether changing posture can balance the same load.",
+  "focus": "Leave room for the arms",
+  "brief": "The rear boxes could not balance across the target range. The side boxes balanced at rest but got in the way of the arms. Next we will test smaller groups with the same total weight and volume.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 230,
+      "title": "Can smaller groups leave room for the arms?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The side layout balances under the model assumptions, but a large box on each side occupies space the arms need.",
+      "next": "Use the existing volume and mass estimates to compare divided layouts. Keep all entries accounted for, screen for body and harness overlaps, then check static balance on any surviving arrangements.",
+      "source": "posture.md",
+      "ask": ""
+    },
+    {
+      "id": 229,
+      "title": "Do the side boxes leave room for movement?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Both orientations overlapped all 13 standing drawings. The better one still overlapped the body or harness in 204 of 221 drawings, including 127 with arm or forearm intersections.",
+      "next": "Retire both single-box side layouts from the current comparison.",
+      "source": "posture.md",
+      "ask": ""
+    },
+    {
+      "id": 228,
+      "title": "Can the same mass balance at the sides?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 182 side cases balanced at rest and had positive local energy curvature. This assumes both contacts stay loaded and only checks motion in one plane.",
+      "next": "Keep the mass comparison separate from mesh clearance.",
+      "source": "posture.md",
+      "ask": ""
+    },
+    {
+      "id": 227,
+      "title": "Does carrying the rear group on the pelvis solve balance?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All seven masses fail the bound with the old contact adjustment range. At 60 kg even unrestricted contact rotation cannot meet the 10% minimum.",
+      "next": "Compare the same mass at the sides and check the space it occupies.",
+      "source": "posture.md",
+      "ask": ""
+    },
+    {
+      "id": 226,
+      "title": "Can posture rescue the torso layout?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across seven masses and both joint estimates, even giving all wall force to the lower contact left at least 27.03 N m of unmatched pitch moment.",
+      "next": "Test how much changes if the boxes move with the pelvis.",
+      "source": "posture.md",
+      "ask": ""
+    },
+    {
       "id": 225,
       "title": "Can a different starting posture balance the load?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The old starting pose fails even if the two wall forces can redistribute freely. The lower body was fixed in that calculation.",
-      "next": "Allow lower rotation in the virtual static equations. Check against the centred controls and retain both contact and joint constraints. Establish whether an equilibrium exists in the tested range before another climb.",
-      "source": "spatial-start.md",
+      "state": "Done",
+      "finding": "All seven centred starts reproduced with the independent static solver. The old lower posture can now rotate and translate within the model.",
+      "next": "Bound the remaining turning moment across the allowed positions.",
+      "source": "posture.md",
       "ask": ""
     },
     {
@@ -2274,6 +2324,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 229,
+      "text": "Compared equal-volume side boxes in both orientations and added an interactive rear and side preview."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 228,
+      "text": "Found side equilibria across 13 shapes, two joint references and seven masses. Checked world forces, moments and local energy derivatives."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 227,
+      "text": "Kept individual packing heights and depths together and tested the pelvis case with both limited and free contact rotation."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 226,
+      "text": "Ruled out the torso layout under the tested assumptions across the full pitch interval and packing ranges."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 225,
+      "text": "Rebuilt seven controls using the loaded support endpoints and verified the static solver against the earlier starting states."
+    },
     {
       "date": "2026-12-14",
       "id": 224,

@@ -1,0 +1,736 @@
+{
+  "sources": {
+    "scripts/segment_inventory.py": "1d11134151c6caec44bce060c3098d6052ad8fd43ec3c13b766d2354c0e59c0f",
+    "scripts/segment_scope.py": "ffdcaaa841e297f4eaadfaf5a08590cde49d0103441ef957dcac681f44d7d40e",
+    "project/segment-scope.json": "13e96552859e81f25c68e4c543b4674acccacc05b57e94982e65a8d370282c38",
+    "scripts/carried_mass.py": "1a1d53fd9e0bae275a3facb81b11bd2836015316fce1c4979222924bc830132c",
+    "scripts/climb_scope.py": "50b9f0cf78f34c85679a3b03a225836831b24d5231dabee87ab2c78453470e1a",
+    "scripts/mass_bridge.py": "434e703fe58a8508ab004308d421e1a34acdd81e250c59d203ecf4ea3cd19044",
+    "project/carried-mass.json": "1930977ed85b5c9c762312d67be440c2b6774b1b4c2490379de9c6bc15315a7f",
+    "project/climb-scope.json": "1008c6a7dde5f16eeb5b39a3ff6176798f101f8ac413a99eacf94edd74f814c2",
+    "work/n10-disconnect-package-v2/candidate.json": "d6dee110c5249c0b0a8465630c946f600dfc54d9228faaabc13bb8ed1954cc7c",
+    "scripts/block_volume.py": "227e9681db2f55cfa60536c729eb10c32e4bff13abc2606c7e82a57dac8d0f90",
+    "scripts/block_volume.js": "a5261efa3799ae96a4fa8aff176b6c57eba771c445e89179decce2bba65f6a8b",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "work/n10-battery-layout-v1/candidate.json": "5d52e310cd4d2fdaf48174df5d6fe495b5a9f806d2fdf75028a1bbdd6a4698ea",
+    "scripts/block_fit.py": "a7c6836aa8c31897a46b5fd2d25b5bbc403ff684b8636997258e7aa42f7ae6f5",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a",
+    "scripts/pack_distribution.py": "e9f2362cb5b82871626846a51c8b1f2f52f326ae19ae71b2be7a644b00ed078b",
+    "project/block-fit.json": "8a63703598d4767c6604f3b05dc5ac4a02157b5f98e2769a0ee856f83cbcac26",
+    "scripts/pack_uncertainty.py": "887dda3d1fe93f734873de70608dbaba4df51194fe7d40c2a3aa267db442e081",
+    "project/pack-distribution.json": "82d85eeb692fdd35c96c702e138be9a2990c81a2c55e9d5edb87c4822b3e4a46",
+    "scripts/segment_depth.py": "43a9d8fc6f945b538d6bfb6dd5ab6e7586c365f0ba67c81a6ea80b8ace267c70",
+    "scripts/segment_depth.js": "d5069f364f35322de052c938572b7945d4317d97b5f2bc7296cfe310c8ba2210",
+    "project/segment-inventory.json": "e4a3f0f1cb77ed3055a798c446d6228cc137b4fc500ad28675fffb272556554b",
+    "scripts/segment_cases.py": "022959d00423acba62fb0efae326176bf59412f5f47bb53f96b9432adf8f0c72",
+    "project/pack-uncertainty.json": "f66156f9f5a4a6e7f2d106d9b6002b840a59a32aa43272b5fec5d8e030d797a9",
+    "scripts/pack_height.js": "48b1d6d09ba27d68beeac21eb594ff519c401db247cdf8823b99f938557ead39",
+    "scripts/pack_motion.js": "e7ea7cc1b3469f3b76b2b4131f1ad06a81349cc721653006030e22f0f5dbaab9",
+    "desk/pack-size.js": "b0cb63680c00ef71c7bf146c2174cb88a8dcd3e9c6b6685b8147e3204a920b9e",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/carried_reverse.py": "4046030d466ae0b3ae7bf45cba0bda3b110fe6ee201475a3bdf57ac1c33426c4",
+    "scripts/reverse_report.py": "4c1d144c43eb8440e4f44fa969e90b068c566ba77389bd1ea88f27a5f5552152",
+    "scripts/carried_peak.py": "31abaf4f6f10d6d14affde235150b912a1403a813d3a62b29bd86947503a9102",
+    "scripts/carried_balance.py": "568fcefda119e2c66185ad2efc9d2cf2d2dc833046b7bfafebce897df429e543",
+    "scripts/spatial_body.py": "2d1553570007dbc5b9a87a433918b42e77d9715db9e30fe9f665202f5886e2e7",
+    "scripts/spatial_body.js": "987dbe8a621f88e5c52c7061e8baf22587b8367b2ed40f9df73dd40829c63e99",
+    "project/segment-depth.json": "9c2fae81a882c58fa031d18893849a7fdc75e16dd805f81286149d39ead7ead0",
+    "project/segment-results.json": "440ecf3145aae26d380d9ab653851da7e1f6a3df7881faf3b96be4700281aab4",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "simulation/scenarios/e02_supported_reference.json": "e17032f0978f63e30dd6f6386e6d27e4449028302cb6cc696bf43c608a4d360e",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/src/odm_sim/integration_i2_supported_transition_3d.py": "83a8cfe86deddef9476ded00b16c83a65b7a8e514ec6c30854005e8a08ddf9ff",
+    "scripts/spatial_start.py": "e9238da6464eb23796fb0f081081a98f70f641fe70becab559ab3b658f2ffbb2",
+    "simulation/scenarios/stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2",
+    "scripts/spatial_wall.py": "4e51fccfd04869e8ddd3688bb298f79c166dad1d5580003ceaeb58c4dfdebc40",
+    "scripts/spatial_sweep.py": "fba39df7fd1a32e3f24875ce26860c81fefff26e4a68c9f269656b7d1a175f46",
+    "simulation/scenarios/stage_08a_multibody_3d.json": "185c87d7cc1f64523ecd652bbc2f09813e2ab5b8fdd29e8dbf277397a559e261",
+    "project/spatial-sweep.json": "527b35bbcd03275d1f5369971e38afcf1b76578a2c30b6b57d5b378f0c460121",
+    "scripts/spatial_report.py": "98f7ea82e04fc87960fbf5e798360111d64639834b52ffe22e8ee8c20f449df3",
+    "simulation/scenarios/integration_i2_supported_transition_3d.json": "8e6e9aa31b4d245b9b4b9a9d2658b5897b5f77fef059e7fe06024c5fe089299a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "scripts/contact_span.py": "a7ced40a397a937c5b4ae9a723396ba5dcf9b10710fa93b19eda3fd909540fa8",
+    "scripts/posture_controls.py": "d4d321d3396227a99002fbe2ef4895cf374a7cedd1b1276e9ce97b5299820e5c",
+    "project/spatial-start.json": "86bf3cb3c2ce50ad58c0c2bdd238a6cca7d52f45a43b02c51a14f72a3e90d84f",
+    "simulation/results/integration_i2/candidate_braced_hold_3d/i2_1_checkpoint.json": "eb7913e0885b9329264f41631e6ecb40e42c0450e8df4b411f8f3939a9e69b07",
+    "simulation/scenarios/integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+    "work/contact-rows-v1/summary.json": "19bf09b376553106f122d1aa53eea002ff3f6819f82fad9b3a6ef8c00659dffa",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "project/posture-controls.json": "e0caf03e21f5a403c118ef096e3cf53dfda752cd120d75bd4f09c95511b52583",
+    "scripts/posture_balance.py": "06073ddb6831e3d521340cb38f71b9de9ba4b03c1957193c78a8de506fbec255",
+    "scripts/posture_bounds.py": "ad0286055332dce6bbd2027e1e7a3f6e8b0cf82e099231579af982e6fcc84fc3"
+  },
+  "plan": {
+    "midpointRadiusM": 0.016,
+    "intervals": 400,
+    "origins": [
+      "hip",
+      "waist"
+    ],
+    "gapMm": [
+      0,
+      28
+    ],
+    "followers": [
+      "trunk",
+      "pelvis"
+    ],
+    "position": "raised",
+    "upperWindowRad": 1.2,
+    "allowanceNm": 0.0001,
+    "scope": "Symmetric sagittal statics only. No timed runs."
+  },
+  "limits": [
+    -0.13195203961865692,
+    0.2680479603813431
+  ],
+  "ranges": {
+    "hip": {
+      "yMin": 0.2204042632387983,
+      "yMax": 0.3916394867612018,
+      "zMin": -0.35727093808229177,
+      "zMax": -0.22976656191770828
+    },
+    "waist": {
+      "yMin": 0.08119957573879828,
+      "yMax": 0.22429104926120175,
+      "zMin": -0.36575062558229177,
+      "zMax": -0.2373743744177083
+    }
+  },
+  "controls": [
+    {
+      "kg": 60,
+      "errors": {
+        "forceN": 4.008673286725447e-10,
+        "momentNm": 7.859822453012085e-12,
+        "jointNm": 2.0605739337042905e-13,
+        "contactN": 3.074649045029127e-11
+      },
+      "pitchErrorRad": 1.2926172641980482e-07,
+      "positionErrorM": 6.982955998760807e-08,
+      "shareError": 3.0599015262700036e-06,
+      "result": {
+        "lower": 0.06804996064586,
+        "upper": 0.1575966800774789,
+        "pl": [
+          0.0,
+          0.9215516141635772,
+          7.52405599369853
+        ],
+        "loads": [
+          70.0156203674282,
+          52.92770003406038
+        ],
+        "moment": -2.6645352591003757e-14,
+        "share": 0.4305048851878865,
+        "offset": 0.019924289277024887,
+        "soft": false
+      }
+    },
+    {
+      "kg": 70,
+      "errors": {
+        "forceN": 2.1556378205768287e-10,
+        "momentNm": 1.0255318344693887e-11,
+        "jointNm": 1.6697754290362354e-13,
+        "contactN": 1.9146215786961743e-11
+      },
+      "pitchErrorRad": 4.622239585277965e-06,
+      "positionErrorM": 2.634762642923413e-09,
+      "shareError": 1.4696970790373243e-07,
+      "result": {
+        "lower": 0.06805124850512045,
+        "upper": 0.17389736256073834,
+        "pl": [
+          0.0,
+          0.9243404517298471,
+          7.522424068241242
+        ],
+        "loads": [
+          72.85209944300308,
+          60.90311307007254
+        ],
+        "moment": 3.552713678800501e-15,
+        "share": 0.45533263284314085,
+        "offset": 0.04153127024566633,
+        "soft": false
+      }
+    },
+    {
+      "kg": 80,
+      "errors": {
+        "forceN": 2.131824819598798e-10,
+        "momentNm": 1.0432645949309665e-11,
+        "jointNm": 6.394884621840902e-14,
+        "contactN": 8.804539150461154e-12
+      },
+      "pitchErrorRad": 1.6569707248087484e-05,
+      "positionErrorM": 1.4008147211760651e-07,
+      "shareError": 1.4732969324637857e-05,
+      "result": {
+        "lower": 0.06805207692695653,
+        "upper": 0.19380157203223292,
+        "pl": [
+          0.0,
+          0.9268118149503943,
+          7.520308029988374
+        ],
+        "loads": [
+          74.46945600625422,
+          70.40099297856672
+        ],
+        "moment": 0.0,
+        "share": 0.48595827148946785,
+        "offset": 0.06724778278584775,
+        "soft": false
+      }
+    },
+    {
+      "kg": 90,
+      "errors": {
+        "forceN": 5.958127163036772e-10,
+        "momentNm": 1.6626472751631087e-11,
+        "jointNm": 3.197442310920451e-13,
+        "contactN": 1.622505005936556e-11
+      },
+      "pitchErrorRad": 3.076125886236625e-05,
+      "positionErrorM": 3.8054371171827563e-07,
+      "shareError": 3.746079740446495e-05,
+      "result": {
+        "lower": 0.06805144678370023,
+        "upper": 0.21854252452225031,
+        "pl": [
+          0.0,
+          0.9290548297677359,
+          7.51756045246282
+        ],
+        "loads": [
+          74.45524061017282,
+          81.94454366787498
+        ],
+        "moment": 4.618527782440651e-14,
+        "share": 0.4760571822644344,
+        "offset": 0.09838233792689155,
+        "soft": false
+      }
+    },
+    {
+      "kg": 100,
+      "errors": {
+        "forceN": 3.3624186794530856e-10,
+        "momentNm": 1.4456025137452821e-11,
+        "jointNm": 1.8474111129762605e-13,
+        "contactN": 7.814936508313823e-12
+      },
+      "pitchErrorRad": 1.9208917223345612e-05,
+      "positionErrorM": 2.9025263399268473e-07,
+      "shareError": 2.6613701644695453e-05,
+      "result": {
+        "lower": 0.06804888949936161,
+        "upper": 0.2498890272847027,
+        "pl": [
+          0.0,
+          0.9311483987062885,
+          7.51396889169616
+        ],
+        "loads": [
+          72.21912166285917,
+          96.28418296390497
+        ],
+        "moment": 1.4210854715202004e-14,
+        "share": 0.42859172300997284,
+        "offset": 0.13668739314183104,
+        "soft": false
+      }
+    },
+    {
+      "kg": 110,
+      "errors": {
+        "forceN": 1.5252784107356839e-10,
+        "momentNm": 1.537181001147453e-11,
+        "jointNm": 4.263256414560601e-14,
+        "contactN": 1.81076069182934e-11
+      },
+      "pitchErrorRad": 5.421714673942146e-05,
+      "positionErrorM": 1.6861736277552743e-06,
+      "shareError": 8.025522966964571e-05,
+      "result": {
+        "lower": 0.06804721622704216,
+        "upper": 0.29034855385941016,
+        "pl": [
+          0.0,
+          0.9331687035956876,
+          7.50924177075712
+        ],
+        "loads": [
+          66.92504887865712,
+          114.48230103915043
+        ],
+        "moment": -1.4210854715202004e-14,
+        "share": 0.36892137451420615,
+        "offset": 0.18442325496907414,
+        "soft": false
+      }
+    },
+    {
+      "kg": 120,
+      "errors": {
+        "forceN": 6.36806088108314e-10,
+        "momentNm": 2.674264720946423e-11,
+        "jointNm": 4.121147867408581e-13,
+        "contactN": 4.843718287172236e-12
+      },
+      "pitchErrorRad": 0.00010694594510535227,
+      "positionErrorM": 3.6698362783081282e-06,
+      "shareError": 0.00017081892410247823,
+      "result": {
+        "lower": 0.06806244683872731,
+        "upper": 0.3432710606660112,
+        "pl": [
+          0.0,
+          0.93519203084707,
+          7.503026745342633
+        ],
+        "loads": [
+          57.45406981518364,
+          137.95155545066442
+        ],
+        "moment": 7.105427357601002e-14,
+        "share": 0.29402464610226936,
+        "offset": 0.24417170321217463,
+        "soft": false
+      }
+    }
+  ],
+  "cases": [
+    {
+      "kg": 60,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -51.7122,
+        "upperSlopeNmRad": 224.452514,
+        "normalCeilingN": 147.304256
+      },
+      "middle": {
+        "momentCeilingNm": -85.5425,
+        "upperSlopeNmRad": 205.916849,
+        "normalCeilingN": 147.304256
+      }
+    },
+    {
+      "kg": 60,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 10.9277,
+        "upperSlopeNmRad": 74.138274,
+        "normalCeilingN": 147.304256
+      },
+      "middle": {
+        "momentCeilingNm": -15.8078,
+        "upperSlopeNmRad": 74.138274,
+        "normalCeilingN": 147.304256
+      }
+    },
+    {
+      "kg": 60,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -57.1514,
+        "upperSlopeNmRad": 172.710391,
+        "normalCeilingN": 147.304256
+      },
+      "middle": {
+        "momentCeilingNm": -83.7706,
+        "upperSlopeNmRad": 162.993093,
+        "normalCeilingN": 147.304256
+      }
+    },
+    {
+      "kg": 60,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": -6.9535,
+        "upperSlopeNmRad": 74.138274,
+        "normalCeilingN": 147.304256
+      },
+      "middle": {
+        "momentCeilingNm": -32.6192,
+        "upperSlopeNmRad": 74.138274,
+        "normalCeilingN": 147.304256
+      }
+    },
+    {
+      "kg": 70,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -49.5859,
+        "upperSlopeNmRad": 236.045998,
+        "normalCeilingN": 159.495928
+      },
+      "middle": {
+        "momentCeilingNm": -84.9551,
+        "upperSlopeNmRad": 216.825095,
+        "normalCeilingN": 159.495928
+      }
+    },
+    {
+      "kg": 70,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 18.4871,
+        "upperSlopeNmRad": 86.494653,
+        "normalCeilingN": 159.495928
+      },
+      "middle": {
+        "momentCeilingNm": -8.2484,
+        "upperSlopeNmRad": 86.494653,
+        "normalCeilingN": 159.495928
+      }
+    },
+    {
+      "kg": 70,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -55.635,
+        "upperSlopeNmRad": 183.66958,
+        "normalCeilingN": 159.495928
+      },
+      "middle": {
+        "momentCeilingNm": -83.1528,
+        "upperSlopeNmRad": 172.800885,
+        "normalCeilingN": 159.495928
+      }
+    },
+    {
+      "kg": 70,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 0.6058,
+        "upperSlopeNmRad": 86.494653,
+        "normalCeilingN": 159.495928
+      },
+      "middle": {
+        "momentCeilingNm": -25.0598,
+        "upperSlopeNmRad": 86.494653,
+        "normalCeilingN": 159.495928
+      }
+    },
+    {
+      "kg": 80,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -47.296,
+        "upperSlopeNmRad": 247.713252,
+        "normalCeilingN": 171.688643
+      },
+      "middle": {
+        "momentCeilingNm": -84.3778,
+        "upperSlopeNmRad": 227.881231,
+        "normalCeilingN": 171.688643
+      }
+    },
+    {
+      "kg": 80,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 26.6753,
+        "upperSlopeNmRad": 98.851032,
+        "normalCeilingN": 171.688643
+      },
+      "middle": {
+        "momentCeilingNm": -0.0602,
+        "upperSlopeNmRad": 98.851032,
+        "normalCeilingN": 171.688643
+      }
+    },
+    {
+      "kg": 80,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -54.1445,
+        "upperSlopeNmRad": 194.796074,
+        "normalCeilingN": 171.688643
+      },
+      "middle": {
+        "momentCeilingNm": -82.5446,
+        "upperSlopeNmRad": 182.91775,
+        "normalCeilingN": 171.688643
+      }
+    },
+    {
+      "kg": 80,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 8.7941,
+        "upperSlopeNmRad": 98.851032,
+        "normalCeilingN": 171.688643
+      },
+      "middle": {
+        "momentCeilingNm": -16.8715,
+        "upperSlopeNmRad": 98.851032,
+        "normalCeilingN": 171.688643
+      }
+    },
+    {
+      "kg": 90,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -44.7245,
+        "upperSlopeNmRad": 259.444325,
+        "normalCeilingN": 183.882368
+      },
+      "middle": {
+        "momentCeilingNm": -83.8109,
+        "upperSlopeNmRad": 239.064738,
+        "normalCeilingN": 183.882368
+      }
+    },
+    {
+      "kg": 90,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 35.5829,
+        "upperSlopeNmRad": 111.207411,
+        "normalCeilingN": 183.882368
+      },
+      "middle": {
+        "momentCeilingNm": 8.8474,
+        "upperSlopeNmRad": 111.207411,
+        "normalCeilingN": 183.882368
+      }
+    },
+    {
+      "kg": 90,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -52.686,
+        "upperSlopeNmRad": 206.062773,
+        "normalCeilingN": 183.882368
+      },
+      "middle": {
+        "momentCeilingNm": -81.9463,
+        "upperSlopeNmRad": 193.295165,
+        "normalCeilingN": 183.882368
+      }
+    },
+    {
+      "kg": 90,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 17.7017,
+        "upperSlopeNmRad": 111.207411,
+        "normalCeilingN": 183.882368
+      },
+      "middle": {
+        "momentCeilingNm": -7.9639,
+        "upperSlopeNmRad": 111.207411,
+        "normalCeilingN": 183.882368
+      }
+    },
+    {
+      "kg": 100,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -41.6007,
+        "upperSlopeNmRad": 271.230936,
+        "normalCeilingN": 196.077077
+      },
+      "middle": {
+        "momentCeilingNm": -83.2545,
+        "upperSlopeNmRad": 250.358549,
+        "normalCeilingN": 196.077077
+      }
+    },
+    {
+      "kg": 100,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 45.3125,
+        "upperSlopeNmRad": 123.56379,
+        "normalCeilingN": 196.077077
+      },
+      "middle": {
+        "momentCeilingNm": 18.577,
+        "upperSlopeNmRad": 123.56379,
+        "normalCeilingN": 196.077077
+      }
+    },
+    {
+      "kg": 100,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -51.2675,
+        "upperSlopeNmRad": 217.447885,
+        "normalCeilingN": 196.077077
+      },
+      "middle": {
+        "momentCeilingNm": -81.358,
+        "upperSlopeNmRad": 203.893351,
+        "normalCeilingN": 196.077077
+      }
+    },
+    {
+      "kg": 100,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 27.4313,
+        "upperSlopeNmRad": 123.56379,
+        "normalCeilingN": 196.077077
+      },
+      "middle": {
+        "momentCeilingNm": 1.7657,
+        "upperSlopeNmRad": 123.56379,
+        "normalCeilingN": 196.077077
+      }
+    },
+    {
+      "kg": 110,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -37.1238,
+        "upperSlopeNmRad": 283.066147,
+        "normalCeilingN": 208.272751
+      },
+      "middle": {
+        "momentCeilingNm": -82.7088,
+        "upperSlopeNmRad": 261.748385,
+        "normalCeilingN": 208.272751
+      }
+    },
+    {
+      "kg": 110,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 55.9781,
+        "upperSlopeNmRad": 135.920169,
+        "normalCeilingN": 208.272751
+      },
+      "middle": {
+        "momentCeilingNm": 29.2426,
+        "upperSlopeNmRad": 135.920169,
+        "normalCeilingN": 208.272751
+      }
+    },
+    {
+      "kg": 110,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -49.8997,
+        "upperSlopeNmRad": 228.933744,
+        "normalCeilingN": 208.272751
+      },
+      "middle": {
+        "momentCeilingNm": -80.7798,
+        "upperSlopeNmRad": 214.679614,
+        "normalCeilingN": 208.272751
+      }
+    },
+    {
+      "kg": 110,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 38.0969,
+        "upperSlopeNmRad": 135.920169,
+        "normalCeilingN": 208.272751
+      },
+      "middle": {
+        "momentCeilingNm": 12.4313,
+        "upperSlopeNmRad": 135.920169,
+        "normalCeilingN": 208.272751
+      }
+    },
+    {
+      "kg": 120,
+      "origin": "hip",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -27.0355,
+        "upperSlopeNmRad": 294.944108,
+        "normalCeilingN": 220.469375
+      },
+      "middle": {
+        "momentCeilingNm": -82.1739,
+        "upperSlopeNmRad": 273.222238,
+        "normalCeilingN": 220.469375
+      }
+    },
+    {
+      "kg": 120,
+      "origin": "hip",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 67.7019,
+        "upperSlopeNmRad": 148.276548,
+        "normalCeilingN": 220.469375
+      },
+      "middle": {
+        "momentCeilingNm": 40.9664,
+        "upperSlopeNmRad": 148.276548,
+        "normalCeilingN": 220.469375
+      }
+    },
+    {
+      "kg": 120,
+      "origin": "waist",
+      "follow": "trunk",
+      "envelope": {
+        "momentCeilingNm": -48.5977,
+        "upperSlopeNmRad": 240.505917,
+        "normalCeilingN": 220.469375
+      },
+      "middle": {
+        "momentCeilingNm": -80.2119,
+        "upperSlopeNmRad": 225.626981,
+        "normalCeilingN": 220.469375
+      }
+    },
+    {
+      "kg": 120,
+      "origin": "waist",
+      "follow": "pelvis",
+      "envelope": {
+        "momentCeilingNm": 49.8206,
+        "upperSlopeNmRad": 148.276548,
+        "normalCeilingN": 220.469375
+      },
+      "middle": {
+        "momentCeilingNm": 24.155,
+        "upperSlopeNmRad": 148.276548,
+        "normalCeilingN": 220.469375
+      }
+    }
+  ]
+}
