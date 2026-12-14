@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the mannequin’s hands before changing the harness",
-  "brief": "One bent-elbow pose put the thumb through the torso on all 13 builds. The next comparison uses wrist and finger observations from the recordings. The separate 120 kg balance check still fails.",
+  "focus": "Does the hand model explain the shoulder conflict?",
+  "brief": "Both clips have hand observations. The bent-elbow example comes from one clip. We are checking whether hand direction changes the result without hiding new overlaps.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,12 +23,22 @@
   ],
   "tasks": [
     {
+      "id": 103,
+      "title": "Check hand marker consistency",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The second wrist and hand markers are present, but some wrist-bar spans vary sharply.",
+      "next": "Verify the original sample clock and measure how many drawings depend on unusual marker distances.",
+      "source": "",
+      "ask": ""
+    },
+    {
       "id": 102,
       "title": "Check the hand direction against recorded markers",
       "owner": 1,
-      "state": "Next",
+      "state": "Active",
       "finding": "The model fixes each hand to its forearm. In the bent-elbow pose the drawn thumb passes through the torso on every build.",
-      "next": "Check coverage and consistency of the second wrist and finger markers on both pinned clips. If usable, compare against the original on matched frames and preserve missing cases.",
+      "next": "Compare wrist-to-hand direction against fixed hands on the same poses. Track torso and harness crossings separately.",
       "source": "waist-joint.md",
       "ask": ""
     },
@@ -1044,6 +1054,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 102,
+      "text": "Opened the hand comparison on the existing two recordings. Keep the original hand model as the control."
+    },
     {
       "date": "2026-12-14",
       "id": 101,
