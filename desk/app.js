@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See the lighter climbing simulation ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare the two climb speeds ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Did the lighter model stop on target?</h2>${source('traction-motion.md','Study')}</div>
-    ${tractionMotion()}
+    <div class="line"><h2>Did slowing down help?</h2>${source('approach-study.md','Study')}</div>
+    <div id="approach-check">${approachResult(60)}</div>
+    <details id="prior-motion"><summary>Original climb and contact forces</summary>
+      ${source('traction-motion.md','Original study')}${tractionMotion()}
+    </details>
     <details id="prior-traction"><summary>What would the climbing gear weigh?</summary>
       ${source('traction-ledger.md','Drive estimates')}${tractionStudy()}
     </details>
@@ -481,6 +484,35 @@ function carriedMass(){
       <p>The climb model assumes a mass distribution independently of the 3D viewer. ${source('carried-balance.md','Simulation details')}</p>
     </details>
   </section>`;
+}
+function approachResult(kg){
+  const rows=data['approach-study'].filter(r=>r.kg===kg);
+  const baseline=rows.find(r=>r.scale===1),slow=rows.find(r=>r.scale<1);
+  const path=r=>r.trace.map(([t,y])=>`${((t-5)*100).toFixed(2)},${((.6-y)*800).toFixed(3)}`).join(' ');
+  const legend=(r,name)=>`<div class="rise-key"><span>${name}</span><strong>${(100*r.peak).toFixed(2)} cm</strong></div>`;
+  return `<div class="approach-summary">
+    <div class="trial-people" role="group" aria-label="Simulated wearer mass">Wearer
+      ${[60,120].map(n=>`<button data-approach="${n}" aria-pressed="${kg===n}">${n} kg</button>`).join('')}
+    </div>
+    <div class="rise-keys">${legend(baseline,'Original peak')}${legend(slow,'Slower peak')}</div>
+    <p>Lowering the requested speed by 10% reduced the peak by <strong>${((baseline.peak-slow.peak)*1000).toFixed(1)} mm</strong>. ${baseline.motion?'Both climbs met the motion checks.':'Only the slower climb met the motion checks.'}</p>
+    <p class="fine">The virtual model carried 40 kg of gear, with 16 kg on the lower body. These steady climbs used no external disturbance.</p>
+  </div>
+  <div class="approach-chart" role="img" aria-label="Simulated height from 5 to 9 seconds. Original peak ${(baseline.peak*100).toFixed(2)} cm and slower peak ${(slow.peak*100).toFixed(2)} cm.">
+    <div class="rise-scale"><span>57.5 cm</span><span>50 cm</span><span>40 cm</span><span>30 cm</span></div>
+    <div class="rise-plot">
+      <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="400" height="20" fill="#fff0e7"/>
+        <path d="M0 20H400" stroke="#aa4118" stroke-dasharray="5 4"/>
+        <path d="M0 80H400" stroke="#37516a" stroke-dasharray="4 4"/>
+        <path d="M0 160H400 M0 239.5H400" stroke="#cedae4"/>
+        <polyline points="${path(baseline)}" stroke="#ab4819"/>
+        <polyline points="${path(slow)}" stroke="#106889"/>
+      </svg>
+      <div class="rise-times"><span>5 s</span><span>6 s</span><span>7 s</span><span>8 s</span><span>9 s</span></div>
+    </div>
+    <p class="fine">The target is 50 cm. The shaded area is above the 57.5 cm limit.</p>
+  </div>`;
 }
 function trialHeight(kg){
   const {limit,target,rows}=data['traction-motion'];
@@ -691,6 +723,13 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    const approach=$('#approach-check');
+    approach.onclick=e=>{
+      const button=e.target.closest('[data-approach]');
+      if(!button)return;
+      approach.innerHTML=approachResult(Number(button.dataset.approach));
+      approach.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    };
     const trials=main.querySelectorAll('[data-trial]');
     for(const button of trials)button.onclick=()=>{
       for(const option of trials)option.setAttribute('aria-pressed',option===button);

@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the lighter climbs](http://127.0.0.1:8765/#carried).** With 40 kg of virtual equipment, the 60 kg model rose too high in all six conditions even though it finished close to the target. The 120 kg model passed the motion checks. Both kept the two contacts loaded. The [endpoint trials](docs/traction-motion.md) use hypothetical weight distributions. We still need to explain the height error and find space for the equipment.
+**[Compare the two climb speeds](http://127.0.0.1:8765/#carried).** With 40 kg of virtual gear, requesting a 10% slower climb brought the 60 kg model's peak down from 58.02 cm to 56.67 cm. The study limit was 57.5 cm. Both endpoints passed steady and disturbed motion checks in the [new comparison](docs/approach-study.md). Next we will test the same change at intermediate wearer masses.
+
+**Why did we test a slower climb?** With 40 kg of virtual equipment, the 60 kg model rose too high in all six conditions even though it finished close to the target. The 120 kg model passed the motion checks. Both kept the two contacts loaded. The [endpoint trials](docs/traction-motion.md) use hypothetical weight distributions. Fitting the equipment onto the full-body model remains unresolved.
 
 **How much would the equipment weigh?** The climb simulation borrowed the weight of an older winding design. Its four calipers and their price belong to that older design. We [checked two gearbox families for the traction drive](docs/traction-ledger.md). If we keep the older allowances for the frame, interfaces and limiters, the partial estimates reach 38.0 to 38.2 kg or 41.8 kg before line handling and other missing parts. The actual mass and full cost are unknown. The [interface audit](docs/traction-support.md) found 7.983 kg of historical disconnect estimates and 1.5 kg of separate support allowances.
 

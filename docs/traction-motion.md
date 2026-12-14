@@ -9,7 +9,7 @@ The simulated target was a 50 cm rise. The [existing check](../scripts/contact_a
 | 60 kg | 580.16 to 580.19 mm | 7.00 s | 5.16 to 5.19 mm above the limit |
 | 120 kg | 560.53 to 560.57 mm | 6.54 s | At least 14.43 mm below the limit |
 
-The six peak heights at 60 kg span less than 0.03 mm. Neither changing direction nor moving 4 kg between the model segments fixed the excess rise. The next check is to compare the last part of the two simulated climbs and identify when the difference develops, keeping the same target and height limit.
+The six peak heights at 60 kg span less than 0.03 mm. Neither changing direction nor moving 4 kg between the model segments fixed the excess rise. The [follow-up comparison](approach-study.md) locates the extra rise and tests a slower simulated climb, keeping the same target and height limit.
 
 [Interactive comparison](http://127.0.0.1:8765/#carried) | [Saved trials](../project/traction-motion.json) | [What the parts could weigh](traction-support.md) | [Older simulations](carried-reverse.md)
 

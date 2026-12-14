@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The 60 kg model rose too high",
-  "brief": "With 40 kg of simulated gear, the lighter model went about 5 mm past the height limit in every test. The 120 kg model passed. Both kept contact with the wall. We are checking what happens as the climb slows down.",
+  "focus": "Slowing the climb fixed the simulated overshoot",
+  "brief": "The 60 kg model peaked at 56.67 cm, below the 57.5 cm limit. Both 60 and 120 kg passed with the slower request, including disturbances. We will check the five intermediate weights next. The equipment layout remains unverified.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 262,
+      "title": "Does the same change work between 60 and 120 kg?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "Both endpoints passed with the slower request. The result depends on a hypothetical split of the equipment.",
+      "next": "Test the intermediate 70, 80, 90, 100 and 110 kg cases under steady and both disturbed conditions. Keep the slower request fixed. Preserve failures and verify the closest or failed cases at a finer step.",
+      "source": "approach-study.md",
+      "ask": ""
+    },
+    {
+      "id": 261,
+      "title": "Are the slower cases consistent across time steps?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Every pair agreed on the outcome. All disturbed runs matched the first 76 frames of their respective steady controls. The existing phase label difference at 1.10 seconds remains.",
+      "next": "Check intermediate wearer masses with no retuning.",
+      "source": "approach-study.md",
+      "ask": ""
+    },
+    {
+      "id": 260,
+      "title": "Does the result survive both disturbance directions?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All eight disturbed trials passed. The lowest contact share across the slower steady and disturbed cases was 16.76%. The study requires 10%.",
+      "next": "Check the time steps and compare each start to its steady control.",
+      "source": "approach-study.md",
+      "ask": ""
+    },
+    {
+      "id": 259,
+      "title": "Does a slower request fix the height error?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "A 10% reduction lowered the 60 kg peak by 13.47 mm and the 120 kg peak by 9.97 mm. Both passed the steady motion checks at both time steps.",
+      "next": "Repeat with the earlier disturbances.",
+      "source": "approach-study.md",
+      "ask": ""
+    },
+    {
       "id": 258,
       "title": "Why does the 60 kg model rise too far?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The high point occurs after the model switches to settling. Changing equipment distribution alone did not resolve it.",
-      "next": "Compare the steady 60 and 120 kg trajectories through the final approach. Locate where the extra rise develops and test a single virtual explanation against the unchanged controls.",
-      "source": "traction-motion.md",
+      "state": "Done",
+      "finding": "The 60 kg model was slightly lower when settling began. It then rose another 89.76 mm compared with 68.96 mm at 120 kg. The difference developed as the climb slowed.",
+      "next": "Test the same speed change at both endpoints.",
+      "source": "approach-study.md",
       "ask": ""
     },
     {
@@ -2604,6 +2644,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 262,
+      "text": "Prioritised the unsampled masses before using this change in a full-body comparison."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 261,
+      "text": "Retained the original height failures and verified the slower results at 0.5 and 0.25 ms."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 260,
+      "text": "Tested the same 40 kg virtual load with 16 kg below and 24 kg above at both wearer endpoints."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 259,
+      "text": "Changed the virtual cruise request alone and verified the recorded speed, matched starts and unchanged limits."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 258,
+      "text": "Reproduced the four steady controls and compared the height and speed traces through the approach."
+    },
     {
       "date": "2026-12-14",
       "id": 258,
