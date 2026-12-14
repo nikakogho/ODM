@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The support now clears most arm movements",
-  "brief": "We kept the pull points that balanced at startup and bent the supports around the arms. The best drawing still crossed an upper arm in a few frames. We need to check those frames before adding thickness or equipment.",
+  "focus": "All twelve supports still cross the arms",
+  "brief": "Our earlier replay changed the support shape between intervals. Keeping one shape on the waist and checking more movement revealed a recurring conflict near the pull point. We will check that point before trying another bend.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 315,
+      "title": "Is the pull point itself in the way?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "In 521 and 515 scenes every bend had an arm crossing near the pull point. An intersection along that segment does not prove the endpoint is blocked.",
+      "next": "Measure the point against arm surfaces on the same body-local replay. Check containment as well as near misses and compare shoulder models. Separate a blocked endpoint from a blocked approach. Recheck startup if the pull moves.",
+      "source": "fixed-bends.md",
+      "ask": ""
+    },
+    {
+      "id": 314,
+      "title": "Does the same bend still win on the broader movement set?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "All twelve fixed shapes crossed the arms. The lowest count was 1,184 out of 100,984 scenes at both wearer endpoints. Choosing separately by body shape barely helped. Most shared failures included a crossing close to the pull point.",
+      "next": "Isolate the pull point before testing another bend.",
+      "source": "fixed-bends.md",
+      "ask": ""
+    },
+    {
       "id": 313,
       "title": "Do the remaining arm crossings reflect the recorded motion?",
       "owner": 2,
-      "state": "Next",
-      "finding": "At 60 and 120 kg the best route had crossings in just three and four distinct frames. No flagged drawing failed under all three shoulder models.",
-      "next": "Locate those frames and compare the projected arms with the recorded markers. Check the narrowest gaps and sampling sensitivity around them. Decide whether to change the support path or improve the motion model before adding volume.",
-      "source": "bent-support.md",
+      "state": "Done",
+      "finding": "The earlier support changed shape at the start of each replay interval. Keeping one shape on the waist retained every previous crossing and added 21 and 25. A broader arm-only check found many more conflicts outside the wall screen.",
+      "next": "Recheck all twelve alternatives using one fixed shape per replay.",
+      "source": "arm-gaps.md",
       "ask": ""
     },
     {
@@ -3154,6 +3174,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 314,
+      "text": "A wider arm-only replay changed the ranking. Even with a separate choice for each shape and frame, 631 and 628 scenes had no clear option."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 313,
+      "text": "Identified a window registration effect. A waist-fixed support kept the original crossings and added others."
+    },
     {
       "date": "2026-12-14",
       "id": 312,

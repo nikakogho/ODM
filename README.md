@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Bending the supports cut the arm crossings](docs/bent-support.md)** from 10,740 to 22 drawings at the 60 kg start and from 11,176 to 31 at 120 kg. We kept the points that [balanced at startup](docs/rear-start.md). The [corrected line ends](docs/endpoint-review.md) changed the force estimates and left the earlier waist crossing counts intact. Check the remaining upper-arm conflicts before adding support thickness or equipment.
+**[All twelve supports still cross the arms](docs/fixed-bends.md)**. The [earlier replay changed the support shape between intervals](docs/arm-gaps.md). Holding one shape fixed on the waist and checking more motion changed the ranking. Even the lowest count was 1,184 of 100,984 drawings at each wearer endpoint. Check the pull point before trying more bends.
 
 ### Why this is the next decision
 

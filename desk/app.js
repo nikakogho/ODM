@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check the few upper-arm crossings left after bending the supports.</span></li>
-    <li><b>Next test</b><span>Check space for real thickness and equipment before more climb tests.</span></li>
+    <li class="now"><b>Working now</b><span>Check if the pull point itself gets in the way of the arms.</span></li>
+    <li><b>Next test</b><span>Keep a single shape through movement and recheck balance if the pull moves.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -209,7 +209,7 @@ function clearanceResult(kg,probe){
     <p>This earlier marker check used the fixture centres. The newer waist comparison uses the actual line ends. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
 }
 function bendResult(i){
-  const {preview,cases}=data['bent-support'], [[belt,bend],[,pull]]=preview[i];
+  const cases=data['fixed-bends'], [[belt,bend],[,pull]]=data['bent-support'].preview[i];
   const point=([x,y,z])=>[260+z+.30*x,378-y];
   const {back,up,out}=cases['120'].rows[i];
   const original=point([bend[0]-out,bend[1]-up,bend[2]+back]);
@@ -217,32 +217,34 @@ function bendResult(i){
   const n=x=>x.toLocaleString('en-US');
   const rows=['60','120'].map(kg=>{
     const d=cases[kg],r=d.rows[i];
-    return `<div class="waist-count"><span>${kg} kg start</span><b>${n(r.hits)} of ${n(r.retained)}</b></div>`;
+    return `<div class="waist-count"><span>${kg} kg start</span><b>${n(r.hits)} of ${n(d.scenes)}</b></div>`;
   });
-  const parts=cases['60'].rows[i].link+cases['120'].rows[i].link;
+  const last=Object.values(cases).map(c=>c.rows[i].segments[2]);
+  const mark=b.map((v,k)=>.25*v+.75*c[k]);
   return `<svg role="img" aria-label="One side of the virtual support. The bend moves while the waist and pull point stay put." viewBox="0 0 490 457">
     <path d="M${a} L${original} L${c}" fill="none" stroke="#9db1c2" stroke-width="5" stroke-dasharray="10 9"/>
     <path d="M${a} L${b}" fill="none" stroke="#006c74" stroke-width="10"/>
-    <path d="M${b} L${c}" fill="none" stroke="#ae461f" stroke-width="10"/>
+    <path d="M${b} L${c}" fill="none" stroke="#006c74" stroke-width="10"/>
+    <path d="M${mark} L${c}" fill="none" stroke="#ae461f" stroke-width="13"/>
     ${[a,b,c].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="white" stroke="#16364b" stroke-width="5"/>`).join('')}
     <text x="${a[0]}" y="443">Waist</text><text x="${c[0]}" y="44">Pull point</text>
     <text x="${b[0]}" y="${b[1]-29}">Bend</text>
   </svg>
-  <p>Drawings with at least one crossing during movement</p>
+  <p>Drawings where a support crossed an arm or hand</p>
   ${rows.join('')}
-  <p>${parts?'Both parts of the support crossed the arms in the replay.':'Only the orange section between the bend and the pull point crossed the arms.'} The free lines stayed clear in these drawings.</p>`;
+  <p>The orange section was involved in ${n(last[0])} and ${n(last[1])} of those crossings, respectively.</p>`;
 }
 function bendPanel(){
-  const rows=data['bent-support'].cases['60'].rows;
-  const baseline=kg=>data['waist-route'].rear[kg].hits[1].toLocaleString('en-US');
-  return `<details class="source-list bend-panel"><summary>How much did bending the support help?</summary>
-    <p>One side of the model, viewed at an angle. The dashed route shows the original support from the rear of the belt. It crossed the body in ${baseline(60)} drawings at the 60 kg start and ${baseline(120)} at 120 kg. The pull point stays fixed.</p>
+  const {rows,best}=data['fixed-bends']['60'];
+  return `<details class="source-list bend-panel"><summary>Where do the arms cross the support?</summary>
+    <p>The dashed line shows the original support. Compare twelve bends with the pull point held in place. Orange marks the last quarter of the section leading to that point.</p>
     <label>Bend position<select id="bend-option">
-      ${rows.map((r,i)=>`<option value="${i}"${i===10?' selected':''}>${r.back/10} back · ${r.up/10} up · ${r.out/10} out (cm)</option>`).join('')}
+      ${rows.map((r,i)=>`<option value="${i}"${i===best?' selected':''}>${r.back/10} back · ${r.up/10} up · ${r.out/10} out (cm)</option>`).join('')}
     </select></label>
-    <div id="bend-result" aria-live="polite">${bendResult(10)}</div>
-    <p>These are thin lines. Support thickness, weight and space for equipment are still unknown.</p>
-    ${source('bent-support.md','See the comparison')}
+    <div id="bend-result" aria-live="polite">${bendResult(best)}</div>
+    <p>We checked 13 body shapes across 7,768 frames from one climber. This comparison leaves out the wall, free lines and support thickness.</p>
+    ${source('fixed-bends.md','See the wider comparison')}
+    ${source('arm-gaps.md','Why the counts changed')}
     ${source('endpoint-review.md','Check the corrected line ends')}
   </details>`;
 }

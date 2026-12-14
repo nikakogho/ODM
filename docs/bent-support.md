@@ -1,6 +1,8 @@
 # Bending the support cleared most of the arm crossings
 
-**Keep the pull points fixed and investigate the last few upper-arm conflicts.** The earlier [rear layout](rear-start.md) moved the pull back and failed startup. Here we moved just the bend between the belt and each pull point. The most promising drawing had 22 and 31 flagged scenes. None of the 12 options cleared the whole comparison.
+**[Revised comparison](fixed-bends.md)**. The earlier replay below reset the support geometry between intervals. The wider waist-fixed check changed the ranking.
+
+**Earlier results.** The earlier [rear layout](rear-start.md) moved the pull back and failed startup. Here we moved just the bend between the belt and each pull point. The most promising drawing had 22 and 31 flagged scenes. None of the 12 options cleared the whole comparison.
 
 [Compare on the dashboard](http://127.0.0.1:8765/#overview) | [Results for all twelve options](../project/bent-support.json) | [Corrected line ends](endpoint-review.md)
 
