@@ -6,6 +6,8 @@ These are comparisons against 30 kg of gear and a historical $2,000 project figu
 
 [Try the comparisons](http://127.0.0.1:8765/#budget) | [Calculated results](../project/basket-limits.json) | [New sources](../project/basket-inputs.json) | [Existing prices](drive-prices.md)
 
+The [follow-up comparison](geared-screen.md) checks lighter brake and gearbox examples and contrasts them with compact geared motors.
+
 ## What we counted
 
 One modeled wearer carries the drive and power supply. For this comparison we charge the wearer with the full 40 m inventory. We pay for one 150 ft stock rope. Only one harness is worn, regardless of stock count.

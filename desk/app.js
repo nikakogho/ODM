@@ -1341,6 +1341,27 @@ function weightStudy(){
       <p class="fine">Catalogue comparison only. No purchase proposed.</p></div>
     </div>`;
 }
+function gearedResult(index){
+  const d=data['geared-screen'],r=d.integrated[index],price=r.prices[0];
+  const label=r.ratedNm===null?`The listing gives ${r.otherNm} Nm without saying whether that is a continuous rating.`:
+    `The listing gives ${r.seller==='Xrobo'?'about ':''}${r.ratedNm} Nm rated torque. For a 120 kg wearer, the ideal estimate is ${r.ideal120Nm.toFixed(2)} Nm per side with all the rope, or ${r.dry120Nm.toFixed(2)} Nm without its weight.${r.seller==='Xrobo'?' That is too close to call.':''}`;
+  return `<div class="geared-stats">
+    <div><span>Partial gear weight</span><strong>${r.partialKg.toFixed(1)} kg</strong></div>
+    <div><span>New items priced</span><strong>${money(price.newUsd)}</strong></div>
+    <div><span>Including past spending</span><strong>${money(price.withPaidUsd)}</strong></div></div>
+    <p>${label} The earlier simulation with 30 kg of gear reached ${d.peakNm.toFixed(2)} Nm of line load on one side during ascent.</p>`;
+}
+function gearedPanel(){
+  const d=data['geared-screen'];
+  return `<section class="card inset wide" id="geared-study">
+    <div class="line"><h2>Could the rig weigh closer to 25 kg?</h2>${source('geared-screen.md','Evidence')}</div>
+    <p>Compare two compact geared motors with the separate motors, gears and brakes in the ${d.originalKg[0].toFixed(1)} to ${d.originalKg[1].toFixed(1)} kg estimate. Both examples count one M/L harness and 40 m of rope.</p>
+    <label for="geared-choice">Catalogue example</label>
+    <select id="geared-choice">${d.integrated.map((r,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(r.seller)}</option>`).join('')}</select>
+    <div id="geared-result" aria-live="polite">${gearedResult(1)}</div>
+    <p class="fine">The listings disagree. Braking performance and fit are unknown. Battery and control costs remain open. These figures are for comparison only.</p>
+  </section>`;
+}
 function pairLimits(index,which){
   const p=data['basket-limits'],r=p.stock[index],c=r.cases[which];
   const unknown=Object.entries(r.wornGrams).filter(([,g])=>g===null).map(([s])=>s);
@@ -1390,7 +1411,7 @@ function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   const scope=data['climb-scope'];
-  return `<div class="columns">${driveBasket()}<section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
+  return `<div class="columns">${gearedPanel()}${driveBasket()}<section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} Prices from ${date(options.asOf)} include the same optional $155 measurement example. Fabrication, testing, delivery and the rest of the wearable remain unpriced.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>+${money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
@@ -1508,6 +1529,7 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    $('#geared-choice').onchange=e=>$('#geared-result').innerHTML=gearedResult(e.target.value);
     const stock=$('#basket-choice'),pairs=$('#pair-choice');
     const updateLimits=()=>$('#pair-result').innerHTML=pairLimits(stock.value,pairs.value);
     stock.onchange=()=>{

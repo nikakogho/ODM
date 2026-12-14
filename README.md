@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare brakes and gearboxes together](docs/basket-limits.md)**. Counting the same example harness, rope and drive puts the partial estimate at 32.11 to 32.31 kg and $2,411.31 including $416.29 spent. The [budget view](http://127.0.0.1:8765/#budget) shows what is left for replacements and unfinished work as you change the harness stock. No purchase proposed.
+**Test 25 kg of equipment next.** The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. The next simulation changes mass alone. No hardware has been selected.
+
+[Separate brakes and gearboxes](docs/basket-limits.md) weigh more. Counting the same example harness, rope and drive puts the partial estimate at 32.11 to 32.31 kg and $2,411.31 including $416.29 spent. The [budget view](http://127.0.0.1:8765/#budget) shows what is left for replacements and unfinished work as you change the harness stock. No purchase proposed.
 
 **[Making both sides move together](docs/equal-motion.md)** cut peak tilt by about 90% in the simulated sideways disturbance. The load became less even. This still uses two motors. Even subtracting one gearbox from the cheapest partial estimate leaves $2,171.32 including past spending. The [one-motor simulation](docs/single-motor.md) used about 24% more battery energy at 60 kg and 44% more at 120 kg for the same half metre. Keep two motors as the baseline.
 

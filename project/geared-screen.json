@@ -1,0 +1,560 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/high_cases.py": "eb35c304394168a750f96faacbd74181bec68d917315b0d4e3bcb2fa9d8c41d1",
+    "project/high-start.json": "a3888c91a5b1788f17b4d4f397419860c0eca18db19eb36b23d21d7449f296c6",
+    "project/high-response.json": "b0acbb8d1ba50114374349d21335d93e1fd78d15b75a3bfb1286643edd41ebc8",
+    "scripts/light_pulse_cases.py": "65c0d8683b560a5d10063d0fa9ccdfa269983e35e9f94aa701839324c14b406a",
+    "scripts/light_pulse_response.py": "7912e49cb175206c70eee55f4817454d47ef5ce2e963c90b74d42d2092bd537a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "project/light-pulse-response.json": "9fd9aa20a7c8729aafd7bbf01974954dfb2a4719b8ee07f4db61a8e1740acf0b",
+    "scripts/wide_contact_cases.py": "cbe7fa1abc7dccb9159eefa6a606955313adee15aeee35e08543688dc558841d",
+    "scripts/wide_contact.py": "e1ca586086d7d815d3fed6c38e245fd5798e9091aa3b6261f2c4c6143b467090",
+    "project/basket-inputs.json": "b4b153ba64ef6f5b842466fb10b7ccb9225f05c7cfa65e14a7b0b6b9c6080a4d",
+    "project/drive-prices.json": "69d6c45936cb613f80300df1f20bfe1da4fcfe561c9fa3aed840ecf4311c3ad8",
+    "project/system-screen.json": "f5eb82bc7fcda63630b8b8da87cf59c2b3fa49e5f1419e3233f163a5cf929366",
+    "project/drive-comparison.json": "994b06c37425cdcdfd0d0cf3bc07fc69c5ceaed093b73b6156081db59c499653",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/price-inputs.json": "02e2e686227565f852c062b244cddc9e8d43804645bc5ac9cb893a8bf26ba31d",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "scripts/basket_limits.py": "c003dba63f6917d27d9192364b7865efca2e1cdd9e4677acf9828a7faba6e331",
+    "project/geared-inputs.json": "481c26a99a4d754fdcf59d8a574b0ca4fb6cf1de528bc951c4aba3540a17f723",
+    "project/basket-limits.json": "32b364f5e64fcaada1390d74cfb10b45f884edcb3bde21aa17358212411d4216",
+    "project/wide-contact.json": "3163076fdc61a14a53ceaed9b8999f3c48dd4feeffb8afdc46d0405c593fb867",
+    "scripts/geared_screen.py": "0c1b5fee4b9967c350b11bde4d442cb3dd4fbda62e0929f1513ef2ecfa4c9845"
+  },
+  "loads": {
+    "radiusM": 0.03,
+    "tailN": 40.0,
+    "equipmentKg": 30.0,
+    "thresholdMps": 0.001,
+    "gravity": 9.80665,
+    "records": [
+      {
+        "person": 60,
+        "sign": 0,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "999b29703a1f7354c71e4b927aab76e412b9fc75de5115a3e74f3fc4b0ccea91",
+        "peakAllNm": 12.314565345157112,
+        "seconds": 6.0745,
+        "lowNm": 12.118397230963216,
+        "peakNm": 12.293905808241895,
+        "travelMeanNm": 12.225387422316905,
+        "peakRpm": 42.380572834854384
+      },
+      {
+        "person": 60,
+        "sign": 0,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "999b29703a1f7354c71e4b927aab76e412b9fc75de5115a3e74f3fc4b0ccea91",
+        "peakAllNm": 12.314565345155284,
+        "seconds": 6.0745,
+        "lowNm": 12.11839723096877,
+        "peakNm": 12.293905808252552,
+        "travelMeanNm": 12.225387422316858,
+        "peakRpm": 42.3805728348624
+      },
+      {
+        "person": 60,
+        "sign": 1,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "4dc2f511c78a51e15232a733f8071e3c70f1c41be9d7c38965463300c68281af",
+        "peakAllNm": 12.713091341178837,
+        "seconds": 6.0825,
+        "lowNm": 11.988594820656143,
+        "peakNm": 12.713091341178837,
+        "travelMeanNm": 12.227267335152538,
+        "peakRpm": 45.03326345010303
+      },
+      {
+        "person": 60,
+        "sign": 1,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "4dc2f511c78a51e15232a733f8071e3c70f1c41be9d7c38965463300c68281af",
+        "peakAllNm": 12.567135196342397,
+        "seconds": 6.197,
+        "lowNm": 11.7044500344595,
+        "peakNm": 12.567135196342397,
+        "travelMeanNm": 12.21892984605967,
+        "peakRpm": 40.197820136266024
+      },
+      {
+        "person": 60,
+        "sign": -1,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "9a2895135cb25c48fd4648e236dc200fa7dddc4364cb7731b02fb0365ce2be2d",
+        "peakAllNm": 12.567135196343324,
+        "seconds": 6.197,
+        "lowNm": 11.704450034458688,
+        "peakNm": 12.567135196343324,
+        "travelMeanNm": 12.218929846059714,
+        "peakRpm": 40.19782013615728
+      },
+      {
+        "person": 60,
+        "sign": -1,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "9a2895135cb25c48fd4648e236dc200fa7dddc4364cb7731b02fb0365ce2be2d",
+        "peakAllNm": 12.713091341182146,
+        "seconds": 6.0825,
+        "lowNm": 11.988594820648487,
+        "peakNm": 12.713091341182146,
+        "travelMeanNm": 12.227267335152488,
+        "peakRpm": 45.03326345007539
+      },
+      {
+        "person": 60,
+        "sign": 0,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "cb4bf38ed4b00e94f8e58050bbcbdfd399c4e921980947c8a6b73dc0ce39107e",
+        "peakAllNm": 12.314693142934093,
+        "seconds": 6.0725,
+        "lowNm": 12.11856449852536,
+        "peakNm": 12.293828520559122,
+        "travelMeanNm": 12.22538302375832,
+        "peakRpm": 42.38120370749735
+      },
+      {
+        "person": 60,
+        "sign": 0,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "cb4bf38ed4b00e94f8e58050bbcbdfd399c4e921980947c8a6b73dc0ce39107e",
+        "peakAllNm": 12.314693142932216,
+        "seconds": 6.0725,
+        "lowNm": 12.11856449852448,
+        "peakNm": 12.293828520569997,
+        "travelMeanNm": 12.225383023758297,
+        "peakRpm": 42.38120370749885
+      },
+      {
+        "person": 60,
+        "sign": 1,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "b29c69cb27c3251306cb7ea5f86b4ab9aafe52ff7d373715c34630ea7037d93e",
+        "peakAllNm": 12.713040435339506,
+        "seconds": 6.08075,
+        "lowNm": 11.988450373788801,
+        "peakNm": 12.713040435339506,
+        "travelMeanNm": 12.227218734230341,
+        "peakRpm": 45.03375985093944
+      },
+      {
+        "person": 60,
+        "sign": 1,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "b29c69cb27c3251306cb7ea5f86b4ab9aafe52ff7d373715c34630ea7037d93e",
+        "peakAllNm": 12.567045460563241,
+        "seconds": 6.1955,
+        "lowNm": 11.699215401338927,
+        "peakNm": 12.567045460563241,
+        "travelMeanNm": 12.218968197710158,
+        "peakRpm": 40.19811648398225
+      },
+      {
+        "person": 60,
+        "sign": -1,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "73882bb37b83e6a11a565a65a6c7fd93283afc45a45b3c13ecd2e7ff6c570bad",
+        "peakAllNm": 12.567045460564222,
+        "seconds": 6.1955,
+        "lowNm": 11.699215401346878,
+        "peakNm": 12.567045460564222,
+        "travelMeanNm": 12.21896819771019,
+        "peakRpm": 40.19811648395602
+      },
+      {
+        "person": 60,
+        "sign": -1,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "73882bb37b83e6a11a565a65a6c7fd93283afc45a45b3c13ecd2e7ff6c570bad",
+        "peakAllNm": 12.7130404353317,
+        "seconds": 6.08075,
+        "lowNm": 11.988450373780767,
+        "peakNm": 12.7130404353317,
+        "travelMeanNm": 12.227218734230352,
+        "peakRpm": 45.033759850984104
+      },
+      {
+        "person": 120,
+        "sign": 0,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "9ffcf988b8c1350df1c8e39684bfc86141f413ab1be9a53645bdebef282d43fb",
+        "peakAllNm": 21.49127179938787,
+        "seconds": 5.59,
+        "lowNm": 20.953415392115684,
+        "peakNm": 21.343304318475145,
+        "travelMeanNm": 21.187582619954178,
+        "peakRpm": 42.45869398052342
+      },
+      {
+        "person": 120,
+        "sign": 0,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "9ffcf988b8c1350df1c8e39684bfc86141f413ab1be9a53645bdebef282d43fb",
+        "peakAllNm": 21.49127179938499,
+        "seconds": 5.59,
+        "lowNm": 20.95341539209904,
+        "peakNm": 21.343304318477795,
+        "travelMeanNm": 21.18758261995407,
+        "peakRpm": 42.45869398053953
+      },
+      {
+        "person": 120,
+        "sign": 1,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "6293fca79a6baa359798251e42121140261c801070a2830fe82c9d0577177f6d",
+        "peakAllNm": 22.048170882351965,
+        "seconds": 5.458,
+        "lowNm": 20.64945902298013,
+        "peakNm": 22.048170882351965,
+        "travelMeanNm": 21.186637266874328,
+        "peakRpm": 45.76828265452462
+      },
+      {
+        "person": 120,
+        "sign": 1,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "6293fca79a6baa359798251e42121140261c801070a2830fe82c9d0577177f6d",
+        "peakAllNm": 21.906528079163607,
+        "seconds": 5.562,
+        "lowNm": 20.171319441341474,
+        "peakNm": 21.906528079163607,
+        "travelMeanNm": 21.182963800083133,
+        "peakRpm": 41.010561624777814
+      },
+      {
+        "person": 120,
+        "sign": -1,
+        "dt": 0.0005,
+        "side": "left",
+        "framesHash": "705d0d00f8fa7ef8e878a515d1751c70672947779234e208852ddc34865bc73f",
+        "peakAllNm": 21.906528079165764,
+        "seconds": 5.562,
+        "lowNm": 20.171319441345133,
+        "peakNm": 21.906528079165764,
+        "travelMeanNm": 21.18296380008328,
+        "peakRpm": 41.01056162479447
+      },
+      {
+        "person": 120,
+        "sign": -1,
+        "dt": 0.0005,
+        "side": "right",
+        "framesHash": "705d0d00f8fa7ef8e878a515d1751c70672947779234e208852ddc34865bc73f",
+        "peakAllNm": 22.04817088237505,
+        "seconds": 5.458,
+        "lowNm": 20.649459022973065,
+        "peakNm": 22.04817088237505,
+        "travelMeanNm": 21.186637266874275,
+        "peakRpm": 45.76828265454746
+      },
+      {
+        "person": 120,
+        "sign": 0,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "e418c76ff6cc98d76788ec1066ce46a6a50b4bf36723f61886f1aca604eadc8c",
+        "peakAllNm": 21.490618344987716,
+        "seconds": 5.589,
+        "lowNm": 20.95312908099422,
+        "peakNm": 21.3432332151168,
+        "travelMeanNm": 21.18757840735141,
+        "peakRpm": 42.45878089477449
+      },
+      {
+        "person": 120,
+        "sign": 0,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "e418c76ff6cc98d76788ec1066ce46a6a50b4bf36723f61886f1aca604eadc8c",
+        "peakAllNm": 21.49061834499248,
+        "seconds": 5.589,
+        "lowNm": 20.953129080991594,
+        "peakNm": 21.3432332151081,
+        "travelMeanNm": 21.18757840735132,
+        "peakRpm": 42.45878089478654
+      },
+      {
+        "person": 120,
+        "sign": 1,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "3ff579f919e9222ddc26f4859970a202fc4c1478893a8ef4b14c28a6a665b457",
+        "peakAllNm": 22.04808534220133,
+        "seconds": 5.457,
+        "lowNm": 20.6493145088012,
+        "peakNm": 22.04808534220133,
+        "travelMeanNm": 21.186591211173596,
+        "peakRpm": 45.768381285408076
+      },
+      {
+        "person": 120,
+        "sign": 1,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "3ff579f919e9222ddc26f4859970a202fc4c1478893a8ef4b14c28a6a665b457",
+        "peakAllNm": 21.906383508089597,
+        "seconds": 5.56175,
+        "lowNm": 20.16177444750736,
+        "peakNm": 21.906383508089597,
+        "travelMeanNm": 21.18299147769172,
+        "peakRpm": 41.01072102852938
+      },
+      {
+        "person": 120,
+        "sign": -1,
+        "dt": 0.00025,
+        "side": "left",
+        "framesHash": "345e29fa9c0c3015a38c52f27cccd05a38489ab8b563818c029fa3240ea552fb",
+        "peakAllNm": 21.906383508099232,
+        "seconds": 5.56175,
+        "lowNm": 20.16177444749734,
+        "peakNm": 21.906383508099232,
+        "travelMeanNm": 21.182991477691935,
+        "peakRpm": 41.01072102855677
+      },
+      {
+        "person": 120,
+        "sign": -1,
+        "dt": 0.00025,
+        "side": "right",
+        "framesHash": "345e29fa9c0c3015a38c52f27cccd05a38489ab8b563818c029fa3240ea552fb",
+        "peakAllNm": 22.048085342217252,
+        "seconds": 5.457,
+        "lowNm": 20.649314508762558,
+        "peakNm": 22.048085342217252,
+        "travelMeanNm": 21.186591211173532,
+        "peakRpm": 45.76838128553507
+      }
+    ]
+  },
+  "integrated": [
+    {
+      "seller": "Robokits",
+      "pairUsd": 135.76,
+      "partialKg": 24.62934,
+      "dryKg": 21.34934,
+      "prices": [
+        {
+          "count": 1,
+          "newUsd": 923.7,
+          "withPaidUsd": 1339.99,
+          "remainingUsd": 660.01,
+          "outside": 1395
+        },
+        {
+          "count": 2,
+          "newUsd": 1243.69,
+          "withPaidUsd": 1659.98,
+          "remainingUsd": 340.02,
+          "outside": 403
+        },
+        {
+          "count": 3,
+          "newUsd": 1563.68,
+          "withPaidUsd": 1979.97,
+          "remainingUsd": 20.03,
+          "outside": 11
+        }
+      ],
+      "ratedNm": 15,
+      "otherNm": null,
+      "hypotheticalW": 188.5,
+      "ideal60Nm": 11.248955,
+      "ideal120Nm": 20.07494,
+      "dry120Nm": 19.592453,
+      "installedKg": null,
+      "completeUsd": null
+    },
+    {
+      "seller": "Xrobo",
+      "pairUsd": 134.49,
+      "partialKg": 24.70934,
+      "dryKg": 21.42934,
+      "prices": [
+        {
+          "count": 1,
+          "newUsd": 922.43,
+          "withPaidUsd": 1338.72,
+          "remainingUsd": 661.28,
+          "outside": 1395
+        },
+        {
+          "count": 2,
+          "newUsd": 1242.42,
+          "withPaidUsd": 1658.71,
+          "remainingUsd": 341.29,
+          "outside": 403
+        },
+        {
+          "count": 3,
+          "newUsd": 1562.41,
+          "withPaidUsd": 1978.7,
+          "remainingUsd": 21.3,
+          "outside": 11
+        }
+      ],
+      "ratedNm": 20,
+      "otherNm": null,
+      "hypotheticalW": 251.33,
+      "ideal60Nm": 11.260723,
+      "ideal120Nm": 20.086708,
+      "dry120Nm": 19.604221,
+      "installedKg": null,
+      "completeUsd": null
+    },
+    {
+      "seller": "Robodo",
+      "pairUsd": 150.39,
+      "partialKg": 23.90934,
+      "dryKg": 20.62934,
+      "prices": [
+        {
+          "count": 1,
+          "newUsd": 938.33,
+          "withPaidUsd": 1354.62,
+          "remainingUsd": 645.38,
+          "outside": 1395
+        },
+        {
+          "count": 2,
+          "newUsd": 1258.32,
+          "withPaidUsd": 1674.61,
+          "remainingUsd": 325.39,
+          "outside": 403
+        },
+        {
+          "count": 3,
+          "newUsd": 1578.31,
+          "withPaidUsd": 1994.6,
+          "remainingUsd": 5.4,
+          "outside": 11
+        }
+      ],
+      "ratedNm": null,
+      "otherNm": 30,
+      "hypotheticalW": 376.99,
+      "ideal60Nm": 11.143043,
+      "ideal120Nm": 19.969028,
+      "dry120Nm": 19.486541,
+      "installedKg": null,
+      "completeUsd": null
+    }
+  ],
+  "separate": [
+    {
+      "gear": "PLE080",
+      "partialKg": [
+        28.98934,
+        29.18934
+      ],
+      "pairUsd": 479.98,
+      "leftAfterCellExamplesUsd": [
+        [
+          148.07,
+          92.07
+        ],
+        [
+          -171.92,
+          -227.92
+        ],
+        [
+          -491.91,
+          -547.91
+        ]
+      ],
+      "forGearsAndGapsKg": 6.21066,
+      "brakePriceUsd": null
+    },
+    {
+      "gear": "EGL34-G16",
+      "partialKg": null,
+      "pairUsd": 240,
+      "leftAfterCellExamplesUsd": [
+        [
+          388.05,
+          332.05
+        ],
+        [
+          68.06,
+          12.06
+        ],
+        [
+          -251.93,
+          -307.93
+        ]
+      ],
+      "forGearsAndGapsKg": 6.21066,
+      "brakePriceUsd": null
+    },
+    {
+      "gear": "ZPLF90",
+      "partialKg": [
+        35.98934
+      ],
+      "pairUsd": 398,
+      "leftAfterCellExamplesUsd": [
+        [
+          230.05,
+          174.05
+        ],
+        [
+          -89.94,
+          -145.94
+        ],
+        [
+          -409.93,
+          -465.93
+        ]
+      ],
+      "forGearsAndGapsKg": 6.21066,
+      "brakePriceUsd": null
+    }
+  ],
+  "paidUsd": 416.29,
+  "originalKg": [
+    32.10934,
+    32.30934
+  ],
+  "keptKg": 18.30934,
+  "compatible": null,
+  "bookedSavingsUsd": null
+}

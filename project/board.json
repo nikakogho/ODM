@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The example rig exceeds the simulated weight",
-  "brief": "With 40 m of rope, one full-body harness and a frame allowance, the estimate is already 32.1 to 32.3 kg and $2,411 including $416 spent. The simulation assumed 30 kg. We are comparing lighter, cheaper brakes and gearboxes together.",
+  "focus": "A lighter drive is worth testing in simulation",
+  "brief": "Three examples put the partial rig near 24 kg and $1,350 including past spending. Battery and control costs are missing. The sellers disagree about torque and braking, so we will test the effect of 25 kg of gear with the existing simulated drive.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 333,
+      "title": "Does reducing assumed gear to 25 kg change the climb?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The compact catalogue estimates justify testing a lighter load. The 120 kg steady calculation is sensitive to how much line the wearer carries.",
+      "next": "Keep the original simulated drive and four contacts. Change only the assumed gear mass with the same proportional split. Recheck the initial balance, then the original straight and sideways climbs at 60 and 120 kg and both steps. Report line torque while taking up line. Stop at a failed prerequisite or a matched comparison.",
+      "source": "geared-screen.md",
+      "ask": ""
+    },
+    {
       "id": 332,
       "title": "Can lighter brake and gearbox examples close both gaps?",
       "owner": 3,
-      "state": "Next",
-      "finding": "The one-size comparison leaves about 8.89 kg and $572 to $628 for both replacement pairs and all outstanding items after the battery cell examples. Two sizes leave about half the money.",
-      "next": "Check the strongest alternatives with documented price and mass, including integrated options, against the same inventory. Keep missing functions explicit. Stop when a materially different comparison emerges or the listings cannot establish one. Do not repeat layout tuning without a better inventory.",
-      "source": "basket-limits.md",
+      "state": "Done",
+      "finding": "Three integrated drive listings bring the partial estimate to 23.9 to 24.7 kg and $1,339 to $1,355 including past spending. The listings disagree about torque and braking. The older 30 kg simulations at 120 kg needed over 20 Nm of line torque on each side during take-up.",
+      "next": "Check 25 kg as a mass assumption only. Keep power, controls, braking, fit and actual costs open.",
+      "source": "geared-screen.md",
       "ask": ""
     },
     {
@@ -3344,6 +3354,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 332,
+      "text": "Rechecked both sides of 12 virtual climbs. Compared three compact drive listings and three separate gearbox examples. No component selected or saving booked."
+    },
     {
       "date": "2026-12-14",
       "id": 331,
