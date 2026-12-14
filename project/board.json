@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The virtual climb tipped sideways",
-  "brief": "The model completed the straight climb. When we added a sideways disturbance it tilted too far in all eight runs. Those runs also failed a numerical check, so we are verifying the result before changing the design.",
+  "focus": "The sideways tilt came first",
+  "brief": "All eight sideways tests tipped too far before the numerical error exceeded its limit. The lines sometimes moved in opposite directions. We are testing how much separate control matters before choosing a cheaper drive.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 301,
+      "title": "Can both drives share a command while the lines move separately?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The virtual drives already requested equal tensions. In each disturbed climb, one side paid out as the other took in at 16 recorded times before the tilt fault.",
+      "next": "Compare the original independent commands with their common mean in the same two-drive simulation. Check quiet controls, mirrored 60 and 120 kg cases, both time steps and incoming energy. Stop the comparison at the first fault of either model or a numerical failure. No inference of a physical motor count.",
+      "source": "roll-timing.md",
+      "ask": ""
+    },
+    {
       "id": 300,
       "title": "Is the first tilt fault numerically reliable?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The two time steps gave the same sampled tilt time, but interface energy mismatch exceeded 0.02 J. The largest tension over the full 120 kg run also moved by 25 N.",
-      "next": "Locate the first interface error and peak tension relative to the tilt fault. Use the existing roll controls and the shortest replay needed to isolate the prefix. Verify against stored frame and sensor hashes, check finer steps only if needed, and preserve full-run failures.",
-      "source": "roll-response.md",
+      "state": "Done",
+      "finding": "Both time steps and both directions triggered the tilt limit at 2.885 s for 60 kg and 2.765 s for 120 kg. The energy error first exceeded its limit at least 0.486 s later. Every replay matched the archived frames and readings.",
+      "next": "Compare models up to the first fault only. Keep all eight complete runs marked as failures.",
+      "source": "roll-timing.md",
       "ask": ""
     },
     {
@@ -3024,6 +3034,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 300,
+      "text": "All eight replays reproduced the first tilt fault before the energy error reached its limit. The later motion remains unresolved. Both lines sometimes moved in opposite directions despite matching target tensions."
+    },
     {
       "date": "2026-12-14",
       "id": 299,

@@ -1,6 +1,6 @@
 # What happened when the simulated wearer tipped sideways?
 
-**All four straight climbs finished. All eight sideways disturbances triggered the tilt limit.** The simulator also failed an energy check in all eight disturbed climbs. First check when the numerical error became too large. Until then, keep the two independent drives as a comparison and leave the motor count open.
+**All four straight climbs finished. All eight sideways disturbances triggered the tilt limit.** The simulator also failed an energy check in all eight disturbed climbs. The [timing replay](roll-timing.md) later confirmed the controller detected excessive tilt before the numerical error crossed its limit. The full-run failures remain.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Results](../project/roll-response.json) | [Earlier force comparison](central-pull.md) | [Slower climb](approach-study.md)
 
@@ -37,7 +37,7 @@ The eight disturbed runs continued to 14 s and never completed the mission. Both
 | 60 kg | 0.04729 J | 0.02360 J | 0.0125 N |
 | 120 kg | 0.08191 J | 0.04087 J | 25.235 N |
 
-The summary gives maxima over the entire run. We need a time history of the error and peak tension to judge whether the motion up to the first fault is reliable. Agreement on a sampled timestamp alone does not settle that question.
+The summary gives maxima over the entire run. The subsequent [time history](roll-timing.md) separates the first fault from the later numerical errors. Agreement on a sampled timestamp alone does not settle that question.
 
 All four quiet input, initial state, trajectory and frame hashes matched the earlier 40 kg controls. Each disturbed run shared 76 initial frames with its control and passed the applied torque and timing checks. The historical heavy start used 66.743 kg of equipment, hence the separate false `matchesOlderHeavyStart` flag. We retained the phase label difference at 1.10 s and any unpaired final frames. No missing reading was filled in.
 

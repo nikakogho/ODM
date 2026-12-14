@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Can the model handle a sideways disturbance?](docs/roll-response.md)** All four straight climbs finished. All eight disturbed climbs triggered the tilt limit and failed a numerical energy check. We need to establish when the error crossed its limit before drawing design conclusions.
+**[The sideways tilt came first](docs/roll-timing.md)**. All four straight climbs finished. All eight disturbed climbs crossed the tilt limit before the numerical error grew too large. The lines sometimes moved in opposite directions despite equal tension targets. Next we will test one shared command while allowing the lines to move separately.
 
 **[Could one central pull replace two?](docs/central-pull.md)** A central pull closely matched the total force in the equal-tension turn comparison, but missed a turning effect. Keep two points in the virtual model. The motor count is open.
 

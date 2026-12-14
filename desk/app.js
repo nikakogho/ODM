@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the simulation is accurate up to the first tilt fault.</span></li>
+    <li class="now"><b>Working now</b><span>Test whether both drives can share one command while the lines move separately.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -170,16 +170,19 @@ function rollPanel(){
     <label for="roll-person">Simulated wearer</label>
     <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select>
     <div id="roll-result" aria-live="polite">${rollResult(60)}</div>
-    <p>Peak gap compares the two line tensions before a recorded fault or through the full quiet climb. Both time steps show the tilt fault under load, but the disturbed runs failed an energy check. These times and gaps are provisional.</p>
-    ${source('roll-response.md','Checks and limitations')}
+    <p>Peak gap is the largest sampled difference in line tension before the tilt fault or over the whole straight climb. The lines sometimes moved in opposite directions even with the same target tension.</p>
+    ${source('roll-timing.md','How we checked the timing')}
   </details>`;
 }
 function rollResult(kg){
   const rows=data['roll-response'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
+  const checks=data['roll-timing'].rows.filter(r=>r.kg===kg);
+  const first=Math.min(...checks.map(r=>r.firstMismatchS));
   return `<table><thead><tr><th>Tip</th><th>Tilt fault</th><th>Peak gap</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>
-    <td>${r.firstFrameFault==null?'None':r.firstFrameFault.toFixed(2)+' s'}</td>
-    <td>${r.motion.tensionGapN<.01?'&lt;0.01':r.motion.tensionGapN.toFixed(1)} N</td></tr>`).join('')}</tbody></table>`;
+    <td>${r.firstFrameFault==null?'None':checks.find(c=>c.dt===r.dt&&c.sign===r.sign).faultS.toFixed(3)+' s'}</td>
+    <td>${r.motion.tensionGapN<.01?'&lt;0.01':r.motion.tensionGapN.toFixed(1)} N</td></tr>`).join('')}</tbody></table>
+    <p>In all four disturbed runs, the tilt fault came before the energy error exceeded its limit. The earliest numerical failure was at ${first.toFixed(4)} s. The later motion remains uncertain.</p>`;
 }
 function momentResult(key,split){
   const v=data['central-pull'][key][split];
