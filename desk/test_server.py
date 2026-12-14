@@ -109,6 +109,10 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['share-exception']['byModel']['shoulders']['both'], 1783)
         self.assertEqual(self.data['path-clips']['combined']['recorded'], 596)
         self.assertEqual(self.data['path-clips']['combined']['quarter'], 900)
+        self.assertEqual(self.data['belt-front']['0']['waist'], 3)
+        self.assertEqual(self.data['belt-front']['13.5']['waist'], 0)
+        self.assertEqual(self.data['belt-front']['18']['first'], 0)
+        self.assertEqual(self.data['front-motion']['recorded']['0']['new'], 0)
         self.assertEqual(self.data['panel-opposition'], 5418)
         self.assertEqual(self.data['chest-rim']['step']['direct']['crossing'], 1)
         self.assertEqual(self.data['chest-rim']['recorded']['remesh']['crossing'], 7835)
@@ -168,12 +172,12 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(comparison['survey']['either']['harness']['total'], 943)
         thighs = self.data['thigh-shape']['all']['standing']['1.2']
         self.assertEqual((thighs['bands'], thighs['both'], thighs['bandsOnly']), (694, 466, 228))
-        for name in ('leg-choice-view.js', 'head-view.js', 'shoulder-blend.js', 'setting-view.js', 'shoulder-front.js', 'belt-curve.js', 'shoulder-shape.js', 'shoulder-view.js', 'waist-width.js', 'waist-anchor.js', 'waist-rims.js', 'rim-view.js', 'rig-joins.js', 'waist-ring.js', 'join-view.js', 'torso-view.js', 'panel-spacing.js', 'balance-view.js', 'thigh-view.js', 'chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
+        for name in ('chest-rim.js', 'belt-front.js', 'front-view.js', 'leg-choice-view.js', 'head-view.js', 'shoulder-blend.js', 'setting-view.js', 'shoulder-front.js', 'belt-curve.js', 'shoulder-shape.js', 'shoulder-view.js', 'waist-width.js', 'waist-anchor.js', 'waist-rims.js', 'rim-view.js', 'rig-joins.js', 'waist-ring.js', 'join-view.js', 'torso-view.js', 'panel-spacing.js', 'balance-view.js', 'thigh-view.js', 'chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

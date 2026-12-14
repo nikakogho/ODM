@@ -73,13 +73,13 @@ const rimView=(()=>{
         <p>Only partly. In one pose, even a straight line between two ends is ${b.floor.worst.toFixed(1)}% longer than the path between them when standing. At full width this lower bound was ${a.floor.worst.toFixed(1)}%. The largest edge change can occur in a different pose.</p>
       </details>`;
   }
-  function draw(tile,scene){
+  function draw(tile,scene,center=44,zoom=3.75){
     const belt=waistRims.waist(scene),m=rigModel;
     const parts=[];
     let count=0;
     function mesh(part,color,indices=part.indices,both=false){
       if(!indices.length)return;
-      const obj=m.normals({...part,positions:part.positions.map((x,i)=>i%3===1?162+(x-44)*3.75:x*3.75)});
+      const obj=m.normals({...part,positions:part.positions.map((x,i)=>i%3===1?162+(x-center)*zoom:x*zoom)});
       parts.push({...obj,color,indices});
       if(both)parts.push({...obj,color,indices:indices.slice().reverse(),normals:obj.normals.map(v=>-v)});
     }
@@ -131,5 +131,5 @@ const rimView=(()=>{
     }
     pose('stand');
   }
-  return {panel,widthPanel,mount};
+  return {panel,widthPanel,mount,draw};
 })();

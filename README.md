@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Compare belt shapes](http://127.0.0.1:8765/#beltfront).** Lowering the top of the belt in front cleared seven virtual drawings with crossings across three poses. Both shapes left [forearm crossings](docs/belt-front.md) in 29 drawings from two climbs. Next we need to check whether the blocks in the model represent enough space for the carried equipment.
+
 **[Compare chest joins](http://127.0.0.1:8765/#chestjoin).** Ending the upper panels at the chest band's lower edge cleared panel crossings there in two sampled climbs. Local length errors rose. In a right step, [the same three models](docs/chest-rim.md) showed belt crossings across six panel layouts. The original drawing stays in the viewer.
 
 **[Compare moving panels](http://127.0.0.1:8765/#sharing).** Sharing some length between front and opposite back panels improved both upper-panel errors in 86,848 drawings of typical poses. A [recorded turn](docs/panel-share.md) exposed losses on 1,783 of 5,428 models. [Limiting the change](docs/panel-opposition.md) avoided those increases, often by keeping the original targets. Moving the panels themselves introduced folds and belt crossings.

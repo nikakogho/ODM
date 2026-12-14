@@ -45,7 +45,7 @@ The [resolution test](../project/rim-density.json) checked Direct on all 5,428 r
 
 We then repeated all six comparisons on those three models only, increasing the starting band resolution from 28 to 56 and 112. Each combination kept its named results. Previously unflagged models were not retested on the finer rings. All tests retained five columns across each panel.
 
-**Next decision.** Check whether the two bands themselves overlap in the difficult step. Compare their local separation and how each front panel leaves the belt before changing any lengths. Keep the full-body constraints and both controls.
+The [belt comparison](belt-front.md) separated band crossings from the direction of the panels at both rims. It then tested two dips in the upper edge of the belt.
 
 ## Repeat
 
