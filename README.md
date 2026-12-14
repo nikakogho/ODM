@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The lift skips entry from standing](docs/ascent-panels.md).** Across all three straight lifts torso inclination changed by less than one degree per run. The model starts already supported. We paused extra sizing work after checking 5,428 drawings in motion. Next we will check whether the virtual feet can start on a common floor.
+**[The virtual feet start 9–30 cm above the floor](docs/start-floor.md).** Lowering the model closes the gap but leaves a tipping moment at fixed angles. Next we will check whether changing posture can keep the model balanced as weight transfers from the feet to the lines. The [supported lift](docs/ascent-panels.md) skips that transition.
 
 | Major step | Where it stands |
 | --- | --- |

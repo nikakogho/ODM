@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The virtual lift skips the move from standing into support",
-  "brief": "We paused work on extra sizes. Across 5,428 drawings, dividing nine settings between more sizes gave little benefit in motion. In the straight lift torso tilt changed by less than one degree. We need to check the missing transition.",
+  "focus": "The lift starts with the feet 9 to 30 cm in the air",
+  "brief": "Lowering the model brings the feet to the floor. At fixed body angles the model cannot stay balanced as the lines take over. Next we will check whether changing posture can keep it balanced.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 362,
+      "title": "Can the model change posture as its feet unload?",
+      "owner": 2,
+      "state": "Next",
+      "source": "start-floor.md",
+      "ask": "",
+      "finding": "At the fixed starting angles a wider sole helps early in the transfer but cannot offset the remaining pitch moment at full line support.",
+      "next": "Allow torso and lower segment pitch to vary in the static screen. Keep the frame fixed. Look for a connected set of states between floor and line support at 60, 90 and 120 kg. Report gaps and distinguish whole-body pitch from segment equilibrium before testing dynamics."
+    },
+    {
+      "id": 361,
+      "title": "Could the model stay at the same angles throughout entry?",
+      "owner": 2,
+      "state": "Done",
+      "source": "start-floor.md",
+      "ask": "",
+      "finding": "Allowing pressure within 1 mm of the floor gave pitch balance on all nine drawings at 75% line support and none at 95% or 100%.",
+      "next": "Keep both sole assumptions. Test changes of posture."
+    },
+    {
+      "id": 360,
+      "title": "Can lowering the starting height solve entry?",
+      "owner": 2,
+      "state": "Done",
+      "source": "start-floor.md",
+      "ask": "",
+      "finding": "All 18 virtual holds maintained wall contact but crossed the common floor without a ground reaction. Peak crossings were 0.43 to 1.09 mm at the finer step.",
+      "next": "Check the transfer of support separately from the suspended hold."
+    },
+    {
       "id": 359,
       "title": "Can the simulation start with both feet supported?",
       "owner": 2,
-      "state": "Next",
-      "source": "ascent-panels.md",
+      "state": "Done",
+      "source": "start-floor.md",
       "ask": "",
-      "finding": "The revised lifts begin in a prepared hold. Earlier returns stopped on floor contact. Neither includes the transfer between feet and line support.",
-      "next": "Audit the existing virtual start and floor states at 60, 90 and 120 kg with 30 kg of gear. Quantify what would have to change for the feet to reach one fixed floor. Separate any geometric impossibility from missing leg motion or load transfer. Stop before assuming a supported transition."
+      "finding": "All 39 standing drawings cleared the floor by 87 to 296 mm at lift start. Even straightening both leg segments left at least 84 mm.",
+      "next": "Lower the initial position and check the hold against the common floor."
     },
     {
       "id": 358,
@@ -3614,6 +3644,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 361,
+      "text": "Tested seven static support shares at fixed angles. Pressure under the soles could not balance the full line support case."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 360,
+      "text": "Repeated 18 holds from sole height with no ground reaction and retained all floor crossings."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 359,
+      "text": "Compared 13 drawings at each of three wearer masses. Leg straightening alone cannot reach the fixed floor."
+    },
     {
       "date": "2026-12-14",
       "id": 358,

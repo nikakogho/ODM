@@ -153,6 +153,27 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function startGaps(kg){
+  const profiles=data['start-floor'][kg];
+  const rows=[['short','Shorter'],['middle','Middle'],['tall','Taller']];
+  return rows.map(([key,label])=>{
+    const gap=profiles[key].gap/10;
+    return `<div class="scope-row"><span>${label} drawing</span>
+      <svg viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${gap}" height="1" fill="#246d79"/></svg>
+      <b>${gap.toFixed(1)} cm</b></div>`;
+  }).join('')+`<p>In a separate balance check with the feet lowered, all three drawings could offset the tipping force when the lines carried ${profiles.middle.relaxed[4]?'90%':'75%'} of the weight. None could at 95%. This assumes a wider sole contact area and fixed body angles.</p>`;
+}
+function startPanel(){
+  return `<section id="floor-study">
+    <h3>Where are the feet when the lift starts?</h3>
+    <p>Distance above the simulated floor. The same three body drawings are shown at each wearer mass. Gear adds 30 kg.</p>
+    <label>Wearer mass
+      <select id="floor-kg"><option value="60">60 kg</option><option value="90" selected>90 kg</option><option value="120">120 kg</option></select>
+    </label>
+    <div id="floor-bars" aria-live="polite">${startGaps('90')}</div>
+    ${source('start-floor.md','See the floor and balance checks')}
+  </section>`;
+}
 function climbLengthBars(metric){
   const d=data['ascent-panels'],rows=[['16 climbing poses',d.control],
     ...d.cases.map(c=>[c.kg+' kg · straight lift',c.withStanding])];
@@ -1149,7 +1170,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${climbLengths()}
+      ${startPanel()}
+      <details class="source-list earlier-lift"><summary>Compare the lift with deeper bends</summary>${climbLengths()}</details>
       <details class="source-list earlier-sizes"><summary>Compare the original body measurements</summary>${spanPanel()}
         <p>Checking waist, thigh and back together flagged 17 of 5,428 held-out records with three groups. Seven matched a neighbouring group. Ten stayed outside all three.</p>
         ${source('size-choice.md','See when a second choice helped')}
@@ -2104,6 +2126,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);
   if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);
   if(e.target.id==='span-error')$('#span-results').innerHTML=spanResults(Number(e.target.value));
