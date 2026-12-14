@@ -78,6 +78,14 @@ const rigView=(()=>{
         <p>Shift shows how far the back panels moved relative to the gear, as a percentage of block height. “Turn only” follows the panels’ angle without their slide.</p>
       </div>
       <div class="sv-result" role="status"></div>
+      <div class="leg-options" hidden>
+        <div>Thigh band position ${source('leg-drop.md','Study')}</div>
+        <div class="fv-group" role="group" aria-label="Thigh band position">
+          <button type="button" data-drop="0">Original</button>
+          <button type="button" data-drop="0.25">¼ band lower</button>
+          <button type="button" data-drop="0.5">½ band lower</button>
+        </div>
+      </div>
       <div class="rig-replay"></div>
       <div class="wrist-status" hidden><b>Wrist midpoint preview</b>
         <button class="link" type="button">Restore original</button>
@@ -122,7 +130,7 @@ const rigView=(()=>{
         <button type="button" data-leg="right-step">Pelvis</button>
         <button type="button" data-leg="forward-lean">Thigh bands</button>
       </div>
-      <p>The two leg examples hide the gear to isolate the harness. ${source('leg-conflicts.md','Thigh study')}</p>
+      <p>The leg examples hide the gear. Try lowering the bands below the pose result. ${source('leg-conflicts.md','Thigh study')}</p>
       <p>These four versions were checked on all 13 builds in 662 recorded poses. Lower counts mean fewer drawings with a crossing or fold. Select a row to view it.</p>
       <div class="rig-list"><div><b>Design</b><b>Cases</b><b>Rate</b></div>${layouts.filter(l=>runs[l.id]).map(l=>{
         const n=bands[runs[l.id]].counts.any;
@@ -154,6 +162,7 @@ const rigView=(()=>{
     handCheck.querySelectorAll('[data-hand-angle]').forEach(btn=>btn.onclick=()=>{handYaw=+btn.dataset.handAngle;drawHands()});
     build.addEventListener('change',drawHands);
     let preferred=saved?.preferred||'pivot';
+    let drop=saved?.drop??0;
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
     pose.value='right-step';pack.value='pivot';
     let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
@@ -171,11 +180,15 @@ const rigView=(()=>{
       find('.wrist-status').hidden=!midpoint;
       root.querySelectorAll('[data-wrist]').forEach(btn=>btn.setAttribute('aria-pressed',
         q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
-      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position):rigPanels.simulate(p,position,l);
+      if(l!=='inward')rise=0;
+      const canDrop=l==='inward'&&!rise&&!midpoint;
+      if(!canDrop)drop=0;
+      find('.leg-options').hidden=!canDrop;
+      root.querySelectorAll('[data-drop]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.drop===drop));
+      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,{drop}):rigPanels.simulate(p,position,l);
       if(l==='inward'||l==='outward'){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
       }
-      if(l!=='inward')rise=0;
       const g=model.shape(p,position),direction=axis.checked?g.spine.y:model.Y;
       if(rise)scene=carried.shifted(scene,rigBands.reference(p),rise,direction);
       const test=data['carried-motion'][axis.checked?'alongTorso':'pooled'][4*rise];
@@ -242,7 +255,10 @@ const rigView=(()=>{
       const replay=data['rig-replay'];
       const sample=data['rig-bands'].byProfile[p.id];
       const actual=(l==='whole'?replay:replay.variants[l])?.overall.sampled;
-      if(rise){
+      if(drop){
+        const replay=data['leg-drop'].byBuild[p.id],change=replay[drop===.25?'quarter':'half'].harness;
+        find('.rig-replay').textContent=`Harness alone · ${change.total} of ${replay.n} recorded poses had issues on this build. Lowering the bands cleared ${change.cleared} and added ${change.added}. Other study tables use the original height.`;
+      }else if(rise){
         find('.rig-replay').textContent=`Waist raised by ${rise*100}% of band height along the ${axis.checked?'torso':'pelvis'} axis. This shift is hypothetical.`;
       }else if(midpoint){
         const row=data['wrist-replay'].byPose[q.id];
@@ -281,8 +297,8 @@ const rigView=(()=>{
         ${detail?`<div>${esc(detail)}</div>`:''}
         ${scene.scores.length?`<div>Largest panel edge changes from standing &nbsp; +${max('elongation')}% / −${max('shortening')}%</div>`:''}
         ${drift?'Panel ends moved. ':''}Geometry only. Fit and loads are unverified.`;
-      root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===l));
-      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!rise&&!scaled.checked&&b.dataset.pack===pack.value));
+      root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',!drop&&b.dataset.choice===l));
+      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!rise&&!drop&&!scaled.checked&&b.dataset.pack===pack.value));
     }
     function paint(change=false){
       dirty||=change;
@@ -309,15 +325,16 @@ const rigView=(()=>{
       pause();find('.rig-replay').textContent='Updating comparison…';paint(true);
     }
     function showElbow(useMidpoint){
-      midpoint=useMidpoint;
+      midpoint=useMidpoint;drop=0;
       design.value='inward';pose.value='left-bent';slider.value=100;yaw=3.78;rise=0;
       close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
       change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     }
     find('.rig-example').onclick=()=>showElbow(false);
+    root.querySelectorAll('[data-drop]').forEach(btn=>btn.onclick=()=>{drop=+btn.dataset.drop;change()});
     root.querySelectorAll('[data-leg]').forEach(btn=>btn.onclick=()=>{
       build.value='heavy';pose.value=btn.dataset.leg;design.value='inward';slider.value=100;
-      preferred='off';rise=0;axis.checked=false;scaled.checked=false;midpoint=false;
+      preferred='off';rise=0;drop=0;axis.checked=false;scaled.checked=false;midpoint=false;
       close=true;yaw=pose.value==='right-step'?2.5:Math.PI;
       zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
       drawHands();change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
@@ -335,9 +352,9 @@ const rigView=(()=>{
     for(const el of [build,design,slider,scaled])el.oninput=change;
     pack.oninput=()=>{preferred=pack.value;change()};
     axis.onchange=()=>{design.value='inward';change()};
-    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';preferred=b.dataset.pack;scaled.checked=false;rise=0;change()});
+    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';preferred=b.dataset.pack;scaled.checked=false;rise=0;drop=0;change()});
     root.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{preferred=b.dataset.preview;change()});
-    root.querySelectorAll('[data-rise]').forEach(b=>b.onclick=()=>{design.value='inward';rise=+b.dataset.rise;change()});
+    root.querySelectorAll('[data-rise]').forEach(b=>b.onclick=()=>{design.value='inward';rise=+b.dataset.rise;drop=0;change()});
     pose.onchange=()=>{slider.value=100;change()};
     play.onclick=()=>{
       if(playing)return change();
@@ -348,7 +365,7 @@ const rigView=(()=>{
     zoom.onclick=()=>{
       close=!close;zoom.textContent=close?'Full body':'Zoom in';zoom.setAttribute('aria-pressed',close);paint(true);
     };
-    root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{rise=0;design.value=b.dataset.choice;change()});
+    root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{rise=0;drop=0;design.value=b.dataset.choice;change()});
     root.querySelectorAll('[data-camera]').forEach((b,i)=>b.onclick=()=>{yaw=views[i][1];paint()});
     canvas.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -366,7 +383,7 @@ const rigView=(()=>{
     const observer=new ResizeObserver(()=>paint());
     observer.observe(canvas);paint();
     return ()=>{
-      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,tilt:axis.checked,scaled:scaled.checked,midpoint};
+      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,drop,tilt:axis.checked,scaled:scaled.checked,midpoint};
       observer.disconnect();cancelAnimationFrame(request);
     };
   }

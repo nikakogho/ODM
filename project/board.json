@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Test whether lower thigh bands clear the pelvis",
-  "brief": "In 8,606 drawings the thigh bands crossed the pelvis in 312 and each other in 298. Open Compare designs to see both examples. The separate 120 kg balance check still fails.",
+  "focus": "Check how closely the lower bands follow the thighs",
+  "brief": "Lowering the bands by half their height cleared 567 harness issues and added eight across 8,606 drawings. It also left larger gaps and distorted the hip panels more at the extremes. The 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 109,
+      "title": "Keep the thigh gap constant when comparing band positions",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Moving the same band lower increased front and side gaps at its centre by 11 to 17 percent for the quarter shift and 23 to 36 percent for the half shift.",
+      "next": "Resize the virtual bands and connected hip panel ends to preserve the original front and side gaps. Compare against both unchanged-size alternatives on the same recordings, including new crossings and edge changes. Keep the mannequin fixed.",
+      "source": "leg-drop.md",
+      "ask": ""
+    },
+    {
       "id": 108,
       "title": "Compare lower thigh bands with the current position",
       "owner": 1,
-      "state": "Next",
-      "finding": "Pelvis crossings persisted across three thigh outlines. Moving a band also changes the connected hip panel.",
-      "next": "Compare virtual positions with matching hip panel ends and standing references. Count newly introduced issues, cleared issues and edge changes across the same 8,606 drawings before changing the default.",
-      "source": "leg-conflicts.md",
+      "state": "Done",
+      "finding": "Lowering the bands by half their height cleared 567 harness issues and added eight in 8,606 drawings. The largest hip panel edge increase rose from 31.6% to 40.0%. All nine new hip panel crossings involved a hand or thumb and depended on the arm model.",
+      "next": "Keep the original reference. Both alternatives can be compared on the dashboard. The model's thighs taper, so moving an unchanged band lower also increases the gap.",
+      "source": "leg-drop.md",
       "ask": ""
     },
     {
@@ -1104,6 +1114,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 108,
+      "text": "Added two lower thigh positions and compared the connected hip panels against their own standing shapes. Rechecked each newly flagged hip panel at three resolutions and with both arm models."
+    },
     {
       "date": "2026-12-14",
       "id": 107,

@@ -4,7 +4,7 @@ const rigPanels=(()=>{
   const {add,sub,mul,len,mix,shape,standing,figure,palette,surface,normals}=m;
   const layouts={separate:'Open control',direct:'Blended',whole:'Continuous',split:'Split',guided:'Contoured',floating:'Moving ends',arc:'Waist curve',wrap:'Extended curve'};
   const columns=4,rows=8;
-  function seeds(g,waist=false){
+  function seeds(g,waist=false,drop=0){
     const out=[];
     const {spine,h,W,D,A,B,H,P,Q,r,d}=g;
     for(const {side,s,thigh} of g.sides){
@@ -29,7 +29,7 @@ const rigPanels=(()=>{
       }
       const points=grid((t,u)=>{
         const top=[s*(Math.max(W,P)+6)*Math.cos(.65*u),h-16,-s*(Math.max(D,Q)+6)*Math.sin(.65*u)];
-        const bottom=thigh.point(s*(r+5)*Math.cos(.91*u),-52,-s*(d+5)*Math.sin(.91*u));
+        const bottom=thigh.point(s*(r+5)*Math.cos(.91*u),m.bandCenter(drop)+2,-s*(d+5)*Math.sin(.91*u));
         const p=mix(bottom,top,t);
         p[0]+=s*7*Math.sin(Math.PI*t);
         return p;
@@ -121,12 +121,12 @@ const rigPanels=(()=>{
     }
     project(p);
   }
-  function simulate(profile,pose,layout='whole',{ratio=1.2,iterations=48,resolution=28,reference=profile}={}){
+  function simulate(profile,pose,layout='whole',{ratio=1.2,iterations=48,resolution=28,reference=profile,drop=0}={}){
     if(!Object.hasOwn(layouts,layout))throw Error('Unknown layout');
-    const wrap=layout==='wrap',arc=wrap||layout==='arc',g=shape(profile,pose,ratio),rest=seeds(shape(reference,standing(),ratio),arc);
-    const scene=figure(g,resolution);
+    const wrap=layout==='wrap',arc=wrap||layout==='arc',g=shape(profile,pose,ratio),rest=seeds(shape(reference,standing(),ratio),arc,drop);
+    const scene=figure(g,resolution,drop);
     const panels=[],scores=[];
-    if(layout!=='separate')seeds(g,arc).forEach(({name,side,family,points},i)=>{
+    if(layout!=='separate')seeds(g,arc,drop).forEach(({name,side,family,points},i)=>{
       const divided=layout==='split',parts=[],values=[];
       const cuts=divided?[[0,2],[2,4]]:[[0,4]];
       for(const [k,[a,b]] of cuts.entries()){

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Test where the thigh bands sit relative to the pelvis.** In [8,606 sampled drawings](docs/leg-conflicts.md), the bands crossed the pelvis in 312 and crossed each other in 298. The mannequin's own thighs stayed clear of each other at the default shape. Open **Compare designs** and choose **Pelvis** or **Thigh bands** to see the two problems.
+**Keep the original thigh position as the reference.** In [8,606 drawings](docs/leg-drop.md), lowering the bands by half their height cleared 567 harness issues and added eight. The bands also left larger gaps around the thighs. Open **Compare designs**, choose **Pelvis** or **Thigh bands** and compare the positions below the result.
 
 **Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Across all 102,830 paired drawings the midpoint cleared 1,130 harness issues and introduced seven, so it remains an optional comparison. Open **Why does the hand cross the shoulder?** in the dashboard and select **View midpoint** to inspect it.
 

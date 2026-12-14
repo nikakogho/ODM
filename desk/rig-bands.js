@@ -36,13 +36,13 @@ const rigBands=(()=>{
     }
     return {body:scene.body,zones:scene.zones.map(move),panels:scene.panels.map(move),drift};
   }
-  function reference(p,ratio=1.2){
-    const neutral=m.standing(),base=r.simulate(p,neutral,'wrap',{iterations:12,ratio});
+  function reference(p,ratio=1.2,drop=0){
+    const neutral=m.standing(),base=r.simulate(p,neutral,'wrap',{iterations:12,ratio,drop});
     const {panels}=deform(base,m.shape(p,neutral,ratio));
     return panels.map(({positions:v})=>r.lengths(Array.from({length:9},(_,j)=>
       Array.from({length:5},(_,i)=>v.slice(15*j+3*i,15*j+3*i+3)))));
   }
-  function simulate(p,q,options={},ref=reference(p,options.ratio)){
+  function simulate(p,q,options={},ref=reference(p,options.ratio,options.drop)){
     const base=r.simulate(p,q,'wrap',{iterations:12,...options});
     const scene=deform(base,m.shape(p,q,options.ratio));
     scene.scores=scene.panels.map((part,i)=>{
