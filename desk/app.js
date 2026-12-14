@@ -431,10 +431,26 @@ function evidence(){
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${source('system-scope.md','Full project scope')}</aside></div>`;
 }
+function gearTrial(index){
+  const {custom,integrated,trialsKg,burden,moves}=data['drive-comparison'];
+  const target=trialsKg[index],top=custom.map(r=>r.upperGapKg[index]);
+  const span=values=>[...new Set(values.map(v=>Math.abs(v)).sort((a,b)=>a-b).map(v=>v.toFixed(2)))].join('–')+' kg';
+  const spare=custom.map(r=>target-r.withFrameRollersKg);
+  const room=values=>span(values)+(values[0]<0?' over':' left');
+  return `<div class="trial-height${top[0]<0?' too-high':''}">
+    <strong>${room(top)} in the upper body allocation</strong>
+    The model assigns 60% of the gear to the upper body. At ${target} kg that allows ${target*.6} kg for ${span(custom.map(r=>r.poweredPairKg))} of parts.
+    After the old frame and roller allowances, we have <b>${room(spare)}</b> overall.
+    ${target===30?`Moving all 4.5 kg of power and electronics down still leaves the upper body ${room(moves.mechanicalKg.map(v=>18-v))}.`:''}
+  </div>
+  <p>${target} kg of gear adds ${burden[0].gearPercent[index]}% of a 60 kg wearer's mass and ${burden.at(-1).gearPercent[index]}% of a 120 kg wearer's mass.</p>
+  <table><thead><tr><th>Drive option</th><th>Counted so far</th><th>At ${target} kg</th></tr></thead>
+    <tbody>${[custom,...integrated.map(c=>[c])].map(group=>`<tr><td>${esc(group[0].name)}</td><td>${span(group.map(r=>r.fullKg))}</td><td>${room(group.map(r=>r.remainingKg[index]))}</td></tr>`).join('')}</tbody>
+  </table>`;
+}
 function gearWeight(){
   const ledger=data['traction-ledger'],trial=ledger.trialKg;
-  const pair=ledger.cases.find(c=>c.name==='PLE080');
-  const assigned=pair.endpoints.map(r=>r.subtotalKg+ledger.archived.limits.kg);
+  const drives=data['drive-comparison'],assigned=drives.custom.map(r=>r.fullKg);
   const mid=(Math.min(...assigned)+Math.max(...assigned))/2;
   return `<div id="gear-weight">
     <div class="line"><h2>How heavy is the gear?</h2>${source('reference-weight.md','Video comparison')}</div>
@@ -447,6 +463,12 @@ function gearWeight(){
       <div class="traction-key"><span>About ${Math.round(mid)} kg assigned to parts</span><span>About ${Math.round(trial-mid)} kg unassigned</span></div>
     </div>
     <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
+    <div class="line"><h3>Can we make it lighter?</h3>${source('drive-comparison.md','Weight and cost')}</div>
+    <div class="trial-people" role="group" aria-label="Compare equipment allowances">Gear
+      ${drives.trialsKg.map((v,i)=>`<button data-gear-trial="${i}" aria-pressed="${v===30}">${v} kg</button>`).join('')}
+    </div>
+    <div id="gear-trial" aria-live="polite">${gearTrial(1)}</div>
+    <p class="fine">Each subtotal counts two drives with power, a harness allowance and 40 m of line. The table excludes the external frame and rollers. ICX and ACX are commercial benchmarks. The cheaper pair lists for ${money(drives.integrated[0].listedPairUsd)}. The separate design has no complete price.</p>
   </div>`;
 }
 function carriedMass(){
@@ -833,6 +855,11 @@ function render(){
       if(!button)return;
       approach.innerHTML=approachResult(Number(button.dataset.approach));
       approach.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    };
+    const weights=main.querySelectorAll('[data-gear-trial]');
+    for(const choice of weights)choice.onclick=()=>{
+      weights.forEach(el=>el.setAttribute('aria-pressed',String(el===choice)));
+      $('#gear-trial').innerHTML=gearTrial(Number(choice.dataset.gearTrial));
     };
     const trials=main.querySelectorAll('[data-trial]');
     for(const button of trials)button.onclick=()=>{
