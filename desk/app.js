@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether reducing the assumed gear load changes the climb and hold.</span></li>
-    <li><b>Next test</b><span>Compare 30 and 40 kg of gear at both wearer weights, with the same 14 second deadline.</span></li>
+    <li class="now"><b>Working now</b><span>Find out why the 60 kg model keeps twisting after reaching the target.</span></li>
+    <li><b>Next test</b><span>Check how much of the twist the two lines explain in the recorded motion.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -486,8 +486,25 @@ function twistChart(){
     ${source('twist-response.md','See the extended observation')}
   </figure>`;
 }
+function loadComparison(){
+  const light=data['light-pulse-response'].pairs;
+  const original=data['high-response'].pairs.filter(p=>p.mode==='shared');
+  function result(cases,kg){
+    const trials=cases.filter(p=>p.kg===kg&&p.sign!==0);
+    if(![-1,1].every(sign=>trials.some(p=>p.sign===sign)))return 'Incomplete';
+    return trials.every(p=>p.passed)?'Passed':'Missed hold';
+  }
+  return `<h3>Did less gear help after a sideways turn?</h3>
+    <p>Both gear loads are assumptions. We kept 24 kg above the waist and reduced the lower allowance from 16 to 6 kg. The two drives shared a command.</p>
+    <table class="load-result"><thead><tr><th scope="col">Wearer</th><th scope="col">40 kg gear</th><th scope="col">30 kg gear</th></tr></thead>
+      <tbody>${[60,120].map(kg=>`<tr><th scope="row">${kg} kg</th><td>${result(original,kg)}</td><td>${result(light,kg)}</td></tr>`).join('')}</tbody></table>
+    <p>Passing requires both directions and both time steps to finish within 14 seconds. With lighter gear the 60 kg model twisted less in the final second, but still too fast to complete the hold. All straight climbs passed.</p>
+    ${source('light-pulse-response.md','See the gear comparison')}`;
+}
 function rollPanel(){
-  return `<details class="source-list turn-panel roll-panel"><summary>Did higher pull points help?</summary>
+  return `<details class="source-list turn-panel roll-panel"><summary>Compare gear weight and pull height</summary>
+    ${loadComparison()}
+    <h3>Did higher pull points help?</h3>
     <p>Compare three pull heights during the same sideways turn. The model carries 40 kg of virtual gear and uses two drives.</p>
     <div class="pulse-choices"><label>Simulated wearer
       <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>

@@ -26,7 +26,11 @@ The first fine-step attempts stopped at about 23.8 simulated seconds when a long
 
 Both step sizes agreed on the completion time. The largest difference in peak line tension was under 0.002 N, although the difference at a single matched instant reached 2.23 N. The dashboard uses the positive direction at the finer step. The final bar covers a partial second. This test omits support flex and extra support inertia. It cannot establish physical fit or human safety.
 
-## What changes next
+## Follow-up
+
+[Reducing the assumed gear to 30 kg](light-pulse-response.md) lowered late twisting but left the 60 kg model short of the original hold requirement.
+
+## Original plan
 
 The 40 kg figure is an assumption. Revisit the [30 kg comparison](light-balance.md) with the same virtual force points and shared commands. Keep the 24 kg upper allowance and change the lower allowance from 16 to 6 kg. Check both wearer endpoints against the original 14 second deadline. That comparison asks whether reducing the assumed lower mass also improves motion. It cannot show that the hardware fits that allowance.
 

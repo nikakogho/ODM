@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The lighter model needed almost twice as long",
-  "brief": "The 60 kg model kept twisting after it reached the target. It took about 27.5 seconds to complete the hold, missing the 14 second deadline. Next we will test whether carrying less changes that.",
+  "focus": "Less gear helped, but the twist remains",
+  "brief": "We compared 30 and 40 kg of assumed gear. After a sideways turn, the 120 kg model finished with either load. The 60 kg model reached the target but could not hold still for a full second before time ran out.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 323,
+      "title": "What turns the model about the vertical axis?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "With 30 or 40 kg of gear the 60 kg model twists too quickly to finish the hold. The sideways disturbance acts on a different axis.",
+      "next": "Check the vertical angular momentum against corrected line moments and the wall model in the existing shared-command runs. Compare straight controls, signs, time steps and weights. Stop if the residual cannot be attributed or the recording is too sparse.",
+      "source": "light-pulse-response.md",
+      "ask": ""
+    },
+    {
       "id": 322,
       "title": "Does a lighter gear assumption help the model settle?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The upper drive allowance is 24 kg. Previous static checks reduced the lower allowance from 16 to 6 kg. No complete hardware inventory validates either load.",
-      "next": "Check both virtual starts with 30 kg total gear and the same local force points. If they settle, compare the shared command at both wearer weights, both integration steps, straight and both pulse directions against the original 14 second outcomes. Stop on the same numerical and motion faults.",
-      "source": "twist-response.md",
+      "state": "Done",
+      "finding": "Reducing the lower allowance by 10 kg cut peak twist in the final second by about 21% for the 60 kg model. Peak tilt increased at both weights. All straight controls passed. Only the 120 kg model finished after a sideways turn.",
+      "next": "Pause weight trials. Use the existing motion to check the source of the turn.",
+      "source": "light-pulse-response.md",
       "ask": ""
     },
     {
@@ -3244,6 +3254,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 322,
+      "text": "Ran 12 virtual climbs at 30 kg of assumed gear. Comparing both directions and time steps with 40 kg showed less late twist but no change in completion. Neither load is a hardware weight."
+    },
     {
       "date": "2026-12-14",
       "id": 321,

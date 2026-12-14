@@ -1,0 +1,1705 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/high_cases.py": "eb35c304394168a750f96faacbd74181bec68d917315b0d4e3bcb2fa9d8c41d1",
+    "project/high-start.json": "a3888c91a5b1788f17b4d4f397419860c0eca18db19eb36b23d21d7449f296c6",
+    "project/high-response.json": "b0acbb8d1ba50114374349d21335d93e1fd78d15b75a3bfb1286643edd41ebc8",
+    "scripts/light_pulse_cases.py": "65c0d8683b560a5d10063d0fa9ccdfa269983e35e9f94aa701839324c14b406a",
+    "scripts/light_pulse_response.py": "7912e49cb175206c70eee55f4817454d47ef5ce2e963c90b74d42d2092bd537a"
+  },
+  "plan": {
+    "kg": [
+      60,
+      120
+    ],
+    "mode": "shared",
+    "steps": [
+      0.0005,
+      0.00025
+    ],
+    "signs": [
+      -1,
+      0,
+      1
+    ],
+    "deadlineS": 14,
+    "equipmentKg": 30,
+    "lowerKg": 6,
+    "upperKg": 24,
+    "comparison": "Keep local force points. Repeat equilibrium and the usual two-contact fit.",
+    "gate": "Require both ready starts for a wearer before simulating that wearer."
+  },
+  "starts": [
+    {
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.8015238675350515e-13,
+          0.02086373044356299,
+          0.47962411462872956
+        ],
+        [
+          -2.02791554657257e-13,
+          0.7689733761851083,
+          0.42634613090969103
+        ]
+      ],
+      "wrenchError": 4.289013588731905e-11,
+      "eyeM": [
+        [
+          -0.4071587918706382,
+          1.5274807977318576,
+          7.5964401288824055
+        ],
+        [
+          0.4071587918706764,
+          1.527480797731493,
+          7.5964401288823495
+        ]
+      ],
+      "comM": [
+        4.0078861611963317e-14,
+        1.213239102324282,
+        7.554620158300571
+      ],
+      "loads": [
+        60.873377315955324,
+        26.575480354660286
+      ],
+      "kg": 60,
+      "dt": 0.0005,
+      "derived": {
+        "total_mass_kg": 90.0,
+        "lower_mass_kg": 39.0,
+        "upper_mass_kg": 51.0,
+        "initial_target_each_n": 446.6014078485374,
+        "pack_capacity_ah": 9.0,
+        "pack_full_voltage_v": 58.800000000000004,
+        "pack_resistance_ohm": 0.105,
+        "total_ratio": 16.0,
+        "brake_output_torque_n_m": 144.25600000000003,
+        "inertia_model": "specified radii of gyration held fixed as segment mass changes; diagonal inertia only",
+        "old_motion_reused": false,
+        "input_sha256": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b"
+      },
+      "speed": 9.557030969182646e-09,
+      "spin": 1.7317883694200993e-06
+    },
+    {
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.8015238675350515e-13,
+          0.02086373044356299,
+          0.47962411462872956
+        ],
+        [
+          -2.02791554657257e-13,
+          0.7689733761851083,
+          0.42634613090969103
+        ]
+      ],
+      "wrenchError": 4.289013588731905e-11,
+      "eyeM": [
+        [
+          -0.4071587918706382,
+          1.5274807977318576,
+          7.5964401288824055
+        ],
+        [
+          0.4071587918706764,
+          1.527480797731493,
+          7.5964401288823495
+        ]
+      ],
+      "comM": [
+        4.0078861611963317e-14,
+        1.213239102324282,
+        7.554620158300571
+      ],
+      "loads": [
+        60.873377315955324,
+        26.575480354660286
+      ],
+      "kg": 60,
+      "dt": 0.00025,
+      "derived": {
+        "total_mass_kg": 90.0,
+        "lower_mass_kg": 39.0,
+        "upper_mass_kg": 51.0,
+        "initial_target_each_n": 446.6014078485374,
+        "pack_capacity_ah": 9.0,
+        "pack_full_voltage_v": 58.800000000000004,
+        "pack_resistance_ohm": 0.105,
+        "total_ratio": 16.0,
+        "brake_output_torque_n_m": 144.25600000000003,
+        "inertia_model": "specified radii of gyration held fixed as segment mass changes; diagonal inertia only",
+        "old_motion_reused": false,
+        "input_sha256": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b"
+      },
+      "speed": 9.557030969182646e-09,
+      "spin": 1.7317883694200993e-06
+    },
+    {
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7932724495283825e-13,
+          0.021661735476863175,
+          0.4913565318499916
+        ],
+        [
+          -2.0378628830071708e-13,
+          0.769884196986397,
+          0.4396870660764758
+        ]
+      ],
+      "wrenchError": 6.898748239336783e-11,
+      "eyeM": [
+        [
+          -0.40737750357815056,
+          1.5553102061723756,
+          7.587679774059386
+        ],
+        [
+          0.40737750357814545,
+          1.5553102061720208,
+          7.587679774059343
+        ]
+      ],
+      "comM": [
+        3.0887033347505055e-14,
+        1.2116461363719764,
+        7.556759063304355
+      ],
+      "loads": [
+        80.85932006549612,
+        70.75692089226315
+      ],
+      "kg": 120,
+      "dt": 0.0005,
+      "derived": {
+        "total_mass_kg": 150.0,
+        "lower_mass_kg": 72.0,
+        "upper_mass_kg": 78.0,
+        "initial_target_each_n": 744.3330331313114,
+        "pack_capacity_ah": 9.0,
+        "pack_full_voltage_v": 58.800000000000004,
+        "pack_resistance_ohm": 0.105,
+        "total_ratio": 16.0,
+        "brake_output_torque_n_m": 144.25600000000003,
+        "inertia_model": "specified radii of gyration held fixed as segment mass changes; diagonal inertia only",
+        "old_motion_reused": false,
+        "input_sha256": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f"
+      },
+      "speed": 1.0561010490358793e-06,
+      "spin": 5.696492830438016e-05
+    },
+    {
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7932724495283825e-13,
+          0.021661735476863175,
+          0.4913565318499916
+        ],
+        [
+          -2.0378628830071708e-13,
+          0.769884196986397,
+          0.4396870660764758
+        ]
+      ],
+      "wrenchError": 6.898748239336783e-11,
+      "eyeM": [
+        [
+          -0.40737750357815056,
+          1.5553102061723756,
+          7.587679774059386
+        ],
+        [
+          0.40737750357814545,
+          1.5553102061720208,
+          7.587679774059343
+        ]
+      ],
+      "comM": [
+        3.0887033347505055e-14,
+        1.2116461363719764,
+        7.556759063304355
+      ],
+      "loads": [
+        80.85932006549612,
+        70.75692089226315
+      ],
+      "kg": 120,
+      "dt": 0.00025,
+      "derived": {
+        "total_mass_kg": 150.0,
+        "lower_mass_kg": 72.0,
+        "upper_mass_kg": 78.0,
+        "initial_target_each_n": 744.3330331313114,
+        "pack_capacity_ah": 9.0,
+        "pack_full_voltage_v": 58.800000000000004,
+        "pack_resistance_ohm": 0.105,
+        "total_ratio": 16.0,
+        "brake_output_torque_n_m": 144.25600000000003,
+        "inertia_model": "specified radii of gyration held fixed as segment mass changes; diagonal inertia only",
+        "old_motion_reused": false,
+        "input_sha256": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f"
+      },
+      "speed": 1.0561010490358793e-06,
+      "spin": 5.696492830438016e-05
+    }
+  ],
+  "shifts": [
+    {
+      "kg": 60,
+      "maxEyeShiftMm": 32.342009752466524,
+      "maxTipShiftMm": 3.443847325630872,
+      "beforeN": [
+        71.61618676202455,
+        25.48654834127362
+      ],
+      "afterN": [
+        60.873377315955324,
+        26.575480354660286
+      ]
+    },
+    {
+      "kg": 120,
+      "maxEyeShiftMm": 18.581357865366915,
+      "maxTipShiftMm": 3.104468487365906,
+      "beforeN": [
+        91.7992245517496,
+        69.31317948231985
+      ],
+      "afterN": [
+        80.85932006549612,
+        70.75692089226315
+      ]
+    }
+  ],
+  "eligible": [
+    60,
+    120
+  ],
+  "rows": [
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "775517c6508f61f5b25d369cb65f4bfd9fc24fa0b1e88f53ffcc575f648a60fe"
+      },
+      "framesHash": "7dd6f263344d1e68f4c326a93e6f2d5c6b9ae49e3723661709ade2bb228a2ca1",
+      "sensorsHash": "07660d4f91ba7f2f73b5dc868e8308d72d3bb0d8f29f4ed372c5fe0970f3c6db",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 11.53,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002241320496631742,
+        "maximum_rotor_residual_j": 5.115907697472721e-12,
+        "maximum_body_residual_j": 3.3419064493500628e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49342292910095376,
+      "maxRiseM": 0.5714738201878722,
+      "throughS": 11.53,
+      "releaseRad": 9.26240395058402e-05,
+      "peakAfterRad": 0.001310336902421558,
+      "peakAfterS": 7.295,
+      "finalRad": 0.001110130767321489,
+      "peakRad": 0.001310336902421558,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.30350966739885427,
+      "losses": 0,
+      "maxUse": 0.18020329074683095,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.200000000000001,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.00012175318045360175,
+          "last": 1.215425801047517e-06
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 2.8093662375862936e-14,
+          "last": 2.4517020512525113e-14
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.00036727047155960094,
+          "last": 8.632325045989602e-07
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 5.294818462876988e-14,
+          "last": 4.952987037542557e-14
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "5379947ee5075f79b3587a2f46b0f2fcaba3aaedf00a38a4fb851c23a8085204"
+      },
+      "framesHash": "55b135058be5d2c687aa2b8fc01f63b6704c1ddee2a9a9dc70057e36ff2eda22",
+      "sensorsHash": "8fb87e507ee79aae0bd836c31d54eb55364485af800068d1a603ee5fb1338296",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 11.53,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0010361008137221696,
+        "maximum_rotor_residual_j": 1.4154011296341196e-11,
+        "maximum_body_residual_j": 1.5879700185905676e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4934329752315696,
+      "maxRiseM": 0.5714381697638857,
+      "throughS": 11.53,
+      "releaseRad": 9.26654096214817e-05,
+      "peakAfterRad": 0.001310211597668281,
+      "peakAfterS": 7.295,
+      "finalRad": 0.001110158222179706,
+      "peakRad": 0.001310211597668281,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.30350908818563865,
+      "losses": 0,
+      "maxUse": 0.18020402733389526,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.200000000000001,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0001223719599671538,
+          "last": 1.176815976350795e-06
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 1.4376388145785652e-14,
+          "last": 1.0670884751948804e-14
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0003652570084733123,
+          "last": 8.727396279067803e-07
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 5.6248991439870764e-14,
+          "last": 5.207472973135188e-14
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "75efd7e21441e317f7ee28ddaaf056b5a76527f4e70a56bf222975776bdf3497"
+      },
+      "framesHash": "8d1ecbef53b3af55aa971de12797567f5f5060fecb9b27b22d550d98a29f3629",
+      "sensorsHash": "914157d720137d9bb8f40edf8dc28c110956aebeed05515228f120f3d2d3b403",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 10.655,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0024342150642290192,
+        "maximum_rotor_residual_j": 5.343281372915953e-12,
+        "maximum_body_residual_j": 8.442403213848593e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4973285739330773,
+      "maxRiseM": 0.5523326879985124,
+      "throughS": 10.655,
+      "releaseRad": 0.0004077184655768712,
+      "peakAfterRad": 0.0020899411697436485,
+      "peakAfterS": 8.625,
+      "finalRad": 0.0020222265557452743,
+      "peakRad": 0.0020899411697436485,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.4633968954762493,
+      "losses": 0,
+      "maxUse": 0.15896928538557437,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.32,
+        "speed": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 0.0006021735001071707,
+          "last": 4.719343850491956e-05
+        },
+        "lateral": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 2.1295873706448303e-14,
+          "last": 1.2807832819008489e-14
+        },
+        "spin": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 0.001573973911871203,
+          "last": 0.0003560635991113443
+        },
+        "yaw": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 1.4831862570155479e-13,
+          "last": 1.4831862570155479e-13
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "960dd180c743244a24310803c259746e2bba9931a516e1ddf550981ae2d54f8c"
+      },
+      "framesHash": "f0001617b829737be7e5436c862d209f4d51e11d432f073eb6a232ba8af08c73",
+      "sensorsHash": "f57dc7d5a5bf4dc84e24dc2540ee5f25d9f33721ee455dbe6f420cb664401f70",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 10.655,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0011491349270004215,
+        "maximum_rotor_residual_j": 1.3869794202037156e-11,
+        "maximum_body_residual_j": 4.1183948269463144e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49733228325833356,
+      "maxRiseM": 0.5523141166982684,
+      "throughS": 10.655,
+      "releaseRad": 0.00040791931716238573,
+      "peakAfterRad": 0.0020900084138929884,
+      "peakAfterS": 8.625,
+      "finalRad": 0.002022233561921567,
+      "peakRad": 0.0020900084138929884,
+      "rateAtEnd": -0.0,
+      "minimumShare": 0.46339611593707547,
+      "losses": 0,
+      "maxUse": 0.1589694234004102,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.32,
+        "speed": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 0.0005992079828773401,
+          "last": 4.706890253242094e-05
+        },
+        "lateral": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 2.2267718533283998e-14,
+          "last": 1.761545181327368e-14
+        },
+        "spin": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 0.001571546199984275,
+          "last": 0.00035528728512778957
+        },
+        "yaw": {
+          "maxGapS": 1.36,
+          "failures": 0,
+          "lastSecondPeak": 1.4302576608201063e-13,
+          "last": 1.429589270370798e-13
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "775517c6508f61f5b25d369cb65f4bfd9fc24fa0b1e88f53ffcc575f648a60fe"
+      },
+      "framesHash": "074b69debd6115958fca6f24f72203ed54cdcf6919372222268cf3af616de357",
+      "sensorsHash": "9248d8f8ef601b0e57a39e113bd9e6d7a8fe9e1cd762af6d8e62e6274d2ce856",
+      "appliedImpulseNms": 7.354987500000021,
+      "maxSentGapA": 0.0,
+      "endS": 14.0,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_INCOMPLETE",
+      "executed": true,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0020538885425227444,
+        "maximum_rotor_residual_j": 2.0463630789890885e-12,
+        "maximum_body_residual_j": 3.362601091794204e-06
+      },
+      "checks": {
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": false,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": false,
+      "finalRiseM": 0.4936033335630994,
+      "maxRiseM": 0.5711487689304215,
+      "throughS": 14.0,
+      "releaseRad": 0.03523562932242023,
+      "peakAfterRad": 0.04255417608357114,
+      "peakAfterS": 2.84,
+      "finalRad": 0.0150132251755817,
+      "peakRad": 0.04255417608357114,
+      "rateAtEnd": 0.0007503437495737211,
+      "minimumShare": 0.30350966739885427,
+      "losses": 0,
+      "maxUse": 0.18020329074683095,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.28,
+        "speed": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008614195674247671,
+          "last": 0.005642218803609508
+        },
+        "lateral": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008613139442967637,
+          "last": 0.005641939199657826
+        },
+        "spin": {
+          "maxGapS": 0.7,
+          "failures": 100,
+          "lastSecondPeak": 0.040510872109052146,
+          "last": 0.010764989042419211
+        },
+        "yaw": {
+          "maxGapS": 0.72,
+          "failures": 95,
+          "lastSecondPeak": 0.039567575123824736,
+          "last": 0.009791409494564553
+        }
+      },
+      "brakeComparison": {
+        "old": {
+          "firstFullS": 10.3,
+          "peakVerticalRadPerS": [
+            0.05405639802132096,
+            0.05191737121114106,
+            0.04979912286968073
+          ]
+        },
+        "new": {
+          "firstFullS": 10.620000000000001,
+          "peakVerticalRadPerS": [
+            0.044347726316041086,
+            0.04286250051302592,
+            0.039567575123824736
+          ]
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "775517c6508f61f5b25d369cb65f4bfd9fc24fa0b1e88f53ffcc575f648a60fe"
+      },
+      "framesHash": "0c1fffc26d3365a990e02e56d51b5384b99c2fe7eb0756f3909e08bd688232d0",
+      "sensorsHash": "1bea8ec04d962bbd3f40b2a819de88686a413cc870e05158c62ce182dd814147",
+      "appliedImpulseNms": -7.354987500000021,
+      "maxSentGapA": 0.0,
+      "endS": 14.0,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_INCOMPLETE",
+      "executed": true,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0020538885416330984,
+        "maximum_rotor_residual_j": 6.30961949354969e-12,
+        "maximum_body_residual_j": 3.3626065487624146e-06
+      },
+      "checks": {
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": false,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": false,
+      "finalRiseM": 0.49360333356307384,
+      "maxRiseM": 0.5711487689304053,
+      "throughS": 14.0,
+      "releaseRad": 0.03523562932449451,
+      "peakAfterRad": 0.042554176085554986,
+      "peakAfterS": 2.84,
+      "finalRad": 0.015013225178054649,
+      "peakRad": 0.042554176085554986,
+      "rateAtEnd": 0.0007503437496000763,
+      "minimumShare": 0.30350966739885427,
+      "losses": 0,
+      "maxUse": 0.18020329074683095,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.28,
+        "speed": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008614195674287105,
+          "last": 0.005642218803590175
+        },
+        "lateral": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008613139443007274,
+          "last": 0.00564193919963873
+        },
+        "spin": {
+          "maxGapS": 0.7,
+          "failures": 100,
+          "lastSecondPeak": 0.040510872108981084,
+          "last": 0.0107649890423306
+        },
+        "yaw": {
+          "maxGapS": 0.72,
+          "failures": 95,
+          "lastSecondPeak": 0.039567575123740366,
+          "last": 0.009791409494472375
+        }
+      },
+      "brakeComparison": {
+        "old": {
+          "firstFullS": 10.3,
+          "peakVerticalRadPerS": [
+            0.05405639802146797,
+            0.05191737121129496,
+            0.049799122869830625
+          ]
+        },
+        "new": {
+          "firstFullS": 10.620000000000001,
+          "peakVerticalRadPerS": [
+            0.04434772631597427,
+            0.04286250051294294,
+            0.039567575123740366
+          ]
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "5379947ee5075f79b3587a2f46b0f2fcaba3aaedf00a38a4fb851c23a8085204"
+      },
+      "framesHash": "fb2a1e6f8dc22e52f512dd385c164ce05612f5fa6f8edc7fd9fc8f0ba86385a9",
+      "sensorsHash": "1b4e7615689d8c5c3b922fc966ec4665a53627641aae5a7a2cfb06e04fe82303",
+      "appliedImpulseNms": 7.354987499999969,
+      "maxSentGapA": 0.0,
+      "endS": 14.0,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_INCOMPLETE",
+      "executed": true,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0009421716687365879,
+        "maximum_rotor_residual_j": 4.320099833421409e-12,
+        "maximum_body_residual_j": 1.5881862509559141e-06
+      },
+      "checks": {
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": false,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": false,
+      "finalRiseM": 0.49361012461936205,
+      "maxRiseM": 0.5711258345795303,
+      "throughS": 14.0,
+      "releaseRad": 0.03523875537479892,
+      "peakAfterRad": 0.04255483836237637,
+      "peakAfterS": 2.84,
+      "finalRad": 0.01500929646080308,
+      "peakRad": 0.04255483836237637,
+      "rateAtEnd": 0.0007537726191427707,
+      "minimumShare": 0.30350908818563865,
+      "losses": 0,
+      "maxUse": 0.18020402733389526,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.28,
+        "speed": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008624412296389342,
+          "last": 0.005656183730983684
+        },
+        "lateral": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008623358220179613,
+          "last": 0.005655903945409309
+        },
+        "spin": {
+          "maxGapS": 0.7,
+          "failures": 100,
+          "lastSecondPeak": 0.040505326012118835,
+          "last": 0.010782191416552529
+        },
+        "yaw": {
+          "maxGapS": 0.72,
+          "failures": 95,
+          "lastSecondPeak": 0.039563673370806955,
+          "last": 0.009804752358891958
+        }
+      },
+      "brakeComparison": {
+        "old": {
+          "firstFullS": 10.3,
+          "peakVerticalRadPerS": [
+            0.05405226051905997,
+            0.05191041251959941,
+            0.049788831944367555
+          ]
+        },
+        "new": {
+          "firstFullS": 10.620000000000001,
+          "peakVerticalRadPerS": [
+            0.044345798682567356,
+            0.04286155177813603,
+            0.039563673370806955
+          ]
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "882d81bad45a7779c89c402ecb04cc8c3a9eb9ae6fd791b3a7cc0b62f502c24b",
+      "initialHash": "3b55b9e9fbc633cde683a18edaa870338e9ce8710e3cf40c82a97f5edc78452d",
+      "startHash": "874f805277c7faab8262f689e4d119b4e8399023dace54a5fb5693bda4b50f40",
+      "prefix": {
+        "count": 76,
+        "sha256": "5379947ee5075f79b3587a2f46b0f2fcaba3aaedf00a38a4fb851c23a8085204"
+      },
+      "framesHash": "a5841a0bfe49763c507d0f8ccbfffc30170112a26b5ce02c1745a35c643fb02d",
+      "sensorsHash": "9236897ce4495a2df4f7ccf3c987c843e45c317ed20d09f02de63034ccbc8676",
+      "appliedImpulseNms": -7.354987499999969,
+      "maxSentGapA": 0.0,
+      "endS": 14.0,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_INCOMPLETE",
+      "executed": true,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.000942171668984303,
+        "maximum_rotor_residual_j": 5.369812450597977e-12,
+        "maximum_body_residual_j": 1.5881896615610458e-06
+      },
+      "checks": {
+        "mission": false,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": false,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": false,
+      "finalRiseM": 0.4936101246192517,
+      "maxRiseM": 0.571125834579445,
+      "throughS": 14.0,
+      "releaseRad": 0.03523875537686734,
+      "peakAfterRad": 0.04255483836435173,
+      "peakAfterS": 2.84,
+      "finalRad": 0.015009296463274986,
+      "peakRad": 0.04255483836435173,
+      "rateAtEnd": 0.0007537726191563331,
+      "minimumShare": 0.30350908818563865,
+      "losses": 0,
+      "maxUse": 0.18020402733389526,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 10.28,
+        "speed": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.008624412296387262,
+          "last": 0.0056561837309646356
+        },
+        "lateral": {
+          "maxGapS": 3.745,
+          "failures": 0,
+          "lastSecondPeak": 0.00862335822017707,
+          "last": 0.005655903945390394
+        },
+        "spin": {
+          "maxGapS": 0.7,
+          "failures": 100,
+          "lastSecondPeak": 0.04050532601206727,
+          "last": 0.01078219141645302
+        },
+        "yaw": {
+          "maxGapS": 0.72,
+          "failures": 95,
+          "lastSecondPeak": 0.03956367337074851,
+          "last": 0.00980475235878863
+        }
+      },
+      "brakeComparison": {
+        "old": {
+          "firstFullS": 10.3,
+          "peakVerticalRadPerS": [
+            0.05405226051921691,
+            0.0519104125197586,
+            0.0497888319445211
+          ]
+        },
+        "new": {
+          "firstFullS": 10.620000000000001,
+          "peakVerticalRadPerS": [
+            0.044345798682527235,
+            0.042861551778073194,
+            0.03956367337074851
+          ]
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "75efd7e21441e317f7ee28ddaaf056b5a76527f4e70a56bf222975776bdf3497"
+      },
+      "framesHash": "3bb9fec6ff3c25280897bcf823a64335e1872ee2b7ad4cf96ae733ae2fb473a9",
+      "sensorsHash": "0b3441689b54181a946dea48874c4f0929d0d52398492b923fdb38546349e2fc",
+      "appliedImpulseNms": 14.709975000000043,
+      "maxSentGapA": 0.0,
+      "endS": 10.63,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0019274530988919957,
+        "maximum_rotor_residual_j": 3.637978807091713e-12,
+        "maximum_body_residual_j": 8.448443622910418e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49729801347648395,
+      "maxRiseM": 0.5520820120092038,
+      "throughS": 10.63,
+      "releaseRad": 0.04724736338542491,
+      "peakAfterRad": 0.05027974344826857,
+      "peakAfterS": 2.67,
+      "finalRad": 0.00977856490858223,
+      "peakRad": 0.05027974344826857,
+      "rateAtEnd": 0.002001183283110624,
+      "minimumShare": 0.4636900235516617,
+      "losses": 0,
+      "maxUse": 0.15859968059643959,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.3,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.002154325147201276,
+          "last": 0.0017632728020061444
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021481429595042985,
+          "last": 0.0017631197395910096
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.02736119665161276,
+          "last": 0.01454799487641227
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.026959900734285155,
+          "last": 0.013571386167129959
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "75efd7e21441e317f7ee28ddaaf056b5a76527f4e70a56bf222975776bdf3497"
+      },
+      "framesHash": "333615a05d054372d0975779d3e5a58175d0c835c30360dad319d0b634036cd5",
+      "sensorsHash": "5d19789c2aef8721d81d8022a1d1106294ec4faf5b1f141bf41dfba3854720c1",
+      "appliedImpulseNms": -14.709975000000043,
+      "maxSentGapA": 0.0,
+      "endS": 10.63,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0019274530970979482,
+        "maximum_rotor_residual_j": 1.261923898709938e-11,
+        "maximum_body_residual_j": 8.448436801700154e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49729801347647973,
+      "maxRiseM": 0.5520820120091545,
+      "throughS": 10.63,
+      "releaseRad": 0.04724736338736633,
+      "peakAfterRad": 0.05027974345017025,
+      "peakAfterS": 2.67,
+      "finalRad": 0.009778564910790254,
+      "peakRad": 0.05027974345017025,
+      "rateAtEnd": 0.002001183283078577,
+      "minimumShare": 0.46369002355174,
+      "losses": 0,
+      "maxUse": 0.15859968059634671,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.3,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021543251472540726,
+          "last": 0.001763272802027408
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021481429595583083,
+          "last": 0.0017631197396112447
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.027361196651530036,
+          "last": 0.014547994876152864
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.026959900734222216,
+          "last": 0.013571386166869407
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "960dd180c743244a24310803c259746e2bba9931a516e1ddf550981ae2d54f8c"
+      },
+      "framesHash": "d74adbb760e8fa3cfd63c690a63f9477a1c2971143c5f4a2675f964cf9804ddb",
+      "sensorsHash": "50527c5dd31e3bd3af3b181ce9ba19116f3fb88c479c62a2ab6217f3e7e039d1",
+      "appliedImpulseNms": 14.709974999999938,
+      "maxSentGapA": 0.0,
+      "endS": 10.63,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0008958495304603484,
+        "maximum_rotor_residual_j": 1.5916157281026244e-11,
+        "maximum_body_residual_j": 4.094462383363862e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49730223216998937,
+      "maxRiseM": 0.5520712717577336,
+      "throughS": 10.63,
+      "releaseRad": 0.047248062209933675,
+      "peakAfterRad": 0.05027786164090369,
+      "peakAfterS": 2.67,
+      "finalRad": 0.00978222707085162,
+      "peakRad": 0.05027786164090369,
+      "rateAtEnd": 0.002008004504587618,
+      "minimumShare": 0.4636922055948396,
+      "losses": 0,
+      "maxUse": 0.15859693569639344,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.3,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021620600088462145,
+          "last": 0.0017848122567529583
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021558303812128786,
+          "last": 0.0017846630574836957
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.027372543837874037,
+          "last": 0.014550139002338659
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.02696955286710491,
+          "last": 0.013564405269157377
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "2aec6d78ff654392ef39a072160527284290d5f39aea960712fd1eaee8d9888f",
+      "initialHash": "0611dfd821ee5b2be11531ef0f8763683a8af8377366e4b615a0fdaae0e50afc",
+      "startHash": "e45cb5aad01155ed868129cf072b842326570a22728ef519188a99dfd89fa157",
+      "prefix": {
+        "count": 76,
+        "sha256": "960dd180c743244a24310803c259746e2bba9931a516e1ddf550981ae2d54f8c"
+      },
+      "framesHash": "7da903a2efa335714aaade09e2d269521c58d3ffbbc712fde8e6bc99651cdc24",
+      "sensorsHash": "de013158b1a1ca7c5a00966bea9fc16b4156590c4b85a1a942ee6a859d1f688b",
+      "appliedImpulseNms": -14.709974999999938,
+      "maxSentGapA": 0.0,
+      "endS": 10.63,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0008958495268609715,
+        "maximum_rotor_residual_j": 5.115907697472721e-12,
+        "maximum_body_residual_j": 4.094464657100616e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4973022321699667,
+      "maxRiseM": 0.5520712717578025,
+      "throughS": 10.63,
+      "releaseRad": 0.047248062211875365,
+      "peakAfterRad": 0.05027786164280523,
+      "peakAfterS": 2.67,
+      "finalRad": 0.009782227073064998,
+      "peakRad": 0.05027786164280523,
+      "rateAtEnd": 0.0020080045045782822,
+      "minimumShare": 0.46369220559549723,
+      "losses": 0,
+      "maxUse": 0.1585969356956844,
+      "settling": {
+        "phase": "BRAKE_HOLD",
+        "firstSeenS": 9.3,
+        "speed": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.0021620600089099643,
+          "last": 0.0017848122568075394
+        },
+        "lateral": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.00215583038127999,
+          "last": 0.0017846630575380636
+        },
+        "spin": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.027372543837798143,
+          "last": 0.014550139002067811
+        },
+        "yaw": {
+          "maxGapS": 1.355,
+          "failures": 0,
+          "lastSecondPeak": 0.026969552867047598,
+          "last": 0.013564405268872641
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "kg": 60,
+      "sign": 0,
+      "common": {
+        "comparedStates": 23061,
+        "throughS": 11.53,
+        "tiltDifferenceRad": 4.853019314051635e-07,
+        "lineDifferenceN": 0.5288812969124592,
+        "peakDifferenceN": 0.004259925844337431,
+        "fullPeakDifferenceN": 0.004259925844337431
+      },
+      "full": {
+        "kg": 60.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 1.0046130615837257e-05,
+        "peak_difference_n": 0.004259925844337431,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "common": {
+        "comparedStates": 21311,
+        "throughS": 10.655,
+        "tiltDifferenceRad": 4.942151493126171e-07,
+        "lineDifferenceN": 0.568573425440718,
+        "peakDifferenceN": 0.02178181326610229,
+        "fullPeakDifferenceN": 0.02178181326610229
+      },
+      "full": {
+        "kg": 120.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 3.7093252562847567e-06,
+        "peak_difference_n": 0.02178181326610229,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "common": {
+        "comparedStates": 28001,
+        "throughS": 14.0,
+        "tiltDifferenceRad": 1.2633140769688616e-05,
+        "lineDifferenceN": 0.5023965619074033,
+        "peakDifferenceN": 0.0017043903758349188,
+        "fullPeakDifferenceN": 0.0017043903758349188
+      },
+      "full": {
+        "kg": 60.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 6.791056262667183e-06,
+        "peak_difference_n": 0.0017043903758349188,
+        "both_missions_passed": false
+      },
+      "passed": false
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "common": {
+        "comparedStates": 28001,
+        "throughS": 14.0,
+        "tiltDifferenceRad": 1.2633140771937251e-05,
+        "lineDifferenceN": 0.5023965602773046,
+        "peakDifferenceN": 0.0017043899922555283,
+        "fullPeakDifferenceN": 0.0017043899922555283
+      },
+      "full": {
+        "kg": 60.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 6.791056177846144e-06,
+        "peak_difference_n": 0.0017043899922555283,
+        "both_missions_passed": false
+      },
+      "passed": false
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "common": {
+        "comparedStates": 21261,
+        "throughS": 10.63,
+        "tiltDifferenceRad": 1.5176708899944814e-05,
+        "lineDifferenceN": 0.7856678619488093,
+        "peakDifferenceN": 0.0028411991561370087,
+        "fullPeakDifferenceN": 0.0028411991561370087
+      },
+      "full": {
+        "kg": 120.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 4.218693505420035e-06,
+        "peak_difference_n": 0.0028411991561370087,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "common": {
+        "comparedStates": 21261,
+        "throughS": 10.63,
+        "tiltDifferenceRad": 1.5176708908287966e-05,
+        "lineDifferenceN": 0.7856678635314438,
+        "peakDifferenceN": 0.00284119751097478,
+        "fullPeakDifferenceN": 0.00284119751097478
+      },
+      "full": {
+        "kg": 120.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 4.2186934869903325e-06,
+        "peak_difference_n": 0.00284119751097478,
+        "both_missions_passed": true
+      },
+      "passed": true
+    }
+  ]
+}

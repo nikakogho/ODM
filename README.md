@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The 60 kg model settled late](docs/twist-response.md)**. It took about 27.5 seconds to meet the hold condition after a sideways disturbance. Only the 120 kg model with shared commands finished within the [original 14 seconds](docs/high-response.md). Compare lighter gear before refining the [two tight support paths](docs/end-routes.md).
+**[Less gear reduced twisting but increased tilt](docs/light-pulse-response.md)**. With either 30 or 40 kg of assumed gear the 60 kg model missed the hold after a sideways turn. The 120 kg model passed. Pause weight trials and check what causes the twist before refining the [two tight support paths](docs/end-routes.md).
 
 ### Why this is the next decision
 
