@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the belt clear a raised thigh?",
-  "brief": "Moving the shoulder strips inward cut the number of flagged drawings from 588 to 223. We will keep that curve in the simulation and check where the belt meets the thigh.",
+  "focus": "Does the curve work between samples?",
+  "brief": "Curving the lower belt edge cleared all 76 sampled thigh crossings without moving the hip panels. Other issues remain in 147 of 8,606 drawings. Next we will check the frames we skipped.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 147,
+      "title": "Does the belt still clear the thigh between samples?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The curve was chosen on every twelfth frame with complete markers. The same clips have 7,248 more complete frames.",
+      "next": "Freeze both shapes. Reproduce the sampled counts, then check the other frames separately for both thighs, forearms and any new contact pairs. Keep the two clips and both mesh resolutions separate.",
+      "source": "belt-curve.md",
+      "ask": ""
+    },
+    {
+      "id": 146,
+      "title": "Does the curve improve the full-body model?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Drawings with harness issues fell from 223 to 147 and from 224 to 151 on the finer grid. No new issue or equipment overlap appeared.",
+      "next": "Keep this version in the full-body viewer. Compare it with the level edge on frames left out of the original sample.",
+      "source": "belt-curve.md",
+      "ask": ""
+    },
+    {
+      "id": 145,
+      "title": "How much of the lower edge needs to change?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The fourth of five curves cleared every sampled belt-to-thigh crossing at both resolutions. The 29 drawings with forearm crossings were unchanged.",
+      "next": "Keep the smallest tested curve that cleared the thigh. Check all harness and equipment issues in the same drawings.",
+      "source": "belt-curve.md",
+      "ask": ""
+    },
+    {
       "id": 144,
       "title": "Can the belt clear a raised thigh without moving the hip panels?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The waist still crosses the body in 105 drawings. Narrowing the whole belt moved the hip panels and introduced new crossings.",
-      "next": "On the full-width rim with the middle shoulder shift, locate the waist faces that cross the thigh at two resolutions. Compare a local lower-edge curve outside the hip panel arcs with the unchanged belt. Preserve panel endpoints and check for added body, panel and equipment crossings before retaining a change.",
-      "source": "shoulder-map.md",
+      "state": "Done",
+      "finding": "The lower lip appeared in all 76 left thigh conflicts, and all 73 on the finer model. None of the crossing triangles touched a hip panel endpoint.",
+      "next": "Check a local curve on each side of the belt while keeping all six panels fixed.",
+      "source": "belt-curve.md",
       "ask": ""
     },
     {
@@ -1464,6 +1494,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 146,
+      "text": "Replayed the full model with both belt edges. Added the latest shoulder, panel and belt shapes to the viewer with a front view of the belt."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 145,
+      "text": "Compared five lower edges on the same 8,606 drawings at each resolution. No new belt contacts or folds appeared."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 144,
+      "text": "Mapped the belt triangles that crossed each body part. The 16 example poses missed every belt-to-thigh crossing."
+    },
     {
       "date": "2026-12-14",
       "id": 144,

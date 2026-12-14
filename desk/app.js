@@ -49,9 +49,9 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#shoulders">See the shoulder change ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#belt">Compare the belt on the full model ${icon('arrow')}</a></div>
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
-        <a class="link" href="#width">Belt widths</a><a class="link" href="#rims">Belt edges</a>
+        <a class="link" href="#shoulders">Shoulder curves</a><a class="link" href="#width">Belt widths</a><a class="link" href="#rims">Belt edges</a>
         <a class="link" href="#joins">Waist close-up</a>
         <a class="link" href="#torso">Torso motion</a>
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
@@ -370,7 +370,9 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
-    const releaseRig=rigView.mount($('#rig-view'),data,sizing,panels);
+    const belt=location.hash==='#belt';
+    const releaseRig=rigView.mount($('#rig-view'),data,sizing,panels,belt);
+    if(belt)requestAnimationFrame(()=>$('#rig-view')?.scrollIntoView({block:'start'}));
     if(sizing||panels)requestAnimationFrame(()=>$(panels?'#panels':'#sizing')?.scrollIntoView({block:'center'}));
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));

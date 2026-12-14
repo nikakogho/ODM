@@ -20,6 +20,8 @@ const rigView=(()=>{
     button.querySelector('span').textContent=hit?'Overlap':shift.toFixed(0)+'% shift';
   }
   const copy={
+    current:'The belt curves up over each thigh. The hip panels stay in place.',
+    straight:'Previous belt with a level lower edge. Same shoulder curves and hip panels.',
     combined:'The chest dips at the sides. The thigh bands sit a quarter of a band lower and are resized to keep the original gaps.',
     inward:'The shoulder strips sit closer to the middle. The chest and waist bands follow the torso.',
     outward:'The shoulder strips sit farther apart. The chest and waist bands follow the torso.',
@@ -68,7 +70,7 @@ const rigView=(()=>{
     };
     return strip('Standing',reference)+strip('Original',base)+strip('Respaced',next);
   }
-  function mount(root,data,showSizing=false,showPanels=false){
+  function mount(root,data,showSizing=false,showPanels=false,showBelt=false){
     const profiles=data['rig-profiles'].profiles,poses=data['rig-poses'].poses;
     const totals=data['rig-bands'].pooled.next.counts;
     const pooled={...data['rig-comparison'].pooled,shaped:{body:totals.body,self:totals.fold}};
@@ -76,6 +78,7 @@ const rigView=(()=>{
     const layouts=Object.entries(rigPanels.layouts).reverse().map(([id,label])=>({id,label}));
     layouts.unshift({id:'shaped',label:'Shaped bands'});
     layouts.unshift({id:'combined',label:'Lower bands'},{id:'inward',label:'Closer shoulders'},{id:'outward',label:'Wider shoulders'});
+    layouts.unshift({id:'current',label:'Current · curved belt'},{id:'straight',label:'Previous · level belt'});
     const runs={inward:'inward',outward:'outward',shaped:'next',wrap:'old'};
     const bands=data['rig-bands'].sampled;
     const study=data['fixed-motion'];
@@ -121,6 +124,14 @@ const rigView=(()=>{
         <label>Build <span class="rig-mass"></span><select id="rig-profile">${options(profiles)}</select></label>
         <label>Design<select id="rig-design">${options(layouts)}</select></label>
         <label>Equipment motion<select id="rig-pack">${options(Object.entries(fixedGear.labels).map(([id,label])=>({id,label})))}</select></label>
+      </div>
+      <div class="belt-comparison" hidden>
+        <div class="fv-group" role="group" aria-label="Lower belt edge">
+          <button type="button" data-curve="straight">Level edge</button>
+          <button type="button" data-curve="current">Curved edge</button>
+        </div>
+        <div class="belt-profile"></div>
+        <p class="belt-reading"></p>
       </div>
       <p class="rig-limited" role="status" hidden></p>
       <div class="rig-compare">
@@ -209,7 +220,43 @@ const rigView=(()=>{
     const find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d');
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
-    const reference=new Map();
+    const reference=new Map(),currentRefs=new Map();
+    const curveButtons=root.querySelectorAll('[data-curve]');
+    for(const btn of curveButtons)btn.onclick=()=>{design.value=btn.dataset.curve;change()};
+    // Front elevation at rest. The two views share their projection and scale.
+    function beltProfile(scene){
+      const belt=waistRims.waist(scene),n=belt.positions.length/12;
+      const front=Array.from({length:n},(_,i)=>i)
+        .filter(i=>waistRims.vertex(belt,i)[2]>=-1e-7)
+        .sort((i,j)=>waistRims.vertex(belt,i)[0]-waistRims.vertex(belt,j)[0]);
+      const edge=row=>front.map(i=>waistRims.vertex(belt,i+row*n).slice(0,2));
+      const bottom=edge(0),outline=bottom.concat(edge(3).reverse());
+      const low=Math.min(...outline.map(v=>v[0])),top=Math.max(...outline.map(v=>v[1]));
+      const path=points=>points.map(([x,y])=>x.toFixed(2)+','+(-y).toFixed(2)).join(' ');
+      return `<svg viewBox="${low-4} ${-top-4} ${8-2*low} 44" role="img" aria-label="Belt from the front while standing">
+        <polygon points="${path(outline)}" fill="#dae9ef"/>
+        <polyline points="${path(bottom)}" fill="none" stroke="#116967" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>`;
+    }
+    function currentScene(p,position,curved){
+      if(!currentRefs.has(p)){
+        const weights=beltCurve.reference(p),neutral=beltCurve.build(p,model.standing(),weights,0);
+        const edges=neutral.panels.map(part=>rigPanels.lengths(Array.from({length:9},(_,k)=>
+          Array.from({length:5},(_,i)=>waistRims.vertex(part,5*k+i)))));
+        currentRefs.set(p,{edges,weights,boxes:fixedGear.reference(p,neutral),
+          straight:beltProfile(neutral),current:beltProfile(beltCurve.change(neutral,weights,data['belt-joint'].height))});
+      }
+      const {weights,edges}=currentRefs.get(p);
+      const scene=beltCurve.build(p,position,weights,curved?data['belt-joint'].height:0);
+      scene.scores=scene.panels.map((part,i)=>({name:part.name,...rigPanels.stats(part.positions,edges[i])}));
+      scene.drift=waistRims.check(scene);
+      const profile=find('.belt-profile');
+      if(profile.dataset.view!==p.id+design.value){
+        profile.dataset.view=p.id+design.value;
+        profile.innerHTML=currentRefs.get(p)[design.value]+'<span>Lower edge<br>Standing · front</span>';
+      }
+      return scene;
+    }
     const thighPanel=find('.thigh-study'),ratio=find('#thigh-ratio');
     const stances=root.querySelectorAll('[data-stance]');
     let stance='standing';
@@ -289,7 +336,10 @@ const rigView=(()=>{
     }
     pose.value='right-step';pack.value='pivot';
     let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
-    if(showPanels){
+    if(showBelt){
+      build.value='middle';pose.value='left-step';design.value='current';preferred='pivot';yaw=Math.PI;
+      close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
+    }else if(showPanels){
       build.value='larger-shorter';design.value='combined';slider.value=100;
       midpoint=false;scaled.checked=false;axis.checked=false;preferred='off';yaw=0;
       close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
@@ -305,7 +355,16 @@ const rigView=(()=>{
     function calculate(){
       const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id===pose.value);
       const combined=design.value==='combined';
-      const t=Number(slider.value)/100,l=combined?'inward':design.value;
+      const curved=design.value==='current',latest=curved||design.value==='straight';
+      const t=Number(slider.value)/100,l=combined||latest?'inward':design.value;
+      find('.belt-comparison').hidden=!latest;
+      if(latest){
+        midpoint=false;rise=0;
+        for(const btn of curveButtons)btn.setAttribute('aria-pressed',btn.dataset.curve===design.value);
+        const row=data['belt-curve'].sampled;
+        const count=row[28][curved?data['belt-joint'].height:0].body.pairs['L thigh']||0;
+        find('.belt-reading').innerHTML=`Left thigh crossings · <b>${count} of ${row.n.toLocaleString('en-GB')}</b> drawings from recorded motion. The 16 example poses show none with either edge. ${source('belt-curve.md','Study')}`;
+      }
       sizing.hidden=!combined;
       panelCheck.hidden=!combined;
       if(combined)sizePreview(p,q,t);
@@ -315,17 +374,20 @@ const rigView=(()=>{
       const position=blend(target,t);
       find('.wrist-status').hidden=!midpoint||combined;
       root.querySelectorAll('[data-wrist]').forEach(btn=>btn.setAttribute('aria-pressed',
-        !combined&&q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
+        !latest&&!combined&&q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
       if(combined||l!=='inward')rise=0;
-      const canDrop=!combined&&l==='inward'&&!rise&&!midpoint;
+      const canDrop=!latest&&!combined&&l==='inward'&&!rise&&!midpoint;
       if(!canDrop)drop=0;
-      find('.rig-combine').hidden=combined||l!=='inward'||!!rise;
+      find('.rig-combine').hidden=latest||combined||l!=='inward'||!!rise;
       find('.leg-options').hidden=!canDrop;
       find('.leg-gap').hidden=!drop;
       if(!drop)gap.checked=false;
       root.querySelectorAll('[data-drop]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.drop===drop));
-      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,combined?rigBands.combined:{drop,matchGap:gap.checked}):rigPanels.simulate(p,position,l);
-      if(l==='inward'||l==='outward'){
+      let scene;
+      if(latest)scene=currentScene(p,position,curved);
+      else if(runs[l]&&l!=='wrap')scene=rigBands.simulate(p,position,combined?rigBands.combined:{drop,matchGap:gap.checked});
+      else scene=rigPanels.simulate(p,position,l);
+      if(!latest&&(l==='inward'||l==='outward')){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
       }
       if(combined&&panelCheck.open){
@@ -349,7 +411,7 @@ const rigView=(()=>{
         const n=v=>v.toLocaleString('en-GB');
         find('.shift-survey').textContent=`Separate check · Right step on ${n(survey.n)} builds. The waist crossed the body in ${n(joint.pivot.waistBody)}. The blocks overlapped in ${n(joint.pivot.gear)} with Turn only and ${n(joint.trunk.gear)} with Torso.`;
       }
-      root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',!combined&&+b.dataset.rise===rise));
+      root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',!latest&&!combined&&+b.dataset.rise===rise));
       const {panels:hits,bands,opposite}=rigBands.inspect(scene);
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
       if(opposite)for(const s of ['L','R'])marked.add(s+' thigh band');
@@ -364,15 +426,18 @@ const rigView=(()=>{
       const limited=pack.selectedOptions[0].disabled;
       if(limited)pack.value='trunk';
       const comparing=combined&&panelCheck.open;
-      find('.rig-heading').textContent=comparing?'How much does the back panel change?':'Where does the gear fit?';
+      find('.rig-heading').textContent=comparing?'How much does the back panel change?':
+        latest&&showBelt?'Does the belt clear the thigh?':'Where does the gear fit?';
       const intro=pack.value==='off'?'Equipment hidden for this view. ':'The blocks represent the drive and power supply. ';
-      find('.rig-intro').textContent=intro+'Drag to turn or press Play to move from standing. Red marks an overlap or fold.';
+      find('.rig-intro').textContent=latest&&showBelt?
+        'Switch between the two edges to see where the belt curves up. The hip panels stay in place. Drag to turn the model.':
+        intro+'Drag to turn or press Play to move from standing. Red marks an overlap or fold.';
       const notice=find('.rig-limited');
       notice.hidden=inward;
       notice.textContent=(limited?'Showing torso motion. ':'')+'Choose Closer shoulders to compare all four rear motions.';
       const size=scaled.checked?1:fixedGear.scale(p);
-      if(inward&&!reference.has(p))reference.set(p,fixedGear.reference(p));
-      const ref=reference.get(p),points=inward?fixedGear.sample(scene):null;
+      if(inward&&!latest&&!reference.has(p))reference.set(p,fixedGear.reference(p));
+      const ref=latest?currentRefs.get(p).boxes:reference.get(p),points=inward?fixedGear.sample(scene):null;
       const inspect=id=>fixedGear.inspect(scene,g,ref,points,id,size,rise,direction);
       const blocks=inspect(pack.value);
       const compare=find('.rig-compare');
@@ -408,7 +473,11 @@ const rigView=(()=>{
       const replay=data['rig-replay'];
       const sample=data['rig-bands'].byProfile[p.id];
       const actual=(l==='whole'?replay:replay.variants[l])?.overall.sampled;
-      if(combined){
+      if(latest){
+        const group=data['belt-joint'].byBuild[p.id],row=group[28],key=curved?'changed':'base';
+        find('.rig-replay').textContent=`This build · Harness issues in ${row.flag[key]} of ${group.n} recorded poses.`+
+          (pack.value==='pivot'&&!scaled.checked?` Equipment overlaps with Turn only · ${row.gear[key]}.`:'');
+      }else if(combined){
         const group=data.combined.byBuild[p.id];
         const row=group[midpoint?'midpoint':'original'];
         const change=row.combined.harness;
@@ -461,7 +530,7 @@ const rigView=(()=>{
         ${scene.scores.length?`<div>Largest panel edge changes from standing &nbsp; +${max('elongation')}% / −${max('shortening')}%</div>`:''}
         ${drift?'Panel ends moved. ':''}Geometry only. Fit and loads are unverified.`;
       root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',!drop&&!rise&&!midpoint&&b.dataset.choice===design.value));
-      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!combined&&!midpoint&&!rise&&!drop&&!scaled.checked&&b.dataset.pack===pack.value));
+      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!latest&&!combined&&!midpoint&&!rise&&!drop&&!scaled.checked&&b.dataset.pack===pack.value));
     }
     function paint(change=false){
       dirty||=change;
