@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare gear weights ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare body shapes ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -465,6 +465,8 @@ function gearWeight(){
     <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
     <div class="line"><h3>30 kg balances at rest. Fit is still a problem.</h3>${source('light-balance.md','Fit and balance')}</div>
     <p>Only ${data['light-balance'].clear.length} of ${Object.keys(data['light-balance'].standing).length} body shapes cleared the boxes in all 17 poses. The same two boxes overlapped the shoulder straps on every other shape while standing.</p>
+    <div class="line"><h3>Can the whole assembly slide into place?</h3>${source('shift-study.md','Adjustment study')}</div>
+    <p>On <b>${data['shift-study'].excluded.length} of ${data['shift-study'].total} shapes</b>, moving everything together still leaves an overlap or puts the load too far back to balance. Next we will test separate adjustments for the front and back.</p>
     ${dividedView.lighter(data)}
     <div class="line"><h3>What if we keep the old 60/40 split?</h3>${source('drive-comparison.md','Weight and cost')}</div>
     <div class="trial-people" role="group" aria-label="Compare equipment allowances">Gear

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The gear overlaps 12 of 13 body shapes",
-  "brief": "The 30 kg model balanced at rest, but the same two boxes crossed the shoulder straps on every shape except the short one. We are checking whether one adjustment could move the upper assembly clear.",
+  "focus": "Testing separate front and back adjustments",
+  "brief": "Moving the whole assembly together failed on 12 of 13 body shapes. We will test whether changing the spacing between the front and back can clear the shoulder straps and keep the load balanced.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 290,
+      "title": "Can separate front and back settings clear the body and keep balance?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "On the 30 kg model, moving the front and rear groups together cannot solve the shoulder conflicts. Separating them changes both clearances and the upper centre of mass.",
+      "next": "Keep the original height and lateral positions first. Derive independent allowable depth ranges for the front and rear groups, checking both meshes and the 17 poses. Move the unassigned upper point with the front group. Test surviving combinations at both gearbox estimates with the 30 kg references. Identify any remaining conflicting groups or verify one common setting per shape. No timed climb.",
+      "source": "shift-study.md",
+      "ask": ""
+    },
+    {
       "id": 289,
       "title": "Can the upper assembly shift as one piece for each body shape?",
       "owner": 1,
-      "state": "Next",
-      "finding": "Both models use the same upper boxes. Only the short drawing clears them. The 30 kg case makes it possible to test alternative positions against the new balance results.",
-      "next": "Compare a common translation of all upper boxes for each shape. Preserve box spacing and report the displacement range. Check both meshes and test surviving positions against the 30 kg balance criteria. Stop at a shared solution or identify which groups need separate adjustments. No timed ascent.",
-      "source": "light-balance.md",
+      "state": "Done",
+      "finding": "The upper assembly could move back at most 23.05 mm under the most permissive balance bound. From 25 mm back to the forward limit, the motor and limiter boxes alone rule out continuous height and depth shifts on 12 shapes at both mesh resolutions.",
+      "next": "Allow the front and rear groups to change spacing and recalculate their combined centre.",
+      "source": "shift-study.md",
       "ask": ""
     },
     {
@@ -2914,6 +2924,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 289,
+      "text": "Only the short drawing clears all 17 poses and balances with a fixed upper assembly. A different sliding position for each of the other 12 shapes still fails."
+    },
     {
       "date": "2026-12-14",
       "id": 288,

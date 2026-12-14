@@ -204,7 +204,7 @@ const dividedView=(()=>{
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
       root.querySelector('[data-divided-note]').textContent=light?
-        'Standing with the same parts. Red marks boxes that cross the body or harness. Body shape and wearer mass are separate tests.':source==='packed-results'?
+        `Red marks overlaps in standing. On this shape, sliding the assembly up, down or in depth cannot clear all 17 poses while meeting the 30 kg balance check.`:source==='packed-results'?
         'Same pose on the short model. Both layouts clear the body here. Only the new one met the balance check with both weight estimates.':compare?
         'Same climbing pose and load. Red shows where the body and gear overlap.':view==='back'?
         'The overlaps in this frame are on the front. Turn the model to see them.':

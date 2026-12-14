@@ -33,7 +33,7 @@ We checked the same eleven boxes on all 13 [body drawings](rig-profiles.md) in s
 
 The two limiter boxes intersected the left and right shoulder yokes on all 12 affected drawings in standing. On the light drawing they were the only flagged boxes. On the heavy drawing seven boxes crossed the body or harness while standing. The simplified volumes omit connections and external supports. Absence of an intersection in these samples cannot establish physical clearance.
 
-**Next decision.** Test how much the upper groups must move for each shape. First check whether shifting the entire layout at donning can clear the standing shapes without losing the balance result. If that fails, identify which groups require separate adjustment. Keep the 40 kg reference and do not run a timed climb on an overlapping layout.
+The [adjustment study](shift-study.md) checked moving all eleven boxes together. The two motor boxes and two limiter boxes alone ruled out one common height and depth adjustment across the 17 poses on each of the 12 affected drawings.
 
 ## Reproduce
 

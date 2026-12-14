@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the body shapes](http://127.0.0.1:8765/#carried).** The [30 kg static test](docs/light-balance.md) kept 24 kg above and reduced the lower allowance from 16 to 6 kg. The short 60 kg model balanced at eight of nine settings with the heavier gearbox estimate, up from two. Only one of 13 drawings cleared the boxes in all 17 poses. Next we will check whether the upper assembly can move as a unit to suit different bodies.
+**[Compare the body shapes](http://127.0.0.1:8765/#carried).** The [30 kg static test](docs/light-balance.md) kept 24 kg above and reduced the lower allowance from 16 to 6 kg. The short 60 kg model balanced at eight of nine settings with the heavier gearbox estimate, up from two. Only one of 13 drawings cleared the boxes in all 17 poses. The [sliding adjustment study](docs/shift-study.md) found that moving all the boxes as one unit cannot solve the other 12 shapes. Next we will test separate front and rear adjustments.
 
 The [JLaser footage](docs/reference-weight.md) gives no verified equipment weight. Our old winding estimate was 62.1 kg. Both 30 and 40 kg are simulation allowances. The [drive comparison](docs/drive-comparison.md) still leaves some parts unaccounted for.
 
