@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Check the equipment mass and balance ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See the balance test ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,8 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Can the climb model carry the gear we drew?</h2>${source('segment-results.md','Study')}</div>
-    <p>The drawing puts ${estimate.driveAndPowerKg.toFixed(1)} kg in the rear boxes. The other estimates add ${estimate.otherRetainedKg.toFixed(1)} kg. The earlier simulation put up to half the gear on the lower body. That leaves too little on the upper body for both boxes.</p>
+    <div class="line"><h2>Can the model balance before climbing?</h2>${source('spatial-start.md','Study')}</div>
+    <p>The original simulation counted the weight of the boxes at the centre of the upper body. Moving that same ${estimate.driveAndPowerKg.toFixed(1)} kg behind the body left the model rotating after four seconds. We stopped before the climb.</p>
     ${balanceView.panel(data)}
     <a class="link" href="#packsize">Compare the space needed for this equipment</a>
     <details><summary>Earlier equipment totals</summary>
@@ -449,7 +449,7 @@ function carriedMass(){
     <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
       <td>${r.equipmentKg.toFixed(1)} kg</td><td>${r.combinedKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
     <p>These are comparison loads from an earlier inventory. The estimate includes the entire line. The motor pair is counted once.</p>
-    ${source('carried-mass.md','Mass assumptions')} ${source('carried-middle.md','110 kg and mass assumptions')} ${source('carried-reverse.md','60 and 120 kg')}</details>
+    ${source('segment-results.md','Earlier climb tests')} ${source('carried-mass.md','Mass assumptions')} ${source('carried-middle.md','110 kg and mass assumptions')} ${source('carried-reverse.md','60 and 120 kg')}</details>
     <details><summary>Earlier comparison including 90 kg</summary>
       <p>Minimum share of wall force at the less loaded contact. The model checks for at least 10% with and without a simulated forward disturbance.</p>
       <table><thead><tr><th>Person</th><th>Steady</th><th>Disturbed</th></tr></thead>

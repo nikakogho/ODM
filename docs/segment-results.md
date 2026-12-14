@@ -1,6 +1,6 @@
 # Do the rear boxes fit the climb model?
 
-**The drawing puts the weight farther back than the simulation allows under both equipment splits tested.** At 120 kg neither split produced a verified forward climb with enough force at both contacts. The next step is to account for the position of the gear separately from the body before using climb results to compare layouts.
+**The drawing puts the weight farther back than the simulation allows under both equipment splits tested.** At 120 kg neither split produced a verified forward climb with enough force at both contacts. The [follow-up simulation](spatial-start.md) separates the position of the equipment from the body and tests whether the model can balance.
 
 [See the comparisons on the desk](http://127.0.0.1:8765/#carried) · [Why the boxes moved](pack-tilt.md) · [Previous balance study](carried-middle.md)
 

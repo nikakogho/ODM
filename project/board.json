@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Put the gear in the right place in the simulation",
-  "brief": "The simulation keeps the weight closer to the body than the drawing does. Neither equipment split passed the forward test at 120 kg. Next we will model where the gear sits separately from body weight.",
+  "focus": "Find a balanced starting posture",
+  "brief": "With the boxes behind the torso, the model kept rotating at 60, 110 and 120 kg. We stopped before the climb. Next we will check whether changing posture can balance the same load.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 225,
+      "title": "Can a different starting posture balance the load?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The old starting pose fails even if the two wall forces can redistribute freely. The lower body was fixed in that calculation.",
+      "next": "Allow lower rotation in the virtual static equations. Check against the centred controls and retain both contact and joint constraints. Establish whether an equilibrium exists in the tested range before another climb.",
+      "source": "spatial-start.md",
+      "ask": ""
+    },
+    {
+      "id": 224,
+      "title": "Can the lower body stay in its original pose?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All six shifted cases would need the upper wall contact to pull if the lower pose and other loads stayed fixed. The virtual contacts can only push.",
+      "next": "Free the lower pose before doing any more timed runs.",
+      "source": "spatial-start.md",
+      "ask": ""
+    },
+    {
+      "id": 223,
+      "title": "Did the wall calculation cause the failed starts?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Restoring the original contact at the start still left all twelve shifted cases moving. All four inertia-only controls settled at 120 kg.",
+      "next": "Check whether the old posture can balance the load at rest.",
+      "source": "spatial-start.md",
+      "ask": ""
+    },
+    {
+      "id": 222,
+      "title": "Can the shifted model settle before a climb?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The three centred controls reproduced earlier starts. Twelve shifted cases failed to settle. The old wall calculation also opened a gap when the mass centre moved.",
+      "next": "Restore the original wall reference and isolate the effect of inertia.",
+      "source": "spatial-start.md",
+      "ask": ""
+    },
+    {
       "id": 221,
       "title": "Can we account for where the gear sits on the body?",
       "owner": 0,
-      "state": "Next",
-      "finding": "Adding gear currently changes segment mass while leaving centre and radii fixed. This hides the effect of carrying equipment behind the body.",
-      "next": "Build a virtual comparison that combines separate body and equipment centres and inertias. Reproduce the centred control and check contact coordinates and products of inertia before rerunning climbs.",
-      "source": "segment-results.md",
+      "state": "Done",
+      "finding": "The virtual model now calculates the combined centre and full inertia of the upper body and boxes. All 4,224 loose arrangements had nonzero products of inertia.",
+      "next": "Check whether the original starting balance survives the change in position.",
+      "source": "spatial-start.md",
       "ask": ""
     },
     {
@@ -2234,6 +2274,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 224,
+      "text": "Solved for the resting upper angle and contact forces with the lower pose fixed. The centred solutions reproduced the earlier angles within 0.005 degrees."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 223,
+      "text": "Retested both coordinate assumptions and both time steps with the original wall contact restored."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 222,
+      "text": "Verified three archived control starts and isolated a wall reference problem before attempting any ascent."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 221,
+      "text": "Separated body and equipment mass properties and verified the rotating solver against force, torque and joint acceleration balances."
+    },
     {
       "date": "2026-12-14",
       "id": 220,

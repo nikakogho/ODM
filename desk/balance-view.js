@@ -90,27 +90,52 @@ const balanceView=(()=>{
       <p class="fine">Both distances start at the assumed joint depth. We used the 11 mm gap and the most favourable of 4,224 packing variants. The joint position and equipment masses are estimates.</p></div>
       <details><summary>Earlier 40%, 45% and 50% comparisons</summary>${chart(data,kg)}</details>`;
   }
+  function start(data,kg){
+    if(!data['spatial-start'])return limits(data,kg);
+    const rows=data['spatial-start'].filter(r=>r.kg===kg);
+    const verdicts=[];
+    const row=(origin,label)=>{
+      const ctrl=origin==='control';
+      const runs=rows.filter(r=>r.origin===origin&&r.mode===(ctrl?'original':'fixedGeometry'));
+      const mm=ctrl?0:data['spatial-sweep'].find(r=>r.kg===kg&&r.origin===origin)?.mm;
+      const valid=runs.length===(ctrl?1:2)&&[.001,...(ctrl?[]:[.0005])].every(dt=>
+        runs.some(r=>r.dt===dt&&r.error===null&&typeof r.ready==='boolean'))&&Number.isFinite(mm);
+      const verdict=!valid?'Unverified':runs.every(r=>r.ready)?'Settled':runs.every(r=>!r.ready)?'Still moving':'Mixed';
+      verdicts.push(verdict);
+      return `<tr><th scope="row">${label}</th>
+        <td>${valid?`${(mm/10).toFixed(1)} cm<svg class="shift-bar" height="6" aria-hidden="true"><rect width="${mm.toFixed(2)}%" height="6" rx="3"/></svg>`:'Unavailable'}</td>
+        <td class="${verdict==='Still moving'?'balance-cell below':''}"><b>${verdict}</b></td></tr>`;
+    };
+    return `<p>We tried two ways to line up the full-body drawing with the simulation, using the hips or the waist. The bars show how far the combined centre of mass moved back in the standing drawing.</p>
+      <table class="balance-table start-check" aria-label="Starting balance at ${kg} kg">
+      <thead><tr><th scope="col">Model</th><th scope="col">Shift back</th><th scope="col">After 4 s</th></tr></thead>
+      <tbody>${row('control','Original')}${row('hip','Hip reference')}${row('waist','Waist reference')}</tbody></table>
+      ${verdicts.join() === 'Settled,Still moving,Still moving'?
+        '<p>Both rear positions failed to settle at both time steps, even with the original wall contact restored at the start. A separate check found that keeping the lower body in its old pose would require the wall to pull on the upper contact. This model only allows pushing.</p>':''}
+      <p class="fine">One example body shape, 62.1 kg of estimated equipment. This tests the simulated starting pose. It cannot establish real-world performance.</p>
+      <details class="prior-balance"><summary>Earlier climbs with the weight centred</summary>
+        <p>These runs kept the gear at the segment centres. Each number shows the smallest share of wall force at either contact. The line marks 10%. Bars run from 0 to 50%.</p>
+        ${limits(data,kg)}</details>`;
+  }
   function panel(data){
     return `<div id="balance-study">
-      <div class="line"><h3>What happens during a disturbance?</h3>
+      <div class="line"><h3>Choose wearer mass</h3>
         <div class="filters mass-buttons" role="group" aria-label="Simulated person mass">
           <button type="button" data-balance="60" aria-pressed="false">60 kg</button>
           <button type="button" data-balance="110" aria-pressed="false">110 kg</button>
           <button type="button" data-balance="120" aria-pressed="true">120 kg</button>
         </div>
       </div>
-      <p>The model has two wall contacts. Each cell shows the smallest share of wall force carried by either contact during one simulated climb. The line marks the 10% minimum. Bars run from 0 to 50%.</p>
-      <div class="balance-chart" aria-live="polite">${limits(data,120)}</div>
-      <p class="fine">The simulations use an estimated 62.1 kg of gear. We recalculated the starting balance for each split. These checks cannot establish physical performance.</p>
+      <div class="balance-chart" aria-live="polite">${start(data,120)}</div>
     </div>`;
   }
   function mount(root,data){
     const buttons=root.querySelectorAll('[data-balance]');
     for(const button of buttons)button.onclick=()=>{
       for(const b of buttons)b.setAttribute('aria-pressed',b===button);
-      root.querySelector('.balance-chart').innerHTML=limits(data,+button.dataset.balance);
+      root.querySelector('.balance-chart').innerHTML=start(data,+button.dataset.balance);
     };
   }
-  return {mount,panel,chart,lookup,limits};
+  return {mount,panel,chart,lookup,limits,start};
 })();
 if(typeof module!=='undefined')module.exports=balanceView;
