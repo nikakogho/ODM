@@ -5,6 +5,8 @@ const fixed=require('../desk/fixed'),legs=require('../desk/leg-audit');
 const {profiles}=require('../project/rig-profiles');
 const {audit}=require('./rig_audit'),{score}=require('./rig_bands'),{centered}=require('../desk/hand');
 const drops={current:0,quarter:.25,half:.5};
+const layouts={...Object.fromEntries(Object.entries(drops).map(([k,drop])=>[k,{drop}])),
+  quarterMatched:{drop:.25,matchGap:true},halfMatched:{drop:.5,matchGap:true}};
 
 // Reinspect the union of newly flagged hip panels with both arm assumptions.
 function diagnose(p,q,arms){
@@ -13,8 +15,8 @@ function diagnose(p,q,arms){
     const checks=out[mode]={};
     for(const resolution of [28,56,84]){
       const result=checks[resolution]={};
-      for(const [name,drop] of Object.entries(drops)){
-        const scene=b.shoulders(b.simulate(p,pose,{drop,resolution}),m.shape(p,pose),-1);
+      for(const [name,options] of Object.entries(layouts)){
+        const scene=b.shoulders(b.simulate(p,pose,{...options,resolution}),m.shape(p,pose),-1);
         const hits=[];
         for(const panel of scene.panels.filter(v=>v.name.endsWith(' hip'))){
           for(const body of scene.body){
@@ -29,14 +31,15 @@ function diagnose(p,q,arms){
 }
 
 function compare(p,frames){
-  const refs=Object.entries(drops).map(([name,drop])=>({name,drop,rest:b.reference(p,1.2,drop)}));
+  const refs=Object.entries(layouts).map(([name,options])=>({
+    name,options,rest:b.reference(p,1.2,options.drop,options.matchGap)}));
   const gear=fixed.reference(p);
   return frames.map(frame=>{
     const q=frame.pose??frame;
     const g=m.shape(p,q);
     const row={};
-    for(const {name,drop,rest} of refs){
-      const scene=b.shoulders(b.simulate(p,q,{drop},rest),g,-1);
+    for(const {name,options,rest} of refs){
+      const scene=b.shoulders(b.simulate(p,q,options,rest),g,-1);
       const {panels,bands,opposite}=b.inspect(scene);
       const leg=legs.inspect(scene);
       if(leg.bands!==opposite||[leg.left,leg.right].some((v,i)=>
@@ -58,7 +61,7 @@ function compare(p,frames){
       row[name]={...issues,harness,gear:gearHits.some(h=>h.body.length||h.harness.length),
         growth:Math.max(...hip.map(v=>v.elongation)),shortening:Math.max(...hip.map(v=>v.shortening))};
     }
-    if(frame.arms&&!row.current.hipBody&&(row.quarter.hipBody||row.half.hipBody)){
+    if(frame.arms&&!row.current.hipBody&&Object.values(row).some(v=>v.hipBody)){
       row.recheck=diagnose(p,q,frame.arms);
     }
     return row;

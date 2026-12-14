@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check how closely the lower bands follow the thighs",
-  "brief": "Lowering the bands by half their height cleared 567 harness issues and added eight across 8,606 drawings. It also left larger gaps and distorted the hip panels more at the extremes. The 120 kg balance check still fails.",
+  "focus": "Check the arm model before changing the chest band",
+  "brief": "Lowering the thigh bands by a quarter of their height and resizing them cleared 560 issues in 8,606 drawings. All 1,839 standing chest crossings in the survey involved the upper arms. The 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 111,
+      "title": "Compare the drawn upper arms with paired survey dimensions",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The model uses a common arm outline. Both survey files include flexed biceps circumference, which cannot directly specify a relaxed arm.",
+      "next": "Compare the model circumference with paired measurements and test relative arm size variation in the standing chest check. Separate the effect of arm size from arm position. Keep the original assumption visible.",
+      "source": "leg-gap.md",
+      "ask": ""
+    },
+    {
+      "id": 110,
+      "title": "Identify what crosses the chest band at standing",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 1,839 standing chest crossings involved both upper arms. Changing the drawn arm radii by 15% gave 368 crossings with narrower arms and 4,037 with wider arms.",
+      "next": "Check the arm shape assumptions against paired dimensions before changing the chest band.",
+      "source": "leg-gap.md",
+      "ask": ""
+    },
+    {
       "id": 109,
       "title": "Keep the thigh gap constant when comparing band positions",
       "owner": 1,
-      "state": "Next",
-      "finding": "Moving the same band lower increased front and side gaps at its centre by 11 to 17 percent for the quarter shift and 23 to 36 percent for the half shift.",
-      "next": "Resize the virtual bands and connected hip panel ends to preserve the original front and side gaps. Compare against both unchanged-size alternatives on the same recordings, including new crossings and edge changes. Keep the mannequin fixed.",
-      "source": "leg-drop.md",
+      "state": "Done",
+      "finding": "With the original centre gaps restored, a quarter shift cleared 560 of 1,389 flagged drawings and added none in 8,606 sampled cases. A half shift cleared 570 but introduced four right hip panel crossings in already flagged drawings. Across the two survey poses the resized versions cleared 981 and 1,340 of 3,338 flagged builds respectively.",
+      "next": "Keep the original control and use the resized quarter shift as the next comparison. The half shift remains available. Inspect the standing chest crossings separately.",
+      "source": "leg-gap.md",
       "ask": ""
     },
     {
@@ -1114,6 +1134,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 110,
+      "text": "Traced standing chest crossings to the upper arms and checked the effect of arm width across the paired survey."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 109,
+      "text": "Added a resize option that keeps the front and side gaps at the band centre. Checked both lower positions in sampled motion and on 5,428 survey builds."
+    },
     {
       "date": "2026-12-14",
       "id": 108,

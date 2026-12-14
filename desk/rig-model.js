@@ -83,8 +83,27 @@ const rigModel=(()=>{
     if(![0,.25,.5].includes(drop))throw Error('Unknown thigh band position');
     return -54-bandHeight*drop;
   }
-  function figure(g,count=28,drop=0){
-    const body=[],zones=[],{spine:t,h,W,D,A,B,H,P,Q,S,U,neck,r,d}=g;
+  function thighRows({r,d}){
+    return [[-170,2,3],[-164,16,18],[-153,22,24],[-129,.69*r,.68*d],[-93,.84*r,.82*d],
+      [-55,.96*r,.96*d],[-30,r,d],[-4,.97*r,.91*d],[9,.8*r,.72*d]];
+  }
+  function bandShape(g,drop=0,matchGap=false){
+    const center=bandCenter(drop);
+    if(!matchGap||!drop)return {center,r:g.r,d:g.d};
+    // Preserve the axial gaps at the band centre, using the actual thigh mesh rings.
+    const rows=thighRows(g);
+    function section(y){
+      const j=rows.findIndex(v=>v[0]>=y);
+      if(j<1)throw Error('Band centre outside thigh');
+      const a=rows[j-1],b=rows[j];
+      return mix(a,b,(y-a[0])/(b[0]-a[0]));
+    }
+    const delta=sub(section(center),section(bandCenter()));
+    return {center,r:g.r+delta[1],d:g.d+delta[2]};
+  }
+  function figure(g,count=28,drop=0,matchGap=false){
+    const body=[],zones=[],{spine:t,h,W,D,A,B,H,P,Q,S,U,neck}=g;
+    const {r,d,center}=bandShape(g,drop,matchGap);
     const root=frame(O,Y);
     function tube(name,color,basis,rows,isBody=true){
       const grid=rows.map(([v,w,b,z=0,x=0])=>Array.from({length:count},(_,i)=>{
@@ -107,8 +126,7 @@ const rigModel=(()=>{
     belt('Waist accent',mint,root,h-10,Math.max(W,P)+9,Math.max(D,Q)+8,5);
     for(const {s,side,thigh,shin,arm,fore,foot} of g.sides){
       const name=k=>side+' '+k;
-      tube(name('thigh'),skin,thigh,[[-170,2,3],[-164,16,18],[-153,22,24],[-129,.69*r,.68*d],[-93,.84*r,.82*d],
-        [-55,.96*r,.96*d],[-30,r,d],[-4,.97*r,.91*d],[9,.8*r,.72*d]]);
+      tube(name('thigh'),skin,thigh,thighRows(g));
       tube(name('shin'),shade,shin,[[-148,13,15],[-122,15,18],[-66,21,24,-5],
         [-40,24,27,-4],[-16,21,23],[0,23,26],[12,20,21],[20,11,12],[22,2,3]]);
       tube(name('foot'),edge,foot,[[-32,17,40,18],[-28,19,44,18],[-19,19,44,18],
@@ -118,8 +136,8 @@ const rigModel=(()=>{
       tube(name('forearm'),skin,fore,[[-104,12,12],[-74,14,15],[-32,19,19],[-8,18,18],[7,15,15],[13,9,9],[15,2,2]]);
       tube(name('hand'),shade,fore,[[-155,4,7,7],[-142,10,14,6],[-123,13,17,3],[-99,12,13]]);
       tube(name('thumb'),shade,fore,[[-137,3,4,19,-s*7],[-122,6,7,16,-s*9],[-108,5,7,8,-s*8]]);
-      belt(name('thigh band'),navy,thigh,bandCenter(drop),r+4,d+4,bandHeight);
-      belt(name('thigh accent'),mint,thigh,bandCenter(drop),r+5,d+5,8);
+      belt(name('thigh band'),navy,thigh,center,r+4,d+4,bandHeight);
+      belt(name('thigh accent'),mint,thigh,center,r+5,d+5,8);
       // Open surfaces over the shoulders, with a narrow centre stripe.
       for(const [label,width,offset,color] of [['yoke',13,0,navy],['inset',6,1.2,orange]]){
         const grid=[[H,.57*A,.94*B],[H+.55*(U-H),.57*S,.9*B],
@@ -133,6 +151,6 @@ const rigModel=(()=>{
     }
     return {body,zones};
   }
-  return {X,Y,Z,add,sub,mul,dot,len,unit,cross,mix,clamp,frame,standing,radii,shape,trunk,bandCenter,figure,surface,normals,palette};
+  return {X,Y,Z,add,sub,mul,dot,len,unit,cross,mix,clamp,frame,standing,radii,shape,trunk,bandCenter,bandShape,figure,surface,normals,palette};
 })();
 if(typeof module!=='undefined')module.exports=rigModel;

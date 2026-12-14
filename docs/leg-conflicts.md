@@ -29,7 +29,7 @@ At the default shape, 155 of the 910 drawings in the right-step group had the ri
 
 ## Separate survey comparison
 
-Each [paired measurement record](rig-coverage.md) in the 60â€“120 kg range supplies one build per pose. These rows use the default shape. They describe the drawings and cannot estimate how many people a real design would fit.
+Each [paired measurement record](rig-coverage.md) in the 60–120 kg range supplies one build per pose. These rows use the default shape. They describe the drawings and cannot estimate how many people a real design would fit.
 
 | Pose, 5,428 builds each | Thighs cross | Bands cross | Band crosses pelvis | Any band issue here | Issue with thighs clear of each other |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -10,12 +10,12 @@ from scripts import hand_replay as hand
 PROJECT = hand.ROOT / 'project'
 
 
-def summarize(rows):
+def summarize(rows, reference='current'):
     out = dict(n=len(rows))
     for name in rows[0]:
         result = out[name] = {}
         for key, value in rows[0][name].items():
-            pairs = [(r['current'][key], r[name][key]) for r in rows]
+            pairs = [(r[reference][key], r[name][key]) for r in rows]
             if isinstance(value, bool):
                 result[key] = dict(total=sum(b for a,b in pairs),
                                    added=pairs.count((False,True)), cleared=pairs.count((True,False)))
@@ -57,7 +57,9 @@ def report():
                   byClip={k:summarize(flat([r for r,s in zip(motion,samples,strict=True) if s['clip']==k]))
                           for k in sorted({s['clip'] for s in samples})},
                   newHipChecks=rechecks)
-    for key in ('quarter','half'):
+    result['matchedVsUnchangedSize'] = {
+        key:summarize(flat(motion),reference=key)[key+'Matched'] for key in ('quarter','half')}
+    for key in ('quarter','half','quarterMatched','halfMatched'):
         if sum(bool(r['checks']['original']['28'][key]['hits']) for r in rechecks)!=result['sampled'][key]['hipBody']['added']:
             raise ValueError('Missing new hip cases')
     baseline = json.loads((PROJECT/'rig-bands.json').read_bytes())

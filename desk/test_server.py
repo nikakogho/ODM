@@ -103,11 +103,12 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['hand-replay']['bent']['n'],858)
         self.assertEqual(len(self.data['wrist-replay']['arms']),16)
         self.assertEqual(self.data['leg-drop']['sampled']['half']['harness']['total'],830)
+        self.assertEqual(self.data['leg-gap-survey']['either']['quarterMatched']['harness']['total'],2357)
         for name in ('hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('leg-conflicts', 'leg-drop', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
+        for name in ('leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
                      'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',

@@ -40,11 +40,11 @@ test('two viewer examples clear with either lower position',()=>{
   }
 });
 
-test('the gap grows on the tapered thigh even though band size stays constant',()=>{
+test('the centre gaps grow at fixed size and return to their original values after resizing',()=>{
   // Intersect the side and front mesh columns with the band centre plane.
-  function gap(profile,drop){
+  function gap(profile,drop,matchGap=false){
     const g=m.shape(profile,m.standing()),basis=g.sides[0].thigh;
-    const scene=m.figure(g,28,drop),height=m.bandCenter(drop);
+    const scene=m.figure(g,28,drop,matchGap),height=m.bandCenter(drop);
     const at=(mesh,col,axis)=>{
       const pos=mesh.positions,rows=[];
       for(let i=3*col;i<pos.length;i+=3*28){
@@ -61,6 +61,8 @@ test('the gap grows on the tapered thigh even though band size stays constant',(
   const span=drop=>{
     const changes=profiles.flatMap(p=>{
       const initial=gap(p,0);
+      const resized=gap(p,drop,true);
+      for(let k=0;k<2;k++)assert.ok(Math.abs(resized[k]-initial[k])<1e-8);
       return gap(p,drop).map((v,k)=>100*(v/initial[k]-1));
     });
     return [Math.min(...changes),Math.max(...changes)].map(v=>Number(v.toFixed(1)));
@@ -69,16 +71,50 @@ test('the gap grows on the tapered thigh even though band size stays constant',(
   assert.deepEqual(span(.5),[23.1,35.7]);
 });
 
+test('resizing follows the same end rows without moving the mannequin or upper harness',()=>{
+  for(const drop of [.25,.5]){
+    const q=controls.rightStep,g=m.shape(heavy,q);
+    const before=b.simulate(heavy,q,{drop}),after=b.simulate(heavy,q,{drop,matchGap:true});
+    assert.deepEqual(after.body,before.body);
+    assert.deepEqual(after.panels.filter(v=>v.family==='upper'),before.panels.filter(v=>v.family==='upper'));
+    for(const {side,thigh,s} of g.sides){
+      const pos=(scene,key)=>[...scene.panels,...scene.zones].find(v=>v.name===side+' '+key).positions;
+      const delta=(key,j)=>{
+        const read=scene=>pos(scene,key).slice(3*j,3*j+3);
+        return m.sub(read(after),read(before));
+      };
+      const dr=m.dot(delta('thigh band',7),thigh.x);
+      const dd=m.dot(delta('thigh band',0),thigh.z);
+      assert.ok(dr<0&&dd<0);
+      for(let i=0;i<5;i++){
+        const a=.91*(i/4-.5),d=delta('hip',i);
+        assert.ok(Math.abs(m.dot(d,thigh.x)-s*dr*Math.cos(a))<1e-8);
+        assert.ok(Math.abs(m.dot(d,thigh.z)+s*dd*Math.sin(a))<1e-8);
+        assert.ok(Math.abs(m.dot(d,thigh.y))<1e-8);
+      }
+      assert.deepEqual(pos(before,'hip').slice(-15),pos(after,'hip').slice(-15));
+    }
+    const neutral=b.simulate(heavy,m.standing(),{drop,matchGap:true});
+    assert.ok(neutral.scores.every(v=>v.elongation<1e-7&&v.shortening<1e-7));
+  }
+});
+
 test('paired outcomes reconcile by clip and build',()=>{
   const all=report.sampled;
   assert.equal(all.n,8606);
   assert.equal(all.current.harness.total,1389);
   assert.equal(all.current.pelvis.total,312);
   assert.equal(all.current.opposite.total,298);
-  for(const name of ['current','quarter','half']){
+  for(const name of ['current','quarter','half','quarterMatched','halfMatched']){
     for(const [key,v] of Object.entries(all[name])){
       if(!Object.hasOwn(v,'total'))continue;
       assert.equal(v.total,all.current[key].total+v.added-v.cleared);
+      if(name.endsWith('Matched')){
+        const fixed=name.replace('Matched','');
+        const pair=report.matchedVsUnchangedSize[fixed][key];
+        assert.equal(v.total,pair.total);
+        assert.equal(v.total,all[fixed][key].total+pair.added-pair.cleared);
+      }
       for(const group of [report.byBuild,report.byClip]){
         for(const field of ['added','cleared','total'])
           assert.equal(v[field],Object.values(group).reduce((n,r)=>n+r[name][key][field],0));
@@ -87,8 +123,27 @@ test('paired outcomes reconcile by clip and build',()=>{
   }
 });
 
-test('new hip crossings are sensitive to forearm direction across ring densities',()=>{
-  const cases=report.newHipChecks;
+test('half-height resizing creates four hip panel crossings hidden in the original total',()=>{
+  const all=report.sampled;
+  assert.equal(all.halfMatched.harness.added,0);
+  assert.equal(all.quarterMatched.hipBody.added,0);
+  const cases=report.newHipChecks.filter(r=>r.checks.original[28].halfMatched.hits.length);
+  assert.equal(cases.length,4);
+  assert.equal(all.halfMatched.hipBody.added,cases.length);
+  for(const row of cases){
+    assert.equal(row.group,'left-turn');
+    for(const mode of ['original','midpoint'])for(const n of [28,56,84]){
+      const check=row.checks[mode][n];
+      assert.ok(check.current.harness&&check.halfMatched.harness);
+      assert.deepEqual(check.current.hits,[]);
+      assert.deepEqual(check.quarterMatched.hits,[]);
+      assert.deepEqual(check.halfMatched.hits,['R hip / R thigh']);
+    }
+  }
+});
+
+test('fixed-size hip crossings are sensitive to forearm direction across ring densities',()=>{
+  const cases=report.newHipChecks.filter(r=>r.checks.original[28].half.hits.length||r.checks.original[28].quarter.hits.length);
   assert.equal(cases.length,9);
   for(const r of cases){
     assert.equal(r.group,'arms-low');

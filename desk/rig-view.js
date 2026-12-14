@@ -79,12 +79,13 @@ const rigView=(()=>{
       </div>
       <div class="sv-result" role="status"></div>
       <div class="leg-options" hidden>
-        <div>Thigh band position ${source('leg-drop.md','Study')}</div>
+        <div>Thigh band position ${source('leg-gap.md','Study')}</div>
         <div class="fv-group" role="group" aria-label="Thigh band position">
           <button type="button" data-drop="0">Original</button>
           <button type="button" data-drop="0.25">¼ band lower</button>
           <button type="button" data-drop="0.5">½ band lower</button>
         </div>
+        <label class="leg-gap" hidden><input id="rig-gap" type="checkbox"> Resize to keep the original front and side gaps</label>
       </div>
       <div class="rig-replay"></div>
       <div class="wrist-status" hidden><b>Wrist midpoint preview</b>
@@ -130,7 +131,7 @@ const rigView=(()=>{
         <button type="button" data-leg="right-step">Pelvis</button>
         <button type="button" data-leg="forward-lean">Thigh bands</button>
       </div>
-      <p>The leg examples hide the gear. Try lowering the bands below the pose result. ${source('leg-conflicts.md','Thigh study')}</p>
+      <p>The leg examples hide the gear. Try lowering and resizing the bands below the pose result. The tables use the original bands. ${source('leg-conflicts.md','Thigh study')}</p>
       <p>These four versions were checked on all 13 builds in 662 recorded poses. Lower counts mean fewer drawings with a crossing or fold. Select a row to view it.</p>
       <div class="rig-list"><div><b>Design</b><b>Cases</b><b>Rate</b></div>${layouts.filter(l=>runs[l.id]).map(l=>{
         const n=bands[runs[l.id]].counts.any;
@@ -163,6 +164,8 @@ const rigView=(()=>{
     build.addEventListener('change',drawHands);
     let preferred=saved?.preferred||'pivot';
     let drop=saved?.drop??0;
+    const gap=find('#rig-gap');
+    gap.checked=saved?.matchGap??false;
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
     pose.value='right-step';pack.value='pivot';
     let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
@@ -184,8 +187,10 @@ const rigView=(()=>{
       const canDrop=l==='inward'&&!rise&&!midpoint;
       if(!canDrop)drop=0;
       find('.leg-options').hidden=!canDrop;
+      find('.leg-gap').hidden=!drop;
+      if(!drop)gap.checked=false;
       root.querySelectorAll('[data-drop]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.drop===drop));
-      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,{drop}):rigPanels.simulate(p,position,l);
+      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,{drop,matchGap:gap.checked}):rigPanels.simulate(p,position,l);
       if(l==='inward'||l==='outward'){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
       }
@@ -256,8 +261,11 @@ const rigView=(()=>{
       const sample=data['rig-bands'].byProfile[p.id];
       const actual=(l==='whole'?replay:replay.variants[l])?.overall.sampled;
       if(drop){
-        const replay=data['leg-drop'].byBuild[p.id],change=replay[drop===.25?'quarter':'half'].harness;
-        find('.rig-replay').textContent=`Harness alone · ${change.total} of ${replay.n} recorded poses had issues on this build. Lowering the bands cleared ${change.cleared} and added ${change.added}. Other study tables use the original height.`;
+        const replay=data['leg-drop'].byBuild[p.id];
+        const version=(drop===.25?'quarter':'half')+(gap.checked?'Matched':'');
+        const change=replay[version].harness;
+        const surveyPair=data['leg-gap-survey'].either;
+        find('.rig-replay').textContent=`Harness alone · ${change.total} of ${replay.n} recorded poses had issues on this build. Compared with the original position, this cleared ${change.cleared} and added ${change.added}. Separate survey · ${surveyPair[version].harness.total.toLocaleString('en-GB')} of ${surveyPair.n.toLocaleString('en-GB')} builds had issues standing or stepping.`;
       }else if(rise){
         find('.rig-replay').textContent=`Waist raised by ${rise*100}% of band height along the ${axis.checked?'torso':'pelvis'} axis. This shift is hypothetical.`;
       }else if(midpoint){
@@ -331,6 +339,7 @@ const rigView=(()=>{
       change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     }
     find('.rig-example').onclick=()=>showElbow(false);
+    gap.onchange=change;
     root.querySelectorAll('[data-drop]').forEach(btn=>btn.onclick=()=>{drop=+btn.dataset.drop;change()});
     root.querySelectorAll('[data-leg]').forEach(btn=>btn.onclick=()=>{
       build.value='heavy';pose.value=btn.dataset.leg;design.value='inward';slider.value=100;
@@ -383,7 +392,7 @@ const rigView=(()=>{
     const observer=new ResizeObserver(()=>paint());
     observer.observe(canvas);paint();
     return ()=>{
-      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,drop,tilt:axis.checked,scaled:scaled.checked,midpoint};
+      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,drop,matchGap:gap.checked,tilt:axis.checked,scaled:scaled.checked,midpoint};
       observer.disconnect();cancelAnimationFrame(request);
     };
   }
