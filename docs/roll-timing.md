@@ -21,7 +21,7 @@ We compared each line at every shared state through the controller trip and the 
 
 The original two drives requested the same tension at every archived reading before the trip. In every replay, one line paid out while the other took in at 16 of those readings. The largest speed difference was about 0.31 m/s at 60 kg and 0.32 m/s at 120 kg. Matching tension targets does not imply matching movement or matching motor commands.
 
-**Next comparison.** Keep separate line movement and both simulated drives. Test what changes when they share a single motor current command instead of responding independently. Use the same straight controls and mirrored disturbance, preserve the limits and compare only through the first fault of either model. This isolates one aspect of control. It cannot establish that a single physical motor works, remove any priced component or validate human use.
+The [shared command comparison](common-command.md) kept separate line movement and both simulated drives. Sharing one motor current request delayed the first fault. This isolates one aspect of control. It cannot establish that a single physical motor works, remove any priced component or validate human use.
 
 ## How the timing was checked
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The sideways tilt came first",
-  "brief": "All eight sideways tests tipped too far before the numerical error exceeded its limit. The lines sometimes moved in opposite directions. We are testing how much separate control matters before choosing a cheaper drive.",
+  "focus": "Sharing control delayed the tilt",
+  "brief": "Both versions finished the straight climb. A shared command bought about half a second before the model tipped too far. Both versions used two simulated drives. Next we will see whether the model recovers when the sideways disturbance ends.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 302,
+      "title": "Can the virtual climb recover after a brief sideways disturbance?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Both controllers failed under a sustained turning moment. That test alone cannot tell whether a brief disturbance leaves the model tipping after it ends.",
+      "next": "Compare both controllers with a smooth pulse from 1.5 to 2.5 s at the same peak and same first-second impulse as before, then zero. Retain both directions, endpoint masses, steps and prior quiet controls. Check tilt after release, trip timing, energy, contact and completion. Stop on matched evidence or unresolved numerical disagreement.",
+      "source": "common-command.md",
+      "ask": ""
+    },
+    {
       "id": 301,
       "title": "Can both drives share a command while the lines move separately?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The virtual drives already requested equal tensions. In each disturbed climb, one side paid out as the other took in at 16 recorded times before the tilt fault.",
-      "next": "Compare the original independent commands with their common mean in the same two-drive simulation. Check quiet controls, mirrored 60 and 120 kg cases, both time steps and incoming energy. Stop the comparison at the first fault of either model or a numerical failure. No inference of a physical motor count.",
-      "source": "roll-timing.md",
+      "state": "Done",
+      "finding": "Both virtual drives received the same current request. The tilt fault came 0.67 s later at 60 kg and 0.46 s later at 120 kg. All eight disturbed climbs failed. The four straight controls finished.",
+      "next": "Keep both comparisons and the price of both drives. Check whether a temporary disturbance also causes the tilt fault.",
+      "source": "common-command.md",
       "ask": ""
     },
     {
@@ -3034,6 +3044,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 301,
+      "text": "Shared requests delayed the tilt fault in both directions at both time steps. All four quiet controls finished. The eight sideways cases still failed, including four incomplete 60 kg simulations retained with their error."
+    },
     {
       "date": "2026-12-14",
       "id": 300,

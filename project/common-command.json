@@ -1,0 +1,931 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d"
+  },
+  "plan": {
+    "change": "Mean of two phase current requests only while healthy, enabled and coupled.",
+    "unchanged": "Separate drives and movement. No changes to feedback gains or limits.",
+    "comparison": "Through the first fault or energy failure in either history. Preserve later failures.",
+    "grid": {
+      "axis": "world Z",
+      "equipment": 40,
+      "kg": [
+        60,
+        120
+      ],
+      "lower": 0.4,
+      "scale": 0.9,
+      "signs": [
+        0,
+        1,
+        -1
+      ],
+      "steps": [
+        0.0005,
+        0.00025
+      ],
+      "maxCases": 12,
+      "caseSeconds": 600,
+      "batchSeconds": 1800,
+      "question": "Does a sideways moment expose unequal tensions in the existing two-drive model?",
+      "control": "Keep previous wave, amplitude, onset, support and controller. No tuning."
+    }
+  },
+  "rows": [
+    {
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "mission": true,
+      "achievedRiseM": 0.4944386688089055,
+      "fault": "NONE",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "b40bbe879989c4a4935af49b68ac50fc9c6352364bab6bab59575eaf22fa37da"
+      },
+      "framesHash": "524aa1e630646598a9a336aaa40fd4f6d7d59b84fc9d7a386f79d513a67ae8ff",
+      "sensorsHash": "3502db72f0b95e9fe611027f8e1f13b7d9ef455fe62f3fe070608e06c8838691",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 11.32,
+        "tiltRad": 0.0007588668514409613,
+        "maxTiltRad": 0.0009027220752428264,
+        "peakN": 500.14544217989925,
+        "maxGapN": 1.0944385735456308e-06,
+        "maxSpeedGapMps": 2.462332752441098e-10,
+        "opposite": false,
+        "activeUpdates": 1915,
+        "maxRequestedGapA": 2.928843176874807e-07,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.002421924524179926,
+          "maximum_rotor_residual_j": 2.1600499167107046e-12,
+          "maximum_body_residual_j": 4.099612397112651e-06
+        }
+      },
+      "faultEnergyJ": null,
+      "firstFaultS": null,
+      "firstBadEnergyS": null,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.002421924524179926,
+        "maximum_rotor_residual_j": 2.1600499167107046e-12,
+        "maximum_body_residual_j": 4.099612397112651e-06
+      },
+      "endS": 11.32,
+      "referenceMission": true,
+      "referenceRiseM": 0.49443866880862464
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "mission": false,
+      "achievedRiseM": null,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": false,
+      "failure": "EnergyError: Capstan traction envelope exceeded; continuous slip is not modeled",
+      "failedTick": 17791,
+      "prefix": {
+        "count": 76,
+        "sha256": "b40bbe879989c4a4935af49b68ac50fc9c6352364bab6bab59575eaf22fa37da"
+      },
+      "framesHash": "8452a2c7b67efb73a0da99026976473460913661f6f057c9662acbd61657fe2d",
+      "sensorsHash": "8a6b4a66c7f17e116c6510af1337534250e767d5ba7e9e5bef6fe9d575be4190",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 2.8850000000000002,
+        "tiltRad": 0.06821469626097348,
+        "maxTiltRad": 0.06821469626097348,
+        "peakN": 519.4532020558441,
+        "maxGapN": 42.27774874886353,
+        "maxSpeedGapMps": 0.08468495088218374,
+        "opposite": false,
+        "activeUpdates": 427,
+        "maxRequestedGapA": 7.620348166064263,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0019849267770749484,
+          "maximum_rotor_residual_j": 2.4158453015843406e-13,
+          "maximum_body_residual_j": 3.6660642308561364e-06
+        },
+        "independent": {
+          "tiltRad": 0.20132048219331003,
+          "faultS": 2.8850000000000002,
+          "peakN": 515.9054900087377,
+          "maxGapN": 58.361732877671784
+        },
+        "moments": {
+          "lastS": 2.88,
+          "n": 70,
+          "shared": {
+            "netNm": -10.72632215487684,
+            "equalNm": 4.477095591024758,
+            "differenceNm": -15.203417745901598,
+            "belowMm": 103.11392600546031,
+            "estimatedImpulseNms": -9.990668490916805
+          },
+          "independent": {
+            "netNm": -5.613055543296184,
+            "equalNm": 14.844065705425885,
+            "differenceNm": -20.457121248722068,
+            "belowMm": 100.49339013751025,
+            "estimatedImpulseNms": -2.832764985093142
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.004013225284202141,
+        "maximum_rotor_residual_j": 6.536993168992922e-13,
+        "maximum_body_residual_j": 4.9117720664071385e-06
+      },
+      "firstFaultS": 3.555,
+      "firstBadEnergyS": 4.502,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.04230050349419198,
+        "maximum_rotor_residual_j": 1.3642420526593924e-12,
+        "maximum_body_residual_j": 0.0005184604815440252
+      },
+      "endS": 8.895,
+      "referenceMission": false,
+      "referenceRiseM": -0.06339259060350799
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "mission": false,
+      "achievedRiseM": null,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": false,
+      "failure": "EnergyError: Capstan traction envelope exceeded; continuous slip is not modeled",
+      "failedTick": 17791,
+      "prefix": {
+        "count": 76,
+        "sha256": "b40bbe879989c4a4935af49b68ac50fc9c6352364bab6bab59575eaf22fa37da"
+      },
+      "framesHash": "d8cf28a113a5b6d5011030c52bb901fd6069947ec2b0835a18924cfb15fcff66",
+      "sensorsHash": "c1cb30d5e2bcc6380754354eddabee8292d768a4def133cede898f8b93e291cb",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 2.8850000000000002,
+        "tiltRad": 0.06821469626166275,
+        "maxTiltRad": 0.06821469626166275,
+        "peakN": 519.4532020560239,
+        "maxGapN": 42.27774874930543,
+        "maxSpeedGapMps": 0.0846849508810933,
+        "opposite": false,
+        "activeUpdates": 427,
+        "maxRequestedGapA": 7.620348166023801,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0019849267775386573,
+          "maximum_rotor_residual_j": 5.115907697472721e-13,
+          "maximum_body_residual_j": 3.6660592286352767e-06
+        },
+        "independent": {
+          "tiltRad": 0.20132048218999637,
+          "faultS": 2.8850000000000002,
+          "peakN": 515.9054900079456,
+          "maxGapN": 58.361732878135115
+        },
+        "moments": {
+          "lastS": 2.88,
+          "n": 70,
+          "shared": {
+            "netNm": -10.726322155174273,
+            "equalNm": 4.477095590840713,
+            "differenceNm": -15.203417746014985,
+            "belowMm": 103.11392600547076,
+            "estimatedImpulseNms": -9.990668490937079
+          },
+          "independent": {
+            "netNm": -5.613055544384025,
+            "equalNm": 14.84406570493416,
+            "differenceNm": -20.457121249318185,
+            "belowMm": 100.49339013764957,
+            "estimatedImpulseNms": -2.832764985196449
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.004013225283378359,
+        "maximum_rotor_residual_j": 7.958078640513122e-13,
+        "maximum_body_residual_j": 4.911758651360287e-06
+      },
+      "firstFaultS": 3.555,
+      "firstBadEnergyS": 4.502,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.042300503495044384,
+        "maximum_rotor_residual_j": 9.947598300641403e-13,
+        "maximum_body_residual_j": 0.0005184595911487122
+      },
+      "endS": 8.895,
+      "referenceMission": false,
+      "referenceRiseM": -0.0633925906060715
+    },
+    {
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "mission": true,
+      "achievedRiseM": 0.4944479280790488,
+      "fault": "NONE",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "67f90b04fb98eac2447b96288f630d6941bd193a8b5181c358402434db0b38f2"
+      },
+      "framesHash": "e09e491f7d60125167be76c15243faaa6199fc38edbf408014e1ab1cbc21e354",
+      "sensorsHash": "8a27bdc3358446a1c9d04d3b5160edef304accf33c5efd5e8e56778e426a3a10",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 11.315,
+        "tiltRad": 0.0007588837563522904,
+        "maxTiltRad": 0.0009027333552759398,
+        "peakN": 500.1429834215913,
+        "maxGapN": 1.1600867537708837e-06,
+        "maxSpeedGapMps": 2.617268495673671e-10,
+        "opposite": false,
+        "activeUpdates": 1914,
+        "maxRequestedGapA": 3.1146552537109073e-07,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0011327650838315938,
+          "maximum_rotor_residual_j": 5.115907697472721e-12,
+          "maximum_body_residual_j": 1.9529034034349024e-06
+        }
+      },
+      "faultEnergyJ": null,
+      "firstFaultS": null,
+      "firstBadEnergyS": null,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.0011327650838315938,
+        "maximum_rotor_residual_j": 5.115907697472721e-12,
+        "maximum_body_residual_j": 1.9529034034349024e-06
+      },
+      "endS": 11.315,
+      "referenceMission": true,
+      "referenceRiseM": 0.4944479280788643
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "mission": false,
+      "achievedRiseM": null,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": false,
+      "failure": "EnergyError: Capstan traction envelope exceeded; continuous slip is not modeled",
+      "failedTick": 35574,
+      "prefix": {
+        "count": 76,
+        "sha256": "67f90b04fb98eac2447b96288f630d6941bd193a8b5181c358402434db0b38f2"
+      },
+      "framesHash": "2ba9b78c5370cd1dffdba45ad1de8494e0f988a42945879677da2c2322fa5ef3",
+      "sensorsHash": "1a436ba603b2a690269f9a5bc70f62979ace8463b1bb606375845134d9f21c49",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 2.8850000000000002,
+        "tiltRad": 0.06823194538751519,
+        "maxTiltRad": 0.06823194538751519,
+        "peakN": 519.454081578837,
+        "maxGapN": 42.287289336885294,
+        "maxSpeedGapMps": 0.08471317000823522,
+        "opposite": false,
+        "activeUpdates": 427,
+        "maxRequestedGapA": 7.622093362119614,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0009307599182151827,
+          "maximum_rotor_residual_j": 2.2737367544323206e-13,
+          "maximum_body_residual_j": 1.7384168131684419e-06
+        },
+        "independent": {
+          "tiltRad": 0.20136795847243913,
+          "faultS": 2.8850000000000002,
+          "peakN": 515.9264598417966,
+          "maxGapN": 58.39746526570377
+        },
+        "moments": {
+          "lastS": 2.88,
+          "n": 70,
+          "shared": {
+            "netNm": -10.72800633966898,
+            "equalNm": 4.478817567855492,
+            "differenceNm": -15.206823907524472,
+            "belowMm": 103.11373870425,
+            "estimatedImpulseNms": -9.991888731054155
+          },
+          "independent": {
+            "netNm": -5.624193719460607,
+            "equalNm": 14.848278737773777,
+            "differenceNm": -20.47247245723438,
+            "belowMm": 100.49180277267311,
+            "estimatedImpulseNms": -2.8397689291369623
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.001891672144047842,
+        "maximum_rotor_residual_j": 1.0516032489249483e-12,
+        "maximum_body_residual_j": 2.3437542040483095e-06
+      },
+      "firstFaultS": 3.555,
+      "firstBadEnergyS": 4.58275,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.02113319714682824,
+        "maximum_rotor_residual_j": 1.4708234630234074e-12,
+        "maximum_body_residual_j": 0.0002843918070993823
+      },
+      "endS": 8.89325,
+      "referenceMission": false,
+      "referenceRiseM": -0.06336101165005403
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "mission": false,
+      "achievedRiseM": null,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": false,
+      "failure": "EnergyError: Capstan traction envelope exceeded; continuous slip is not modeled",
+      "failedTick": 35574,
+      "prefix": {
+        "count": 76,
+        "sha256": "67f90b04fb98eac2447b96288f630d6941bd193a8b5181c358402434db0b38f2"
+      },
+      "framesHash": "f60f8ead6e2af43cd3b2a65d78a9cdd7793657c5c3a8b566c4487249697c39bb",
+      "sensorsHash": "392665fa0749bb467f197d8e0c702f78005b247250697af39e032eb0af882142",
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "comparison": {
+        "throughS": 2.8850000000000002,
+        "tiltRad": 0.06823194538819412,
+        "maxTiltRad": 0.06823194538819412,
+        "peakN": 519.454081579932,
+        "maxGapN": 42.28728933861703,
+        "maxSpeedGapMps": 0.08471317000710382,
+        "opposite": false,
+        "activeUpdates": 427,
+        "maxRequestedGapA": 7.622093362444328,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0009307599176459366,
+          "maximum_rotor_residual_j": 2.984279490192421e-13,
+          "maximum_body_residual_j": 1.7384161310474155e-06
+        },
+        "independent": {
+          "tiltRad": 0.20136795846944677,
+          "faultS": 2.8850000000000002,
+          "peakN": 515.9264598403146,
+          "maxGapN": 58.39746526592728
+        },
+        "moments": {
+          "lastS": 2.88,
+          "n": 70,
+          "shared": {
+            "netNm": -10.728006340018055,
+            "equalNm": 4.478817567681827,
+            "differenceNm": -15.206823907699881,
+            "belowMm": 103.11373870425955,
+            "estimatedImpulseNms": -9.991888731097498
+          },
+          "independent": {
+            "netNm": -5.624193720621122,
+            "equalNm": 14.84827873729166,
+            "differenceNm": -20.47247245791278,
+            "belowMm": 100.4918027728039,
+            "estimatedImpulseNms": -2.8397689291761514
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.0018916721438204719,
+        "maximum_rotor_residual_j": 5.400124791776761e-13,
+        "maximum_body_residual_j": 2.3437557956640376e-06
+      },
+      "firstFaultS": 3.555,
+      "firstBadEnergyS": 4.58275,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.021133197143380373,
+        "maximum_rotor_residual_j": 8.242295734817162e-13,
+        "maximum_body_residual_j": 0.00028439210473152343
+      },
+      "endS": 8.89325,
+      "referenceMission": false,
+      "referenceRiseM": -0.06336101165234531
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "mission": true,
+      "achievedRiseM": 0.4976244271374488,
+      "fault": "NONE",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "e80b63da7f77eb905f70b642262ed068357b707464d5deba8e1c7cf5c0e7aa1f"
+      },
+      "framesHash": "bd801758f519b8f4878b4d3752ec30e42b18acb749ebdb434735f207b62ea0ae",
+      "sensorsHash": "481252914447aafcdc61efbdbb883cf1a64606ae3901804f76f571152b2ad65d",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 10.575000000000001,
+        "tiltRad": 0.0014071484905703818,
+        "maxTiltRad": 0.0019380256073597095,
+        "peakN": 806.6010149796867,
+        "maxGapN": 2.2149229153001215e-06,
+        "maxSpeedGapMps": 3.822860080319253e-10,
+        "opposite": false,
+        "activeUpdates": 1766,
+        "maxRequestedGapA": 4.0638510512280845e-07,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0026374026589975176,
+          "maximum_rotor_residual_j": 9.890754881780595e-12,
+          "maximum_body_residual_j": 9.621868230169639e-06
+        }
+      },
+      "faultEnergyJ": null,
+      "firstFaultS": null,
+      "firstBadEnergyS": null,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.0026374026589975176,
+        "maximum_rotor_residual_j": 9.890754881780595e-12,
+        "maximum_body_residual_j": 9.621868230169639e-06
+      },
+      "endS": 10.575000000000001,
+      "referenceMission": true,
+      "referenceRiseM": 0.4976244271373411
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "mission": false,
+      "achievedRiseM": 0.03264133900275712,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "e80b63da7f77eb905f70b642262ed068357b707464d5deba8e1c7cf5c0e7aa1f"
+      },
+      "framesHash": "684a9d12c253c967f1d75a74261624d404765453363a1333bbd519b18ca866ee",
+      "sensorsHash": "32d812017ee6b119e1be623e97c5930d0a6c8e0c7386e5e20f739c979250d573",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 2.765,
+        "tiltRad": 0.08305008119246847,
+        "maxTiltRad": 0.08305008119246847,
+        "peakN": 832.302490481782,
+        "maxGapN": 69.98447025785265,
+        "maxSpeedGapMps": 0.1260564175578186,
+        "opposite": false,
+        "activeUpdates": 403,
+        "maxRequestedGapA": 12.63381995212676,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.002765985469611861,
+          "maximum_rotor_residual_j": 3.126388037344441e-13,
+          "maximum_body_residual_j": 9.146912361757131e-06
+        },
+        "independent": {
+          "tiltRad": 0.20155865165462436,
+          "faultS": 2.765,
+          "peakN": 821.668212458393,
+          "maxGapN": 87.85425500065594
+        },
+        "moments": {
+          "lastS": 2.7600000000000002,
+          "n": 64,
+          "shared": {
+            "netNm": -17.961675269308955,
+            "equalNm": 7.021395007379864,
+            "differenceNm": -24.98307027668882,
+            "belowMm": 87.45821970299417,
+            "estimatedImpulseNms": -15.290529903936656
+          },
+          "independent": {
+            "netNm": -6.396312906027902,
+            "equalNm": 20.811446051820713,
+            "differenceNm": -27.207758957848615,
+            "belowMm": 85.0572430046389,
+            "estimatedImpulseNms": -4.766772018291463
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.006181029058661232,
+        "maximum_rotor_residual_j": 9.379164112033322e-13,
+        "maximum_body_residual_j": 1.1108523722214159e-05
+      },
+      "firstFaultS": 3.225,
+      "firstBadEnergyS": 3.8305000000000002,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.08295418422970385,
+        "maximum_rotor_residual_j": 1.3642420526593924e-12,
+        "maximum_body_residual_j": 0.0006310262861006777
+      },
+      "endS": 14.0,
+      "referenceMission": false,
+      "referenceRiseM": -0.04429386491185139
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "mission": false,
+      "achievedRiseM": 0.03264133900284527,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "e80b63da7f77eb905f70b642262ed068357b707464d5deba8e1c7cf5c0e7aa1f"
+      },
+      "framesHash": "016d918aa1a76c3e895924708cadbcd51e32cbe503e3a714832d81b54d371c5a",
+      "sensorsHash": "143f5c2c8b31100687098dc76377d748906549549da456d5c1beae2da982cbc2",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 2.765,
+        "tiltRad": 0.0830500811934598,
+        "maxTiltRad": 0.0830500811934598,
+        "peakN": 832.3024904815245,
+        "maxGapN": 69.98447025842711,
+        "maxSpeedGapMps": 0.126056417557306,
+        "opposite": false,
+        "activeUpdates": 403,
+        "maxRequestedGapA": 12.63381995206289,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.002765985468715295,
+          "maximum_rotor_residual_j": 5.400124791776761e-13,
+          "maximum_body_residual_j": 9.146919182967395e-06
+        },
+        "independent": {
+          "tiltRad": 0.20155865165401307,
+          "faultS": 2.765,
+          "peakN": 821.6682124587388,
+          "maxGapN": 87.85425500033989
+        },
+        "moments": {
+          "lastS": 2.7600000000000002,
+          "n": 64,
+          "shared": {
+            "netNm": -17.96167526959232,
+            "equalNm": 7.021395007245145,
+            "differenceNm": -24.983070276837466,
+            "belowMm": 87.45821970299694,
+            "estimatedImpulseNms": -15.290529903977887
+          },
+          "independent": {
+            "netNm": -6.396312906607477,
+            "equalNm": 20.811446051543893,
+            "differenceNm": -27.20775895815137,
+            "belowMm": 85.05724300467699,
+            "estimatedImpulseNms": -4.766772018347635
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.006181029057373965,
+        "maximum_rotor_residual_j": 1.0800249583553523e-12,
+        "maximum_body_residual_j": 1.110852417696151e-05
+      },
+      "firstFaultS": 3.225,
+      "firstBadEnergyS": 3.8305000000000002,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.08295418422862622,
+        "maximum_rotor_residual_j": 1.3358203432289883e-12,
+        "maximum_body_residual_j": 0.0006310262983788562
+      },
+      "endS": 14.0,
+      "referenceMission": false,
+      "referenceRiseM": -0.04429386491060083
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "mission": true,
+      "achievedRiseM": 0.49762793959535734,
+      "fault": "NONE",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "0208c204934add42ff3f33b974e932c0f93d7d31d30eb345f8d1f9ef3baa2b73"
+      },
+      "framesHash": "5532488379c9e01ae370ae1e296de4af2ba6bc0c693c8a8fa5d703095a4f8ae3",
+      "sensorsHash": "8de9a157e1e5b908123146c637e4407b25b1276ad629db46fcb912fa9eba3773",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 10.575000000000001,
+        "tiltRad": 0.0014071708593554912,
+        "maxTiltRad": 0.0019376694845489326,
+        "peakN": 806.5798280909858,
+        "maxGapN": 2.1456243075590464e-06,
+        "maxSpeedGapMps": 3.710104563861235e-10,
+        "opposite": false,
+        "activeUpdates": 1766,
+        "maxRequestedGapA": 3.943810593654007e-07,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.001254802323004854,
+          "maximum_rotor_residual_j": 9.663381206337363e-12,
+          "maximum_body_residual_j": 4.693881237471942e-06
+        }
+      },
+      "faultEnergyJ": null,
+      "firstFaultS": null,
+      "firstBadEnergyS": null,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.001254802323004854,
+        "maximum_rotor_residual_j": 9.663381206337363e-12,
+        "maximum_body_residual_j": 4.693881237471942e-06
+      },
+      "endS": 10.575000000000001,
+      "referenceMission": true,
+      "referenceRiseM": 0.49762793959543505
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "mission": false,
+      "achievedRiseM": 0.03267554615615054,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "0208c204934add42ff3f33b974e932c0f93d7d31d30eb345f8d1f9ef3baa2b73"
+      },
+      "framesHash": "3ebfb80b5c2b732d60f302843a1a4b9a60aafea45cb47b83db40d41788a1a26c",
+      "sensorsHash": "dc9e2e2b75f20266cbbdcc8939b5b488b9796b2baaf8812f63c2fcb2f313a903",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 2.765,
+        "tiltRad": 0.0830727290302063,
+        "maxTiltRad": 0.0830727290302063,
+        "peakN": 832.3050539247347,
+        "maxGapN": 69.99859631157199,
+        "maxSpeedGapMps": 0.12609561426838484,
+        "opposite": false,
+        "activeUpdates": 403,
+        "maxRequestedGapA": 12.636390224918053,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0013043715721461338,
+          "maximum_rotor_residual_j": 7.815970093361102e-13,
+          "maximum_body_residual_j": 4.458564035303425e-06
+        },
+        "independent": {
+          "tiltRad": 0.20158281412318557,
+          "faultS": 2.765,
+          "peakN": 821.6803871828376,
+          "maxGapN": 87.88775461954515
+        },
+        "moments": {
+          "lastS": 2.7600000000000002,
+          "n": 64,
+          "shared": {
+            "netNm": -17.963269536141127,
+            "equalNm": 7.024800733523778,
+            "differenceNm": -24.988070269664902,
+            "belowMm": 87.45789424181771,
+            "estimatedImpulseNms": -15.291587480978848
+          },
+          "independent": {
+            "netNm": -6.435055244595503,
+            "equalNm": 20.81409902284936,
+            "differenceNm": -27.24915426744486,
+            "belowMm": 85.05632587936596,
+            "estimatedImpulseNms": -4.7744544651109395
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.0029561876769070563,
+        "maximum_rotor_residual_j": 1.5631940186722204e-12,
+        "maximum_body_residual_j": 5.428815256891539e-06
+      },
+      "firstFaultS": 3.225,
+      "firstBadEnergyS": 4.1945,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.04145624927295506,
+        "maximum_rotor_residual_j": 1.5631940186722204e-12,
+        "maximum_body_residual_j": 0.00026448842845638865
+      },
+      "endS": 14.0,
+      "referenceMission": false,
+      "referenceRiseM": -0.044331600430023155
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "mission": false,
+      "achievedRiseM": 0.03267554615596291,
+      "fault": "BODY_TILT_LIMIT",
+      "executionCompleted": true,
+      "failure": null,
+      "failedTick": null,
+      "prefix": {
+        "count": 76,
+        "sha256": "0208c204934add42ff3f33b974e932c0f93d7d31d30eb345f8d1f9ef3baa2b73"
+      },
+      "framesHash": "8d6d1d472327b60f1d4de13318aa480cddad792bc30b2603de5ddc23f216936b",
+      "sensorsHash": "a3cfd58b56cf4378e930b375d6a03bd509af4912e0404a7ef8db82793d83d4bf",
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "comparison": {
+        "throughS": 2.765,
+        "tiltRad": 0.08307272903122719,
+        "maxTiltRad": 0.08307272903122719,
+        "peakN": 832.3050539240089,
+        "maxGapN": 69.99859630929211,
+        "maxSpeedGapMps": 0.1260956142678729,
+        "opposite": false,
+        "activeUpdates": 403,
+        "maxRequestedGapA": 12.636390224388414,
+        "maxSentGapA": 0.0,
+        "energyJ": {
+          "maximum_interface_mismatch_j": 0.0013043715722001114,
+          "maximum_rotor_residual_j": 3.979039320256561e-13,
+          "maximum_body_residual_j": 4.4585513023776e-06
+        },
+        "independent": {
+          "tiltRad": 0.20158281412235607,
+          "faultS": 2.765,
+          "peakN": 821.6803871837129,
+          "maxGapN": 87.8877546197806
+        },
+        "moments": {
+          "lastS": 2.7600000000000002,
+          "n": 64,
+          "shared": {
+            "netNm": -17.963269535691325,
+            "equalNm": 7.024800733405602,
+            "differenceNm": -24.988070269096927,
+            "belowMm": 87.4578942418196,
+            "estimatedImpulseNms": -15.29158748100593
+          },
+          "independent": {
+            "netNm": -6.435055245020692,
+            "equalNm": 20.81409902255293,
+            "differenceNm": -27.249154267573623,
+            "belowMm": 85.0563258794127,
+            "estimatedImpulseNms": -4.77445446520876
+          }
+        }
+      },
+      "faultEnergyJ": {
+        "maximum_interface_mismatch_j": 0.002956187677591606,
+        "maximum_rotor_residual_j": 1.4779288903810084e-12,
+        "maximum_body_residual_j": 5.428805707197171e-06
+      },
+      "firstFaultS": 3.225,
+      "firstBadEnergyS": 4.1945,
+      "lastEnergyJ": {
+        "maximum_interface_mismatch_j": 0.04145624927500412,
+        "maximum_rotor_residual_j": 4.1460168631601846e-12,
+        "maximum_body_residual_j": 0.00026448842936588335
+      },
+      "endS": 14.0,
+      "referenceMission": false,
+      "referenceRiseM": -0.0443316004286598
+    }
+  ],
+  "pairs": [
+    {
+      "kg": 60,
+      "sign": -1,
+      "common": {
+        "comparedStates": 5771,
+        "throughS": 2.8850000000000002,
+        "tiltDifferenceRad": 1.7249126531365677e-05,
+        "lineDifferenceN": 0.011526145739878757,
+        "peakDifferenceN": 0.0008795239081109685
+      },
+      "ownFault": {
+        "comparedStates": 7111,
+        "throughS": 3.555,
+        "tiltDifferenceRad": 5.874330729935262e-05,
+        "lineDifferenceN": 0.012941214300440151,
+        "peakDifferenceN": 0.007742337647641762
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 0,
+      "common": {
+        "comparedStates": 22631,
+        "throughS": 11.315,
+        "tiltDifferenceRad": 1.588594058958559e-06,
+        "lineDifferenceN": 1.287949603177026,
+        "peakDifferenceN": 0.002458758307966491
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "common": {
+        "comparedStates": 5771,
+        "throughS": 2.8850000000000002,
+        "tiltDifferenceRad": 1.724912654170463e-05,
+        "lineDifferenceN": 0.011526145739878757,
+        "peakDifferenceN": 0.000879522992818238
+      },
+      "ownFault": {
+        "comparedStates": 7111,
+        "throughS": 3.555,
+        "tiltDifferenceRad": 5.874330731828192e-05,
+        "lineDifferenceN": 0.012941213556700859,
+        "peakDifferenceN": 0.007742337377180775
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "common": {
+        "comparedStates": 5531,
+        "throughS": 2.765,
+        "tiltDifferenceRad": 2.2647837767383883e-05,
+        "lineDifferenceN": 0.01956983271838908,
+        "peakDifferenceN": 0.0025634424844156456
+      },
+      "ownFault": {
+        "comparedStates": 6451,
+        "throughS": 3.225,
+        "tiltDifferenceRad": 5.793172054099904e-05,
+        "lineDifferenceN": 0.10574761349528217,
+        "peakDifferenceN": 0.002345471008993627
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "common": {
+        "comparedStates": 21151,
+        "throughS": 10.575000000000001,
+        "tiltDifferenceRad": 4.291317074909748e-07,
+        "lineDifferenceN": 0.5741050636717091,
+        "peakDifferenceN": 0.0211868887009814
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "common": {
+        "comparedStates": 5531,
+        "throughS": 2.765,
+        "tiltDifferenceRad": 2.2647837737824195e-05,
+        "lineDifferenceN": 0.01956983271838908,
+        "peakDifferenceN": 0.00256344295269173
+      },
+      "ownFault": {
+        "comparedStates": 6451,
+        "throughS": 3.225,
+        "tiltDifferenceRad": 5.793172047810491e-05,
+        "lineDifferenceN": 0.10574761290968127,
+        "peakDifferenceN": 0.0023454701700984515
+      }
+    }
+  ]
+}

@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Test whether both drives can share one command while the lines move separately.</span></li>
+    <li class="now"><b>Working now</b><span>Test whether the model regains balance after a brief sideways disturbance ends.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -165,24 +165,24 @@ function turnChart(key){
     <p>Even choosing the ratio and starting difference separately for every window leaves a worst error of ${v.freeRatioMm.max.toFixed(1)} mm per side. This measures geometry only.</p>`;
 }
 function rollPanel(){
-  return `<details class="source-list turn-panel roll-panel"><summary>What happened when the model tipped sideways?</summary>
-    <p>We kept the same simulated two-drive climb and 40 kg of virtual equipment. After 1.5 seconds we gradually applied a turning moment about the front-to-back axis.</p>
+  return `<details class="source-list turn-panel roll-panel"><summary>Did sharing a command help?</summary>
+    <p>Both versions used two simulated drives and 40 kg of virtual equipment. We changed only whether each drive received its own current request or the average of the two.</p>
     <label for="roll-person">Simulated wearer</label>
     <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select>
     <div id="roll-result" aria-live="polite">${rollResult(60)}</div>
-    <p>Peak gap is the largest sampled difference in line tension before the tilt fault or over the whole straight climb. The lines sometimes moved in opposite directions even with the same target tension.</p>
-    ${source('roll-timing.md','How we checked the timing')}
+    <p>Times show when the controller first detected excessive tilt. Both versions failed a later numerical check in every sideways test. We cannot use the later motion to judge recovery.</p>
+    ${source('common-command.md','See the comparison and limits')}
   </details>`;
 }
 function rollResult(kg){
-  const rows=data['roll-response'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
-  const checks=data['roll-timing'].rows.filter(r=>r.kg===kg);
-  const first=Math.min(...checks.map(r=>r.firstMismatchS));
-  return `<table><thead><tr><th>Tip</th><th>Tilt fault</th><th>Peak gap</th></tr></thead>
+  const rows=data['common-command'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
+  const time=(t,pass)=>pass?'Finished':t==null?'Incomplete':t.toFixed(3)+' s';
+  const delay=rows.filter(r=>r.sign).map(r=>r.firstFaultS-r.referenceFaultS);
+  return `<table><thead><tr><th>Disturbance</th><th>Separate</th><th>Shared</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>
-    <td>${r.firstFrameFault==null?'None':checks.find(c=>c.dt===r.dt&&c.sign===r.sign).faultS.toFixed(3)+' s'}</td>
-    <td>${r.motion.tensionGapN<.01?'&lt;0.01':r.motion.tensionGapN.toFixed(1)} N</td></tr>`).join('')}</tbody></table>
-    <p>In all four disturbed runs, the tilt fault came before the energy error exceeded its limit. The earliest numerical failure was at ${first.toFixed(4)} s. The later motion remains uncertain.</p>`;
+    <td>${time(r.referenceFaultS,r.referenceMission)}</td>
+    <td>${time(r.firstFaultS,r.mission)}</td></tr>`).join('')}</tbody></table>
+    <p>The shared command delayed the tilt fault by <b>${Math.min(...delay).toFixed(2)} seconds</b> in both directions. Neither version finished the sideways test.</p>`;
 }
 function momentResult(key,split){
   const v=data['central-pull'][key][split];

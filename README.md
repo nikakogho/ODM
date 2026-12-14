@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The sideways tilt came first](docs/roll-timing.md)**. All four straight climbs finished. All eight disturbed climbs crossed the tilt limit before the numerical error grew too large. The lines sometimes moved in opposite directions despite equal tension targets. Next we will test one shared command while allowing the lines to move separately.
+**[Sharing one command delayed the tilt fault](docs/common-command.md)** by 0.67 s at 60 kg and 0.46 s at 120 kg. Both versions still failed the sustained sideways test. Both use two simulated drives. Next we will test whether the climb recovers when the disturbance ends.
 
 **[Could one central pull replace two?](docs/central-pull.md)** A central pull closely matched the total force in the equal-tension turn comparison, but missed a turning effect. Keep two points in the virtual model. The motor count is open.
 
