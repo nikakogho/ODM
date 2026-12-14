@@ -1,6 +1,6 @@
 # First timed lift from the floor
 
-**The virtual feet cleared the floor in all three examples.** The previous half-metre climb began with the body supported above the floor. Here the model started at rest with its full weight on its feet. We prescribed the length of each line directly. The motor, controller and battery have yet to reproduce the transfer.
+**The virtual feet cleared the floor in all three examples.** The previous half-metre climb began with the body supported above the floor. Here the model started at rest with its full weight on its feet. We prescribed the length of each line directly. The [drive comparison](drive-transfer.md) changes the starting tension and checks the 90 kg example.
 
 ## What changed
 
@@ -27,7 +27,7 @@ The wall begins unloaded. At 0.5 s one row is still unloaded in all six runs. A 
 - Halving the step from 0.50 to 0.25 ms changed the estimated release times by at most 0.25 ms. At common 25 ms samples, floor loads differed by less than 0.52 N and clearance differed by less than 0.0005 mm. Numerical agreement cannot bound errors in the geometry, friction or material assumptions.
 - The largest acceleration discrepancy after applying the floor reactions was below 0.0000001 in m/s² or rad/s². Maximum penetration was below 0.000001 mm.
 - The ledger includes gravitational, kinetic, joint, wall and line energy, line boundary work and moving material, dissipative losses and floor work. Peak absolute imbalance fell from at most 0.00725 J to 0.00363 J across the two resolutions. Net floor work was negative. Small positive numerical increments totalled less than 0.0000003 J per run.
-- The comparison is symmetric and unoccupied, with rigid soles. It cannot establish physical fit, reliability, cost, safe use or the ability to land. The next decision is whether a model with finite drive response can reproduce the initial support transfer without resetting the body state.
+- The comparison is symmetric and unoccupied, with rigid soles. It cannot establish physical fit, reliability, cost, safe use or the ability to land. The later drive comparison tracks the whole transfer from an already tensioned stance.
 
 ## Reproduce
 

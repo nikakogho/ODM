@@ -154,7 +154,8 @@ function sizePanel(){
   </section>`;
 }
 function timedResult(kg,index){
-  const rows=data['timed-floor'][kg];
+  const drive=data['drive-transfer'][kg];
+  const rows=drive?drive.trace:data['timed-floor'][kg];
   const r=rows[index];
   const bar=(name,field,scale,colour,unit)=>{
     const points=rows.map((d,i)=>`${i},${Math.max(.5,31-d[field]*30/scale)}`).join(' ');
@@ -167,7 +168,8 @@ function timedResult(kg,index){
         <circle cx="${index}" cy="${Math.max(.5,31-r[field]*30/scale)}" r="1.65" fill="${colour}"/>
       </svg>`;
   };
-  return `<p>At the end of the shaded pause, the floor still carries <strong>${rows[60].loadN.toFixed(0)} N</strong>. After the model takes in another 10 mm of line, the feet finish <strong>${rows[120].gapMm.toFixed(1)} mm</strong> above the floor.</p>
+  const method=drive?(drive.peakMm===null?'The model follows the requested line length exactly.':`The largest difference between requested and actual line length is <strong>${drive.peakMm.toFixed(2)} mm</strong>.`):'The model starts with no tension and sets line length directly.';
+  return `<p>${drive?'90 kg wearer. Both lines start under tension. ':''}${method}</p><p>At the end of the shaded pause, the floor still carries <strong>${rows[60].loadN.toFixed(0)} N</strong>. After a request to take in another 10 mm of line, the feet finish <strong>${rows[120].gapMm.toFixed(1)} mm</strong> above the floor.</p>
     ${bar('Weight on the floor','loadN',rows[0].loadN,'#ae6024','N')}
     ${bar('Foot clearance','gapMm',11,'#167568','mm')}
     <div class="timed-row"><span>0 s</span><span>1.5 s</span><span>3 s</span></div>`;
@@ -175,12 +177,22 @@ function timedResult(kg,index){
 function timedPanel(){
   return `<section id="timed-study">
     <h3>From standing to feet clear</h3>
-    <p>One body drawing, 30 kg of gear and assumed floor friction of 0.3. The simulation sets line length directly. The drive still needs testing in the model.</p>
-    <label>Wearer mass<select id="timed-mass"><option value="60">60 kg</option><option value="90" selected>90 kg</option><option value="120">120 kg</option></select></label>
-    <div id="timed-result">${timedResult(90,60)}</div>
+    <p>All runs use one body drawing and 30 kg of gear. The three 90 kg runs with taut lines start from the same stance.</p>
+    <label>Simulation<select id="timed-mass">
+      <optgroup label="90 kg · lines already taut">
+        <option value="feedback" selected>Speed + length correction</option>
+        <option value="speed">Speed only</option>
+        <option value="matched">Ideal tracking</option>
+      </optgroup>
+      <optgroup label="Earlier runs · no starting tension">
+        ${[60,90,120].map(kg=>`<option value="${kg}">${kg} kg · ideal tracking</option>`).join('')}
+      </optgroup>
+    </select></label>
+    <div id="timed-result">${timedResult('feedback',60)}</div>
     <label for="timed-index">Time in simulation <output id="timed-time">1.500 s</output></label>
     <input id="timed-index" type="range" min="0" max="120" value="60" aria-valuetext="1.500 seconds">
-    ${source('timed-floor.md','How this run works and what remains open')}
+    ${source('drive-transfer.md','Why the drive starts with tension')}
+    ${source('timed-floor.md','Earlier runs without the drive')}
   </section>`;
 }
 function slipResult(kg,mu){
