@@ -71,14 +71,15 @@
 #balance-study .depth-check p:last-child{margin-bottom:0}
 #balance-study .line{flex-wrap:wrap}
 #balance-study h3{margin:0}
-#posture-check .posture-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,2fr);gap:24px;align-items:start}
-#posture-check .filters{flex-wrap:wrap}
-#posture-check .crossed span{color:#ad331c;font-weight:600}
-#posture-check .posture-notes{background:#f1f6fa;border-radius:12px;padding:18px}
-#posture-check .posture-notes h3{margin:0}
-#posture-check .posture-notes p:last-child{margin-bottom:0}
-#prior-start{margin:18px 0}
-@media(max-width:850px){#posture-check .posture-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+:is(#posture-check,#divided-check) .posture-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,2fr);gap:24px;align-items:start}
+:is(#posture-check,#divided-check) .filters{flex-wrap:wrap}
+:is(#posture-check,#divided-check) .crossed span{color:#ad331c;font-weight:600}
+:is(#posture-check,#divided-check) .posture-notes{background:#f1f6fa;border-radius:12px;padding:18px}
+:is(#posture-check,#divided-check) .posture-notes h3{margin:0}
+:is(#posture-check,#divided-check) .posture-notes p:last-child{margin-bottom:0}
+#prior-start,#prior-posture{margin:18px 0}
+#divided-check .rim-pair{margin-top:0}
+@media(max-width:850px){:is(#posture-check,#divided-check) .posture-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 #balance-study .balance-table{table-layout:fixed}
 #balance-study .shift-bar{display:block;width:100%;margin:6px 0 3px;background:#e3ebf1;border-radius:3px;fill:#206782}
 #balance-study .start-check{margin:16px 0}

@@ -1,6 +1,6 @@
 # Can changing posture balance the rear boxes?
 
-**The rear layout fails the 60–120 kg goal in this model.** Letting both body segments turn still leaves a turning moment that the wall cannot balance. The side layout balanced at rest but left too little room for the arms. Keep the weight close to the body in the next comparison and test smaller or divided volumes.
+**The rear layout fails the 60–120 kg goal in this model.** Letting both body segments turn still leaves a turning moment that the wall cannot balance. The side layout balanced at rest but left too little room for the arms. The [next comparison](divided.md) splits the same estimated load into smaller volumes.
 
 [Compare the two drawings](http://127.0.0.1:8765/#carried) · [Earlier starting tests](spatial-start.md) · [Mass estimates](segment-results.md)
 

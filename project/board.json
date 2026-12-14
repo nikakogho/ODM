@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Leave room for the arms",
-  "brief": "The rear boxes could not balance across the target range. The side boxes balanced at rest but got in the way of the arms. Next we will test smaller groups with the same total weight and volume.",
+  "focus": "Make room for the hands during a climb",
+  "brief": "Splitting the load into smaller pieces worked in the standing model. During two recorded climbs, the equipment got in the way in 702 of 8,606 sampled drawings. Next we will test moving paired pieces farther apart.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 234,
+      "title": "Can paired volumes move apart to clear the hands?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The centred groups compete with the hands for space in front of the torso. The current grid reserves the whole gap between a pair.",
+      "next": "Allow mirrored pairs to leave a gap in the middle. Check the short example first. If balance remains possible, check the full range, the wall and the remaining complete frames from both clips.",
+      "source": "divided.md",
+      "ask": ""
+    },
+    {
+      "id": 233,
+      "title": "Would separate settings for each body shape help?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "For the short example, even the most forward positions on the centred grid left the load too far behind the waist to balance at 60 kg under either joint assumption.",
+      "next": "Change the sideways restriction before expanding the search.",
+      "source": "divided.md",
+      "ask": ""
+    },
+    {
+      "id": 232,
+      "title": "Did the selected poses catch the overlaps?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Replaying two climbs exposed overlaps in 702 of 8,606 sampled drawings for the selected layout. All 13 shapes had at least one crossing.",
+      "next": "Use sampled motion during the search and keep other frames for a separate check.",
+      "source": "divided.md",
+      "ask": ""
+    },
+    {
+      "id": 231,
+      "title": "Which layout balances without crossing the wall?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "One layout balanced in 182 of 182 static cases and kept every volume clear of the wall plane. Its smallest gap was 5.64 mm.",
+      "next": "Use this example to compare standing and climbing.",
+      "source": "divided.md",
+      "ask": ""
+    },
+    {
       "id": 230,
       "title": "Can smaller groups leave room for the arms?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The side layout balances under the model assumptions, but a large box on each side occupies space the arms need.",
-      "next": "Use the existing volume and mass estimates to compare divided layouts. Keep all entries accounted for, screen for body and harness overlaps, then check static balance on any surviving arrangements.",
-      "source": "posture.md",
+      "state": "Done",
+      "finding": "All three arrangements of the 17 equipment volumes cleared the 221 drawings used to choose them. None cleared the recorded motion sample.",
+      "next": "Keep each volume and its estimated mass in the next comparison.",
+      "source": "divided.md",
       "ask": ""
     },
     {
@@ -2324,6 +2364,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 233,
+      "text": "Checked the most favourable balance possible on the centred grid after allowing separate positions by shape."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 232,
+      "text": "Added a dashboard comparison showing four volumes crossed by a hand or forearm in one recorded pose."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 231,
+      "text": "Checked all three layouts at seven wearer masses, 13 shapes and two joint references."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 230,
+      "text": "Split the estimated upper load into 17 volumes and checked their sizes, spacing and masses."
+    },
     {
       "date": "2026-12-14",
       "id": 229,

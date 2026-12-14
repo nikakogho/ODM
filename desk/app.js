@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare rear and side boxes ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See where the gear gets in the way ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Where can the equipment go?</h2>${source('posture.md','Study')}</div>
-    ${postureView.panel(data)}
+    <div class="line"><h2>Is there room to climb?</h2>${source('divided.md','Study')}</div>
+    ${dividedView.panel(data)}
+    <details id="prior-posture"><summary>Compare the earlier rear and side boxes</summary>
+      ${source('posture.md','Rear and side layout study')}${postureView.panel(data)}
+    </details>
     <details id="prior-start"><summary>Earlier balance tests with the rear boxes</summary>
     ${source('spatial-start.md','Starting balance')}
     <p>The original simulation counted the weight of the boxes at the centre of the upper body. Moving that same ${estimate.driveAndPowerKg.toFixed(1)} kg behind the body left the model rotating after four seconds. We stopped before the climb.</p>
@@ -582,6 +585,7 @@ function render(){
   if(page==='Budget'){
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#divided-check'),data);
   }
   if(location.hash==='#carried')requestAnimationFrame(()=>$('#carried')?.scrollIntoView({block:'start'}));
 }
