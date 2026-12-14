@@ -1,6 +1,6 @@
 # Do smaller groups leave room for the arms?
 
-**Splitting the load cleared the 221 drawings used for the search. It still caused overlaps in 702 of 8,606 drawings from two recorded climbs.** Every tested shape had at least one crossing. The front carried enough mass for static balance, but the hands and forearms moved through that space. The next comparison should let the paired volumes separate sideways.
+**Splitting the load cleared the 221 drawings used for the search. It still caused overlaps in 702 of 8,606 drawings from two recorded climbs.** Every tested shape had at least one crossing. The front carried enough mass for static balance, but the hands and forearms moved through that space. The [next comparison](lateral.md) lets the paired volumes separate sideways.
 
 [See the standing and climbing views](http://127.0.0.1:8765/#carried) · [Earlier side boxes](posture.md) · [Mass and volume estimates](block-volume.md)
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Make room for the hands during a climb",
-  "brief": "Splitting the load into smaller pieces worked in the standing model. During two recorded climbs, the equipment got in the way in 702 of 8,606 sampled drawings. Next we will test moving paired pieces farther apart.",
+  "focus": "Find room beside the torso",
+  "brief": "Spreading the boxes apart still left the short model too heavy at the back. Next we will check whether smaller pieces can sit beside the waist without blocking the arms.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 238,
+      "title": "Could smaller pieces fit alongside the torso?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "Previous comparisons put large boxes on the sides or kept each smaller piece entirely in front or behind. The space near the sides of the waist remains open to investigation.",
+      "next": "Test smaller mirrored groups in the side region on the short model. Keep the mass ledger fixed, exclude positions inside the body and check the full recorded motion. Check balance before expanding to other shapes.",
+      "source": "lateral.md",
+      "ask": ""
+    },
+    {
+      "id": 237,
+      "title": "Does the result depend on body shape or model detail?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The finer mesh alone repeated the result. The coarse mesh alone left one more pair unresolved. The middle model remains inconclusive, so the exclusion applies to the short example.",
+      "next": "Keep both mesh checks and allow settings to vary by body shape.",
+      "source": "lateral.md",
+      "ask": ""
+    },
+    {
+      "id": 236,
+      "title": "How far forward does balance require the load to sit?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "On the short model at 60 kg the estimated load stays at least 13.0 cm behind the waist. Even the more generous balance calculation allows only 8.7 cm. All seven tested masses fall short under both joint assumptions.",
+      "next": "Stop before wall and timed tests for this layout. Use the same balance bound on new arrangements.",
+      "source": "lateral.md",
+      "ask": ""
+    },
+    {
+      "id": 235,
+      "title": "What did the sampled frames miss?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The sample left seven groups with possible front positions on the short drawing. The other 7,248 complete frames reduced that to three.",
+      "next": "Keep the full set of 7,910 complete frames for the next comparison.",
+      "source": "lateral.md",
+      "ask": ""
+    },
+    {
       "id": 234,
       "title": "Can paired volumes move apart to clear the hands?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The centred groups compete with the hands for space in front of the torso. The current grid reserves the whole gap between a pair.",
-      "next": "Allow mirrored pairs to leave a gap in the middle. Check the short example first. If balance remains possible, check the full range, the wall and the remaining complete frames from both clips.",
-      "source": "divided.md",
+      "state": "Done",
+      "finding": "Moving the paired boxes apart still leaves too much weight behind the short model. Even with extra width, no more than 4.8 kg of the 35.3 kg upper load can go in front in this model.",
+      "next": "Retire the fixed front and rear arrangement for the current coverage goal.",
+      "source": "lateral.md",
       "ask": ""
     },
     {
@@ -2364,6 +2404,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 237,
+      "text": "Compared both resolutions separately and verified that the balance calculation retained 14 known static solutions."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 236,
+      "text": "Bounded the required centre of mass independently of which static solution the solver selects."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 235,
+      "text": "Checked the remaining motion frames on two meshes for the short and middle shapes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 234,
+      "text": "Allowed each pair to move apart continuously and checked the space occupied by the body and harness."
+    },
     {
       "date": "2026-12-14",
       "id": 233,
