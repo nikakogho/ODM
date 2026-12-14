@@ -212,7 +212,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
@@ -330,6 +330,9 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(all(t['owner'] in range(len(board['roles'])) for t in board['tasks']))
         budget = self.data['budget']
         self.assertEqual(self.data['weight-report'],dict(categories=9,designs=19,covered=17100,wearer=60))
+        traction = self.data['traction-ledger']
+        self.assertEqual(traction['archivedCalipersUsd'],budget['caliperComparison']['additional'])
+        self.assertIsNone(traction['cases'][0]['installedKg'])
         comparison = budget['caliperComparison']
         self.assertAlmostEqual(comparison['qty']*comparison['unit'],comparison['additional'])
         self.assertAlmostEqual(comparison['additional']+budget['paid'],comparison['withPaid'])

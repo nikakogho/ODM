@@ -10,7 +10,7 @@ Review the calipers and gear units first. They account for **18.96 kg of the est
 
 On 14 December 2026 [W.C. Branham listed the PFS47AF, item 4004-0222](https://www.wcbranham.com/brakes-caliper-disc/pneumatic-spring-applied-brakes/pfs47-series), at $677.28 each. Applying that price to the four entries in the [mass ledger](carried-mass.md) for this [catalogue family](r31-light-caliper-screen.md) gives **$2,709.12** for that group alone. That exceeds the old $2,000 project benchmark by $709.12 before other parts, delivery or taxes.
 
-The recorded Flipsky purchases total $416.29. Adding those purchases to this hypothetical order gives $3,125.41. The full cost remains unknown. This calculation neither requires four of this model nor establishes a minimum feasible price. No spending is proposed. Next, trace the quantities and weights of both groups to their sources before carrying these assumptions into another design.
+The recorded Flipsky purchases total $416.29. Adding those purchases to this hypothetical order gives $3,125.41. The full cost remains unknown. This calculation neither requires four of this model nor establishes a minimum feasible price. No spending is proposed. The [traction comparison](traction-ledger.md) traces the quantities and weights and checks which assumptions still apply.
 
 ## What the virtual test covers
 

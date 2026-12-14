@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the weights and costs](http://127.0.0.1:8765/#carried).** The [new balance study](docs/weight-study.md) varied each of nine weight estimates by up to 25%. All 19 layouts still failed on the short model at 60 kg when just one estimate changed. Some combined changes remain unresolved. The four calipers and two gear units make up nearly 19 kg of the upper load. At the comparison price, the calipers alone exceed the old $2,000 benchmark. Next we will check which assumptions about both groups still apply.
+**[Compare two drive estimates](http://127.0.0.1:8765/#carried).** The climb simulation borrowed the weight of an older winding design. Its four calipers and their price belong to that older design. We [checked two gearbox families for the traction drive](docs/traction-ledger.md). If we keep the older allowances for the frame, interfaces and limiters, the partial estimates reach 38.0 to 38.2 kg or 41.8 kg before line handling and other missing parts. The actual mass and full cost are unknown. Next we will check the 9.483 kg allowance for interfaces and supports.
+
+**What failed on the older design?** The [balance study](docs/weight-study.md) varied each of nine weight estimates by up to 25%. All 19 layouts still failed on the short model at 60 kg when just one estimate changed. Some combined changes remain unresolved. The four calipers and two gear units make up nearly 19 kg of the upper load. At the comparison price, the calipers alone exceed the old $2,000 benchmark.
 
 **What happened with smaller boxes?** We [checked the moving surfaces](docs/pair-clearance.md) over 7,910 complete frames. The smaller limiter and gear pairs still got in the way. A 10% smaller battery box cleared the model alone but left too little space for the other equipment. None of 18 individual size changes restored balance for the short model at 60 kg.
 

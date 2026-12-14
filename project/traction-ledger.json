@@ -1,0 +1,201 @@
+{
+  "sources": {
+    "project/traction-inputs.json": "7009e8dbe9d96a70c42c6236cc15b1bc3683ea6af8cb07eb26ab6430bff58af0",
+    "project/climb-scope.json": "1008c6a7dde5f16eeb5b39a3ff6176798f101f8ac413a99eacf94edd74f814c2",
+    "project/carried-mass.json": "1930977ed85b5c9c762312d67be440c2b6774b1b4c2490379de9c6bc15315a7f",
+    "project/carried-split.json": "c21e0a160fbc4cab44cdea7a46c2782cca3ba8dcb0cd2abd9dff135f7b01506d",
+    "scripts/traction_ledger.py": "d340f4e28db6ec317e5483d76198c66cc35004b527b5061fe1120a413c5c6d1c",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "docs/contact-first-contract-2026-10-23.md": "f520018987d29284736a2f9945c463a8e9101370db21a57385f48f2588240411"
+  },
+  "componentDigest": "ae55b100dc3809bb6ded9be4c86a992054448d18c8e7efdf638a1d103c12c842",
+  "archived": {
+    "common": {
+      "rows": 8,
+      "kg": 9.9,
+      "groups": [
+        "motor",
+        "battery",
+        "electrical",
+        "harness",
+        "rope"
+      ]
+    },
+    "gear": {
+      "rows": 2,
+      "kg": 9.0,
+      "groups": [
+        "gear"
+      ]
+    },
+    "holding": {
+      "rows": 15,
+      "kg": 16.522715421,
+      "groups": [
+        "disc",
+        "caliper",
+        "release",
+        "pneumatic_gas"
+      ]
+    },
+    "winding": {
+      "rows": 16,
+      "kg": 6.979369291,
+      "groups": [
+        "drum",
+        "traverse_nut",
+        "carriage",
+        "traverse_screw",
+        "traverse_rails",
+        "traverse_bearings",
+        "traverse_transmission"
+      ]
+    },
+    "limits": {
+      "rows": 2,
+      "kg": 4.96,
+      "groups": [
+        "limiter"
+      ]
+    },
+    "interface": {
+      "rows": 4,
+      "kg": 9.483225712,
+      "groups": [
+        "interfaces",
+        "interface_support"
+      ]
+    },
+    "frame": {
+      "rows": 28,
+      "kg": 2.65934,
+      "groups": [
+        "structure",
+        "mount_structure"
+      ]
+    },
+    "guidance": {
+      "rows": 28,
+      "kg": 2.638351487,
+      "groups": [
+        "guide",
+        "swivel_pivot_shaft",
+        "swivel_pivot_flange",
+        "swivel_pivot_housing",
+        "swivel_bearing",
+        "swivel_yoke",
+        "swivel_joint"
+      ]
+    }
+  },
+  "archivedKg": 62.14300191,
+  "archivedCalipersUsd": 2709.12,
+  "paidUsd": 416.29,
+  "historicalGapUsd": 1583.71,
+  "missing": [
+    "Capstans and tail handling",
+    "Transmission interfaces, disconnects and limiters",
+    "Electrical release and monitoring",
+    "Line management, attachment and support",
+    "Frame, mounts and guards",
+    "Full-body fit and contact equipment beyond the allowance",
+    "Independent restraint, site equipment and review"
+  ],
+  "trialKg": 40,
+  "commonKg": 9.9,
+  "brakesKg": 5.8,
+  "stressKg": 17.102565712,
+  "cases": [
+    {
+      "name": "PLE080",
+      "endpoints": [
+        {
+          "gearsKg": 5.2,
+          "subtotalKg": 20.9,
+          "residualKg": 19.1,
+          "stressSubtotalKg": 38.002565712,
+          "stressResidualKg": 1.997434288,
+          "upperSubtotalKg": 18.3,
+          "split": [
+            {
+              "lowerFraction": 0.4,
+              "upperResidualKg": 5.7,
+              "withPriorLimitersKg": 0.74
+            },
+            {
+              "lowerFraction": 0.45,
+              "upperResidualKg": 3.7,
+              "withPriorLimitersKg": -1.26
+            },
+            {
+              "lowerFraction": 0.5,
+              "upperResidualKg": 1.7,
+              "withPriorLimitersKg": -3.26
+            }
+          ]
+        },
+        {
+          "gearsKg": 5.4,
+          "subtotalKg": 21.1,
+          "residualKg": 18.9,
+          "stressSubtotalKg": 38.202565712,
+          "stressResidualKg": 1.797434288,
+          "upperSubtotalKg": 18.5,
+          "split": [
+            {
+              "lowerFraction": 0.4,
+              "upperResidualKg": 5.5,
+              "withPriorLimitersKg": 0.54
+            },
+            {
+              "lowerFraction": 0.45,
+              "upperResidualKg": 3.5,
+              "withPriorLimitersKg": -1.46
+            },
+            {
+              "lowerFraction": 0.5,
+              "upperResidualKg": 1.5,
+              "withPriorLimitersKg": -3.46
+            }
+          ]
+        }
+      ],
+      "installedKg": null,
+      "additionalUsd": null,
+      "totalUsd": null
+    },
+    {
+      "name": "PLF80/90",
+      "endpoints": [
+        {
+          "gearsKg": 9.0,
+          "subtotalKg": 24.7,
+          "residualKg": 15.3,
+          "stressSubtotalKg": 41.802565712,
+          "stressResidualKg": -1.802565712,
+          "upperSubtotalKg": 22.1,
+          "split": [
+            {
+              "lowerFraction": 0.4,
+              "upperResidualKg": 1.9,
+              "withPriorLimitersKg": -3.06
+            },
+            {
+              "lowerFraction": 0.45,
+              "upperResidualKg": -0.1,
+              "withPriorLimitersKg": -5.06
+            },
+            {
+              "lowerFraction": 0.5,
+              "upperResidualKg": -2.1,
+              "withPriorLimitersKg": -7.06
+            }
+          ]
+        }
+      ],
+      "installedKg": null,
+      "additionalUsd": null,
+      "totalUsd": null
+    }
+  ]
+}

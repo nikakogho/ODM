@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See the weight and cost comparison ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare the two drive estimates ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Which estimates matter most?</h2>${source('weight-study.md','Study')}</div>
-    ${weightStudy()}
+    <div class="line"><h2>What would the climbing gear weigh?</h2>${source('traction-ledger.md','Study')}</div>
+    ${tractionStudy()}
+    <details id="prior-weight"><summary>Why the older design failed the balance check</summary>
+      ${source('weight-study.md','Earlier study')}${weightStudy()}
+    </details>
     <details id="prior-pair"><summary>Would smaller boxes work?</summary>
       ${source('pair-clearance.md','Earlier study')}${dividedView.pair(data)}
     </details>
@@ -476,13 +479,46 @@ function carriedMass(){
     </details>
   </section>`;
 }
+function tractionStudy(){
+  const study=data['traction-ledger'],target=study.trialKg;
+  const range=(values,digits=1)=>{
+    const rounded=[...new Set(values.map(x=>x.toFixed(digits)))];
+    return rounded.join('–')+' kg';
+  };
+  const scale=Math.ceil(Math.max(target,...study.cases.flatMap(c=>c.endpoints.map(v=>v.stressSubtotalKg))))+1;
+  const comparison=study.cases.map(({name,endpoints})=>{
+    const mass=endpoints.map(v=>v.stressSubtotalKg),base=endpoints.at(-1).subtotalKg;
+    const gaps=endpoints.map(v=>v.stressResidualKg);
+    const over=gaps[0]<0;
+    const label=over?range(gaps.map(v=>-v),2)+' over':range(gaps.slice().reverse(),2)+' left';
+    return `<div class="traction-row">
+      <div class="line"><strong>${esc(name)}</strong><b class="${over?'over':''}">${label}</b></div>
+      <svg class="traction-track" aria-hidden="true" viewBox="0 0 ${scale} 20" preserveAspectRatio="none">
+        <rect y="4" width="${base}" height="12" fill="#206782"/>
+        <rect x="${base}" y="4" width="${study.stressKg}" height="12" fill="#91b9ce"/>
+        <line x1="${target}" x2="${target}" y2="20" stroke="#10273a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="fine">${range(mass)} counted so far</div>
+    </div>`;
+  }).join('');
+  return `<div id="traction-check">
+    <div><p><strong>The ${money(study.archivedCalipersUsd)} estimate covers four calipers in the older winding design.</strong> The climb simulation uses a different drive. It borrowed the old weight for comparison. We still lack a total price for either design.</p>
+    <p>We compared two gearbox families for the climb. Both include the motors, battery, controls, brakes and allowances for the harness and lines.</p>
+    <p class="fine">The lighter estimate leaves about 2 kg for everything missing, including line handling. Next we will check how much of the old support weight still applies.</p></div>
+    <div class="traction-plot"><h3>Against the old ${target} kg trial</h3>
+      <div class="traction-key"><span>Partial estimate</span><span>Old allowances</span></div>
+      ${comparison}
+      <p class="fine">The bars show the high estimates. The marker shows ${target} kg of equipment. Both estimates include ${study.stressKg.toFixed(1)} kg borrowed from the old design for the frame, interfaces and limiters.</p>
+    </div>
+  </div>`;
+}
 function weightStudy(){
   const w=data['weight-report'],price=c.caliperComparison;
   return `<div id="weight-check">
-    <div><p><strong>Review the four calipers and the two gear units first.</strong> Together they account for 19 kg of the estimated 35.3 kg upper load.</p>
+    <div><p><strong>The old study varied caliper and gear weights.</strong> Together they account for 19 kg of the estimated 35.3 kg upper load.</p>
     <p>We varied each of ${w.categories} weight estimates by up to 25%, one at a time. All ${w.designs} layouts still failed the balance check on the short model at ${w.wearer} kg.</p>
     <p class="fine">Changing several weights together left some cases undecided. No layout is cleared for use.</p></div>
-    <div class="offset-bars"><h3>Four calipers alone</h3>
+    <div class="offset-bars"><h3>Four calipers in the old design</h3>
       <div class="line"><strong>${money(price.additional)}</strong> ${link(price.source,'Listed price')}</div>
       <p>That is ${money(price.additional-c.target)} above the old ${money(c.target)} project target before other parts or delivery.</p>
       <p class="fine">Catalogue comparison only. No purchase proposed.</p></div>
@@ -492,7 +528,7 @@ function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   const scope=data['climb-scope'];
-  return `<div class="columns"><section class="card inset"><div class="line"><h2>Additional purchases compared</h2>${source('cost-options.md','Cost review')}</div>
+  return `<div class="columns"><section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} Prices from ${date(options.asOf)} include the same optional $155 measurement example. Fabrication, testing, delivery and the rest of the wearable remain unpriced.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>+${money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>

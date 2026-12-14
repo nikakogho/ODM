@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Recheck the heaviest parts first",
-  "brief": "Four calipers at the comparison price already exceed the old $2,000 project target. Changing one weight estimate did not solve balance. We are checking why the earlier design counted four calipers and two gear units.",
+  "focus": "The climb uses a different drive",
+  "brief": "The four expensive calipers belong to an older design. Our lighter climbing estimate reaches about 38 kg before several missing parts, if we keep the old support assumptions. We are checking those assumptions next. The full price is still unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 254,
+      "title": "How much of the old support estimate still applies?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The old inventory assigns 9.483 kg to interfaces and supports. That is the biggest unresolved allowance used in the comparison.",
+      "next": "Trace the four entries to their individual assumptions. Test the effect of possible overlaps and missing functions, then decide which mass distributions merit fresh virtual balance tests.",
+      "source": "traction-ledger.md",
+      "ask": ""
+    },
+    {
+      "id": 253,
+      "title": "Which equipment splits conflict with that trial?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With both drives and power on the upper body, adding the old limiter allowance there rules out 45% and 50% lower equipment shares at 40 kg for both estimates.",
+      "next": "Revisit the inherited allocations before simulating either alternative.",
+      "source": "traction-ledger.md",
+      "ask": ""
+    },
+    {
+      "id": 252,
+      "title": "Can the old supporting hardware fit the 40 kg trial?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Adding the old frame, interface and limiter estimates leaves about 2 kg for everything missing in the lighter comparison. The heavier one is already 1.8 kg over.",
+      "next": "Keep the old trial as a comparison and check equipment distribution.",
+      "source": "traction-ledger.md",
+      "ask": ""
+    },
+    {
+      "id": 251,
+      "title": "What can we count for the traction drive?",
+      "owner": 3,
+      "state": "Done",
+      "finding": "Both comparisons include the optional motor pair, power, brakes and harness and line allowances. The partial totals reach 20.9 to 21.1 kg or 24.7 kg. Neither has a complete price.",
+      "next": "Check how much the missing groups could change the result.",
+      "source": "traction-ledger.md",
+      "ask": ""
+    },
+    {
       "id": 250,
       "title": "Which heavy hardware assumptions still apply?",
       "owner": 3,
-      "state": "Next",
-      "finding": "Two catalogue estimates account for over half the upper equipment weight. Pricing just one of these groups already exceeds the old benchmark.",
-      "next": "Trace the quantities and masses of the calipers and gear units to the archived design. Separate supported costs from placeholders and identify which alternatives merit a new virtual comparison.",
-      "source": "weight-study.md",
+      "state": "Done",
+      "finding": "The four calipers belonged to the earlier winding design. The climb simulation borrowed its total weight. Its traction drive still has two channels but uses different braking and gear assumptions.",
+      "next": "Keep the four-caliper price separate. Compare the two traction estimates.",
+      "source": "traction-ledger.md",
       "ask": ""
     },
     {
@@ -2524,6 +2564,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 254,
+      "text": "Prioritised the interface and support estimate before the next balance simulation."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 253,
+      "text": "Checked three distributions against the two new estimates without reusing motion results from another load."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 252,
+      "text": "Tested both partial estimates with the same 17.103 kg of old allowances. Left unfinished functions open."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 251,
+      "text": "Reconciled all 103 entries. Checked two gearbox families and the brake estimate against manufacturer tables."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 250,
+      "text": "Traced four calipers and two gear units back to the winding comparison and checked what the climb simulation actually imported."
+    },
     {
       "date": "2026-12-14",
       "id": 250,
