@@ -155,7 +155,16 @@ time{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
 .join-detail>div{text-align:center;background:#eef5f7;border-radius:12px;padding:12px 0;font-size:clamp(13px,3.5vw,16px)}
 .join-detail svg{display:block;width:100%;max-height:170px;margin:9px auto;background:#f9fcfc}
 .join-detail span{font-variant-numeric:tabular-nums;color:#334e63}
-#choice,#shoulders,#width,#rims,#joins,#torso{scroll-margin-top:12px}
+.head-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:12px 0 16px}
+.head-comparison h3{font-size:18px;margin:0}
+.head-comparison>div{padding:18px}
+.head-offset{background:#edf4f8;border-radius:12px}
+.head-flags strong{display:block;font-size:36px;color:#173b53}
+.head-errors>div{display:grid;grid-template-columns:1fr auto;gap:5px;margin:14px 0;font-variant-numeric:tabular-nums;font-size:14px}
+.head-errors svg{grid-column:1/-1;fill:#557894;height:10px}
+.head-errors>div:nth-child(3) svg{fill:#158278}
+@media(max-width:790px){.head-comparison{grid-template-columns:minmax(0,1fr);gap:8px}.head-comparison>div:first-child{padding:8px 0}.head-comparison .filters button{font-size:13px;padding:8px}}
+#tracking,#choice,#shoulders,#width,#rims,#joins,#torso{scroll-margin-top:12px}
 #shoulders .rim-pair{max-width:700px}
 .choice-layout{display:grid;grid-template-columns:minmax(260px,2fr) 3fr;gap:28px;align-items:start}
 .choice-layout p:first-child{margin-top:0}

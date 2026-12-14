@@ -1,6 +1,6 @@
 # Why the shoulder choice is on hold
 
-**The mannequin's head already cuts into its torso on 12 of the 14 builds that changed settings.** Neither of the other two ways of positioning the head fixed this across the survey. Keep the main drawing unchanged. Compare head shape and the top of the torso before deciding which shoulder settings deserve further testing.
+**The mannequin's head already cuts into its torso on 12 of the 14 builds that changed settings.** Neither of the other two ways of positioning the head fixed this across the survey. Keep the main drawing unchanged. The [follow-up](head-motion.md) compares head shape, upper torso height and movement before revisiting the shoulder settings.
 
 [Try the tilt control](http://127.0.0.1:8765/#choice). This is a synthetic illustration using the middle example with 7% less shoulder width and 13% less back length. The initial setting stays fixed as the head tilts about the lower assumed pivot. Red marks strip crossings, including hidden faces. It does not mark head and torso overlap. The table uses the recorded sample and stays fixed.
 

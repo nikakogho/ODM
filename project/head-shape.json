@@ -1,0 +1,761 @@
+{
+  "sources": {
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/front_survey.py": "03f0649ebb06fc01f4704b060c97a81fdb562d89051aa19c7ca228fc28fed5c4",
+    "scripts/front_survey.js": "55c309ec34fce2350e19fa3a84dbd65940ab2af070f07463579e60d6ecf44f39",
+    "scripts/shoulder_front.js": "01b81eb0b4cf799aa089073294f1cdac50a041ee0e740f9503d1ffb4c8a92145",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "desk/shoulder-front.js": "bdad26017db04708fbd62586b3ebbad415d1146353c2b7e9acb6048b5986bbe7",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf",
+    "scripts/front_joint.js": "57a8ad018ec3db6533e9f5d852078811efe5c2dd35481d5e5679fe9fdcdfccbb",
+    "scripts/front_coverage.py": "9a72f5cdba3c22c2f69e27beea0c20e5b074f70448c017e54f8901438d0a7310",
+    "project/front-survey.json": "1336fd6582f22f08917f076f9af20af64b4bcf6f9b1a0dda7cd024e77e4c4bcb",
+    "scripts/front_choice.py": "4b058769e2c5fb6b25c17307968ca873ec2b0c875bf5058335cb936f7e33f988",
+    "scripts/front_choice.js": "bd4d55611a95214112b45d9088274cdd1b66fbe8ee8e2ef375927631258ef153",
+    "scripts/choice_survey.py": "ac5c2b9a69764fd6a2c2a253e8e01b8fa77db1121131898edf6006a519e7eb53",
+    "scripts/choice_survey.js": "31d6e0362635c871960e6beafd43bce59e0ac5573af789f58a568643d0b20ee7",
+    "scripts/choice_motion.js": "d44b1eca69f64a1a787761c5ede9cf8706c64649b0cc5483385f13b38bf59c4a",
+    "scripts/choice_motion.py": "bb9b1cf4b5c71f5e081732ccb5a512cf1a52ab98b53bed5e2fb420c54e01c073",
+    "desk/shoulder-blend.js": "54a3fcd235b3fe377f8d43e265dd8e5e619173eb078dcf95daaae1153ab438af",
+    "project/front-choice.json": "473180137b456c8f75f6d028e8f68161a76c25dd80fc123fb4ffe638cc465e97",
+    "scripts/head_height.py": "2c51d4efb8352c623346cfec0b81677f0b49eda2e70585a880b45b53f98200da",
+    "scripts/head_height.js": "91ec5daff5ffb2e04c020e78aead6f7850430393f0fa8e6191a40e83e3b8ae80",
+    "project/choice-survey.json": "7878a31a9e8c45d83a1f0993191a5cb38d169bdcb64a2391595690359c44f129",
+    "desk/head-shape.js": "0e8a28742757f509f2f63ebab7729d7452744a6c4098ee439ce588166097cb4b",
+    "scripts/head_shape.js": "41ccd19fd8c228d8c3a15ca9162e6fc2b49b21c7adf0641cf197e617f4900fa9",
+    "scripts/head_shape.py": "99e9c5f4bde8698583098b71a51da86c1265bcd1aea0c25e6a1885669e8b8087",
+    "project/head-height.json": "a2f9afba2fc2b1a365706b0cd12f52874ee01123dea4c66d408c161f7f68617c"
+  },
+  "n": 5428,
+  "28": {
+    "vertical": {
+      "overlap": 411,
+      "crosses": 411,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 29,
+      "short": 17,
+      "switch": 12,
+      "longHead": 24,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 29,
+      "anyShort": 17,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 0
+        },
+        "any": {
+          "added": 0,
+          "cleared": 0
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 0
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 0
+        },
+        "switch": {
+          "added": 0,
+          "cleared": 0
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": 4.08,
+        "medianAbsolute": 17.59,
+        "p90Absolute": 43.76
+      },
+      "crownMm": {
+        "medianSigned": 7.88,
+        "medianAbsolute": 10.16,
+        "p90Absolute": 24.12
+      },
+      "closer": 0,
+      "further": 0
+    },
+    "tall": {
+      "overlap": 421,
+      "crosses": 421,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 29,
+      "short": 17,
+      "switch": 12,
+      "longHead": 24,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 29,
+      "anyShort": 17,
+      "againstVertical": {
+        "long": {
+          "added": 1,
+          "cleared": 1
+        },
+        "any": {
+          "added": 1,
+          "cleared": 1
+        },
+        "overlap": {
+          "added": 17,
+          "cleared": 7
+        },
+        "crosses": {
+          "added": 17,
+          "cleared": 7
+        },
+        "switch": {
+          "added": 1,
+          "cleared": 1
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": 4.08,
+        "medianAbsolute": 17.59,
+        "p90Absolute": 43.76
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 0,
+      "further": 0
+    },
+    "paired": {
+      "overlap": 421,
+      "crosses": 394,
+      "hidden": 27,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 9,
+      "short": 6,
+      "switch": 3,
+      "longHead": 3,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 9,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 20
+        },
+        "any": {
+          "added": 0,
+          "cleared": 20
+        },
+        "overlap": {
+          "added": 17,
+          "cleared": 7
+        },
+        "crosses": {
+          "added": 9,
+          "cleared": 26
+        },
+        "switch": {
+          "added": 2,
+          "cleared": 11
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -19.47,
+        "medianAbsolute": 19.47,
+        "p90Absolute": 32.97
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2448,
+      "further": 2980
+    },
+    "slope": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 1,
+      "long": 9,
+      "short": 6,
+      "switch": 3,
+      "longHead": 3,
+      "longNeck": 7,
+      "longTrunk": 4022,
+      "shortTrunk": 3966,
+      "any": 4029,
+      "anyShort": 3971,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 20
+        },
+        "any": {
+          "added": 4020,
+          "cleared": 20
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 2,
+          "cleared": 11
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -19.47,
+        "medianAbsolute": 19.47,
+        "p90Absolute": 32.97
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2448,
+      "further": 2980
+    },
+    "limited": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 1,
+      "long": 9,
+      "short": 6,
+      "switch": 3,
+      "longHead": 3,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 9,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 20
+        },
+        "any": {
+          "added": 0,
+          "cleared": 20
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 2,
+          "cleared": 11
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -19.47,
+        "medianAbsolute": 19.47,
+        "p90Absolute": 32.97
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2448,
+      "further": 2980
+    },
+    "linked": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 0,
+      "neckOrder": 0,
+      "neckGap": 0,
+      "long": 9,
+      "short": 6,
+      "switch": 3,
+      "longHead": 3,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 9,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 20
+        },
+        "any": {
+          "added": 0,
+          "cleared": 20
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 2,
+          "cleared": 11
+        },
+        "order": {
+          "added": 0,
+          "cleared": 1
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -19.47,
+        "medianAbsolute": 19.47,
+        "p90Absolute": 32.97
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2448,
+      "further": 2980
+    }
+  },
+  "56": {
+    "vertical": {
+      "overlap": 411,
+      "crosses": 411,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 31,
+      "short": 17,
+      "switch": 14,
+      "longHead": 26,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 31,
+      "anyShort": 17,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 0
+        },
+        "any": {
+          "added": 0,
+          "cleared": 0
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 0
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 0
+        },
+        "switch": {
+          "added": 0,
+          "cleared": 0
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": 4.97,
+        "medianAbsolute": 17.74,
+        "p90Absolute": 44.03
+      },
+      "crownMm": {
+        "medianSigned": 7.88,
+        "medianAbsolute": 10.16,
+        "p90Absolute": 24.12
+      },
+      "closer": 0,
+      "further": 0
+    },
+    "tall": {
+      "overlap": 421,
+      "crosses": 421,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 30,
+      "short": 17,
+      "switch": 13,
+      "longHead": 25,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 30,
+      "anyShort": 17,
+      "againstVertical": {
+        "long": {
+          "added": 1,
+          "cleared": 2
+        },
+        "any": {
+          "added": 1,
+          "cleared": 2
+        },
+        "overlap": {
+          "added": 17,
+          "cleared": 7
+        },
+        "crosses": {
+          "added": 17,
+          "cleared": 7
+        },
+        "switch": {
+          "added": 1,
+          "cleared": 2
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": 4.97,
+        "medianAbsolute": 17.74,
+        "p90Absolute": 44.03
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 0,
+      "further": 0
+    },
+    "paired": {
+      "overlap": 421,
+      "crosses": 394,
+      "hidden": 27,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 0,
+      "long": 10,
+      "short": 6,
+      "switch": 4,
+      "longHead": 4,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 10,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 21
+        },
+        "any": {
+          "added": 0,
+          "cleared": 21
+        },
+        "overlap": {
+          "added": 17,
+          "cleared": 7
+        },
+        "crosses": {
+          "added": 9,
+          "cleared": 26
+        },
+        "switch": {
+          "added": 3,
+          "cleared": 13
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -18.6,
+        "medianAbsolute": 18.6,
+        "p90Absolute": 32.12
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2562,
+      "further": 2866
+    },
+    "slope": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 1,
+      "long": 10,
+      "short": 6,
+      "switch": 4,
+      "longHead": 4,
+      "longNeck": 7,
+      "longTrunk": 4024,
+      "shortTrunk": 3968,
+      "any": 4032,
+      "anyShort": 3973,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 21
+        },
+        "any": {
+          "added": 4022,
+          "cleared": 21
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 3,
+          "cleared": 13
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -18.6,
+        "medianAbsolute": 18.6,
+        "p90Absolute": 32.12
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2562,
+      "further": 2866
+    },
+    "limited": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 1,
+      "neckOrder": 1,
+      "neckGap": 1,
+      "long": 10,
+      "short": 6,
+      "switch": 4,
+      "longHead": 4,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 10,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 21
+        },
+        "any": {
+          "added": 0,
+          "cleared": 21
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 3,
+          "cleared": 13
+        },
+        "order": {
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -18.6,
+        "medianAbsolute": 18.6,
+        "p90Absolute": 32.12
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2562,
+      "further": 2866
+    },
+    "linked": {
+      "overlap": 0,
+      "crosses": 0,
+      "hidden": 0,
+      "order": 0,
+      "neckOrder": 0,
+      "neckGap": 0,
+      "long": 10,
+      "short": 6,
+      "switch": 4,
+      "longHead": 4,
+      "longNeck": 7,
+      "longTrunk": 0,
+      "shortTrunk": 0,
+      "any": 10,
+      "anyShort": 6,
+      "againstVertical": {
+        "long": {
+          "added": 0,
+          "cleared": 21
+        },
+        "any": {
+          "added": 0,
+          "cleared": 21
+        },
+        "overlap": {
+          "added": 0,
+          "cleared": 411
+        },
+        "crosses": {
+          "added": 0,
+          "cleared": 411
+        },
+        "switch": {
+          "added": 3,
+          "cleared": 13
+        },
+        "order": {
+          "added": 0,
+          "cleared": 1
+        }
+      },
+      "circumferenceMm": {
+        "medianSigned": -18.6,
+        "medianAbsolute": 18.6,
+        "p90Absolute": 32.12
+      },
+      "crownMm": {
+        "medianSigned": 0.0,
+        "medianAbsolute": 0.0,
+        "p90Absolute": 0.0
+      },
+      "closer": 2562,
+      "further": 2866
+    }
+  },
+  "gridChanges": {
+    "vertical": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 2,
+      "any": 2,
+      "switch": 2
+    },
+    "tall": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 1,
+      "any": 1,
+      "switch": 1
+    },
+    "paired": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 1,
+      "any": 1,
+      "switch": 1
+    },
+    "slope": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 1,
+      "any": 3,
+      "switch": 1
+    },
+    "limited": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 1,
+      "any": 1,
+      "switch": 1
+    },
+    "linked": {
+      "crosses": 0,
+      "overlap": 0,
+      "long": 1,
+      "any": 1,
+      "switch": 1
+    }
+  }
+}

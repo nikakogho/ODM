@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the mannequin before changing the harness",
-  "brief": "On 12 of the 14 models that needed a shoulder adjustment, the head already cuts into the torso. Moving it up or down alone made that problem more common across the survey. We will check the head shape next.",
+  "focus": "Check why the thigh bands cross",
+  "brief": "The shorter shoulder curves helped at rest but added arm crossings in motion. We kept the current curve for comparison. Next we will check how the model moves the legs. The thighs themselves overlap in 466 of the 694 standing drawings with crossing bands.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,73 @@
   ],
   "tasks": [
     {
+      "id": 165,
+      "title": "Does the current hip position predict thigh movement?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The thigh bands crossed each other on 694 standing builds. On 466 of those the mannequin's thighs crossed too. Earlier work predicted sideways movement but did not establish the three-dimensional pivot.",
+      "next": "Use one clip to fit alternative pelvis-relative origins from knee tracks. Compare against the existing waist proxy on the other clip using the unused thigh markers in three dimensions. Preserve both sides, missing data and clip reversals. Advance a change only if the held-out predictions improve consistently.",
+      "source": "thigh-shape.md",
+      "ask": ""
+    },
+    {
+      "id": 164,
+      "title": "Does either shorter curve consistently make room for a moving head?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Both cleared the four new standing cases. Across 24 model variants, neither consistently resolved a moving head crossing. The halfway curve added arm or hand conflicts in 47 of 2,648 drawings and the shortest added 231.",
+      "next": "Leave the shoulder alternatives in comparison. Revisit with better head placement evidence.",
+      "source": "head-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 163,
+      "title": "Which crossings survive a change in starting position?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "On the four newly selected builds, 230 head crossings persisted at three reference positions without either body warning. None persisted that way on the 13 examples.",
+      "next": "Check the four builds across both outlines, marker heights and grids. Compare arm crossings separately.",
+      "source": "head-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 162,
+      "title": "What happens when the head shifts as it turns?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "On 13 synthetic builds the lower marker location gave 428 crossings with the longer strip. Only one lacked both a head and torso crossing and a visible gap above the neck.",
+      "next": "Separate movement from the assumed starting pose.",
+      "source": "head-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 161,
+      "title": "Can rotation alone predict a hidden head marker?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across 2,032 predictions, a moving centre cut median error from 27.82 mm with a fitted pivot to 3.86 mm. The two climbs show one performer.",
+      "next": "Check movement of the head relative to both torso and strips.",
+      "source": "head-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 160,
+      "title": "Does a fuller head outline predict circumference better?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Choosing one outline on each survey file and testing on the other cut median absolute error from 19.47 to 14.13 mm. It worsened 1,653 records. Four builds switched shoulder curves at both resolutions.",
+      "next": "Retain both outlines when checking movements.",
+      "source": "head-motion.md",
+      "ask": ""
+    },
+    {
       "id": 159,
       "title": "Can a different head shape preserve the measured heights?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The drawing uses a fixed head size relative to stature. The same survey includes head breadth and length, cervicale height and stature.",
-      "next": "Keep the two measured heights fixed. Test paired head extents separately from the top torso outline. Check ring order, overlap, shoulder contacts and held-out head circumference error at both resolutions before any motion replay. Preserve failures and report aggregates only.",
-      "source": "choice-motion.md",
+      "state": "Done",
+      "finding": "Matching head breadth and length left 421 standing overlaps. The triangle test missed 27. Limiting the top of the trunk and moving the lower neck row eliminated overlap by construction on all 5,428 builds.",
+      "next": "Check the estimated circumference against the recorded value.",
+      "source": "head-motion.md",
       "ask": ""
     },
     {
@@ -1614,6 +1674,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 164,
+      "text": "Kept the current curve as the reference. Tested both outlines, both marker heights, three origins and two mesh resolutions on the same builds and times."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 163,
+      "text": "Changed the origin of translation alone. Recentring reduced neck gaps but changed which drawings crossed the strips."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 162,
+      "text": "Replayed 451 times with two reference heights and two fixed pivots. Retained model failures in every group."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 161,
+      "text": "Predicted each of four markers from the other three with calibration from the other clip."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 160,
+      "text": "Tested rounded outlines with the same head breadth and length. The two files retained opposite biases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 159,
+      "text": "Separated measured head dimensions from assumptions about where the shoulders end. Kept the linked neck as a virtual comparison."
+    },
     {
       "date": "2026-12-14",
       "id": 158,

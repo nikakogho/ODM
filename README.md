@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Tilt the model’s head](http://127.0.0.1:8765/#choice).** We paused the shoulder change because the head already intersects the torso on 12 of the 14 models that switched settings. Two other ways of positioning the head increased overlap across the survey. The [motion and height checks](docs/choice-motion.md) explain why head shape is next.
+**[Compare head movement](http://127.0.0.1:8765/#tracking).** Letting the head shift as it turns improved marker predictions. Neither shorter shoulder curve consistently cleared a moving head conflict across 24 model variants, and both added arm crossings. [See the paired comparison](docs/head-motion.md).
+
+**[Tilt the model’s head](http://127.0.0.1:8765/#choice).** We paused the shoulder change because the head already intersects the torso on 12 of the 14 models that switched settings. Two other ways of positioning the head increased overlap across the survey. The [motion and height checks](docs/choice-motion.md) explain why we tested head shape.
 
 **[Compare shoulder curves](http://127.0.0.1:8765/#shoulders).** Choosing a shorter curve on 14 of 5,428 virtual builds reduced head or neck crossings, but brought back arm and thumb contacts in some poses. The full-body viewer retains the longer curve as a reference for the [standing choices](docs/shoulder-front.md).
 

@@ -1,0 +1,833 @@
+{
+  "sources": {
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/front_survey.py": "03f0649ebb06fc01f4704b060c97a81fdb562d89051aa19c7ca228fc28fed5c4",
+    "scripts/front_survey.js": "55c309ec34fce2350e19fa3a84dbd65940ab2af070f07463579e60d6ecf44f39",
+    "scripts/shoulder_front.js": "01b81eb0b4cf799aa089073294f1cdac50a041ee0e740f9503d1ffb4c8a92145",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "desk/shoulder-front.js": "bdad26017db04708fbd62586b3ebbad415d1146353c2b7e9acb6048b5986bbe7",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf",
+    "scripts/front_joint.js": "57a8ad018ec3db6533e9f5d852078811efe5c2dd35481d5e5679fe9fdcdfccbb",
+    "scripts/front_coverage.py": "9a72f5cdba3c22c2f69e27beea0c20e5b074f70448c017e54f8901438d0a7310",
+    "project/front-survey.json": "1336fd6582f22f08917f076f9af20af64b4bcf6f9b1a0dda7cd024e77e4c4bcb",
+    "scripts/front_choice.py": "4b058769e2c5fb6b25c17307968ca873ec2b0c875bf5058335cb936f7e33f988",
+    "scripts/front_choice.js": "bd4d55611a95214112b45d9088274cdd1b66fbe8ee8e2ef375927631258ef153",
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/choice_motion.js": "d44b1eca69f64a1a787761c5ede9cf8706c64649b0cc5483385f13b38bf59c4a",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/shoulder_map.py": "ec728e6416d199265fff56ed2e19804a06482d6e9c94e029030d721c8bdcf32b",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/rig_arms.js": "815a58441796df2dd82fb195d9a44865ca46ddf8574955b67552f1bb52d356de",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "project/rig-bands.json": "15ddc08aee7d9c1f0820d7dd3d3e9ae214a892a99c32e05f9b665a6dbbf65186",
+    "project/waist-width.json": "a522c56729c9b69b94e9aa1989c2db9c7912c6856e7ba7b5c90138e26b9832c5",
+    "project/wrist-replay.json": "ca2974dda06237c6c9fd547c0e0f2d710556c4823d9c83a55bfd04bcb4bb1420",
+    "scripts/choice_motion.py": "bb9b1cf4b5c71f5e081732ccb5a512cf1a52ab98b53bed5e2fb420c54e01c073",
+    "project/front-choice.json": "473180137b456c8f75f6d028e8f68161a76c25dd80fc123fb4ffe638cc465e97",
+    "desk/shoulder-blend.js": "54a3fcd235b3fe377f8d43e265dd8e5e619173eb078dcf95daaae1153ab438af",
+    "scripts/front_joint.py": "64831e0dba212df74a6dd24cf7b4dbaff15c6ce8f448e462b51dac6f61620c76",
+    "project/front-joint.json": "2233ee69197cc9d6690f6adade6c1242890c8bd98e765a3661e3202fae2a2164",
+    "scripts/head_turn.py": "33bb411ebff3d8a78b0b660f5d33d160d411f4d0d926542e18eabf33293d136c",
+    "scripts/head_turn.js": "084909bbc70cb9b38a38fb3c02cad9ba8645d6e724b6c0ca4af87027ebc1b30c",
+    "scripts/torso_markers.py": "5f9721cbe6ca079ed4071eb1df53f7bea5d5dcf398c22bb7705c3d5ad7127ad9",
+    "project/choice-motion.json": "d48b3f0bbeeb09c228e68b98488456c88cf32b99e2bfe8b9af929ce6ed63e2cf",
+    "scripts/head_holdout.py": "b9537c62739fde8207af93bfefabeadb3b5e494ab9d495bce8b13a83a5e7cb04",
+    "project/head-turn.json": "713b2237687a0480f1de4e172cee75fdffb45fd4654d345d87691ff0dc75988e"
+  },
+  "units": "mm",
+  "clips": {
+    "01_02": {
+      "trainedOn": "01_04",
+      "markers": {
+        "LFHD": {
+          "train": 253,
+          "complete": {
+            "n": 247,
+            "static": {
+              "median": 67.67,
+              "p90": 125.22,
+              "rmse": 82.4,
+              "movingCloser": 244
+            },
+            "base": {
+              "median": 37.22,
+              "p90": 69.32,
+              "rmse": 45.64,
+              "movingCloser": 246
+            },
+            "upper": {
+              "median": 45.78,
+              "p90": 70.11,
+              "rmse": 50.86,
+              "movingCloser": 246
+            },
+            "fitted": {
+              "median": 27.85,
+              "p90": 68.15,
+              "rmse": 40.11,
+              "movingCloser": 242
+            },
+            "moving": {
+              "median": 4.82,
+              "p90": 14.18,
+              "rmse": 9.89,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 203,
+            "static": {
+              "median": 71.23,
+              "p90": 131.95,
+              "rmse": 84.29,
+              "movingCloser": 202
+            },
+            "base": {
+              "median": 35.42,
+              "p90": 65.59,
+              "rmse": 41.96,
+              "movingCloser": 202
+            },
+            "upper": {
+              "median": 42.03,
+              "p90": 66.93,
+              "rmse": 47.74,
+              "movingCloser": 202
+            },
+            "fitted": {
+              "median": 22.72,
+              "p90": 61.96,
+              "rmse": 34.56,
+              "movingCloser": 201
+            },
+            "moving": {
+              "median": 4.18,
+              "p90": 8.21,
+              "rmse": 5.68,
+              "movingCloser": 0
+            }
+          }
+        },
+        "RFHD": {
+          "train": 249,
+          "complete": {
+            "n": 247,
+            "static": {
+              "median": 64.28,
+              "p90": 107.47,
+              "rmse": 74.28,
+              "movingCloser": 245
+            },
+            "base": {
+              "median": 37.86,
+              "p90": 69.3,
+              "rmse": 45.48,
+              "movingCloser": 243
+            },
+            "upper": {
+              "median": 45.73,
+              "p90": 70.59,
+              "rmse": 50.21,
+              "movingCloser": 242
+            },
+            "fitted": {
+              "median": 29.2,
+              "p90": 67.05,
+              "rmse": 40.55,
+              "movingCloser": 246
+            },
+            "moving": {
+              "median": 5.38,
+              "p90": 11.91,
+              "rmse": 10.2,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 205,
+            "static": {
+              "median": 67.18,
+              "p90": 109.87,
+              "rmse": 75.97,
+              "movingCloser": 205
+            },
+            "base": {
+              "median": 36.11,
+              "p90": 68.2,
+              "rmse": 42.87,
+              "movingCloser": 204
+            },
+            "upper": {
+              "median": 44.56,
+              "p90": 68.01,
+              "rmse": 48.51,
+              "movingCloser": 205
+            },
+            "fitted": {
+              "median": 25.7,
+              "p90": 62.84,
+              "rmse": 34.86,
+              "movingCloser": 204
+            },
+            "moving": {
+              "median": 4.79,
+              "p90": 10.37,
+              "rmse": 6.95,
+              "movingCloser": 0
+            }
+          }
+        },
+        "LBHD": {
+          "train": 261,
+          "complete": {
+            "n": 247,
+            "static": {
+              "median": 54.4,
+              "p90": 90.79,
+              "rmse": 61.53,
+              "movingCloser": 244
+            },
+            "base": {
+              "median": 35.52,
+              "p90": 70.38,
+              "rmse": 44.54,
+              "movingCloser": 240
+            },
+            "upper": {
+              "median": 43.29,
+              "p90": 71.96,
+              "rmse": 49.23,
+              "movingCloser": 238
+            },
+            "fitted": {
+              "median": 29.13,
+              "p90": 67.82,
+              "rmse": 40.21,
+              "movingCloser": 244
+            },
+            "moving": {
+              "median": 3.87,
+              "p90": 13.26,
+              "rmse": 10.8,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 232,
+            "static": {
+              "median": 54.6,
+              "p90": 91.13,
+              "rmse": 61.86,
+              "movingCloser": 229
+            },
+            "base": {
+              "median": 34.39,
+              "p90": 70.21,
+              "rmse": 44.09,
+              "movingCloser": 226
+            },
+            "upper": {
+              "median": 42.13,
+              "p90": 70.78,
+              "rmse": 48.94,
+              "movingCloser": 224
+            },
+            "fitted": {
+              "median": 27.21,
+              "p90": 67.89,
+              "rmse": 39.81,
+              "movingCloser": 230
+            },
+            "moving": {
+              "median": 3.58,
+              "p90": 12.88,
+              "rmse": 10.63,
+              "movingCloser": 0
+            }
+          }
+        },
+        "RBHD": {
+          "train": 250,
+          "complete": {
+            "n": 247,
+            "static": {
+              "median": 57.13,
+              "p90": 92.43,
+              "rmse": 62.15,
+              "movingCloser": 242
+            },
+            "base": {
+              "median": 34.58,
+              "p90": 66.88,
+              "rmse": 43.27,
+              "movingCloser": 243
+            },
+            "upper": {
+              "median": 42.72,
+              "p90": 69.12,
+              "rmse": 48.4,
+              "movingCloser": 244
+            },
+            "fitted": {
+              "median": 26.82,
+              "p90": 66.96,
+              "rmse": 38.65,
+              "movingCloser": 240
+            },
+            "moving": {
+              "median": 4.16,
+              "p90": 17.62,
+              "rmse": 9.46,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 240,
+            "static": {
+              "median": 57.17,
+              "p90": 92.86,
+              "rmse": 62.4,
+              "movingCloser": 237
+            },
+            "base": {
+              "median": 34.97,
+              "p90": 67.17,
+              "rmse": 43.61,
+              "movingCloser": 239
+            },
+            "upper": {
+              "median": 44.16,
+              "p90": 69.66,
+              "rmse": 48.73,
+              "movingCloser": 240
+            },
+            "fitted": {
+              "median": 26.88,
+              "p90": 66.99,
+              "rmse": 38.99,
+              "movingCloser": 237
+            },
+            "moving": {
+              "median": 4.03,
+              "p90": 17.46,
+              "rmse": 8.41,
+              "movingCloser": 0
+            }
+          }
+        }
+      },
+      "complete": {
+        "n": 988,
+        "static": {
+          "median": 59.67,
+          "p90": 105.17,
+          "rmse": 70.63,
+          "movingCloser": 975
+        },
+        "base": {
+          "median": 36.45,
+          "p90": 69.19,
+          "rmse": 44.74,
+          "movingCloser": 972
+        },
+        "upper": {
+          "median": 44.45,
+          "p90": 70.45,
+          "rmse": 49.68,
+          "movingCloser": 970
+        },
+        "fitted": {
+          "median": 28.16,
+          "p90": 67.74,
+          "rmse": 39.89,
+          "movingCloser": 972
+        },
+        "moving": {
+          "median": 4.56,
+          "p90": 14.12,
+          "rmse": 10.1,
+          "movingCloser": 0
+        }
+      },
+      "consistent": {
+        "n": 880,
+        "static": {
+          "median": 60.2,
+          "p90": 106.23,
+          "rmse": 71.09,
+          "movingCloser": 873
+        },
+        "base": {
+          "median": 35.22,
+          "p90": 67.68,
+          "rmse": 43.19,
+          "movingCloser": 871
+        },
+        "upper": {
+          "median": 43.13,
+          "p90": 69.08,
+          "rmse": 48.51,
+          "movingCloser": 871
+        },
+        "fitted": {
+          "median": 25.83,
+          "p90": 66.26,
+          "rmse": 37.3,
+          "movingCloser": 872
+        },
+        "moving": {
+          "median": 4.22,
+          "p90": 11.92,
+          "rmse": 8.23,
+          "movingCloser": 0
+        }
+      }
+    },
+    "01_04": {
+      "trainedOn": "01_02",
+      "markers": {
+        "LFHD": {
+          "train": 203,
+          "complete": {
+            "n": 261,
+            "static": {
+              "median": 68.95,
+              "p90": 136.6,
+              "rmse": 89.53,
+              "movingCloser": 261
+            },
+            "base": {
+              "median": 34.43,
+              "p90": 62.81,
+              "rmse": 41.83,
+              "movingCloser": 258
+            },
+            "upper": {
+              "median": 40.2,
+              "p90": 80.6,
+              "rmse": 49.22,
+              "movingCloser": 260
+            },
+            "fitted": {
+              "median": 25.62,
+              "p90": 47.74,
+              "rmse": 31.96,
+              "movingCloser": 255
+            },
+            "moving": {
+              "median": 3.55,
+              "p90": 8.53,
+              "rmse": 7.0,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 253,
+            "static": {
+              "median": 68.69,
+              "p90": 138.15,
+              "rmse": 90.1,
+              "movingCloser": 253
+            },
+            "base": {
+              "median": 33.99,
+              "p90": 62.03,
+              "rmse": 41.29,
+              "movingCloser": 250
+            },
+            "upper": {
+              "median": 39.4,
+              "p90": 80.53,
+              "rmse": 48.75,
+              "movingCloser": 252
+            },
+            "fitted": {
+              "median": 25.62,
+              "p90": 48.05,
+              "rmse": 32.08,
+              "movingCloser": 250
+            },
+            "moving": {
+              "median": 3.3,
+              "p90": 7.84,
+              "rmse": 5.42,
+              "movingCloser": 0
+            }
+          }
+        },
+        "RFHD": {
+          "train": 205,
+          "complete": {
+            "n": 261,
+            "static": {
+              "median": 71.32,
+              "p90": 120.37,
+              "rmse": 90.87,
+              "movingCloser": 261
+            },
+            "base": {
+              "median": 36.32,
+              "p90": 62.4,
+              "rmse": 42.65,
+              "movingCloser": 260
+            },
+            "upper": {
+              "median": 41.39,
+              "p90": 81.78,
+              "rmse": 49.73,
+              "movingCloser": 259
+            },
+            "fitted": {
+              "median": 27.42,
+              "p90": 50.08,
+              "rmse": 33.66,
+              "movingCloser": 260
+            },
+            "moving": {
+              "median": 3.84,
+              "p90": 9.74,
+              "rmse": 6.52,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 249,
+            "static": {
+              "median": 70.22,
+              "p90": 133.01,
+              "rmse": 90.69,
+              "movingCloser": 249
+            },
+            "base": {
+              "median": 35.31,
+              "p90": 62.41,
+              "rmse": 42.24,
+              "movingCloser": 249
+            },
+            "upper": {
+              "median": 40.34,
+              "p90": 81.88,
+              "rmse": 49.46,
+              "movingCloser": 248
+            },
+            "fitted": {
+              "median": 27.31,
+              "p90": 50.29,
+              "rmse": 33.6,
+              "movingCloser": 248
+            },
+            "moving": {
+              "median": 3.78,
+              "p90": 9.03,
+              "rmse": 5.5,
+              "movingCloser": 0
+            }
+          }
+        },
+        "LBHD": {
+          "train": 233,
+          "complete": {
+            "n": 261,
+            "static": {
+              "median": 51.33,
+              "p90": 103.92,
+              "rmse": 64.86,
+              "movingCloser": 260
+            },
+            "base": {
+              "median": 37.35,
+              "p90": 59.96,
+              "rmse": 41.54,
+              "movingCloser": 259
+            },
+            "upper": {
+              "median": 42.62,
+              "p90": 75.94,
+              "rmse": 48.21,
+              "movingCloser": 260
+            },
+            "fitted": {
+              "median": 29.13,
+              "p90": 48.84,
+              "rmse": 33.4,
+              "movingCloser": 258
+            },
+            "moving": {
+              "median": 2.54,
+              "p90": 6.78,
+              "rmse": 6.84,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 261,
+            "static": {
+              "median": 51.33,
+              "p90": 103.92,
+              "rmse": 64.86,
+              "movingCloser": 260
+            },
+            "base": {
+              "median": 37.35,
+              "p90": 59.96,
+              "rmse": 41.54,
+              "movingCloser": 259
+            },
+            "upper": {
+              "median": 42.62,
+              "p90": 75.94,
+              "rmse": 48.21,
+              "movingCloser": 260
+            },
+            "fitted": {
+              "median": 29.13,
+              "p90": 48.84,
+              "rmse": 33.4,
+              "movingCloser": 258
+            },
+            "moving": {
+              "median": 2.54,
+              "p90": 6.78,
+              "rmse": 6.84,
+              "movingCloser": 0
+            }
+          }
+        },
+        "RBHD": {
+          "train": 240,
+          "complete": {
+            "n": 261,
+            "static": {
+              "median": 62.07,
+              "p90": 103.0,
+              "rmse": 75.54,
+              "movingCloser": 261
+            },
+            "base": {
+              "median": 36.94,
+              "p90": 59.29,
+              "rmse": 41.33,
+              "movingCloser": 260
+            },
+            "upper": {
+              "median": 41.53,
+              "p90": 76.17,
+              "rmse": 48.11,
+              "movingCloser": 260
+            },
+            "fitted": {
+              "median": 27.91,
+              "p90": 48.99,
+              "rmse": 33.33,
+              "movingCloser": 261
+            },
+            "moving": {
+              "median": 3.57,
+              "p90": 7.85,
+              "rmse": 5.02,
+              "movingCloser": 0
+            }
+          },
+          "consistent": {
+            "n": 250,
+            "static": {
+              "median": 61.47,
+              "p90": 106.55,
+              "rmse": 75.17,
+              "movingCloser": 250
+            },
+            "base": {
+              "median": 36.62,
+              "p90": 59.3,
+              "rmse": 41.04,
+              "movingCloser": 249
+            },
+            "upper": {
+              "median": 41.0,
+              "p90": 76.17,
+              "rmse": 47.91,
+              "movingCloser": 249
+            },
+            "fitted": {
+              "median": 28.53,
+              "p90": 49.02,
+              "rmse": 33.49,
+              "movingCloser": 250
+            },
+            "moving": {
+              "median": 3.46,
+              "p90": 7.1,
+              "rmse": 4.65,
+              "movingCloser": 0
+            }
+          }
+        }
+      },
+      "complete": {
+        "n": 1044,
+        "static": {
+          "median": 61.78,
+          "p90": 117.52,
+          "rmse": 80.91,
+          "movingCloser": 1043
+        },
+        "base": {
+          "median": 36.39,
+          "p90": 61.42,
+          "rmse": 41.84,
+          "movingCloser": 1037
+        },
+        "upper": {
+          "median": 41.56,
+          "p90": 78.67,
+          "rmse": 48.82,
+          "movingCloser": 1039
+        },
+        "fitted": {
+          "median": 27.69,
+          "p90": 49.54,
+          "rmse": 33.09,
+          "movingCloser": 1034
+        },
+        "moving": {
+          "median": 3.27,
+          "p90": 8.53,
+          "rmse": 6.39,
+          "movingCloser": 0
+        }
+      },
+      "consistent": {
+        "n": 1013,
+        "static": {
+          "median": 61.08,
+          "p90": 119.15,
+          "rmse": 80.79,
+          "movingCloser": 1012
+        },
+        "base": {
+          "median": 36.15,
+          "p90": 61.34,
+          "rmse": 41.53,
+          "movingCloser": 1007
+        },
+        "upper": {
+          "median": 40.97,
+          "p90": 78.8,
+          "rmse": 48.58,
+          "movingCloser": 1009
+        },
+        "fitted": {
+          "median": 27.84,
+          "p90": 49.57,
+          "rmse": 33.15,
+          "movingCloser": 1006
+        },
+        "moving": {
+          "median": 3.22,
+          "p90": 7.85,
+          "rmse": 5.67,
+          "movingCloser": 0
+        }
+      }
+    }
+  },
+  "complete": {
+    "n": 2032,
+    "static": {
+      "median": 60.8,
+      "p90": 109.89,
+      "rmse": 76.09,
+      "movingCloser": 2018
+    },
+    "base": {
+      "median": 36.43,
+      "p90": 64.43,
+      "rmse": 43.28,
+      "movingCloser": 2009
+    },
+    "upper": {
+      "median": 42.94,
+      "p90": 76.16,
+      "rmse": 49.24,
+      "movingCloser": 2009
+    },
+    "fitted": {
+      "median": 27.82,
+      "p90": 59.52,
+      "rmse": 36.55,
+      "movingCloser": 2006
+    },
+    "moving": {
+      "median": 3.86,
+      "p90": 11.29,
+      "rmse": 8.4,
+      "movingCloser": 0
+    }
+  },
+  "consistent": {
+    "n": 1893,
+    "static": {
+      "median": 60.69,
+      "p90": 110.94,
+      "rmse": 76.44,
+      "movingCloser": 1885
+    },
+    "base": {
+      "median": 35.78,
+      "p90": 63.35,
+      "rmse": 42.31,
+      "movingCloser": 1878
+    },
+    "upper": {
+      "median": 41.66,
+      "p90": 75.94,
+      "rmse": 48.55,
+      "movingCloser": 1880
+    },
+    "fitted": {
+      "median": 26.9,
+      "p90": 57.34,
+      "rmse": 35.14,
+      "movingCloser": 1878
+    },
+    "moving": {
+      "median": 3.66,
+      "p90": 9.25,
+      "rmse": 6.98,
+      "movingCloser": 0
+    }
+  }
+}

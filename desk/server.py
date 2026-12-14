@@ -20,8 +20,8 @@ TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-mo
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
           'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands',
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion', 'fixed-motion', 'fixed-rise', 'fixed-joint',
-          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay', 'panel-spacing', 'torso-markers', 'torso-holdout', 'band-joins', 'waist-ring', 'waist-rims', 'rim-edges', 'waist-width', 'waist-anchor', 'width-check', 'anchor-fine', 'shoulder-shape', 'belt-curve', 'belt-joint', 'belt-between', 'current-survey', 'shoulder-front', 'front-survey', 'choice-motion', 'head-control')
-SOURCES = ['choice-motion.md', 'shoulder-front.md', 'panel-exception.md', 'current-survey.md', 'belt-curve.md', 'shoulder-map.md', 'waist-width.md', 'waist-rims.md', 'band-joins.md', 'torso-markers.md', 'panel-motion.md', 'band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
+          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay', 'panel-spacing', 'torso-markers', 'torso-holdout', 'band-joins', 'waist-ring', 'waist-rims', 'rim-edges', 'waist-width', 'waist-anchor', 'width-check', 'anchor-fine', 'shoulder-shape', 'belt-curve', 'belt-joint', 'belt-between', 'current-survey', 'shoulder-front', 'front-survey', 'choice-motion', 'head-control', 'head-holdout', 'head-zero')
+SOURCES = ['head-motion.md', 'choice-motion.md', 'shoulder-front.md', 'panel-exception.md', 'current-survey.md', 'belt-curve.md', 'shoulder-map.md', 'waist-width.md', 'waist-rims.md', 'band-joins.md', 'torso-markers.md', 'panel-motion.md', 'band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
            'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
            'thigh-shape.md', 'combined.md', 'chest-edges.md', 'arm-sections.md', 'leg-conflicts.md', 'leg-drop.md', 'leg-gap.md', 'hand-coverage.md', 'hand-replay.md', 'waist-axis.md', 'waist-tilt.md', 'waist-joint.md',
            'fixed-motion.md', 'fixed-between.md', 'fixed-survey.md', 'carried-middle.md', 'carried-reverse.md', 'carried-split.md', 'carried-peak.md', 'carried-space.md',
@@ -43,7 +43,7 @@ SOURCES = ['choice-motion.md', 'shoulder-front.md', 'panel-exception.md', 'curre
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
           '/belt-curve.js': 'belt-curve.js',
           '/shoulder-front.js': 'shoulder-front.js', '/shoulder-blend.js': 'shoulder-blend.js',
-          '/setting-view.js': 'setting-view.js',
+          '/setting-view.js': 'setting-view.js', '/head-view.js': 'head-view.js',
           '/shoulder-shape.js': 'shoulder-shape.js', '/shoulder-view.js': 'shoulder-view.js',
           '/waist-width.js': 'waist-width.js', '/waist-anchor.js': 'waist-anchor.js',
           '/waist-rims.js': 'waist-rims.js', '/rim-view.js': 'rim-view.js',
@@ -214,6 +214,11 @@ class Desk(BaseHTTPRequestHandler):
                 tables['front-survey'] = tables['front-survey']['28']['either']
                 tables['choice-motion'] = tables['choice-motion']['sampled']['28']
                 tables['head-control'] = tables['head-control']['switched']['28']
+                tracks = tables['head-holdout']
+                tables['head-holdout'] = {'all': tracks['complete'],
+                                          **{k: v['complete'] for k, v in tracks['clips'].items()}}
+                origins = tables['head-zero']['examples']['28']
+                tables['head-zero'] = {'all': origins['pooled'], **origins['byClip']}
                 tables['climbs'] = climb_comparison()
                 tables['waistShape'] = json.loads((ROOT / 'work/waist-shape-v1/summary.json').read_bytes())['minimax']
                 sweep = json.loads((ROOT / 'work/fit-sweep-v1/summary.json').read_bytes())
