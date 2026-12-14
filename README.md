@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The higher pull points cleared the arm check](docs/pull-locations.md)**. The [previous points](docs/pull-occupancy.md) sometimes lay inside an arm. The narrowest clear comparison was about 81 cm wide, with no arm or hand within 3 cm of the points in these drawings. Check the complete support and line paths before repeating startup.
+**[All twelve supports still crossed the arms](docs/high-paths.md)**. The [higher pull points](docs/pull-locations.md) cleared the arms and the best bend reduced crossings by about a third. One recording exposed conflicts near the waist and another near the pull point. Check for a clear route at both ends before repeating startup.
 
 ### Why this is the next decision
 

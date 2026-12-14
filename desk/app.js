@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check the supports and lines with the pull points higher up.</span></li>
+    <li class="now"><b>Working now</b><span>Find a route around the moving arms at both ends of the support.</span></li>
     <li><b>Next test</b><span>Repeat startup if the full path clears the moving body.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -231,14 +231,15 @@ function locationPanel(){
       </select></label>
     </div>
     <div id="point-result" aria-live="polite">${locationResult(300,'hits')}</div>
-    <p>Orange marks the earlier position. Try 45 cm to see the narrowest clear pair. Zero applies only to these arm drawings. The support, line and moving balance need separate checks.</p>
+    <p>Orange marks the earlier position. Try 45 cm to see the narrowest clear pair. This checks the points alone. Open the support comparison to see what crosses on the way there.</p>
     ${source('pull-locations.md','Compare positions')}
     ${source('pull-occupancy.md','How the points were checked')}
   </details>`;
 }
-function bendResult(i){
-  const cases=data['fixed-bends'], [[belt,bend],[,pull]]=data['bent-support'].preview[i];
-  const point=([x,y,z])=>[260+z+.30*x,378-y];
+function bendResult(i,height=450){
+  const cases=data['high-paths'][height], [[belt,bend]]=data['bent-support'].preview[i];
+  const pull=cases['120'].right;
+  const point=([x,y,z])=>[220+z*.77+.24*x,386-.69*y];
   const {back,up,out}=cases['120'].rows[i];
   const original=point([bend[0]-out,bend[1]-up,bend[2]+back]);
   const [a,b,c]=[belt,bend,pull].map(point);
@@ -247,30 +248,38 @@ function bendResult(i){
     const d=cases[kg],r=d.rows[i];
     return `<div class="waist-count"><span>${kg} kg start</span><b>${n(r.hits)} of ${n(d.scenes)}</b></div>`;
   });
+  const full=Object.entries(cases).map(([kg,d])=>
+    `<div class="waist-count"><span>${kg} kg start</span><b>${n(d.rows[i].complete)} of ${n(d.matched)}</b></div>`);
   const last=Object.values(cases).map(c=>c.rows[i].segments[2]);
   const mark=b.map((v,k)=>.25*v+.75*c[k]);
-  return `<svg role="img" aria-label="One side of the virtual support. The bend moves while the waist and pull point stay put." viewBox="0 0 490 457">
+  return `<svg role="img" aria-label="One side of the virtual support. The pull point is ${height/10} cm above waist level." viewBox="0 0 490 457">
     <path d="M${a} L${original} L${c}" fill="none" stroke="#9db1c2" stroke-width="5" stroke-dasharray="10 9"/>
     <path d="M${a} L${b}" fill="none" stroke="#006c74" stroke-width="10"/>
     <path d="M${b} L${c}" fill="none" stroke="#006c74" stroke-width="10"/>
     <path d="M${mark} L${c}" fill="none" stroke="#ae461f" stroke-width="13"/>
     ${[a,b,c].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="white" stroke="#16364b" stroke-width="5"/>`).join('')}
-    <text x="${a[0]}" y="443">Waist</text><text x="${c[0]}" y="44">Pull point</text>
-    <text x="${b[0]}" y="${b[1]-29}">Bend</text>
+    <text x="${a[0]}" y="443">Waist</text><text x="${c[0]}" y="${c[1]-28}">Pull point</text>
+    <text x="${b[0]-26}" y="${b[1]-29}">Bend</text>
   </svg>
   <p>Drawings where a support crossed an arm or hand</p>
   ${rows.join('')}
-  <p>The orange section was involved in ${n(last[0])} and ${n(last[1])} of those crossings, respectively.</p>`;
+  <p>The orange section was involved in ${n(last[0])} and ${n(last[1])} of those crossings, respectively.</p>
+  <p>Body crossings when we include the wall and free lines</p>
+  ${full.join('')}`;
 }
 function bendPanel(){
-  const {rows,best}=data['fixed-bends']['60'];
+  const {rows,best}=data['high-paths']['450']['60'];
   return `<details class="source-list bend-panel"><summary>Where do the arms cross the support?</summary>
-    <p>The dashed line shows the original support. Compare twelve bends with the pull point held in place. Orange marks the last quarter of the section leading to that point.</p>
+    <p>The dashed line shows the route through the original lower point. Orange marks the last quarter of the section leading to the pull point.</p>
+    <label>Pull point height<select id="bend-height">
+      <option value="450">45 cm above waist</option><option value="300">30 cm above waist</option>
+    </select></label>
     <label>Bend position<select id="bend-option">
       ${rows.map((r,i)=>`<option value="${i}"${i===best?' selected':''}>${r.back/10} back · ${r.up/10} up · ${r.out/10} out (cm)</option>`).join('')}
     </select></label>
     <div id="bend-result" aria-live="polite">${bendResult(best)}</div>
-    <p>We checked 13 body shapes across 7,768 frames from one climber. This comparison leaves out the wall, free lines and support thickness.</p>
+    <p>We checked 13 body shapes across 7,768 frames from one climber. Only a subset could be placed at the virtual wall. Both checks use lines with zero thickness.</p>
+    ${source('high-paths.md','See the complete path check')}
     ${source('fixed-bends.md','See the wider comparison')}
     ${source('arm-gaps.md','Why the counts changed')}
     ${source('endpoint-review.md','Check the corrected line ends')}
@@ -1320,7 +1329,9 @@ $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
   if(['point-height','point-probe'].includes(e.target.id))
     $('#point-result').innerHTML=locationResult(Number($('#point-height').value),$('#point-probe').value);
-  if(e.target.id==='bend-option')$('#bend-result').innerHTML=bendResult(Number(e.target.value));
+  if(['bend-height','bend-option'].includes(e.target.id)){
+    $('#bend-result').innerHTML=bendResult(Number($('#bend-option').value),Number($('#bend-height').value));
+  }
   if(e.target.id==='waist-option')$('#waist-result').innerHTML=waistDrawing(Number(e.target.value));
   if(e.target.id==='shoulder-start')$('#shoulder-result').innerHTML=shoulderResult(e.target.value);
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);

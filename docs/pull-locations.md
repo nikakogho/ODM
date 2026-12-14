@@ -1,6 +1,6 @@
 # One modest change in width cleared the point check
 
-**Test the 45 cm height in the full path replay.** This setting moved the two pull points 15 cm higher along the virtual lines. The span increased from about 78 to 81 cm. Neither point came within 3 cm of the drawn arms or hands in either replay. This was the narrowest of the tested positions with no point conflicts at both wearer endpoints.
+**[The full path replay](high-paths.md) found crossings even with clear endpoints.** This setting moved the two pull points 15 cm higher along the virtual lines. The span increased from about 78 to 81 cm. Neither point came within 3 cm of the drawn arms or hands in either replay. This was the narrowest of the tested positions with no point conflicts at both wearer endpoints.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [All thirty settings](../project/pull-locations.json) | [Why the points matter](pull-occupancy.md)
 
@@ -16,7 +16,7 @@ The response is not monotonic. At the 45 cm height, widening by another 10 cm on
 
 Eleven of the thirty settings had zero contacts at both starts, and six also had no recorded gap of 30 mm or less. Doubling the mesh resolution preserved both totals and the clear result at 45 cm. We chose the narrowest one to limit the space taken up by the rig. A narrower span does not guarantee a lower weight or cost.
 
-Before spending time on another moving climb, check whether a support can reach these points without intersecting the body. Then repeat startup with the new geometry if it survives the full path check. The large number of frames here comes from only two recordings of one person.
+All twelve supports still crossed the arms in the subsequent replay. Startup remains on hold. The large number of frames here comes from only two recordings of one person.
 
 ## Why these positions?
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The higher pull points cleared the arm check",
-  "brief": "The earlier pull points sometimes landed inside a drawn arm. Moving them 15 cm higher left more than 3 cm of space in the replay. We still need to check the supports and lines that connect to them.",
+  "focus": "The supports still cross the arms",
+  "brief": "Raising the pull points cut arm crossings by about a third in the best drawing. All twelve routes still failed. We need a clear path at both ends before another simulated climb.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 318,
+      "title": "Can a path leave both ends without crossing an arm?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Every existing first segment failed on some of the same waist poses. The second segments failed together on other poses.",
+      "next": "Check arm containment at both waist origins. If clear, screen directions from both ends on the conflicting poses first. Reject blocked directions early and test survivors across both clips before connecting them. Stop if the fixed origins are occupied or no direction survives the bounded screen.",
+      "source": "high-paths.md",
+      "ask": ""
+    },
+    {
       "id": 317,
       "title": "Can a complete path reach the higher points?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The 45 cm height cleared the endpoint check. A bend can still run through the body, and the line toward the wall has not been checked.",
-      "next": "Keep the same geometry throughout the replay. Compare the twelve bends at the new points on all recorded arms and against the full body, free lines and wall on matched scenes. Include the old height as a control. Isolate any remaining obstruction before another startup run.",
-      "source": "pull-locations.md",
+      "state": "Done",
+      "finding": "Higher pull points cut the best arm crossing count by a third. All twelve supports still crossed arms. One recording caught the waist end and another caught the upper end. No free line crossed the body in the matched wall subset at the higher points.",
+      "next": "Check both ends before searching for a connected route. Keep startup on hold.",
+      "source": "high-paths.md",
       "ask": ""
     },
     {
@@ -3194,6 +3204,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 317,
+      "text": "All twelve routes still crossed arms at the higher points. The complete path check exposed a different preferred bend when most of the motion was excluded by the wall."
+    },
     {
       "date": "2026-12-14",
       "id": 316,
