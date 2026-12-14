@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the new front layouts](http://127.0.0.1:8765/#carried).** Two arrangements cleared the recorded movement. The [four smaller boxes](docs/front-share.md) cannot recover the remaining balance gap alone with a shared layout. The seven rear positions are next.
+**[Compare the rear layouts](http://127.0.0.1:8765/#carried).** One of 12 cases balanced at rest on the short 60 kg model. The [rear study](docs/rear-study.md) found that even this result depends on unassigned weight extending beyond the existing front boxes. We have no complete layout or evidence of safe use.
+
+**[Compare the front layouts](docs/front-share.md).** Two arrangements cleared the recorded movement. The [four smaller boxes](docs/front-share.md) cannot recover the remaining balance gap alone with a shared layout.
 
 **[Earlier layout comparison](docs/cargo.md).** A layout that cleared the body in 23,730 drawings put the load too far behind the waist to balance. The [three-shape study](docs/cargo.md) explains why we tested splitting the equipment.
 

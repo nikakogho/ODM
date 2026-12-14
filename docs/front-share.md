@@ -48,7 +48,7 @@ The [joint comparison](../scripts/front_share.py) checks all eight subsets of th
 
 With the seven rear boxes fixed, even the optimistic gain of 18.8 kg mm moves the 24 kg centre by at most 0.7834 mm. That leaves more than 0.93 mm to recover on the short drawing at 60 kg. This excludes changing only the four boxes within this shared, mirrored search. Separate layouts for different wearers remain open.
 
-**Next decision.** Test how much further forward the seven rear boxes can move while retaining clearance. A change in the centre of the complete upper load requires a different shift of the boxes that actually move. Compare both mass endpoints before scheduling another simulated climb.
+The [rear study](rear-study.md) keeps the four front boxes fixed and checks how far the other seven can move at both mass endpoints.
 
 ## Reproduce
 

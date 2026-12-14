@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare the two front layouts ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See what changed behind the shoulders ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Can the hands move past the gear?</h2>${source('front-share.md','Study')}</div>
-    ${dividedView.cargo(data,true)}
+    <div class="line"><h2>Only one case balanced at rest</h2>${source('rear-study.md','Study')}</div>
+    ${dividedView.rear(data)}
+    <details id="prior-front"><summary>Can the hands move past the gear?</summary>
+      ${source('front-share.md','Earlier study')}${dividedView.cargo(data,true)}
+    </details>
     <details id="prior-cargo"><summary>Why moving everything behind the body failed</summary>
       ${source('cargo.md','Earlier study')}${dividedView.cargo(data)}
     </details>
@@ -798,6 +801,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#rear-check'),data,true,'rear-results');
     dividedView.mount($('#front-check'),data,true,'front-recheck');
     dividedView.mount($('#cargo-check'),data,true);
     dividedView.mount($('#divided-check'),data);

@@ -63,6 +63,27 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
+  function rear(data){
+    const v=data['rear-results'];
+    return `<div id="rear-check">
+      <div class="posture-grid"><div>
+        <div class="rim-pair">
+          ${['Previous','Rear boxes moved'].map(label=>`<div><b>${label}</b>
+            <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}
+        </div>
+        <div class="filters" role="group" aria-label="Rear layout view">
+          ${['Back','Side','Front'].map(view=>`<button data-divided="${view.toLowerCase()}">${view}</button>`).join('')}
+        </div>
+        <p class="fine" data-divided-note aria-live="polite"></p>
+      </div><div class="posture-notes">
+        <h3>What changed?</h3>
+        <p>The four front boxes stayed put. Repositioning the seven rear boxes gave <b>one balance solution in ${v.trials} trials</b> on the short 60 kg model. The revised layout cleared ${v.frames.toLocaleString('en-GB')} movement drawings.</p>
+        <h3>Why it still falls short</h3>
+        <p>The model allowed boxes to touch and put the last ${v.extra} kg as far forward and high as possible. The lighter contact carried ${(v.share*100).toFixed(2)}% of wall force, just above the 10% cutoff.</p>
+        <p class="fine">No layout in the search balanced when the missing weight stayed behind the front edge of the boxes. A full layout is still open.</p>
+      </div></div>
+    </div>`;
+  }
   function cargo(data,revised=false){
     const v=data[revised?'front-recheck':'cargo-results'],num=n=>n.toLocaleString('en-GB');
     return `<div id="${revised?'front':'cargo'}-check">
@@ -120,8 +141,8 @@ const dividedView=(()=>{
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    render(compare?'side':'front');
+    render(source==='rear-results'?'back':compare?'side':'front');
   }
-  return {cargo,panel,lateral,flank,pair,mount};
+  return {rear,cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

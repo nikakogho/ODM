@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Four boxes fit in front, but the load still sits too far back",
-  "brief": "Two layouts cleared the hands and body in all 23,730 drawings. The short model still missed the 60 kg balance check by at least 1.7 mm. We will test whether the rear boxes can sit closer.",
+  "focus": "One layout balanced only with an optimistic weight assumption",
+  "brief": "The short 60 kg model balanced at rest when we put the missing weight beyond the front boxes. Keeping it within their reach ruled out every layout in this search. We will check for unused space beside the body.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 277,
+      "title": "Can the boxes use gaps beside the torso?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The rear grid treats everything beyond the rearmost body surface as occupied. That can hide usable space beside a moving arm.",
+      "next": "Compare against the three-profile 1 mm occupancy masks. Allow gaps within the depth range. Keep the four front boxes fixed, constrain unassigned upper weight to the front edge, and verify candidates against triangles. Stop at a geometric exclusion or a new balance candidate.",
+      "source": "rear-study.md",
+      "ask": ""
+    },
+    {
+      "id": 276,
+      "title": "Can the weight stay behind the front edge?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Even with no added rear clearance, keeping the remaining mass within the current front edge misses the necessary balance condition by at least 1.47 mm in this grid.",
+      "next": "Test the extra space excluded by the rear surface approximation.",
+      "source": "rear-study.md",
+      "ask": ""
+    },
+    {
+      "id": 275,
+      "title": "Could another order of the rear boxes change the result?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Accounting for shared space ruled out all three heavier grids and the two lighter grids with extra clearance.",
+      "next": "Check whether the one remaining grid can keep all weight within the existing front edge.",
+      "source": "rear-study.md",
+      "ask": ""
+    },
+    {
+      "id": 274,
+      "title": "Can any of the new drawings balance at rest?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "One of 12 cases balanced at 60 kg. It assumed the lighter inventory, zero extra rear clearance and the last 0.74 kg at the top front corner.",
+      "next": "Keep the static result separate from the earlier climb.",
+      "source": "rear-study.md",
+      "ask": ""
+    },
+    {
       "id": 273,
       "title": "Can the seven rear boxes move closer to the body?",
       "owner": 1,
-      "state": "Next",
-      "finding": "A clear front arrangement is available. The rear layout came from a coarse grid that may leave unused space.",
-      "next": "Hold the four front boxes from revision 3 fixed. Check the best rear positions against moving triangles and each other. Compare both mass endpoints with the static limits before a fresh balance solve.",
-      "source": "front-share.md",
+      "state": "Done",
+      "finding": "All six revised layouts cleared 23,730 recorded movement drawings. Raising the rear load mattered as well as moving it forward.",
+      "next": "Check both mass estimates using the new centre heights.",
+      "source": "rear-study.md",
       "ask": ""
     },
     {
@@ -2754,6 +2794,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 277,
+      "text": "Prioritised the depth approximation before changing the inventory or the assumed lower centre."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 276,
+      "text": "Separated the optimistic static result from the depth required to account for the missing upper mass."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 275,
+      "text": "Verified upper bounds over the full grids using explicit penalties at shared points."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 274,
+      "text": "Checked the force and moment residuals independently. The lighter contact carried 10.41% of wall force."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 273,
+      "text": "Combined all three profiles on a 2 mm rear surface grid. Retained the four front boxes and replayed six rear arrangements."
+    },
     {
       "date": "2026-12-14",
       "id": 273,
