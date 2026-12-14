@@ -45,7 +45,7 @@ Even giving the cheapest [earlier basket](drive-prices.md) a full credit for one
 | Original basket | $1,995.02 | $2,411.31 |
 | Subtract one $239.99 listing | $1,755.03 | $2,171.32 |
 
-The second row is a hypothetical subtraction. No replacement cost has been estimated. The single harness size in this example missed 1,395 survey heights. The listed gearbox family spans 2.6 to 2.7 kg per unit, but a shared design could need different parts. Keep the actual budget unchanged. Next, compare combined drive demand against the existing single-motor model before deciding whether a cheaper layout warrants further simulation.
+The second row is a hypothetical subtraction. No replacement cost has been estimated. The single harness size in this example missed 1,395 survey heights. The listed gearbox family spans 2.6 to 2.7 kg per unit, but a shared design could need different parts. Keep the actual budget unchanged. The [single-motor comparison](single-motor.md) found higher battery draw and no confirmed saving.
 
 ## Reproduce
 

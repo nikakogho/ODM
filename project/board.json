@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Moving both sides together reduced tilt",
-  "brief": "Peak tilt fell about 90% in the sideways simulation. The lines carried less even loads. We still used two motors, and even subtracting one gearbox leaves the cheapest partial estimate at $2,171 including past spending.",
+  "focus": "Keep two motors in the simulation",
+  "brief": "One motor completed the same half-metre climb but used about 24% more battery energy at 60 kg and 44% more at 120 kg. Both motors are already paid for. Next we will check which parts could make the rig both lighter and cheaper.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 331,
+      "title": "What would a cheaper, lighter drive have to replace?",
+      "owner": 3,
+      "state": "Next",
+      "finding": "Leaving an already purchased motor unused saves no new cash. The cheapest harness example and the 30 kg study use different inventory assumptions.",
+      "next": "Reconcile the same harness, rope, support and drive items by cost and mass. Identify the smallest groups that would need to change to reach both comparisons, retain unpriced gaps and stop exploring substitutions that cannot bridge the difference.",
+      "source": "single-motor.md",
+      "ask": ""
+    },
+    {
       "id": 330,
       "title": "Could one modeled motor cover the combined demand?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Equal movement worked with two identical drives. Their combined load and losses still matter. The mass and price of any replacement are unknown.",
-      "next": "Use the new traces to quantify simultaneous demand at the shared speed, including changing direction, losses and the difference between transient and sustained demand. Compare against the existing model assumptions before deciding on a new simulation. Keep hardware and actual spending unchanged.",
-      "source": "equal-motion.md",
+      "state": "Done",
+      "finding": "One equivalent motor completed all 12 short virtual climbs. Winding heat nearly doubled. Battery use increased about 24% at 60 kg and 44% at 120 kg. The model still needs two mechanical paths and the same assumed 30 kg of gear.",
+      "next": "Keep two motors as the baseline. Reopen the single motor only if a specific alternative would materially improve weight or cost.",
+      "source": "single-motor.md",
       "ask": ""
     },
     {
@@ -3324,6 +3334,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 330,
+      "text": "Compared one electrical channel with two at equal travel. Checked the combined motor current, mechanical work, battery draw and heat over the same half metre. No savings booked."
+    },
     {
       "date": "2026-12-14",
       "id": 329,

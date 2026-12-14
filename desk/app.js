@@ -160,12 +160,21 @@ function equalPanel(){
     </div>
     <p>Both models use two drives and assume 30 kg of gear. One lets each side move separately. The other forces both sides to move the same distance.</p>
     ${source('equal-motion.md','See the comparison and cost limits')}
+    <div class="motor-study">
+      <strong>What if one motor did the work of two?</strong>
+      <p id="motor-note" aria-live="polite"></p>
+      <p>Both simulations here use equal travel and keep both mechanical paths. No weight or cost saving has been shown.</p>
+      ${source('single-motor.md','Check the energy comparison')}
+    </div>
   </details>`;
 }
 function mountEqual(){
   const kg=$('#equal-kg'),sign=$('#equal-sign'),svg=$('.equal-panel svg');
   function update(){
     const set=data['equal-motion'].cases[kg.value][sign.value];
+    const {before,after}=data['single-motor'][kg.value][sign.value];
+    const joules=v=>Math.round(v).toLocaleString('en-US')+' J';
+    $('#motor-note').textContent=`Battery use rose ${Math.round(100*(after.batteryJ/before.batteryJ-1))}% for the same half-metre climb, from ${joules(before.batteryJ)} to ${joules(after.batteryJ)}. Total winding heat rose from ${joules(before.copperJ)} to ${joules(after.copperJ)}.`;
     const x=t=>41+68*(t-1),y=v=>135-Math.abs(v)*1.22;
     const line=(rows,colour,dash)=>`<polyline fill="none" stroke="${colour}" stroke-width="2.6"
       stroke-dasharray="${dash}" stroke-linejoin="round"
