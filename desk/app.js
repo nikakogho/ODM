@@ -153,8 +153,11 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
-function landingRows(kg){
-  return data['landing-check'][kg].trace;
+function landingRun(key){
+  return String(key).startsWith('base-')?data['landing-check'][key.slice(5)]:data['stance-return'][key];
+}
+function landingRows(key){
+  return landingRun(key).trace;
 }
 function climbReading(kg,i){
   const rows=landingRows(kg),r=rows[i],x=100*r.s/24;
@@ -182,21 +185,30 @@ function climbReading(kg,i){
     <div class="timed-row"><span>0 s</span><span>12 s</span><span>24 s</span></div>`;
 }
 function landingNote(kg){
-  const run=data['landing-check'][kg],first=run.trace[0],end=run.trace.at(-1);
+  const run=landingRun(kg),first=run.trace[0],end=run.trace.at(-1);
+  if(!run.stop && run.end===24 && run.pause?.count===4001){
+    const p=run.pause,base=data['landing-check'][kg==='hindsight'?90:kg];
+    return `<strong>Finished 24 s.</strong> The original stopped at ${base.end.toFixed(2)} s. During the last second each line carried ${p.minPullN.toFixed(1)}–${p.maxPullN.toFixed(1)} N (start 40 N). Floor force differed from the start by up to ${p.maxLoadErrorN.toFixed(1)} N.${String(kg)==='120'?' The feet briefly lost contact earlier. The lines still carry nearly four times their starting load.':''}`;
+  }
   return `The floor carried <strong>${first.loadN.toFixed(0)} N</strong> at the start and <strong>${end.loadN.toFixed(0)} N</strong> at the last sample. ${run.stop?'The run stopped at '+run.end.toFixed(2)+' s when line tension fell below the model minimum. The last pause was never reached.':'The motors stayed active throughout.'}`;
 }
 function climbSequence(){
   const end=landingRows(90).length-1;
   return `<section id="sequence-study">
-    <h3>Where the return stopped</h3>
+    <h3>Can the model settle back on the floor?</h3>
     <p>Both lines start taut. Shading marks lift-off and the return to the floor. The motors stay active. Each run adds 30 kg of assumed gear.</p>
-    <label>Wearer mass<select id="sequence-mass">${[60,90,120].map(v=>`<option value="${v}" ${v===90?'selected':''}>${v} kg</option>`).join('')}</select></label>
+    <label>Return method and wearer<select id="sequence-mass">
+      <optgroup label="Use line length and tension at 22 s">${[60,90,120].map(v=>`<option value="${v}" ${v===90?'selected':''}>Adjusted · ${v} kg</option>`).join('')}</optgroup>
+      <optgroup label="Use the earlier landing position"><option value="hindsight">Hindsight · 90 kg</option></optgroup>
+      <optgroup label="Reverse the climb">${[60,90,120].map(v=>`<option value="base-${v}">Original · ${v} kg</option>`).join('')}</optgroup>
+    </select></label>
     <p id="landing-note">${landingNote(90)}</p>
     <div id="sequence-result">${climbReading(90,120)}</div>
     <label for="sequence-index">Elapsed time <output id="sequence-time">12.0 s</output></label>
     <input id="sequence-index" type="range" min="0" max="${end}" value="120" aria-valuetext="12.0 seconds">
     <div class="sequence-jumps">${[[0,'Start'],[30,'Feet clear'],[120,'Top'],[-1,'Last sample']].map(([i,n])=>`<button data-moment="${i}" aria-pressed="${i===120}">${n}</button>`).join('')}</div>
-    ${source('floor-return.md','What happened at the floor')}
+    ${source('stance-return.md','Return results and drive costs')}
+    ${source('floor-return.md','Why the original stopped')}
     ${source('continuous-climb.md','Check the ascent')}
   </section>`;
 }
@@ -723,11 +735,11 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
-    <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li><b>Weight check</b><span>25 and 30 kg are assumptions. Two partial estimates already exceed 25 kg with 50 m of line.</span></li>
-    <li class="now"><b>Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
-    <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
+    <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
+    <li><b>2 · Climb</b><span>Half a metre at 60, 90 and 120 kg with one body shape and 30 kg of assumed gear.</span></li>
+    <li><b>3 · Return</b><span>All three finished. At 120 kg the lines still carried nearly four times their starting load.</span></li>
+    <li class="now"><b>4 · Reality check</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
+    <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;
 }
 function turnChart(key){

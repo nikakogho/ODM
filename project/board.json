@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The feet took the weight back, but the return stopped early",
-  "brief": "In all six simulations the feet landed about 1 cm closer to the wall. Reversing the line motion left too little tension for the drive model. We need a different way to finish the return.",
+  "focus": "Back on the floor, but the lines still carry too much at 120 kg",
+  "brief": "All three virtual climbers made the half-metre round trip. At 120 kg each line still carried 159 N instead of 40 N. We are checking drive performance, weight and cost before refining the landing.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 377,
+      "title": "Can a priced wearable drive and power supply cover the climb?",
+      "owner": 3,
+      "state": "Next",
+      "source": "stance-return.md",
+      "ask": "",
+      "finding": "No complete match yet. The compact examples have about 4.5 kg and $450 left for gaps against the assumed mass and historical budget.",
+      "next": "Compare documented output, duration, carried mass and complete costs on one consistent scope. Check existing options first. Stop at a supported candidate or the specific constraint requiring a redesign. Keep unpriced items open. Then revisit body differences, landing, startup and recovery."
+    },
+    {
+      "id": 376,
+      "title": "Do the budget examples cover the current ascent?",
+      "owner": 2,
+      "state": "Done",
+      "source": "stance-return.md",
+      "ask": "",
+      "finding": "At 120 kg all 303 moving samples on each grid during the main ascent exceeded both stated torque ratings. The third listing lacks a clear category. No low-speed curve or matched power source was verified.",
+      "next": "Check credible alternatives before further idealised landing work."
+    },
+    {
       "id": 375,
       "title": "Can the model restore starting support and keep both lines taut?",
       "owner": 2,
-      "state": "Next",
-      "source": "floor-return.md",
+      "state": "Done",
+      "source": "stance-return.md",
       "ask": "",
-      "finding": "The original support is possible in a static calculation at the shifted foot location. The moving simulation has yet to hold that state.",
-      "next": "Test a return that accounts for the changed stance at 90 kg, preserving the recorded ascent and both time steps. Compare with the failed reverse request. Check the full final pause, tension, contact interruptions and energy. Keep an idealised comparison separate from a controller with limited observations."
+      "finding": "One simulated reading kept tension through the final pause in six runs. Floor force stayed within 5.4 N of the start at 60 and 90 kg. At 120 kg it was about 235 N short. All cases still pressed against the wall.",
+      "next": "Keep the 120 kg mismatch and the brief interruption at touchdown as failure cases. Revisit after checking the drive assumptions."
     },
     {
       "id": 374,
@@ -3774,6 +3794,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 376,
+      "text": "Moved cost and carry weight ahead of further landing work. Neither rated budget example establishes the simulated 120 kg climb."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 375,
+      "text": "Compared all six interrupted returns with one reading after touchdown. All reached 24 seconds, but the 120 kg case left about 235 N less on the floor than at the start."
+    },
     {
       "date": "2026-12-14",
       "id": 374,

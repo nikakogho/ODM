@@ -12,14 +12,14 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The feet took the weight back, but all six simulations stopped early](docs/floor-return.md).** After a half-metre climb and descent, the feet were about 1 cm closer to the wall. Reversing the line motion left too little tension for the drive model. Next we will check whether it can restore the original support without losing tension.
+**[All three wearer masses came back down, but the 120 kg case still relied heavily on the lines](docs/stance-return.md).** The six adjusted runs finished. At 120 kg the feet recovered only 83% of their original support. We are checking drive performance, weight and cost before refining the landing.
 
 | Major step | Where it stands |
 | --- | --- |
 | Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
 | Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
 | Simulate supported travel | [Three straight climbs](docs/lower-ascent.md) reached half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. |
-| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The model returns to the floor but stops before the final pause. Starting from slack and recovery remain open. |
+| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The [adjusted return](docs/stance-return.md) reaches the final pause. Returning to the original stance, starting from slack and recovery remain open. |
 | Select hardware | Open. [Partial estimates](docs/line-inventory.md) reach 24.7–25.5 kg. The complete weight and cost are unknown. No human use has been approved. |
 
 <details>

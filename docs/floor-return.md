@@ -20,7 +20,7 @@ The feet were initially sharing the weight with two taut lines. At the stop the 
 
 We separately calculated static balance at the initial and returned foot locations, keeping the same friction assumption. Restoring the initial line tension at the returned location required 0.91 to 1.11 mm less line in this model. Even at zero tension, the distance between the attachment points was 0.82 to 1.02 mm shorter than the original paid length. The simulated drive still had about that much travel left when it stopped.
 
-This explains why returning to the starting height was insufficient. It does not show that the moving system can settle into the new balance. The next comparison will test that question and keep the failed runs as controls.
+This explains why returning to the starting height was insufficient. It does not show that the moving system can settle into the new balance. The [adjusted return](stance-return.md) tests that question and keeps these failed runs as controls.
 
 ## Checks and limitations
 
