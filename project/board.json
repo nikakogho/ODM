@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Where do the shoulder strips cross the body?",
-  "brief": "We are keeping the full-width belt for comparison. Every narrower option introduced a new crossing in at least one test. The next check will show which parts of the shoulder strips need to move.",
+  "focus": "Can the belt clear a raised thigh?",
+  "brief": "Moving the shoulder strips inward cut the number of flagged drawings from 588 to 223. We will keep that curve in the simulation and check where the belt meets the thigh.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 144,
+      "title": "Can the belt clear a raised thigh without moving the hip panels?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The waist still crosses the body in 105 drawings. Narrowing the whole belt moved the hip panels and introduced new crossings.",
+      "next": "On the full-width rim with the middle shoulder shift, locate the waist faces that cross the thigh at two resolutions. Compare a local lower-edge curve outside the hip panel arcs with the unchanged belt. Preserve panel endpoints and check for added body, panel and equipment crossings before retaining a change.",
+      "source": "shoulder-map.md",
+      "ask": ""
+    },
+    {
+      "id": 143,
+      "title": "Does the shoulder change improve the whole drawing?",
+      "owner": 0,
+      "state": "Done",
+      "finding": "Flagged drawings fell from 588 to 223 and from 596 to 224 on the finer model. Neither comparison added a new harness issue or equipment overlap.",
+      "next": "Keep the middle shift as the virtual reference. Investigate the remaining waist conflicts.",
+      "source": "shoulder-map.md",
+      "ask": ""
+    },
+    {
+      "id": 142,
+      "title": "What happens near the neck and adjacent panels?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The smallest neck gap at the finer resolution dropped from 4.41 to 4.15 drawing units with the middle shift and to 3.78 with the largest. No strip cut through a connecting panel.",
+      "next": "Use the middle shift for the full-body check. Head movement relative to the torso is still missing.",
+      "source": "shoulder-map.md",
+      "ask": ""
+    },
+    {
+      "id": 141,
+      "title": "Does the result hold on a finer body?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The finer model reduced 450 shoulder crossings to 78 with the middle shift. With wider arms, the largest shift left 81 and the middle shift left 94.",
+      "next": "Check the cost in room around the neck and the other surfaces.",
+      "source": "shoulder-map.md",
+      "ask": ""
+    },
+    {
+      "id": 140,
+      "title": "Does reshaping the front curve clear crossings?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The middle and large shifts both reduced 443 shoulder crossings to 78. The small shift left 96. No change added a strip-to-body pair in any of the six comparisons.",
+      "next": "Check a finer body and the gap beside the neck before choosing a curve.",
+      "source": "shoulder-map.md",
+      "ask": ""
+    },
+    {
       "id": 139,
       "title": "Where do the shoulder strips cross the body?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The full-width rim comparison flags the left shoulder strip in 319 drawings and the right in 124. These counts can overlap and arm shape matters.",
-      "next": "On the full-width direct rim, locate crossing triangles and the body surfaces involved. Check both shoulders across 13 builds and 16 grouped poses before the recordings. Compare the prior arm-width assumptions at the same poses and preserve the endpoints. Identify which part of the strip could change without creating neck, head or equipment overlaps.",
-      "source": "waist-width.md",
+      "state": "Done",
+      "finding": "Every detected shoulder crossing was on the front half of a strip. At original arm width, 443 drawings had crossings with the original wrist estimate and 352 with the midpoint.",
+      "next": "Compare three inward shifts while preserving both ends, each row width and the rear arc.",
+      "source": "shoulder-map.md",
       "ask": ""
     },
     {
@@ -1414,6 +1464,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 144,
+      "text": "Next isolate waist crossings around the thigh without raising the hip panels."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 143,
+      "text": "Adopted the middle shift for the next virtual comparisons. The original remains in the overview viewer."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 142,
+      "text": "Checked strip intersections with all six panels and measured the neck and head gaps."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 141,
+      "text": "Repeated the wrist and arm comparisons with twice the body ring resolution."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 140,
+      "text": "Tested three front curves on the original sample clock."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 139,
+      "text": "Mapped the front half of each strip across three arm widths and two wrist estimates."
+    },
     {
       "date": "2026-12-14",
       "id": 139,

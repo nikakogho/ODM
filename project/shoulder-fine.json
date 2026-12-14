@@ -1,0 +1,5688 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/shoulder_fine.js": "e20d94480b010d66bc95ed25bab1b18d944cac1078009fcb8eb28d46abf35879",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/shoulder_map.py": "ec728e6416d199265fff56ed2e19804a06482d6e9c94e029030d721c8bdcf32b",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "scripts/rig_arms.js": "815a58441796df2dd82fb195d9a44865ca46ddf8574955b67552f1bb52d356de",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "project/rig-bands.json": "15ddc08aee7d9c1f0820d7dd3d3e9ae214a892a99c32e05f9b665a6dbbf65186",
+    "project/waist-width.json": "a522c56729c9b69b94e9aa1989c2db9c7912c6856e7ba7b5c90138e26b9832c5",
+    "project/wrist-replay.json": "ca2974dda06237c6c9fd547c0e0f2d710556c4823d9c83a55bfd04bcb4bb1420",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "project/shoulder-map.json": "7e18c105bf74783d69a7edb222606452d89f68d1e9829ae8434b9f1856bf278d",
+    "scripts/shoulder_shape.py": "701d2e57297429cf357e8184a8036006e1fc76670e409ad62bb94c4777001dc0",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "scripts/shoulder_fine.py": "e78999f331100ca0fb0050bb9872bc7a5a3cf02069faf7b2853256b46528e02d",
+    "project/width-check.json": "1e3ef89006f44cca71709c3ec359b5dcb75ba87a6bd1b318968cbdd7a334d644"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "viewer": {
+    "standing": {
+      "n": 13,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        }
+      }
+    },
+    "moving": {
+      "n": 208,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 39,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13,
+            "L yoke / L arm": 26,
+            "R yoke / R arm": 14
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 26,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 26,
+            "R yoke / R arm": 14
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 12
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 12
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 16,
+          "added": 0,
+          "cleared": 23,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 12,
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 23,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 13,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 13,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {
+            "L yoke / L hand": 13,
+            "L yoke / L thumb": 13
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {},
+          "addedNames": {}
+        }
+      }
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "base": {
+      "fixed": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "original-narrow": {
+        "total": 115,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "L yoke / L hand": 84,
+          "L yoke / L thumb": 81,
+          "R yoke / R arm": 20,
+          "L yoke / L arm": 4
+        },
+        "addedNames": {}
+      },
+      "original-original": {
+        "total": 450,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "R yoke / R arm": 128,
+          "L yoke / L hand": 84,
+          "L yoke / L thumb": 81,
+          "L yoke / L arm": 231,
+          "L yoke / L forearm": 1
+        },
+        "addedNames": {}
+      },
+      "original-wide": {
+        "total": 1435,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "L yoke / L arm": 919,
+          "R yoke / R arm": 780,
+          "L yoke / L hand": 84,
+          "L yoke / L thumb": 81,
+          "L yoke / L forearm": 9
+        },
+        "addedNames": {}
+      },
+      "midpoint-narrow": {
+        "total": 24,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "R yoke / R arm": 20,
+          "L yoke / L arm": 4
+        },
+        "addedNames": {}
+      },
+      "midpoint-original": {
+        "total": 359,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "R yoke / R arm": 128,
+          "L yoke / L arm": 231
+        },
+        "addedNames": {}
+      },
+      "midpoint-wide": {
+        "total": 1344,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {
+          "L yoke / L arm": 919,
+          "R yoke / R arm": 780
+        },
+        "addedNames": {}
+      }
+    },
+    "small": {
+      "fixed": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "original-narrow": {
+        "total": 91,
+        "added": 0,
+        "cleared": 24,
+        "addedPair": 0,
+        "clearedPair": 51,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 60
+        },
+        "addedNames": {}
+      },
+      "original-original": {
+        "total": 97,
+        "added": 0,
+        "cleared": 353,
+        "addedPair": 0,
+        "clearedPair": 381,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 60,
+          "R yoke / R arm": 6
+        },
+        "addedNames": {}
+      },
+      "original-wide": {
+        "total": 272,
+        "added": 0,
+        "cleared": 1163,
+        "addedPair": 0,
+        "clearedPair": 1281,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 60,
+          "L yoke / L arm": 138,
+          "R yoke / R arm": 64
+        },
+        "addedNames": {}
+      },
+      "midpoint-narrow": {
+        "total": 0,
+        "added": 0,
+        "cleared": 24,
+        "addedPair": 0,
+        "clearedPair": 24,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "midpoint-original": {
+        "total": 6,
+        "added": 0,
+        "cleared": 353,
+        "addedPair": 0,
+        "clearedPair": 353,
+        "pairs": {
+          "R yoke / R arm": 6
+        },
+        "addedNames": {}
+      },
+      "midpoint-wide": {
+        "total": 181,
+        "added": 0,
+        "cleared": 1163,
+        "addedPair": 0,
+        "clearedPair": 1245,
+        "pairs": {
+          "L yoke / L arm": 138,
+          "R yoke / R arm": 64
+        },
+        "addedNames": {}
+      }
+    },
+    "medium": {
+      "fixed": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "original-narrow": {
+        "total": 78,
+        "added": 0,
+        "cleared": 37,
+        "addedPair": 0,
+        "clearedPair": 74,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 31
+        },
+        "addedNames": {}
+      },
+      "original-original": {
+        "total": 78,
+        "added": 0,
+        "cleared": 372,
+        "addedPair": 0,
+        "clearedPair": 410,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 31
+        },
+        "addedNames": {}
+      },
+      "original-wide": {
+        "total": 94,
+        "added": 0,
+        "cleared": 1341,
+        "addedPair": 0,
+        "clearedPair": 1398,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 31,
+          "L yoke / L arm": 16,
+          "R yoke / R arm": 3
+        },
+        "addedNames": {}
+      },
+      "midpoint-narrow": {
+        "total": 0,
+        "added": 0,
+        "cleared": 24,
+        "addedPair": 0,
+        "clearedPair": 24,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "midpoint-original": {
+        "total": 0,
+        "added": 0,
+        "cleared": 359,
+        "addedPair": 0,
+        "clearedPair": 359,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "midpoint-wide": {
+        "total": 16,
+        "added": 0,
+        "cleared": 1328,
+        "addedPair": 0,
+        "clearedPair": 1341,
+        "pairs": {
+          "L yoke / L arm": 16,
+          "R yoke / R arm": 3
+        },
+        "addedNames": {}
+      }
+    },
+    "large": {
+      "fixed": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "clearedPair": 0,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "original-narrow": {
+        "total": 78,
+        "added": 0,
+        "cleared": 37,
+        "addedPair": 0,
+        "clearedPair": 75,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 30
+        },
+        "addedNames": {}
+      },
+      "original-original": {
+        "total": 78,
+        "added": 0,
+        "cleared": 372,
+        "addedPair": 0,
+        "clearedPair": 411,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 30
+        },
+        "addedNames": {}
+      },
+      "original-wide": {
+        "total": 81,
+        "added": 0,
+        "cleared": 1354,
+        "addedPair": 0,
+        "clearedPair": 1402,
+        "pairs": {
+          "L yoke / L hand": 78,
+          "L yoke / L thumb": 30,
+          "L yoke / L arm": 3
+        },
+        "addedNames": {}
+      },
+      "midpoint-narrow": {
+        "total": 0,
+        "added": 0,
+        "cleared": 24,
+        "addedPair": 0,
+        "clearedPair": 24,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "midpoint-original": {
+        "total": 0,
+        "added": 0,
+        "cleared": 359,
+        "addedPair": 0,
+        "clearedPair": 359,
+        "pairs": {},
+        "addedNames": {}
+      },
+      "midpoint-wide": {
+        "total": 3,
+        "added": 0,
+        "cleared": 1341,
+        "addedPair": 0,
+        "clearedPair": 1344,
+        "pairs": {
+          "L yoke / L arm": 3
+        },
+        "addedNames": {}
+      }
+    },
+    "sides": {
+      "L": 322,
+      "R": 128
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 76,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 70,
+            "L yoke / L arm": 6
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 411,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 157,
+            "R yoke / R arm": 289
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 76,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 70,
+            "L yoke / L arm": 6
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 411,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 157,
+            "R yoke / R arm": 289
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 5,
+          "added": 0,
+          "cleared": 406,
+          "addedPair": 0,
+          "clearedPair": 406,
+          "pairs": {
+            "R yoke / R arm": 5
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 5,
+          "added": 0,
+          "cleared": 406,
+          "addedPair": 0,
+          "clearedPair": 406,
+          "pairs": {
+            "R yoke / R arm": 5
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 411,
+          "addedPair": 0,
+          "clearedPair": 411,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 411,
+          "addedPair": 0,
+          "clearedPair": 411,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 411,
+          "addedPair": 0,
+          "clearedPair": 411,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 76,
+          "addedPair": 0,
+          "clearedPair": 76,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 411,
+          "addedPair": 0,
+          "clearedPair": 411,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 6,
+        "R": 70
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 115,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "R yoke / R arm": 20,
+            "L yoke / L arm": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 374,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 225,
+            "R yoke / R arm": 58,
+            "L yoke / L forearm": 1
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 1024,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 762,
+            "R yoke / R arm": 491,
+            "L yoke / L forearm": 9
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 20,
+            "L yoke / L arm": 4
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 283,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 225,
+            "R yoke / R arm": 58
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 933,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 762,
+            "R yoke / R arm": 491
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 91,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 51,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 60
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 97,
+          "added": 0,
+          "cleared": 277,
+          "addedPair": 0,
+          "clearedPair": 305,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 60,
+            "R yoke / R arm": 6
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 267,
+          "added": 0,
+          "cleared": 757,
+          "addedPair": 0,
+          "clearedPair": 875,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 60,
+            "L yoke / L arm": 138,
+            "R yoke / R arm": 59
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 277,
+          "addedPair": 0,
+          "clearedPair": 277,
+          "pairs": {
+            "R yoke / R arm": 6
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 176,
+          "added": 0,
+          "cleared": 757,
+          "addedPair": 0,
+          "clearedPair": 839,
+          "pairs": {
+            "L yoke / L arm": 138,
+            "R yoke / R arm": 59
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 78,
+          "added": 0,
+          "cleared": 37,
+          "addedPair": 0,
+          "clearedPair": 74,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 31
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 78,
+          "added": 0,
+          "cleared": 296,
+          "addedPair": 0,
+          "clearedPair": 334,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 31
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 94,
+          "added": 0,
+          "cleared": 930,
+          "addedPair": 0,
+          "clearedPair": 987,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 31,
+            "L yoke / L arm": 16,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 283,
+          "addedPair": 0,
+          "clearedPair": 283,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 16,
+          "added": 0,
+          "cleared": 917,
+          "addedPair": 0,
+          "clearedPair": 930,
+          "pairs": {
+            "L yoke / L arm": 16,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 78,
+          "added": 0,
+          "cleared": 37,
+          "addedPair": 0,
+          "clearedPair": 75,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 30
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 78,
+          "added": 0,
+          "cleared": 296,
+          "addedPair": 0,
+          "clearedPair": 335,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 30
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 81,
+          "added": 0,
+          "cleared": 943,
+          "addedPair": 0,
+          "clearedPair": 991,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 30,
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 283,
+          "addedPair": 0,
+          "clearedPair": 283,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 930,
+          "addedPair": 0,
+          "clearedPair": 933,
+          "pairs": {
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 316,
+        "R": 58
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 31,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 15
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 102,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 63,
+            "R yoke / R arm": 49,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L arm": 15
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 95,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 63,
+            "R yoke / R arm": 49
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 4,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 12,
+          "added": 0,
+          "cleared": 90,
+          "addedPair": 0,
+          "clearedPair": 94,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 3,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 5,
+          "added": 0,
+          "cleared": 90,
+          "addedPair": 0,
+          "clearedPair": 91,
+          "pairs": {
+            "L yoke / L arm": 3,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 25,
+          "addedPair": 0,
+          "clearedPair": 29,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 96,
+          "addedPair": 0,
+          "clearedPair": 100,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 95,
+          "addedPair": 0,
+          "clearedPair": 95,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 25,
+          "addedPair": 0,
+          "clearedPair": 29,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 96,
+          "addedPair": 0,
+          "clearedPair": 100,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 95,
+          "addedPair": 0,
+          "clearedPair": 95,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 22,
+        "R": 9
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 10,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 1,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 55,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 31,
+            "R yoke / R arm": 17,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 142,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 96,
+            "R yoke / R arm": 93,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 3,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 1,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 48,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 31,
+            "R yoke / R arm": 17
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 135,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 96,
+            "R yoke / R arm": 93
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 8,
+          "added": 0,
+          "cleared": 47,
+          "addedPair": 0,
+          "clearedPair": 47,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 38,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 119,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 26
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 1,
+          "added": 0,
+          "cleared": 47,
+          "addedPair": 0,
+          "clearedPair": 47,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 31,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 119,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L arm": 26
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 4,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 49,
+          "addedPair": 0,
+          "clearedPair": 52,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 7,
+          "added": 0,
+          "cleared": 135,
+          "addedPair": 0,
+          "clearedPair": 139,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 48,
+          "addedPair": 0,
+          "clearedPair": 48,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 1,
+          "added": 0,
+          "cleared": 134,
+          "addedPair": 0,
+          "clearedPair": 135,
+          "pairs": {
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 4,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 49,
+          "addedPair": 0,
+          "clearedPair": 52,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 136,
+          "addedPair": 0,
+          "clearedPair": 139,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 48,
+          "addedPair": 0,
+          "clearedPair": 48,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 135,
+          "addedPair": 0,
+          "clearedPair": 135,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 38,
+        "R": 17
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 13,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 21
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 132,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 86,
+            "R yoke / R arm": 85,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 13,
+            "L yoke / L arm": 21
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 125,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 86,
+            "R yoke / R arm": 85
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 34,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 21,
+          "added": 0,
+          "cleared": 111,
+          "addedPair": 0,
+          "clearedPair": 119,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 10,
+            "R yoke / R arm": 4
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 34,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 14,
+          "added": 0,
+          "cleared": 111,
+          "addedPair": 0,
+          "clearedPair": 119,
+          "pairs": {
+            "L yoke / L arm": 10,
+            "R yoke / R arm": 4
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 35,
+          "addedPair": 0,
+          "clearedPair": 38,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 126,
+          "addedPair": 0,
+          "clearedPair": 129,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 34,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 125,
+          "addedPair": 0,
+          "clearedPair": 125,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 35,
+          "addedPair": 0,
+          "clearedPair": 38,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 126,
+          "addedPair": 0,
+          "clearedPair": 129,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 34,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 125,
+          "addedPair": 0,
+          "clearedPair": 125,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 28,
+        "R": 13
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 10,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 17
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 111,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 69,
+            "R yoke / R arm": 63,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 27,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 10,
+            "L yoke / L arm": 17
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 104,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 69,
+            "R yoke / R arm": 63
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 30,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 19,
+          "added": 0,
+          "cleared": 92,
+          "addedPair": 0,
+          "clearedPair": 100,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 8,
+            "R yoke / R arm": 4
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 12,
+          "added": 0,
+          "cleared": 92,
+          "addedPair": 0,
+          "clearedPair": 97,
+          "pairs": {
+            "L yoke / L arm": 8,
+            "R yoke / R arm": 4
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 28,
+          "addedPair": 0,
+          "clearedPair": 32,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 105,
+          "addedPair": 0,
+          "clearedPair": 109,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 104,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 28,
+          "addedPair": 0,
+          "clearedPair": 32,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 105,
+          "addedPair": 0,
+          "clearedPair": 109,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 104,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 24,
+        "R": 10
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 21,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5,
+            "L yoke / L arm": 11,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 90,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 54,
+            "R yoke / R arm": 37,
+            "L yoke / L forearm": 1,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 14,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 11,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 83,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 54,
+            "R yoke / R arm": 37
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 14,
+          "addedPair": 0,
+          "clearedPair": 16,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 10,
+          "added": 0,
+          "cleared": 80,
+          "addedPair": 0,
+          "clearedPair": 84,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 14,
+          "addedPair": 0,
+          "clearedPair": 14,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 80,
+          "addedPair": 0,
+          "clearedPair": 81,
+          "pairs": {
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 4,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 15,
+          "addedPair": 0,
+          "clearedPair": 17,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 84,
+          "addedPair": 0,
+          "clearedPair": 87,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 14,
+          "addedPair": 0,
+          "clearedPair": 14,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 83,
+          "addedPair": 0,
+          "clearedPair": 83,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 4,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 15,
+          "addedPair": 0,
+          "clearedPair": 17,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 84,
+          "addedPair": 0,
+          "clearedPair": 87,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 14,
+          "addedPair": 0,
+          "clearedPair": 14,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 83,
+          "addedPair": 0,
+          "clearedPair": 83,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 18,
+        "R": 3
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 16,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 6,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 78,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 48,
+            "R yoke / R arm": 30,
+            "L yoke / L forearm": 1,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 6,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 71,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 48,
+            "R yoke / R arm": 30
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 10,
+          "added": 0,
+          "cleared": 68,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3,
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 68,
+          "addedPair": 0,
+          "clearedPair": 68,
+          "pairs": {
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 10,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 72,
+          "addedPair": 0,
+          "clearedPair": 74,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 71,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 10,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 72,
+          "addedPair": 0,
+          "clearedPair": 74,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 71,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 13,
+        "R": 3
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 26,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 6,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 13
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 96,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 60,
+            "R yoke / R arm": 41,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 19,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 6,
+            "L yoke / L arm": 13
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 89,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 60,
+            "R yoke / R arm": 41
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 19,
+          "addedPair": 0,
+          "clearedPair": 23,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 10,
+          "added": 0,
+          "cleared": 86,
+          "addedPair": 0,
+          "clearedPair": 91,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 19,
+          "addedPair": 0,
+          "clearedPair": 19,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 86,
+          "addedPair": 0,
+          "clearedPair": 87,
+          "pairs": {
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 20,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 90,
+          "addedPair": 0,
+          "clearedPair": 94,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 19,
+          "addedPair": 0,
+          "clearedPair": 19,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 89,
+          "addedPair": 0,
+          "clearedPair": 89,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 20,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 90,
+          "addedPair": 0,
+          "clearedPair": 94,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 19,
+          "addedPair": 0,
+          "clearedPair": 19,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 89,
+          "addedPair": 0,
+          "clearedPair": 89,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 20,
+        "R": 6
+      }
+    },
+    "short": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L forearm": 1,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5,
+            "L yoke / L arm": 18
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 104,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 66,
+            "R yoke / R arm": 52,
+            "L yoke / L forearm": 3,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 5
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 27,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L arm": 18
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 97,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 66,
+            "R yoke / R arm": 52
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 4,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 8,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 29,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 27,
+          "added": 0,
+          "cleared": 77,
+          "addedPair": 0,
+          "clearedPair": 89,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 17,
+            "R yoke / R arm": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 1,
+          "added": 0,
+          "cleared": 26,
+          "addedPair": 0,
+          "clearedPair": 26,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 20,
+          "added": 0,
+          "cleared": 77,
+          "addedPair": 0,
+          "clearedPair": 84,
+          "pairs": {
+            "L yoke / L arm": 17,
+            "R yoke / R arm": 7
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 28,
+          "addedPair": 0,
+          "clearedPair": 31,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 7,
+          "added": 0,
+          "cleared": 97,
+          "addedPair": 0,
+          "clearedPair": 102,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 1,
+          "added": 0,
+          "cleared": 96,
+          "addedPair": 0,
+          "clearedPair": 97,
+          "pairs": {
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 28,
+          "addedPair": 0,
+          "clearedPair": 31,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 98,
+          "addedPair": 0,
+          "clearedPair": 102,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 27,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 97,
+          "addedPair": 0,
+          "clearedPair": 97,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 25,
+        "R": 9
+      }
+    },
+    "tall": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 46,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 15,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 24
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 133,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 87,
+            "R yoke / R arm": 85,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 39,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 15,
+            "L yoke / L arm": 24
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 126,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 87,
+            "R yoke / R arm": 85
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 8,
+          "added": 0,
+          "cleared": 38,
+          "addedPair": 0,
+          "clearedPair": 39,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 29,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 118,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6,
+            "L yoke / L arm": 17,
+            "R yoke / R arm": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 1,
+          "added": 0,
+          "cleared": 38,
+          "addedPair": 0,
+          "clearedPair": 38,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 22,
+          "added": 0,
+          "cleared": 104,
+          "addedPair": 0,
+          "clearedPair": 117,
+          "pairs": {
+            "L yoke / L arm": 17,
+            "R yoke / R arm": 7
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 40,
+          "addedPair": 0,
+          "clearedPair": 43,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 127,
+          "addedPair": 0,
+          "clearedPair": 130,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 39,
+          "addedPair": 0,
+          "clearedPair": 39,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 126,
+          "addedPair": 0,
+          "clearedPair": 126,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 40,
+          "addedPair": 0,
+          "clearedPair": 43,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 127,
+          "addedPair": 0,
+          "clearedPair": 130,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 39,
+          "addedPair": 0,
+          "clearedPair": 39,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 126,
+          "addedPair": 0,
+          "clearedPair": 126,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 31,
+        "R": 15
+      }
+    },
+    "light": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 12,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 3,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 59,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 32,
+            "R yoke / R arm": 20,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 147,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 101,
+            "R yoke / R arm": 93,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 5,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 3,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 52,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 32,
+            "R yoke / R arm": 20
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 140,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 101,
+            "R yoke / R arm": 93
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 5,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 9,
+          "added": 0,
+          "cleared": 50,
+          "addedPair": 0,
+          "clearedPair": 51,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 45,
+          "added": 0,
+          "cleared": 102,
+          "addedPair": 0,
+          "clearedPair": 121,
+          "pairs": {
+            "R yoke / R arm": 13,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 6,
+            "L yoke / L arm": 31
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 5,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 2,
+          "added": 0,
+          "cleared": 50,
+          "addedPair": 0,
+          "clearedPair": 50,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 38,
+          "added": 0,
+          "cleared": 102,
+          "addedPair": 0,
+          "clearedPair": 120,
+          "pairs": {
+            "R yoke / R arm": 13,
+            "L yoke / L arm": 31
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 6,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 53,
+          "addedPair": 0,
+          "clearedPair": 56,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 15,
+          "added": 0,
+          "cleared": 132,
+          "addedPair": 0,
+          "clearedPair": 141,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3,
+            "L yoke / L arm": 9,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 5,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 52,
+          "addedPair": 0,
+          "clearedPair": 52,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 9,
+          "added": 0,
+          "cleared": 131,
+          "addedPair": 0,
+          "clearedPair": 137,
+          "pairs": {
+            "L yoke / L arm": 9,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 6,
+          "addedPair": 0,
+          "clearedPair": 10,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 53,
+          "addedPair": 0,
+          "clearedPair": 57,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 9,
+          "added": 0,
+          "cleared": 138,
+          "addedPair": 0,
+          "clearedPair": 145,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2,
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 5,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 52,
+          "addedPair": 0,
+          "clearedPair": 52,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 137,
+          "addedPair": 0,
+          "clearedPair": 140,
+          "pairs": {
+            "L yoke / L arm": 3
+          },
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 39,
+        "R": 20
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 16,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 6,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 78,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 48,
+            "R yoke / R arm": 29,
+            "L yoke / L forearm": 1,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 6,
+            "R yoke / R arm": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 71,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 48,
+            "R yoke / R arm": 29
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 10,
+          "added": 0,
+          "cleared": 68,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3,
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 68,
+          "addedPair": 0,
+          "clearedPair": 68,
+          "pairs": {
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 10,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 72,
+          "addedPair": 0,
+          "clearedPair": 74,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 71,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 3,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 10,
+          "addedPair": 0,
+          "clearedPair": 11,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 72,
+          "addedPair": 0,
+          "clearedPair": 74,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 9,
+          "addedPair": 0,
+          "clearedPair": 9,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 71,
+          "addedPair": 0,
+          "clearedPair": 71,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 13,
+        "R": 3
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 9,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 40,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 11,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 22
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 117,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 75,
+            "R yoke / R arm": 73,
+            "L yoke / L forearm": 3,
+            "L yoke / L hand": 7,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 11,
+            "L yoke / L arm": 22
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 110,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 75,
+            "R yoke / R arm": 73
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 6,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 8,
+          "added": 0,
+          "cleared": 32,
+          "addedPair": 0,
+          "clearedPair": 36,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 31,
+          "added": 0,
+          "cleared": 86,
+          "addedPair": 0,
+          "clearedPair": 105,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "L yoke / L arm": 21,
+            "R yoke / R arm": 8
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 1,
+          "added": 0,
+          "cleared": 32,
+          "addedPair": 0,
+          "clearedPair": 32,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 24,
+          "added": 0,
+          "cleared": 86,
+          "addedPair": 0,
+          "clearedPair": 98,
+          "pairs": {
+            "L yoke / L arm": 21,
+            "R yoke / R arm": 8
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 38,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 11,
+          "added": 0,
+          "cleared": 106,
+          "addedPair": 0,
+          "clearedPair": 117,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2,
+            "L yoke / L arm": 5
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 33,
+          "addedPair": 0,
+          "clearedPair": 33,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 5,
+          "added": 0,
+          "cleared": 105,
+          "addedPair": 0,
+          "clearedPair": 110,
+          "pairs": {
+            "L yoke / L arm": 5
+          },
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 3,
+          "addedPair": 0,
+          "clearedPair": 7,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 34,
+          "addedPair": 0,
+          "clearedPair": 38,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 111,
+          "addedPair": 0,
+          "clearedPair": 117,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 2
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 2,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 33,
+          "addedPair": 0,
+          "clearedPair": 33,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 110,
+          "addedPair": 0,
+          "clearedPair": 110,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 29,
+        "R": 11
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "base": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 8,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 31,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7,
+            "L yoke / L arm": 15
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 105,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 66,
+            "R yoke / R arm": 50,
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 7
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 1,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "R yoke / R arm": 9,
+            "L yoke / L arm": 15
+          },
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 98,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {
+            "L yoke / L arm": 66,
+            "R yoke / R arm": 50
+          },
+          "addedNames": {}
+        }
+      },
+      "small": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 7,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 4,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 7,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 27,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 10,
+          "added": 0,
+          "cleared": 95,
+          "addedPair": 0,
+          "clearedPair": 99,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 4,
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 3,
+          "added": 0,
+          "cleared": 95,
+          "addedPair": 0,
+          "clearedPair": 96,
+          "pairs": {
+            "R yoke / R arm": 2,
+            "L yoke / L arm": 1
+          },
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 25,
+          "addedPair": 0,
+          "clearedPair": 28,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 99,
+          "addedPair": 0,
+          "clearedPair": 102,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 98,
+          "addedPair": 0,
+          "clearedPair": 98,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "large": {
+        "fixed": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0,
+          "addedPair": 0,
+          "clearedPair": 0,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "original-narrow": {
+          "total": 6,
+          "added": 0,
+          "cleared": 2,
+          "addedPair": 0,
+          "clearedPair": 5,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-original": {
+          "total": 6,
+          "added": 0,
+          "cleared": 25,
+          "addedPair": 0,
+          "clearedPair": 28,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "original-wide": {
+          "total": 6,
+          "added": 0,
+          "cleared": 99,
+          "addedPair": 0,
+          "clearedPair": 102,
+          "pairs": {
+            "L yoke / L hand": 6,
+            "L yoke / L thumb": 3
+          },
+          "addedNames": {}
+        },
+        "midpoint-narrow": {
+          "total": 0,
+          "added": 0,
+          "cleared": 1,
+          "addedPair": 0,
+          "clearedPair": 1,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-original": {
+          "total": 0,
+          "added": 0,
+          "cleared": 24,
+          "addedPair": 0,
+          "clearedPair": 24,
+          "pairs": {},
+          "addedNames": {}
+        },
+        "midpoint-wide": {
+          "total": 0,
+          "added": 0,
+          "cleared": 98,
+          "addedPair": 0,
+          "clearedPair": 98,
+          "pairs": {},
+          "addedNames": {}
+        }
+      },
+      "sides": {
+        "L": 22,
+        "R": 9
+      }
+    }
+  }
+}

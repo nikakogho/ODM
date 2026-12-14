@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare belt widths](http://127.0.0.1:8765/#width).** Keep the full-width rim as a reference. Lowering the top edge by a quarter of the belt width cleared 12 flagged drawings. A finer model exposed three new back crossings. [See both resolutions](docs/waist-width.md). The shoulder strips are the next priority.
+**[Compare the shoulder curves](http://127.0.0.1:8765/#shoulders).** Moving the front of each strip inward reduced flagged full-body drawings from 588 to 223 across 8,606 virtual comparisons. A finer replay left 224. Keep the [middle shift](docs/shoulder-map.md) as a simulation reference. The model leaves less room beside the neck and cannot establish physical fit.
+
+**[Compare belt widths](http://127.0.0.1:8765/#width).** Keep the full-width rim as a reference. Lowering the top edge by a quarter of the belt width cleared 12 flagged drawings. A finer model exposed three new back crossings. [See both resolutions](docs/waist-width.md).
 
 **[Compare the two belts](http://127.0.0.1:8765/#rims).** Ending the panels at the belt edges cleared panel-to-belt crossings in all 8,606 recorded-pose drawings. The largest percentage change in a panel edge rose, and 588 drawings still failed another harness check. Keep the [new geometry](docs/waist-rims.md) as a comparison. The [earlier close-up](http://127.0.0.1:8765/#joins) shows how the original belt drifted away from the panel ends.
 
