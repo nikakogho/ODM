@@ -6,6 +6,8 @@ const packView=(()=>{
     return `<section class="card inset wide" id="packsize">
       <div class="line"><h2>How much space does the gear take?</h2>${source('block-volume.md','Study')}</div>
       <p>The two blue boxes in the original viewer hold <b>${v.pairLitres.toFixed(1)} litres</b> together. The old drive and power estimates occupy about <b>${v.unionLitres.toFixed(1)} litres</b> before allowing for gaps.</p>
+      <div class="pack-comparison">
+      <div class="pack-preview">
       <div class="filters" role="group" aria-label="Larger boxes">
         ${Object.entries(choices).map(([key,label])=>`<button data-pack-size="${key}" aria-pressed="${key==='turned'}">${label}</button>`).join('')}
       </div>
@@ -17,19 +19,27 @@ const packView=(()=>{
         <button data-pack-pose="bend" aria-pressed="false">Bent elbow</button>
         <button data-pack-pose="side" aria-pressed="false">Side view</button>
       </div>
+      </div>
+      <div class="pack-options">
       <label class="pack-adjust"><input type="checkbox" checked> Raise the boxes to line up the bottom edges</label>
       <div class="pack-slide">
         <label for="rear-shift">Move the deep boxes back <output for="rear-shift"></output></label>
-        <input type="range" min="0" max="${data['pack-rear'].firstMm}" step="1" value="0" id="rear-shift">
+        <input type="range" min="0" max="${data['pack-rear'].firstMm}" step="1" value="${data['pack-rear'].firstMm}" id="rear-shift">
+        <div class="filters pack-motion" role="group" aria-label="Extra movement at 11 mm">
+          ${Object.entries({steady:'Fixed',half:'Tilt 0.5°',two:'Tilt 2°',small:'Shift 1 mm',large:'Shift 5 mm'}).map(([key,label])=>`<button data-wobble="${key}" aria-pressed="${key==='steady'}">${label}</button>`).join('')}
+        </div>
+        <p class="pack-note"></p>
         <p class="fine">Survey models with an overlap, out of 5,428</p>
-        ${['Original hip estimate','Extra hip marker'].map(label=>`<div class="pack-series"><span>${label}</span><strong></strong><div><i></i></div></div>`).join('')}
+        ${['Original hip estimate','Extra hip marker'].map(label=>`<div class="pack-series" aria-live="polite"><span>${label}</span><strong></strong><div><i></i></div></div>`).join('')}
       </div>
       <div class="pack-results" aria-live="polite"></div>
+      </div>
+      </div>
       <div class="pack-mass">
         <label>Wearer <select aria-label="Wearer mass">${Object.keys(data['pack-offset']).map(k=>`<option value="${k}">${k} kg</option>`).join('')}</select></label>
         <span aria-live="polite"></span>
       </div>
-      <div class="motion-links">${source('pack-rise.md','Position study')}${source('pack-frames.md','All frames')}${source('pack-offset.md','Mass assumptions')}</div>
+      <div class="motion-links">${source('pack-tilt.md','Movement study')}${source('pack-rise.md','Position study')}${source('pack-frames.md','All frames')}${source('pack-offset.md','Mass assumptions')}</div>
       <p class="fine">The larger boxes can hold the estimated pieces as loose rectangular shapes. Working connections, support and real equipment sizes remain unknown. The red highlight marks a crossing in this drawing.</p>
       <a class="link" href="#carried">Compare equipment mass</a>
     </section>`;
@@ -49,7 +59,15 @@ const packView=(()=>{
     const align=root.querySelector('.pack-adjust input');
     const mass=root.querySelector('.pack-mass'),wearer=mass.querySelector('select');
     const slide=root.querySelector('.pack-slide'),shift=slide.querySelector('input'),study=data['pack-rear'];
-    shift.oninput=wearer.onchange=align.onchange=render;
+    let movement='steady';
+    const effects=data['pack-tilt'],buttons=slide.querySelectorAll('[data-wobble]');
+    for(const button of buttons)button.onclick=()=>{
+      movement=button.dataset.wobble;
+      if(movement!=='steady')shift.value=study.firstMm;
+      render();
+    };
+    shift.oninput=()=>{movement='steady';render()};
+    wearer.onchange=align.onchange=render;
     function render(){
       const q=pose==='stand'?standing:data['rig-poses'].poses.find(q=>q.id==='left-bent');
       const scene=q===standing?stand:build(q);
@@ -57,12 +75,19 @@ const packView=(()=>{
       const hits={},extra=[];
       const adjustable=choice==='turned'&&align.checked;
       const mm=adjustable?Number(shift.value):0;
+      const fixed=movement==='steady',turn=movement==='half'||movement==='two';
       slide.hidden=!adjustable;
+      for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.wobble===movement);
+      slide.querySelector('.pack-note').textContent=fixed
+        ? (mm===study.firstMm?'Try a small tilt or shift. The fixed position alone misses overlaps.':'Choosing a movement returns the boxes to 11 mm.')
+        : turn?'The counts include separate tilts both ways around each of three axes. The preview shows the starting position.'
+              :'The counts include any shift within the selected distance along each axis. The preview shows the starting position.';
       slide.querySelector('output').textContent=mm+' mm';
       shift.setAttribute('aria-valuetext',mm+' millimetres');
       for(const [i,key] of ['original','alternative'].entries()){
-        const row=slide.querySelectorAll('.pack-series')[i],value=study[key][mm];
+        const row=slide.querySelectorAll('.pack-series')[i],value=fixed?study[key][mm]:effects[key][movement];
         row.querySelector('strong').textContent=value.toLocaleString('en-GB');
+        row.querySelector('i').classList.toggle('has-count',value>0);
         row.querySelector('i').style.width=(value/5428*100)+'%';
       }
       for(const [key,v] of Object.entries(options)){
@@ -94,9 +119,9 @@ const packView=(()=>{
       const count=k=>(k==='viewer'?counts[k].any:data['pack-height'].recorded[k][offset]).toLocaleString('en-GB');
       const bend=data['pack-height']['left-bent'][choice][offset].toLocaleString('en-GB');
       const deep=choice==='turned',all=data['pack-frames'];
-      const full=(adjustable?study.replay[mm]:all.pivot[offset].any).toLocaleString('en-GB');
+      const full=(adjustable?(fixed?study.replay[mm]:effects.replay[movement]):all.pivot[offset].any).toLocaleString('en-GB');
       const result=adjustable
-        ? `<p class="fine">We checked eight poses with two ways of tracking the hips. The second uses an extra marker in three poses. Each count includes both box motions. ${mm===study.firstMm?'Both counts reach zero here. Real clearances are unknown.':'Slide right to see how much the position matters.'}</p>
+        ? `<p class="fine">We checked eight poses with two ways of tracking the hips. The second uses an extra marker in three poses. Each count includes both box motions. These are simulated overlaps.</p>
            <p>In the full replay on 13 builds, the boxes overlapped in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings with panel rotation.</p>`
         : deep
         ? `<p>The deep boxes overlapped the body or harness in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings. Most involved the left thigh. Try raising the boxes with the checkbox above.</p>`

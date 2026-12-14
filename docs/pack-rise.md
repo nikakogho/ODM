@@ -1,6 +1,6 @@
 # Can we resolve the overlaps by adjusting height?
 
-**Height alone leaves crossings, even if each virtual wearer gets an individual setting.** Moving the raised boxes slightly farther behind the body removed the remaining overlaps in these drawings. Keep that version as a comparison for the next simulation. [Move the boxes in the dashboard](http://127.0.0.1:8765/#packsize).
+**Height alone leaves crossings, even if each virtual wearer gets an individual setting.** Moving the raised boxes slightly farther behind the body removed the remaining overlaps in these drawings. Keep that version as a comparison for the next simulation. The [movement study](pack-tilt.md) found that even a small tilt can bring overlaps back. [Move the boxes in the dashboard](http://127.0.0.1:8765/#packsize).
 
 These numerical boundaries describe a simplified model with sharp faces and zero thickness on the harness surfaces. They say nothing about the space needed for a real connection, flex, padding, balance or loads. A change smaller than the uncertainty in the model can change a count. Treat these as sensitivity results only.
 

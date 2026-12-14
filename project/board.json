@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check what happens when the boxes shift or tilt",
-  "brief": "Adjusting height alone left overlaps. Moving the raised boxes slightly farther back cleared the tested drawings. We still need to model what holds them there and how much they move.",
+  "focus": "Check where the equipment mass moves",
+  "brief": "Small tilts brought back shoulder and waist overlaps. If the rear boxes move entirely with the upper body, the only 120 kg case that passed the forward disturbance check assumes too much equipment on the lower body.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,73 @@
   ],
   "tasks": [
     {
+      "id": 217,
+      "title": "Which equipment moves with each body segment?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "Of the three equipment splits tested at 120 kg under a forward disturbance, only one met the contact criterion. It cannot represent the full rear group moving with the upper segment.",
+      "next": "Audit the 103 retained entries and their evidence. Separate known assignments, shared items and unknowns. Bound the possible splits before choosing any further unoccupied simulations.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
+      "id": 216,
+      "title": "Can the drawn equipment match the simulated mass split?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "If the whole rear group moves with the upper segment, only 43.14% of estimated gear mass remains for the lower segment. This rules out the 45% and 50% accounting choices under that assumption.",
+      "next": "Identify what the existing mass ledger actually assigns to each moving segment. Keep unresolved entries explicit.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
+      "id": 215,
+      "title": "Does fitted translation help between sampled frames?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Following the full panel translation reduced relative movement in every replay drawing. The 95th percentile fell from 41.6 to 21.3 mm. The connection remains unmodelled.",
+      "next": "Check the equipment mass assumptions before interpreting this motion in the climb simulation.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
+      "id": 214,
+      "title": "Does following the panels keep the larger pair clear?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "At the earlier position, one survey model showed a left shoulder crossing with partial and full translation. The alternative hip estimate showed none.",
+      "next": "Keep the rotation control and verify the full time series.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
+      "id": 213,
+      "title": "How much translation does the back panel fit imply?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "In the sampled climbs the fitted translation exceeded 5 mm along at least one axis in 7,846 of 8,606 drawings. Its median magnitude was 16 mm.",
+      "next": "Compare full and partial translation under the same shoulder and waist challenges.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
+      "id": 212,
+      "title": "Do the 13 examples capture the sensitivity to movement?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Neither the tested tilts nor shifts flagged the 13 examples at any complete recorded time. A conservative envelope covering both needed 28 mm in the combined comparison. This moves the estimated standing centre 5.4 to 8.1 mm back.",
+      "next": "Retain the survey challenges. Check whether those small shifts resemble the motion of the panels.",
+      "source": "pack-tilt.md",
+      "ask": ""
+    },
+    {
       "id": 211,
       "title": "What happens if the boxes shift or tilt?",
       "owner": 1,
-      "state": "Next",
-      "finding": "A small change in position made thousands of overlaps disappear. The model assumes perfect alignment and leaves the space between the boxes and harness empty.",
-      "next": "Vary translation and rotation relative to the panels on the challenging poses. Identify the first regions to overlap and compare extra space with the shift in centre of mass. Keep the two hip estimates separate.",
-      "source": "pack-rise.md",
+      "state": "Done",
+      "finding": "At the earlier fixed position, separate two-degree tilts brought overlaps back on 438 of 5,428 survey models. With the extra waist marker that fell to zero. A one millimetre shift could already affect two models.",
+      "next": "Keep the two estimates separate and check the recordings and the motion implied by the back panels.",
+      "source": "pack-tilt.md",
       "ask": ""
     },
     {
@@ -2134,6 +2194,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 216,
+      "text": "Linked the rear equipment estimate to the mass assumptions behind the 120 kg contact result."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 215,
+      "text": "Verified the panel comparison on both complete clips and reproduced the earlier sample."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 214,
+      "text": "Compared panel movement on eight poses with the same equipment and two hip estimates."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 213,
+      "text": "Compared the fitted panel translation to the illustrative movement ranges."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 212,
+      "text": "Compared the survey with 102,830 replay drawings per motion and grid. Recorded the separate conservative envelope."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 211,
+      "text": "Added tilt and shift comparisons to the equipment view. Waist and shoulder crossings returned on the broader survey."
+    },
     {
       "date": "2026-12-14",
       "id": 210,
