@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation stops when the feet take weight",
-  "brief": "All eight standing returns with a virtual floor stopped because the controller expects the feet to stay unloaded. Landing remains open. We will keep the supported climb for comparing cheaper drives.",
+  "focus": "The cheaper drives have a weight problem",
+  "brief": "The two rated examples could trade spare speed for torque on paper. At 25 kg there is only 291 to 371 g left for the extra gearing and every missing part. Both lines also let out under load. We will check where that energy goes.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 337,
+      "title": "Where does reverse power go on the return trip?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Even the ascent includes reverse line work. Catalogue torque and speed do not tell us what happens during descent or an interruption.",
+      "next": "Use the matched 30 kg trips to compare both sides over ascent, return and final hold. Check signed work against the existing energy accounting and identify which terms cannot be attributed. Keep any interrupted cases separate and preserve their failures. Stop when the accounting closes or a missing term is isolated.",
+      "source": "drive-window.md",
+      "ask": ""
+    },
+    {
       "id": 336,
       "title": "Can the cheaper drive match torque and speed together?",
       "owner": 3,
-      "state": "Next",
-      "finding": "With 25 kg of gear the 120 kg simulation exceeded 20 Nm through most line travel. Whether the cheaper drive could trade unused speed for torque is unresolved.",
-      "next": "Use the recorded 25 and 30 kg ascent histories. Compare simultaneous torque, speed and mechanical power on each side with the separate catalogue rows. Test whether any single ideal speed ratio survives both wearer masses, then bound the effect of losses. Stop at a contradiction or an explicit range with unknowns. Do not infer availability, braking or hardware suitability.",
-      "source": "light-gear.md",
+      "state": "Done",
+      "finding": "Both rated examples have spare speed on paper. Allowing only 75% of speed and torque at 85% transmission efficiency leaves overlap only for the approximate 20 Nm example. It has 291 g left at 25 kg before missing parts. The third example has no clear rating.",
+      "next": "Keep the compact drive as a conditional comparison. Measure reverse work across the full trip before assuming the same item can handle it.",
+      "source": "drive-window.md",
       "ask": ""
     },
     {
@@ -3384,6 +3394,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 336,
+      "text": "Checked 72 side histories across 36 climbs. Peak take-up power was 101.7 W per side. Every side also paid out under load, with up to 30.5 W flowing back during ascent."
+    },
     {
       "date": "2026-12-14",
       "id": 335,

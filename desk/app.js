@@ -1404,6 +1404,31 @@ function gearLoads(person){
     `With 6.19 kg on the lower body, the share of line travel above that mark was ${share} across sides and runs.`:
     'The second weight split needs further review.'} This compares simulated loads only.</p>`;
 }
+function driveWindow(index,fraction){
+  const stats=data['drive-window'],unit=data['geared-screen'].integrated[index];
+  const row=stats.options.find(r=>r.seller===unit.seller&&r.fraction===Number(fraction));
+  const w=row.window;
+  const verdict=!w?'Rated torque unknown':w.overlap?'Possible on paper':'No overlap';
+  const detail=!w?'The 30 Nm figure has no confirmed rating, so we cannot compare it.':
+    w.overlap?'The speed and torque limits allow a common ratio in this model.':
+    'The ratio needed for torque would require more speed than we assumed available.';
+  return `<div class="geared-stats">
+    <div><span>${esc(row.seller)} comparison</span><strong>${verdict}</strong></div>
+    <div><span>Room left at 25 kg</span><strong>${Math.round(row.remainingAt25Kg*1000)} g</strong></div></div>
+    <p>${detail} The weight left must cover both sides and every missing part.</p>`;
+}
+function drivePanel(){
+  const stats=data['drive-window'];
+  if(!stats)return '';
+  return `<div class="load-study" id="drive-window">
+    <div class="line"><h3>Could spare speed make up for lower torque?</h3>${source('drive-window.md','Calculation')}</div>
+    <p>Across both wearer weights and all three gear loads, one side needed up to ${stats.peakW.toFixed(1)} W to pull in line. During payout, up to ${stats.reverseW.toFixed(1)} W flowed back. Braking remains unverified.</p>
+    <label for="window-share">Assumed share of listed speed and torque</label>
+    <select id="window-share"><option value="0.75">75% of each</option><option value="1">100% of each</option></select>
+    <div id="window-result" aria-live="polite">${driveWindow(1,.75)}</div>
+    <p class="fine">We assumed a 15% loss in the extra transmission. This checks take-up only. The listings give no verified operating curve for this comparison.</p>
+  </div>`;
+}
 function gearedPanel(){
   const d=data['geared-screen'];
   return `<section class="card inset wide" id="geared-study">
@@ -1419,6 +1444,7 @@ function gearedPanel(){
       <select id="load-person"><option value="120">120 kg</option><option value="60">60 kg</option></select>
       <div id="load-result" aria-live="polite">${gearLoads('120')}</div>
     </div>
+    ${drivePanel()}
   </section>`;
 }
 function pairLimits(index,which){
@@ -1589,7 +1615,14 @@ function render(){
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
     $('#load-person').onchange=e=>$('#load-result').innerHTML=gearLoads(e.target.value);
-    $('#geared-choice').onchange=e=>$('#geared-result').innerHTML=gearedResult(e.target.value);
+    const refreshWindow=()=>{
+      if($('#window-result'))$('#window-result').innerHTML=driveWindow($('#geared-choice').value,$('#window-share').value);
+    };
+    if($('#window-share'))$('#window-share').onchange=refreshWindow;
+    $('#geared-choice').onchange=e=>{
+      $('#geared-result').innerHTML=gearedResult(e.target.value);
+      refreshWindow();
+    };
     const stock=$('#basket-choice'),pairs=$('#pair-choice');
     const updateLimits=()=>$('#pair-result').innerHTML=pairLimits(stock.value,pairs.value);
     stock.onchange=()=>{

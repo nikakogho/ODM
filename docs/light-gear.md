@@ -44,6 +44,8 @@ The second trial assigns all the harness, line and roller mass below, totaling 6
 
 These are unoccupied virtual comparisons only. None of these runs tested the compact motor listings, the complete cost, a physical harness, a 25 kg return trip, landing or recovery.
 
+The [speed and torque comparison](drive-window.md) checks simultaneous mechanical power and whether one reduction could cover the recorded take-up. It also measures reverse line work during the ascent.
+
 ## Reproduce
 
 Start from the [earlier runs](wide-contact.md#reproduce) and use fresh output paths. The regression tests use only public files.

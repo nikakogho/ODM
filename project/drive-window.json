@@ -1,0 +1,3564 @@
+{
+  "plan": {
+    "modes": [
+      "reference",
+      "proportional",
+      "allocated"
+    ],
+    "kg": [
+      60,
+      120
+    ],
+    "steps": [
+      0.0005,
+      0.00025
+    ],
+    "efficiency": [
+      1.0,
+      0.85,
+      0.7
+    ],
+    "fraction": [
+      1.0,
+      0.75
+    ],
+    "scope": "One constant ratio for both lines and all positive take-up intervals. Line work only."
+  },
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/high_cases.py": "eb35c304394168a750f96faacbd74181bec68d917315b0d4e3bcb2fa9d8c41d1",
+    "project/high-start.json": "a3888c91a5b1788f17b4d4f397419860c0eca18db19eb36b23d21d7449f296c6",
+    "project/high-response.json": "b0acbb8d1ba50114374349d21335d93e1fd78d15b75a3bfb1286643edd41ebc8",
+    "scripts/light_pulse_cases.py": "65c0d8683b560a5d10063d0fa9ccdfa269983e35e9f94aa701839324c14b406a",
+    "scripts/light_pulse_response.py": "7912e49cb175206c70eee55f4817454d47ef5ce2e963c90b74d42d2092bd537a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "project/light-pulse-response.json": "9fd9aa20a7c8729aafd7bbf01974954dfb2a4719b8ee07f4db61a8e1740acf0b",
+    "scripts/wide_contact_cases.py": "cbe7fa1abc7dccb9159eefa6a606955313adee15aeee35e08543688dc558841d",
+    "scripts/wide_contact.py": "e1ca586086d7d815d3fed6c38e245fd5798e9091aa3b6261f2c4c6143b467090",
+    "project/basket-inputs.json": "b4b153ba64ef6f5b842466fb10b7ccb9225f05c7cfa65e14a7b0b6b9c6080a4d",
+    "project/drive-prices.json": "69d6c45936cb613f80300df1f20bfe1da4fcfe561c9fa3aed840ecf4311c3ad8",
+    "project/system-screen.json": "f5eb82bc7fcda63630b8b8da87cf59c2b3fa49e5f1419e3233f163a5cf929366",
+    "project/drive-comparison.json": "994b06c37425cdcdfd0d0cf3bc07fc69c5ceaed093b73b6156081db59c499653",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/price-inputs.json": "02e2e686227565f852c062b244cddc9e8d43804645bc5ac9cb893a8bf26ba31d",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "scripts/basket_limits.py": "c003dba63f6917d27d9192364b7865efca2e1cdd9e4677acf9828a7faba6e331",
+    "project/geared-inputs.json": "481c26a99a4d754fdcf59d8a574b0ca4fb6cf1de528bc951c4aba3540a17f723",
+    "project/basket-limits.json": "32b364f5e64fcaada1390d74cfb10b45f884edcb3bde21aa17358212411d4216",
+    "project/wide-contact.json": "3163076fdc61a14a53ceaed9b8999f3c48dd4feeffb8afdc46d0405c593fb867",
+    "scripts/geared_screen.py": "0c1b5fee4b9967c350b11bde4d442cb3dd4fbda62e0929f1513ef2ecfa4c9845",
+    "scripts/light_gear_cases.py": "c65183c717fffe54ecce005da0aa31abc00f1e330598f747b99212d99cf8c34e",
+    "scripts/allocated_cases.py": "f1f6ec6596b17032aacc09f4cd1c0914e760eec101e29d8d138b4b01f53cd260",
+    "project/traction-support.json": "e9ace4ad5642eefb95810705bbdb08cb1f95e08d1289b54d7ccc19a6fae3d2a0",
+    "scripts/light_gear.py": "8c87e57a5a0b3a133e63920487b177395919f617fa648f221286d30a0d05e57c",
+    "scripts/gear_yaw.py": "e7b385a459de70437dfe9c15039a24f14a209923e029d1a28f6d3895a2e96fdc",
+    "project/geared-screen.json": "db55ff413be1b8f7b5923732158bcddc3669adc46a7952b27ba9985a7e6a4b47",
+    "project/traction-ledger.json": "00eb3271edc408c944b0f4f24641f31227752f0a4c58f5fb1325f98b63db5888",
+    "project/light-gear.json": "6a07c8f8d56d559fe7433dc2e33f95349602b150190bfb7308326fb7adacf1f2",
+    "scripts/drive_window.py": "e3192eb3e5824d218cd4d14ee2251c60d9f195d426d9574acf30afaee99fcb10"
+  },
+  "groups": {
+    "reference": {
+      "60": {
+        "n": 12,
+        "peakNm": 12.713091341182146,
+        "peakRpm": 45.033759850984104,
+        "peakW": 57.8683933037016,
+        "payoutW": 20.533868686716097,
+        "payoutJ": [
+          30.122005248849614,
+          32.21960290341408
+        ],
+        "payoutM": [
+          0.07361209428167328,
+          0.07890080622531281
+        ]
+      },
+      "120": {
+        "n": 12,
+        "peakNm": 22.04817088237505,
+        "peakRpm": 45.76838128553507,
+        "peakW": 101.69673881817633,
+        "payoutW": 30.540356875405827,
+        "payoutJ": [
+          37.841457397739674,
+          38.12645094504276
+        ],
+        "payoutM": [
+          0.053525007034853626,
+          0.05381774546797887
+        ]
+      }
+    },
+    "proportional": {
+      "60": {
+        "n": 12,
+        "peakNm": 11.967105368306463,
+        "peakRpm": 45.13374430773205,
+        "peakW": 54.501642274016504,
+        "payoutW": 19.196679908762736,
+        "payoutJ": [
+          29.92289462846462,
+          31.103343752528968
+        ],
+        "payoutM": [
+          0.07791361118017463,
+          0.08107231907396532
+        ]
+      },
+      "120": {
+        "n": 12,
+        "peakNm": 21.300061478852847,
+        "peakRpm": 45.59416688581721,
+        "peakW": 97.75913361874714,
+        "payoutW": 29.26615775896454,
+        "payoutJ": [
+          36.16553368087189,
+          38.57967346191173
+        ],
+        "payoutM": [
+          0.05307528628220063,
+          0.05629552602002015
+        ]
+      }
+    },
+    "allocated": {
+      "60": {
+        "n": 12,
+        "peakNm": 11.966993799444596,
+        "peakRpm": 45.09986466026226,
+        "peakW": 54.47455253607653,
+        "payoutW": 19.355426250534308,
+        "payoutJ": [
+          30.426598269111956,
+          30.728676221393897
+        ],
+        "payoutM": [
+          0.07923812542000166,
+          0.08004985198929396
+        ]
+      },
+      "120": {
+        "n": 12,
+        "peakNm": 21.298815060967996,
+        "peakRpm": 45.47156183638739,
+        "peakW": 97.51392221368364,
+        "payoutW": 28.841884203670954,
+        "payoutJ": [
+          35.46858084822516,
+          39.20979709552182
+        ],
+        "payoutM": [
+          0.05206130358727471,
+          0.05721374602164899
+        ]
+      }
+    }
+  },
+  "light": {
+    "n": 48,
+    "peakNm": 21.300061478852847,
+    "peakRpm": 45.59416688581721,
+    "peakW": 97.75913361874714,
+    "payoutW": 29.26615775896454,
+    "payoutJ": [
+      29.92289462846462,
+      39.20979709552182
+    ],
+    "payoutM": [
+      0.05206130358727471,
+      0.08107231907396532
+    ],
+    "examples": [
+      {
+        "seller": "Robokits",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.4200040985901898,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.5395325320805462,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.6705930571649292,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.5395325320805462,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.028577283700271,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.5395325320805462,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.893338798120253,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.9591689459209711,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.2274574095532387,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.9591689459209711,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.704769711600362,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.9591689459209711,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.0650030739426424,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.4046493990604097,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.2529447928736968,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.4046493990604097,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.5214329627752032,
+          "maxRatio": 2.6319156198317972,
+          "minimumEfficiency": 0.4046493990604097,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.4200040985901898,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.7193767094407283,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.6705930571649292,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.7193767094407283,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 2.0285772837002716,
+          "maxRatio": 1.9739367148738478,
+          "minimumEfficiency": 0.7193767094407283,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      }
+    ]
+  },
+  "all": {
+    "n": 72,
+    "peakNm": 22.04817088237505,
+    "peakRpm": 45.76838128553507,
+    "peakW": 101.69673881817633,
+    "payoutW": 30.540356875405827,
+    "payoutJ": [
+      29.92289462846462,
+      39.20979709552182
+    ],
+    "payoutM": [
+      0.05206130358727471,
+      0.08107231907396532
+    ],
+    "examples": [
+      {
+        "seller": "Robokits",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.4698780588250033,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.5606161619962075,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.729268304500004,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.5606161619962075,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.0998257983214335,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.5606161619962075,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 1.959837411766671,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.9966509546599245,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.3056910726666717,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.9966509546599245,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Robokits",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.37066,
+        "window": {
+          "minRatio": 2.799767731095245,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.9966509546599245,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.1024085441187526,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.4204621214971556,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.2969512283750029,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.4204621214971556,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.574869348741075,
+          "maxRatio": 2.6218974022995556,
+          "minimumEfficiency": 0.4204621214971556,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.4698780588250033,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.7474882159949433,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 1.729268304500004,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.7474882159949433,
+          "powerWithin": true,
+          "overlap": true
+        }
+      },
+      {
+        "seller": "Xrobo",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 0.29066,
+        "window": {
+          "minRatio": 2.099825798321434,
+          "maxRatio": 1.9664230517246668,
+          "minimumEfficiency": 0.7474882159949433,
+          "powerWithin": true,
+          "overlap": false
+        }
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 1.0,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.85,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.7,
+        "fraction": 1.0,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 1.0,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.85,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      },
+      {
+        "seller": "Robodo",
+        "efficiency": 0.7,
+        "fraction": 0.75,
+        "remainingAt25Kg": 1.09066,
+        "window": null
+      }
+    ]
+  },
+  "rows": [
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "999b29703a1f7354c71e4b927aab76e412b9fc75de5115a3e74f3fc4b0ccea91",
+      "traceHash": "d1c912f26949931b254b81f1b422e1cc215dd6d18cd13fc2dee490f7780f2f61",
+      "n": 23060,
+      "active": 12149,
+      "torque": {
+        "t": 2.486,
+        "nm": 12.293905808241895,
+        "rpm": 26.866685879024303,
+        "watts": 34.58856918083443
+      },
+      "speed": {
+        "t": 5.7155000000000005,
+        "nm": 12.25002638431355,
+        "rpm": 42.380572834854384,
+        "watts": 54.36663640721543
+      },
+      "power": {
+        "t": 5.7155000000000005,
+        "nm": 12.25002638431355,
+        "rpm": 42.380572834854384,
+        "watts": 54.36663640721543
+      },
+      "reverse": {
+        "t": 8.163,
+        "nm": 12.265348955356693,
+        "rpm": -15.434317485556862,
+        "watts": -19.824213035261412
+      },
+      "takeJ": 229.61527223410073,
+      "reverseJ": 31.34843327117921,
+      "reverseM": 0.07669145840730646,
+      "reverseS": 2.782,
+      "netM": 0.486772747104333,
+      "allPeakNm": 12.314565345157112
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "999b29703a1f7354c71e4b927aab76e412b9fc75de5115a3e74f3fc4b0ccea91",
+      "traceHash": "d1c912f26949931b254b81f1b422e1cc215dd6d18cd13fc2dee490f7780f2f61",
+      "n": 23060,
+      "active": 12149,
+      "torque": {
+        "t": 2.486,
+        "nm": 12.293905808252552,
+        "rpm": 26.866685879027735,
+        "watts": 34.58856918086883
+      },
+      "speed": {
+        "t": 5.7155000000000005,
+        "nm": 12.250026384332353,
+        "rpm": 42.3805728348624,
+        "watts": 54.36663640730916
+      },
+      "power": {
+        "t": 5.7155000000000005,
+        "nm": 12.250026384332353,
+        "rpm": 42.3805728348624,
+        "watts": 54.36663640730916
+      },
+      "reverse": {
+        "t": 8.163,
+        "nm": 12.265348955348426,
+        "rpm": -15.43431748555695,
+        "watts": -19.82421303524816
+      },
+      "takeJ": 229.61527223410832,
+      "reverseJ": 31.348433271187627,
+      "reverseM": 0.07669145840732632,
+      "reverseS": 2.782,
+      "netM": 0.48677274710433255,
+      "allPeakNm": 12.314565345155284
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "4dc2f511c78a51e15232a733f8071e3c70f1c41be9d7c38965463300c68281af",
+      "traceHash": "81c6ed20a87dcc49cafcd3517349ed9de8ed734b89adf7bddade2748e32ee06a",
+      "n": 23140,
+      "active": 12165,
+      "torque": {
+        "t": 1.9505000000000001,
+        "nm": 12.713091341178837,
+        "rpm": 11.916661528825594,
+        "watts": 15.864792253671691
+      },
+      "speed": {
+        "t": 5.3585,
+        "nm": 12.255455093704308,
+        "rpm": 45.03326345010303,
+        "watts": 57.795161454397594
+      },
+      "power": {
+        "t": 5.5085,
+        "nm": 12.288647128599445,
+        "rpm": 44.968313115058464,
+        "watts": 57.86810859740366
+      },
+      "reverse": {
+        "t": 8.086500000000001,
+        "nm": 12.227720866899581,
+        "rpm": -16.036022106805216,
+        "watts": -20.533868686716097
+      },
+      "takeJ": 230.40702696206662,
+      "reverseJ": 32.21960290341408,
+      "reverseM": 0.07890080622531281,
+      "reverseS": 2.774,
+      "netM": 0.4864712335260777,
+      "allPeakNm": 12.713091341178837
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "4dc2f511c78a51e15232a733f8071e3c70f1c41be9d7c38965463300c68281af",
+      "traceHash": "81c6ed20a87dcc49cafcd3517349ed9de8ed734b89adf7bddade2748e32ee06a",
+      "n": 23140,
+      "active": 12394,
+      "torque": {
+        "t": 2.493,
+        "nm": 12.567135196342397,
+        "rpm": 31.040867716697647,
+        "watts": 40.850629961508695
+      },
+      "speed": {
+        "t": 5.755,
+        "nm": 12.130394543328665,
+        "rpm": 40.197820136266024,
+        "watts": 51.062967169161006
+      },
+      "power": {
+        "t": 5.7250000000000005,
+        "nm": 12.151334682899163,
+        "rpm": 40.16253364681039,
+        "watts": 51.106213288623856
+      },
+      "reverse": {
+        "t": 8.161,
+        "nm": 12.30812605708728,
+        "rpm": -14.72154418954346,
+        "watts": -18.974656407127814
+      },
+      "takeJ": 228.6578109518037,
+      "reverseJ": 30.135395561443435,
+      "reverseM": 0.07364437718954533,
+      "reverseS": 2.7025,
+      "netM": 0.48778760917004255,
+      "allPeakNm": 12.567135196342397
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "9a2895135cb25c48fd4648e236dc200fa7dddc4364cb7731b02fb0365ce2be2d",
+      "traceHash": "1fcf5d6875cc451b8d926b0e611d7ef4879d466458215a519f71d5013fc6284b",
+      "n": 23140,
+      "active": 12394,
+      "torque": {
+        "t": 2.493,
+        "nm": 12.567135196343324,
+        "rpm": 31.040867716684378,
+        "watts": 40.85062996149424
+      },
+      "speed": {
+        "t": 5.755,
+        "nm": 12.13039454331375,
+        "rpm": 40.19782013615728,
+        "watts": 51.06296716896009
+      },
+      "power": {
+        "t": 5.7250000000000005,
+        "nm": 12.151334682873788,
+        "rpm": 40.16253364674474,
+        "watts": 51.10621328843359
+      },
+      "reverse": {
+        "t": 8.161,
+        "nm": 12.308126057057788,
+        "rpm": -14.721544189348785,
+        "watts": -18.974656406831432
+      },
+      "takeJ": 228.6578109516575,
+      "reverseJ": 30.135395561263316,
+      "reverseM": 0.07364437718910681,
+      "reverseS": 2.7025,
+      "netM": 0.48778760917010944,
+      "allPeakNm": 12.567135196343324
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "9a2895135cb25c48fd4648e236dc200fa7dddc4364cb7731b02fb0365ce2be2d",
+      "traceHash": "1fcf5d6875cc451b8d926b0e611d7ef4879d466458215a519f71d5013fc6284b",
+      "n": 23140,
+      "active": 12165,
+      "torque": {
+        "t": 1.9505000000000001,
+        "nm": 12.713091341182146,
+        "rpm": 11.916661528824028,
+        "watts": 15.86479225367374
+      },
+      "speed": {
+        "t": 5.3585,
+        "nm": 12.255455093689825,
+        "rpm": 45.03326345007539,
+        "watts": 57.795161454293826
+      },
+      "power": {
+        "t": 5.5085,
+        "nm": 12.288647128588762,
+        "rpm": 44.968313114968964,
+        "watts": 57.868108597238184
+      },
+      "reverse": {
+        "t": 8.086500000000001,
+        "nm": 12.227720866894972,
+        "rpm": -16.036022106713826,
+        "watts": -20.533868686591333
+      },
+      "takeJ": 230.4070269619382,
+      "reverseJ": 32.21960290326538,
+      "reverseM": 0.07890080622494723,
+      "reverseS": 2.774,
+      "netM": 0.48647123352612776,
+      "allPeakNm": 12.713091341182146
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "cb4bf38ed4b00e94f8e58050bbcbdfd399c4e921980947c8a6b73dc0ce39107e",
+      "traceHash": "9914b84bbc998614202e63feaf8d704b4df6393e0d7ac719903e77a2fb817059",
+      "n": 46120,
+      "active": 24290,
+      "torque": {
+        "t": 2.48575,
+        "nm": 12.293828520559122,
+        "rpm": 26.876060359506212,
+        "watts": 34.60042050313918
+      },
+      "speed": {
+        "t": 5.7155000000000005,
+        "nm": 12.250035940414941,
+        "rpm": 42.38120370749735,
+        "watts": 54.36748811451434
+      },
+      "power": {
+        "t": 5.71575,
+        "nm": 12.250038874827222,
+        "rpm": 42.38119539437338,
+        "watts": 54.367490473623455
+      },
+      "reverse": {
+        "t": 8.16175,
+        "nm": 12.26529546337905,
+        "rpm": -15.431659003975284,
+        "watts": -19.82071197380118
+      },
+      "takeJ": 229.60073101760915,
+      "reverseJ": 31.330074886826626,
+      "reverseM": 0.07664657028579197,
+      "reverseS": 2.781,
+      "netM": 0.4867826289509313,
+      "allPeakNm": 12.314693142934093
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "cb4bf38ed4b00e94f8e58050bbcbdfd399c4e921980947c8a6b73dc0ce39107e",
+      "traceHash": "9914b84bbc998614202e63feaf8d704b4df6393e0d7ac719903e77a2fb817059",
+      "n": 46120,
+      "active": 24290,
+      "torque": {
+        "t": 2.48575,
+        "nm": 12.293828520569997,
+        "rpm": 26.876060359507377,
+        "watts": 34.60042050317129
+      },
+      "speed": {
+        "t": 5.7155000000000005,
+        "nm": 12.250035940406104,
+        "rpm": 42.38120370749885,
+        "watts": 54.36748811447703
+      },
+      "power": {
+        "t": 5.71575,
+        "nm": 12.250038874818419,
+        "rpm": 42.38119539437492,
+        "watts": 54.367490473586386
+      },
+      "reverse": {
+        "t": 8.16175,
+        "nm": 12.265295463384065,
+        "rpm": -15.431659003975827,
+        "watts": -19.82071197380998
+      },
+      "takeJ": 229.60073101760923,
+      "reverseJ": 31.330074886834833,
+      "reverseM": 0.07664657028581139,
+      "reverseS": 2.781,
+      "netM": 0.48678262895091245,
+      "allPeakNm": 12.314693142932216
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "b29c69cb27c3251306cb7ea5f86b4ab9aafe52ff7d373715c34630ea7037d93e",
+      "traceHash": "d758f0cb3972fd9e28e0032ffe8cc6e5db5bb0fade912510cde718e641aae917",
+      "n": 46280,
+      "active": 24323,
+      "torque": {
+        "t": 1.9505000000000001,
+        "nm": 12.713040435339506,
+        "rpm": 11.921740690551516,
+        "watts": 15.871490648696845
+      },
+      "speed": {
+        "t": 5.35775,
+        "nm": 12.255338306335926,
+        "rpm": 45.03375985093944,
+        "watts": 57.79524776901253
+      },
+      "power": {
+        "t": 5.50825,
+        "nm": 12.288618454173841,
+        "rpm": 44.96863928560747,
+        "watts": 57.8683933037016
+      },
+      "reverse": {
+        "t": 8.086500000000001,
+        "nm": 12.227833156412444,
+        "rpm": -16.035085907341557,
+        "watts": -20.532858453800433
+      },
+      "takeJ": 230.39669498205447,
+      "reverseJ": 32.20825412191901,
+      "reverseM": 0.07887257208624422,
+      "reverseS": 2.774,
+      "netM": 0.48647561640507114,
+      "allPeakNm": 12.713040435339506
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "b29c69cb27c3251306cb7ea5f86b4ab9aafe52ff7d373715c34630ea7037d93e",
+      "traceHash": "d758f0cb3972fd9e28e0032ffe8cc6e5db5bb0fade912510cde718e641aae917",
+      "n": 46280,
+      "active": 24782,
+      "torque": {
+        "t": 2.49275,
+        "nm": 12.567045460563241,
+        "rpm": 31.051120167413906,
+        "watts": 40.86383067599633
+      },
+      "speed": {
+        "t": 5.7535,
+        "nm": 12.131046520323594,
+        "rpm": 40.19811648398225,
+        "watts": 51.06608813850571
+      },
+      "power": {
+        "t": 5.7245,
+        "nm": 12.151488709118945,
+        "rpm": 40.16283406674018,
+        "watts": 51.107243378382954
+      },
+      "reverse": {
+        "t": 8.161,
+        "nm": 12.30806370926575,
+        "rpm": -14.722023664023494,
+        "watts": -18.975178282869432
+      },
+      "takeJ": 228.6481206618818,
+      "reverseJ": 30.122005248849614,
+      "reverseM": 0.07361209428167328,
+      "reverseS": 2.70125,
+      "netM": 0.4877941897635735,
+      "allPeakNm": 12.567045460563241
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "73882bb37b83e6a11a565a65a6c7fd93283afc45a45b3c13ecd2e7ff6c570bad",
+      "traceHash": "dfa63604a923dfcdfe7cfdfb109d1c155075aaade56fc97e7585addb50979628",
+      "n": 46280,
+      "active": 24782,
+      "torque": {
+        "t": 2.49275,
+        "nm": 12.567045460564222,
+        "rpm": 31.05112016740053,
+        "watts": 40.863830675981916
+      },
+      "speed": {
+        "t": 5.7535,
+        "nm": 12.131046520320306,
+        "rpm": 40.19811648395602,
+        "watts": 51.06608813845856
+      },
+      "power": {
+        "t": 5.7245,
+        "nm": 12.151488709135139,
+        "rpm": 40.16283406671602,
+        "watts": 51.10724337842032
+      },
+      "reverse": {
+        "t": 8.161,
+        "nm": 12.308063709259862,
+        "rpm": -14.722023664103787,
+        "watts": -18.975178282963842
+      },
+      "takeJ": 228.64812066190288,
+      "reverseJ": 30.122005248901488,
+      "reverseM": 0.07361209428179974,
+      "reverseS": 2.70125,
+      "netM": 0.4877941897635013,
+      "allPeakNm": 12.567045460564222
+    },
+    {
+      "mode": "reference",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "73882bb37b83e6a11a565a65a6c7fd93283afc45a45b3c13ecd2e7ff6c570bad",
+      "traceHash": "dfa63604a923dfcdfe7cfdfb109d1c155075aaade56fc97e7585addb50979628",
+      "n": 46280,
+      "active": 24323,
+      "torque": {
+        "t": 1.9505000000000001,
+        "nm": 12.7130404353317,
+        "rpm": 11.921740690540345,
+        "watts": 15.871490648672232
+      },
+      "speed": {
+        "t": 5.35775,
+        "nm": 12.255338306329218,
+        "rpm": 45.033759850984104,
+        "watts": 57.79524776903824
+      },
+      "power": {
+        "t": 5.50825,
+        "nm": 12.288618454165306,
+        "rpm": 44.96863928562891,
+        "watts": 57.868393303689
+      },
+      "reverse": {
+        "t": 8.086500000000001,
+        "nm": 12.22783315635622,
+        "rpm": -16.035085907394684,
+        "watts": -20.532858453774054
+      },
+      "takeJ": 230.3966949820898,
+      "reverseJ": 32.20825412198595,
+      "reverseM": 0.07887257208640804,
+      "reverseS": 2.774,
+      "netM": 0.486475616404995,
+      "allPeakNm": 12.7130404353317
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "9ffcf988b8c1350df1c8e39684bfc86141f413ab1be9a53645bdebef282d43fb",
+      "traceHash": "5ed33fd7b903eeff8820d966094531b06f80a5d6cd58d7b37db4fd520af29e4c",
+      "n": 21310,
+      "active": 11180,
+      "torque": {
+        "t": 2.2535,
+        "nm": 21.343304318475145,
+        "rpm": 26.8958632587818,
+        "watts": 60.11401879706021
+      },
+      "speed": {
+        "t": 5.505,
+        "nm": 21.232169722534707,
+        "rpm": 42.45869398052342,
+        "watts": 94.40383265079402
+      },
+      "power": {
+        "t": 5.505,
+        "nm": 21.232169722534707,
+        "rpm": 42.45869398052342,
+        "watts": 94.40383265079402
+      },
+      "reverse": {
+        "t": 7.509,
+        "nm": 21.256555493643774,
+        "rpm": -11.933531449211445,
+        "watts": -26.563817681620357
+      },
+      "takeJ": 384.37785843663426,
+      "reverseJ": 38.126450945032474,
+      "reverseM": 0.05381774546796425,
+      "reverseS": 2.532,
+      "netM": 0.49045956517581557,
+      "allPeakNm": 21.49127179938787
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "9ffcf988b8c1350df1c8e39684bfc86141f413ab1be9a53645bdebef282d43fb",
+      "traceHash": "5ed33fd7b903eeff8820d966094531b06f80a5d6cd58d7b37db4fd520af29e4c",
+      "n": 21310,
+      "active": 11180,
+      "torque": {
+        "t": 2.2535,
+        "nm": 21.343304318477795,
+        "rpm": 26.89586325876647,
+        "watts": 60.11401879703341
+      },
+      "speed": {
+        "t": 5.505,
+        "nm": 21.232169722547056,
+        "rpm": 42.45869398053953,
+        "watts": 94.40383265088472
+      },
+      "power": {
+        "t": 5.505,
+        "nm": 21.232169722547056,
+        "rpm": 42.45869398053953,
+        "watts": 94.40383265088472
+      },
+      "reverse": {
+        "t": 7.509,
+        "nm": 21.25655549362802,
+        "rpm": -11.933531449215081,
+        "watts": -26.563817681608768
+      },
+      "takeJ": 384.3778584366204,
+      "reverseJ": 38.12645094504276,
+      "reverseM": 0.05381774546797887,
+      "reverseS": 2.532,
+      "netM": 0.49045956517578354,
+      "allPeakNm": 21.49127179938499
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "6293fca79a6baa359798251e42121140261c801070a2830fe82c9d0577177f6d",
+      "traceHash": "fdb8496553a2948fc926edd983d5a7aa719ab6978e8b64b5b4003c1961401fa8",
+      "n": 21250,
+      "active": 10916,
+      "torque": {
+        "t": 1.922,
+        "nm": 22.048170882351965,
+        "rpm": 13.02039667029217,
+        "watts": 30.06252116811435
+      },
+      "speed": {
+        "t": 4.769,
+        "nm": 21.209782395192697,
+        "rpm": 45.76828265452462,
+        "watts": 101.65516454654312
+      },
+      "power": {
+        "t": 4.874,
+        "nm": 21.228812813765536,
+        "rpm": 45.74595523886844,
+        "watts": 101.69673881802377
+      },
+      "reverse": {
+        "t": 7.4165,
+        "nm": 21.184555545039558,
+        "rpm": -13.766582216445979,
+        "watts": -30.540356875298
+      },
+      "takeJ": 385.5007088874294,
+      "reverseJ": 37.85163745028614,
+      "reverseM": 0.05356484835924646,
+      "reverseS": 2.2175000000000002,
+      "netM": 0.4922786602901983,
+      "allPeakNm": 22.048170882351965
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "6293fca79a6baa359798251e42121140261c801070a2830fe82c9d0577177f6d",
+      "traceHash": "fdb8496553a2948fc926edd983d5a7aa719ab6978e8b64b5b4003c1961401fa8",
+      "n": 21250,
+      "active": 11124,
+      "torque": {
+        "t": 2.4535,
+        "nm": 21.906528079163607,
+        "rpm": 36.973515970225776,
+        "watts": 84.81895588161605
+      },
+      "speed": {
+        "t": 5.556,
+        "nm": 20.99785668399406,
+        "rpm": 41.010561624777814,
+        "watts": 90.17773066484615
+      },
+      "power": {
+        "t": 5.5465,
+        "nm": 21.005612753645128,
+        "rpm": 41.00250959348485,
+        "watts": 90.19332793107797
+      },
+      "reverse": {
+        "t": 7.615,
+        "nm": 21.394834704766556,
+        "rpm": -10.167593658358305,
+        "watts": -22.780105709127053
+      },
+      "takeJ": 382.76958809409643,
+      "reverseJ": 38.02810881914987,
+      "reverseM": 0.05354001370160085,
+      "reverseS": 2.544,
+      "netM": 0.4885792712929672,
+      "allPeakNm": 21.906528079163607
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "705d0d00f8fa7ef8e878a515d1751c70672947779234e208852ddc34865bc73f",
+      "traceHash": "e335ebbdd4a0450fcf1146be7069b85eaedb01e42218450eeaec92c60bd87c46",
+      "n": 21250,
+      "active": 11124,
+      "torque": {
+        "t": 2.4535,
+        "nm": 21.906528079165764,
+        "rpm": 36.973515970236726,
+        "watts": 84.81895588164953
+      },
+      "speed": {
+        "t": 5.556,
+        "nm": 20.99785668398254,
+        "rpm": 41.01056162479447,
+        "watts": 90.17773066483329
+      },
+      "power": {
+        "t": 5.5465,
+        "nm": 21.00561275365438,
+        "rpm": 41.00250959352757,
+        "watts": 90.19332793121164
+      },
+      "reverse": {
+        "t": 7.615,
+        "nm": 21.394834704781207,
+        "rpm": -10.167593658438449,
+        "watts": -22.780105709322218
+      },
+      "takeJ": 382.76958809428163,
+      "reverseJ": 38.028108819333994,
+      "reverseM": 0.05354001370185975,
+      "reverseS": 2.544,
+      "netM": 0.48857927129296747,
+      "allPeakNm": 21.906528079165764
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "705d0d00f8fa7ef8e878a515d1751c70672947779234e208852ddc34865bc73f",
+      "traceHash": "e335ebbdd4a0450fcf1146be7069b85eaedb01e42218450eeaec92c60bd87c46",
+      "n": 21250,
+      "active": 10916,
+      "torque": {
+        "t": 1.922,
+        "nm": 22.04817088237505,
+        "rpm": 13.020396670337794,
+        "watts": 30.062521168251163
+      },
+      "speed": {
+        "t": 4.769,
+        "nm": 21.20978239520311,
+        "rpm": 45.76828265454746,
+        "watts": 101.65516454664375
+      },
+      "power": {
+        "t": 4.874,
+        "nm": 21.228812813765085,
+        "rpm": 45.745955238938045,
+        "watts": 101.69673881817633
+      },
+      "reverse": {
+        "t": 7.4165,
+        "nm": 21.184555544982206,
+        "rpm": -13.766582216531853,
+        "watts": -30.540356875405827
+      },
+      "takeJ": 385.50070888758614,
+      "reverseJ": 37.85163745049034,
+      "reverseM": 0.053564848359535275,
+      "reverseS": 2.2175000000000002,
+      "netM": 0.49227866029012907,
+      "allPeakNm": 22.04817088237505
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "e418c76ff6cc98d76788ec1066ce46a6a50b4bf36723f61886f1aca604eadc8c",
+      "traceHash": "99ad37cfcc03386fc013e40d08f397c5467f733ff5c3aacf648360cef34218b7",
+      "n": 42620,
+      "active": 22356,
+      "torque": {
+        "t": 2.2527500000000003,
+        "nm": 21.3432332151168,
+        "rpm": 26.884797421192445,
+        "watts": 60.08908574189102
+      },
+      "speed": {
+        "t": 5.505,
+        "nm": 21.23218153678915,
+        "rpm": 42.45878089477449,
+        "watts": 94.40407842774206
+      },
+      "power": {
+        "t": 5.505,
+        "nm": 21.23218153678915,
+        "rpm": 42.45878089477449,
+        "watts": 94.40407842774206
+      },
+      "reverse": {
+        "t": 7.5075,
+        "nm": 21.256344264997704,
+        "rpm": -11.932424948372347,
+        "watts": -26.56109068846196
+      },
+      "takeJ": 384.3647989149604,
+      "reverseJ": 38.11094460230322,
+      "reverseM": 0.053795866028822845,
+      "reverseS": 2.53175,
+      "netM": 0.49046320340522087,
+      "allPeakNm": 21.490618344987716
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "e418c76ff6cc98d76788ec1066ce46a6a50b4bf36723f61886f1aca604eadc8c",
+      "traceHash": "99ad37cfcc03386fc013e40d08f397c5467f733ff5c3aacf648360cef34218b7",
+      "n": 42620,
+      "active": 22356,
+      "torque": {
+        "t": 2.2527500000000003,
+        "nm": 21.3432332151081,
+        "rpm": 26.8847974211803,
+        "watts": 60.08908574183937
+      },
+      "speed": {
+        "t": 5.505,
+        "nm": 21.23218153679393,
+        "rpm": 42.45878089478654,
+        "watts": 94.40407842779013
+      },
+      "power": {
+        "t": 5.505,
+        "nm": 21.23218153679393,
+        "rpm": 42.45878089478654,
+        "watts": 94.40407842779013
+      },
+      "reverse": {
+        "t": 7.5075,
+        "nm": 21.25634426500231,
+        "rpm": -11.932424948379994,
+        "watts": -26.561090688484736
+      },
+      "takeJ": 384.3647989149499,
+      "reverseJ": 38.110944602315485,
+      "reverseM": 0.05379586602884035,
+      "reverseS": 2.53175,
+      "netM": 0.4904632034051906,
+      "allPeakNm": 21.49061834499248
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "3ff579f919e9222ddc26f4859970a202fc4c1478893a8ef4b14c28a6a665b457",
+      "traceHash": "95374f9c0ce45b89ec1f10308abaa40d7daf70ad07479123684071a667bc9482",
+      "n": 42500,
+      "active": 21828,
+      "torque": {
+        "t": 1.922,
+        "nm": 22.04808534220133,
+        "rpm": 13.023719276294909,
+        "watts": 30.07007600038585
+      },
+      "speed": {
+        "t": 4.7685,
+        "nm": 21.20972656809294,
+        "rpm": 45.768381285408076,
+        "watts": 101.65511604282264
+      },
+      "power": {
+        "t": 4.87375,
+        "nm": 21.228783917576997,
+        "rpm": 45.74595794516839,
+        "watts": 101.69660640698392
+      },
+      "reverse": {
+        "t": 7.417,
+        "nm": 21.184726079673084,
+        "rpm": -13.764977157398201,
+        "watts": -30.53704196545807
+      },
+      "takeJ": 385.4923753574685,
+      "reverseJ": 37.841457397739674,
+      "reverseM": 0.05355004993522636,
+      "reverseS": 2.218,
+      "netM": 0.4922830798752151,
+      "allPeakNm": 22.04808534220133
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "3ff579f919e9222ddc26f4859970a202fc4c1478893a8ef4b14c28a6a665b457",
+      "traceHash": "95374f9c0ce45b89ec1f10308abaa40d7daf70ad07479123684071a667bc9482",
+      "n": 42500,
+      "active": 22247,
+      "torque": {
+        "t": 2.45375,
+        "nm": 21.906383508089597,
+        "rpm": 36.9821556615657,
+        "watts": 84.83821584378427
+      },
+      "speed": {
+        "t": 5.55575,
+        "nm": 20.998088749204033,
+        "rpm": 41.01072102852938,
+        "watts": 90.17907781105757
+      },
+      "power": {
+        "t": 5.54675,
+        "nm": 21.00526967483479,
+        "rpm": 41.00359326090396,
+        "watts": 90.19423853575822
+      },
+      "reverse": {
+        "t": 7.615,
+        "nm": 21.39465296339499,
+        "rpm": -10.169108000143169,
+        "watts": -22.783304996557764
+      },
+      "takeJ": 382.7625186703984,
+      "reverseJ": 38.017151210460575,
+      "reverseM": 0.053525007034853626,
+      "reverseS": 2.5435,
+      "netM": 0.4885832861806426,
+      "allPeakNm": 21.906383508089597
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "345e29fa9c0c3015a38c52f27cccd05a38489ab8b563818c029fa3240ea552fb",
+      "traceHash": "7251e69f42a48330efe04e7bf81d011f24fced061988d9c746a17afef6ebc6fb",
+      "n": 42500,
+      "active": 22247,
+      "torque": {
+        "t": 2.45375,
+        "nm": 21.906383508099232,
+        "rpm": 36.98215566162329,
+        "watts": 84.8382158439537
+      },
+      "speed": {
+        "t": 5.55575,
+        "nm": 20.99808874921546,
+        "rpm": 41.01072102855677,
+        "watts": 90.17907781116685
+      },
+      "power": {
+        "t": 5.54675,
+        "nm": 21.005269674826277,
+        "rpm": 41.00359326092158,
+        "watts": 90.19423853576045
+      },
+      "reverse": {
+        "t": 7.615,
+        "nm": 21.394652963368493,
+        "rpm": -10.169108000218532,
+        "watts": -22.783304996698394
+      },
+      "takeJ": 382.7625186706066,
+      "reverseJ": 38.01715121068453,
+      "reverseM": 0.053525007035169096,
+      "reverseS": 2.5435,
+      "netM": 0.4885832861806171,
+      "allPeakNm": 21.906383508099232
+    },
+    {
+      "mode": "reference",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "345e29fa9c0c3015a38c52f27cccd05a38489ab8b563818c029fa3240ea552fb",
+      "traceHash": "7251e69f42a48330efe04e7bf81d011f24fced061988d9c746a17afef6ebc6fb",
+      "n": 42500,
+      "active": 21828,
+      "torque": {
+        "t": 1.922,
+        "nm": 22.048085342217252,
+        "rpm": 13.023719276347961,
+        "watts": 30.07007600053006
+      },
+      "speed": {
+        "t": 4.7685,
+        "nm": 21.209726568086563,
+        "rpm": 45.76838128553507,
+        "watts": 101.65511604307414
+      },
+      "power": {
+        "t": 4.87375,
+        "nm": 21.228783917559973,
+        "rpm": 45.74595794523368,
+        "watts": 101.69660640704751
+      },
+      "reverse": {
+        "t": 7.417,
+        "nm": 21.184726079678573,
+        "rpm": -13.764977157507921,
+        "watts": -30.53704196570939
+      },
+      "takeJ": 385.4923753576725,
+      "reverseJ": 37.8414573979619,
+      "reverseM": 0.05355004993554046,
+      "reverseS": 2.218,
+      "netM": 0.4922830798751781,
+      "allPeakNm": 22.048085342217252
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "9cbaed0f40ac32dd66b900c762a1c58557c42aeb9675b1682c713de8e865a34b",
+      "traceHash": "9272c826dd129cfb58ca4386a5b64a222d5d81f538717e3594ae3d068b6580d4",
+      "n": 23320,
+      "active": 12291,
+      "torque": {
+        "t": 2.521,
+        "nm": 11.541629857306196,
+        "rpm": 26.869054525964714,
+        "watts": 32.474924113772246
+      },
+      "speed": {
+        "t": 5.7475000000000005,
+        "nm": 11.503104788632362,
+        "rpm": 42.35742130798825,
+        "watts": 51.02384783201558
+      },
+      "power": {
+        "t": 5.7475000000000005,
+        "nm": 11.503104788632362,
+        "rpm": 42.35742130798825,
+        "watts": 51.02384783201558
+      },
+      "reverse": {
+        "t": 8.265,
+        "nm": 11.517947938533169,
+        "rpm": -15.894932624658034,
+        "watts": -19.171779284249205
+      },
+      "takeJ": 216.656924638237,
+      "reverseJ": 30.730842078429625,
+      "reverseM": 0.08006069841826635,
+      "reverseS": 2.8155,
+      "netM": 0.4861570612533114,
+      "allPeakNm": 11.599932018226712
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "9cbaed0f40ac32dd66b900c762a1c58557c42aeb9675b1682c713de8e865a34b",
+      "traceHash": "9272c826dd129cfb58ca4386a5b64a222d5d81f538717e3594ae3d068b6580d4",
+      "n": 23320,
+      "active": 12291,
+      "torque": {
+        "t": 2.521,
+        "nm": 11.541629857305335,
+        "rpm": 26.869054525974924,
+        "watts": 32.47492411378217
+      },
+      "speed": {
+        "t": 5.7475000000000005,
+        "nm": 11.503104788637497,
+        "rpm": 42.35742130798882,
+        "watts": 51.02384783203906
+      },
+      "power": {
+        "t": 5.7475000000000005,
+        "nm": 11.503104788637497,
+        "rpm": 42.35742130798882,
+        "watts": 51.02384783203906
+      },
+      "reverse": {
+        "t": 8.265,
+        "nm": 11.517947938538637,
+        "rpm": -15.894932624648865,
+        "watts": -19.17177928424725
+      },
+      "takeJ": 216.65692463824323,
+      "reverseJ": 30.730842078426413,
+      "reverseM": 0.0800606984182567,
+      "reverseS": 2.8155,
+      "netM": 0.486157061253335,
+      "allPeakNm": 11.599932018225555
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "a5ea264df47246cfc30753f8d936b559a798a6b2b27664af316b084d748060f3",
+      "traceHash": "878d2ca7efa1994d81fe5ac8525f9bce907864798ed204a2acaacf82de3bb66b",
+      "n": 23220,
+      "active": 12188,
+      "torque": {
+        "t": 1.9525000000000001,
+        "nm": 11.967105368287665,
+        "rpm": 11.501683952712478,
+        "watts": 14.413822268716237
+      },
+      "speed": {
+        "t": 5.4315,
+        "nm": 11.51175670680784,
+        "rpm": 45.133161886395364,
+        "watts": 54.40840321509452
+      },
+      "power": {
+        "t": 5.582,
+        "nm": 11.553276111928605,
+        "rpm": 45.04775679514577,
+        "watts": 54.50130989405528
+      },
+      "reverse": {
+        "t": 8.1805,
+        "nm": 11.485281167340009,
+        "rpm": -15.960844774721657,
+        "watts": -19.196679908762736
+      },
+      "takeJ": 217.0211230912271,
+      "reverseJ": 31.103343752528968,
+      "reverseM": 0.08107231907396532,
+      "reverseS": 2.789,
+      "netM": 0.48588733751155766,
+      "allPeakNm": 11.967105368287665
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "a5ea264df47246cfc30753f8d936b559a798a6b2b27664af316b084d748060f3",
+      "traceHash": "878d2ca7efa1994d81fe5ac8525f9bce907864798ed204a2acaacf82de3bb66b",
+      "n": 23220,
+      "active": 12407,
+      "torque": {
+        "t": 2.5275,
+        "nm": 11.82140740749924,
+        "rpm": 30.84094325401799,
+        "watts": 38.179079660211286
+      },
+      "speed": {
+        "t": 5.7875000000000005,
+        "nm": 11.374617073903744,
+        "rpm": 40.06644276637316,
+        "watts": 47.72502769181276
+      },
+      "power": {
+        "t": 5.7565,
+        "nm": 11.396224842042457,
+        "rpm": 40.0224620646587,
+        "watts": 47.76320143966168
+      },
+      "reverse": {
+        "t": 8.236,
+        "nm": 11.550026536058292,
+        "rpm": -15.664874917267396,
+        "watts": -18.946916074733995
+      },
+      "takeJ": 215.96360700301722,
+      "reverseJ": 29.936417629548465,
+      "reverseM": 0.07794800486508643,
+      "reverseS": 2.7155,
+      "netM": 0.48694903991194094,
+      "allPeakNm": 11.82140740749924
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "ccdbbba0795915faa6a8137b6b366a79bb832e5bc2c1c8a2611e4d30fb379b26",
+      "traceHash": "484b0e488d6f7ed5b82bdaf421fc9906f7633ec530ee35d4ebde8f8665b37df7",
+      "n": 23220,
+      "active": 12407,
+      "torque": {
+        "t": 2.5275,
+        "nm": 11.82140740749457,
+        "rpm": 30.840943254052725,
+        "watts": 38.1790796602392
+      },
+      "speed": {
+        "t": 5.7875000000000005,
+        "nm": 11.374617073897747,
+        "rpm": 40.066442766330496,
+        "watts": 47.72502769173678
+      },
+      "power": {
+        "t": 5.7565,
+        "nm": 11.396224842037643,
+        "rpm": 40.02246206463892,
+        "watts": 47.76320143961791
+      },
+      "reverse": {
+        "t": 8.236,
+        "nm": 11.550026536070597,
+        "rpm": -15.664874917279617,
+        "watts": -18.94691607476896
+      },
+      "takeJ": 215.9636070029248,
+      "reverseJ": 29.936417629465257,
+      "reverseM": 0.07794800486487312,
+      "reverseS": 2.7155,
+      "netM": 0.48694903991191063,
+      "allPeakNm": 11.82140740749457
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "ccdbbba0795915faa6a8137b6b366a79bb832e5bc2c1c8a2611e4d30fb379b26",
+      "traceHash": "484b0e488d6f7ed5b82bdaf421fc9906f7633ec530ee35d4ebde8f8665b37df7",
+      "n": 23220,
+      "active": 12188,
+      "torque": {
+        "t": 1.9525000000000001,
+        "nm": 11.967105368306463,
+        "rpm": 11.501683952747811,
+        "watts": 14.413822268783155
+      },
+      "speed": {
+        "t": 5.4315,
+        "nm": 11.511756706819128,
+        "rpm": 45.13316188634812,
+        "watts": 54.40840321509092
+      },
+      "power": {
+        "t": 5.582,
+        "nm": 11.553276111935128,
+        "rpm": 45.04775679510994,
+        "watts": 54.5013098940427
+      },
+      "reverse": {
+        "t": 8.1805,
+        "nm": 11.485281167352802,
+        "rpm": -15.96084477468927,
+        "watts": -19.196679908745168
+      },
+      "takeJ": 217.02112309117925,
+      "reverseJ": 31.10334375247207,
+      "reverseM": 0.08107231907381524,
+      "reverseS": 2.789,
+      "netM": 0.48588733751159047,
+      "allPeakNm": 11.967105368306463
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "ccb2ac6b6e2aed03b022ac5a5506cd1c78b0c270cd72a6023a70b2fb01ca9819",
+      "traceHash": "e6c60e107d4d8ee1293673eca4257e2bb320562e2f48ee1def210c21fd37d2d0",
+      "n": 46620,
+      "active": 24575,
+      "torque": {
+        "t": 2.5205,
+        "nm": 11.541543283072677,
+        "rpm": 26.873566939303455,
+        "watts": 32.48013434529179
+      },
+      "speed": {
+        "t": 5.74625,
+        "nm": 11.50310578646491,
+        "rpm": 42.35811326783253,
+        "watts": 51.024685794564
+      },
+      "power": {
+        "t": 5.7465,
+        "nm": 11.503107403733075,
+        "rpm": 42.358110288015666,
+        "watts": 51.02468937883583
+      },
+      "reverse": {
+        "t": 8.2625,
+        "nm": 11.51774400294978,
+        "rpm": -15.892263535716326,
+        "watts": -19.16822054825173
+      },
+      "takeJ": 216.6424579227988,
+      "reverseJ": 30.712314369896337,
+      "reverseM": 0.08001245556587662,
+      "reverseS": 2.8145000000000002,
+      "netM": 0.48616300639771365,
+      "allPeakNm": 11.592687429980977
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "ccb2ac6b6e2aed03b022ac5a5506cd1c78b0c270cd72a6023a70b2fb01ca9819",
+      "traceHash": "e6c60e107d4d8ee1293673eca4257e2bb320562e2f48ee1def210c21fd37d2d0",
+      "n": 46620,
+      "active": 24575,
+      "torque": {
+        "t": 2.5205,
+        "nm": 11.541543283057834,
+        "rpm": 26.873566939311193,
+        "watts": 32.480134345259366
+      },
+      "speed": {
+        "t": 5.74625,
+        "nm": 11.503105786463623,
+        "rpm": 42.358113267832074,
+        "watts": 51.02468579455775
+      },
+      "power": {
+        "t": 5.7465,
+        "nm": 11.503107403731807,
+        "rpm": 42.358110288015226,
+        "watts": 51.02468937882967
+      },
+      "reverse": {
+        "t": 8.2625,
+        "nm": 11.517744002968193,
+        "rpm": -15.892263535711063,
+        "watts": -19.168220548276025
+      },
+      "takeJ": 216.64245792280582,
+      "reverseJ": 30.712314369890056,
+      "reverseM": 0.08001245556585998,
+      "reverseS": 2.8145000000000002,
+      "netM": 0.486163006397746,
+      "allPeakNm": 11.592687429979604
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "0b118cb8dfa05ac9f9a2008fe93059da2965675b9500e99f38087c37a268067d",
+      "traceHash": "bfcbd4dac20155d1de537e2a404356853ed740719a39bed4fe162c33bc0b0bc8",
+      "n": 46440,
+      "active": 24369,
+      "torque": {
+        "t": 1.9525000000000001,
+        "nm": 11.967057299628804,
+        "rpm": 11.506771567063158,
+        "watts": 14.420140105992576
+      },
+      "speed": {
+        "t": 5.431,
+        "nm": 11.511669004689633,
+        "rpm": 45.133744307687984,
+        "watts": 54.408690813999684
+      },
+      "power": {
+        "t": 5.58175,
+        "nm": 11.553242615515426,
+        "rpm": 45.048162130103165,
+        "watts": 54.501642274016504
+      },
+      "reverse": {
+        "t": 8.180250000000001,
+        "nm": 11.485449846927901,
+        "rpm": -15.960173800501329,
+        "watts": -19.19615482589488
+      },
+      "takeJ": 217.01143705292657,
+      "reverseJ": 31.093074402786527,
+      "reverseM": 0.08104472017422916,
+      "reverseS": 2.78875,
+      "netM": 0.4858911242043876,
+      "allPeakNm": 11.967057299628804
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "0b118cb8dfa05ac9f9a2008fe93059da2965675b9500e99f38087c37a268067d",
+      "traceHash": "bfcbd4dac20155d1de537e2a404356853ed740719a39bed4fe162c33bc0b0bc8",
+      "n": 46440,
+      "active": 24804,
+      "torque": {
+        "t": 2.52625,
+        "nm": 11.821332366646214,
+        "rpm": 30.8381177415615,
+        "watts": 38.17533952582292
+      },
+      "speed": {
+        "t": 5.7867500000000005,
+        "nm": 11.374914661661732,
+        "rpm": 40.066673824888326,
+        "watts": 47.72655152695966
+      },
+      "power": {
+        "t": 5.75575,
+        "nm": 11.396496421900185,
+        "rpm": 40.0222471881091,
+        "watts": 47.76408322761845
+      },
+      "reverse": {
+        "t": 8.23575,
+        "nm": 11.549899651437352,
+        "rpm": -15.665456988487417,
+        "watts": -18.947411947118194
+      },
+      "takeJ": 215.9541534185866,
+      "reverseJ": 29.92289462846462,
+      "reverseM": 0.07791361118017463,
+      "reverseS": 2.714,
+      "netM": 0.4869574559175775,
+      "allPeakNm": 11.821332366646214
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "3102561719fa5f44cb9a63e50334bea0d9795e2522da72418ac3cd272b22b687",
+      "traceHash": "e26dc05deedc88992e52e8fd9281e3795daa29aa466e18bef6d9e052bb8aca5d",
+      "n": 46440,
+      "active": 24804,
+      "torque": {
+        "t": 2.52625,
+        "nm": 11.821332366646871,
+        "rpm": 30.838117741508785,
+        "watts": 38.17533952575978
+      },
+      "speed": {
+        "t": 5.7867500000000005,
+        "nm": 11.374914661663517,
+        "rpm": 40.06667382489084,
+        "watts": 47.72655152697015
+      },
+      "power": {
+        "t": 5.75575,
+        "nm": 11.39649642190284,
+        "rpm": 40.02224718810802,
+        "watts": 47.7640832276283
+      },
+      "reverse": {
+        "t": 8.23575,
+        "nm": 11.54989965143921,
+        "rpm": -15.665456988562594,
+        "watts": -18.94741194721217
+      },
+      "takeJ": 215.95415341865663,
+      "reverseJ": 29.922894628527597,
+      "reverseM": 0.07791361118033989,
+      "reverseS": 2.714,
+      "netM": 0.4869574559175719,
+      "allPeakNm": 11.821332366646871
+    },
+    {
+      "mode": "proportional",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "3102561719fa5f44cb9a63e50334bea0d9795e2522da72418ac3cd272b22b687",
+      "traceHash": "e26dc05deedc88992e52e8fd9281e3795daa29aa466e18bef6d9e052bb8aca5d",
+      "n": 46440,
+      "active": 24369,
+      "torque": {
+        "t": 1.9525000000000001,
+        "nm": 11.967057299627017,
+        "rpm": 11.506771567061469,
+        "watts": 14.420140105988304
+      },
+      "speed": {
+        "t": 5.431,
+        "nm": 11.511669004664224,
+        "rpm": 45.13374430773205,
+        "watts": 54.40869081393272
+      },
+      "power": {
+        "t": 5.58175,
+        "nm": 11.553242615507044,
+        "rpm": 45.048162130061435,
+        "watts": 54.50164227392648
+      },
+      "reverse": {
+        "t": 8.180250000000001,
+        "nm": 11.485449846925535,
+        "rpm": -15.960173800537909,
+        "watts": -19.19615482593492
+      },
+      "takeJ": 217.01143705300635,
+      "reverseJ": 31.09307440285669,
+      "reverseM": 0.08104472017441029,
+      "reverseS": 2.78875,
+      "netM": 0.4858911242044193,
+      "allPeakNm": 11.967057299627017
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "e30ae40aa4b7804a17979f8f1f0001cf3caf52c57c494a55351e4453999c2376",
+      "traceHash": "cd8d3a79fa46b9a8ad608e52f54e6b5aeb667fcbfaac426f1a1a9e683427d89f",
+      "n": 21410,
+      "active": 11230,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.587040221464544,
+        "rpm": 26.907946005615006,
+        "watts": 58.01002845957699
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.481747361771507,
+        "rpm": 42.45759171313442,
+        "watts": 91.06489250494683
+      },
+      "power": {
+        "t": 5.515,
+        "nm": 20.481747361771507,
+        "rpm": 42.45759171313442,
+        "watts": 91.06489250494683
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.50532169441543,
+        "rpm": -12.131742843053337,
+        "watts": -26.050640220778934
+      },
+      "takeJ": 371.4946402778748,
+      "reverseJ": 37.61580879545759,
+      "reverseM": 0.055041993171021764,
+      "reverseS": 2.555,
+      "netM": 0.4902597614509403,
+      "allPeakNm": 20.716932505506346
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "e30ae40aa4b7804a17979f8f1f0001cf3caf52c57c494a55351e4453999c2376",
+      "traceHash": "cd8d3a79fa46b9a8ad608e52f54e6b5aeb667fcbfaac426f1a1a9e683427d89f",
+      "n": 21410,
+      "active": 11230,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.58704022146233,
+        "rpm": 26.907946005615287,
+        "watts": 58.010028459571366
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.48174736176301,
+        "rpm": 42.45759171314052,
+        "watts": 91.06489250492213
+      },
+      "power": {
+        "t": 5.515,
+        "nm": 20.48174736176301,
+        "rpm": 42.45759171314052,
+        "watts": 91.06489250492213
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.505321694413194,
+        "rpm": -12.131742843056395,
+        "watts": -26.050640220782668
+      },
+      "takeJ": 371.4946402778776,
+      "reverseJ": 37.6158087954661,
+      "reverseM": 0.05504199317103421,
+      "reverseS": 2.555,
+      "netM": 0.4902597614509333,
+      "allPeakNm": 20.716932505496963
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "7ef51206e0f388afad3987fa18cabe2c97ce55f8fa0bcaefde5785b1f4f66ac8",
+      "traceHash": "f5107bd35c3ef8957bde88ba2936cb6b2a0f303ed844eb79bdf0059dbb89fe02",
+      "n": 21340,
+      "active": 10938,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.300061478852847,
+        "rpm": 12.789476575099442,
+        "watts": 28.5274035519247
+      },
+      "speed": {
+        "t": 4.863,
+        "nm": 20.463726735651303,
+        "rpm": 45.594103238515196,
+        "watts": 97.7061777351693
+      },
+      "power": {
+        "t": 4.9725,
+        "nm": 20.48790385534808,
+        "rpm": 45.56498153537962,
+        "watts": 97.75913361867244
+      },
+      "reverse": {
+        "t": 7.4455,
+        "nm": 20.42217823749328,
+        "rpm": -13.684692059229118,
+        "watts": -29.26615775896454
+      },
+      "takeJ": 372.0473204450944,
+      "reverseJ": 36.17474106780612,
+      "reverseM": 0.05308900051681542,
+      "reverseS": 2.2525,
+      "netM": 0.4928958850968023,
+      "allPeakNm": 21.300061478852847
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "7ef51206e0f388afad3987fa18cabe2c97ce55f8fa0bcaefde5785b1f4f66ac8",
+      "traceHash": "f5107bd35c3ef8957bde88ba2936cb6b2a0f303ed844eb79bdf0059dbb89fe02",
+      "n": 21340,
+      "active": 11168,
+      "torque": {
+        "t": 2.459,
+        "nm": 21.16569541885713,
+        "rpm": 36.823755076905364,
+        "watts": 81.61861736692973
+      },
+      "speed": {
+        "t": 5.5705,
+        "nm": 20.23727175303125,
+        "rpm": 41.06171002709027,
+        "watts": 87.01970632297521
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.246557260766238,
+        "rpm": 41.05524024834069,
+        "watts": 87.04591642943794
+      },
+      "reverse": {
+        "t": 7.6655,
+        "nm": 20.657512486076985,
+        "rpm": -10.692495230099642,
+        "watts": -23.130536552627067
+      },
+      "takeJ": 370.4069563391281,
+      "reverseJ": 38.57967346191173,
+      "reverseM": 0.05629552602002015,
+      "reverseS": 2.5605,
+      "netM": 0.487640966146704,
+      "allPeakNm": 21.16569541885713
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "3e3c48e9b89821de9e30ce95a6fe8d6b2f052557b0a6f3a94f45dd413e16e8ee",
+      "traceHash": "440e219ee5c44627d3de66a8adb39ebaefde9d188b4b646ad0014c64e067c518",
+      "n": 21340,
+      "active": 11168,
+      "torque": {
+        "t": 2.459,
+        "nm": 21.165695418853353,
+        "rpm": 36.823755076929125,
+        "watts": 81.61861736696783
+      },
+      "speed": {
+        "t": 5.5705,
+        "nm": 20.237271753006837,
+        "rpm": 41.061710027109605,
+        "watts": 87.01970632291122
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.246557260774026,
+        "rpm": 41.05524024833438,
+        "watts": 87.04591642945806
+      },
+      "reverse": {
+        "t": 7.6655,
+        "nm": 20.657512486086464,
+        "rpm": -10.692495230034487,
+        "watts": -23.130536552496736
+      },
+      "takeJ": 370.4069563390789,
+      "reverseJ": 38.579673461802855,
+      "reverseM": 0.0562955260198623,
+      "reverseS": 2.5605,
+      "netM": 0.4876409661467859,
+      "allPeakNm": 21.165695418853353
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "3e3c48e9b89821de9e30ce95a6fe8d6b2f052557b0a6f3a94f45dd413e16e8ee",
+      "traceHash": "440e219ee5c44627d3de66a8adb39ebaefde9d188b4b646ad0014c64e067c518",
+      "n": 21340,
+      "active": 10938,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.300061478844352,
+        "rpm": 12.789476575131394,
+        "watts": 28.527403551984587
+      },
+      "speed": {
+        "t": 4.863,
+        "nm": 20.463726735661833,
+        "rpm": 45.59410323851538,
+        "watts": 97.70617773521998
+      },
+      "power": {
+        "t": 4.9725,
+        "nm": 20.48790385535359,
+        "rpm": 45.56498153540218,
+        "watts": 97.75913361874714
+      },
+      "reverse": {
+        "t": 7.4455,
+        "nm": 20.422178237490748,
+        "rpm": -13.6846920592268,
+        "watts": -29.266157758955952
+      },
+      "takeJ": 372.0473204450766,
+      "reverseJ": 36.174741067748734,
+      "reverseM": 0.05308900051672994,
+      "reverseS": 2.2525,
+      "netM": 0.49289588509685883,
+      "allPeakNm": 21.300061478844352
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "a4031159ca84717cfe607904300fd3cdad67cffc5fc9cb4e7176d948b8e97dd9",
+      "traceHash": "ae26883d8b5324ca26f302e3c50bb7967f7cda318a85efbe1be0bdc4743661c9",
+      "n": 42800,
+      "active": 22456,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.586974363012096,
+        "rpm": 26.91878513143261,
+        "watts": 58.03321055342649
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.481759203843676,
+        "rpm": 42.457694972868566,
+        "watts": 91.06516663266419
+      },
+      "power": {
+        "t": 5.51525,
+        "nm": 20.481767888235854,
+        "rpm": 42.45768130080306,
+        "watts": 91.06517592038514
+      },
+      "reverse": {
+        "t": 7.54075,
+        "nm": 20.505370358219903,
+        "rpm": -12.130395729874536,
+        "watts": -26.047809365370682
+      },
+      "takeJ": 371.4814601144567,
+      "reverseJ": 37.595456769215545,
+      "reverseM": 0.05501222530217713,
+      "reverseS": 2.55025,
+      "netM": 0.4902704356534581,
+      "allPeakNm": 20.722599382086155
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "a4031159ca84717cfe607904300fd3cdad67cffc5fc9cb4e7176d948b8e97dd9",
+      "traceHash": "ae26883d8b5324ca26f302e3c50bb7967f7cda318a85efbe1be0bdc4743661c9",
+      "n": 42800,
+      "active": 22456,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.586974363015912,
+        "rpm": 26.918785131432376,
+        "watts": 58.033210553436746
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.4817592038548,
+        "rpm": 42.457694972875466,
+        "watts": 91.06516663272845
+      },
+      "power": {
+        "t": 5.51525,
+        "nm": 20.481767888246956,
+        "rpm": 42.45768130080988,
+        "watts": 91.06517592044912
+      },
+      "reverse": {
+        "t": 7.54075,
+        "nm": 20.505370358224027,
+        "rpm": -12.130395729880538,
+        "watts": -26.047809365388815
+      },
+      "takeJ": 371.48146011446966,
+      "reverseJ": 37.595456769231156,
+      "reverseM": 0.0550122253021998,
+      "reverseS": 2.55025,
+      "netM": 0.4902704356534558,
+      "allPeakNm": 20.722599382084038
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "9ad0ea6f7c3a40a4b46aa66f48a0acafda4a0fc6006146fa02710f685ad53a73",
+      "traceHash": "7d16f54a3e2dd3fea989e08e8e86fceef4b15c27253a785b05e65daa24387063",
+      "n": 42680,
+      "active": 21875,
+      "torque": {
+        "t": 1.92425,
+        "nm": 21.299978297249748,
+        "rpm": 12.794749649402815,
+        "watts": 28.539053888476822
+      },
+      "speed": {
+        "t": 4.86275,
+        "nm": 20.463704078142623,
+        "rpm": 45.59416688581721,
+        "watts": 97.70620594779855
+      },
+      "power": {
+        "t": 4.97225,
+        "nm": 20.487867445484437,
+        "rpm": 45.564955364107455,
+        "watts": 97.75890373699475
+      },
+      "reverse": {
+        "t": 7.445250000000001,
+        "nm": 20.422431161583148,
+        "rpm": -13.683867659524132,
+        "watts": -29.264757126172306
+      },
+      "takeJ": 372.0401651945116,
+      "reverseJ": 36.16553368087189,
+      "reverseM": 0.05307528628220063,
+      "reverseS": 2.2525,
+      "netM": 0.4928993854049896,
+      "allPeakNm": 21.299978297249748
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "9ad0ea6f7c3a40a4b46aa66f48a0acafda4a0fc6006146fa02710f685ad53a73",
+      "traceHash": "7d16f54a3e2dd3fea989e08e8e86fceef4b15c27253a785b05e65daa24387063",
+      "n": 42680,
+      "active": 22336,
+      "torque": {
+        "t": 2.459,
+        "nm": 21.165563324460273,
+        "rpm": 36.83190260950963,
+        "watts": 81.63616660776188
+      },
+      "speed": {
+        "t": 5.57,
+        "nm": 20.23775354286715,
+        "rpm": 41.061560278196254,
+        "watts": 87.02146064416269
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.24647778708409,
+        "rpm": 41.055750053540386,
+        "watts": 87.04665564080018
+      },
+      "reverse": {
+        "t": 7.66525,
+        "nm": 20.65736570426851,
+        "rpm": -10.69409850231171,
+        "watts": -23.133840452169686
+      },
+      "takeJ": 370.4006734747321,
+      "reverseJ": 38.569186572005854,
+      "reverseM": 0.05628042695048402,
+      "reverseS": 2.56025,
+      "netM": 0.4876457634358761,
+      "allPeakNm": 21.165563324460273
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "420c0bf8afa022753f5e45833a4d237eabe3e877b97ce4c2ad7a67f29a59edb4",
+      "traceHash": "0769aefd9bf6474784bbf52335d245614d9ebc1c7c883b36f1263e1b44cf58ba",
+      "n": 42680,
+      "active": 22336,
+      "torque": {
+        "t": 2.459,
+        "nm": 21.165563324460837,
+        "rpm": 36.831902609472934,
+        "watts": 81.63616660768272
+      },
+      "speed": {
+        "t": 5.57,
+        "nm": 20.237753542874792,
+        "rpm": 41.06156027817901,
+        "watts": 87.02146064415899
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.24647778709212,
+        "rpm": 41.0557500535225,
+        "watts": 87.0466556407968
+      },
+      "reverse": {
+        "t": 7.66525,
+        "nm": 20.65736570426484,
+        "rpm": -10.694098502291498,
+        "watts": -23.13384045212185
+      },
+      "takeJ": 370.4006734747106,
+      "reverseJ": 38.569186572045915,
+      "reverseM": 0.05628042695054223,
+      "reverseS": 2.56025,
+      "netM": 0.4876457634357854,
+      "allPeakNm": 21.165563324460837
+    },
+    {
+      "mode": "proportional",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "420c0bf8afa022753f5e45833a4d237eabe3e877b97ce4c2ad7a67f29a59edb4",
+      "traceHash": "0769aefd9bf6474784bbf52335d245614d9ebc1c7c883b36f1263e1b44cf58ba",
+      "n": 42680,
+      "active": 21875,
+      "torque": {
+        "t": 1.92425,
+        "nm": 21.29997829725947,
+        "rpm": 12.794749649393392,
+        "watts": 28.539053888468832
+      },
+      "speed": {
+        "t": 4.86275,
+        "nm": 20.46370407815371,
+        "rpm": 45.59416688581125,
+        "watts": 97.70620594783871
+      },
+      "power": {
+        "t": 4.97225,
+        "nm": 20.487867445476738,
+        "rpm": 45.564955364104364,
+        "watts": 97.7589037369514
+      },
+      "reverse": {
+        "t": 7.445250000000001,
+        "nm": 20.42243116158101,
+        "rpm": -13.683867659534162,
+        "watts": -29.264757126190688
+      },
+      "takeJ": 372.0401651944966,
+      "reverseJ": 36.165533680950894,
+      "reverseM": 0.05307528628231643,
+      "reverseS": 2.2525,
+      "netM": 0.4928993854048648,
+      "allPeakNm": 21.29997829725947
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "53b5739b13c32f413a1c8e72473a6be51f83bbe47f441721f2f4143e060a0d0e",
+      "traceHash": "bcc0115fc976b817867b5bd64c6d5feb97b5d5967796f6dba90e24280d04272a",
+      "n": 23320,
+      "active": 12291,
+      "torque": {
+        "t": 2.521,
+        "nm": 11.541991867336295,
+        "rpm": 26.869069941244724,
+        "watts": 32.47596134098428
+      },
+      "speed": {
+        "t": 5.747,
+        "nm": 11.503764044260365,
+        "rpm": 42.3551452378458,
+        "watts": 51.024030148535175
+      },
+      "power": {
+        "t": 5.7475000000000005,
+        "nm": 11.503764928116636,
+        "rpm": 42.35514350151668,
+        "watts": 51.024031977103235
+      },
+      "reverse": {
+        "t": 8.2645,
+        "nm": 11.518663041006208,
+        "rpm": -15.893235360475163,
+        "watts": -19.170922288290175
+      },
+      "takeJ": 216.65499795716775,
+      "reverseJ": 30.728676221393897,
+      "reverseM": 0.08004985198929396,
+      "reverseS": 2.8155,
+      "netM": 0.48613693363452004,
+      "allPeakNm": 11.600815426601846
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "53b5739b13c32f413a1c8e72473a6be51f83bbe47f441721f2f4143e060a0d0e",
+      "traceHash": "bcc0115fc976b817867b5bd64c6d5feb97b5d5967796f6dba90e24280d04272a",
+      "n": 23320,
+      "active": 12291,
+      "torque": {
+        "t": 2.521,
+        "nm": 11.541991867340387,
+        "rpm": 26.86906994126462,
+        "watts": 32.47596134101984
+      },
+      "speed": {
+        "t": 5.747,
+        "nm": 11.50376404426601,
+        "rpm": 42.35514523784704,
+        "watts": 51.024030148561714
+      },
+      "power": {
+        "t": 5.7475000000000005,
+        "nm": 11.503764928122273,
+        "rpm": 42.35514350151784,
+        "watts": 51.02403197712963
+      },
+      "reverse": {
+        "t": 8.2645,
+        "nm": 11.51866304100565,
+        "rpm": -15.893235360464567,
+        "watts": -19.170922288276465
+      },
+      "takeJ": 216.65499795717966,
+      "reverseJ": 30.728676221392398,
+      "reverseM": 0.08004985198928842,
+      "reverseS": 2.8155,
+      "netM": 0.4861369336345563,
+      "allPeakNm": 11.600815426607337
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "0a2f1574beaae4238c120ab0cdf2cb0c35fc09abe202809ba2ea49cdee8c2c13",
+      "traceHash": "261d2ca35ea0ea1887e02ed86329ef60949722b4708f45c0645b1b00232e2ee2",
+      "n": 23200,
+      "active": 12181,
+      "torque": {
+        "t": 1.952,
+        "nm": 11.966993799433562,
+        "rpm": 11.49829037408363,
+        "watts": 14.409435122109883
+      },
+      "speed": {
+        "t": 5.4405,
+        "nm": 11.512876210561004,
+        "rpm": 45.099267823416824,
+        "watts": 54.37283081411408
+      },
+      "power": {
+        "t": 5.5875,
+        "nm": 11.557982385761234,
+        "rpm": 45.00702265598737,
+        "watts": 54.47420869539098
+      },
+      "reverse": {
+        "t": 8.185,
+        "nm": 11.490063285886587,
+        "rpm": -15.606068317520664,
+        "watts": -18.777792794099874
+      },
+      "takeJ": 216.7202586045971,
+      "reverseJ": 30.604314359575596,
+      "reverseM": 0.07974993141666263,
+      "reverseS": 2.7935,
+      "netM": 0.4863001718857148,
+      "allPeakNm": 11.966993799433562
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "0a2f1574beaae4238c120ab0cdf2cb0c35fc09abe202809ba2ea49cdee8c2c13",
+      "traceHash": "261d2ca35ea0ea1887e02ed86329ef60949722b4708f45c0645b1b00232e2ee2",
+      "n": 23200,
+      "active": 12424,
+      "torque": {
+        "t": 2.528,
+        "nm": 11.830495535261853,
+        "rpm": 30.773684131350386,
+        "watts": 38.12510476130674
+      },
+      "speed": {
+        "t": 5.79,
+        "nm": 11.36613606457731,
+        "rpm": 40.134207902355456,
+        "watts": 47.77010157525289
+      },
+      "power": {
+        "t": 5.7565,
+        "nm": 11.389976838056342,
+        "rpm": 40.08387077403693,
+        "watts": 47.81026074617024
+      },
+      "reverse": {
+        "t": 8.23,
+        "nm": 11.545128196262594,
+        "rpm": -16.009000149196154,
+        "watts": -19.354929167959604
+      },
+      "takeJ": 216.2786254341694,
+      "reverseJ": 30.439937449345877,
+      "reverseM": 0.0792720678963517,
+      "reverseS": 2.7195,
+      "netM": 0.486512056660503,
+      "allPeakNm": 11.830495535261853
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "5ed4f39e61cbd963f00be7639eb86915eac4f8d1465cad929a76ed2a70283acf",
+      "traceHash": "122b333a46acaae64b7d91706d778561b80e2ecd96bc3c981284ef47dbc541aa",
+      "n": 23200,
+      "active": 12424,
+      "torque": {
+        "t": 2.528,
+        "nm": 11.83049553526467,
+        "rpm": 30.773684131321993,
+        "watts": 38.12510476128064
+      },
+      "speed": {
+        "t": 5.79,
+        "nm": 11.366136064565378,
+        "rpm": 40.13420790236962,
+        "watts": 47.770101575219606
+      },
+      "power": {
+        "t": 5.7565,
+        "nm": 11.389976838065465,
+        "rpm": 40.08387077403695,
+        "watts": 47.81026074620857
+      },
+      "reverse": {
+        "t": 8.23,
+        "nm": 11.545128196270918,
+        "rpm": -16.00900014918629,
+        "watts": -19.354929167961632
+      },
+      "takeJ": 216.2786254341235,
+      "reverseJ": 30.439937449263688,
+      "reverseM": 0.07927206789613829,
+      "reverseS": 2.7195,
+      "netM": 0.48651205666060054,
+      "allPeakNm": 11.83049553526467
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "5ed4f39e61cbd963f00be7639eb86915eac4f8d1465cad929a76ed2a70283acf",
+      "traceHash": "122b333a46acaae64b7d91706d778561b80e2ecd96bc3c981284ef47dbc541aa",
+      "n": 23200,
+      "active": 12181,
+      "torque": {
+        "t": 1.952,
+        "nm": 11.966993799444596,
+        "rpm": 11.498290374079666,
+        "watts": 14.409435122118206
+      },
+      "speed": {
+        "t": 5.4405,
+        "nm": 11.512876210573703,
+        "rpm": 45.09926782342002,
+        "watts": 54.372830814177924
+      },
+      "power": {
+        "t": 5.5875,
+        "nm": 11.557982385767055,
+        "rpm": 45.007022655992984,
+        "watts": 54.4742086954252
+      },
+      "reverse": {
+        "t": 8.185,
+        "nm": 11.490063285899454,
+        "rpm": -15.60606831749316,
+        "watts": -18.77779279408781
+      },
+      "takeJ": 216.7202586045821,
+      "reverseJ": 30.60431435949129,
+      "reverseM": 0.07974993141644263,
+      "reverseS": 2.7935,
+      "netM": 0.4863001718858889,
+      "allPeakNm": 11.966993799444596
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "e536974ce1c18d5abab8bbb89d5e1452af9c925416a1aeac1885f6e6cde7f343",
+      "traceHash": "cd4ef93c01ba247187af34347fd71e659650e8b9c770ab67846eeb2d41241910",
+      "n": 46620,
+      "active": 24575,
+      "torque": {
+        "t": 2.52025,
+        "nm": 11.541904296221714,
+        "rpm": 26.868050340675595,
+        "watts": 32.47448258425436
+      },
+      "speed": {
+        "t": 5.74625,
+        "nm": 11.50376645760752,
+        "rpm": 42.355840871193294,
+        "watts": 51.02487886248667
+      },
+      "power": {
+        "t": 5.7465,
+        "nm": 11.5037680403286,
+        "rpm": 42.355836815233175,
+        "watts": 51.02488099653471
+      },
+      "reverse": {
+        "t": 8.2625,
+        "nm": 11.518514333449632,
+        "rpm": -15.89050057886088,
+        "watts": -19.167376051652088
+      },
+      "takeJ": 216.6405495519304,
+      "reverseJ": 30.710073016868037,
+      "reverseM": 0.08000141615469263,
+      "reverseS": 2.81425,
+      "netM": 0.4861428534587812,
+      "allPeakNm": 11.59354880461896
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "e536974ce1c18d5abab8bbb89d5e1452af9c925416a1aeac1885f6e6cde7f343",
+      "traceHash": "cd4ef93c01ba247187af34347fd71e659650e8b9c770ab67846eeb2d41241910",
+      "n": 46620,
+      "active": 24575,
+      "torque": {
+        "t": 2.52025,
+        "nm": 11.541904296215455,
+        "rpm": 26.868050340696804,
+        "watts": 32.47448258426238
+      },
+      "speed": {
+        "t": 5.74625,
+        "nm": 11.503766457606567,
+        "rpm": 42.35584087119461,
+        "watts": 51.02487886248401
+      },
+      "power": {
+        "t": 5.7465,
+        "nm": 11.503768040334306,
+        "rpm": 42.35583681523449,
+        "watts": 51.0248809965616
+      },
+      "reverse": {
+        "t": 8.2625,
+        "nm": 11.518514333456656,
+        "rpm": -15.890500578850078,
+        "watts": -19.167376051650745
+      },
+      "takeJ": 216.64054955193603,
+      "reverseJ": 30.71007301686782,
+      "reverseM": 0.08000141615469125,
+      "reverseS": 2.81425,
+      "netM": 0.48614285345879593,
+      "allPeakNm": 11.593548804617681
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "6d980237f3016afcf6e882e84f4bea64b56233ef479561ee14a217aa5e16e01d",
+      "traceHash": "ba31e29de5b82dad7e9a557b1152d23ed3f3c46703f6af280e69c14555f33b44",
+      "n": 46400,
+      "active": 24351,
+      "torque": {
+        "t": 1.952,
+        "nm": 11.96694509297978,
+        "rpm": 11.503367584022156,
+        "watts": 14.415739110165145
+      },
+      "speed": {
+        "t": 5.44025,
+        "nm": 11.512846260004078,
+        "rpm": 45.09986466026226,
+        "watts": 54.3734089239891
+      },
+      "power": {
+        "t": 5.587,
+        "nm": 11.55786230332858,
+        "rpm": 45.00777435117316,
+        "watts": 54.47455253607653
+      },
+      "reverse": {
+        "t": 8.185,
+        "nm": 11.490262167305632,
+        "rpm": -15.605617705669022,
+        "watts": -18.77757561671096
+      },
+      "takeJ": 216.71038265572733,
+      "reverseJ": 30.5943601227665,
+      "reverseM": 0.0797231902404788,
+      "reverseS": 2.79325,
+      "netM": 0.48630360223258257,
+      "allPeakNm": 11.96694509297978
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "6d980237f3016afcf6e882e84f4bea64b56233ef479561ee14a217aa5e16e01d",
+      "traceHash": "ba31e29de5b82dad7e9a557b1152d23ed3f3c46703f6af280e69c14555f33b44",
+      "n": 46400,
+      "active": 24840,
+      "torque": {
+        "t": 2.527,
+        "nm": 11.830416722901582,
+        "rpm": 30.77448353866004,
+        "watts": 38.12584114799877
+      },
+      "speed": {
+        "t": 5.79,
+        "nm": 11.366017139097899,
+        "rpm": 40.134243230295,
+        "watts": 47.769643798922445
+      },
+      "power": {
+        "t": 5.7562500000000005,
+        "nm": 11.389949560674834,
+        "rpm": 40.0846813329993,
+        "watts": 47.811113043780765
+      },
+      "reverse": {
+        "t": 8.23,
+        "nm": 11.545024457430209,
+        "rpm": -16.009555153967383,
+        "watts": -19.355426250507225
+      },
+      "takeJ": 216.2693347688059,
+      "reverseJ": 30.426598269111956,
+      "reverseM": 0.07923812542000166,
+      "reverseS": 2.7182500000000003,
+      "netM": 0.48652031817199975,
+      "allPeakNm": 11.830416722901582
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "5b2609cb5c42bf050e5b859d5dcd65e091dbb24a5fcb12c71caf400710df909e",
+      "traceHash": "cd9da8cfef4ebffad65cccf3450a99e878de0601ac4010c056b44be36908f9aa",
+      "n": 46400,
+      "active": 24840,
+      "torque": {
+        "t": 2.527,
+        "nm": 11.830416722908508,
+        "rpm": 30.774483538663024,
+        "watts": 38.12584114802479
+      },
+      "speed": {
+        "t": 5.79,
+        "nm": 11.366017139103999,
+        "rpm": 40.13424323029405,
+        "watts": 47.76964379894695
+      },
+      "power": {
+        "t": 5.7562500000000005,
+        "nm": 11.389949560664183,
+        "rpm": 40.08468133303343,
+        "watts": 47.811113043776764
+      },
+      "reverse": {
+        "t": 8.23,
+        "nm": 11.54502445741457,
+        "rpm": -16.00955515401147,
+        "watts": -19.355426250534308
+      },
+      "takeJ": 216.26933476887507,
+      "reverseJ": 30.4265982692652,
+      "reverseM": 0.07923812542040225,
+      "reverseS": 2.7182500000000003,
+      "netM": 0.48652031817176156,
+      "allPeakNm": 11.830416722908508
+    },
+    {
+      "mode": "allocated",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "5b2609cb5c42bf050e5b859d5dcd65e091dbb24a5fcb12c71caf400710df909e",
+      "traceHash": "cd9da8cfef4ebffad65cccf3450a99e878de0601ac4010c056b44be36908f9aa",
+      "n": 46400,
+      "active": 24351,
+      "torque": {
+        "t": 1.952,
+        "nm": 11.966945092985565,
+        "rpm": 11.503367584036988,
+        "watts": 14.415739110190701
+      },
+      "speed": {
+        "t": 5.44025,
+        "nm": 11.512846260016131,
+        "rpm": 45.09986466024023,
+        "watts": 54.37340892401948
+      },
+      "power": {
+        "t": 5.587,
+        "nm": 11.557862303320652,
+        "rpm": 45.00777435118825,
+        "watts": 54.47455253605742
+      },
+      "reverse": {
+        "t": 8.185,
+        "nm": 11.490262167305051,
+        "rpm": -15.605617705667276,
+        "watts": -18.777575616707914
+      },
+      "takeJ": 216.7103826558142,
+      "reverseJ": 30.594360122904284,
+      "reverseM": 0.07972319024083671,
+      "reverseS": 2.79325,
+      "netM": 0.48630360223245267,
+      "allPeakNm": 11.966945092985565
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "f51617b918c7f49f757c94cea0dd846f8e819c5a38d24df4f2d9cbf07ba9e3b1",
+      "traceHash": "2d4513d3d8e9b5efc60d247744347327dedffa96bf487f7a7553edddf2efbea1",
+      "n": 21410,
+      "active": 11230,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.5867043454217,
+        "rpm": 26.905866334380654,
+        "watts": 58.00459860295894
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.481503007486513,
+        "rpm": 42.45716311158627,
+        "watts": 91.06288679717645
+      },
+      "power": {
+        "t": 5.515,
+        "nm": 20.481503007486513,
+        "rpm": 42.45716311158627,
+        "watts": 91.06288679717645
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.50510805388633,
+        "rpm": -12.133753870470446,
+        "watts": -26.05468706362032
+      },
+      "takeJ": 371.49151991744304,
+      "reverseJ": 37.62572030798289,
+      "reverseM": 0.055057039879013475,
+      "reverseS": 2.555,
+      "netM": 0.4902478873164163,
+      "allPeakNm": 20.71690529860689
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "f51617b918c7f49f757c94cea0dd846f8e819c5a38d24df4f2d9cbf07ba9e3b1",
+      "traceHash": "2d4513d3d8e9b5efc60d247744347327dedffa96bf487f7a7553edddf2efbea1",
+      "n": 21410,
+      "active": 11230,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.586704345424824,
+        "rpm": 26.905866334381514,
+        "watts": 58.00459860296958
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.481503007484353,
+        "rpm": 42.45716311159421,
+        "watts": 91.06288679718391
+      },
+      "power": {
+        "t": 5.515,
+        "nm": 20.481503007484353,
+        "rpm": 42.45716311159421,
+        "watts": 91.06288679718391
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.505108053890996,
+        "rpm": -12.133753870474553,
+        "watts": -26.05468706363506
+      },
+      "takeJ": 371.49151991746146,
+      "reverseJ": 37.62572030800002,
+      "reverseM": 0.05505703987903836,
+      "reverseS": 2.555,
+      "netM": 0.4902478873164188,
+      "allPeakNm": 20.716905298604598
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "c2971ddfd7084905c240f001070911446075b919bd93bc7f6fab8835993d31cd",
+      "traceHash": "10891613712c6fd587e93ddeb41c858811abd7524c3ad0cae79fa8065634399e",
+      "n": 21330,
+      "active": 10933,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.298815060967996,
+        "rpm": 12.791804113644089,
+        "watts": 28.53092556848031
+      },
+      "speed": {
+        "t": 4.9095,
+        "nm": 20.465981536716054,
+        "rpm": 45.47152793381305,
+        "watts": 97.4542410329401
+      },
+      "power": {
+        "t": 5.014,
+        "nm": 20.492874100610816,
+        "rpm": 45.439666484235346,
+        "watts": 97.51392221368364
+      },
+      "reverse": {
+        "t": 7.432,
+        "nm": 20.41649159634871,
+        "rpm": -13.490060476121297,
+        "watts": -28.841884203573482
+      },
+      "takeJ": 371.6716331756973,
+      "reverseJ": 35.476930896062115,
+      "reverseM": 0.0520738718976895,
+      "reverseS": 2.2675,
+      "netM": 0.4932810171639465,
+      "allPeakNm": 21.298815060967996
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "c2971ddfd7084905c240f001070911446075b919bd93bc7f6fab8835993d31cd",
+      "traceHash": "10891613712c6fd587e93ddeb41c858811abd7524c3ad0cae79fa8065634399e",
+      "n": 21330,
+      "active": 11163,
+      "torque": {
+        "t": 2.46,
+        "nm": 21.17453486663382,
+        "rpm": 36.75384245899216,
+        "watts": 81.4976801339791
+      },
+      "speed": {
+        "t": 5.571,
+        "nm": 20.231971519997575,
+        "rpm": 41.14887373482128,
+        "watts": 87.18158809161055
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.24192552975717,
+        "rpm": 41.14107730608286,
+        "watts": 87.20795459500451
+      },
+      "reverse": {
+        "t": 7.666,
+        "nm": 20.66255789933992,
+        "rpm": -10.908963864825088,
+        "watts": -23.604576050208543
+      },
+      "takeJ": 370.7256555646907,
+      "reverseJ": 39.209797095462335,
+      "reverseM": 0.05721374602156232,
+      "reverseS": 2.5580000000000003,
+      "netM": 0.4872469725545469,
+      "allPeakNm": 21.17453486663382
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "left",
+      "framesHash": "4a24c63f2b7967d9c3e7afe47e86f792f9f3039251a586081e428a41a4377cfe",
+      "traceHash": "c31fee8b0dfeb63eb98ee4afff179fe8fa319f2c43f225c0fff9cd0b482221cd",
+      "n": 21330,
+      "active": 11163,
+      "torque": {
+        "t": 2.46,
+        "nm": 21.17453486663794,
+        "rpm": 36.753842458976536,
+        "watts": 81.49768013396033
+      },
+      "speed": {
+        "t": 5.571,
+        "nm": 20.23197151999983,
+        "rpm": 41.14887373482838,
+        "watts": 87.18158809163532
+      },
+      "power": {
+        "t": 5.5600000000000005,
+        "nm": 20.241925529752226,
+        "rpm": 41.14107730609123,
+        "watts": 87.20795459500096
+      },
+      "reverse": {
+        "t": 7.666,
+        "nm": 20.66255789934314,
+        "rpm": -10.908963864830607,
+        "watts": -23.604576050224157
+      },
+      "takeJ": 370.72565556474706,
+      "reverseJ": 39.20979709552182,
+      "reverseM": 0.05721374602164899,
+      "reverseS": 2.5580000000000003,
+      "netM": 0.4872469725545445,
+      "allPeakNm": 21.17453486663794
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "side": "right",
+      "framesHash": "4a24c63f2b7967d9c3e7afe47e86f792f9f3039251a586081e428a41a4377cfe",
+      "traceHash": "c31fee8b0dfeb63eb98ee4afff179fe8fa319f2c43f225c0fff9cd0b482221cd",
+      "n": 21330,
+      "active": 10933,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.298815060965346,
+        "rpm": 12.791804113651162,
+        "watts": 28.53092556849253
+      },
+      "speed": {
+        "t": 4.9095,
+        "nm": 20.465981536720093,
+        "rpm": 45.471527933792004,
+        "watts": 97.45424103291424
+      },
+      "power": {
+        "t": 5.014,
+        "nm": 20.492874100613747,
+        "rpm": 45.4396664841996,
+        "watts": 97.5139222136209
+      },
+      "reverse": {
+        "t": 7.432,
+        "nm": 20.41649159637408,
+        "rpm": -13.490060476150125,
+        "watts": -28.841884203670954
+      },
+      "takeJ": 371.6716331757774,
+      "reverseJ": 35.47693089614864,
+      "reverseM": 0.052073871897815975,
+      "reverseS": 2.2675,
+      "netM": 0.4932810171639389,
+      "allPeakNm": 21.298815060965346
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "3d9fe5f1fad53013fe7c288e13d1519cf01ccfa4a8bd5f3fcb4c106b7934e386",
+      "traceHash": "a0080180e9224904ae934172b5c93249ee366378a3e949f4b14e3f2c5dd96b75",
+      "n": 42800,
+      "active": 22456,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.586638526396072,
+        "rpm": 26.91669544103238,
+        "watts": 58.027758841445255
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.48151486273667,
+        "rpm": 42.45726553510035,
+        "watts": 91.06315918677001
+      },
+      "power": {
+        "t": 5.51525,
+        "nm": 20.481523554247026,
+        "rpm": 42.45725155089764,
+        "watts": 91.06316783662031
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.50520573589936,
+        "rpm": -12.132383468276519,
+        "watts": -26.051868517858047
+      },
+      "takeJ": 371.4783556447493,
+      "reverseJ": 37.60538719581194,
+      "reverseM": 0.05502729945608981,
+      "reverseS": 2.55025,
+      "netM": 0.49025855865985773,
+      "allPeakNm": 20.722580911491804
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "3d9fe5f1fad53013fe7c288e13d1519cf01ccfa4a8bd5f3fcb4c106b7934e386",
+      "traceHash": "a0080180e9224904ae934172b5c93249ee366378a3e949f4b14e3f2c5dd96b75",
+      "n": 42800,
+      "active": 22456,
+      "torque": {
+        "t": 2.266,
+        "nm": 20.58663852640697,
+        "rpm": 26.91669544104126,
+        "watts": 58.02775884149511
+      },
+      "speed": {
+        "t": 5.515,
+        "nm": 20.48151486273395,
+        "rpm": 42.45726553510396,
+        "watts": 91.06315918676565
+      },
+      "power": {
+        "t": 5.51525,
+        "nm": 20.481523554244298,
+        "rpm": 42.45725155090127,
+        "watts": 91.06316783661595
+      },
+      "reverse": {
+        "t": 7.541,
+        "nm": 20.505205735904728,
+        "rpm": -12.132383468276911,
+        "watts": -26.05186851786571
+      },
+      "takeJ": 371.47835564476264,
+      "reverseJ": 37.60538719582614,
+      "reverseM": 0.05502729945611036,
+      "reverseS": 2.55025,
+      "netM": 0.490258558659857,
+      "allPeakNm": 20.722580911482545
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "2ed8ea68c679ea412fb7897763ecc51b77a0441edcd69b8ddbdc2a522c971514",
+      "traceHash": "b320a46bacf2be284067337aaf041477d97b452f0f590dc92b192f108057ec26",
+      "n": 42660,
+      "active": 21864,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.29873191007021,
+        "rpm": 12.795250918317814,
+        "watts": 28.538501929529293
+      },
+      "speed": {
+        "t": 4.909,
+        "nm": 20.465897999716613,
+        "rpm": 45.47156183638739,
+        "watts": 97.45391590863936
+      },
+      "power": {
+        "t": 5.01375,
+        "nm": 20.492831729636688,
+        "rpm": 45.439625497715326,
+        "watts": 97.51363263708853
+      },
+      "reverse": {
+        "t": 7.43275,
+        "nm": 20.416522447527115,
+        "rpm": -13.489250344063228,
+        "watts": -28.840195713228436
+      },
+      "takeJ": 371.66452214369156,
+      "reverseJ": 35.46858084827124,
+      "reverseM": 0.052061303587343635,
+      "reverseS": 2.26775,
+      "netM": 0.4932831591699812,
+      "allPeakNm": 21.29873191007021
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "2ed8ea68c679ea412fb7897763ecc51b77a0441edcd69b8ddbdc2a522c971514",
+      "traceHash": "b320a46bacf2be284067337aaf041477d97b452f0f590dc92b192f108057ec26",
+      "n": 42660,
+      "active": 22326,
+      "torque": {
+        "t": 2.46,
+        "nm": 21.17440283449933,
+        "rpm": 36.761924315771275,
+        "watts": 81.51509249533285
+      },
+      "speed": {
+        "t": 5.5705,
+        "nm": 20.23246411017623,
+        "rpm": 41.148697680672505,
+        "watts": 87.183337699204
+      },
+      "power": {
+        "t": 5.56025,
+        "nm": 20.24164718654263,
+        "rpm": 41.14200296632849,
+        "watts": 87.20871753584882
+      },
+      "reverse": {
+        "t": 7.666,
+        "nm": 20.66247217150162,
+        "rpm": -10.910237552194143,
+        "watts": -23.607234081373534
+      },
+      "takeJ": 370.71923637056676,
+      "reverseJ": 39.19875465986693,
+      "reverseM": 0.05719793919589003,
+      "reverseS": 2.55825,
+      "netM": 0.4872527218976226,
+      "allPeakNm": 21.17440283449933
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "left",
+      "framesHash": "0af5cdcef31364d50a89c0860b63d03c8dec51e87965b5156ff3af2d2f3bd1b3",
+      "traceHash": "4de60725f92fc5349cc1adeba8c98c34614288b5e2e9b8957e4cc91f61d726e9",
+      "n": 42660,
+      "active": 22326,
+      "torque": {
+        "t": 2.46,
+        "nm": 21.17440283452766,
+        "rpm": 36.76192431584576,
+        "watts": 81.51509249560708
+      },
+      "speed": {
+        "t": 5.5705,
+        "nm": 20.23246411017109,
+        "rpm": 41.14869768063114,
+        "watts": 87.1833376990942
+      },
+      "power": {
+        "t": 5.56025,
+        "nm": 20.241647186558478,
+        "rpm": 41.142002966296445,
+        "watts": 87.20871753584917
+      },
+      "reverse": {
+        "t": 7.666,
+        "nm": 20.662472171527384,
+        "rpm": -10.910237552170202,
+        "watts": -23.607234081351166
+      },
+      "takeJ": 370.7192363704105,
+      "reverseJ": 39.19875465971129,
+      "reverseM": 0.05719793919566442,
+      "reverseS": 2.55825,
+      "netM": 0.4872527218976084,
+      "allPeakNm": 21.17440283452766
+    },
+    {
+      "mode": "allocated",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "side": "right",
+      "framesHash": "0af5cdcef31364d50a89c0860b63d03c8dec51e87965b5156ff3af2d2f3bd1b3",
+      "traceHash": "4de60725f92fc5349cc1adeba8c98c34614288b5e2e9b8957e4cc91f61d726e9",
+      "n": 42660,
+      "active": 21864,
+      "torque": {
+        "t": 1.924,
+        "nm": 21.298731910056386,
+        "rpm": 12.795250918308756,
+        "watts": 28.538501929490565
+      },
+      "speed": {
+        "t": 4.909,
+        "nm": 20.465897999721577,
+        "rpm": 45.47156183638048,
+        "watts": 97.45391590864818
+      },
+      "power": {
+        "t": 5.01375,
+        "nm": 20.492831729635416,
+        "rpm": 45.439625497728386,
+        "watts": 97.51363263711052
+      },
+      "reverse": {
+        "t": 7.43275,
+        "nm": 20.41652244751004,
+        "rpm": -13.489250343994579,
+        "watts": -28.840195713057543
+      },
+      "takeJ": 371.6645221436132,
+      "reverseJ": 35.46858084822516,
+      "reverseM": 0.05206130358727471,
+      "reverseS": 2.26775,
+      "netM": 0.4932831591699284,
+      "allPeakNm": 21.298731910056386
+    }
+  ]
+}
