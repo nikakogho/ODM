@@ -89,6 +89,9 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(self.data['carried-balance']['baseline_reproduced'])
         self.assertEqual(len(self.data['carried-balance']['rows']), 12)
         self.assertEqual(self.data['carried-space']['sampled']['n'], 8606)
+        motion = self.data['carried-motion']
+        self.assertEqual(motion['pooled'][0], motion['alongTorso'][0])
+        self.assertEqual([motion[k][1]['counts']['any'] for k in ('pooled', 'alongTorso')], [135, 19])
         for name in ('carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)

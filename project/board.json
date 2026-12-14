@@ -2,7 +2,7 @@
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
   "focus": "Both drive and power travel with the wearer",
-  "brief": "Rear blocks interfere less than side blocks in the model. The direction of waist movement changes the result. Actual worn mass is unknown, and the disturbed 120 kg climb still misses the 10% balance check.",
+  "brief": "Rear blocks conflicted less often than side blocks. How the waist moves matters. Actual worn mass is unknown. At 120 kg, both simulation time steps gave 8.60% at the less loaded contact, below the 10% check.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,9 +26,9 @@
       "id": 92,
       "title": "Repeat the carried balance comparison",
       "owner": 2,
-      "state": "Active",
-      "finding": "The 120 kg model finished the disturbed climb but fell to 8.60% at the less loaded contact. The model checks for 10%.",
-      "next": "Compare two time steps at 120 kg.",
+      "state": "Done",
+      "finding": "Both time steps place the smaller contact at 8.60% under disturbance at 120 kg. The model checks for 10%. Peak tension agreement remains unverified.",
+      "next": "Keep the 120 kg result flagged. The model still needs evidence for the mass and position of actual worn equipment.",
       "source": "carried-balance.md",
       "ask": ""
     },
@@ -944,6 +944,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 92,
+      "text": "Repeated the 120 kg comparison at two time steps. Both gave 8.60% under disturbance and missed the 10% check."
+    },
     {
       "date": "2026-12-14",
       "id": 91,

@@ -62,6 +62,20 @@ test('all sampled counts reconcile across recordings and builds',()=>{
   assert.equal(data.sampled.trunk.any,0);
   assert.equal(data.sampled.pelvis.any,17);
 });
+test('the rise has constant length in both frames and leaves the back control independent',()=>{
+  const g=m.shape(p,q),ref=b.reference(p),scene=b.simulate(p,q,{},ref);
+  const center=(s,layout,rise,dir)=>c.inspect(s,g,layout,1,10,rise,dir)[0].box.center;
+  for(const dir of [m.Y,g.spine.y]){
+    const shifted=c.shifted(scene,ref,.25,dir);
+    for(const layout of ['pelvis','trunk','sides']){
+      const moved=m.sub(center(shifted,layout,.25,dir),center(scene,layout,0,dir));
+      assert.ok(m.len(m.sub(moved,m.mul(dir,layout==='trunk'?0:9)))<1e-8);
+    }
+  }
+  assert.deepEqual(rise.pooled[0],rise.alongTorso[0]);
+  assert.equal(rise.alongTorso[1].counts.any,19);
+  assert.equal(rise.pooled[1].counts.any,135);
+});
 test('grouped simulations reproduce all scenarios',()=>{
   assert.deepEqual(study.pooled([m.standing()]),data.standing);
   assert.deepEqual(study.pooled(poses),data.pooled);
