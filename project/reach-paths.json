@@ -1,0 +1,1883 @@
+{
+  "sources": {
+    "scripts/turn_travel.py": "ff17046edef3f5edcda1bcbd43b38a94c475f0a3363e14471377ec2be04969be",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "scripts/span_replay.py": "ea62c6ce78bbe2abacb7ec32d942a3dda87a9736978445f01e86b7407920e6dd",
+    "scripts/motion_replay.py": "e083c5ed24375bcee23e31bc30a9c3845054c395fc8512d266a8637e9b04a224",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "work/span-motion-v1/summary.json": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910",
+    "scripts/line_clearance.py": "5842da6d535c3f272b93796f46bab28e580061f3c0a58937622d41ae86d6d44a",
+    "scripts/central_pull.py": "a0a17835f149c60c610dc5ea6be6f1ce16294476d210b7386a5a30a58381e61b",
+    "project/turn-travel.json": "78c0a93c5fcbc97a2964d153c17d2235980814f035f13325601f80d680f485be",
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "project/raised-response.json": "0df3d6928a4f299fcf60acd192bfc66e14559f07d5247df2120ae51171ffee40",
+    "scripts/torso_routes.py": "5e52116a44012ffb13f55055463d78e9ed7c71033c5527698c5b6e1b807e9835",
+    "scripts/torso_routes.js": "fa88df259c3ab05de55bca838b48c6ec9fe09fe3d768e44e857ed8919e0a4b03",
+    "project/line-clearance.json": "df775dd4e88c53eae52d75a4996dc536201083f8829b6978c302bf0cb4c0668b",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "scripts/reach_paths.js": "40373b4f69bd004292f9884c36d9253ee77c3398e3cf8b3a492dae04c269e861",
+    "scripts/reach_paths.py": "c2d9681a0c13a4d468a80954ddb6d5cb52b931979ffcf0eb0faaad566f37c3f9",
+    "project/torso-routes.json": "a8542e0239c74dbb98e4129a9194172857d852513ecfacad081c8707a3a4afb7",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2"
+  },
+  "resolution": 32,
+  "modes": [
+    "pooled",
+    "original",
+    "turned",
+    "midpoint",
+    "both"
+  ],
+  "shoulderSpanMm": [
+    213.71,
+    224.43,
+    236.6
+  ],
+  "shoulderHeightMm": [
+    466.75,
+    472.73,
+    483.08
+  ],
+  "cases": {
+    "60": {
+      "all": {
+        "scenes": 3952,
+        "frames": 304,
+        "byProfile": {
+          "middle": 304,
+          "smaller-shorter": 304,
+          "smaller-longer": 304,
+          "smaller-thigh": 304,
+          "larger-shorter": 304,
+          "larger-longer": 304,
+          "larger-thigh": 304,
+          "short": 304,
+          "tall": 304,
+          "light": 304,
+          "heavy": 304,
+          "hip-broad": 304,
+          "chest-broad": 304
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 3472,
+            "hand": 3472,
+            "profiles": 13,
+            "frames": 304,
+            "intervals": 4
+          },
+          "original": {
+            "hits": 2784,
+            "hand": 2784,
+            "profiles": 13,
+            "frames": 241,
+            "intervals": 4
+          },
+          "turned": {
+            "hits": 2805,
+            "hand": 2805,
+            "profiles": 13,
+            "frames": 246,
+            "intervals": 4
+          },
+          "midpoint": {
+            "hits": 3357,
+            "hand": 3357,
+            "profiles": 13,
+            "frames": 279,
+            "intervals": 4
+          },
+          "both": {
+            "hits": 2692,
+            "hand": 2692,
+            "profiles": 13,
+            "frames": 223,
+            "intervals": 4,
+            "lines": {
+              "L": 2692,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 211,
+              "smaller-shorter": 219,
+              "smaller-longer": 223,
+              "smaller-thigh": 211,
+              "larger-shorter": 201,
+              "larger-longer": 191,
+              "larger-thigh": 208,
+              "short": 190,
+              "tall": 216,
+              "light": 210,
+              "heavy": 195,
+              "hip-broad": 197,
+              "chest-broad": 220
+            },
+            "parts": {
+              "L hand": 2692,
+              "L thumb": 981
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "previous": {
+        "scenes": 1001,
+        "frames": 77,
+        "byProfile": {
+          "middle": 77,
+          "smaller-shorter": 77,
+          "smaller-longer": 77,
+          "smaller-thigh": 77,
+          "larger-shorter": 77,
+          "larger-longer": 77,
+          "larger-thigh": 77,
+          "short": 77,
+          "tall": 77,
+          "light": 77,
+          "heavy": 77,
+          "hip-broad": 77,
+          "chest-broad": 77
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 1000,
+            "hand": 1000,
+            "profiles": 13,
+            "frames": 77,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 407,
+            "hand": 407,
+            "profiles": 13,
+            "frames": 41,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 685,
+            "hand": 685,
+            "profiles": 13,
+            "frames": 68,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 875,
+            "hand": 875,
+            "profiles": 13,
+            "frames": 72,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 567,
+            "hand": 567,
+            "profiles": 13,
+            "frames": 50,
+            "intervals": 2,
+            "lines": {
+              "L": 567,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 45,
+              "smaller-shorter": 48,
+              "smaller-longer": 50,
+              "smaller-thigh": 45,
+              "larger-shorter": 41,
+              "larger-longer": 37,
+              "larger-thigh": 44,
+              "short": 37,
+              "tall": 47,
+              "light": 45,
+              "heavy": 39,
+              "hip-broad": 40,
+              "chest-broad": 49
+            },
+            "parts": {
+              "L hand": 567,
+              "L thumb": 96
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "common": {
+        "scenes": 777,
+        "frames": 77,
+        "byProfile": {
+          "middle": 62,
+          "smaller-shorter": 72,
+          "smaller-longer": 64,
+          "smaller-thigh": 60,
+          "larger-shorter": 61,
+          "larger-longer": 43,
+          "larger-thigh": 66,
+          "short": 77,
+          "tall": 28,
+          "light": 77,
+          "heavy": 34,
+          "hip-broad": 73,
+          "chest-broad": 60
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 776,
+            "hand": 776,
+            "profiles": 13,
+            "frames": 77,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 227,
+            "hand": 227,
+            "profiles": 10,
+            "frames": 41,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 512,
+            "hand": 512,
+            "profiles": 13,
+            "frames": 68,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 651,
+            "hand": 651,
+            "profiles": 13,
+            "frames": 72,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 349,
+            "hand": 349,
+            "profiles": 11,
+            "frames": 50,
+            "intervals": 2,
+            "lines": {
+              "L": 349,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 30,
+              "smaller-shorter": 43,
+              "smaller-longer": 37,
+              "smaller-thigh": 28,
+              "larger-shorter": 25,
+              "larger-longer": 3,
+              "larger-thigh": 33,
+              "short": 37,
+              "tall": 0,
+              "light": 45,
+              "heavy": 0,
+              "hip-broad": 36,
+              "chest-broad": 32
+            },
+            "parts": {
+              "L hand": 349,
+              "L thumb": 51
+            }
+          },
+          "paired": {
+            "added": 122,
+            "cleared": 0,
+            "persisted": 227
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          },
+          "paired": {
+            "added": 0,
+            "cleared": 0,
+            "persisted": 0
+          }
+        }
+      },
+      "excluded": {
+        "scenes": 2951,
+        "frames": 227,
+        "byProfile": {
+          "middle": 227,
+          "smaller-shorter": 227,
+          "smaller-longer": 227,
+          "smaller-thigh": 227,
+          "larger-shorter": 227,
+          "larger-longer": 227,
+          "larger-thigh": 227,
+          "short": 227,
+          "tall": 227,
+          "light": 227,
+          "heavy": 227,
+          "hip-broad": 227,
+          "chest-broad": 227
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 2472,
+            "hand": 2472,
+            "profiles": 13,
+            "frames": 227,
+            "intervals": 3
+          },
+          "original": {
+            "hits": 2377,
+            "hand": 2377,
+            "profiles": 13,
+            "frames": 200,
+            "intervals": 3
+          },
+          "turned": {
+            "hits": 2120,
+            "hand": 2120,
+            "profiles": 13,
+            "frames": 178,
+            "intervals": 3
+          },
+          "midpoint": {
+            "hits": 2482,
+            "hand": 2482,
+            "profiles": 13,
+            "frames": 207,
+            "intervals": 3
+          },
+          "both": {
+            "hits": 2125,
+            "hand": 2125,
+            "profiles": 13,
+            "frames": 173,
+            "intervals": 3,
+            "lines": {
+              "L": 2125,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 166,
+              "smaller-shorter": 171,
+              "smaller-longer": 173,
+              "smaller-thigh": 166,
+              "larger-shorter": 160,
+              "larger-longer": 154,
+              "larger-thigh": 164,
+              "short": 153,
+              "tall": 169,
+              "light": 165,
+              "heavy": 156,
+              "hip-broad": 157,
+              "chest-broad": 171
+            },
+            "parts": {
+              "L hand": 2125,
+              "L thumb": 885
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "moving": {
+        "scenes": 823,
+        "frames": 77,
+        "byProfile": {
+          "middle": 69,
+          "smaller-shorter": 77,
+          "smaller-longer": 70,
+          "smaller-thigh": 65,
+          "larger-shorter": 67,
+          "larger-longer": 43,
+          "larger-thigh": 74,
+          "short": 77,
+          "tall": 28,
+          "light": 77,
+          "heavy": 34,
+          "hip-broad": 77,
+          "chest-broad": 65
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 822,
+            "hand": 822,
+            "profiles": 13,
+            "frames": 77,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 273,
+            "hand": 273,
+            "profiles": 10,
+            "frames": 41,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 558,
+            "hand": 558,
+            "profiles": 13,
+            "frames": 68,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 697,
+            "hand": 697,
+            "profiles": 13,
+            "frames": 72,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 395,
+            "hand": 395,
+            "profiles": 11,
+            "frames": 50,
+            "intervals": 2,
+            "lines": {
+              "L": 395,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 37,
+              "smaller-shorter": 48,
+              "smaller-longer": 43,
+              "smaller-thigh": 33,
+              "larger-shorter": 31,
+              "larger-longer": 3,
+              "larger-thigh": 41,
+              "short": 37,
+              "tall": 0,
+              "light": 45,
+              "heavy": 0,
+              "hip-broad": 40,
+              "chest-broad": 37
+            },
+            "parts": {
+              "L hand": 395,
+              "L thumb": 52
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "upper": {
+        "scenes": 823,
+        "frames": 77,
+        "byProfile": {
+          "middle": 69,
+          "smaller-shorter": 77,
+          "smaller-longer": 70,
+          "smaller-thigh": 65,
+          "larger-shorter": 67,
+          "larger-longer": 43,
+          "larger-thigh": 74,
+          "short": 77,
+          "tall": 28,
+          "light": 77,
+          "heavy": 34,
+          "hip-broad": 77,
+          "chest-broad": 65
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 822,
+            "hand": 822,
+            "profiles": 13,
+            "frames": 77,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 273,
+            "hand": 273,
+            "profiles": 10,
+            "frames": 41,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 558,
+            "hand": 558,
+            "profiles": 13,
+            "frames": 68,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 697,
+            "hand": 697,
+            "profiles": 13,
+            "frames": 72,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 395,
+            "hand": 395,
+            "profiles": 11,
+            "frames": 50,
+            "intervals": 2,
+            "lines": {
+              "L": 395,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 37,
+              "smaller-shorter": 48,
+              "smaller-longer": 43,
+              "smaller-thigh": 33,
+              "larger-shorter": 31,
+              "larger-longer": 3,
+              "larger-thigh": 41,
+              "short": 37,
+              "tall": 0,
+              "light": 45,
+              "heavy": 0,
+              "hip-broad": 40,
+              "chest-broad": 37
+            },
+            "parts": {
+              "L hand": 395,
+              "L thumb": 52
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "wristShift": {
+        "scenes": 777,
+        "L": [
+          112.44,
+          132.85,
+          157.34
+        ],
+        "R": [
+          114.3,
+          136.39,
+          161.98
+        ],
+        "shoulder": {
+          "both": 349,
+          "shifted": 0
+        },
+        "waist": {
+          "both": 0,
+          "shifted": 0
+        }
+      },
+      "shoulderShift": {
+        "scenes": 246,
+        "L": [
+          125.94,
+          142.16,
+          152.49
+        ],
+        "R": [
+          127.77,
+          140.45,
+          150.14
+        ],
+        "shoulder": {
+          "both": 6,
+          "shifted": 0,
+          "relocated": 0
+        },
+        "waist": {
+          "both": 0,
+          "shifted": 0,
+          "relocated": 0
+        }
+      },
+      "wall": {
+        "pooled": {
+          "counts": {
+            "L arm": 173,
+            "L forearm": 157,
+            "R arm": 3,
+            "R forearm": 2
+          },
+          "excess": [
+            0.0,
+            0.0,
+            65.9
+          ]
+        },
+        "original": {
+          "counts": {
+            "Head": 3,
+            "L arm": 178,
+            "L forearm": 149,
+            "R arm": 31,
+            "R forearm": 25
+          },
+          "excess": [
+            0.0,
+            0.0,
+            46.3
+          ]
+        },
+        "turned": {
+          "counts": {
+            "Head": 3,
+            "L arm": 178,
+            "L forearm": 149,
+            "R arm": 31,
+            "R forearm": 25
+          },
+          "excess": [
+            0.0,
+            0.0,
+            46.3
+          ]
+        },
+        "midpoint": {
+          "counts": {
+            "Head": 3,
+            "L arm": 178,
+            "L forearm": 151,
+            "R arm": 31,
+            "R forearm": 25
+          },
+          "excess": [
+            0.0,
+            0.0,
+            46.3
+          ]
+        },
+        "both": {
+          "counts": {
+            "Head": 3,
+            "L arm": 178,
+            "L forearm": 151,
+            "R arm": 31,
+            "R forearm": 25
+          },
+          "excess": [
+            0.0,
+            0.0,
+            46.3
+          ]
+        }
+      }
+    },
+    "120": {
+      "all": {
+        "scenes": 3952,
+        "frames": 304,
+        "byProfile": {
+          "middle": 304,
+          "smaller-shorter": 304,
+          "smaller-longer": 304,
+          "smaller-thigh": 304,
+          "larger-shorter": 304,
+          "larger-longer": 304,
+          "larger-thigh": 304,
+          "short": 304,
+          "tall": 304,
+          "light": 304,
+          "heavy": 304,
+          "hip-broad": 304,
+          "chest-broad": 304
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 3518,
+            "hand": 3518,
+            "profiles": 13,
+            "frames": 304,
+            "intervals": 4
+          },
+          "original": {
+            "hits": 2813,
+            "hand": 2813,
+            "profiles": 13,
+            "frames": 242,
+            "intervals": 4
+          },
+          "turned": {
+            "hits": 2827,
+            "hand": 2827,
+            "profiles": 13,
+            "frames": 248,
+            "intervals": 4
+          },
+          "midpoint": {
+            "hits": 3378,
+            "hand": 3378,
+            "profiles": 13,
+            "frames": 281,
+            "intervals": 4
+          },
+          "both": {
+            "hits": 2709,
+            "hand": 2709,
+            "profiles": 13,
+            "frames": 224,
+            "intervals": 4,
+            "lines": {
+              "L": 2709,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 212,
+              "smaller-shorter": 222,
+              "smaller-longer": 224,
+              "smaller-thigh": 211,
+              "larger-shorter": 202,
+              "larger-longer": 192,
+              "larger-thigh": 210,
+              "short": 190,
+              "tall": 217,
+              "light": 211,
+              "heavy": 198,
+              "hip-broad": 199,
+              "chest-broad": 221
+            },
+            "parts": {
+              "L hand": 2709,
+              "L thumb": 994
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "previous": {
+        "scenes": 1092,
+        "frames": 84,
+        "byProfile": {
+          "middle": 84,
+          "smaller-shorter": 84,
+          "smaller-longer": 84,
+          "smaller-thigh": 84,
+          "larger-shorter": 84,
+          "larger-longer": 84,
+          "larger-thigh": 84,
+          "short": 84,
+          "tall": 84,
+          "light": 84,
+          "heavy": 84,
+          "hip-broad": 84,
+          "chest-broad": 84
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 1092,
+            "hand": 1092,
+            "profiles": 13,
+            "frames": 84,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 510,
+            "hand": 510,
+            "profiles": 13,
+            "frames": 48,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 784,
+            "hand": 784,
+            "profiles": 13,
+            "frames": 75,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 973,
+            "hand": 973,
+            "profiles": 13,
+            "frames": 79,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 667,
+            "hand": 667,
+            "profiles": 13,
+            "frames": 57,
+            "intervals": 2,
+            "lines": {
+              "L": 667,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 53,
+              "smaller-shorter": 57,
+              "smaller-longer": 57,
+              "smaller-thigh": 52,
+              "larger-shorter": 49,
+              "larger-longer": 45,
+              "larger-thigh": 52,
+              "short": 44,
+              "tall": 55,
+              "light": 52,
+              "heavy": 47,
+              "hip-broad": 48,
+              "chest-broad": 56
+            },
+            "parts": {
+              "L hand": 667,
+              "L thumb": 194
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "common": {
+        "scenes": 886,
+        "frames": 84,
+        "byProfile": {
+          "middle": 71,
+          "smaller-shorter": 80,
+          "smaller-longer": 72,
+          "smaller-thigh": 68,
+          "larger-shorter": 71,
+          "larger-longer": 53,
+          "larger-thigh": 74,
+          "short": 84,
+          "tall": 37,
+          "light": 84,
+          "heavy": 43,
+          "hip-broad": 80,
+          "chest-broad": 69
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 886,
+            "hand": 886,
+            "profiles": 13,
+            "frames": 84,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 320,
+            "hand": 320,
+            "profiles": 12,
+            "frames": 48,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 610,
+            "hand": 610,
+            "profiles": 13,
+            "frames": 75,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 767,
+            "hand": 767,
+            "profiles": 13,
+            "frames": 79,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 461,
+            "hand": 461,
+            "profiles": 13,
+            "frames": 57,
+            "intervals": 2,
+            "lines": {
+              "L": 461,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 40,
+              "smaller-shorter": 53,
+              "smaller-longer": 45,
+              "smaller-thigh": 36,
+              "larger-shorter": 36,
+              "larger-longer": 14,
+              "larger-thigh": 42,
+              "short": 44,
+              "tall": 8,
+              "light": 52,
+              "heavy": 6,
+              "hip-broad": 44,
+              "chest-broad": 41
+            },
+            "parts": {
+              "L hand": 461,
+              "L thumb": 110
+            }
+          },
+          "paired": {
+            "added": 141,
+            "cleared": 0,
+            "persisted": 320
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          },
+          "paired": {
+            "added": 0,
+            "cleared": 0,
+            "persisted": 0
+          }
+        }
+      },
+      "excluded": {
+        "scenes": 2860,
+        "frames": 220,
+        "byProfile": {
+          "middle": 220,
+          "smaller-shorter": 220,
+          "smaller-longer": 220,
+          "smaller-thigh": 220,
+          "larger-shorter": 220,
+          "larger-longer": 220,
+          "larger-thigh": 220,
+          "short": 220,
+          "tall": 220,
+          "light": 220,
+          "heavy": 220,
+          "hip-broad": 220,
+          "chest-broad": 220
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 2426,
+            "hand": 2426,
+            "profiles": 13,
+            "frames": 220,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 2303,
+            "hand": 2303,
+            "profiles": 13,
+            "frames": 194,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 2043,
+            "hand": 2043,
+            "profiles": 13,
+            "frames": 173,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 2405,
+            "hand": 2405,
+            "profiles": 13,
+            "frames": 202,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 2042,
+            "hand": 2042,
+            "profiles": 13,
+            "frames": 167,
+            "intervals": 2,
+            "lines": {
+              "L": 2042,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 159,
+              "smaller-shorter": 165,
+              "smaller-longer": 167,
+              "smaller-thigh": 159,
+              "larger-shorter": 153,
+              "larger-longer": 147,
+              "larger-thigh": 158,
+              "short": 146,
+              "tall": 162,
+              "light": 159,
+              "heavy": 151,
+              "hip-broad": 151,
+              "chest-broad": 165
+            },
+            "parts": {
+              "L hand": 2042,
+              "L thumb": 800
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "moving": {
+        "scenes": 946,
+        "frames": 84,
+        "byProfile": {
+          "middle": 80,
+          "smaller-shorter": 84,
+          "smaller-longer": 80,
+          "smaller-thigh": 77,
+          "larger-shorter": 79,
+          "larger-longer": 54,
+          "larger-thigh": 83,
+          "short": 84,
+          "tall": 37,
+          "light": 84,
+          "heavy": 43,
+          "hip-broad": 84,
+          "chest-broad": 77
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 946,
+            "hand": 946,
+            "profiles": 13,
+            "frames": 84,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 379,
+            "hand": 379,
+            "profiles": 12,
+            "frames": 48,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 670,
+            "hand": 670,
+            "profiles": 13,
+            "frames": 75,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 827,
+            "hand": 827,
+            "profiles": 13,
+            "frames": 79,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 521,
+            "hand": 521,
+            "profiles": 13,
+            "frames": 57,
+            "intervals": 2,
+            "lines": {
+              "L": 521,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 49,
+              "smaller-shorter": 57,
+              "smaller-longer": 53,
+              "smaller-thigh": 45,
+              "larger-shorter": 44,
+              "larger-longer": 15,
+              "larger-thigh": 51,
+              "short": 44,
+              "tall": 8,
+              "light": 52,
+              "heavy": 6,
+              "hip-broad": 48,
+              "chest-broad": 49
+            },
+            "parts": {
+              "L hand": 521,
+              "L thumb": 132
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "upper": {
+        "scenes": 946,
+        "frames": 84,
+        "byProfile": {
+          "middle": 80,
+          "smaller-shorter": 84,
+          "smaller-longer": 80,
+          "smaller-thigh": 77,
+          "larger-shorter": 79,
+          "larger-longer": 54,
+          "larger-thigh": 83,
+          "short": 84,
+          "tall": 37,
+          "light": 84,
+          "heavy": 43,
+          "hip-broad": 84,
+          "chest-broad": 77
+        },
+        "shoulder": {
+          "pooled": {
+            "hits": 946,
+            "hand": 946,
+            "profiles": 13,
+            "frames": 84,
+            "intervals": 2
+          },
+          "original": {
+            "hits": 379,
+            "hand": 379,
+            "profiles": 12,
+            "frames": 48,
+            "intervals": 2
+          },
+          "turned": {
+            "hits": 670,
+            "hand": 670,
+            "profiles": 13,
+            "frames": 75,
+            "intervals": 2
+          },
+          "midpoint": {
+            "hits": 827,
+            "hand": 827,
+            "profiles": 13,
+            "frames": 79,
+            "intervals": 2
+          },
+          "both": {
+            "hits": 521,
+            "hand": 521,
+            "profiles": 13,
+            "frames": 57,
+            "intervals": 2,
+            "lines": {
+              "L": 521,
+              "R": 0
+            },
+            "byProfile": {
+              "middle": 49,
+              "smaller-shorter": 57,
+              "smaller-longer": 53,
+              "smaller-thigh": 45,
+              "larger-shorter": 44,
+              "larger-longer": 15,
+              "larger-thigh": 51,
+              "short": 44,
+              "tall": 8,
+              "light": 52,
+              "heavy": 6,
+              "hip-broad": 48,
+              "chest-broad": 49
+            },
+            "parts": {
+              "L hand": 521,
+              "L thumb": 132
+            }
+          }
+        },
+        "waist": {
+          "pooled": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "original": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "turned": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "midpoint": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0
+          },
+          "both": {
+            "hits": 0,
+            "hand": 0,
+            "profiles": 0,
+            "frames": 0,
+            "intervals": 0,
+            "byProfile": {
+              "middle": 0,
+              "smaller-shorter": 0,
+              "smaller-longer": 0,
+              "smaller-thigh": 0,
+              "larger-shorter": 0,
+              "larger-longer": 0,
+              "larger-thigh": 0,
+              "short": 0,
+              "tall": 0,
+              "light": 0,
+              "heavy": 0,
+              "hip-broad": 0,
+              "chest-broad": 0
+            },
+            "parts": {}
+          }
+        }
+      },
+      "wristShift": {
+        "scenes": 886,
+        "L": [
+          111.28,
+          132.45,
+          156.56
+        ],
+        "R": [
+          113.82,
+          135.46,
+          161.1
+        ],
+        "shoulder": {
+          "both": 461,
+          "shifted": 0
+        },
+        "waist": {
+          "both": 0,
+          "shifted": 0
+        }
+      },
+      "shoulderShift": {
+        "scenes": 361,
+        "L": [
+          122.24,
+          140.99,
+          152.28
+        ],
+        "R": [
+          123.79,
+          139.72,
+          149.93
+        ],
+        "shoulder": {
+          "both": 30,
+          "shifted": 0,
+          "relocated": 0
+        },
+        "waist": {
+          "both": 0,
+          "shifted": 0,
+          "relocated": 0
+        }
+      },
+      "wall": {
+        "pooled": {
+          "counts": {
+            "L arm": 176,
+            "L forearm": 148
+          },
+          "excess": [
+            0.0,
+            0.0,
+            55.1
+          ]
+        },
+        "original": {
+          "counts": {
+            "L arm": 146,
+            "L forearm": 122,
+            "R arm": 10,
+            "R forearm": 5
+          },
+          "excess": [
+            0.0,
+            0.0,
+            42.2
+          ]
+        },
+        "turned": {
+          "counts": {
+            "L arm": 146,
+            "L forearm": 122,
+            "R arm": 10,
+            "R forearm": 5
+          },
+          "excess": [
+            0.0,
+            0.0,
+            42.2
+          ]
+        },
+        "midpoint": {
+          "counts": {
+            "L arm": 146,
+            "L forearm": 123,
+            "R arm": 10,
+            "R forearm": 5
+          },
+          "excess": [
+            0.0,
+            0.0,
+            42.2
+          ]
+        },
+        "both": {
+          "counts": {
+            "L arm": 146,
+            "L forearm": 123,
+            "R arm": 10,
+            "R forearm": 5
+          },
+          "excess": [
+            0.0,
+            0.0,
+            42.2
+          ]
+        }
+      }
+    }
+  }
+}

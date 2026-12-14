@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A line behind the shoulder crossed the hand](docs/torso-routes.md)** in the middle drawing with raised elbows. All 13 body drawings showed an arm or hand crossing in that pose. The marker replay rarely flagged the same route, but it omitted most of that movement. Check hand shape and motion together before a new climb test.
+**[The hand position changes the route decision](docs/reach-paths.md)**. The drawn left hand crossed the shoulder line in about half the matched raised-elbow scenes. Moving the hands to the recorded wrists removed the crossings but disconnected the arms. Check shoulder movement before selecting a route.
+
+**[A line behind the shoulder crossed the hand](docs/torso-routes.md)** in the middle drawing with raised elbows. All 13 body drawings showed an arm or hand crossing in that pose. The marker replay rarely flagged the same route, but it omitted most of that movement.
 
 **[The support still crowds the arms](docs/line-clearance.md)** in the virtual replay. Raising the lines by 30 cm removed most close approaches. Adding straight supports to the original waist points erased the gain. Most of the recorded motion did not fit the virtual wall.
 

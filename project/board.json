@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "A raised hand can cross the line",
-  "brief": "A path behind the shoulder looked promising while standing. With elbows raised, it crossed an arm or hand on all 13 body drawings. The motion recordings missed most of that pose after filtering. We are checking whether the crossing persists during a reach.",
+  "focus": "The hand position changes the result",
+  "brief": "The shoulder line crossed a drawn hand in about half the usable raised-elbow scenes. The drawn wrists were about 13 cm from the recorded positions. We are checking how much the shoulders move before we choose a line path.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 308,
+      "title": "Can one shoulder model follow both low and raised arms?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The fixed shoulder breadth of the middle drawing was 410 mm. The recorded shoulder markers were about 224 mm apart with elbows raised. These measurements represent different landmarks. Moving entire arms to the markers removed most scenes at the wall.",
+      "next": "Check shoulder motion relative to independent trunk markers in the same person across both clips. Compare fixed positions with a connected moving-shoulder model on held-out movement. Keep the wrist error and body intersections visible. Stop at a reliable improvement or keep both assumptions as bounds for the route decision.",
+      "source": "reach-paths.md",
+      "ask": ""
+    },
+    {
       "id": 307,
       "title": "Does the hand crossing persist in individual reaches?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The rear shoulder route crossed the raised pose on all 13 drawings. The hands in the drawings extend along the forearm. The marker comparison uses a single hand segment and omits the thumb.",
-      "next": "Replay the raised-elbow group with the earlier measured hand directions and drawn hand surfaces. Separate pose averaging, wrist direction and wall exclusions on identical frames. Keep the waist comparison. Stop once the conflict survives the alternative or a specific route warrants a coupled test.",
-      "source": "torso-routes.md",
+      "state": "Done",
+      "finding": "Using the wrist midpoint and hand direction, the left hand crossed the left line in 349 of 777 and 461 of 886 matched scenes. Moving the hands to the measured wrist positions removed all crossings but disconnected the forearms. The waist comparison had no hits in this pose group.",
+      "next": "Check the fixed shoulder positions against the movement of shoulder markers. Keep both routes provisional.",
+      "source": "reach-paths.md",
       "ask": ""
     },
     {
@@ -3094,6 +3104,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 307,
+      "text": "Replayed 304 raised-elbow frames across 13 drawings. The shoulder path crossed the left hand in both usable intervals, but the result depended on how the model placed the wrist. Prioritised the shoulder model before more route changes."
+    },
     {
       "date": "2026-12-14",
       "id": 306,

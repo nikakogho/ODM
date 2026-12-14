@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check the hand crossing during recorded reaches.</span></li>
+    <li class="now"><b>Working now</b><span>Check how the shoulders move during a reach.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -208,9 +208,23 @@ function clearanceResult(kg,probe){
     }).join('')}
     <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
 }
+function reachResult(kg){
+  const r=data['reach-paths'][kg];
+  const items=[['Shoulder path',r.shoulder],['Waist path',r.waist]];
+  return `<p>We replayed ${r.frames} frames across 13 body drawings. Of ${r.scenes} usable combinations, the counts below show how often a line crossed the drawing.</p>
+    ${items.map(([label,count])=>`<div class="turn-bar"><span>${label}</span>
+      <svg aria-hidden="true" viewBox="0 0 ${r.scenes} 8" preserveAspectRatio="none"><rect width="${r.scenes}" height="8" fill="#edf2f5"/><rect width="${count}" height="8" fill="#b15922"/></svg>
+      <b>${count} / ${r.scenes}</b></div>`).join('')}
+    <p>Every shoulder crossing in this replay involved the left hand. Moving the drawn hands about ${Math.round(r.leftMm/10)} cm to the recorded wrist positions removed all crossings, but left the hands detached. The waist path still had conflicts in other poses.</p>`;
+}
 function routePanel(){
-  return `<details class="source-list route-panel"><summary>Where does the line cross the hand?</summary>
-    <p>These two drawings show the same path from behind the shoulder. The red ring marks where the line crosses the right hand and thumb in the raised pose.</p>
+  return `<details class="source-list route-panel"><summary>Does the line cross a raised hand?</summary>
+    <h3>Individual reaches</h3>
+    <label>Simulation start<select id="reach-kg"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+    <div id="reach-result" aria-live="polite">${reachResult('60')}</div>
+    ${source('reach-paths.md','Check the wrist and shoulder assumptions')}
+    <h3>Earlier averaged pose</h3>
+    <p>The averaged pose gives a different result. The red ring marks where the line crosses the right hand and thumb in the raised pose.</p>
     <div class="route-pair">${[['stand','Standing'],['elbows-high','Elbows raised']].map(([id,label])=>
       `<figure><canvas width="720" height="560" data-route="${id}" role="img" aria-label="${label}, ${id==='stand'?'no surface crossing':'line crosses right hand and thumb'}"></canvas><figcaption>${label}</figcaption></figure>`).join('')}</div>
     <p>Middle body drawing, 120 kg simulation start. The coloured lines are drawn over the figure. Only the red ring indicates a calculated crossing.</p>
@@ -1166,6 +1180,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
   if(['roll-person','roll-mode'].includes(e.target.id))

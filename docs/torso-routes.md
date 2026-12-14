@@ -8,7 +8,7 @@
 
 The pose labelled *Elbows high* combines 304 frames from the second recording. All 304 were in intervals with continuous waist markers. The wall and marker checks left **77 frames at the 60 kg start and 84 at 120 kg**, each spread over only two intervals. The smallest recorded arm or hand segment gaps for the rear shoulder route were 56.28 and 48.13 mm. At the 50 mm comparison distance, zero and three frames were flagged. At 75 mm both starts had flags in two intervals across the replay.
 
-The drawings give hands volume and extend them along the forearms. The replay tests only a segment from the wrist midpoint to one hand marker, with no separate thumb. A pooled pose can also differ from any actual frame. The next comparison will use [recorded hand directions](hand-replay.md) and drawn hands on the same frames, separating wall exclusions. We have no measurements of thumb motion.
+The drawings give hands volume and extend them along the forearms. The replay tests only a segment from the wrist midpoint to one hand marker, with no separate thumb. A pooled pose can also differ from any actual frame. The [follow-up](reach-paths.md) uses [recorded hand directions](hand-replay.md) and drawn hands on the same frames, separating wall exclusions. We have no measurements of thumb motion.
 
 ## What we compared
 
