@@ -164,7 +164,13 @@ time{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
 .head-errors svg{grid-column:1/-1;fill:#557894;height:10px}
 .head-errors>div:nth-child(3) svg{fill:#158278}
 @media(max-width:790px){.head-comparison{grid-template-columns:minmax(0,1fr);gap:8px}.head-comparison>div:first-child{padding:8px 0}.head-comparison .filters button{font-size:13px;padding:8px}}
-#tracking,#choice,#shoulders,#width,#rims,#joins,#torso{scroll-margin-top:12px}
+#legs .rim-pair{max-width:780px}
+#legs .rim-pair>div{padding:12px}
+#legs .chest-caption{font-size:14px;line-height:1.4}
+#legs .leg-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:780px;color:var(--muted);font-size:14px}
+#legs .leg-totals b{display:block;font-size:24px;color:var(--ink)}
+@media(max-width:500px){#legs .rim-pair>div{padding:10px 4px}#legs .leg-totals{font-size:12px;gap:7px}#legs .chest-caption{font-size:12px}}
+#legs,#tracking,#choice,#shoulders,#width,#rims,#joins,#torso{scroll-margin-top:12px}
 #shoulders .rim-pair{max-width:700px}
 .choice-layout{display:grid;grid-template-columns:minmax(260px,2fr) 3fr;gap:28px;align-items:start}
 .choice-layout p:first-child{margin-top:0}

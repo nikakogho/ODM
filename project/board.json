@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check why the thigh bands cross",
-  "brief": "The shorter shoulder curves helped at rest but added arm crossings in motion. We kept the current curve for comparison. Next we will check how the model moves the legs. The thighs themselves overlap in 466 of the 694 standing drawings with crossing bands.",
+  "focus": "Check the lower thigh bands during turns",
+  "brief": "A standing adjustment cleared 223 of the 956 flagged models across two poses. Which models benefited depended on leg shape and stance. We will check the turns that previously made a hip panel cross the thigh before changing the main design.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,73 @@
   ],
   "tasks": [
     {
+      "id": 171,
+      "title": "Does the standing switch add hip panel crossings on recorded turns?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The 16 representative poses omit four known conflicts after lowering the bands on other virtual builds. None of the 13 synthetic examples would select the lower position under the new rule.",
+      "next": "Recover the exact sampled turns that introduced the earlier hip contacts. Verify them first. Freeze the standing switch for the 228 affected survey builds and compare both positions at those times with both wrist models and mesh resolutions. Keep newly exposed pairs even when another issue was already present.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
+      "id": 170,
+      "title": "Do the hand conflicts survive the wrist assumptions?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Turning the hand left four of 24 crossings. The wrist midpoint estimate cleared all 24 in the original comparison. No hand crossing persisted across every leg and wrist alternative in the selected drawings.",
+      "next": "Keep the wrist alternatives and return to the hip panels during turns.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
+      "id": 169,
+      "title": "Which band contacts survive the leg assumptions?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Of 37 flagged drawings, 24 had a left hand crossing under all 16 leg variants with the thighs apart. Eleven pelvis contacts persisted but the model thighs sometimes crossed.",
+      "next": "Change the wrist and hand assumptions before attributing the 24 conflicts to the bands.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
+      "id": 168,
+      "title": "Does letting the thigh turn improve marker prediction?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "A weighted turn improved all four origin-based predictions with separate fits but worsened three of four with the current waist reference.",
+      "next": "Retain fixed and weighted turns to check the remaining crossings.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
+      "id": 167,
+      "title": "Can a standing adjustment help without adding panel conflicts?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Changing 228 of 5,428 builds cleared 223 whole-body flags across standing and a right step. No new flags appeared in 3,648 moving drawings. Different stance and shape assumptions changed who switched.",
+      "next": "Check the affected builds on recorded turns, where earlier work found hip panel conflicts.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
+      "id": 166,
+      "title": "Do lower thigh bands help across leg direction estimates?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across 8,606 motion drawings the quarter shift reduced thigh band flags for all four estimates. The half shift reduced the count further. This comparison omits the hip panels.",
+      "next": "Test switching only where the drawn thighs stay apart and the lower option clears the bands.",
+      "source": "hip-origin.md",
+      "ask": ""
+    },
+    {
       "id": 165,
       "title": "Does the current hip position predict thigh movement?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The thigh bands crossed each other on 694 standing builds. On 466 of those the mannequin's thighs crossed too. Earlier work predicted sideways movement but did not establish the three-dimensional pivot.",
-      "next": "Use one clip to fit alternative pelvis-relative origins from knee tracks. Compare against the existing waist proxy on the other clip using the unused thigh markers in three dimensions. Preserve both sides, missing data and clip reversals. Advance a change only if the held-out predictions improve consistently.",
-      "source": "thigh-shape.md",
+      "state": "Done",
+      "finding": "Fitting the leg origins separately made the distance to the knee more consistent on both sides. It improved thigh marker predictions on the left but worsened them on the right in both climbs.",
+      "next": "Compare the band positions across all four direction estimates.",
+      "source": "hip-origin.md",
       "ask": ""
     },
     {
@@ -1674,6 +1734,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 170,
+      "text": "Checked both band positions and four hand models across 8,606 drawings. Replayed the 24 flagged cases with both grids."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 169,
+      "text": "Traced each existing conflict to the surfaces involved and retained model self-intersections."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 168,
+      "text": "Compared fixed orientation, full rotation from knee bend and a reduced rotation near straight legs."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 167,
+      "text": "Added a side-by-side thigh band comparison. The same 228 builds switched on the finer model."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 166,
+      "text": "Reproduced the archived motion totals and tested both grids across four leg direction estimates."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 165,
+      "text": "Checked both thighs against unused markers. Kept the waist reference and three alternatives for comparison."
+    },
     {
       "date": "2026-12-14",
       "id": 164,

@@ -6,9 +6,9 @@ const thighView=(()=>{
   const angles={closer:-2,standing:0,wider:2};
   const num=n=>n.toLocaleString('en-GB');
 
-  function section(p,key,ratio){
+  function section(p,key,ratio,drop=b.combined.drop){
     const g=m.shape(p,legs.stance(angles[key]),ratio);
-    const scene=m.figure(g,28,b.combined.drop,b.combined.matchGap);
+    const scene=m.figure(g,28,drop,b.combined.matchGap);
     const column=(meshes,name,index)=>{
       const points=[],v=meshes.find(z=>z.name===name).positions;
       for(let i=index*3;i<v.length;i+=84){
@@ -23,20 +23,21 @@ const thighView=(()=>{
     }));
     return {sides,...legs.inspect(scene)};
   }
-  function figure(profile,key,ratio){
-    const {sides,bands,thighs}=section(profile,key,ratio);
+  function figure(profile,key,ratio,drop=b.combined.drop){
+    const {sides,bands,thighs}=section(profile,key,ratio,drop);
     const points=row=>row.map(([x,y])=>[190+5*x,24-2.5*y].join(',')).join(' ');
     const status=bands?(thighs?'Bands and thighs cross':'Bands cross, thighs stay apart'):
       (thighs?'Thighs cross, bands stay apart':'Both bands and thighs stay apart');
-    const anchor=([,a,z])=>190+5*(a[0]+(z[0]-a[0])*(-62.4-a[1])/(z[1]-a[1]));
+    const y=(sides[0].band[1][1]+sides[0].band[2][1])/2;
+    const anchor=([,a,z])=>190+5*(a[0]+(z[0]-a[0])*(y-a[1])/(z[1]-a[1]));
     const tint=bands?'#bc411e':'#08796a';
     return `<svg class="chest-slice" viewBox="0 0 380 238" role="img" aria-label="Inner edges of the thighs, front section. ${status}.">
       ${sides.map(({thigh},i)=>`<polygon points="${i*380},500 ${points(thigh)} ${i*380},-30" fill="#bbd1df" fill-opacity=".78" stroke="#617f95" stroke-width="1.2"/>`).join('')}
       <path d="M190 0 V238" stroke="#56717d" stroke-dasharray="4 4"/>
       ${sides.map(({band})=>`<polyline points="${points(band)}" fill="none" stroke="${tint}" stroke-width="3" stroke-linejoin="round"/>`).join('')}
       <g font-size="15" font-weight="600" fill="#173951"><text x="23" y="63">Thigh</text><text x="314" y="63">Thigh</text>
-        <text x="23" y="184">Band</text><text x="317" y="184">Band</text></g>
-      <path d="M70 180 H${anchor(sides[0].band)} M310 180 H${anchor(sides[1].band)}" stroke="${tint}" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="23" y="${28-2.5*y}">Band</text><text x="317" y="${28-2.5*y}">Band</text></g>
+      <path d="M70 ${24-2.5*y} H${anchor(sides[0].band)} M310 ${24-2.5*y} H${anchor(sides[1].band)}" stroke="${tint}" stroke-width="1.5" stroke-dasharray="4 3"/>
     </svg><b class="chest-caption">${status} in this example</b>`;
   }
   function result(p,data,key,ratio){
@@ -62,6 +63,6 @@ const thighView=(()=>{
       <p>These assumptions preserve circumference. They leave the main model unchanged. ${source('thigh-shape.md','See the step comparison')}</p>
     </details>`;
   }
-  return {panel,section,result};
+  return {panel,section,figure,result};
 })();
 if(typeof module!=='undefined')module.exports=thighView;

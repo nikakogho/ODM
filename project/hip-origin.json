@@ -1,0 +1,820 @@
+{
+  "sources": {
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/hip_origin.py": "28ccdcf94f433c2d7f6e4cad0c2ecc08ff07c92c16eaf4cd7ec9cddb6fc5e9d2"
+  },
+  "units": "Position errors in mm, direction differences in degrees",
+  "sampled": {
+    "01_02": {
+      "trainedOn": "01_04",
+      "clock": {
+        "planned": 363,
+        "omitted": 50,
+        "kept": 313
+      },
+      "L": {
+        "complete": 313,
+        "omitted": 0,
+        "trained": 349,
+        "waist": {
+          "radial": {
+            "median": 9.309,
+            "p90": 36.06,
+            "rmse": 18.974
+          },
+          "origin": {
+            "median": 15.12,
+            "p90": 39.157,
+            "rmse": 21.401,
+            "closer": 0
+          },
+          "knee": {
+            "median": 12.219,
+            "p90": 22.295,
+            "rmse": 14.671,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 9.262,
+            "p90": 35.74,
+            "rmse": 18.858
+          },
+          "angle": {
+            "median": 0.245,
+            "p90": 0.677,
+            "rmse": 0.436
+          },
+          "origin": {
+            "median": 14.857,
+            "p90": 39.044,
+            "rmse": 21.062,
+            "closer": 198
+          },
+          "knee": {
+            "median": 12.022,
+            "p90": 21.17,
+            "rmse": 14.365,
+            "closer": 207
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 4.566,
+            "p90": 9.862,
+            "rmse": 7.339
+          },
+          "angle": {
+            "median": 4.608,
+            "p90": 8.965,
+            "rmse": 5.58
+          },
+          "origin": {
+            "median": 10.403,
+            "p90": 19.07,
+            "rmse": 13.807,
+            "closer": 253
+          },
+          "knee": {
+            "median": 10.265,
+            "p90": 20.977,
+            "rmse": 14.439,
+            "closer": 187
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.347,
+            "p90": 11.522,
+            "rmse": 7.539
+          },
+          "angle": {
+            "median": 8.087,
+            "p90": 13.293,
+            "rmse": 9.056
+          },
+          "origin": {
+            "median": 13.676,
+            "p90": 38.415,
+            "rmse": 23.163,
+            "closer": 160
+          },
+          "knee": {
+            "median": 14.196,
+            "p90": 40.129,
+            "rmse": 23.103,
+            "closer": 129
+          }
+        }
+      },
+      "R": {
+        "complete": 313,
+        "omitted": 0,
+        "trained": 349,
+        "waist": {
+          "radial": {
+            "median": 3.967,
+            "p90": 13.966,
+            "rmse": 10.277
+          },
+          "origin": {
+            "median": 9.184,
+            "p90": 20.471,
+            "rmse": 13.623,
+            "closer": 0
+          },
+          "knee": {
+            "median": 7.977,
+            "p90": 16.289,
+            "rmse": 11.552,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 4.033,
+            "p90": 13.959,
+            "rmse": 10.42
+          },
+          "angle": {
+            "median": 0.244,
+            "p90": 0.665,
+            "rmse": 0.424
+          },
+          "origin": {
+            "median": 8.969,
+            "p90": 20.388,
+            "rmse": 13.662,
+            "closer": 159
+          },
+          "knee": {
+            "median": 7.739,
+            "p90": 15.963,
+            "rmse": 11.4,
+            "closer": 193
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 3.171,
+            "p90": 7.173,
+            "rmse": 4.726
+          },
+          "angle": {
+            "median": 4.136,
+            "p90": 8.255,
+            "rmse": 5.354
+          },
+          "origin": {
+            "median": 10.924,
+            "p90": 22.657,
+            "rmse": 14.042,
+            "closer": 127
+          },
+          "knee": {
+            "median": 9.868,
+            "p90": 21.881,
+            "rmse": 13.465,
+            "closer": 123
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.663,
+            "p90": 10.647,
+            "rmse": 6.673
+          },
+          "angle": {
+            "median": 6.086,
+            "p90": 8.708,
+            "rmse": 6.58
+          },
+          "origin": {
+            "median": 10.179,
+            "p90": 19.758,
+            "rmse": 13.018,
+            "closer": 155
+          },
+          "knee": {
+            "median": 7.753,
+            "p90": 16.542,
+            "rmse": 10.857,
+            "closer": 175
+          }
+        }
+      }
+    },
+    "01_04": {
+      "trainedOn": "01_02",
+      "clock": {
+        "planned": 359,
+        "omitted": 10,
+        "kept": 349
+      },
+      "L": {
+        "complete": 349,
+        "omitted": 0,
+        "trained": 313,
+        "waist": {
+          "radial": {
+            "median": 8.558,
+            "p90": 20.843,
+            "rmse": 13.851
+          },
+          "origin": {
+            "median": 13.464,
+            "p90": 26.132,
+            "rmse": 17.209,
+            "closer": 0
+          },
+          "knee": {
+            "median": 9.582,
+            "p90": 19.315,
+            "rmse": 12.571,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 8.786,
+            "p90": 21.333,
+            "rmse": 13.732
+          },
+          "angle": {
+            "median": 0.179,
+            "p90": 0.649,
+            "rmse": 0.592
+          },
+          "origin": {
+            "median": 13.294,
+            "p90": 25.313,
+            "rmse": 16.635,
+            "closer": 185
+          },
+          "knee": {
+            "median": 9.544,
+            "p90": 18.167,
+            "rmse": 11.961,
+            "closer": 218
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 4.521,
+            "p90": 10.329,
+            "rmse": 6.806
+          },
+          "angle": {
+            "median": 7.228,
+            "p90": 9.226,
+            "rmse": 7.714
+          },
+          "origin": {
+            "median": 11.827,
+            "p90": 21.182,
+            "rmse": 14.844,
+            "closer": 202
+          },
+          "knee": {
+            "median": 10.75,
+            "p90": 19.31,
+            "rmse": 13.934,
+            "closer": 128
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.181,
+            "p90": 11.445,
+            "rmse": 7.108
+          },
+          "angle": {
+            "median": 7.516,
+            "p90": 9.88,
+            "rmse": 8.184
+          },
+          "origin": {
+            "median": 16.174,
+            "p90": 25.987,
+            "rmse": 19.335,
+            "closer": 107
+          },
+          "knee": {
+            "median": 15.426,
+            "p90": 24.888,
+            "rmse": 18.607,
+            "closer": 78
+          }
+        }
+      },
+      "R": {
+        "complete": 349,
+        "omitted": 0,
+        "trained": 313,
+        "waist": {
+          "radial": {
+            "median": 5.72,
+            "p90": 12.473,
+            "rmse": 9.886
+          },
+          "origin": {
+            "median": 8.308,
+            "p90": 17.037,
+            "rmse": 12.277,
+            "closer": 0
+          },
+          "knee": {
+            "median": 7.007,
+            "p90": 15.28,
+            "rmse": 9.857,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 5.701,
+            "p90": 12.474,
+            "rmse": 10.045
+          },
+          "angle": {
+            "median": 0.176,
+            "p90": 0.641,
+            "rmse": 0.576
+          },
+          "origin": {
+            "median": 8.383,
+            "p90": 17.17,
+            "rmse": 12.335,
+            "closer": 169
+          },
+          "knee": {
+            "median": 7.049,
+            "p90": 15.123,
+            "rmse": 9.709,
+            "closer": 221
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 3.553,
+            "p90": 7.774,
+            "rmse": 5.523
+          },
+          "angle": {
+            "median": 3.588,
+            "p90": 7.021,
+            "rmse": 4.94
+          },
+          "origin": {
+            "median": 10.096,
+            "p90": 16.814,
+            "rmse": 12.9,
+            "closer": 141
+          },
+          "knee": {
+            "median": 10.35,
+            "p90": 16.878,
+            "rmse": 12.668,
+            "closer": 95
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.184,
+            "p90": 10.476,
+            "rmse": 6.496
+          },
+          "angle": {
+            "median": 5.611,
+            "p90": 7.669,
+            "rmse": 6.238
+          },
+          "origin": {
+            "median": 8.783,
+            "p90": 17.868,
+            "rmse": 11.747,
+            "closer": 164
+          },
+          "knee": {
+            "median": 7.343,
+            "p90": 12.97,
+            "rmse": 9.573,
+            "closer": 145
+          }
+        }
+      }
+    }
+  },
+  "full": {
+    "01_02": {
+      "trainedOn": "01_04",
+      "clock": {
+        "planned": 4346,
+        "kept": 3728,
+        "omitted": 618
+      },
+      "L": {
+        "complete": 3728,
+        "omitted": 0,
+        "trained": 4182,
+        "waist": {
+          "radial": {
+            "median": 9.202,
+            "p90": 34.546,
+            "rmse": 18.87
+          },
+          "origin": {
+            "median": 15.455,
+            "p90": 38.221,
+            "rmse": 21.382,
+            "closer": 0
+          },
+          "knee": {
+            "median": 12.377,
+            "p90": 22.067,
+            "rmse": 14.88,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 9.065,
+            "p90": 33.733,
+            "rmse": 18.781
+          },
+          "angle": {
+            "median": 0.235,
+            "p90": 0.704,
+            "rmse": 0.461
+          },
+          "origin": {
+            "median": 14.977,
+            "p90": 37.551,
+            "rmse": 21.043,
+            "closer": 2352
+          },
+          "knee": {
+            "median": 12.087,
+            "p90": 21.266,
+            "rmse": 14.529,
+            "closer": 2382
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 4.968,
+            "p90": 10.638,
+            "rmse": 7.411
+          },
+          "angle": {
+            "median": 4.572,
+            "p90": 8.89,
+            "rmse": 5.508
+          },
+          "origin": {
+            "median": 10.409,
+            "p90": 19.698,
+            "rmse": 13.768,
+            "closer": 3041
+          },
+          "knee": {
+            "median": 10.527,
+            "p90": 21.066,
+            "rmse": 14.375,
+            "closer": 2255
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.349,
+            "p90": 11.9,
+            "rmse": 7.541
+          },
+          "angle": {
+            "median": 7.884,
+            "p90": 13.01,
+            "rmse": 8.852
+          },
+          "origin": {
+            "median": 14.026,
+            "p90": 39.424,
+            "rmse": 22.959,
+            "closer": 1893
+          },
+          "knee": {
+            "median": 14.266,
+            "p90": 39.584,
+            "rmse": 22.898,
+            "closer": 1496
+          }
+        }
+      },
+      "R": {
+        "complete": 3728,
+        "omitted": 0,
+        "trained": 4182,
+        "waist": {
+          "radial": {
+            "median": 4.08,
+            "p90": 13.741,
+            "rmse": 10.287
+          },
+          "origin": {
+            "median": 9.204,
+            "p90": 20.589,
+            "rmse": 13.637,
+            "closer": 0
+          },
+          "knee": {
+            "median": 8.217,
+            "p90": 16.612,
+            "rmse": 11.635,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 4.111,
+            "p90": 13.777,
+            "rmse": 10.422
+          },
+          "angle": {
+            "median": 0.23,
+            "p90": 0.692,
+            "rmse": 0.45
+          },
+          "origin": {
+            "median": 9.091,
+            "p90": 20.769,
+            "rmse": 13.673,
+            "closer": 1872
+          },
+          "knee": {
+            "median": 7.987,
+            "p90": 16.39,
+            "rmse": 11.487,
+            "closer": 2212
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 3.13,
+            "p90": 7.441,
+            "rmse": 4.585
+          },
+          "angle": {
+            "median": 4.046,
+            "p90": 8.195,
+            "rmse": 5.348
+          },
+          "origin": {
+            "median": 10.941,
+            "p90": 22.678,
+            "rmse": 14.218,
+            "closer": 1519
+          },
+          "knee": {
+            "median": 10.11,
+            "p90": 22.348,
+            "rmse": 13.735,
+            "closer": 1455
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.484,
+            "p90": 10.67,
+            "rmse": 6.506
+          },
+          "angle": {
+            "median": 5.841,
+            "p90": 8.574,
+            "rmse": 6.372
+          },
+          "origin": {
+            "median": 10.291,
+            "p90": 20.013,
+            "rmse": 13.031,
+            "closer": 1869
+          },
+          "knee": {
+            "median": 7.764,
+            "p90": 17.268,
+            "rmse": 10.974,
+            "closer": 2056
+          }
+        }
+      }
+    },
+    "01_04": {
+      "trainedOn": "01_02",
+      "clock": {
+        "planned": 4298,
+        "kept": 4182,
+        "omitted": 116
+      },
+      "L": {
+        "complete": 4182,
+        "omitted": 0,
+        "trained": 3728,
+        "waist": {
+          "radial": {
+            "median": 8.814,
+            "p90": 20.829,
+            "rmse": 13.965
+          },
+          "origin": {
+            "median": 13.372,
+            "p90": 26.492,
+            "rmse": 17.414,
+            "closer": 0
+          },
+          "knee": {
+            "median": 9.607,
+            "p90": 19.272,
+            "rmse": 12.667,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 8.95,
+            "p90": 21.228,
+            "rmse": 13.848
+          },
+          "angle": {
+            "median": 0.17,
+            "p90": 0.689,
+            "rmse": 0.541
+          },
+          "origin": {
+            "median": 13.156,
+            "p90": 25.886,
+            "rmse": 16.955,
+            "closer": 2182
+          },
+          "knee": {
+            "median": 9.443,
+            "p90": 18.38,
+            "rmse": 12.199,
+            "closer": 2630
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 4.506,
+            "p90": 10.613,
+            "rmse": 6.639
+          },
+          "angle": {
+            "median": 7.078,
+            "p90": 9.057,
+            "rmse": 7.576
+          },
+          "origin": {
+            "median": 11.901,
+            "p90": 20.988,
+            "rmse": 14.956,
+            "closer": 2479
+          },
+          "knee": {
+            "median": 10.839,
+            "p90": 19.801,
+            "rmse": 14.084,
+            "closer": 1630
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.227,
+            "p90": 11.321,
+            "rmse": 7.002
+          },
+          "angle": {
+            "median": 7.528,
+            "p90": 9.817,
+            "rmse": 8.183
+          },
+          "origin": {
+            "median": 16.228,
+            "p90": 26.185,
+            "rmse": 19.556,
+            "closer": 1320
+          },
+          "knee": {
+            "median": 15.613,
+            "p90": 25.199,
+            "rmse": 18.845,
+            "closer": 957
+          }
+        }
+      },
+      "R": {
+        "complete": 4182,
+        "omitted": 0,
+        "trained": 3728,
+        "waist": {
+          "radial": {
+            "median": 5.841,
+            "p90": 12.886,
+            "rmse": 9.949
+          },
+          "origin": {
+            "median": 8.365,
+            "p90": 17.513,
+            "rmse": 12.192,
+            "closer": 0
+          },
+          "knee": {
+            "median": 7.149,
+            "p90": 15.417,
+            "rmse": 9.907,
+            "closer": 0
+          }
+        },
+        "constant": {
+          "radial": {
+            "median": 5.849,
+            "p90": 12.96,
+            "rmse": 10.065
+          },
+          "angle": {
+            "median": 0.168,
+            "p90": 0.682,
+            "rmse": 0.53
+          },
+          "origin": {
+            "median": 8.448,
+            "p90": 17.475,
+            "rmse": 12.245,
+            "closer": 2116
+          },
+          "knee": {
+            "median": 7.109,
+            "p90": 15.219,
+            "rmse": 9.771,
+            "closer": 2612
+          }
+        },
+        "separate": {
+          "radial": {
+            "median": 3.624,
+            "p90": 7.697,
+            "rmse": 5.212
+          },
+          "angle": {
+            "median": 3.69,
+            "p90": 7.048,
+            "rmse": 4.964
+          },
+          "origin": {
+            "median": 10.402,
+            "p90": 16.513,
+            "rmse": 12.835,
+            "closer": 1661
+          },
+          "knee": {
+            "median": 10.399,
+            "p90": 16.581,
+            "rmse": 12.734,
+            "closer": 1213
+          }
+        },
+        "mirrored": {
+          "radial": {
+            "median": 4.168,
+            "p90": 10.653,
+            "rmse": 6.472
+          },
+          "angle": {
+            "median": 5.583,
+            "p90": 7.727,
+            "rmse": 6.201
+          },
+          "origin": {
+            "median": 8.737,
+            "p90": 17.458,
+            "rmse": 11.698,
+            "closer": 1991
+          },
+          "knee": {
+            "median": 7.437,
+            "p90": 13.279,
+            "rmse": 9.614,
+            "closer": 1752
+          }
+        }
+      }
+    }
+  }
+}
