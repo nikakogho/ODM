@@ -20,10 +20,10 @@ TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-mo
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
           'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands',
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion', 'fixed-motion', 'fixed-rise', 'fixed-joint',
-          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey')
+          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections')
 SOURCES = ['rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
            'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
-           'leg-conflicts.md', 'leg-drop.md', 'leg-gap.md', 'hand-coverage.md', 'hand-replay.md', 'waist-axis.md', 'waist-tilt.md', 'waist-joint.md',
+           'arm-sections.md', 'leg-conflicts.md', 'leg-drop.md', 'leg-gap.md', 'hand-coverage.md', 'hand-replay.md', 'waist-axis.md', 'waist-tilt.md', 'waist-joint.md',
            'fixed-motion.md', 'fixed-between.md', 'fixed-survey.md', 'carried-peak.md', 'carried-space.md',
            'carried-mass.md', 'carried-motion.md', 'carried-balance.md',
            'harness-research.md', 'harness-measurements.md', 'harness-chart.md', 'harness-motion-sources.md',
@@ -43,7 +43,7 @@ SOURCES = ['rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.m
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
           '/rig-model.js': 'rig-model.js', '/rig-panels.js': 'rig-panels.js', '/rig-bands.js': 'rig-bands.js',
           '/carried.js': 'carried.js', '/fixed.js': 'fixed.js', '/hand.js': 'hand.js', '/hand-view.js': 'hand-view.js',
-          '/leg-audit.js': 'leg-audit.js', '/rig-view.js': 'rig-view.js', '/rig-audit.js': '../scripts/rig_audit.js',
+          '/arm-view.js': 'arm-view.js', '/leg-audit.js': 'leg-audit.js', '/rig-view.js': 'rig-view.js', '/rig-audit.js': '../scripts/rig_audit.js',
           '/body-motion.js': 'body-motion.js',
           '/body-map.js': 'body-map.js', '/system-view.css': 'system-view.css', '/system-view.js': 'system-view.js',
           '/fit-flare.js': 'fit-flare.js',

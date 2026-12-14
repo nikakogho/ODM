@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Compare the original with resized bands a quarter lower.** In [8,606 sampled drawings](docs/leg-gap.md), the resized quarter shift cleared 560 issues and added none. A half shift cleared more, but introduced four new hip panel crossings in already flagged drawings. Open **Compare designs**, choose **Pelvis**, lower the bands and toggle **Resize**. The next question is how the drawn arms affect the chest band.
+**Check where the chest band crosses the upper arms.** Narrowing its sides cleared 24 of 285 crossings in [sampled motion](docs/arm-sections.md). On the dashboard, open **How much does arm position matter?** to compare arm angles and sizing assumptions on the same 5,428 builds.
+
+**Compare the original with resized bands a quarter lower.** In [8,606 sampled drawings](docs/leg-gap.md), the resized quarter shift cleared 560 issues and added none. A half shift cleared more, but introduced four new hip panel crossings in already flagged drawings. Open **Compare designs**, choose **Pelvis**, lower the bands and toggle **Resize**.
 
 **Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Across all 102,830 paired drawings the midpoint cleared 1,130 harness issues and introduced seven, so it remains an optional comparison. Open **Why does the hand cross the shoulder?** in the dashboard and select **View midpoint** to inspect it.
 

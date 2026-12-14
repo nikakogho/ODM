@@ -21,14 +21,22 @@ const rigBands=(()=>{
       return point(k*b,h,k*c);
     };
   }
-  function deform(scene,g){
+  // Pull in the outer sides only, then apply the usual trunk contour.
+  // Leave the front and back arcs where the connecting panels end unchanged.
+  function chestSide(v,g){
+    const x=m.dot(m.sub(v,g.spine.o),g.spine.x);
+    const t=m.clamp((Math.abs(x)/(g.A+7)-.8)/.2);
+    return m.sub(v,m.mul(g.spine.x,Math.sign(x)*4*t*t*(3-2*t)));
+  }
+  function deform(scene,g,taper=false){
     const update=outward(g);
     let drift=0;
     function move(mesh){
       if(/thigh|hip|yoke|^[LR] inset/.test(mesh.name))return mesh;
+      const side=taper&&/^Chest( inset)?$/.test(mesh.name);
       const p=mesh.positions.slice();
       for(let i=0;i<p.length;i+=3){
-        const v=p.slice(i,i+3),u=update(v);
+        const v=p.slice(i,i+3),u=update(side?chestSide(v,g):v);
         if(mesh.group==='Transition'&&(i<15||i>=p.length-15))drift=Math.max(drift,m.len(m.sub(v,u)));
         for(let j=0;j<3;j++)p[i+j]=u[j];
       }
@@ -44,7 +52,7 @@ const rigBands=(()=>{
   }
   function simulate(p,q,options={},ref=reference(p,options.ratio,options.drop,options.matchGap)){
     const base=r.simulate(p,q,'wrap',{iterations:12,...options});
-    const scene=deform(base,m.shape(p,q,options.ratio));
+    const scene=deform(base,m.shape(p,q,options.ratio),options.taper);
     scene.scores=scene.panels.map((part,i)=>{
       const score=r.stats(part.positions,ref[i]);
       part.score=score;
@@ -74,6 +82,6 @@ const rigBands=(()=>{
     const thighs=zones.filter(z=>z.name.endsWith('thigh band'));
     return {panels,bands,opposite:audit([thighs[0]],[thighs[1]]).body.length>0};
   }
-  return {simulate,inspect,reference,primary,shoulders};
+  return {simulate,inspect,reference,primary,shoulders,deform};
 })();
 if(typeof module!=='undefined')module.exports=rigBands;

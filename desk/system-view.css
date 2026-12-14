@@ -5,6 +5,14 @@
 }
 #rig-view .system-stage canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
 .rig-compare{font-size:13px;color:#25455c}
+.arm-study select{flex:1;min-width:0;background:white;border:1px solid #c0d2dd;color:#19344c;border-radius:7px;padding:8px;font:inherit}
+.arm-row{display:grid;grid-template-columns:68px 1fr 46px;align-items:center;gap:8px;margin:10px 0;font-size:13px}
+.arm-row b{text-align:right;font-variant-numeric:tabular-nums}
+.arm-row .arm-track{--ink:#277779;display:block;width:100%;height:10px;margin:0;border:0;border-radius:5px;overflow:hidden;background:#e6edf1;appearance:none}
+.arm-row:nth-child(2) .arm-track{--ink:#193c52}
+.arm-track::-webkit-progress-bar{background:#e6edf1}
+.arm-track::-webkit-progress-value{background:var(--ink)}
+.arm-track::-moz-progress-bar{background:var(--ink)}
 .hand-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;color:#25455c;text-align:center;font-size:13px}
 .hand-images>div{background:#ecf3f6;border-radius:8px;padding-bottom:8px;overflow:hidden}
 .hand-images canvas{display:block;width:100%;transform:scaleX(-1);margin-bottom:7px}

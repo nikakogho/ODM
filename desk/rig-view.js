@@ -92,6 +92,7 @@ const rigView=(()=>{
         <button class="link" type="button">Restore original</button>
         <p>Study tables and waist comparisons below use the original arms.</p>
       </div>
+      ${armView.panel(data['arm-sections'])}
       <details class="hand-check"><summary>Why does the hand cross the shoulder?</summary>
         <p>Same bent elbow, same harness. The orange hand changes direction in the middle view. In the last view the forearm points to the centre of the wrist markers.</p>
         <div class="fv-group" aria-label="Hand comparison angle"><button data-hand-angle="3.88">Front angle</button><button data-hand-angle="4.71">Side</button></div>
@@ -150,6 +151,11 @@ const rigView=(()=>{
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
     const reference=new Map();
+    const sizeChoice=find('#arm-size'),taper=find('#arm-taper');
+    sizeChoice.value='original';taper.checked=false;
+    sizeChoice.onchange=taper.onchange=()=>{
+      find('.arm-results').innerHTML=armView.chart(data['arm-sections'],sizeChoice.value,taper.checked);
+    };
     const handCheck=find('.hand-check');
     let handYaw=3.88,midpoint=saved?.midpoint??false;
     function drawHands(){

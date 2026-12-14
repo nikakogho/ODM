@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the arm model before changing the chest band",
-  "brief": "Lowering the thigh bands by a quarter of their height and resizing them cleared 560 issues in 8,606 drawings. All 1,839 standing chest crossings in the survey involved the upper arms. The 120 kg balance check still fails.",
+  "focus": "Find where the chest band meets the arms",
+  "brief": "Narrowing the sides cleared 24 of 285 chest crossings in motion. The result is sensitive to how the arms are drawn. The dashboard now compares four arm sizes and three positions. The 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 113,
+      "title": "Locate the remaining crossings on the chest band",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Narrowing the sides had a small effect. The drawing also expands the upper edge to follow the trunk, so the original and narrower sides can end up at the same location.",
+      "next": "Separate upper and lower edge crossings from the band interior. Check whether the trunk contour reverses the shape change on affected surfaces, then use that result to choose the next virtual comparison.",
+      "source": "arm-sections.md",
+      "ask": ""
+    },
+    {
+      "id": 112,
+      "title": "Compare a chest band with narrower sides",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The narrower sides cleared 134 of 1,839 original standing chest crossings and 24 of 285 in sampled motion. Fourteen drawings became clear overall and no new drawings were flagged.",
+      "next": "Keep the original control. Establish where the 261 remaining chest crossings occur before testing a new contour.",
+      "source": "arm-sections.md",
+      "ask": ""
+    },
+    {
       "id": 111,
       "title": "Compare the drawn upper arms with paired survey dimensions",
       "owner": 1,
-      "state": "Next",
-      "finding": "The model uses a common arm outline. Both survey files include flexed biceps circumference, which cannot directly specify a relaxed arm.",
-      "next": "Compare the model circumference with paired measurements and test relative arm size variation in the standing chest check. Separate the effect of arm size from arm position. Keep the original assumption visible.",
-      "source": "leg-gap.md",
+      "state": "Done",
+      "finding": "The drawn mid-arm ring was larger than the paired flexed measurement on 4,875 of 5,428 builds. Varying proportions at the original median scale cleared 432 standing chest crossings and introduced 606. Changing arm angle alone had a larger effect.",
+      "next": "Keep all arm assumptions visible. The flexed measurement cannot specify the relaxed shape.",
+      "source": "arm-sections.md",
       "ask": ""
     },
     {
@@ -1134,6 +1154,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 112,
+      "text": "Replayed the chest band with narrower sides. Both clips had twelve fewer chest crossings, with no new whole-harness issues."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 111,
+      "text": "Compared four arm size assumptions at three angles and added a standing survey chart to the dashboard."
+    },
     {
       "date": "2026-12-14",
       "id": 110,
