@@ -1,6 +1,6 @@
 # Can one sliding adjustment fit the upper assembly?
 
-**Only the short drawing passed.** On the other 12 body shapes, moving all eleven boxes together cannot satisfy the clearance and balance checks in this model. The two motor boxes in front and the two limiter boxes behind are enough to show the conflict. We will test changing the spacing between the two groups.
+**Only the short drawing passed.** On the other 12 body shapes, moving all eleven boxes together cannot satisfy the clearance and balance checks in this model. The two motor boxes in front and the two limiter boxes behind are enough to show the conflict. The [next study](slide-ranges.md) changes the spacing between the groups.
 
 [Compare the body shapes](http://127.0.0.1:8765/#carried) | [Original balance study](light-balance.md) | [Calculated limits and mesh points](../project/shift-study.json)
 
@@ -27,7 +27,7 @@ The gravity calculation uses the highest permitted centre for the upper group be
 
 The independent Python check reconstructs the rectangles from point coordinates, shrinks by 0.0005 mm and sweeps their actual edges. The [world-coordinate test](../scripts/test_shift_cover.js) reconstructs the referenced mesh edges and checks each stored point. Each record gives pose, part, two vertex indices, interpolation fraction, box index and three torso coordinates in millimetres. The two meshes each cover the entire region on 12 shapes. A gap in this proof alone would leave a position unresolved. For the short shape we separately checked the original zero-shift result.
 
-**Next comparison.** Keep the front and rear groups internally rigid but let them move independently in depth. Recompute the centre of mass and compare both clearances and balance. Moving a single group changes the moment calculation, so the 23.05 mm bound on the whole group cannot be applied directly to either subassembly.
+**Follow-up.** The [separate adjustment comparison](slide-ranges.md) recomputes the mass centre and checks both clearance and balance. Moving a single group changes the moment calculation, so the 23.05 mm bound on the whole group cannot be applied directly to either subassembly.
 
 ## Reproduce
 

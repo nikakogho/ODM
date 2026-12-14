@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Testing separate front and back adjustments",
-  "brief": "Moving the whole assembly together failed on 12 of 13 body shapes. We will test whether changing the spacing between the front and back can clear the shoulder straps and keep the load balanced.",
+  "focus": "Hands and arms need more room",
+  "brief": "Two layouts cleared the 17 test poses across all 13 shapes. Climbing movements exposed overlaps on every shape. We will use those movements to choose new positions.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 292,
+      "title": "Can different depths keep the hands and arms clear?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The front motor boxes and some side volumes overlap during replay. The original 17 poses missed those conflicts.",
+      "next": "Add the 165 sampled poses to the allowed depth calculation. Keep disconnected intervals and test the best possible centre against both gearbox estimates. If blocked, isolate the limiting groups. Check a surviving layout against more frames before motion.",
+      "source": "slide-ranges.md",
+      "ask": ""
+    },
+    {
+      "id": 291,
+      "title": "Do the new positions leave room for the hands in the climb replay?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Every selected shape had an overlap in 3 to 22 of 165 sampled frames. The eight alternative assignments and three simpler settings also failed the replay.",
+      "next": "Include movement in the search rather than checking only the selected layouts.",
+      "source": "slide-ranges.md",
+      "ask": ""
+    },
+    {
       "id": 290,
       "title": "Can separate front and back settings clear the body and keep balance?",
       "owner": 1,
-      "state": "Next",
-      "finding": "On the 30 kg model, moving the front and rear groups together cannot solve the shoulder conflicts. Separating them changes both clearances and the upper centre of mass.",
-      "next": "Keep the original height and lateral positions first. Derive independent allowable depth ranges for the front and rear groups, checking both meshes and the 17 poses. Move the unassigned upper point with the front group. Test surviving combinations at both gearbox estimates with the 30 kg references. Identify any remaining conflicting groups or verify one common setting per shape. No timed climb.",
-      "source": "shift-study.md",
+      "state": "Done",
+      "finding": "Separate front and rear adjustments covered three shapes in the static comparison. Two layouts with different spacing between the groups cleared 17 poses on all 13 shapes and balanced at 60, 80 and 120 kg for both gearbox estimates.",
+      "next": "Check hands and arms in the recorded movement.",
+      "source": "slide-ranges.md",
       "ask": ""
     },
     {
@@ -2924,6 +2944,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 291,
+      "text": "Both meshes found 100 affected drawings out of 2,145 with the selected layouts. Front motor boxes were involved on all 13 shapes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 290,
+      "text": "Two layouts covered the 13 drawings in 17 poses. All 78 selected static tests passed in the 30 kg model."
+    },
     {
       "date": "2026-12-14",
       "id": 289,

@@ -463,10 +463,13 @@ function gearWeight(){
       <div class="traction-key"><span>About ${Math.round(mid)} kg assigned to parts</span><span>About ${Math.round(trial-mid)} kg unassigned</span></div>
     </div>
     <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
-    <div class="line"><h3>30 kg balances at rest. Fit is still a problem.</h3>${source('light-balance.md','Fit and balance')}</div>
+    <div class="line"><h3>The gear clears 17 poses but gets in the way during a climb</h3>${source('slide-ranges.md','Movement study')}</div>
+    ${dividedView.slides(data)}
+    <details id="prior-light"><summary>Earlier layout and weight comparisons</summary>
+    <div class="line"><h3>The earlier 30 kg layout</h3>${source('light-balance.md','Fit and balance')}</div>
     <p>Only ${data['light-balance'].clear.length} of ${Object.keys(data['light-balance'].standing).length} body shapes cleared the boxes in all 17 poses. The same two boxes overlapped the shoulder straps on every other shape while standing.</p>
     <div class="line"><h3>Can the whole assembly slide into place?</h3>${source('shift-study.md','Adjustment study')}</div>
-    <p>On <b>${data['shift-study'].excluded.length} of ${data['shift-study'].total} shapes</b>, moving everything together still leaves an overlap or puts the load too far back to balance. Next we will test separate adjustments for the front and back.</p>
+    <p>On <b>${data['shift-study'].excluded.length} of ${data['shift-study'].total} shapes</b>, moving everything together still leaves an overlap or puts the load too far back to balance. The new study above changes the spacing between groups.</p>
     ${dividedView.lighter(data)}
     <div class="line"><h3>What if we keep the old 60/40 split?</h3>${source('drive-comparison.md','Weight and cost')}</div>
     <div class="trial-people" role="group" aria-label="Compare equipment allowances">Gear
@@ -474,6 +477,7 @@ function gearWeight(){
     </div>
     <div id="gear-trial" aria-live="polite">${gearTrial(1)}</div>
     <p class="fine">Each subtotal counts two drives with power, a harness allowance and 40 m of line. The table excludes the external frame and rollers. ICX and ACX are commercial benchmarks. The cheaper pair lists for ${money(drives.integrated[0].listedPairUsd)}. The separate design has no complete price.</p>
+    </details>
   </div>`;
 }
 function carriedMass(){
@@ -874,6 +878,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#slide-check'),data,true,'slide-ranges');
     dividedView.mount($('#light-check'),data,true,'light-balance');
     dividedView.mount($('#packed-check'),data,true,'packed-results');
     dividedView.mount($('#adjust-check'),data,true,'adjust-results');

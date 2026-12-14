@@ -156,6 +156,25 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
+  function slides(data){
+    const v=data['slide-ranges'],rows=Object.values(v.rows);
+    return `<div id="slide-check"><div class="posture-grid"><div>
+      <label>Body shape
+        <select>${data['rig-profiles'].profiles.map(p=>`<option value="${p.id}">${p.label}</option>`).join('')}</select>
+      </label>
+      <div class="rim-pair">${['Standing','Climbing pose'].map(v=>`<div><b>${v}</b>
+        <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}</div>
+      <div class="filters" role="group" aria-label="Movement comparison">
+        ${['Front','Side','Back'].map(v=>`<button data-divided="${v.toLowerCase()}">${v}</button>`).join('')}
+      </div>
+      <p class="fine" data-divided-note aria-live="polite"></p>
+    </div><div class="posture-notes">
+      <h3>What changed at 30 kg?</h3>
+      <p>Moving the front and back separately worked at rest for ${v.simple} of ${rows.length} shapes. Changing the spacing of individual groups gave us two layouts that covered all ${rows.length}.</p>
+      <p>We checked 17 poses, then replayed movement from two recorded climbs. Across those clips, <b>every shape had an overlap</b> in some of the ${rows[0].frames} sampled frames.</p>
+      <p>Red marks an overlap. These drawings check space during movement. Balance was tested separately at rest.</p>
+    </div></div></div>`;
+  }
   function lighter(data){
     const report=data['light-balance'],rows=report.rows.filter(r=>r.placed===Math.max(...report.rows.map(v=>v.placed)));
     return `<div id="light-check"><div class="posture-grid"><div>
@@ -179,8 +198,11 @@ const dividedView=(()=>{
   function mount(root,data,compare=false,source='cargo-results'){
     const v=data[compare?source:'divided-report'];
     const light=source==='light-balance',stand=rigModel.standing(),select=root.querySelector('select');
-    const shapes=light?['short',select.value]:[v.example.profile,v.example.profile];
-    const poses=light?[stand,stand]:[compare?v.example.pose:stand,v.example.pose];
+    const slide=source==='slide-ranges'?v.rows[select.value]:null;
+    const shapes=slide?[select.value,select.value]:light?['short',select.value]:[v.example.profile,v.example.profile];
+    const poses=slide?[stand,slide.pose]:light?[stand,stand]:[compare?v.example.pose:stand,v.example.pose];
+    const moved=slide&&data['packed-results'].items[1].map(b=>({...b,
+      centre:b.centre.map((x,i)=>i===2?x+v.presets[slide.setting][b.key]:x)}));
     const tiles=root.querySelectorAll('.rim-pair>div');
     const scenes=poses.map((q,index)=>{
       const p=data['rig-profiles'].profiles.find(r=>r.id===shapes[index]),weights=beltCurve.reference(p,28);
@@ -188,7 +210,7 @@ const dividedView=(()=>{
       const g=rigModel.shape(p,q),base=beltCurve.build(p,q,weights,data['belt-joint'].height,28);
       const joined=chestRim.join(chestRim.build(base,g),g,'direct');
       const scene=beltFront.change(joined,g,ref,13.5);
-      const volumes=dividedBoxes.boxes(p,q,light?data['packed-results'].items[1]:compare?v.items[index]:v.items),hits=packSize.inspect(scene,volumes);
+      const volumes=dividedBoxes.boxes(p,q,slide?moved:light?data['packed-results'].items[1]:compare?v.items[index]:v.items),hits=packSize.inspect(scene,volumes);
       const crosses=r=>!!(r.body.length||r.harness.length);
       const objects=hits.flatMap(r=>carried.meshes(r.box,crosses(r)));
       const count=hits.filter(crosses).length;
@@ -203,7 +225,8 @@ const dividedView=(()=>{
         canvas.getContext('2d').putImageData(new ImageData(fitRender.draw(parts,w,h,yaw,.09),w,h),0,0);
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
-      root.querySelector('[data-divided-note]').textContent=light?
+      root.querySelector('[data-divided-note]').textContent=slide?
+        `Layout ${slide.setting} · Overlap in ${slide.count} of ${slide.frames} frames. First shown at frame ${slide.first[1]} of clip ${slide.first[0]}.`:light?
         `Red marks overlaps in standing. On this shape, sliding the assembly up, down or in depth cannot clear all 17 poses while meeting the 30 kg balance check.`:source==='packed-results'?
         'Same pose on the short model. Both layouts clear the body here. Only the new one met the balance check with both weight estimates.':compare?
         'Same climbing pose and load. Red shows where the body and gear overlap.':view==='back'?
@@ -211,10 +234,10 @@ const dividedView=(()=>{
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    if(light)select.onchange=()=>mount(root,data,true,source);
-    render(light?(root.querySelector('[data-divided][aria-pressed="true"]')?.dataset.divided||'back'):
+    if(light||slide)select.onchange=()=>mount(root,data,true,source);
+    render(slide?'front':light?(root.querySelector('[data-divided][aria-pressed="true"]')?.dataset.divided||'back'):
       ['rear-results','adjust-results','packed-results'].includes(source)?'back':compare?'side':'front');
   }
-  return {lighter,packed,adjust,rear,cargo,panel,lateral,flank,pair,mount};
+  return {slides,lighter,packed,adjust,rear,cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;
