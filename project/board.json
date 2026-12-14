@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Where the frame sits changes the fit",
-  "brief": "One layout cleared all 13 body drawings during the guided climb, but an arm came within about 5 mm of a support. Moving the drawing down about 11 cm put some arms through the frame.",
+  "focus": "Can the simulated climber come back down?",
+  "brief": "The model climbed half a metre and held at both 60 and 120 kg, assuming 30 kg of equipment. We still need to check the return trip. The old harness dimensions disagree with all 13 body drawings, so physical fit remains open.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 327,
+      "title": "Can the model return to its starting height?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The four-contact simulation ends after climbing half a metre and holding for a second. A complete trip still needs a return.",
+      "next": "Trace the existing model through the hold. Check whether it can represent a controlled descent without resetting any state. Compare the two wearer mass endpoints or identify the first missing capability. Keep all experiments virtual and unoccupied.",
+      "source": "wide-contact.md",
+      "ask": ""
+    },
+    {
       "id": 326,
       "title": "Where should the harness sit relative to the simulated joint?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The waist pivot in the earlier drawing is 105.76 mm below the joint in the motion model. Changing between them changes arm clearance and foot height.",
-      "next": "Trace the original body and harness landmarks in the model. Check which waist position, if either, matches the 13 profiles. Keep uncertainty visible if the landmarks are not equivalent. Use existing inputs before any new simulation.",
-      "source": "guided-fit.md",
+      "state": "Done",
+      "finding": "Even after adjusting the height for each drawing, at least one belt, chest or shoulder mark misses the old model by 157 to 195 mm. The shared joint preserves the simulated rotation. Physical fit remains unknown.",
+      "next": "Use the shared joint for replay. Keep the lower drawing visible to show how the placement changes crossings. Stop trying to size the harness from the old model.",
+      "source": "waist-datum.md",
       "ask": ""
     },
     {
@@ -3284,6 +3294,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 326,
+      "text": "Compared the provisional harness with 13 drawings and replayed 6,676 frames. Added both alignments to the guided climb. Neither establishes physical fit."
+    },
     {
       "date": "2026-12-14",
       "id": 325,

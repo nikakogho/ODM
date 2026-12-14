@@ -21,10 +21,10 @@ These gaps measure distance to a centreline and stop counting at 31 mm. The narr
 
 The waist pivot in the drawing and the joint in the solver are two different modelling choices. We checked two ways of lining them up.
 
-- **Shared joint.** We put the drawing's waist pivot at the joint common to the two simulated segments. This matches the actual centre of relative rotation. The dashboard shows this version.
+- **Shared joint.** We put the drawing's waist pivot at the joint common to the two simulated segments. This matches the actual centre of relative rotation. The dashboard starts here. Change Body alignment to compare both positions.
 - **Earlier waist position.** We kept the drawing at the centre of the original low pull points, as in the previous geometric studies. This places the pivot 105.76 mm lower and about 0.87 mm farther toward the wall. Both the drawing and the belt roots move. The bend, high points and contact points stay in place. The upper segment orientation still follows the solver, but the pivot positions now disagree.
 
-At the earlier position, the upper wall link crossed the arms on two shapes at 60 kg and three at 120 kg with hands in. With elbows high it crossed on six shapes at 120 kg. The tall drawing's foot went 26.9 mm below ground at 60 kg. The two methods agree about the simulated forces. Neither establishes where a real harness would sit. Check the relationship between the harness, waist and solver joint before choosing the frame.
+At the earlier position, the upper wall link crossed the arms on two shapes at 60 kg and three at 120 kg with hands in. With elbows high it crossed on six shapes at 120 kg. The tall drawing's foot went 26.9 mm below ground at 60 kg. The two methods agree about the simulated forces. Neither establishes where a real harness would sit. The [landmark comparison](waist-datum.md) explains why neither position establishes physical fit.
 
 ## What the replay checks
 

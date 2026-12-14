@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check how the belt and body line up with the frame.</span></li>
-    <li><b>Next test</b><span>Compare the two body positions against the full-body harness before choosing a route.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the simulated climb can return to its starting height.</span></li>
+    <li><b>Next test</b><span>Keep the same load and contacts through ascent, hold and descent.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }

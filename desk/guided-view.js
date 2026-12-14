@@ -66,10 +66,11 @@ const guidedView=(()=>{
           `<option value="${id}" ${id==='arms-low'?'selected':''}>${label}</option>`).join('')}</select></label>
         <label>Lower support starts at<select id="guide-path"><option value="upper">Upper pull point</option><option value="belt">Waist belt</option></select></label>
         <label>Simulated wearer<select id="guide-kg"><option>120 kg</option><option>60 kg</option></select></label>
+        <label>Body alignment<select id="guide-origin"><option value="joint">Shared joint</option><option value="earlier">10.6 cm lower</option></select></label>
         <p aria-live="polite" id="guide-result"></p>
       </div></div>
-      <p>Middle body shape at 2.2 seconds. The belt marks the frame position. Gear and the rest of the harness are omitted. Counts cover all 13 shapes with the joints aligned. Moving the drawing down 10.6 cm changed some results. Line thickness is illustrative.</p>
-      <a class="link" href="/docs/guided-fit.md" target="_blank" rel="noopener">Check both alignments and limitations</a>
+      <p>Middle body shape at 2.2 seconds. The belt marks the frame position. Gear and the rest of the harness are omitted. Counts cover 13 shapes across the climb. The shared joint follows the simulation. The lower position follows the earlier drawing. Neither establishes physical fit. Line thickness is illustrative.</p>
+      <a class="link" href="/docs/waist-datum.md" target="_blank" rel="noopener">Why the belt position is uncertain</a>
     </details>`;
   }
   function mount(el,data){
@@ -85,12 +86,16 @@ const guidedView=(()=>{
     function update(){
       const key=read('pose'),kg=parseInt(read('kg'),10),belt=read('path')==='belt';
       const pose=key==='stand'?m.standing():data['rig-poses'].poses.find(p=>p.id===key);
-      const result=report.profiles[kg][key],issues=belt?result.belt:result.direct;
-      const gap=belt?result.beltGap:result.gap;
+      const earlier=read('origin')==='earlier',sample=report.preview[kg];
+      const result=(earlier?report.earlier:report.profiles)[kg][key];
+      const issues=belt?result.belt:result.direct,gap=belt?result.beltGap:result.gap;
+      const paths=belt?result.beltPaths:result.paths;
+      const reasons=[paths&&`${paths} crossed a line or support`,result.wall&&`${result.wall} reached the wall`,
+        result.floor&&`${result.floor} reached the floor`].filter(Boolean);
       el.querySelector('#guide-result').textContent=issues?
-        `The belt route crossed an arm on ${issues} of 13 drawings.`:
+        `${issues} of 13 drawings had overlaps. ${reasons.join(', ')}.`:
         `No crossings on 13 drawings. Smallest arm gap ${gap===31?'at least ':''}${Number(gap.toFixed(1))} mm.`;
-      parts=mesh(profile,pose,report.preview[kg],belt).map(part=>m.normals({...part,
+      parts=mesh(profile,pose,earlier?{...sample,offset:[0,0,0]}:sample,belt).map(part=>m.normals({...part,
         positions:part.positions.map((v,i)=>i%3===1?162+(v+5)*.321:v*.321)}));
       draw();
     }

@@ -374,7 +374,14 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(gaps['cases']['60']['linked']['rows'][-1]['windows'][1], 13)
         self.assertEqual(gaps['cases']['120']['reference']['rows'][-1]['windows'][1], 1)
         guided = self.data['guided-fit']
-        self.assertEqual(set(guided),{'profiles','preview'})
+        self.assertEqual(set(guided),{'profiles','preview','earlier'})
+        earlier = guided['earlier']
+        self.assertEqual(earlier['60']['stand']['floor'],1)
+        self.assertEqual(earlier['60']['stand']['paths'],0)
+        self.assertEqual(earlier['60']['hands-in']['direct'],2)
+        self.assertEqual(earlier['60']['hands-in']['paths'],2)
+        self.assertEqual(earlier['120']['elbows-high']['paths'],6)
+        self.assertEqual(earlier['120']['arms-low']['beltPaths'],3)
         self.assertEqual(self.request('/guided-view.js')[0],200)
         for kg,c in guided['profiles'].items():
             self.assertEqual(guided['preview'][kg]['t'],2.2)

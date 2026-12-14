@@ -12,9 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The guided climb depends on where the frame sits](docs/guided-fit.md)**. Joining both wall contacts on each side to the upper pull point cleared 13 drawings in four held postures when the body joints lined up. Moving the drawing down 10.6 cm introduced crossings. [Rotate the model](http://127.0.0.1:8765/#overview) to compare the two routes. The [recorded hip turns](docs/contact-fit.md) remain outside this comparison.
+**[The virtual system can climb half a metre and hold](docs/wide-contact.md)** with four wall points and an assumed 30 kg of gear at both wearer mass endpoints. Next, check whether it can return to the start without resetting the simulation. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
 
-### Why this is the next decision
+### Earlier fit comparisons
 
 **[The shoulder path was sensitive to the model](docs/shoulder-travel.md)**. It went from zero crossings to almost every matched drawing when the training data changed. The waist path avoided the raised hands in all five models.
 
