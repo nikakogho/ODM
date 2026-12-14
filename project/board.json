@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The model climbed half a metre from standing",
-  "brief": "The 60, 90 and 120 kg examples lifted off and kept climbing without a reset. Each used 30 kg of assumed gear and started with taut lines. Next we need to see whether the feet can take the weight back.",
+  "focus": "The feet took the weight back, but the return stopped early",
+  "brief": "In all six simulations the feet landed about 1 cm closer to the wall. Reversing the line motion left too little tension for the drive model. We need a different way to finish the return.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 375,
+      "title": "Can the model restore starting support and keep both lines taut?",
+      "owner": 2,
+      "state": "Next",
+      "source": "floor-return.md",
+      "ask": "",
+      "finding": "The original support is possible in a static calculation at the shifted foot location. The moving simulation has yet to hold that state.",
+      "next": "Test a return that accounts for the changed stance at 90 kg, preserving the recorded ascent and both time steps. Compare with the failed reverse request. Check the full final pause, tension, contact interruptions and energy. Keep an idealised comparison separate from a controller with limited observations."
+    },
+    {
+      "id": 374,
+      "title": "Why did reversing the line motion fail?",
+      "owner": 2,
+      "state": "Done",
+      "source": "floor-return.md",
+      "ask": "",
+      "finding": "At both resolutions for 60, 90 and 120 kg, the feet ended 9.7 to 12.0 mm closer to the wall. The original line length was too long for the returned stance. The 120 kg example briefly unloaded again after initial contact. Peak floor forces depended on step size.",
+      "next": "Use the shifted stance as a diagnostic for a new simulated return."
+    },
+    {
       "id": 373,
       "title": "Can the model come back down and put weight on its feet?",
       "owner": 2,
-      "state": "Next",
-      "source": "continuous-climb.md",
+      "state": "Done",
+      "source": "floor-return.md",
       "ask": "",
-      "finding": "The earlier round trip ended in suspension. The new continuous simulation ends at the top with active motors.",
-      "next": "Extend the 90 kg virtual case from the same evolving state. Test descent and transfer back to the floor with two time steps. Check contact, energy, clearance and whether the original floor load returns. Retain the first failure. Keep pickup from slack and power loss separate."
+      "finding": "The 90 kg example touched down near 21.39 seconds. Both steps stopped near 22.55 seconds when line tension fell below the model minimum. The floor then carried nearly the full weight, more than at the start. Neither run reached the final pause.",
+      "next": "Compare touchdown across masses and check how the returned stance affects length."
     },
     {
       "id": 372,
@@ -3754,6 +3774,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 374,
+      "text": "Checked all three masses and both resolutions. The returning foot position changes the length at which the lines go slack. Peak touchdown forces disagreed between time steps."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 373,
+      "text": "Replayed the 90 kg climb and continued down to the floor. Weight returned to the feet but the model stopped before the final pause."
+    },
     {
       "date": "2026-12-14",
       "id": 372,

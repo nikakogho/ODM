@@ -153,47 +153,67 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function landingRows(kg){
+  return data['landing-check'][kg].trace;
+}
 function climbReading(kg,i){
-  const rows=data['continuous-climb'][kg];
-  const r=rows[i],x=100*i/(rows.length-1);
-  const y=Math.max(0,100-r.riseMm/5.4);
-  return `<div class="climb-reading"><span>Body rise <strong>${(r.riseMm/10).toFixed(1)} cm</strong></span>
+  const rows=landingRows(kg),r=rows[i],x=100*r.s/24;
+  const plot=(label,read,colour,scale,labels,short)=>{
+    const y=p=>Math.min(100,100-100*read(p)/scale);
+    return `<strong class="landing-label">${label}</strong>
+      <div class="height-plot${short?' load-plot':''}">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="12.5" height="100" fill="#e1e9ef"/>
+          <rect x="83.333" width="16.667" height="100" fill="#e1e9ef"/>
+          ${labels.map(([v])=>`<path d="M0 ${100-100*v/scale}H100" stroke="#9cb1bd" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`).join('')}
+          <polyline points="${rows.map(p=>`${p.s*100/24},${y(p)}`).join(' ')}" stroke="${colour}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
+          <path d="M${x} 0V100" stroke="#172e44" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          <path d="M${x} ${y(r)}h.001" stroke="white" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path class="climb-marker" d="M${x} ${y(r)}h.001" stroke="${colour}" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        ${labels.map(([,label])=>`<span>${label}</span>`).join('')}
+      </div>`;
+  };
+  return `<div class="climb-reading"><span>Body rise <strong>${Math.abs(r.riseMm)<.5?'0.0':(r.riseMm/10).toFixed(1)} cm</strong></span>
     <span>Feet above floor <strong>${(Math.max(0,r.gapMm)/10).toFixed(1)} cm</strong></span>
     <span>Floor force <strong>${Math.max(r.loadN,0).toFixed(0)} N</strong></span></div>
-    <div class="height-plot">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="25" height="100" fill="#e1e9ef"/>
-        <rect x="91.667" width="8.333" height="100" fill="#e1e9ef"/>
-        <path d="M0 7.407H100M0 53.704H100M0 100H100" stroke="#9cb1bd" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
-        <polyline points="${rows.map((p,j)=>`${100*j/(rows.length-1)},${100-p.riseMm/5.4}`).join(' ')}" stroke="#167568" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
-        <path d="M${x} 0V100" stroke="#172e44" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        <path d="M${x} ${y}h.001" stroke="white" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-        <path class="climb-marker" d="M${x} ${y}h.001" stroke="#167568" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      </svg>
-      <span>50 cm</span><span>25 cm</span><span>0 cm</span>
-    </div>
-    <div class="timed-row"><span>0 s</span><span>6 s</span><span>12 s</span></div>`;
+    ${plot('Body rise',p=>p.riseMm,'#167568',540,[[500,'50 cm'],[250,'25 cm'],[0,'0 cm']],false)}
+    ${plot('Floor force compared with the start',p=>100*p.loadN/rows[0].loadN,'#ae6024',120,[[100,'100%'],[0,'0%']],true)}
+    <div class="timed-row"><span>0 s</span><span>12 s</span><span>24 s</span></div>`;
+}
+function landingNote(kg){
+  const run=data['landing-check'][kg],first=run.trace[0],end=run.trace.at(-1);
+  return `The floor carried <strong>${first.loadN.toFixed(0)} N</strong> at the start and <strong>${end.loadN.toFixed(0)} N</strong> at the last sample. ${run.stop?'The run stopped at '+run.end.toFixed(2)+' s when line tension fell below the model minimum. The last pause was never reached.':'The motors stayed active throughout.'}`;
 }
 function climbSequence(){
+  const end=landingRows(90).length-1;
   return `<section id="sequence-study">
-    <h3>One continuous climb</h3>
-    <p>Both lines start taut. The shaded sections show the first movement off the floor and the pause at the top. The motors stay active throughout.</p>
+    <h3>Where the return stopped</h3>
+    <p>Both lines start taut. Shading marks lift-off and the return to the floor. The motors stay active. Each run adds 30 kg of assumed gear.</p>
     <label>Wearer mass<select id="sequence-mass">${[60,90,120].map(v=>`<option value="${v}" ${v===90?'selected':''}>${v} kg</option>`).join('')}</select></label>
-    <p>Each run adds 30 kg of assumed equipment.</p>
+    <p id="landing-note">${landingNote(90)}</p>
     <div id="sequence-result">${climbReading(90,120)}</div>
     <label for="sequence-index">Elapsed time <output id="sequence-time">12.0 s</output></label>
-    <input id="sequence-index" type="range" min="0" max="120" value="120" aria-valuetext="12.0 seconds">
-    <div class="sequence-jumps">${[[0,'Start'],[30,'Feet clear'],[70,'Midway'],[120,'Finish']].map(([i,n])=>`<button data-moment="${i}" aria-pressed="${i===120}">${n}</button>`).join('')}</div>
-    ${source('continuous-climb.md','Read the simulation checks and limits')}
+    <input id="sequence-index" type="range" min="0" max="${end}" value="120" aria-valuetext="12.0 seconds">
+    <div class="sequence-jumps">${[[0,'Start'],[30,'Feet clear'],[120,'Top'],[-1,'Last sample']].map(([i,n])=>`<button data-moment="${i}" aria-pressed="${i===120}">${n}</button>`).join('')}</div>
+    ${source('floor-return.md','What happened at the floor')}
+    ${source('continuous-climb.md','Check the ascent')}
   </section>`;
 }
 function updateSequence(i){
-  const time=(i/10).toFixed(1),slider=$('#sequence-index');
+  const kg=$('#sequence-mass').value,rows=landingRows(kg),last=rows.length-1;
+  i=i<0?last:Math.min(i,last);
+  const time=rows[i].s.toFixed(i===last?2:1),slider=$('#sequence-index');
+  slider.max=last;
   slider.value=i;
   slider.setAttribute('aria-valuetext',time+' seconds');
   $('#sequence-time').textContent=time+' s';
-  $('#sequence-result').innerHTML=climbReading($('#sequence-mass').value,i);
-  for(const button of document.querySelectorAll('[data-moment]'))button.setAttribute('aria-pressed',String(Number(button.dataset.moment)===i));
+  $('#landing-note').innerHTML=landingNote(kg);
+  $('#sequence-result').innerHTML=climbReading(kg,i);
+  for(const button of document.querySelectorAll('[data-moment]')){
+    const moment=Number(button.dataset.moment);
+    button.setAttribute('aria-pressed',String((moment<0?last:moment)===i));
+  }
 }
 function timedResult(kg,index){
   const drive=data['drive-transfer'][kg];
@@ -2312,7 +2332,10 @@ document.addEventListener('click',e=>{
   if('role'in d){owner=d.role;filter='All';location.hash='work'}
 });
 main.addEventListener('input',e=>{
-  if(['sequence-index','sequence-mass'].includes(e.target.id))updateSequence($('#sequence-index').valueAsNumber);
+  if(['sequence-index','sequence-mass'].includes(e.target.id)){
+    const slider=$('#sequence-index');
+    updateSequence(e.target.id==='sequence-mass'&&slider.value===slider.max?-1:slider.valueAsNumber);
+  }
   if(['timed-index','timed-mass'].includes(e.target.id)){
     const slider=$('#timed-index'),time=(slider.valueAsNumber*.025).toFixed(3);
     $('#timed-result').innerHTML=timedResult($('#timed-mass').value,slider.valueAsNumber);

@@ -1,6 +1,6 @@
 # The virtual climb starts on the floor
 
-**The simulation carried one evolving state from standing to about half a metre above its initial height.** Both lines already carried some load when it started. The motors stayed active through the final pause. The model has yet to return to the floor.
+**The simulation carried one evolving state from standing to about half a metre above its initial height.** Both lines already carried some load when it started. The motors stayed active through the final pause. The [return simulation](floor-return.md) then reaches the floor but stops before the final pause.
 
 [Explore the climb](http://127.0.0.1:8765/#overview) · [90 kg simulation](../project/continuous-climb.json) · [60 and 120 kg simulations](../project/climb-range.json)
 
@@ -29,7 +29,7 @@ We then asked for another 490 mm of line travel over eight seconds, followed by 
 - Both drives share a symmetric motion, with perfect measurements and an assumed floor friction coefficient of 0.3. These examples do not test sideways motion, changes of posture, fit under load or a population of different body shapes.
 - The lines start tensioned. The drive also assumes constant tension on the loose end of each line. That adds about 40 J across both drives during the run. The model tracks this contribution separately. The mechanism, mass, price and energy needed to provide it on a wearable rig remain unresolved.
 - The [earlier half-metre simulation](lower-ascent.md) used a different supervisor and initial state. Its completion criteria do not transfer to this experiment. A one-second pause with active motors gives no evidence for holding with the brake, handling a power loss or human use.
-- Next, check whether the unoccupied model can return weight to its feet without a reset. The [earlier return](return-trip.md) reached the starting height without modelling the floor.
+- The subsequent simulation tests the transfer back onto the feet. The [earlier return](return-trip.md) reached the starting height without modelling the floor.
 
 ## Reproduce
 

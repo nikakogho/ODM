@@ -148,7 +148,10 @@
 .height-plot svg{width:100%;height:100%;display:block;overflow:visible}
 .height-plot span{right:calc(100% + 8px);font-size:12px;position:absolute;top:7.407%;transform:translateY(-50%);white-space:nowrap}
 .height-plot span+span{top:53.704%}
-.height-plot span+span+span{top:100%}
+.height-plot span+span+span,.load-plot span+span{top:100%}
+.height-plot.load-plot{height:67px}
+.height-plot.load-plot span:first-of-type{top:16.667%}
+.landing-label{display:block;margin:18px 0 11px}
 #sequence-result .timed-row{margin:9px 4px 12px 45px;font-size:12px}
 .sequence-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
 .sequence-jumps button{font-weight:600;font-size:13px;padding:8px 12px;border:1px solid #c0cfd8;border-radius:8px;background:white;color:#213d54;flex:1;white-space:nowrap}
