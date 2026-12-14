@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the chest and thigh changes together",
-  "brief": "The lowered chest band cleared the upper arms in both recorded clips. It still crossed them on 169 of 5,428 standing survey builds. The separate 120 kg balance check still fails.",
+  "focus": "Why do the thigh bands still cross?",
+  "brief": "Lowering the chest and thigh bands cut flagged drawings from 1,389 to 591. The bands still cross each other on 694 standing survey builds. We are checking the mannequin shape next. The separate 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 116,
+      "title": "Separate thigh band crossings from mannequin crossings",
+      "owner": 2,
+      "state": "Next",
+      "finding": "694 of the 943 flagged survey builds have the thigh bands crossing each other while standing. The thigh outline and stance are assumptions.",
+      "next": "Pair body and band overlaps in the two survey poses at the existing thigh shape alternatives, keeping circumference fixed. Check the 115-120 kg group separately and determine which crossings persist on nonintersecting thighs. Keep all outcomes.",
+      "source": "combined.md",
+      "ask": ""
+    },
+    {
       "id": 115,
       "title": "Compare the combined full-body drawing with the original",
       "owner": 1,
-      "state": "Next",
-      "finding": "The lower chest sides and resized thigh bands improved separate comparisons. The counts can overlap and the wrist assumption can change which issues remain.",
-      "next": "Pair the original, chest only, quarter-lower resized thighs only and both together, with each wrist direction. Count new and cleared whole-harness and equipment issues across the same 8,606 drawings. Show the combined view on the main model if the comparison holds.",
-      "source": "chest-edges.md",
+      "state": "Done",
+      "finding": "Lower bands reduced harness issues from 1,389 to 591 in 8,606 sampled drawings and from 3,338 to 943 of 5,428 survey builds standing or stepping. The original wrist comparison added no flagged drawings. Changing wrist direction exposed five other cases.",
+      "next": "Keep Lower bands as the virtual reference with the original wrist direction. Check the thigh model before changing the band shape.",
+      "source": "combined.md",
       "ask": ""
     },
     {
@@ -1174,6 +1184,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 115,
+      "text": "Compared both band changes and each alone using both wrist directions. Rechecked five new wrist cases at two finer resolutions and paired the two survey poses. Added Lower bands and the original comparison to the viewer."
+    },
     {
       "date": "2026-12-14",
       "id": 114,

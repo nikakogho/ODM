@@ -106,11 +106,15 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['leg-gap-survey']['either']['quarterMatched']['harness']['total'],2357)
         self.assertEqual(self.data['arm-sections']['cells']['original']['original']['hits'],1839)
         self.assertEqual(self.data['chest-shapes']['sampled']['tapered']['chest']['total'],261)
+        comparison = self.data['combined']
+        self.assertEqual(comparison['sampled']['original']['combined']['harness']['total'], 591)
+        self.assertEqual(comparison['sampled']['midpoint']['combined']['harness']['total'], 463)
+        self.assertEqual(comparison['survey']['either']['harness']['total'], 943)
         for name in ('chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
+        for name in ('combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
                      'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',

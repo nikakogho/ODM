@@ -4,6 +4,7 @@ const rigBands=(()=>{
   const m=typeof module==='undefined'?rigModel:require('./rig-model');
   const r=typeof module==='undefined'?rigPanels:require('./rig-panels');
   const audit=typeof module==='undefined'?rigAudit.audit:require('../scripts/rig_audit').audit;
+  const combined=Object.freeze({drop:.25,matchGap:true,taper:'dip'});
   const primary=z=>!/(inset|centre|accent)/.test(z.name);
   function outward(g){
     const rings=m.trunk(g),{x,y,z,o,point}=g.spine;
@@ -90,6 +91,6 @@ const rigBands=(()=>{
     const thighs=zones.filter(z=>z.name.endsWith('thigh band'));
     return {panels,bands,opposite:audit([thighs[0]],[thighs[1]]).body.length>0};
   }
-  return {simulate,inspect,reference,primary,shoulders,deform,chestSide};
+  return {simulate,inspect,reference,combined,primary,shoulders,deform,chestSide};
 })();
 if(typeof module!=='undefined')module.exports=rigBands;

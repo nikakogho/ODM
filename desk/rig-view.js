@@ -20,6 +20,7 @@ const rigView=(()=>{
     button.querySelector('span').textContent=hit?'Overlap':shift.toFixed(0)+'% shift';
   }
   const copy={
+    combined:'The chest dips at the sides. The thigh bands sit a quarter of a band lower and are resized to keep the original gaps.',
     inward:'The shoulder strips sit closer to the middle. The chest and waist bands follow the torso.',
     outward:'The shoulder strips sit farther apart. The chest and waist bands follow the torso.',
     shaped:'The bands follow the torso as it bends. The hip panels can change shape more freely.',
@@ -50,7 +51,7 @@ const rigView=(()=>{
     const options=items=>items.map(({id,label})=>`<option value="${esc(id)}">${esc(label)}</option>`).join('');
     const layouts=Object.entries(rigPanels.layouts).reverse().map(([id,label])=>({id,label}));
     layouts.unshift({id:'shaped',label:'Shaped bands'});
-    layouts.unshift({id:'inward',label:'Closer shoulders'},{id:'outward',label:'Wider shoulders'});
+    layouts.unshift({id:'combined',label:'Lower bands'},{id:'inward',label:'Closer shoulders'},{id:'outward',label:'Wider shoulders'});
     const runs={inward:'inward',outward:'outward',shaped:'next',wrap:'old'};
     const bands=data['rig-bands'].sampled;
     const study=data['fixed-motion'];
@@ -78,6 +79,7 @@ const rigView=(()=>{
         <p>Shift shows how far the back panels moved relative to the gear, as a percentage of block height. “Turn only” follows the panels’ angle without their slide.</p>
       </div>
       <div class="sv-result" role="status"></div>
+      <button class="link rig-combine" type="button" hidden>Try lower chest and thigh bands together</button>
       <div class="leg-options" hidden>
         <div>Thigh band position ${source('leg-gap.md','Study')}</div>
         <div class="fv-group" role="group" aria-label="Thigh band position">
@@ -86,6 +88,10 @@ const rigView=(()=>{
           <button type="button" data-drop="0.5">½ band lower</button>
         </div>
         <label class="leg-gap" hidden><input id="rig-gap" type="checkbox"> Resize to keep the original front and side gaps</label>
+      </div>
+      <div class="combined-choice" hidden>
+        <p>Lower chest sides and lower, resized thigh bands. <button type="button" class="link rig-control">See original</button> ${source('combined.md','Study')}</p>
+        <label><input id="combined-wrist" type="checkbox"> Aim forearms at the wrist midpoint</label>
       </div>
       <div class="rig-replay"></div>
       <div class="wrist-status" hidden><b>Wrist midpoint preview</b>
@@ -134,7 +140,7 @@ const rigView=(()=>{
         <button type="button" data-leg="forward-lean">Thigh bands</button>
       </div>
       <p>The leg examples hide the gear. Try lowering and resizing the bands below the pose result. The tables use the original bands. ${source('leg-conflicts.md','Thigh study')}</p>
-      <p>These four versions were checked on all 13 builds in 662 recorded poses. Lower counts mean fewer drawings with a crossing or fold. Select a row to view it.</p>
+      <p>These four earlier versions were checked on all 13 builds in 662 recorded poses. Lower counts mean fewer drawings with a crossing or fold. Select a row to view it.</p>
       <div class="rig-list"><div><b>Design</b><b>Cases</b><b>Rate</b></div>${layouts.filter(l=>runs[l.id]).map(l=>{
         const n=bands[runs[l.id]].counts.any;
         return `<button data-choice="${l.id}"><b>${l.label}</b><span>${n.toLocaleString('en-GB')}</span><span>${(100*n/bands.n).toFixed(1)}%</span></button>`;
@@ -195,20 +201,24 @@ const rigView=(()=>{
     }
     function calculate(){
       const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id===pose.value);
-      const t=Number(slider.value)/100,l=design.value;
+      const combined=design.value==='combined';
+      const t=Number(slider.value)/100,l=combined?'inward':design.value;
+      find('.combined-choice').hidden=!combined;
+      find('#combined-wrist').checked=midpoint;
       const target=midpoint?handMotion.centered(q,data['wrist-replay'].arms[q.id]):q;
       const position=blend(target,t);
-      find('.wrist-status').hidden=!midpoint;
+      find('.wrist-status').hidden=!midpoint||combined;
       root.querySelectorAll('[data-wrist]').forEach(btn=>btn.setAttribute('aria-pressed',
-        q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
-      if(l!=='inward')rise=0;
-      const canDrop=l==='inward'&&!rise&&!midpoint;
+        !combined&&q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
+      if(combined||l!=='inward')rise=0;
+      const canDrop=!combined&&l==='inward'&&!rise&&!midpoint;
       if(!canDrop)drop=0;
+      find('.rig-combine').hidden=combined||l!=='inward'||!!rise;
       find('.leg-options').hidden=!canDrop;
       find('.leg-gap').hidden=!drop;
       if(!drop)gap.checked=false;
       root.querySelectorAll('[data-drop]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.drop===drop));
-      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,{drop,matchGap:gap.checked}):rigPanels.simulate(p,position,l);
+      let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position,combined?rigBands.combined:{drop,matchGap:gap.checked}):rigPanels.simulate(p,position,l);
       if(l==='inward'||l==='outward'){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
       }
@@ -225,7 +235,7 @@ const rigView=(()=>{
         const n=v=>v.toLocaleString('en-GB');
         find('.shift-survey').textContent=`Separate check · Right step on ${n(survey.n)} builds. The waist crossed the body in ${n(joint.pivot.waistBody)}. The blocks overlapped in ${n(joint.pivot.gear)} with Turn only and ${n(joint.trunk.gear)} with Torso.`;
       }
-      root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rise===rise));
+      root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',!combined&&+b.dataset.rise===rise));
       const {panels:hits,bands,opposite}=rigBands.inspect(scene);
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
       if(opposite)for(const s of ['L','R'])marked.add(s+' thigh band');
@@ -272,13 +282,20 @@ const rigView=(()=>{
           i%3===1?162+scale*(x-center):x*scale)}));
       }
       find('output').textContent=t===0?'Standing':t===1?'Full pose':slider.value+'%';
-      find('.rig-note').textContent=copy[l]+(!midpoint&&q.id==='left-bent'&&t===1?
+      find('.rig-note').textContent=copy[design.value]+(!midpoint&&q.id==='left-bent'&&t===1?
         ' In this pose the drawn left thumb also crosses the torso. The shoulder result is uncertain.':'');
       find('.rig-mass').textContent='· '+p.massKg.toFixed(1)+' kg';
       const replay=data['rig-replay'];
       const sample=data['rig-bands'].byProfile[p.id];
       const actual=(l==='whole'?replay:replay.variants[l])?.overall.sampled;
-      if(drop){
+      if(combined){
+        const group=data.combined.byBuild[p.id];
+        const row=group[midpoint?'midpoint':'original'];
+        const change=row.combined.harness;
+        find('.rig-replay').textContent=`This build · Harness issues in ${change.total} of ${group.n} recorded poses, down from ${row.original.harness.total} with the original bands. Cleared ${change.cleared}, added ${change.added}.`+
+          (midpoint?` Across all builds this wrist change introduced ${data.combined.sampled.wristChange.harness.added} new issues.`:'')+
+          (pack.value==='pivot'&&!scaled.checked?` Equipment overlaps with Turn only · ${row.combined.gear.total}.`:'');
+      }else if(drop){
         const replay=data['leg-drop'].byBuild[p.id];
         const version=(drop===.25?'quarter':'half')+(gap.checked?'Matched':'');
         const change=replay[version].harness;
@@ -323,8 +340,8 @@ const rigView=(()=>{
         ${detail?`<div>${esc(detail)}</div>`:''}
         ${scene.scores.length?`<div>Largest panel edge changes from standing &nbsp; +${max('elongation')}% / −${max('shortening')}%</div>`:''}
         ${drift?'Panel ends moved. ':''}Geometry only. Fit and loads are unverified.`;
-      root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',!drop&&b.dataset.choice===l));
-      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!rise&&!drop&&!scaled.checked&&b.dataset.pack===pack.value));
+      root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',!drop&&!rise&&!midpoint&&b.dataset.choice===design.value));
+      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!combined&&!midpoint&&!rise&&!drop&&!scaled.checked&&b.dataset.pack===pack.value));
     }
     function paint(change=false){
       dirty||=change;
@@ -357,6 +374,9 @@ const rigView=(()=>{
       change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     }
     find('.rig-example').onclick=()=>showElbow(false);
+    find('.rig-control').onclick=()=>{design.value='inward';drop=0;change()};
+    find('.rig-combine').onclick=()=>{design.value='combined';change()};
+    find('#combined-wrist').onchange=()=>{midpoint=find('#combined-wrist').checked;change()};
     gap.onchange=change;
     root.querySelectorAll('[data-drop]').forEach(btn=>btn.onclick=()=>{drop=+btn.dataset.drop;change()});
     root.querySelectorAll('[data-leg]').forEach(btn=>btn.onclick=()=>{
@@ -378,10 +398,10 @@ const rigView=(()=>{
     };
     for(const el of [build,design,slider,scaled])el.oninput=change;
     pack.oninput=()=>{preferred=pack.value;change()};
-    axis.onchange=()=>{design.value='inward';change()};
-    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';preferred=b.dataset.pack;scaled.checked=false;rise=0;drop=0;change()});
+    axis.onchange=()=>{design.value='inward';midpoint=false;change()};
+    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';midpoint=false;preferred=b.dataset.pack;scaled.checked=false;rise=0;drop=0;change()});
     root.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{preferred=b.dataset.preview;change()});
-    root.querySelectorAll('[data-rise]').forEach(b=>b.onclick=()=>{design.value='inward';rise=+b.dataset.rise;drop=0;change()});
+    root.querySelectorAll('[data-rise]').forEach(b=>b.onclick=()=>{design.value='inward';midpoint=false;rise=+b.dataset.rise;drop=0;change()});
     pose.onchange=()=>{slider.value=100;change()};
     play.onclick=()=>{
       if(playing)return change();
@@ -392,7 +412,7 @@ const rigView=(()=>{
     zoom.onclick=()=>{
       close=!close;zoom.textContent=close?'Full body':'Zoom in';zoom.setAttribute('aria-pressed',close);paint(true);
     };
-    root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{rise=0;drop=0;design.value=b.dataset.choice;change()});
+    root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{rise=0;drop=0;midpoint=false;design.value=b.dataset.choice;change()});
     root.querySelectorAll('[data-camera]').forEach((b,i)=>b.onclick=()=>{yaw=views[i][1];paint()});
     canvas.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key))return;

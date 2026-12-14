@@ -12,9 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Compare the chest and thigh changes together next.** The [lower chest sides](docs/chest-edges.md) cleared the chest crossings with the upper arms in both recorded clips. The same drawing still had 169 chest crossings on 5,428 standing survey builds. Open **What catches under the arm?** on the dashboard to see a section through the model.
-
-**Compare the original with resized bands a quarter lower.** In [8,606 sampled drawings](docs/leg-gap.md), the resized quarter shift cleared 560 issues and added none. A half shift cleared more, but introduced four new hip panel crossings in already flagged drawings. Open **Compare designs**, choose **Pelvis**, lower the bands and toggle **Resize**.
+**Use [Lower bands](docs/combined.md) as the virtual reference.** Lower chest sides and resized thigh bands together reduced harness issues from 1,389 to 591 in 8,606 sampled drawings. The dashboard opens on this version. Choose **See original** to compare the same pose. The [chest study](docs/chest-edges.md) and [thigh study](docs/leg-gap.md) explain the separate changes.
 
 **Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Across all 102,830 paired drawings the midpoint cleared 1,130 harness issues and introduced seven, so it remains an optional comparison. Open **Why does the hand cross the shoulder?** in the dashboard and select **View midpoint** to inspect it.
 
@@ -24,9 +22,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 **The 120 kg balance check still fails.** The [retained equipment](docs/carried-mass.md) adds up to 62.143 kg in the all-moving comparison. Actual worn mass is unknown. In the [updated balance study](docs/carried-balance.md), separate from the block drawings, the less loaded contact dropped to 8.60% of the total wall reaction during the disturbance. The simulation requires 10%. [Replaying at two time steps](docs/carried-peak.md) confirmed the failure.
 
-**Use closer shoulder strips as the virtual reference.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
+**How the original shoulder layout was selected.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
 
-**The 60–120 kg goal remains open.** In a [separate check](docs/rig-coverage.md) of 5,428 sets of paired measurements, 3,338 produced at least one crossing in standing or a right step. These counts describe the model. They cannot estimate the number of people who could wear or use a physical design.
+**The 60–120 kg goal remains open.** In the [paired survey comparison](docs/combined.md), 943 of 5,428 builds still had a crossing standing or taking a right step, down from [3,338](docs/rig-coverage.md). In the 115–120 kg group, 28 of 58 remained flagged. These counts describe the model. They cannot estimate the number of people who could wear or use a physical design.
 
 **Adjustment at standing is only one check.** Changing the continuous panels to match each build at standing reduced the worst error in movement, but the [individual references](docs/rig-adjust.md) made 128 of 208 moving cases worse.
 
