@@ -4,11 +4,15 @@ The goal is a low-cost, full-body system for contact-assisted climbing. A wearer
 
 **[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
-![Virtual full-body comparison with separate bands, standing, stepping and bending](concepts/full-body-motion.png)
+![Full-body virtual design in standing, stepping and raised-arm poses](concepts/rig-comparison.png)
 
-Play the step on the dashboard and compare five layouts across seven builds. The [movement study](docs/body-motion.md) poses a virtual mannequin. The separate [climb simulation](docs/body-balance.md) models two moving segments. Neither validates a load-bearing design.
+On the dashboard, turn the mannequin and compare [seven panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
 
 ## Current decision
+
+**Keep the extended back curve for virtual comparison only.** It cleared all 208 typical pose and build combinations. On the middle build, [662 sampled frames](docs/rig-replay.md) revealed 11 crossings through the body and four hip folds. The largest edge length change reached 77.78%. These values describe the drawing. There is no measured material response.
+
+**Adjustment at standing is only one check.** Changing the continuous panels to match each build at standing reduced the worst error in movement, but the [individual references](docs/rig-adjust.md) made 128 of 208 moving cases worse.
 
 **[What public harness research gives us](docs/harness-research.md).** We checked climbing, industrial, rescue, bungee and parachute sources. Published models let us test size selection. [Downloadable models](docs/harness-design-sources.md) provided no verified match between an editable full-body design and physical tests of that version.
 

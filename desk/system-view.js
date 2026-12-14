@@ -74,7 +74,7 @@ const systemView=(()=>{
       <div class="sv-info">
         <div class="eyebrow">Full-body design · Movement study</div>
         <h2>What moves when a leg lifts?</h2>
-        <p>${esc(board.brief)}</p>
+        <p>Watch the orange chest band and green thigh bands move around the pelvis as the knee lifts.</p>
         <div class="sv-options">
           <label>Layout<select class="sv-layout">${['free','fixed','half','linked','fit'].map(id=>`<option value="${id}">${bodyMotion.layouts[id]}</option>`).join('')}</select></label>
           <label>Body proportions<select class="sv-profile">${profiles.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label>

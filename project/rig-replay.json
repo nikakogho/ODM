@@ -1,0 +1,2053 @@
+{
+  "scope": "Cross-check the pooled postures against the original sample clock in two clips.",
+  "hashes": {
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "64d8165f6b311590648b7f1f47536a5f68e38829375c7c9ead3af5777a0a6ee5",
+    "desk/rig-panels.js": "40d29591a1c487ec5a23f9d0d4490415f0951cb9ee5d83212ba4cea09ae6dd8f",
+    "scripts/rig_audit.js": "954f001f565427425f13dba0c185ad4bbd1e6f8546f6572868037d530e11dee0",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355"
+  },
+  "recordings": {
+    "01_02": "63648cb9ed553fd84763f0f0afef17e604698762f2c74857991ffb06fcc0e3ea",
+    "01_04": "f14f750210181ec1bcf276542d4b70cb96049db962c0568233f1996150eacec4"
+  },
+  "profile": "middle",
+  "layout": "whole",
+  "options": {
+    "iterations": 48,
+    "ratio": 1.2,
+    "resolution": 28
+  },
+  "stride": 12,
+  "start": 0,
+  "counts": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "groupCounts": {
+    "arms-low": 240,
+    "left-step": 49,
+    "right-step": 70,
+    "forward-lean": 59,
+    "left-tuck": 37,
+    "left-forward": 20,
+    "left-bent": 6,
+    "left-reach": 9,
+    "right-reach": 8,
+    "right-bent": 4,
+    "both-up": 39,
+    "elbows-high": 25,
+    "hands-in": 19,
+    "both-forward": 28,
+    "left-turn": 25,
+    "right-turn": 24
+  },
+  "variants": {
+    "guided": {
+      "library": {
+        "n": 16,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 41.8733,
+          "p95": 64.93546,
+          "max": 70.86192
+        },
+        "shortening": {
+          "median": 16.45792,
+          "p95": 24.18751,
+          "max": 26.00987
+        },
+        "body": 3,
+        "self": 1,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "overall": {
+        "sampled": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 33.69568,
+            "p95": 74.7517,
+            "max": 86.5926
+          },
+          "shortening": {
+            "median": 13.46379,
+            "p95": 27.74819,
+            "max": 33.39793
+          },
+          "body": 137,
+          "self": 66,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "matchedMedians": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 27.39725,
+            "p95": 70.86192,
+            "max": 70.86192
+          },
+          "shortening": {
+            "median": 10.28982,
+            "p95": 26.00987,
+            "max": 26.00987
+          },
+          "body": 115,
+          "self": 70,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "extremes": {
+          "elongation": {
+            "aboveLibraryMax": 53,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 70.86192,
+            "pairedDifference": {
+              "median": 3.19631,
+              "p95": 16.70691,
+              "max": 47.15217
+            }
+          },
+          "shortening": {
+            "aboveLibraryMax": 58,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 26.00987,
+            "pairedDifference": {
+              "median": 0.98104,
+              "p95": 6.27726,
+              "max": 13.97081
+            }
+          }
+        },
+        "disagreements": {
+          "body": {
+            "sampleOnly": 48,
+            "medianOnly": 26
+          },
+          "self": {
+            "sampleOnly": 23,
+            "medianOnly": 27
+          },
+          "other": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "degenerate": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "drifted": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          }
+        }
+      },
+      "byRecording": {
+        "01_02": {
+          "sampled": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 47.11012,
+              "p95": 79.58461,
+              "max": 86.5926
+            },
+            "shortening": {
+              "median": 17.86672,
+              "p95": 29.87215,
+              "max": 33.39793
+            },
+            "body": 102,
+            "self": 58,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 48.84671,
+              "p95": 70.86192,
+              "max": 70.86192
+            },
+            "shortening": {
+              "median": 18.99905,
+              "p95": 26.00987,
+              "max": 26.00987
+            },
+            "body": 71,
+            "self": 47,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 49,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 70.86192,
+              "pairedDifference": {
+                "median": 5.5615,
+                "p95": 17.57069,
+                "max": 31.32863
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 55,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 26.00987,
+              "pairedDifference": {
+                "median": 1.82337,
+                "p95": 6.65908,
+                "max": 11.89895
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 36,
+              "medianOnly": 5
+            },
+            "self": {
+              "sampleOnly": 22,
+              "medianOnly": 11
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        },
+        "01_04": {
+          "sampled": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 29.74469,
+              "p95": 65.4749,
+              "max": 73.9449
+            },
+            "shortening": {
+              "median": 11.78443,
+              "p95": 23.2809,
+              "max": 26.69891
+            },
+            "body": 35,
+            "self": 8,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 25.2742,
+              "p95": 70.86192,
+              "max": 70.86192
+            },
+            "shortening": {
+              "median": 10.18461,
+              "p95": 26.00987,
+              "max": 26.00987
+            },
+            "body": 44,
+            "self": 23,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 4,
+              "maxClip": "01_04",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 70.86192,
+              "pairedDifference": {
+                "median": 1.41516,
+                "p95": 14.71065,
+                "max": 47.15217
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 3,
+              "maxClip": "01_04",
+              "maxGroup": "right-step",
+              "maxPanel": "R back",
+              "maxGroupMedian": 26.00987,
+              "pairedDifference": {
+                "median": 0.44022,
+                "p95": 5.52606,
+                "max": 13.97081
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 12,
+              "medianOnly": 21
+            },
+            "self": {
+              "sampleOnly": 1,
+              "medianOnly": 16
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        }
+      },
+      "sampledRegions": {
+        "L front": {
+          "body": 110,
+          "self": 53,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 25.54131,
+          "shortening": 23.29538,
+          "drift": 0
+        },
+        "L back": {
+          "body": 6,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 86.592602,
+          "shortening": 33.397929,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.328269,
+          "shortening": 6.841417,
+          "drift": 0
+        },
+        "R front": {
+          "body": 112,
+          "self": 37,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.220067,
+          "shortening": 23.222751,
+          "drift": 0
+        },
+        "R back": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 81.157995,
+          "shortening": 30.347784,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.324618,
+          "shortening": 7.830527,
+          "drift": 0
+        }
+      },
+      "libraryRegions": {
+        "L front": {
+          "body": 2,
+          "self": 1,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.597393,
+          "shortening": 16.903442,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 70.86192,
+          "shortening": 26.009869,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.341937,
+          "shortening": 4.642221,
+          "drift": 0
+        },
+        "R front": {
+          "body": 2,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 19.75427,
+          "shortening": 13.44492,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 66.013022,
+          "shortening": 24.32543,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.629505,
+          "shortening": 4.800946,
+          "drift": 0
+        }
+      }
+    },
+    "floating": {
+      "library": {
+        "n": 16,
+        "maxDrift": 5.046389,
+        "elongation": {
+          "median": 41.8733,
+          "p95": 64.93546,
+          "max": 70.86192
+        },
+        "shortening": {
+          "median": 16.45792,
+          "p95": 24.18751,
+          "max": 26.00987
+        },
+        "body": 0,
+        "self": 2,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 4
+      },
+      "overall": {
+        "sampled": {
+          "n": 662,
+          "maxDrift": 11.366303,
+          "elongation": {
+            "median": 33.69568,
+            "p95": 74.7517,
+            "max": 86.5926
+          },
+          "shortening": {
+            "median": 13.46379,
+            "p95": 27.74819,
+            "max": 33.39793
+          },
+          "body": 13,
+          "self": 95,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 177
+        },
+        "matchedMedians": {
+          "n": 662,
+          "maxDrift": 5.046389,
+          "elongation": {
+            "median": 27.39725,
+            "p95": 70.86192,
+            "max": 70.86192
+          },
+          "shortening": {
+            "median": 10.28982,
+            "p95": 26.00987,
+            "max": 26.00987
+          },
+          "body": 0,
+          "self": 107,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 139
+        },
+        "extremes": {
+          "elongation": {
+            "aboveLibraryMax": 53,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 70.86192,
+            "pairedDifference": {
+              "median": 3.19631,
+              "p95": 16.70691,
+              "max": 47.15217
+            }
+          },
+          "shortening": {
+            "aboveLibraryMax": 58,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 26.00987,
+            "pairedDifference": {
+              "median": 0.98104,
+              "p95": 6.27726,
+              "max": 13.97081
+            }
+          }
+        },
+        "disagreements": {
+          "body": {
+            "sampleOnly": 13,
+            "medianOnly": 0
+          },
+          "self": {
+            "sampleOnly": 23,
+            "medianOnly": 35
+          },
+          "other": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "degenerate": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "drifted": {
+            "sampleOnly": 60,
+            "medianOnly": 22
+          }
+        }
+      },
+      "byRecording": {
+        "01_02": {
+          "sampled": {
+            "n": 313,
+            "maxDrift": 11.366303,
+            "elongation": {
+              "median": 47.11012,
+              "p95": 79.58461,
+              "max": 86.5926
+            },
+            "shortening": {
+              "median": 17.86672,
+              "p95": 29.87215,
+              "max": 33.39793
+            },
+            "body": 9,
+            "self": 81,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 128
+          },
+          "matchedMedians": {
+            "n": 313,
+            "maxDrift": 5.046389,
+            "elongation": {
+              "median": 48.84671,
+              "p95": 70.86192,
+              "max": 70.86192
+            },
+            "shortening": {
+              "median": 18.99905,
+              "p95": 26.00987,
+              "max": 26.00987
+            },
+            "body": 0,
+            "self": 71,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 80
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 49,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 70.86192,
+              "pairedDifference": {
+                "median": 5.5615,
+                "p95": 17.57069,
+                "max": 31.32863
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 55,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 26.00987,
+              "pairedDifference": {
+                "median": 1.82337,
+                "p95": 6.65908,
+                "max": 11.89895
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 9,
+              "medianOnly": 0
+            },
+            "self": {
+              "sampleOnly": 20,
+              "medianOnly": 10
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 52,
+              "medianOnly": 4
+            }
+          }
+        },
+        "01_04": {
+          "sampled": {
+            "n": 349,
+            "maxDrift": 5.68063,
+            "elongation": {
+              "median": 29.74469,
+              "p95": 65.4749,
+              "max": 73.9449
+            },
+            "shortening": {
+              "median": 11.78443,
+              "p95": 23.2809,
+              "max": 26.69891
+            },
+            "body": 4,
+            "self": 14,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 49
+          },
+          "matchedMedians": {
+            "n": 349,
+            "maxDrift": 5.046389,
+            "elongation": {
+              "median": 25.2742,
+              "p95": 70.86192,
+              "max": 70.86192
+            },
+            "shortening": {
+              "median": 10.18461,
+              "p95": 26.00987,
+              "max": 26.00987
+            },
+            "body": 0,
+            "self": 36,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 59
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 4,
+              "maxClip": "01_04",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 70.86192,
+              "pairedDifference": {
+                "median": 1.41516,
+                "p95": 14.71065,
+                "max": 47.15217
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 3,
+              "maxClip": "01_04",
+              "maxGroup": "right-step",
+              "maxPanel": "R back",
+              "maxGroupMedian": 26.00987,
+              "pairedDifference": {
+                "median": 0.44022,
+                "p95": 5.52606,
+                "max": 13.97081
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 4,
+              "medianOnly": 0
+            },
+            "self": {
+              "sampleOnly": 3,
+              "medianOnly": 25
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 8,
+              "medianOnly": 18
+            }
+          }
+        }
+      },
+      "sampledRegions": {
+        "L front": {
+          "body": 0,
+          "self": 61,
+          "other": 0,
+          "drifted": 151,
+          "elongation": 25.54131,
+          "shortening": 20.280635,
+          "drift": 9.410896
+        },
+        "L back": {
+          "body": 6,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 86.592602,
+          "shortening": 33.397929,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.328269,
+          "shortening": 6.841417,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 71,
+          "other": 0,
+          "drifted": 154,
+          "elongation": 26.626215,
+          "shortening": 25.073872,
+          "drift": 11.366303
+        },
+        "R back": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 81.157995,
+          "shortening": 30.347784,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.324618,
+          "shortening": 7.830527,
+          "drift": 0
+        }
+      },
+      "libraryRegions": {
+        "L front": {
+          "body": 0,
+          "self": 2,
+          "other": 0,
+          "drifted": 4,
+          "elongation": 22.597393,
+          "shortening": 18.048341,
+          "drift": 4.705597
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 70.86192,
+          "shortening": 26.009869,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.341937,
+          "shortening": 4.642221,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 1,
+          "other": 0,
+          "drifted": 2,
+          "elongation": 19.75427,
+          "shortening": 13.967319,
+          "drift": 5.046389
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 66.013022,
+          "shortening": 24.32543,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.629505,
+          "shortening": 4.800946,
+          "drift": 0
+        }
+      }
+    },
+    "arc": {
+      "library": {
+        "n": 16,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 19.38033,
+          "p95": 29.61245,
+          "max": 32.88303
+        },
+        "shortening": {
+          "median": 20.55177,
+          "p95": 32.68043,
+          "max": 34.74357
+        },
+        "body": 3,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "overall": {
+        "sampled": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 16.27199,
+            "p95": 35.10674,
+            "max": 48.28561
+          },
+          "shortening": {
+            "median": 15.92333,
+            "p95": 37.58143,
+            "max": 43.68204
+          },
+          "body": 127,
+          "self": 4,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "matchedMedians": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 12.27537,
+            "p95": 32.88303,
+            "max": 32.88303
+          },
+          "shortening": {
+            "median": 13.25999,
+            "p95": 34.74357,
+            "max": 34.74357
+          },
+          "body": 115,
+          "self": 0,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "extremes": {
+          "elongation": {
+            "aboveLibraryMax": 52,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 32.88303,
+            "pairedDifference": {
+              "median": 1.44726,
+              "p95": 8.35598,
+              "max": 18.86306
+            }
+          },
+          "shortening": {
+            "aboveLibraryMax": 64,
+            "maxClip": "01_02",
+            "maxGroup": "left-tuck",
+            "maxPanel": "L front",
+            "maxGroupMedian": 30.51845,
+            "pairedDifference": {
+              "median": 1.4852,
+              "p95": 8.80433,
+              "max": 24.18427
+            }
+          }
+        },
+        "disagreements": {
+          "body": {
+            "sampleOnly": 41,
+            "medianOnly": 29
+          },
+          "self": {
+            "sampleOnly": 4,
+            "medianOnly": 0
+          },
+          "other": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "degenerate": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "drifted": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          }
+        }
+      },
+      "byRecording": {
+        "01_02": {
+          "sampled": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 21.41261,
+              "p95": 39.36197,
+              "max": 48.28561
+            },
+            "shortening": {
+              "median": 23.09258,
+              "p95": 39.77624,
+              "max": 43.68204
+            },
+            "body": 98,
+            "self": 3,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 22.86657,
+              "p95": 32.88303,
+              "max": 32.88303
+            },
+            "shortening": {
+              "median": 24.42943,
+              "p95": 34.74357,
+              "max": 34.74357
+            },
+            "body": 71,
+            "self": 0,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 48,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 32.88303,
+              "pairedDifference": {
+                "median": 2.32687,
+                "p95": 8.82935,
+                "max": 18.86306
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 57,
+              "maxClip": "01_02",
+              "maxGroup": "left-tuck",
+              "maxPanel": "L front",
+              "maxGroupMedian": 30.51845,
+              "pairedDifference": {
+                "median": 2.63267,
+                "p95": 9.24187,
+                "max": 20.57285
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 33,
+              "medianOnly": 6
+            },
+            "self": {
+              "sampleOnly": 3,
+              "medianOnly": 0
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        },
+        "01_04": {
+          "sampled": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 14.23724,
+              "p95": 28.98735,
+              "max": 34.57268
+            },
+            "shortening": {
+              "median": 14.07677,
+              "p95": 33.37769,
+              "max": 37.41188
+            },
+            "body": 29,
+            "self": 1,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 11.68635,
+              "p95": 32.88303,
+              "max": 32.88303
+            },
+            "shortening": {
+              "median": 12.2001,
+              "p95": 34.74357,
+              "max": 34.74357
+            },
+            "body": 44,
+            "self": 0,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 4,
+              "maxClip": "01_04",
+              "maxGroup": "right-turn",
+              "maxPanel": "R back",
+              "maxGroupMedian": 25.03688,
+              "pairedDifference": {
+                "median": 0.77489,
+                "p95": 7.63712,
+                "max": 18.16635
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 7,
+              "maxClip": "01_04",
+              "maxGroup": "right-turn",
+              "maxPanel": "L front",
+              "maxGroupMedian": 30.22901,
+              "pairedDifference": {
+                "median": 0.58362,
+                "p95": 7.10735,
+                "max": 24.18427
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 8,
+              "medianOnly": 23
+            },
+            "self": {
+              "sampleOnly": 1,
+              "medianOnly": 0
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        }
+      },
+      "sampledRegions": {
+        "L front": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.26993,
+          "shortening": 43.682039,
+          "drift": 0
+        },
+        "L back": {
+          "body": 98,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 48.28561,
+          "shortening": 11.327588,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.328269,
+          "shortening": 6.841417,
+          "drift": 0
+        },
+        "R front": {
+          "body": 6,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.657364,
+          "shortening": 42.450787,
+          "drift": 0
+        },
+        "R back": {
+          "body": 104,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 42.1768,
+          "shortening": 25.003817,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.324618,
+          "shortening": 7.830527,
+          "drift": 0
+        }
+      },
+      "libraryRegions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.644196,
+          "shortening": 33.854476,
+          "drift": 0
+        },
+        "L back": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 32.88303,
+          "shortening": 6.562778,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.341937,
+          "shortening": 4.642221,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 9.490293,
+          "shortening": 34.743569,
+          "drift": 0
+        },
+        "R back": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 31.7345,
+          "shortening": 13.259989,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.629505,
+          "shortening": 4.800946,
+          "drift": 0
+        }
+      }
+    },
+    "wrap": {
+      "library": {
+        "n": 16,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 19.41225,
+          "p95": 32.81074,
+          "max": 39.80902
+        },
+        "shortening": {
+          "median": 20.55177,
+          "p95": 32.68043,
+          "max": 34.74357
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "overall": {
+        "sampled": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 16.27199,
+            "p95": 45.34955,
+            "max": 77.77734
+          },
+          "shortening": {
+            "median": 15.92333,
+            "p95": 37.58143,
+            "max": 43.68204
+          },
+          "body": 11,
+          "self": 4,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "matchedMedians": {
+          "n": 662,
+          "maxDrift": 0,
+          "elongation": {
+            "median": 12.27537,
+            "p95": 39.80902,
+            "max": 39.80902
+          },
+          "shortening": {
+            "median": 13.25999,
+            "p95": 34.74357,
+            "max": 34.74357
+          },
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "degenerate": 0,
+          "drifted": 0
+        },
+        "extremes": {
+          "elongation": {
+            "aboveLibraryMax": 56,
+            "maxClip": "01_02",
+            "maxGroup": "right-step",
+            "maxPanel": "L back",
+            "maxGroupMedian": 39.80902,
+            "pairedDifference": {
+              "median": 1.68081,
+              "p95": 13.23521,
+              "max": 37.96832
+            }
+          },
+          "shortening": {
+            "aboveLibraryMax": 64,
+            "maxClip": "01_02",
+            "maxGroup": "left-tuck",
+            "maxPanel": "L front",
+            "maxGroupMedian": 30.51845,
+            "pairedDifference": {
+              "median": 1.4852,
+              "p95": 8.80433,
+              "max": 24.18427
+            }
+          }
+        },
+        "disagreements": {
+          "body": {
+            "sampleOnly": 11,
+            "medianOnly": 0
+          },
+          "self": {
+            "sampleOnly": 4,
+            "medianOnly": 0
+          },
+          "other": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "degenerate": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          },
+          "drifted": {
+            "sampleOnly": 0,
+            "medianOnly": 0
+          }
+        }
+      },
+      "byRecording": {
+        "01_02": {
+          "sampled": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 21.51816,
+              "p95": 56.38793,
+              "max": 77.77734
+            },
+            "shortening": {
+              "median": 23.09258,
+              "p95": 39.77624,
+              "max": 43.68204
+            },
+            "body": 7,
+            "self": 3,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 313,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 22.99171,
+              "p95": 39.80902,
+              "max": 39.80902
+            },
+            "shortening": {
+              "median": 24.42943,
+              "p95": 34.74357,
+              "max": 34.74357
+            },
+            "body": 0,
+            "self": 0,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 52,
+              "maxClip": "01_02",
+              "maxGroup": "right-step",
+              "maxPanel": "L back",
+              "maxGroupMedian": 39.80902,
+              "pairedDifference": {
+                "median": 2.78124,
+                "p95": 19.56946,
+                "max": 37.96832
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 57,
+              "maxClip": "01_02",
+              "maxGroup": "left-tuck",
+              "maxPanel": "L front",
+              "maxGroupMedian": 30.51845,
+              "pairedDifference": {
+                "median": 2.63267,
+                "p95": 9.24187,
+                "max": 20.57285
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 7,
+              "medianOnly": 0
+            },
+            "self": {
+              "sampleOnly": 3,
+              "medianOnly": 0
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        },
+        "01_04": {
+          "sampled": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 14.23724,
+              "p95": 31.67169,
+              "max": 42.61305
+            },
+            "shortening": {
+              "median": 14.07677,
+              "p95": 33.37769,
+              "max": 37.41188
+            },
+            "body": 4,
+            "self": 1,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "matchedMedians": {
+            "n": 349,
+            "maxDrift": 0,
+            "elongation": {
+              "median": 11.68635,
+              "p95": 39.80902,
+              "max": 39.80902
+            },
+            "shortening": {
+              "median": 12.2001,
+              "p95": 34.74357,
+              "max": 34.74357
+            },
+            "body": 0,
+            "self": 0,
+            "other": 0,
+            "degenerate": 0,
+            "drifted": 0
+          },
+          "extremes": {
+            "elongation": {
+              "aboveLibraryMax": 4,
+              "maxClip": "01_04",
+              "maxGroup": "right-step",
+              "maxPanel": "R back",
+              "maxGroupMedian": 39.80902,
+              "pairedDifference": {
+                "median": 0.82072,
+                "p95": 7.96152,
+                "max": 20.78124
+              }
+            },
+            "shortening": {
+              "aboveLibraryMax": 7,
+              "maxClip": "01_04",
+              "maxGroup": "right-turn",
+              "maxPanel": "L front",
+              "maxGroupMedian": 30.22901,
+              "pairedDifference": {
+                "median": 0.58362,
+                "p95": 7.10735,
+                "max": 24.18427
+              }
+            }
+          },
+          "disagreements": {
+            "body": {
+              "sampleOnly": 4,
+              "medianOnly": 0
+            },
+            "self": {
+              "sampleOnly": 1,
+              "medianOnly": 0
+            },
+            "other": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "degenerate": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            },
+            "drifted": {
+              "sampleOnly": 0,
+              "medianOnly": 0
+            }
+          }
+        }
+      },
+      "sampledRegions": {
+        "L front": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.26993,
+          "shortening": 43.682039,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 77.777343,
+          "shortening": 11.327588,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.328269,
+          "shortening": 6.841417,
+          "drift": 0
+        },
+        "R front": {
+          "body": 6,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.657364,
+          "shortening": 42.450787,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 63.640611,
+          "shortening": 25.003817,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.324618,
+          "shortening": 7.830527,
+          "drift": 0
+        }
+      },
+      "libraryRegions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.644196,
+          "shortening": 33.854476,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 39.809023,
+          "shortening": 6.562778,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.341937,
+          "shortening": 4.642221,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 9.490293,
+          "shortening": 34.743569,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 38.100266,
+          "shortening": 13.259989,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.629505,
+          "shortening": 4.800946,
+          "drift": 0
+        }
+      }
+    }
+  },
+  "library": {
+    "n": 16,
+    "maxDrift": 0,
+    "elongation": {
+      "median": 41.8733,
+      "p95": 64.93546,
+      "max": 70.86192
+    },
+    "shortening": {
+      "median": 16.45792,
+      "p95": 24.18751,
+      "max": 26.00987
+    },
+    "body": 12,
+    "self": 0,
+    "other": 0,
+    "degenerate": 0,
+    "drifted": 0
+  },
+  "overall": {
+    "sampled": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 33.69568,
+        "p95": 74.7517,
+        "max": 85.99527
+      },
+      "shortening": {
+        "median": 13.46379,
+        "p95": 27.74819,
+        "max": 33.58804
+      },
+      "body": 465,
+      "self": 4,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0
+    },
+    "matchedMedians": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 27.39725,
+        "p95": 70.86192,
+        "max": 70.86192
+      },
+      "shortening": {
+        "median": 10.28982,
+        "p95": 26.00987,
+        "max": 26.00987
+      },
+      "body": 366,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0
+    },
+    "extremes": {
+      "elongation": {
+        "aboveLibraryMax": 53,
+        "maxClip": "01_02",
+        "maxGroup": "right-step",
+        "maxPanel": "L back",
+        "maxGroupMedian": 70.86192,
+        "pairedDifference": {
+          "median": 3.19631,
+          "p95": 16.70691,
+          "max": 47.15217
+        }
+      },
+      "shortening": {
+        "aboveLibraryMax": 58,
+        "maxClip": "01_02",
+        "maxGroup": "right-step",
+        "maxPanel": "L back",
+        "maxGroupMedian": 26.00987,
+        "pairedDifference": {
+          "median": 0.98104,
+          "p95": 6.27726,
+          "max": 13.97081
+        }
+      }
+    },
+    "disagreements": {
+      "body": {
+        "sampleOnly": 123,
+        "medianOnly": 24
+      },
+      "self": {
+        "sampleOnly": 4,
+        "medianOnly": 0
+      },
+      "other": {
+        "sampleOnly": 0,
+        "medianOnly": 0
+      },
+      "degenerate": {
+        "sampleOnly": 0,
+        "medianOnly": 0
+      },
+      "drifted": {
+        "sampleOnly": 0,
+        "medianOnly": 0
+      }
+    }
+  },
+  "byRecording": {
+    "01_02": {
+      "sampled": {
+        "n": 313,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 47.11012,
+          "p95": 79.58461,
+          "max": 85.99527
+        },
+        "shortening": {
+          "median": 17.86672,
+          "p95": 29.87215,
+          "max": 33.58804
+        },
+        "body": 247,
+        "self": 3,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "matchedMedians": {
+        "n": 313,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 48.84671,
+          "p95": 70.86192,
+          "max": 70.86192
+        },
+        "shortening": {
+          "median": 18.99905,
+          "p95": 26.00987,
+          "max": 26.00987
+        },
+        "body": 190,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "extremes": {
+        "elongation": {
+          "aboveLibraryMax": 49,
+          "maxClip": "01_02",
+          "maxGroup": "right-step",
+          "maxPanel": "L back",
+          "maxGroupMedian": 70.86192,
+          "pairedDifference": {
+            "median": 5.5615,
+            "p95": 17.57069,
+            "max": 31.32863
+          }
+        },
+        "shortening": {
+          "aboveLibraryMax": 55,
+          "maxClip": "01_02",
+          "maxGroup": "right-step",
+          "maxPanel": "L back",
+          "maxGroupMedian": 26.00987,
+          "pairedDifference": {
+            "median": 1.82337,
+            "p95": 6.65908,
+            "max": 11.89895
+          }
+        }
+      },
+      "disagreements": {
+        "body": {
+          "sampleOnly": 58,
+          "medianOnly": 1
+        },
+        "self": {
+          "sampleOnly": 3,
+          "medianOnly": 0
+        },
+        "other": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        },
+        "degenerate": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        },
+        "drifted": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        }
+      }
+    },
+    "01_04": {
+      "sampled": {
+        "n": 349,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 29.74469,
+          "p95": 65.4749,
+          "max": 73.9449
+        },
+        "shortening": {
+          "median": 11.78443,
+          "p95": 23.2809,
+          "max": 26.69891
+        },
+        "body": 218,
+        "self": 1,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "matchedMedians": {
+        "n": 349,
+        "maxDrift": 0,
+        "elongation": {
+          "median": 25.2742,
+          "p95": 70.86192,
+          "max": 70.86192
+        },
+        "shortening": {
+          "median": 10.18461,
+          "p95": 26.00987,
+          "max": 26.00987
+        },
+        "body": 176,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "drifted": 0
+      },
+      "extremes": {
+        "elongation": {
+          "aboveLibraryMax": 4,
+          "maxClip": "01_04",
+          "maxGroup": "right-step",
+          "maxPanel": "L back",
+          "maxGroupMedian": 70.86192,
+          "pairedDifference": {
+            "median": 1.41516,
+            "p95": 14.71065,
+            "max": 47.15217
+          }
+        },
+        "shortening": {
+          "aboveLibraryMax": 3,
+          "maxClip": "01_04",
+          "maxGroup": "right-step",
+          "maxPanel": "R back",
+          "maxGroupMedian": 26.00987,
+          "pairedDifference": {
+            "median": 0.44022,
+            "p95": 5.52606,
+            "max": 13.97081
+          }
+        }
+      },
+      "disagreements": {
+        "body": {
+          "sampleOnly": 65,
+          "medianOnly": 23
+        },
+        "self": {
+          "sampleOnly": 1,
+          "medianOnly": 0
+        },
+        "other": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        },
+        "degenerate": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        },
+        "drifted": {
+          "sampleOnly": 0,
+          "medianOnly": 0
+        }
+      }
+    }
+  },
+  "sampledRegions": {
+    "L front": {
+      "body": 421,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 25.54131,
+      "shortening": 10.30817,
+      "drift": 0
+    },
+    "L back": {
+      "body": 9,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 85.995271,
+      "shortening": 33.588043,
+      "drift": 0
+    },
+    "L hip": {
+      "body": 3,
+      "self": 4,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 17.328269,
+      "shortening": 6.841417,
+      "drift": 0
+    },
+    "R front": {
+      "body": 423,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 22.220067,
+      "shortening": 9.67972,
+      "drift": 0
+    },
+    "R back": {
+      "body": 6,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 81.148069,
+      "shortening": 30.343933,
+      "drift": 0
+    },
+    "R hip": {
+      "body": 1,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 24.324618,
+      "shortening": 7.830527,
+      "drift": 0
+    }
+  },
+  "libraryRegions": {
+    "L front": {
+      "body": 12,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 22.597393,
+      "shortening": 8.011298,
+      "drift": 0
+    },
+    "L back": {
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 70.86192,
+      "shortening": 26.009869,
+      "drift": 0
+    },
+    "L hip": {
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 14.341937,
+      "shortening": 4.642221,
+      "drift": 0
+    },
+    "R front": {
+      "body": 11,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 19.75427,
+      "shortening": 6.713624,
+      "drift": 0
+    },
+    "R back": {
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 66.013022,
+      "shortening": 24.32543,
+      "drift": 0
+    },
+    "R hip": {
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "drifted": 0,
+      "elongation": 15.629505,
+      "shortening": 4.800946,
+      "drift": 0
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Test the connections as the body moves",
-  "brief": "Watch the orange chest band and the green thigh bands as a knee lifts. The model compares how they move around the pelvis. Support under load is still unverified.",
+  "focus": "Check the front and hip panels in motion",
+  "brief": "The revised back curve clears the typical poses. In recorded motion some panels still pass through the body or fold through themselves. The separate climb model still fails a contact check at 120 kg.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,33 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 85,
+      "title": "Check the bands as well as the panels",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The first comparison only scored the six connecting surfaces. A separate check found a chest band crossing the trunk while standing.",
+      "next": "Compare the bands with versions following the changing body contours.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 84,
+      "title": "Identify the surfaces involved in each crossing",
+      "owner": 2,
+      "state": "Active",
+      "finding": "All folds occurred at the left hip.",
+      "next": "Separate arm contact from thigh and trunk intersections. Repeat the solver with different sweep counts.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 83,
+      "title": "Check the revised design on every build",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Every build had crossings in some sampled frames. The two builds near 80 kg had 30 and 10 affected frames.",
+      "next": "Isolate which parts crossed the panels and check sensitivity to solver passes.",
+      "source": "rig-population.md",
+      "ask": ""
+    },
+    {
       "id": 82,
       "title": "Look for motion missed by the typical poses",
       "owner": 2,
-      "state": "Active",
-      "finding": "A group median can hide brief crossings.",
-      "next": "Replay time samples from each recording separately.",
-      "source": "",
+      "state": "Done",
+      "finding": "On the middle build, the extended curve cut through the body in 11 of 662 sampled frames. The grouped poses missed all of them.",
+      "next": "Repeat the frame comparison on all 13 builds.",
+      "source": "rig-replay.md",
       "ask": ""
     },
     {
       "id": 81,
       "title": "Test what must adjust at donning",
       "owner": 1,
-      "state": "Active",
-      "finding": "Dimensions vary even at the same weight.",
-      "next": "Compare shared, thigh-only and individual reference shapes.",
-      "source": "",
+      "state": "Done",
+      "finding": "Individual references removed standing error. In movement the largest error fell in 64 cases, grew in 128 and tied in 16.",
+      "next": "Track movement separately from the initial adjustment.",
+      "source": "rig-adjust.md",
       "ask": ""
     },
     {
       "id": 80,
       "title": "Compare full-body panel movement",
       "owner": 0,
-      "state": "Active",
-      "finding": "The earlier model left a gap between the pelvis and thighs.",
-      "next": "Compare continuous and independently moving panel sections under identical postures, then check crossings.",
-      "source": "",
+      "state": "Done",
+      "finding": "The extended curve cleared the 208 typical poses but still crossed the body in four cases using clip-specific poses.",
+      "next": "Keep testing it on sampled frames and preserve the shorter waist curve as a control.",
+      "source": "rig-comparison.md",
       "ask": ""
     },
     {
@@ -844,6 +874,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 83,
+      "text": "Replayed 662 motion samples on each of 13 builds. The extended curve showed 227 body crossings and 65 folds across 8,606 combinations."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 82,
+      "text": "Found front and hip crossings in the recorded poses after the grouped examples looked clear."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 81,
+      "text": "Separated the adjustment at standing from changes through a step."
+    },
+    {
+      "date": "2026-12-13",
+      "id": 80,
+      "text": "Tested seven panel designs. Curving the back earlier removed a corner crossing but increased peak edge distortion."
+    },
     {
       "date": "2026-12-13",
       "id": 79,

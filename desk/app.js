@@ -45,11 +45,11 @@ function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
-    <section class="card wide" id="system-view" aria-label="Full-body project overview"></section>
+    <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
-      <p>A size label hides differences in the waist, thighs and back. We’ll keep those dimensions separate in the model. Movement under load remains unresolved, and the 120 kg climb still fails a contact check.</p>
+      <p>${esc(b.brief)}</p>
       <div class="motion-links"><a class="link" href="#fit">Compare measurements ${icon('arrow')}</a>
         ${source('harness-research.md','Research summary')}${source('body-balance.md','Balance results')}</div>
     </section>
@@ -57,6 +57,7 @@ function overview(){
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
     <section class="card wide" id="motion" aria-label="Climb replay"></section>
+    <details class="card wide"><summary class="inset">Earlier step comparison · 7 builds</summary><section id="system-view"></section></details>
     <section class="card"><div class="head"><h2>Work queue <small>${queue.length}</small></h2><a class="link" href="#work">View all ${icon('arrow')}</a></div>
       ${rows(queue.slice(0,5))}</section>
     <section class="card"><div class="head"><h2>Recent updates</h2><button class="link" data-log>History ${icon('arrow')}</button></div>${activity(b.history.slice(0,3))}</section>
@@ -341,9 +342,10 @@ function render(){
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
+    const releaseRig=rigView.mount($('#rig-view'),data);
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
-    releaseMotion=()=>{releaseMap();releaseClimb()};
+    releaseMotion=()=>{releaseMap();releaseClimb();releaseRig()};
   }
   if(page==='Fit'){
     systemView.measures(main,data['harness-omit']);

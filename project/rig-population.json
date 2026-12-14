@@ -1,0 +1,1552 @@
+{
+  "scope": "Cross the 13 aggregate drawings with the original two-clip wrap replay.",
+  "hashes": {
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "64d8165f6b311590648b7f1f47536a5f68e38829375c7c9ead3af5777a0a6ee5",
+    "desk/rig-panels.js": "40d29591a1c487ec5a23f9d0d4490415f0951cb9ee5d83212ba4cea09ae6dd8f",
+    "scripts/rig_audit.js": "954f001f565427425f13dba0c185ad4bbd1e6f8546f6572868037d530e11dee0",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/rig_population.js": "cd2804ec74bad37c04abd549c4dcfa25ce1a2bd49c632c4661f9cb587f727a2d",
+    "scripts/rig_population.py": "bc34e65b08e34e5d38b0723df03ed317e82463b068f9b1f1e9d9300a350110e2",
+    "project/rig-replay.json": "0f7c0fb62c6e644bdf0dd4e76a3c82f0f633498e998f729dbed09b102ba3a5bf"
+  },
+  "layout": "wrap",
+  "options": {
+    "iterations": 48,
+    "ratio": 1.2,
+    "resolution": 28
+  },
+  "stride": 12,
+  "start": 0,
+  "counts": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "recordings": {
+    "01_02": "63648cb9ed553fd84763f0f0afef17e604698762f2c74857991ffb06fcc0e3ea",
+    "01_04": "f14f750210181ec1bcf276542d4b70cb96049db962c0568233f1996150eacec4"
+  },
+  "overall": {
+    "n": 8606,
+    "maxDrift": 0,
+    "elongation": {
+      "median": 16.57352,
+      "p95": 48.59803,
+      "max": 100.54344
+    },
+    "shortening": {
+      "median": 16.66367,
+      "p95": 38.82241,
+      "max": 51.18118
+    },
+    "body": 227,
+    "self": 65,
+    "other": 0,
+    "degenerate": 0,
+    "drifted": 0,
+    "peaks": {
+      "elongation": {
+        "profile": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "L back"
+      },
+      "shortening": {
+        "profile": "short",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "R front"
+      }
+    },
+    "regions": {
+      "L front": {
+        "body": 106,
+        "self": 0,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 18.561377,
+        "shortening": 47.44549,
+        "drift": 0
+      },
+      "L back": {
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 100.543438,
+        "shortening": 13.611012,
+        "drift": 0
+      },
+      "L hip": {
+        "body": 46,
+        "self": 65,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 21.092471,
+        "shortening": 7.398659,
+        "drift": 0
+      },
+      "R front": {
+        "body": 152,
+        "self": 0,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 13.834719,
+        "shortening": 51.181177,
+        "drift": 0
+      },
+      "R back": {
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 82.823319,
+        "shortening": 27.775489,
+        "drift": 0
+      },
+      "R hip": {
+        "body": 14,
+        "self": 0,
+        "other": 0,
+        "drifted": 0,
+        "elongation": 27.367076,
+        "shortening": 8.052341,
+        "drift": 0
+      }
+    },
+    "bodyOrSelf": 292,
+    "bodyAndSelf": 0
+  },
+  "byProfile": {
+    "middle": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.27199,
+        "p95": 45.34955,
+        "max": 77.77734
+      },
+      "shortening": {
+        "median": 15.92333,
+        "p95": 37.58143,
+        "max": 43.68204
+      },
+      "body": 11,
+      "self": 4,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 3,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.26993,
+          "shortening": 43.682039,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 77.777343,
+          "shortening": 11.327588,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.328269,
+          "shortening": 6.841417,
+          "drift": 0
+        },
+        "R front": {
+          "body": 6,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.657364,
+          "shortening": 42.450787,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 63.640611,
+          "shortening": 25.003817,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.324618,
+          "shortening": 7.830527,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 15,
+      "bodyAndSelf": 0
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.30165,
+        "p95": 37.05171,
+        "max": 61.93654
+      },
+      "shortening": {
+        "median": 15.79713,
+        "p95": 37.18184,
+        "max": 42.906
+      },
+      "body": 3,
+      "self": 3,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.884414,
+          "shortening": 42.905998,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 61.936539,
+          "shortening": 13.611012,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 2,
+          "self": 3,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 19.242804,
+          "shortening": 6.965683,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.829626,
+          "shortening": 42.156872,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 49.975392,
+          "shortening": 25.39356,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.534624,
+          "shortening": 7.643352,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 6,
+      "bodyAndSelf": 0
+    },
+    "smaller-longer": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 15.11288,
+        "p95": 35.8357,
+        "max": 60.32438
+      },
+      "shortening": {
+        "median": 14.71254,
+        "p95": 34.31009,
+        "max": 40.47658
+      },
+      "body": 2,
+      "self": 1,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.273222,
+          "shortening": 40.476577,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 60.324381,
+          "shortening": 12.897377,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 2,
+          "self": 1,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 21.092471,
+          "shortening": 7.398659,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 9.333407,
+          "shortening": 38.505008,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 49.567252,
+          "shortening": 23.808378,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 21.606533,
+          "shortening": 7.541607,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 3,
+      "bodyAndSelf": 0
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 15.91979,
+        "p95": 50.11275,
+        "max": 84.72101
+      },
+      "shortening": {
+        "median": 15.45869,
+        "p95": 36.2481,
+        "max": 42.36621
+      },
+      "body": 24,
+      "self": 1,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 13,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.852845,
+          "shortening": 42.366207,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 84.72101,
+          "shortening": 11.076571,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 2,
+          "self": 1,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.352751,
+          "shortening": 7.035873,
+          "drift": 0
+        },
+        "R front": {
+          "body": 17,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.251959,
+          "shortening": 41.272626,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 70.010659,
+          "shortening": 24.670753,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.969623,
+          "shortening": 7.771942,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 25,
+      "bodyAndSelf": 0
+    },
+    "larger-shorter": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 17.19065,
+        "p95": 59.65862,
+        "max": 100.54344
+      },
+      "shortening": {
+        "median": 17.07315,
+        "p95": 40.83835,
+        "max": 48.34655
+      },
+      "body": 31,
+      "self": 8,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 19,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.271148,
+          "shortening": 46.357119,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 100.543438,
+          "shortening": 12.119796,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 8,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.224415,
+          "shortening": 6.756755,
+          "drift": 0
+        },
+        "R front": {
+          "body": 25,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 11.945173,
+          "shortening": 48.346545,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 82.823319,
+          "shortening": 26.153151,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 26.595579,
+          "shortening": 7.974086,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 39,
+      "bodyAndSelf": 0
+    },
+    "larger-longer": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.28094,
+        "p95": 55.60266,
+        "max": 92.18117
+      },
+      "shortening": {
+        "median": 16.35064,
+        "p95": 38.77996,
+        "max": 45.72626
+      },
+      "body": 41,
+      "self": 5,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 30,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.541852,
+          "shortening": 45.726262,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 92.18117,
+          "shortening": 11.077791,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 5,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.46761,
+          "shortening": 6.717414,
+          "drift": 0
+        },
+        "R front": {
+          "body": 36,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.612019,
+          "shortening": 45.285005,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 77.129387,
+          "shortening": 24.35109,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 26.727486,
+          "shortening": 8.052341,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 46,
+      "bodyAndSelf": 0
+    },
+    "larger-thigh": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 17.27989,
+        "p95": 43.89522,
+        "max": 74.99249
+      },
+      "shortening": {
+        "median": 17.2494,
+        "p95": 41.15262,
+        "max": 47.06456
+      },
+      "body": 8,
+      "self": 8,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.883154,
+          "shortening": 46.669768,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 74.992491,
+          "shortening": 12.380408,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 8,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.634362,
+          "shortening": 6.742169,
+          "drift": 0
+        },
+        "R front": {
+          "body": 4,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 12.308987,
+          "shortening": 47.064563,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 60.659869,
+          "shortening": 26.435423,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 26.254186,
+          "shortening": 7.869612,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 16,
+      "bodyAndSelf": 0
+    },
+    "short": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 18.2303,
+        "p95": 51.52496,
+        "max": 89.42676
+      },
+      "shortening": {
+        "median": 18.16486,
+        "p95": 42.50345,
+        "max": 51.18118
+      },
+      "body": 27,
+      "self": 9,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 9,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.561377,
+          "shortening": 47.44549,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 89.426756,
+          "shortening": 13.555329,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 9,
+          "self": 9,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.132029,
+          "shortening": 6.819945,
+          "drift": 0
+        },
+        "R front": {
+          "body": 13,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 13.834719,
+          "shortening": 51.181177,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 72.303606,
+          "shortening": 27.775489,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 2,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 27.367076,
+          "shortening": 8.044131,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 36,
+      "bodyAndSelf": 0
+    },
+    "tall": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 15.80017,
+        "p95": 42.42686,
+        "max": 72.81513
+      },
+      "shortening": {
+        "median": 15.4517,
+        "p95": 36.49353,
+        "max": 42.59312
+      },
+      "body": 7,
+      "self": 2,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.771118,
+          "shortening": 42.593118,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 72.815127,
+          "shortening": 10.906421,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 2,
+          "self": 2,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.221657,
+          "shortening": 6.931986,
+          "drift": 0
+        },
+        "R front": {
+          "body": 4,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.064179,
+          "shortening": 40.917007,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 59.545463,
+          "shortening": 24.391457,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.759,
+          "shortening": 7.672036,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 9,
+      "bodyAndSelf": 0
+    },
+    "light": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.89607,
+        "p95": 39.12289,
+        "max": 66.18684
+      },
+      "shortening": {
+        "median": 16.36001,
+        "p95": 38.73308,
+        "max": 43.87492
+      },
+      "body": 5,
+      "self": 4,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.872952,
+          "shortening": 43.874916,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 66.186838,
+          "shortening": 13.233145,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 4,
+          "self": 4,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.631594,
+          "shortening": 6.896171,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 11.609303,
+          "shortening": 43.822741,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 53.458743,
+          "shortening": 26.204299,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 24.038264,
+          "shortening": 7.853862,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 9,
+      "bodyAndSelf": 0
+    },
+    "heavy": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.75262,
+        "p95": 57.64122,
+        "max": 96.17632
+      },
+      "shortening": {
+        "median": 16.5828,
+        "p95": 39.41198,
+        "max": 46.43495
+      },
+      "body": 40,
+      "self": 8,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 25,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.205898,
+          "shortening": 46.110127,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 96.176315,
+          "shortening": 11.510629,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 3,
+          "self": 8,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 15.774953,
+          "shortening": 6.691426,
+          "drift": 0
+        },
+        "R front": {
+          "body": 35,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 11.447499,
+          "shortening": 46.434954,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 79.909973,
+          "shortening": 25.025721,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 27.00394,
+          "shortening": 7.964404,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 48,
+      "bodyAndSelf": 0
+    },
+    "hip-broad": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 17.58349,
+        "p95": 52.52531,
+        "max": 90.96361
+      },
+      "shortening": {
+        "median": 17.64218,
+        "p95": 41.70868,
+        "max": 48.43118
+      },
+      "body": 21,
+      "self": 9,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 7,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.00779,
+          "shortening": 47.133586,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 90.963606,
+          "shortening": 13.009054,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 8,
+          "self": 9,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 17.267698,
+          "shortening": 6.816278,
+          "drift": 0
+        },
+        "R front": {
+          "body": 8,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 13.042707,
+          "shortening": 48.431177,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 73.726417,
+          "shortening": 26.931438,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 2,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 26.830955,
+          "shortening": 7.972031,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 30,
+      "bodyAndSelf": 0
+    },
+    "chest-broad": {
+      "n": 662,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 16.02334,
+        "p95": 42.22149,
+        "max": 72.65032
+      },
+      "shortening": {
+        "median": 15.471,
+        "p95": 36.4559,
+        "max": 42.09435
+      },
+      "body": 7,
+      "self": 3,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "left-tuck",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 14.938877,
+          "shortening": 42.094346,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 72.650319,
+          "shortening": 11.073904,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 2,
+          "self": 3,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.232106,
+          "shortening": 6.904038,
+          "drift": 0
+        },
+        "R front": {
+          "body": 4,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 10.240427,
+          "shortening": 41.029723,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 59.485953,
+          "shortening": 24.840096,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 1,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 22.853546,
+          "shortening": 7.675505,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 10,
+      "bodyAndSelf": 0
+    }
+  },
+  "recurrence": {
+    "body": [
+      614,
+      2,
+      14,
+      7,
+      5,
+      5,
+      4,
+      3,
+      1,
+      0,
+      4,
+      0,
+      1,
+      2
+    ],
+    "self": [
+      653,
+      0,
+      1,
+      0,
+      0,
+      3,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "bodyOrSelf": [
+      605,
+      2,
+      15,
+      7,
+      5,
+      8,
+      5,
+      3,
+      2,
+      0,
+      5,
+      1,
+      1,
+      3
+    ]
+  },
+  "byRecording": {
+    "01_02": {
+      "n": 4069,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 22.31211,
+        "p95": 59.37864,
+        "max": 100.54344
+      },
+      "shortening": {
+        "median": 23.8255,
+        "p95": 41.51582,
+        "max": 51.18118
+      },
+      "body": 175,
+      "self": 44,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        },
+        "shortening": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "R front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 106,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 16.187078,
+          "shortening": 47.44549,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 100.543438,
+          "shortening": 13.611012,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 8,
+          "self": 44,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 21.092471,
+          "shortening": 7.398659,
+          "drift": 0
+        },
+        "R front": {
+          "body": 152,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 7.069386,
+          "shortening": 51.181177,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 82.823319,
+          "shortening": 22.376459,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.304085,
+          "shortening": 7.279939,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 219,
+      "bodyAndSelf": 0
+    },
+    "01_04": {
+      "n": 4537,
+      "maxDrift": 0,
+      "elongation": {
+        "median": 14.51755,
+        "p95": 32.68687,
+        "max": 55.73284
+      },
+      "shortening": {
+        "median": 14.38471,
+        "p95": 33.83326,
+        "max": 41.5407
+      },
+      "body": 52,
+      "self": 21,
+      "other": 0,
+      "degenerate": 0,
+      "drifted": 0,
+      "peaks": {
+        "elongation": {
+          "profile": "larger-shorter",
+          "clip": "01_04",
+          "group": "right-step",
+          "panel": "R back"
+        },
+        "shortening": {
+          "profile": "short",
+          "clip": "01_04",
+          "group": "right-turn",
+          "panel": "L front"
+        }
+      },
+      "regions": {
+        "L front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.561377,
+          "shortening": 41.540698,
+          "drift": 0
+        },
+        "L back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 52.520481,
+          "shortening": 13.555329,
+          "drift": 0
+        },
+        "L hip": {
+          "body": 38,
+          "self": 21,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 18.610911,
+          "shortening": 6.112597,
+          "drift": 0
+        },
+        "R front": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 13.834719,
+          "shortening": 40.711078,
+          "drift": 0
+        },
+        "R back": {
+          "body": 0,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 55.732844,
+          "shortening": 27.775489,
+          "drift": 0
+        },
+        "R hip": {
+          "body": 14,
+          "self": 0,
+          "other": 0,
+          "drifted": 0,
+          "elongation": 27.367076,
+          "shortening": 8.052341,
+          "drift": 0
+        }
+      },
+      "bodyOrSelf": 73,
+      "bodyAndSelf": 0
+    }
+  }
+}

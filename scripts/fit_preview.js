@@ -4,7 +4,8 @@ const {writeFileSync}=require('node:fs');
 const {draw}=require('../desk/fit-render');
 const revised=process.argv.includes('--hip');
 const motion=process.argv.includes('--motion');
-const whole=motion||process.argv.includes('--whole');
+const rig=process.argv.includes('--rig');
+const whole=rig||motion||process.argv.includes('--whole');
 const meshes=whole?require('../desk/body-map').scene():require('./export_fit').reference(revised);
 const width=whole?340:480,height=whole?530:552,stride=9*width+1;
 const rgb=Buffer.alloc(height*stride);
@@ -17,12 +18,18 @@ for(const [k,yaw] of (whole?[Math.PI,2.02,.23]:[.54,Math.PI/2,Math.PI+.32]).entr
     const size=m.proportions(reference,reference),pose=m.pose(data.plan,[0,40,60][k]);
     scene=m.scene(pose,size,m.evaluate(pose,size,'free',data.ratios),'straight');
   }
-  const pixels=draw(scene,width*2,height*2,motion?[2.9,2.17,1.26][k]:yaw,whole?.04:.14);
+  if(rig){
+    const model=require('../desk/rig-model'),panels=require('../desk/rig-panels');
+    const profile=require('../project/rig-profiles.json').profiles[0],poses=require('../project/rig-poses.json').poses;
+    const pose=[model.standing(),poses[2],poses[10]][k];
+    scene=panels.view(panels.simulate(profile,pose,'wrap'));
+  }
+  const pixels=draw(scene,width*2,height*2,rig?[2.86,2.29,.04][k]:motion?[2.9,2.17,1.26][k]:yaw,whole?.04:.14);
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const dx=x/width-.5,dy=y/height-.5;
     const shadow=Math.exp(-((dx/.29)**2)-((dy-(whole ? .37 : k===2 ? .34 : .43))/.041)**2);
     const fill=17*Math.exp(-3*dx*dx-4*dy*dy)-39*shadow;
-    const at=4*(4*y*width+2*x);
+    const at=4*(4*y*width+2*(rig?width-1-x:x));
     for(const [channel,base] of [226,235,239].entries()){
       let total=0;
       for(const j of [at,at+4,at+8*width,at+8*width+4]){
@@ -38,7 +45,7 @@ function chunk(name,data){
   return Buffer.concat([number(data.length),content,number(crc32(content))]);
 }
 const header=Buffer.concat([number(width*3),number(height),Buffer.from([8,2,0,0,0])]);
-const name=motion?'full-body-motion':whole?'full-body-map':'fit-shell-'+(revised?'v2':'v1');
+const name=rig?'rig-comparison':motion?'full-body-motion':whole?'full-body-map':'fit-shell-'+(revised?'v2':'v1');
 writeFileSync(__dirname+'/../concepts/'+name+'.png',Buffer.concat([
   Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('IDAT',deflateSync(rgb)),chunk('IEND',Buffer.alloc(0))
 ]));

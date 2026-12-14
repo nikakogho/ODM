@@ -4,6 +4,8 @@ The goal is a low-cost, full-body system for contact-assisted climbing that a pe
 
 **The first full-body design comparison is virtual.** The [moving mannequin](body-motion.md) separates chest, pelvis and both thighs. It retains three [independent size dimensions](body-sizes.md). Existing products remain benchmarks. The [climb simulation](body-balance.md) is a separate model with two moving segments. It assumes a prepared site and lines already attached. It covers a half-metre ascent and hold. Descent, interruption and recovery remain open for the complete system.
 
+The [second comparison](rig-comparison.md) adds six moving surfaces between the chest, waist and legs, with 13 example builds and 16 synthetic poses. [Recorded motion](rig-replay.md) exposes crossings missed by the typical poses. [Adjustment at standing](rig-adjust.md) and motion need separate checks.
+
 ## What we can decide today
 
 | Question | Decision and evidence |

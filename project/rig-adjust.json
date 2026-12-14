@@ -1,0 +1,908 @@
+{
+  "scope": "Continuous panel reference lengths in normalized drawings only.",
+  "settings": {
+    "layout": "whole",
+    "ratio": 1.2,
+    "resolution": 28,
+    "iterations": 48,
+    "repeat": 96,
+    "epsilon": 1e-8
+  },
+  "shared": "middle",
+  "hashes": {
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a"
+  },
+  "neutral": {
+    "n": 13,
+    "shared": {
+      "error": {
+        "median": 8.44442869,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "units": {
+        "median": 0.76430336,
+        "p95": 2.14962839,
+        "worst": 2.14962839
+      },
+      "upper": {
+        "median": 6.84897592,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "lower": {
+        "median": 8.401769,
+        "p95": 14.78673569,
+        "worst": 14.78673569
+      },
+      "elongation": {
+        "median": 4.13206295,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "shortening": {
+        "median": 5.01972884,
+        "p95": 12.08545846,
+        "worst": 12.08545846
+      },
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": {
+        "profile": "larger-longer",
+        "pose": "stand"
+      }
+    },
+    "thigh": {
+      "error": {
+        "median": 7.54187658,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "units": {
+        "median": 0.53839089,
+        "p95": 2.14962839,
+        "worst": 2.14962839
+      },
+      "upper": {
+        "median": 6.84897592,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "lower": {
+        "median": 5.04987176,
+        "p95": 14.78673569,
+        "worst": 14.78673569
+      },
+      "elongation": {
+        "median": 3.65153949,
+        "p95": 20.35637968,
+        "worst": 20.35637968
+      },
+      "shortening": {
+        "median": 4.77410009,
+        "p95": 12.08545846,
+        "worst": 12.08545846
+      },
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": {
+        "profile": "larger-longer",
+        "pose": "stand"
+      }
+    },
+    "individual": {
+      "error": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "units": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "upper": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "lower": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "elongation": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "shortening": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "body": 0,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": null
+    },
+    "sharedToThigh": {
+      "lower": 5,
+      "higher": 0,
+      "same": 8,
+      "units": {
+        "lower": 7,
+        "higher": 0,
+        "same": 6
+      },
+      "changes": {
+        "body": {
+          "removed": 0,
+          "added": 0
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "sharedToIndividual": {
+      "lower": 12,
+      "higher": 0,
+      "same": 1,
+      "units": {
+        "lower": 12,
+        "higher": 0,
+        "same": 1
+      },
+      "changes": {
+        "body": {
+          "removed": 0,
+          "added": 0
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "thighToIndividual": {
+      "lower": 12,
+      "higher": 0,
+      "same": 1,
+      "units": {
+        "lower": 12,
+        "higher": 0,
+        "same": 1
+      },
+      "changes": {
+        "body": {
+          "removed": 0,
+          "added": 0
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "repeat": {
+      "n": 13,
+      "shared": {
+        "error": {
+          "median": 8.44442869,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "units": {
+          "median": 0.76430336,
+          "p95": 2.1555262,
+          "worst": 2.1555262
+        },
+        "upper": {
+          "median": 6.84897592,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "lower": {
+          "median": 8.401769,
+          "p95": 14.78673569,
+          "worst": 14.78673569
+        },
+        "elongation": {
+          "median": 4.95348881,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "shortening": {
+          "median": 5.01972884,
+          "p95": 12.08545846,
+          "worst": 12.08545846
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": {
+          "profile": "larger-longer",
+          "pose": "stand"
+        }
+      },
+      "thigh": {
+        "error": {
+          "median": 7.54187658,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "units": {
+          "median": 0.53839089,
+          "p95": 2.1555262,
+          "worst": 2.1555262
+        },
+        "upper": {
+          "median": 6.84897592,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "lower": {
+          "median": 5.04987176,
+          "p95": 14.78673569,
+          "worst": 14.78673569
+        },
+        "elongation": {
+          "median": 4.62715675,
+          "p95": 20.41223031,
+          "worst": 20.41223031
+        },
+        "shortening": {
+          "median": 4.77410009,
+          "p95": 12.08545846,
+          "worst": 12.08545846
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": {
+          "profile": "larger-longer",
+          "pose": "stand"
+        }
+      },
+      "individual": {
+        "error": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "units": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "upper": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "lower": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "elongation": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "shortening": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": null
+      },
+      "sharedToThigh": {
+        "lower": 5,
+        "higher": 0,
+        "same": 8,
+        "units": {
+          "lower": 7,
+          "higher": 0,
+          "same": 6
+        },
+        "changes": {
+          "body": {
+            "removed": 0,
+            "added": 0
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      },
+      "sharedToIndividual": {
+        "lower": 12,
+        "higher": 0,
+        "same": 1,
+        "units": {
+          "lower": 12,
+          "higher": 0,
+          "same": 1
+        },
+        "changes": {
+          "body": {
+            "removed": 0,
+            "added": 0
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      },
+      "thighToIndividual": {
+        "lower": 12,
+        "higher": 0,
+        "same": 1,
+        "units": {
+          "lower": 12,
+          "higher": 0,
+          "same": 1
+        },
+        "changes": {
+          "body": {
+            "removed": 0,
+            "added": 0
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      }
+    },
+    "sensitivity": {
+      "shared": {
+        "absoluteErrorChange": {
+          "median": 0,
+          "p95": 0.05585063,
+          "worst": 0.05585063
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      },
+      "thigh": {
+        "absoluteErrorChange": {
+          "median": 0,
+          "p95": 0.16360653,
+          "worst": 0.16360653
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      },
+      "individual": {
+        "absoluteErrorChange": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      }
+    }
+  },
+  "moving": {
+    "n": 208,
+    "shared": {
+      "error": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "units": {
+        "median": 3.71769631,
+        "p95": 8.29343442,
+        "worst": 11.47202926
+      },
+      "upper": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "lower": {
+        "median": 10.02631196,
+        "p95": 17.25159958,
+        "worst": 20.8946744
+      },
+      "elongation": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "shortening": {
+        "median": 14.12818234,
+        "p95": 29.63729732,
+        "worst": 43.04354539
+      },
+      "body": 164,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": {
+        "profile": "larger-longer",
+        "pose": "right-step"
+      }
+    },
+    "thigh": {
+      "error": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "units": {
+        "median": 3.71769631,
+        "p95": 8.29343442,
+        "worst": 11.47202926
+      },
+      "upper": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "lower": {
+        "median": 9.83534067,
+        "p95": 16.73522952,
+        "worst": 20.39087939
+      },
+      "elongation": {
+        "median": 35.14921825,
+        "p95": 78.37508246,
+        "worst": 108.41361895
+      },
+      "shortening": {
+        "median": 14.12818234,
+        "p95": 29.63729732,
+        "worst": 43.04354539
+      },
+      "body": 164,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": {
+        "profile": "larger-longer",
+        "pose": "right-step"
+      }
+    },
+    "individual": {
+      "error": {
+        "median": 43.14491367,
+        "p95": 70.83131708,
+        "worst": 81.59583769
+      },
+      "units": {
+        "median": 4.36296591,
+        "p95": 7.49841239,
+        "worst": 8.9234154
+      },
+      "upper": {
+        "median": 43.14491367,
+        "p95": 70.83131708,
+        "worst": 81.59583769
+      },
+      "lower": {
+        "median": 8.35169243,
+        "p95": 15.4789392,
+        "worst": 17.27265938
+      },
+      "elongation": {
+        "median": 43.14491367,
+        "p95": 70.83131708,
+        "worst": 81.59583769
+      },
+      "shortening": {
+        "median": 16.63230676,
+        "p95": 25.21631412,
+        "worst": 28.23705498
+      },
+      "body": 156,
+      "self": 0,
+      "other": 0,
+      "degenerate": 0,
+      "worstCase": {
+        "profile": "short",
+        "pose": "right-step"
+      }
+    },
+    "sharedToThigh": {
+      "lower": 5,
+      "higher": 0,
+      "same": 203,
+      "units": {
+        "lower": 5,
+        "higher": 0,
+        "same": 203
+      },
+      "changes": {
+        "body": {
+          "removed": 0,
+          "added": 0
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "sharedToIndividual": {
+      "lower": 64,
+      "higher": 128,
+      "same": 16,
+      "units": {
+        "lower": 64,
+        "higher": 128,
+        "same": 16
+      },
+      "changes": {
+        "body": {
+          "removed": 13,
+          "added": 5
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "thighToIndividual": {
+      "lower": 64,
+      "higher": 128,
+      "same": 16,
+      "units": {
+        "lower": 64,
+        "higher": 128,
+        "same": 16
+      },
+      "changes": {
+        "body": {
+          "removed": 13,
+          "added": 5
+        },
+        "self": {
+          "removed": 0,
+          "added": 0
+        },
+        "other": {
+          "removed": 0,
+          "added": 0
+        },
+        "degenerate": {
+          "removed": 0,
+          "added": 0
+        }
+      }
+    },
+    "repeat": {
+      "n": 208,
+      "shared": {
+        "error": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "units": {
+          "median": 3.67345104,
+          "p95": 8.26394764,
+          "worst": 11.46133904
+        },
+        "upper": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "lower": {
+          "median": 9.55697248,
+          "p95": 15.56762055,
+          "worst": 19.30470785
+        },
+        "elongation": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "shortening": {
+          "median": 13.73827474,
+          "p95": 29.63153042,
+          "worst": 43.01405069
+        },
+        "body": 168,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": {
+          "profile": "larger-longer",
+          "pose": "right-step"
+        }
+      },
+      "thigh": {
+        "error": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "units": {
+          "median": 3.67345104,
+          "p95": 8.26394764,
+          "worst": 11.46133904
+        },
+        "upper": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "lower": {
+          "median": 9.46278991,
+          "p95": 15.22241144,
+          "worst": 18.87566486
+        },
+        "elongation": {
+          "median": 34.74654168,
+          "p95": 78.09642478,
+          "worst": 108.31259363
+        },
+        "shortening": {
+          "median": 13.73827474,
+          "p95": 29.63153042,
+          "worst": 43.01405069
+        },
+        "body": 168,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": {
+          "profile": "larger-longer",
+          "pose": "right-step"
+        }
+      },
+      "individual": {
+        "error": {
+          "median": 42.80339862,
+          "p95": 70.44580778,
+          "worst": 81.22010434
+        },
+        "units": {
+          "median": 4.32904925,
+          "p95": 7.45611441,
+          "worst": 8.88527105
+        },
+        "upper": {
+          "median": 42.80339862,
+          "p95": 70.44580778,
+          "worst": 81.22010434
+        },
+        "lower": {
+          "median": 7.55951926,
+          "p95": 14.19214908,
+          "worst": 16.04964481
+        },
+        "elongation": {
+          "median": 42.80339862,
+          "p95": 70.44580778,
+          "worst": 81.22010434
+        },
+        "shortening": {
+          "median": 16.3204379,
+          "p95": 25.24308006,
+          "worst": 28.17814694
+        },
+        "body": 156,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0,
+        "worstCase": {
+          "profile": "short",
+          "pose": "right-step"
+        }
+      },
+      "sharedToThigh": {
+        "lower": 6,
+        "higher": 0,
+        "same": 202,
+        "units": {
+          "lower": 5,
+          "higher": 0,
+          "same": 203
+        },
+        "changes": {
+          "body": {
+            "removed": 0,
+            "added": 0
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      },
+      "sharedToIndividual": {
+        "lower": 64,
+        "higher": 128,
+        "same": 16,
+        "units": {
+          "lower": 64,
+          "higher": 128,
+          "same": 16
+        },
+        "changes": {
+          "body": {
+            "removed": 17,
+            "added": 5
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      },
+      "thighToIndividual": {
+        "lower": 64,
+        "higher": 128,
+        "same": 16,
+        "units": {
+          "lower": 64,
+          "higher": 128,
+          "same": 16
+        },
+        "changes": {
+          "body": {
+            "removed": 17,
+            "added": 5
+          },
+          "self": {
+            "removed": 0,
+            "added": 0
+          },
+          "other": {
+            "removed": 0,
+            "added": 0
+          },
+          "degenerate": {
+            "removed": 0,
+            "added": 0
+          }
+        }
+      }
+    },
+    "sensitivity": {
+      "shared": {
+        "absoluteErrorChange": {
+          "median": 0.27729623,
+          "p95": 0.96459762,
+          "worst": 4.15633809
+        },
+        "body": 4,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      },
+      "thigh": {
+        "absoluteErrorChange": {
+          "median": 0.27949615,
+          "p95": 0.96459762,
+          "worst": 4.15633809
+        },
+        "body": 4,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      },
+      "individual": {
+        "absoluteErrorChange": {
+          "median": 0.22270341,
+          "p95": 0.59206949,
+          "worst": 0.6820034
+        },
+        "body": 0,
+        "self": 0,
+        "other": 0,
+        "degenerate": 0
+      }
+    }
+  }
+}

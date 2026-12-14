@@ -79,10 +79,17 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['harness-omit']['n'], chart['sample_n'])
         self.assertEqual(self.data['harness-chart']['summary']['min_changed'], 89)
         self.assertEqual([r['counts']['bands'] for r in self.data['body-step']['variants']], [314, 186, 459])
-        for name in ('system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
+        self.assertEqual(len(self.data['rig-profiles']['profiles']), 13)
+        self.assertEqual(len(self.data['rig-poses']['poses']), 16)
+        self.assertEqual(self.data['rig-comparison']['pooled']['n'], 208)
+        self.assertEqual(self.data['rig-replay']['variants']['wrap']['overall']['sampled']['body'], 11)
+        self.assertEqual(self.data['rig-population']['overall']['bodyOrSelf'], 292)
+        for name in ('rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js',
+                     'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
+        for name in ('rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
+                     'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
                      'body-lateral', 'body-start', 'body-registration', 'body-regions',
                      'harness-shoulders', 'harness-design-sources', 'harness-measurements',
