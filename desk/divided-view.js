@@ -1,18 +1,30 @@
 const dividedView=(()=>{
+  const bar=(label,mm,max)=>`<div class="offset-row"><div><span>${label}</span>
+    <b>${(mm/10).toFixed(1)} cm</b></div><svg aria-hidden="true" width="100%" height="9"><rect rx="3" width="${100*mm/max}%" height="9"/></svg></div>`;
+  function flank(data){
+    const v=data['flank-report'],limit=Math.max(...v.limits.filter(r=>r.kg===60).map(r=>-r.minDepthMm));
+    return `<div id="flank-check">
+      <div><p><strong>The load still sits too far back.</strong> We let smaller boxes sit beside the waist and checked ${v.frames.toLocaleString('en-GB')} frames from two climbs. Even the wider layout missed the balance requirement on the short model at 60 kg.</p>
+      <p>The boxes representing the two limiters deserve a closer look. Reducing each dimension by 5% changed the result from ruled out to uncertain. We still need to check whether those smaller boxes actually fit.</p></div>
+      <div class="offset-bars"><h3>How far behind the waist?</h3>
+      ${bar('Load sits at least',v.offset,v.offset)}
+      ${bar('Balance allows at most',limit,v.offset)}
+      <p class="fine">Estimated upper load centre for the original box sizes. Both bars use the 60 kg model and the more forgiving joint position.</p></div>
+    </div>`;
+  }
   function lateral(data){
     const v=data['lateral-report'];
     const light=v.limits.filter(r=>r.kg===60);
     const limit=Math.max(...light.map(r=>-r.minDepthMm));
-    const bar=(label,mm)=>`<div class="offset-row"><div><span>${label}</span>
-      <b>${(mm/10).toFixed(1)} cm</b></div><svg aria-hidden="true" width="100%" height="9"><rect rx="3" width="${100*mm/Math.max(limit,v.rearOffset)}%" height="9"/></svg></div>`;
+    const max=Math.max(limit,v.rearOffset);
     return `<div id="lateral-check">
       <div><p><strong>The load still sits too far back on the short model.</strong>
       We let each pair move apart and checked ${v.frames.toLocaleString('en-GB')} frames from two climbs.
       At most ${v.front.toFixed(1)} kg of the ${v.mass.toFixed(1)} kg upper load could go in front.</p>
       <p class="fine">The short model failed all ${v.excluded} balance checks across seven wearer masses. The middle-height result was inconclusive.</p></div>
       <div class="offset-bars"><h3>How far behind the waist?</h3>
-      ${bar('Load sits at least',v.rearOffset)}
-      ${bar('Balance allows at most',limit)}
+      ${bar('Load sits at least',v.rearOffset,max)}
+      ${bar('Balance allows at most',limit,max)}
       <p class="fine">Estimated centre of the upper load at 60 kg wearer mass, using the more forgiving of two joint positions.</p></div>
     </div>`;
   }
@@ -73,6 +85,6 @@ const dividedView=(()=>{
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
     render('front');
   }
-  return {panel,lateral,mount};
+  return {panel,lateral,flank,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

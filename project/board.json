@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Find room beside the torso",
-  "brief": "Spreading the boxes apart still left the short model too heavy at the back. Next we will check whether smaller pieces can sit beside the waist without blocking the arms.",
+  "focus": "Check the space for two smaller boxes",
+  "brief": "Using the sides still left the load too far back for the short model at 60 kg. One pair of size estimates changed the result. Next we will check whether the smaller boxes really clear the arms during a climb.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 242,
+      "title": "Is the apparent space for the smaller pair real?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The vertex check can miss a triangle crossing a box. The apparent front space for the smaller pair could disappear with a more exact test.",
+      "next": "Compare original, 5% and 10% smaller limiter volumes against actual triangles on the short model. Preserve both meshes and the full frame set. Only expand the layout search if a forward position survives.",
+      "source": "flank.md",
+      "ask": ""
+    },
+    {
+      "id": 241,
+      "title": "Which estimated sizes change the decision?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Of nine categories tested separately, only a 5% reduction in the limiter dimensions made both 60 kg checks inconclusive. The gear pair also did so at 10%. Mass stayed fixed.",
+      "next": "Test the limiter estimate first. Keep all cost and inventory assumptions unchanged.",
+      "source": "flank.md",
+      "ask": ""
+    },
+    {
+      "id": 240,
+      "title": "Does the result rely on two boxes sharing space?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Even ignoring both shared points, the wider case misses the 60 kg hip requirement by 3.6 mm. Accounting for their conflicts increases the gap to 11.7 mm.",
+      "next": "Keep the tighter contact balance calculation. Four of the 14 wide cases remain inconclusive.",
+      "source": "flank.md",
+      "ask": ""
+    },
+    {
+      "id": 239,
+      "title": "What happens if the boxes can hide inside the model?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Surface vertices alone let boxes sit inside the body. Including the standing torso interior and the finer mesh ruled out that apparent space.",
+      "next": "Keep the interior check and test actual triangle crossings for any surviving position.",
+      "source": "flank.md",
+      "ask": ""
+    },
+    {
       "id": 238,
       "title": "Could smaller pieces fit alongside the torso?",
       "owner": 0,
-      "state": "Next",
-      "finding": "Previous comparisons put large boxes on the sides or kept each smaller piece entirely in front or behind. The space near the sides of the waist remains open to investigation.",
-      "next": "Test smaller mirrored groups in the side region on the short model. Keep the mass ledger fixed, exclude positions inside the body and check the full recorded motion. Check balance before expanding to other shapes.",
-      "source": "lateral.md",
+      "state": "Done",
+      "finding": "Even with the sides available, the upper load centre still has to sit at least 82.2 mm behind the waist on the short model. At 60 kg, the more forgiving balance check allows about 70.5 mm.",
+      "next": "Stop expanding this arrangement with the original box sizes.",
+      "source": "flank.md",
       "ask": ""
     },
     {
@@ -2404,6 +2444,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 241,
+      "text": "Compared 18 size changes one category at a time with the same equipment mass."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 240,
+      "text": "Bounded the contact load difference at each angle and rechecked 14 known static solutions."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 239,
+      "text": "Compared the solid and hollow drawings and independently checked interior samples against the triangles."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 238,
+      "text": "Opened the space beside the waist and replayed 7,910 complete frames at both mesh resolutions."
+    },
     {
       "date": "2026-12-14",
       "id": 237,

@@ -54,7 +54,7 @@ The gaps compare the most forward available centre with the minimum needed for s
 
 ## Next decision
 
-Check whether smaller paired volumes can occupy the space alongside the torso, between the front and rear regions. Keep the current mass ledger and reject placements inside the body. The earlier side-box result only tested two large boxes. This study does not settle smaller side placements, tilted boxes, different mass estimates or motion relative to the torso. We stopped before timed dynamics. No result establishes physical suitability.
+The [next comparison](flank.md) lets smaller volumes sit beside the torso, keeps the current mass ledger and checks the body interior. The earlier side-box result only tested two large boxes. This study does not settle smaller side placements, tilted boxes, different mass estimates or motion relative to the torso. We stopped before timed dynamics. No result establishes physical suitability.
 
 ## Reproduction
 

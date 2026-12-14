@@ -77,18 +77,18 @@
 :is(#posture-check,#divided-check) .posture-notes{background:#f1f6fa;border-radius:12px;padding:18px}
 :is(#posture-check,#divided-check) .posture-notes h3{margin:0}
 :is(#posture-check,#divided-check) .posture-notes p:last-child{margin-bottom:0}
-#prior-start,#prior-posture{margin:18px 0}
+#prior-start,#prior-posture,#prior-lateral{margin:18px 0}
 #divided-check .rim-pair{margin-top:0}
-#lateral-check{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:24px;margin:14px 0 22px}
-#lateral-check .offset-bars{background:#f1f6fa;border-radius:12px;padding:16px 18px}
-#lateral-check h3,#lateral-check p:first-child{margin-top:0}
-#lateral-check p:last-child{margin-bottom:0}
-#lateral-check .offset-row{margin:12px 0;font-size:14px}
-#lateral-check .offset-row div{display:flex;justify-content:space-between;gap:8px}
-#lateral-check .offset-row b{white-space:nowrap}
-#lateral-check .offset-row svg{display:block;margin-top:5px;fill:#af421f}
-#lateral-check .offset-row+.offset-row svg{fill:#206782}
-@media(max-width:850px){#lateral-check{grid-template-columns:minmax(0,1fr);gap:12px}}
+:is(#lateral-check,#flank-check){display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:24px;margin:14px 0 22px}
+:is(#lateral-check,#flank-check) .offset-bars{background:#f1f6fa;border-radius:12px;padding:16px 18px}
+:is(#lateral-check,#flank-check) h3,:is(#lateral-check,#flank-check) p:first-child{margin-top:0}
+:is(#lateral-check,#flank-check) p:last-child{margin-bottom:0}
+:is(#lateral-check,#flank-check) .offset-row{margin:12px 0;font-size:14px}
+:is(#lateral-check,#flank-check) .offset-row div{display:flex;justify-content:space-between;gap:8px}
+:is(#lateral-check,#flank-check) .offset-row b{white-space:nowrap}
+:is(#lateral-check,#flank-check) .offset-row svg{display:block;margin-top:5px;fill:#af421f}
+:is(#lateral-check,#flank-check) .offset-row+.offset-row svg{fill:#206782}
+@media(max-width:850px){:is(#lateral-check,#flank-check){grid-template-columns:minmax(0,1fr);gap:12px}}
 @media(max-width:850px){:is(#posture-check,#divided-check) .posture-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 #balance-study .balance-table{table-layout:fixed}
 #balance-study .shift-bar{display:block;width:100%;margin:6px 0 3px;background:#e3ebf1;border-radius:3px;fill:#206782}

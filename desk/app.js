@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Can we spread the load sideways?</h2>${source('lateral.md','Study')}</div>
-    ${dividedView.lateral(data)}
+    <div class="line"><h2>Does using the sides help?</h2>${source('flank.md','Study')}</div>
+    ${dividedView.flank(data)}
+    <details id="prior-lateral"><summary>Earlier test with a gap between front and back</summary>
+      ${source('lateral.md','Earlier study')}${dividedView.lateral(data)}
+    </details>
     <div class="line"><h3>Why the hands need space</h3>${source('divided.md','Earlier study')}</div>
     ${dividedView.panel(data)}
     <details id="prior-posture"><summary>Compare the earlier rear and side boxes</summary>
