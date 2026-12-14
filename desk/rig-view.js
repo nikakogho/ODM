@@ -3,6 +3,22 @@ const rigView=(()=>{
   const model=typeof module==='undefined'?rigModel:require('./rig-model');
   let saved;
   const views=[['Front',Math.PI],['Side',Math.PI/2],['Back',0]];
+  const rear={pelvis:'Waist',trunk:'Torso',fit:'Panels',pivot:'Turn only'};
+  const packNames={...rear,sides:'Sides'};
+  function preview(button,scene,hits,shift){
+    const extra=hits.flatMap(h=>carried.meshes(h.box,h.body.length||h.harness.length));
+    const parts=rigPanels.view({...scene,zones:[...scene.zones,...extra]});
+    const panels=parts.filter(p=>p.group==='Transition');
+    const ys=panels.flatMap(p=>p.positions.filter((_,i)=>i%3===1));
+    const center=(Math.min(...ys)+Math.max(...ys))/2;
+    const close=parts.map(p=>({...p,positions:p.positions.map((x,i)=>
+      i%3===1?162+2.45*(x-center):x*2.45)}));
+    const tile=button.querySelector('canvas'),{width:w,height:h}=tile;
+    tile.getContext('2d').putImageData(new ImageData(fitRender.draw(close,w,h,1.36,.035),w,h),0,0);
+    const hit=hits.some(h=>h.body.length||h.harness.length);
+    button.classList.toggle('collision',hit);
+    button.querySelector('span').textContent=hit?'Overlap':shift.toFixed(0)+'% shift';
+  }
   const copy={
     inward:'The shoulder strips sit closer to the middle. The chest and waist bands follow the torso.',
     outward:'The shoulder strips sit farther apart. The chest and waist bands follow the torso.',
@@ -37,6 +53,7 @@ const rigView=(()=>{
     layouts.unshift({id:'inward',label:'Closer shoulders'},{id:'outward',label:'Wider shoulders'});
     const runs={inward:'inward',outward:'outward',shaped:'next',wrap:'old'};
     const bands=data['rig-bands'].sampled;
+    const study=data['fixed-motion'];
     root.innerHTML=`<div class="system-stage">
       <div class="sv-tools"><div class="fv-group">${views.map(([title],i)=>`<button data-camera="${i}">${title}</button>`).join('')}</div>
       <button class="rig-zoom" aria-pressed="false">Zoom in</button></div>
@@ -46,12 +63,19 @@ const rigView=(()=>{
     </div>
     <div class="sv-info"><div class="eyebrow">Full body · Wearer carries drive and power</div>
       <h2>Where does the gear fit?</h2>
-      <p>The two blocks stand in for the space used by equipment. Drag to turn. Red marks a crossing or fold. Play previews a move from standing.</p>
+      <p>The blocks represent the drive and power supply. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
       <div class="sv-options">
         <label>Pose<select id="rig-pose">${options(poses)}</select></label>
         <label>Build <span class="rig-mass"></span><select id="rig-profile">${options(profiles)}</select></label>
         <label>Design<select id="rig-design">${options(layouts)}</select></label>
-        <label>Equipment position<select id="rig-pack">${options(Object.entries(carried.labels).map(([id,label])=>({id,label})))}</select></label>
+        <label>Equipment motion<select id="rig-pack">${options(Object.entries(fixedGear.labels).map(([id,label])=>({id,label})))}</select></label>
+      </div>
+      <p class="rig-limited" role="status" hidden></p>
+      <div class="rig-compare">
+        <b>Compare the same pose</b>
+        <div>${Object.entries(rear).map(([id,label])=>`<button data-preview="${id}">
+          <canvas width="208" height="192" aria-hidden="true"></canvas>${label}<span></span></button>`).join('')}</div>
+        <p>Shift shows how far the back panels moved relative to the gear, as a percentage of block height. “Turn only” follows the panels’ angle without their slide.</p>
       </div>
       <div class="sv-result" role="status"></div>
       <div class="rig-replay"></div>
@@ -60,14 +84,17 @@ const rigView=(()=>{
       <div class="fv-group" aria-label="Imposed waist shift">${['None','¼ band','½ band'].map((v,i)=>`<button data-rise="${i/4}">${v}</button>`).join('')}</div>
       <p><label><input type="checkbox" id="rise-axis"> Follow the torso’s tilt instead of the pelvis</label></p>
       <p class="shift-result"></p>
+      <p class="shift-gear"></p>
       <p>Choosing a shift selects closer shoulders. The chest and thigh ends stay fixed. The shift is hypothetical. ${source('carried-motion.md','See the comparison')}</p></details>
-      <details><summary>Equipment clearance <span>${data['carried-space'].sampled.n.toLocaleString('en-GB')} cases</span></summary>
-      <p>How often did a block overlap the body or harness in recorded poses? The comparison uses closer shoulders and the same two blocks in each layout. Real equipment dimensions are unknown.</p>
-      <div class="rig-list"><div><b>Moves with</b><b>Body</b><b>Harness</b></div>${['pelvis','trunk','sides'].map((l,i)=>{
-        const v=data['carried-space'].sampled[l];
-        return `<button data-pack="${l}"><b>${['Waist','Torso','Waist at sides'][i]}</b><span>${v.body}</span><span>${v.harness}</span></button>`;
+      <details><summary>Equipment motion <span>${study.sampled.n.toLocaleString('en-GB')} cases</span></summary>
+      <p>13 builds, 662 recorded poses, one performer. Overlaps count drawings where the gear crosses the body or harness. Shift is the 95th percentile across drawings.</p>
+      <div class="rig-list"><div><b>Motion</b><b>Overlaps</b><b>Shift</b></div>${Object.entries(packNames).map(([l,title])=>{
+        const v=study.sampled.fixed[l];
+        return `<button data-pack="${l}"><b>${title}</b><span>${v.any.toLocaleString('en-GB')}</span><span>${v.rms?v.rms.p95.toFixed(1)+'%':'—'}</span></button>`;
       }).join('')}</div>
-      <p>One drawing can count in both columns. A gap can also mean the blocks move away from the harness.</p>
+      <p>Each row selects closer shoulders and fixed-size blocks. Actual dimensions are unknown. ${source('fixed-survey.md','Check across 5,428 builds')}</p>
+      <p>“Turn only” had less shift than “Torso” in all 94,224 additional drawings. ${source('fixed-between.md','Between samples')}</p>
+      <label><input type="checkbox" id="rig-scaled"> Try the old blocks that scale with height</label>
       </details>
       <details><summary>Compare designs <span>${bands.n.toLocaleString('en-GB')} cases</span></summary>
       <p class="rig-note"></p>
@@ -84,15 +111,18 @@ const rigView=(()=>{
       <div class="rig-list"><div><b>Design</b><b>Body</b><b>Fold</b></div>${layouts.filter(l=>pooled[l.id]).map(l=>`<button data-choice="${l.id}"><b>${l.label}</b><span>${pooled[l.id].body}</span><span>${pooled[l.id].self}</span></button>`).join('')}</div>
       <p>Split halves also intersect each other in ${pooled.split.other} cases. Moving ends shift in ${pooled.floating.moved}. The open control omits the panels.</p>
       </details>
-      <div class="motion-links">${source('carried-space.md','Equipment study')}${source('rig-bands.md','Harness')}${source('rig-coverage.md','Size range')}${source('rig-adjust.md','Adjustment')}</div>
+      <div class="motion-links">${source('fixed-motion.md','Equipment study')}${source('rig-bands.md','Harness')}${source('rig-coverage.md','Size range')}${source('rig-adjust.md','Adjustment')}</div>
     </div>`;
     const find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d');
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
-    const pack=find('#rig-pack'),axis=find('#rise-axis');
+    const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
+    const reference=new Map();
+    let preferred=saved?.preferred||'pivot';
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
-    pose.value='right-step';
-    let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0;
+    pose.value='right-step';pack.value='pivot';
+    let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
     if(saved){
+      scaled.checked=saved.scaled;
       pose.value=saved.pose;build.value=saved.build;slider.value=saved.slider;
       axis.checked=saved.tilt;rise=saved.rise;pack.value=saved.pack;design.value=saved.design;yaw=saved.yaw;close=saved.close;
       zoom.textContent=close?'Full body':'Zoom in';zoom.setAttribute('aria-pressed',close);
@@ -110,12 +140,39 @@ const rigView=(()=>{
       if(rise)scene=carried.shifted(scene,rigBands.reference(p),rise,direction);
       const test=data['carried-motion'][axis.checked?'alongTorso':'pooled'][4*rise];
       find('.shift-result').textContent=`Closer shoulders · ${test.counts.any} of ${test.n} typical drawings had a harness crossing or fold under this assumption.`;
+      const pair=data['fixed-rise']?.find(r=>r.rise===rise&&(!rise||r.axis===(axis.checked?'torso':'pelvis')));
+      find('.shift-gear').textContent=pair?`Fixed-size equipment overlapped in ${pair.pivot.any} of ${pair.n} drawings with “Turn only” and ${pair.trunk.any} with “Torso”.${rise?'':" Try half a band and change the direction."}`:'';
       root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rise===rise));
       const {panels:hits,bands,opposite}=rigBands.inspect(scene);
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
       if(opposite)for(const s of ['L','R'])marked.add(s+' thigh band');
       for(const part of [...scene.panels,...scene.zones])if(marked.has(part.name))part.color='#ee3725';
-      const blocks=carried.inspect(scene,g,pack.value,1,10,rise,direction);
+      const inward=l==='inward';
+      for(const option of pack.options){
+        if(['fit','pivot'].includes(option.value))option.disabled=!inward;
+      }
+      pack.value=preferred;
+      const limited=pack.selectedOptions[0].disabled;
+      if(limited)pack.value='trunk';
+      const notice=find('.rig-limited');
+      notice.hidden=inward;
+      notice.textContent=(limited?'Showing torso motion. ':'')+'Choose Closer shoulders to compare all four rear motions.';
+      const size=scaled.checked?1:fixedGear.scale(p);
+      if(inward&&!reference.has(p))reference.set(p,fixedGear.reference(p));
+      const ref=reference.get(p),points=inward?fixedGear.sample(scene):null;
+      const inspect=id=>fixedGear.inspect(scene,g,ref,points,id,size,rise,direction);
+      const blocks=inspect(pack.value);
+      const compare=find('.rig-compare');
+      compare.hidden=!inward;
+      if(inward&&(!playing||performance.now()-lastPreview>=160)){
+        lastPreview=performance.now();
+        for(const button of compare.querySelectorAll('[data-preview]')){
+          const id=button.dataset.preview,selected=id===pack.value;
+          const group=selected?blocks:inspect(id);
+          button.setAttribute('aria-pressed',selected);
+          preview(button,scene,group,fixedGear.measure(ref,points,group,size).rms);
+        }
+      }
       const touched=new Set();
       for(const {box,body,harness} of blocks){
         const names=[...body,...harness];
@@ -141,7 +198,7 @@ const rigView=(()=>{
         find('.rig-replay').textContent=`Waist raised by ${rise*100}% of band height along the ${axis.checked?'torso':'pelvis'} axis. This shift is hypothetical.`;
       }else if(runs[l]){
         const stats=sample[runs[l]].counts;
-        const check=data['carried-space'].byProfile[p.id][pack.value];
+        const check=study.byProfile[p.id][scaled.checked?'scaled':'fixed'][pack.value];
         find('.rig-replay').textContent=`Harness alone · ${stats.any} of ${sample.n} recorded poses showed a crossing or fold for this build.`+
           (l==='inward'&&check?` Equipment blocks overlapped the body or harness in ${check.any} ${check.any===1?'pose':'poses'}.`:'');
       }else{
@@ -168,7 +225,7 @@ const rigView=(()=>{
         ${scene.scores.length?`<div>Largest panel edge changes from standing &nbsp; +${max('elongation')}% / −${max('shortening')}%</div>`:''}
         ${drift?'Panel ends moved. ':''}Geometry only. Fit and loads are unverified.`;
       root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===l));
-      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pack===pack.value));
+      root.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',inward&&!rise&&!scaled.checked&&b.dataset.pack===pack.value));
     }
     function paint(change=false){
       dirty||=change;
@@ -199,9 +256,11 @@ const rigView=(()=>{
       close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
       change();canvas.scrollIntoView({block:'nearest'});
     };
-    for(const el of [build,design,slider,pack])el.oninput=change;
+    for(const el of [build,design,slider,scaled])el.oninput=change;
+    pack.oninput=()=>{preferred=pack.value;change()};
     axis.onchange=()=>{design.value='inward';change()};
-    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';pack.value=b.dataset.pack;rise=0;change()});
+    root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{design.value='inward';preferred=b.dataset.pack;scaled.checked=false;rise=0;change()});
+    root.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{preferred=b.dataset.preview;change()});
     root.querySelectorAll('[data-rise]').forEach(b=>b.onclick=()=>{design.value='inward';rise=+b.dataset.rise;change()});
     pose.onchange=()=>{slider.value=100;change()};
     play.onclick=()=>{
@@ -231,7 +290,7 @@ const rigView=(()=>{
     const observer=new ResizeObserver(()=>paint());
     observer.observe(canvas);paint();
     return ()=>{
-      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,yaw,close,rise,tilt:axis.checked};
+      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,tilt:axis.checked,scaled:scaled.checked};
       observer.disconnect();cancelAnimationFrame(request);
     };
   }

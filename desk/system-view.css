@@ -1,5 +1,18 @@
 #system-view,#rig-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
-#rig-view canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
+#rig-view .system-stage canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
+.rig-compare{font-size:13px;color:#25455c}
+#rig-view .rig-limited{font-size:13px;background:#f2f6f8;padding:10px;border-radius:6px}
+#rig-view details label{display:flex;gap:8px;align-items:center;margin:12px 0}
+#rig-view input[type=checkbox]{margin:0;flex:none;width:17px;height:17px;accent-color:#08796a}
+.rig-compare>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.rig-compare button{display:block;padding:0 0 7px;border:1px solid #d6e3e9;border-radius:9px;overflow:hidden;color:inherit;font:inherit;font-weight:650;text-align:center}
+.rig-compare button:hover{border-color:#6599a7}
+.rig-compare button[aria-pressed=true]{background:#193c52;color:white;border-color:#193c52;box-shadow:0 0 0 1px #193c52}
+.rig-compare canvas{display:block;width:100%;max-height:108px;object-fit:contain;transform:scaleX(-1);margin-bottom:6px;background:#edf3f6}
+.rig-compare span{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.rig-compare .collision:not([aria-pressed=true]) span{color:#9c310c}
+#rig-view .rig-compare p{font-size:12px;line-height:1.5;margin:8px 0 12px}
+@media(max-width:420px){.rig-compare{font-size:11px}.rig-compare span{font-size:10px}.rig-compare>div{gap:4px}}
 #rig-view .sv-controls{top:auto;bottom:6px}
 #rig-view .sv-options{margin-bottom:14px;row-gap:12px}
 #rig-view .sv-info{align-self:start}

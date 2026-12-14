@@ -92,11 +92,16 @@ class DeskTests(unittest.TestCase):
         motion = self.data['carried-motion']
         self.assertEqual(motion['pooled'][0], motion['alongTorso'][0])
         self.assertEqual([motion[k][1]['counts']['any'] for k in ('pooled', 'alongTorso')], [135, 19])
-        for name in ('carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js', 'rig-bands.js',
+        fixed = self.data['fixed-motion']['sampled']
+        self.assertEqual(fixed['n'], 8606)
+        self.assertEqual(fixed['fixed']['fit']['any'], 2762)
+        self.assertEqual(fixed['fixed']['pivot']['any'], 0)
+        self.assertEqual(self.data['fixed-rise'][3]['pivot']['any'], 65)
+        for name in ('fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('fixed-survey', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+        for name in ('fixed-motion', 'fixed-between', 'fixed-survey', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

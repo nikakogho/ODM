@@ -4,15 +4,17 @@ The goal is a low-cost, full-body system for contact-assisted climbing. A wearer
 
 **[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
-![Two abstract blocks following the pelvis, following the torso during a step, and overlapping the hip panels at the sides](concepts/carried.png)
+![One step comparing torso motion, panel motion with an overlap in red, and panel rotation alone](concepts/fixed-motion.png)
+
+The same step with three ways of moving the blocks. From left to right, **Torso**, **Panels** and **Turn only**. Select a thumbnail in the viewer to compare.
 
 On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-bands.md) and the [earlier panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
 
 ## Current decision
 
-**Keep both rear layouts in the virtual comparison.** The blocks represent unmeasured equipment space. The two [rear positions](docs/carried-space.md) agree while standing and diverge during a step. The side blocks overlap the hip panels on both recordings. The [harness chapter](docs/carried-motion.md) prompted a new waist shift control on the dashboard. Try it with a raised knee and compare with standing.
+**Use Turn only as the default drawing.** The blocks follow the back panels’ angle without their slide. They kept clear of the harness and body on all 13 builds across [7,910 complete frames](docs/fixed-between.md) from one performer. The [fixed-size comparison](docs/fixed-motion.md) found 2,762 overlaps in 8,606 sampled drawings when the blocks followed the slide too. The [harness chapter](docs/carried-motion.md) prompted a separate check. Raising the waist by half a band along the pelvis axis produced 65 overlaps in 208 grouped drawings even with Turn only. The equipment dimensions and actual movement remain unknown.
 
-**The 120 kg balance check still fails.** The [retained equipment](docs/carried-mass.md) adds up to 62.143 kg in the all-moving comparison. Actual worn mass is unknown. In the [updated balance study](docs/carried-balance.md), separate from the block drawings, the less loaded contact dropped to 8.60% of the total wall reaction during the disturbance. The simulation requires 10%.
+**The 120 kg balance check still fails.** The [retained equipment](docs/carried-mass.md) adds up to 62.143 kg in the all-moving comparison. Actual worn mass is unknown. In the [updated balance study](docs/carried-balance.md), separate from the block drawings, the less loaded contact dropped to 8.60% of the total wall reaction during the disturbance. The simulation requires 10%. [Replaying at two time steps](docs/carried-peak.md) confirmed the failure.
 
 **Use closer shoulder strips as the virtual reference.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
 

@@ -51,7 +51,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       <div class="motion-links"><a class="link" href="#carried">Carried mass ${icon('arrow')}</a>
-        ${source('carried-motion.md','Video and harness study')}${source('carried-balance.md','Balance results')}</div>
+        ${source('carried-motion.md','Video and harness study')}${source('carried-peak.md','120 kg check')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:

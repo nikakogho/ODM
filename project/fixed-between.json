@@ -1,0 +1,1247 @@
+{
+  "scope": "Fixed-size panel motion at all complete frames omitted by the every-twelfth schedule.",
+  "hashes": {
+    "scripts/fixed_between.py": "d9ca3658993f077f16674d95a0ee865d8b68d8cd79ad8962baee4f68a9eda35d",
+    "scripts/fixed_between.js": "e8cf350e41d96a5d29c8b2662bbefd86ded7c063e0908bfb27386d4a087f424c",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "scripts/fixed_motion.py": "572e493a8969d72554d7cae5dc0e89df27ac8a4f69a25dc6207ed10e61b08b36",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/rig-model.js": "64d8165f6b311590648b7f1f47536a5f68e38829375c7c9ead3af5777a0a6ee5",
+    "desk/rig-bands.js": "f9300d6e1ad71cf443b51f3f1fdc016041f988d0b0063d8841337656e7231200",
+    "desk/rig-panels.js": "40d29591a1c487ec5a23f9d0d4490415f0951cb9ee5d83212ba4cea09ae6dd8f"
+  },
+  "recordings": {
+    "01_02": "63648cb9ed553fd84763f0f0afef17e604698762f2c74857991ffb06fcc0e3ea",
+    "01_04": "f14f750210181ec1bcf276542d4b70cb96049db962c0568233f1996150eacec4"
+  },
+  "counts": {
+    "01_02": {
+      "total": 4346,
+      "incomplete": 618,
+      "scheduled": 313,
+      "between": 3415
+    },
+    "01_04": {
+      "total": 4298,
+      "incomplete": 116,
+      "scheduled": 349,
+      "between": 3833
+    }
+  },
+  "byRecording": {
+    "01_02": {
+      "n": 44395,
+      "trunk": {
+        "rms": {
+          "median": 13.373,
+          "p95": 24.0875,
+          "maximum": 31.5242
+        },
+        "body": 0,
+        "harness": 0,
+        "any": 0
+      },
+      "pivot": {
+        "rms": {
+          "median": 11.4889,
+          "p95": 21.0834,
+          "maximum": 27.0931
+        },
+        "body": 0,
+        "harness": 0,
+        "any": 0
+      },
+      "addedVsTorso": 0,
+      "removedVsTorso": 0,
+      "worse": 0,
+      "better": 44395,
+      "tied": 0,
+      "p95Lower": true,
+      "worstIncrease": {
+        "profile": "smaller-longer",
+        "frame": 1361,
+        "change": -0.033415,
+        "trunk": 5.581745,
+        "pivot": 5.54833
+      },
+      "worstPivot": {
+        "profile": "heavy",
+        "frame": 3830,
+        "change": -4.431062,
+        "trunk": 31.524185,
+        "pivot": 27.093124
+      },
+      "byProfile": {
+        "middle": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 13.4126,
+              "p95": 23.5139,
+              "maximum": 26.3682
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 11.6771,
+              "p95": 20.9008,
+              "maximum": 23.5983
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "middle",
+            "frame": 1361,
+            "change": -0.13433,
+            "trunk": 5.97116,
+            "pivot": 5.836831
+          },
+          "worstPivot": {
+            "profile": "middle",
+            "frame": 3830,
+            "change": -2.769921,
+            "trunk": 26.368171,
+            "pivot": 23.59825
+          }
+        },
+        "smaller-shorter": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 12.3518,
+              "p95": 21.2645,
+              "maximum": 23.6285
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 10.7872,
+              "p95": 19.499,
+              "maximum": 21.8851
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-shorter",
+            "frame": 1347,
+            "change": -0.154799,
+            "trunk": 5.25836,
+            "pivot": 5.103561
+          },
+          "worstPivot": {
+            "profile": "smaller-shorter",
+            "frame": 3830,
+            "change": -1.7434,
+            "trunk": 23.628518,
+            "pivot": 21.885119
+          }
+        },
+        "smaller-longer": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 12.2567,
+              "p95": 21.1595,
+              "maximum": 23.5957
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 10.9715,
+              "p95": 19.7727,
+              "maximum": 22.2406
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-longer",
+            "frame": 1361,
+            "change": -0.033415,
+            "trunk": 5.581745,
+            "pivot": 5.54833
+          },
+          "worstPivot": {
+            "profile": "smaller-longer",
+            "frame": 3830,
+            "change": -1.355012,
+            "trunk": 23.595657,
+            "pivot": 22.240645
+          }
+        },
+        "smaller-thigh": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 12.9703,
+              "p95": 23.1421,
+              "maximum": 26.0089
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 11.3518,
+              "p95": 20.5835,
+              "maximum": 23.2978
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-thigh",
+            "frame": 1361,
+            "change": -0.118288,
+            "trunk": 5.830468,
+            "pivot": 5.712179
+          },
+          "worstPivot": {
+            "profile": "smaller-thigh",
+            "frame": 3830,
+            "change": -2.711085,
+            "trunk": 26.008897,
+            "pivot": 23.297812
+          }
+        },
+        "larger-shorter": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 14.4852,
+              "p95": 26.036,
+              "maximum": 29.2638
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 12.1744,
+              "p95": 22.0069,
+              "maximum": 24.9321
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-shorter",
+            "frame": 17,
+            "change": -0.246206,
+            "trunk": 3.185841,
+            "pivot": 2.939635
+          },
+          "worstPivot": {
+            "profile": "larger-shorter",
+            "frame": 3830,
+            "change": -4.331793,
+            "trunk": 29.26385,
+            "pivot": 24.932057
+          }
+        },
+        "larger-longer": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 15.2298,
+              "p95": 27.5113,
+              "maximum": 30.9018
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 12.9911,
+              "p95": 23.5704,
+              "maximum": 26.7017
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-longer",
+            "frame": 1361,
+            "change": -0.092477,
+            "trunk": 6.466847,
+            "pivot": 6.37437
+          },
+          "worstPivot": {
+            "profile": "larger-longer",
+            "frame": 3830,
+            "change": -4.200082,
+            "trunk": 30.901815,
+            "pivot": 26.701733
+          }
+        },
+        "larger-thigh": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 14.0261,
+              "p95": 24.2836,
+              "maximum": 27.0948
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 11.8653,
+              "p95": 21.2082,
+              "maximum": 23.8023
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-thigh",
+            "frame": 17,
+            "change": -0.242975,
+            "trunk": 3.108514,
+            "pivot": 2.865539
+          },
+          "worstPivot": {
+            "profile": "larger-thigh",
+            "frame": 3830,
+            "change": -3.29247,
+            "trunk": 27.094791,
+            "pivot": 23.802321
+          }
+        },
+        "short": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 13.0006,
+              "p95": 22.6037,
+              "maximum": 25.2301
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 10.8098,
+              "p95": 19.3031,
+              "maximum": 21.7228
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "short",
+            "frame": 89,
+            "change": -0.284368,
+            "trunk": 2.774948,
+            "pivot": 2.49058
+          },
+          "worstPivot": {
+            "profile": "short",
+            "frame": 3830,
+            "change": -3.507237,
+            "trunk": 25.230066,
+            "pivot": 21.722829
+          }
+        },
+        "tall": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 13.9157,
+              "p95": 24.3315,
+              "maximum": 27.2735
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 12.2602,
+              "p95": 21.9632,
+              "maximum": 24.7898
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "tall",
+            "frame": 1361,
+            "change": -0.08258,
+            "trunk": 6.210945,
+            "pivot": 6.128365
+          },
+          "worstPivot": {
+            "profile": "tall",
+            "frame": 3830,
+            "change": -2.483732,
+            "trunk": 27.273484,
+            "pivot": 24.789753
+          }
+        },
+        "light": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 12.1063,
+              "p95": 20.8459,
+              "maximum": 23.1655
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 10.4256,
+              "p95": 18.8253,
+              "maximum": 21.1323
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "light",
+            "frame": 17,
+            "change": -0.200695,
+            "trunk": 2.787546,
+            "pivot": 2.586851
+          },
+          "worstPivot": {
+            "profile": "light",
+            "frame": 3830,
+            "change": -2.033222,
+            "trunk": 23.165503,
+            "pivot": 21.132281
+          }
+        },
+        "heavy": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 15.5265,
+              "p95": 28.039,
+              "maximum": 31.5242
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 13.1556,
+              "p95": 23.9083,
+              "maximum": 27.0931
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "heavy",
+            "frame": 1361,
+            "change": -0.143521,
+            "trunk": 6.695158,
+            "pivot": 6.551637
+          },
+          "worstPivot": {
+            "profile": "heavy",
+            "frame": 3830,
+            "change": -4.431062,
+            "trunk": 31.524185,
+            "pivot": 27.093124
+          }
+        },
+        "hip-broad": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 13.6514,
+              "p95": 23.7796,
+              "maximum": 26.5744
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 11.4412,
+              "p95": 20.3626,
+              "maximum": 22.979
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "hip-broad",
+            "frame": 17,
+            "change": -0.256443,
+            "trunk": 3.110405,
+            "pivot": 2.853962
+          },
+          "worstPivot": {
+            "profile": "hip-broad",
+            "frame": 3830,
+            "change": -3.595436,
+            "trunk": 26.5744,
+            "pivot": 22.978963
+          }
+        },
+        "chest-broad": {
+          "n": 3415,
+          "trunk": {
+            "rms": {
+              "median": 12.9157,
+              "p95": 22.5888,
+              "maximum": 25.3059
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 11.367,
+              "p95": 20.4261,
+              "maximum": 23.0055
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3415,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "chest-broad",
+            "frame": 1361,
+            "change": -0.140823,
+            "trunk": 5.782506,
+            "pivot": 5.641683
+          },
+          "worstPivot": {
+            "profile": "chest-broad",
+            "frame": 3830,
+            "change": -2.300384,
+            "trunk": 25.305854,
+            "pivot": 23.005469
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 49829,
+      "trunk": {
+        "rms": {
+          "median": 7.8184,
+          "p95": 18.8181,
+          "maximum": 25.9682
+        },
+        "body": 0,
+        "harness": 0,
+        "any": 0
+      },
+      "pivot": {
+        "rms": {
+          "median": 6.3188,
+          "p95": 15.9216,
+          "maximum": 22.1157
+        },
+        "body": 0,
+        "harness": 0,
+        "any": 0
+      },
+      "addedVsTorso": 0,
+      "removedVsTorso": 0,
+      "worse": 0,
+      "better": 49829,
+      "tied": 0,
+      "p95Lower": true,
+      "worstIncrease": {
+        "profile": "larger-longer",
+        "frame": 115,
+        "change": -0.033676,
+        "trunk": 4.745078,
+        "pivot": 4.711402
+      },
+      "worstPivot": {
+        "profile": "heavy",
+        "frame": 1726,
+        "change": -3.852481,
+        "trunk": 25.968183,
+        "pivot": 22.115701
+      },
+      "byProfile": {
+        "middle": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.7667,
+              "p95": 18.7588,
+              "maximum": 21.8233
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.295,
+              "p95": 15.8695,
+              "maximum": 19.3612
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "middle",
+            "frame": 121,
+            "change": -0.094512,
+            "trunk": 4.033346,
+            "pivot": 3.938834
+          },
+          "worstPivot": {
+            "profile": "middle",
+            "frame": 1726,
+            "change": -2.462092,
+            "trunk": 21.823325,
+            "pivot": 19.361233
+          }
+        },
+        "smaller-shorter": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.182,
+              "p95": 17.1874,
+              "maximum": 19.8599
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 5.8059,
+              "p95": 14.7916,
+              "maximum": 18.1337
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-shorter",
+            "frame": 123,
+            "change": -0.114936,
+            "trunk": 3.804323,
+            "pivot": 3.689387
+          },
+          "worstPivot": {
+            "profile": "smaller-shorter",
+            "frame": 1726,
+            "change": -1.726264,
+            "trunk": 19.859921,
+            "pivot": 18.133656
+          }
+        },
+        "smaller-longer": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.117,
+              "p95": 17.0323,
+              "maximum": 19.7093
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 5.8798,
+              "p95": 15.0198,
+              "maximum": 18.3447
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-longer",
+            "frame": 121,
+            "change": -0.033849,
+            "trunk": 3.79907,
+            "pivot": 3.765221
+          },
+          "worstPivot": {
+            "profile": "smaller-longer",
+            "frame": 1726,
+            "change": -1.364553,
+            "trunk": 19.70927,
+            "pivot": 18.344717
+          }
+        },
+        "smaller-thigh": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.5392,
+              "p95": 18.3719,
+              "maximum": 21.4378
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.1678,
+              "p95": 15.546,
+              "maximum": 19.0148
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "smaller-thigh",
+            "frame": 121,
+            "change": -0.091092,
+            "trunk": 3.947253,
+            "pivot": 3.856161
+          },
+          "worstPivot": {
+            "profile": "smaller-thigh",
+            "frame": 1726,
+            "change": -2.423018,
+            "trunk": 21.437838,
+            "pivot": 19.01482
+          }
+        },
+        "larger-shorter": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 8.4003,
+              "p95": 20.5496,
+              "maximum": 24.1071
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.6676,
+              "p95": 16.6495,
+              "maximum": 20.3671
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-shorter",
+            "frame": 122,
+            "change": -0.159437,
+            "trunk": 4.124477,
+            "pivot": 3.96504
+          },
+          "worstPivot": {
+            "profile": "larger-shorter",
+            "frame": 1726,
+            "change": -3.739998,
+            "trunk": 24.10706,
+            "pivot": 20.367062
+          }
+        },
+        "larger-longer": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 8.8022,
+              "p95": 21.5937,
+              "maximum": 25.4831
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 7.092,
+              "p95": 17.8206,
+              "maximum": 21.8188
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-longer",
+            "frame": 115,
+            "change": -0.033676,
+            "trunk": 4.745078,
+            "pivot": 4.711402
+          },
+          "worstPivot": {
+            "profile": "larger-longer",
+            "frame": 1726,
+            "change": -3.664269,
+            "trunk": 25.483071,
+            "pivot": 21.818802
+          }
+        },
+        "larger-thigh": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 8.1184,
+              "p95": 19.5031,
+              "maximum": 22.6292
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.3981,
+              "p95": 16.1943,
+              "maximum": 19.7283
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "larger-thigh",
+            "frame": 122,
+            "change": -0.165803,
+            "trunk": 4.069673,
+            "pivot": 3.90387
+          },
+          "worstPivot": {
+            "profile": "larger-thigh",
+            "frame": 1726,
+            "change": -2.900877,
+            "trunk": 22.629207,
+            "pivot": 19.72833
+          }
+        },
+        "short": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.5829,
+              "p95": 18.1798,
+              "maximum": 21.0364
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 5.9394,
+              "p95": 14.7886,
+              "maximum": 17.9587
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "short",
+            "frame": 4088,
+            "change": -0.236887,
+            "trunk": 2.059437,
+            "pivot": 1.82255
+          },
+          "worstPivot": {
+            "profile": "short",
+            "frame": 1726,
+            "change": -3.077689,
+            "trunk": 21.036422,
+            "pivot": 17.958733
+          }
+        },
+        "tall": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 8.0503,
+              "p95": 19.4347,
+              "maximum": 22.5894
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.5757,
+              "p95": 16.6657,
+              "maximum": 20.344
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "tall",
+            "frame": 121,
+            "change": -0.057558,
+            "trunk": 4.197162,
+            "pivot": 4.139604
+          },
+          "worstPivot": {
+            "profile": "tall",
+            "frame": 1726,
+            "change": -2.245391,
+            "trunk": 22.589407,
+            "pivot": 20.344017
+          }
+        },
+        "light": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.0762,
+              "p95": 16.8944,
+              "maximum": 19.4604
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 5.6564,
+              "p95": 14.3188,
+              "maximum": 17.5077
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "light",
+            "frame": 123,
+            "change": -0.17247,
+            "trunk": 3.797994,
+            "pivot": 3.625524
+          },
+          "worstPivot": {
+            "profile": "light",
+            "frame": 1726,
+            "change": -1.952765,
+            "trunk": 19.460429,
+            "pivot": 17.507664
+          }
+        },
+        "heavy": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 8.9775,
+              "p95": 22.0633,
+              "maximum": 25.9682
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 7.1876,
+              "p95": 18.0411,
+              "maximum": 22.1157
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "heavy",
+            "frame": 122,
+            "change": -0.080701,
+            "trunk": 4.316299,
+            "pivot": 4.235598
+          },
+          "worstPivot": {
+            "profile": "heavy",
+            "frame": 1726,
+            "change": -3.852481,
+            "trunk": 25.968183,
+            "pivot": 22.115701
+          }
+        },
+        "hip-broad": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.9653,
+              "p95": 19.0956,
+              "maximum": 22.0974
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.2652,
+              "p95": 15.5654,
+              "maximum": 18.928
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "hip-broad",
+            "frame": 125,
+            "change": -0.224634,
+            "trunk": 4.083104,
+            "pivot": 3.85847
+          },
+          "worstPivot": {
+            "profile": "hip-broad",
+            "frame": 1726,
+            "change": -3.169389,
+            "trunk": 22.097365,
+            "pivot": 18.927976
+          }
+        },
+        "chest-broad": {
+          "n": 3833,
+          "trunk": {
+            "rms": {
+              "median": 7.4813,
+              "p95": 18.0427,
+              "maximum": 20.9684
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "pivot": {
+            "rms": {
+              "median": 6.1266,
+              "p95": 15.4901,
+              "maximum": 18.9008
+            },
+            "body": 0,
+            "harness": 0,
+            "any": 0
+          },
+          "addedVsTorso": 0,
+          "removedVsTorso": 0,
+          "worse": 0,
+          "better": 3833,
+          "tied": 0,
+          "p95Lower": true,
+          "worstIncrease": {
+            "profile": "chest-broad",
+            "frame": 121,
+            "change": -0.10565,
+            "trunk": 3.913275,
+            "pivot": 3.807625
+          },
+          "worstPivot": {
+            "profile": "chest-broad",
+            "frame": 1726,
+            "change": -2.067554,
+            "trunk": 20.968392,
+            "pivot": 18.900838
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}
