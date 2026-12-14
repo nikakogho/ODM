@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the front and hip panels in motion",
-  "brief": "The revised back curve clears the typical poses. In recorded motion some panels still pass through the body or fold through themselves. The separate climb model still fails a contact check at 120 kg.",
+  "focus": "Can the drive stay at the climbing site?",
+  "brief": "I recommend modelling a fixed drive first. It leaves less equipment on the wearer. The closer shoulder design still has fit conflicts, and the earlier climb simulation fails a contact check at 120 kg.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 88,
+      "title": "Choose what the wearer must carry",
+      "owner": 0,
+      "state": "Blocked",
+      "finding": "The earlier ledger assigns about 31 kg to the drive and holding group. Where that group sits changes the load and space the wearable model must accommodate.",
+      "next": "Use the chosen arrangement for the next integrated model. Keep actual equipment mass separate from historical estimates.",
+      "source": "site-boundary.md",
+      "ask": "Can the drive stay at the climbing site, or must the wearer carry it? I recommend modelling a site-mounted drive first to reduce the mass carried by the wearer."
+    },
+    {
+      "id": 87,
+      "title": "Test the full 60 to 120 kg survey range",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Of 5,428 paired records, 3,338 drawings showed an intersection while standing or raising the right knee. In the 115-120 kg group, 52 of 58 had a crossing.",
+      "next": "Retain both poses and avoid inferring fit from the mass label or the example bodies.",
+      "source": "rig-coverage.md",
+      "ask": ""
+    },
+    {
+      "id": 86,
+      "title": "Check uncertainty in arm and thigh contours",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across nine variations, closer shoulders reduced the count in eight and tied once. The total varied from 16 to 158 of 208.",
+      "next": "Keep geometry and body assumptions separate when comparing designs.",
+      "source": "rig-bands.md",
+      "ask": ""
+    },
+    {
       "id": 85,
       "title": "Check the bands as well as the panels",
       "owner": 1,
-      "state": "Active",
-      "finding": "The first comparison only scored the six connecting surfaces. A separate check found a chest band crossing the trunk while standing.",
-      "next": "Compare the bands with versions following the changing body contours.",
-      "source": "",
+      "state": "Done",
+      "finding": "Including the bands exposed 6,663 flagged drawings. Reshaping the bands reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389.",
+      "next": "Keep closer shoulders as the virtual reference. The independent climb simulation still fails its 120 kg contact check.",
+      "source": "rig-bands.md",
       "ask": ""
     },
     {
       "id": 84,
       "title": "Identify the surfaces involved in each crossing",
       "owner": 2,
-      "state": "Active",
-      "finding": "All folds occurred at the left hip.",
-      "next": "Separate arm contact from thigh and trunk intersections. Repeat the solver with different sweep counts.",
-      "source": "",
+      "state": "Done",
+      "finding": "Front panels intersected the trunk. Left hip crossings involved the arm or hand. Folds appeared after more solver passes.",
+      "next": "Keep both the increased edge distortion and the removed folds in the comparison.",
+      "source": "rig-failures.md",
       "ask": ""
     },
     {
@@ -147,9 +177,9 @@
       "title": "Resolve the connection between pelvis and thighs",
       "owner": 1,
       "state": "Blocked",
-      "finding": "The bands follow each thigh but can overlap each other. The drawings and recorded markers lack matched body contours and harness movement.",
-      "next": "Use public studies for comparison. Keep physical validation open until relative movement is measured on the same harness and body.",
-      "source": "harness-motion-sources.md",
+      "finding": "The full-body drawing now includes hip panels. Opposite thigh bands still intersect in 298 sampled drawings, with strong sensitivity to body shape.",
+      "next": "To test physical fit we need matched body contours and harness motion on the same subject. No user trial is requested.",
+      "source": "rig-bands.md",
       "ask": ""
     },
     {
@@ -874,6 +904,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 88,
+      "text": "The next integrated model needs a choice about where the drive sits. No purchase is proposed."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 87,
+      "text": "Checked the new design against 5,428 paired sets of body measurements. A right step exposed 251 additional conflicts beyond standing."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 86,
+      "text": "Varied arm radius and thigh shape together. The ordering held, but absolute counts varied widely."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 85,
+      "text": "Added the bands to the comparison. Closer shoulders improved both recordings but still left 1,389 of 8,606 cases with issues."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 84,
+      "text": "Located the surfaces behind 227 crossings and checked how numerical assumptions affect hip folds."
+    },
     {
       "date": "2026-12-14",
       "id": 83,

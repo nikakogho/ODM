@@ -22,7 +22,8 @@ for(const [k,yaw] of (whole?[Math.PI,2.02,.23]:[.54,Math.PI/2,Math.PI+.32]).entr
     const model=require('../desk/rig-model'),panels=require('../desk/rig-panels');
     const profile=require('../project/rig-profiles.json').profiles[0],poses=require('../project/rig-poses.json').poses;
     const pose=[model.standing(),poses[2],poses[10]][k];
-    scene=panels.view(panels.simulate(profile,pose,'wrap'));
+    const bands=require('../desk/rig-bands');
+    scene=panels.view(bands.shoulders(bands.simulate(profile,pose),model.shape(profile,pose),-1));
   }
   const pixels=draw(scene,width*2,height*2,rig?[2.86,2.29,.04][k]:motion?[2.9,2.17,1.26][k]:yaw,whole?.04:.14);
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){

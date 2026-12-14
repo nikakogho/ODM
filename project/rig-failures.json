@@ -1,0 +1,533 @@
+{
+  "scope": "Locate wrap intersections and isolate the iteration sensitivity of the two hip panels.",
+  "hashes": {
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "64d8165f6b311590648b7f1f47536a5f68e38829375c7c9ead3af5777a0a6ee5",
+    "desk/rig-panels.js": "40d29591a1c487ec5a23f9d0d4490415f0951cb9ee5d83212ba4cea09ae6dd8f",
+    "scripts/rig_audit.js": "954f001f565427425f13dba0c185ad4bbd1e6f8546f6572868037d530e11dee0",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/rig_population.js": "cd2804ec74bad37c04abd549c4dcfa25ce1a2bd49c632c4661f9cb587f727a2d",
+    "scripts/rig_population.py": "bc34e65b08e34e5d38b0723df03ed317e82463b068f9b1f1e9d9300a350110e2",
+    "project/rig-replay.json": "0f7c0fb62c6e644bdf0dd4e76a3c82f0f633498e998f729dbed09b102ba3a5bf",
+    "scripts/rig_failures.py": "0adad9bf717d60837e83c14699d6ab8ddc76e19b96a165170643a060fb8deda0",
+    "scripts/rig_failures.js": "69ffdf366d81fd51f73047fa8ffb1978824c7b765a5fc4e2eeebccaf84342143",
+    "project/rig-population.json": "c0714278822773a2967fe452a4a5ca59eea4d30721ef8bb722a89e3316c1846d"
+  },
+  "options": {
+    "iterations": 48,
+    "ratio": 1.2,
+    "resolution": 28
+  },
+  "layout": "wrap",
+  "counts": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "primary": {
+    "n": 8606,
+    "body": 227,
+    "self": 65,
+    "both": 0,
+    "either": 292,
+    "other": 0,
+    "degenerate": 0,
+    "panels": {
+      "L front": {
+        "body": 106,
+        "self": 0,
+        "targets": {
+          "Trunk": 106
+        }
+      },
+      "L back": {
+        "body": 0,
+        "self": 0,
+        "targets": {}
+      },
+      "L hip": {
+        "body": 46,
+        "self": 65,
+        "targets": {
+          "L forearm": 37,
+          "L hand": 44,
+          "L thumb": 28
+        }
+      },
+      "R front": {
+        "body": 152,
+        "self": 0,
+        "targets": {
+          "Trunk": 152
+        }
+      },
+      "R back": {
+        "body": 0,
+        "self": 0,
+        "targets": {}
+      },
+      "R hip": {
+        "body": 14,
+        "self": 0,
+        "targets": {
+          "Pelvis": 3,
+          "R forearm": 2,
+          "R thigh": 12
+        }
+      }
+    }
+  },
+  "front": {
+    "n": 8606,
+    "body": 167,
+    "self": 0,
+    "both": 0,
+    "either": 167,
+    "other": 0,
+    "degenerate": 0,
+    "panels": {
+      "L front": {
+        "body": 106,
+        "self": 0,
+        "targets": {
+          "Trunk": 106
+        }
+      },
+      "R front": {
+        "body": 152,
+        "self": 0,
+        "targets": {
+          "Trunk": 152
+        }
+      }
+    }
+  },
+  "hips": {
+    "48": {
+      "n": 8606,
+      "body": 60,
+      "self": 65,
+      "both": 0,
+      "either": 125,
+      "other": 0,
+      "degenerate": 0,
+      "panels": {
+        "L hip": {
+          "body": 46,
+          "self": 65,
+          "targets": {
+            "L forearm": 37,
+            "L hand": 44,
+            "L thumb": 28
+          }
+        },
+        "R hip": {
+          "body": 14,
+          "self": 0,
+          "targets": {
+            "Pelvis": 3,
+            "R forearm": 2,
+            "R thigh": 12
+          }
+        }
+      },
+      "vs48": {
+        "retained": 125,
+        "resolved": 0,
+        "added": 0
+      },
+      "maxHipElongation": 27.367076,
+      "maxHipShortening": 8.052341
+    },
+    "0": {
+      "n": 8606,
+      "body": 40,
+      "self": 0,
+      "both": 0,
+      "either": 40,
+      "other": 0,
+      "degenerate": 0,
+      "panels": {
+        "L hip": {
+          "body": 37,
+          "self": 0,
+          "targets": {
+            "L forearm": 32,
+            "L hand": 37,
+            "L thumb": 26
+          }
+        },
+        "R hip": {
+          "body": 3,
+          "self": 0,
+          "targets": {
+            "R forearm": 3
+          }
+        }
+      },
+      "vs48": {
+        "retained": 39,
+        "resolved": 86,
+        "added": 1
+      },
+      "maxHipElongation": 21.505498,
+      "maxHipShortening": 56.151075
+    },
+    "12": {
+      "n": 8606,
+      "body": 41,
+      "self": 0,
+      "both": 0,
+      "either": 41,
+      "other": 0,
+      "degenerate": 0,
+      "panels": {
+        "L hip": {
+          "body": 39,
+          "self": 0,
+          "targets": {
+            "L forearm": 34,
+            "L hand": 39,
+            "L thumb": 28
+          }
+        },
+        "R hip": {
+          "body": 2,
+          "self": 0,
+          "targets": {
+            "R forearm": 2
+          }
+        }
+      },
+      "vs48": {
+        "retained": 41,
+        "resolved": 84,
+        "added": 0
+      },
+      "maxHipElongation": 31.588173,
+      "maxHipShortening": 21.728396
+    },
+    "96": {
+      "n": 8606,
+      "body": 62,
+      "self": 71,
+      "both": 0,
+      "either": 133,
+      "other": 0,
+      "degenerate": 0,
+      "panels": {
+        "L hip": {
+          "body": 48,
+          "self": 71,
+          "targets": {
+            "L forearm": 37,
+            "L hand": 44,
+            "L thumb": 32
+          }
+        },
+        "R hip": {
+          "body": 14,
+          "self": 0,
+          "targets": {
+            "Pelvis": 13,
+            "R forearm": 1,
+            "R thigh": 13
+          }
+        }
+      },
+      "vs48": {
+        "retained": 123,
+        "resolved": 2,
+        "added": 10
+      },
+      "maxHipElongation": 26.295428,
+      "maxHipShortening": 7.944385
+    }
+  },
+  "hipsByClip": {
+    "01_02": {
+      "48": {
+        "n": 4069,
+        "body": 8,
+        "self": 44,
+        "both": 0,
+        "either": 52,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 8,
+            "self": 44,
+            "targets": {
+              "L forearm": 6,
+              "L hand": 8,
+              "L thumb": 4
+            }
+          },
+          "R hip": {
+            "body": 0,
+            "self": 0,
+            "targets": {}
+          }
+        },
+        "vs48": {
+          "retained": 52,
+          "resolved": 0,
+          "added": 0
+        },
+        "maxHipElongation": 21.092471,
+        "maxHipShortening": 7.398659
+      },
+      "0": {
+        "n": 4069,
+        "body": 4,
+        "self": 0,
+        "both": 0,
+        "either": 4,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 4,
+            "self": 0,
+            "targets": {
+              "L forearm": 4,
+              "L hand": 4,
+              "L thumb": 3
+            }
+          },
+          "R hip": {
+            "body": 0,
+            "self": 0,
+            "targets": {}
+          }
+        },
+        "vs48": {
+          "retained": 4,
+          "resolved": 48,
+          "added": 0
+        },
+        "maxHipElongation": 18.9693,
+        "maxHipShortening": 56.151075
+      },
+      "12": {
+        "n": 4069,
+        "body": 6,
+        "self": 0,
+        "both": 0,
+        "either": 6,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 6,
+            "self": 0,
+            "targets": {
+              "L forearm": 5,
+              "L hand": 6,
+              "L thumb": 4
+            }
+          },
+          "R hip": {
+            "body": 0,
+            "self": 0,
+            "targets": {}
+          }
+        },
+        "vs48": {
+          "retained": 6,
+          "resolved": 46,
+          "added": 0
+        },
+        "maxHipElongation": 26.1643,
+        "maxHipShortening": 21.728396
+      },
+      "96": {
+        "n": 4069,
+        "body": 7,
+        "self": 48,
+        "both": 0,
+        "either": 55,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 7,
+            "self": 48,
+            "targets": {
+              "L forearm": 6,
+              "L hand": 7,
+              "L thumb": 4
+            }
+          },
+          "R hip": {
+            "body": 0,
+            "self": 0,
+            "targets": {}
+          }
+        },
+        "vs48": {
+          "retained": 51,
+          "resolved": 1,
+          "added": 4
+        },
+        "maxHipElongation": 18.56734,
+        "maxHipShortening": 7.189387
+      }
+    },
+    "01_04": {
+      "48": {
+        "n": 4537,
+        "body": 52,
+        "self": 21,
+        "both": 0,
+        "either": 73,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 38,
+            "self": 21,
+            "targets": {
+              "L forearm": 31,
+              "L hand": 36,
+              "L thumb": 24
+            }
+          },
+          "R hip": {
+            "body": 14,
+            "self": 0,
+            "targets": {
+              "Pelvis": 3,
+              "R forearm": 2,
+              "R thigh": 12
+            }
+          }
+        },
+        "vs48": {
+          "retained": 73,
+          "resolved": 0,
+          "added": 0
+        },
+        "maxHipElongation": 27.367076,
+        "maxHipShortening": 8.052341
+      },
+      "0": {
+        "n": 4537,
+        "body": 36,
+        "self": 0,
+        "both": 0,
+        "either": 36,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 33,
+            "self": 0,
+            "targets": {
+              "L forearm": 28,
+              "L hand": 33,
+              "L thumb": 23
+            }
+          },
+          "R hip": {
+            "body": 3,
+            "self": 0,
+            "targets": {
+              "R forearm": 3
+            }
+          }
+        },
+        "vs48": {
+          "retained": 35,
+          "resolved": 38,
+          "added": 1
+        },
+        "maxHipElongation": 21.505498,
+        "maxHipShortening": 55.394651
+      },
+      "12": {
+        "n": 4537,
+        "body": 35,
+        "self": 0,
+        "both": 0,
+        "either": 35,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 33,
+            "self": 0,
+            "targets": {
+              "L forearm": 29,
+              "L hand": 33,
+              "L thumb": 24
+            }
+          },
+          "R hip": {
+            "body": 2,
+            "self": 0,
+            "targets": {
+              "R forearm": 2
+            }
+          }
+        },
+        "vs48": {
+          "retained": 35,
+          "resolved": 38,
+          "added": 0
+        },
+        "maxHipElongation": 31.588173,
+        "maxHipShortening": 21.593893
+      },
+      "96": {
+        "n": 4537,
+        "body": 55,
+        "self": 23,
+        "both": 0,
+        "either": 78,
+        "other": 0,
+        "degenerate": 0,
+        "panels": {
+          "L hip": {
+            "body": 41,
+            "self": 23,
+            "targets": {
+              "L forearm": 31,
+              "L hand": 37,
+              "L thumb": 28
+            }
+          },
+          "R hip": {
+            "body": 14,
+            "self": 0,
+            "targets": {
+              "Pelvis": 13,
+              "R forearm": 1,
+              "R thigh": 13
+            }
+          }
+        },
+        "vs48": {
+          "retained": 72,
+          "resolved": 1,
+          "added": 6
+        },
+        "maxHipElongation": 26.295428,
+        "maxHipShortening": 7.944385
+      }
+    }
+  }
+}

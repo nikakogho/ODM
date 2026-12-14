@@ -6,11 +6,13 @@ The goal is a low-cost, full-body system for contact-assisted climbing. A wearer
 
 ![Full-body virtual design in standing, stepping and raised-arm poses](concepts/rig-comparison.png)
 
-On the dashboard, turn the mannequin and compare [seven panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
+On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-bands.md) and the [earlier panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
 
 ## Current decision
 
-**Keep the extended back curve for virtual comparison only.** It cleared all 208 typical pose and build combinations. On the middle build, [662 sampled frames](docs/rig-replay.md) revealed 11 crossings through the body and four hip folds. The largest edge length change reached 77.78%. These values describe the drawing. There is no measured material response.
+**Use closer shoulder strips as the virtual reference.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
+
+**The 60–120 kg goal remains open.** In a [separate check](docs/rig-coverage.md) of 5,428 sets of paired measurements, 3,338 produced at least one crossing in standing or a right step. These counts describe the model. They cannot estimate the number of people who could wear or use a physical design.
 
 **Adjustment at standing is only one check.** Changing the continuous panels to match each build at standing reduced the worst error in movement, but the [individual references](docs/rig-adjust.md) made 128 of 208 moving cases worse.
 

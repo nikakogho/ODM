@@ -84,7 +84,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['rig-comparison']['pooled']['n'], 208)
         self.assertEqual(self.data['rig-replay']['variants']['wrap']['overall']['sampled']['body'], 11)
         self.assertEqual(self.data['rig-population']['overall']['bodyOrSelf'], 292)
-        for name in ('rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js',
+        self.assertEqual(self.data['rig-bands']['sampled']['n'], 8606)
+        for name in ('rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)

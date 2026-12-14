@@ -1,0 +1,785 @@
+{
+  "scope": "Synthetic drawing checks only. All masses refer to people, not equipment.",
+  "sample_n": 5428,
+  "survey_revision": "da756f4cf2561eb049459232f5fe376f214f8c0a",
+  "hashes": {
+    "desk/rig-model.js": "64d8165f6b311590648b7f1f47536a5f68e38829375c7c9ead3af5777a0a6ee5",
+    "desk/rig-panels.js": "40d29591a1c487ec5a23f9d0d4490415f0951cb9ee5d83212ba4cea09ae6dd8f",
+    "desk/rig-bands.js": "f9300d6e1ad71cf443b51f3f1fdc016041f988d0b0063d8841337656e7231200",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "954f001f565427425f13dba0c185ad4bbd1e6f8546f6572868037d530e11dee0",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a"
+  },
+  "poses": [
+    "stand",
+    "right-step"
+  ],
+  "direction": -1,
+  "overall": {
+    "n": 5428,
+    "standing": {
+      "counts": {
+        "body": 12,
+        "fold": 0,
+        "overlap": 0,
+        "band": 2026,
+        "bandFold": 0,
+        "opposite": 1830,
+        "degenerate": 0,
+        "any": 3087
+      },
+      "parts": {
+        "Chest": 1839,
+        "L hip": 12,
+        "L thigh band": 218,
+        "L yoke": 25,
+        "R hip": 12,
+        "R thigh band": 218,
+        "R yoke": 25,
+        "Waist": 89
+      },
+      "edges": {
+        "growth": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "shortening": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "maxDrift": 0
+    },
+    "rightStep": {
+      "counts": {
+        "body": 0,
+        "fold": 0,
+        "overlap": 0,
+        "band": 1026,
+        "bandFold": 0,
+        "opposite": 117,
+        "degenerate": 0,
+        "any": 1079
+      },
+      "parts": {
+        "Chest": 8,
+        "L yoke": 25,
+        "R thigh band": 998,
+        "R yoke": 25
+      },
+      "edges": {
+        "growth": {
+          "median": 40.69653,
+          "p95": 57.69084,
+          "max": 100.07329
+        },
+        "shortening": {
+          "median": 35.6958,
+          "p95": 46.26182,
+          "max": 72.58155
+        }
+      },
+      "maxDrift": 6.15255
+    },
+    "paired": {
+      "standingOnly": 2259,
+      "stepOnly": 251,
+      "both": 828,
+      "neither": 2090,
+      "either": 3338
+    }
+  },
+  "byMass": [
+    {
+      "minKg": 60.0,
+      "maxKgInclusive": 64.9,
+      "n": 497,
+      "standing": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 173,
+          "bandFold": 0,
+          "opposite": 54,
+          "degenerate": 0,
+          "any": 207
+        },
+        "parts": {
+          "Chest": 170,
+          "L thigh band": 2,
+          "L yoke": 3,
+          "R thigh band": 2,
+          "R yoke": 3,
+          "Waist": 6
+        },
+        "edges": {
+          "growth": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 28,
+          "bandFold": 0,
+          "opposite": 1,
+          "degenerate": 0,
+          "any": 29
+        },
+        "parts": {
+          "Chest": 1,
+          "L yoke": 3,
+          "R thigh band": 24,
+          "R yoke": 3
+        },
+        "edges": {
+          "growth": {
+            "median": 36.97153,
+            "p95": 52.31434,
+            "max": 99.34334
+          },
+          "shortening": {
+            "median": 36.17568,
+            "p95": 45.49396,
+            "max": 68.04872
+          }
+        },
+        "maxDrift": 3.99198
+      },
+      "paired": {
+        "standingOnly": 192,
+        "stepOnly": 14,
+        "both": 15,
+        "neither": 276,
+        "either": 221
+      }
+    },
+    {
+      "minKg": 65.0,
+      "maxKgInclusive": 74.9,
+      "n": 1404,
+      "standing": {
+        "counts": {
+          "body": 2,
+          "fold": 0,
+          "overlap": 0,
+          "band": 531,
+          "bandFold": 0,
+          "opposite": 245,
+          "degenerate": 0,
+          "any": 661
+        },
+        "parts": {
+          "Chest": 509,
+          "L hip": 2,
+          "L thigh band": 18,
+          "L yoke": 12,
+          "R hip": 2,
+          "R thigh band": 18,
+          "R yoke": 12,
+          "Waist": 18
+        },
+        "edges": {
+          "growth": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 140,
+          "bandFold": 0,
+          "opposite": 3,
+          "degenerate": 0,
+          "any": 143
+        },
+        "parts": {
+          "Chest": 3,
+          "L yoke": 12,
+          "R thigh band": 126,
+          "R yoke": 12
+        },
+        "edges": {
+          "growth": {
+            "median": 37.72571,
+            "p95": 56.16304,
+            "max": 100.07329
+          },
+          "shortening": {
+            "median": 35.04934,
+            "p95": 47.83896,
+            "max": 71.16163
+          }
+        },
+        "maxDrift": 4.27119
+      },
+      "paired": {
+        "standingOnly": 571,
+        "stepOnly": 53,
+        "both": 90,
+        "neither": 690,
+        "either": 714
+      }
+    },
+    {
+      "minKg": 75.0,
+      "maxKgInclusive": 84.9,
+      "n": 1469,
+      "standing": {
+        "counts": {
+          "body": 4,
+          "fold": 0,
+          "overlap": 0,
+          "band": 561,
+          "bandFold": 0,
+          "opposite": 444,
+          "degenerate": 0,
+          "any": 817
+        },
+        "parts": {
+          "Chest": 526,
+          "L hip": 4,
+          "L thigh band": 34,
+          "L yoke": 7,
+          "R hip": 4,
+          "R thigh band": 34,
+          "R yoke": 7,
+          "Waist": 33
+        },
+        "edges": {
+          "growth": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 189,
+          "bandFold": 0,
+          "opposite": 18,
+          "degenerate": 0,
+          "any": 200
+        },
+        "parts": {
+          "Chest": 3,
+          "L yoke": 7,
+          "R thigh band": 180,
+          "R yoke": 7
+        },
+        "edges": {
+          "growth": {
+            "median": 39.72306,
+            "p95": 57.35969,
+            "max": 89.52934
+          },
+          "shortening": {
+            "median": 34.94979,
+            "p95": 47.44293,
+            "max": 67.31223
+          }
+        },
+        "maxDrift": 5.4044
+      },
+      "paired": {
+        "standingOnly": 666,
+        "stepOnly": 49,
+        "both": 151,
+        "neither": 603,
+        "either": 866
+      }
+    },
+    {
+      "minKg": 85.0,
+      "maxKgInclusive": 94.9,
+      "n": 1121,
+      "standing": {
+        "counts": {
+          "body": 2,
+          "fold": 0,
+          "overlap": 0,
+          "band": 429,
+          "bandFold": 0,
+          "opposite": 516,
+          "degenerate": 0,
+          "any": 721
+        },
+        "parts": {
+          "Chest": 374,
+          "L hip": 2,
+          "L thigh band": 65,
+          "L yoke": 2,
+          "R hip": 2,
+          "R thigh band": 65,
+          "R yoke": 2,
+          "Waist": 20
+        },
+        "edges": {
+          "growth": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 237,
+          "bandFold": 0,
+          "opposite": 34,
+          "degenerate": 0,
+          "any": 256
+        },
+        "parts": {
+          "Chest": 1,
+          "L yoke": 2,
+          "R thigh band": 236,
+          "R yoke": 2
+        },
+        "edges": {
+          "growth": {
+            "median": 42.26945,
+            "p95": 56.6279,
+            "max": 95.74507
+          },
+          "shortening": {
+            "median": 35.63593,
+            "p95": 43.9974,
+            "max": 59.6486
+          }
+        },
+        "maxDrift": 5.86486
+      },
+      "paired": {
+        "standingOnly": 517,
+        "stepOnly": 52,
+        "both": 204,
+        "neither": 348,
+        "either": 773
+      }
+    },
+    {
+      "minKg": 95.0,
+      "maxKgInclusive": 104.9,
+      "n": 613,
+      "standing": {
+        "counts": {
+          "body": 2,
+          "fold": 0,
+          "overlap": 0,
+          "band": 200,
+          "bandFold": 0,
+          "opposite": 342,
+          "degenerate": 0,
+          "any": 422
+        },
+        "parts": {
+          "Chest": 163,
+          "L hip": 2,
+          "L thigh band": 48,
+          "R hip": 2,
+          "R thigh band": 48,
+          "Waist": 7
+        },
+        "edges": {
+          "growth": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 226,
+          "bandFold": 0,
+          "opposite": 27,
+          "degenerate": 0,
+          "any": 238
+        },
+        "parts": {
+          "R thigh band": 226
+        },
+        "edges": {
+          "growth": {
+            "median": 45.47051,
+            "p95": 59.71031,
+            "max": 90.68714
+          },
+          "shortening": {
+            "median": 36.4881,
+            "p95": 44.18893,
+            "max": 72.58155
+          }
+        },
+        "maxDrift": 6.15255
+      },
+      "paired": {
+        "standingOnly": 238,
+        "stepOnly": 54,
+        "both": 184,
+        "neither": 137,
+        "either": 476
+      }
+    },
+    {
+      "minKg": 105.0,
+      "maxKgInclusive": 114.9,
+      "n": 266,
+      "standing": {
+        "counts": {
+          "body": 1,
+          "fold": 0,
+          "overlap": 0,
+          "band": 109,
+          "bandFold": 0,
+          "opposite": 183,
+          "degenerate": 0,
+          "any": 211
+        },
+        "parts": {
+          "Chest": 81,
+          "L hip": 1,
+          "L thigh band": 38,
+          "R hip": 1,
+          "R thigh band": 38,
+          "Waist": 3
+        },
+        "edges": {
+          "growth": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 162,
+          "bandFold": 0,
+          "opposite": 24,
+          "degenerate": 0,
+          "any": 168
+        },
+        "parts": {
+          "R thigh band": 162
+        },
+        "edges": {
+          "growth": {
+            "median": 47.32817,
+            "p95": 61.33179,
+            "max": 81.98381
+          },
+          "shortening": {
+            "median": 37.36351,
+            "p95": 44.36251,
+            "max": 56.43732
+          }
+        },
+        "maxDrift": 5.56055
+      },
+      "paired": {
+        "standingOnly": 68,
+        "stepOnly": 25,
+        "both": 143,
+        "neither": 30,
+        "either": 236
+      }
+    },
+    {
+      "minKg": 115.0,
+      "maxKgInclusive": 120.0,
+      "n": 58,
+      "standing": {
+        "counts": {
+          "body": 1,
+          "fold": 0,
+          "overlap": 0,
+          "band": 23,
+          "bandFold": 0,
+          "opposite": 46,
+          "degenerate": 0,
+          "any": 48
+        },
+        "parts": {
+          "Chest": 16,
+          "L hip": 1,
+          "L thigh band": 13,
+          "L yoke": 1,
+          "R hip": 1,
+          "R thigh band": 13,
+          "R yoke": 1,
+          "Waist": 2
+        },
+        "edges": {
+          "growth": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 44,
+          "bandFold": 0,
+          "opposite": 10,
+          "degenerate": 0,
+          "any": 45
+        },
+        "parts": {
+          "L yoke": 1,
+          "R thigh band": 44,
+          "R yoke": 1
+        },
+        "edges": {
+          "growth": {
+            "median": 52.2073,
+            "p95": 67.7247,
+            "max": 88.27923
+          },
+          "shortening": {
+            "median": 38.813,
+            "p95": 48.92221,
+            "max": 54.60572
+          }
+        },
+        "maxDrift": 3.81196
+      },
+      "paired": {
+        "standingOnly": 7,
+        "stepOnly": 4,
+        "both": 41,
+        "neither": 6,
+        "either": 52
+      }
+    }
+  ],
+  "typical": {
+    "middleHeight": {
+      "n": 1114,
+      "standing": {
+        "counts": {
+          "body": 2,
+          "fold": 0,
+          "overlap": 0,
+          "band": 410,
+          "bandFold": 0,
+          "opposite": 435,
+          "degenerate": 0,
+          "any": 654
+        },
+        "parts": {
+          "Chest": 361,
+          "L hip": 2,
+          "L thigh band": 59,
+          "L yoke": 4,
+          "R hip": 2,
+          "R thigh band": 59,
+          "R yoke": 4,
+          "Waist": 12
+        },
+        "edges": {
+          "growth": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 202,
+          "bandFold": 0,
+          "opposite": 35,
+          "degenerate": 0,
+          "any": 217
+        },
+        "parts": {
+          "Chest": 1,
+          "L yoke": 4,
+          "R thigh band": 198,
+          "R yoke": 4
+        },
+        "edges": {
+          "growth": {
+            "median": 40.45928,
+            "p95": 55.88505,
+            "max": 88.27923
+          },
+          "shortening": {
+            "median": 35.36475,
+            "p95": 44.36251,
+            "max": 58.08731
+          }
+        },
+        "maxDrift": 3.39166
+      },
+      "paired": {
+        "standingOnly": 475,
+        "stepOnly": 38,
+        "both": 179,
+        "neither": 422,
+        "either": 692
+      }
+    },
+    "near80": {
+      "n": 300,
+      "standing": {
+        "counts": {
+          "body": 3,
+          "fold": 0,
+          "overlap": 0,
+          "band": 113,
+          "bandFold": 0,
+          "opposite": 89,
+          "degenerate": 0,
+          "any": 166
+        },
+        "parts": {
+          "Chest": 108,
+          "L hip": 3,
+          "L thigh band": 4,
+          "L yoke": 2,
+          "R hip": 3,
+          "R thigh band": 4,
+          "R yoke": 2,
+          "Waist": 9
+        },
+        "edges": {
+          "growth": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "shortening": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "maxDrift": 0
+      },
+      "rightStep": {
+        "counts": {
+          "body": 0,
+          "fold": 0,
+          "overlap": 0,
+          "band": 39,
+          "bandFold": 0,
+          "opposite": 1,
+          "degenerate": 0,
+          "any": 40
+        },
+        "parts": {
+          "L yoke": 2,
+          "R thigh band": 37,
+          "R yoke": 2
+        },
+        "edges": {
+          "growth": {
+            "median": 39.4359,
+            "p95": 57.06482,
+            "max": 74.4149
+          },
+          "shortening": {
+            "median": 34.83731,
+            "p95": 45.93179,
+            "max": 67.07369
+          }
+        },
+        "maxDrift": 4.20338
+      },
+      "paired": {
+        "standingOnly": 139,
+        "stepOnly": 13,
+        "both": 27,
+        "neither": 121,
+        "either": 179
+      }
+    }
+  }
+}

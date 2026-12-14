@@ -18,8 +18,9 @@ DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
 TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
-          'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population')
+          'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands')
 SOURCES = ['rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
+           'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
            'harness-research.md', 'harness-measurements.md', 'harness-chart.md', 'harness-motion-sources.md',
            'harness-design-sources.md', 'harness-shoulders.md',
            'body-regions.md', 'body-registration.md', 'body-lateral.md', 'body-start.md', 'body-balance.md', 'body-sections.md', 'body-motion.md', 'body-crossings.md', 'body-sizes.md', 'system-scope.md', 'full-body-evidence.md', 'full-body-catalogue.md', 'harness-height.md',
@@ -35,7 +36,7 @@ SOURCES = ['rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.m
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
-          '/rig-model.js': 'rig-model.js', '/rig-panels.js': 'rig-panels.js',
+          '/rig-model.js': 'rig-model.js', '/rig-panels.js': 'rig-panels.js', '/rig-bands.js': 'rig-bands.js',
           '/rig-view.js': 'rig-view.js', '/rig-audit.js': '../scripts/rig_audit.js',
           '/body-motion.js': 'body-motion.js',
           '/body-map.js': 'body-map.js', '/system-view.css': 'system-view.css', '/system-view.js': 'system-view.js',
