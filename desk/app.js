@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare the two climb speeds ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See all seven simulated weights ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,12 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Did slowing down help?</h2>${source('approach-study.md','Study')}</div>
-    <div id="approach-check">${approachResult(60)}</div>
+    <div class="line"><h2>Did one speed work at all seven weights?</h2>${source('approach-range.md','Study')}</div>
+    ${rangeStudy()}
+    <details id="prior-approach"><summary>How slowing down changed the climb</summary>
+      ${source('approach-study.md','Speed study')}
+      <div id="approach-check">${approachResult(60)}</div>
+    </details>
     <details id="prior-motion"><summary>Original climb and contact forces</summary>
       ${source('traction-motion.md','Original study')}${tractionMotion()}
     </details>
@@ -484,6 +488,47 @@ function carriedMass(){
       <p>The climb model assumes a mass distribution independently of the 3D viewer. ${source('carried-balance.md','Simulation details')}</p>
     </details>
   </section>`;
+}
+function rangeRows(filter){
+  const {rows,minimum}=data['approach-results'];
+  return [...new Set(rows.map(r=>r.kg))].sort((x,y)=>x-y).map(kg=>{
+    const selected=rows.filter(r=>r.kg===kg&&(filter==='all'||r.sign===Number(filter)));
+    const peak=Math.max(...selected.map(r=>r.peakM)),share=Math.min(...selected.map(r=>r.share));
+    const ok=selected.every(r=>r.passed);
+    return `<tr><th scope="row">${kg} kg${ok?'':'<strong>Check failed</strong>'}</th>
+      <td>${(peak*100).toFixed(2)} cm</td>
+      <td><div class="range-share">
+        <svg viewBox="0 0 50 14" aria-hidden="true" preserveAspectRatio="none">
+          <rect width="50" y="2" height="10" fill="#dce6ee"/>
+          <rect width="${100*share}" y="2" height="10" fill="${share<minimum?'#a94319':'#216b80'}"/>
+          <line x1="${minimum*100}" x2="${minimum*100}" y2="14" stroke="#10273a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <b>${(100*share).toFixed(2)}%</b>
+      </div></td></tr>`;
+  }).join('');
+}
+function rangeStudy(){
+  const {rows,equipment,limit,minimum}=data['approach-results'];
+  const count=rows.filter(r=>r.passed).length;
+  return `<div id="range-check">
+    <div>
+      <p class="range-score"><strong>${count} of ${rows.length}</strong> conditions passed</p>
+      <p>We simulated a 50 cm climb with ${equipment} kg of gear. Each wearer model tried the same slower speed in a steady climb and with a disturbance in each direction.</p>
+      <p>The height limit was ${(limit*100).toFixed(1)} cm. Each wall contact had to carry at least ${100*minimum}% of the wall force, marked by the black line.</p>
+      <p class="fine">Each weight had its own starting position. Whether the gear fits on the full-body model is still open.</p>
+    </div>
+    <div class="range-plot">
+      <div role="group" aria-label="Compare disturbance directions" class="range-filter">
+        ${[['all','Worst'],['0','Steady'],['1','Forward'],['-1','Reverse']].map(([key,label])=>
+          `<button data-range-case="${key}" aria-pressed="${key==='all'}">${label}</button>`).join('')}
+      </div>
+      <table aria-label="Climb height and contact force">
+        <thead><tr><th>Wearer</th><th>Peak</th><th>Lowest share</th></tr></thead>
+        <tbody>${rangeRows('all')}</tbody>
+      </table>
+      <p aria-live="polite" class="fine">Worst shows the highest rise and lowest contact share separately across all directions.</p>
+    </div>
+  </div>`;
 }
 function approachResult(kg){
   const rows=data['approach-study'].filter(r=>r.kg===kg);
@@ -723,6 +768,15 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    const filters=main.querySelectorAll('[data-range-case]');
+    for(const selected of filters)selected.onclick=()=>{
+      for(const entry of filters)entry.setAttribute('aria-pressed',entry===selected);
+      const key=selected.dataset.rangeCase;
+      $('#range-check tbody').innerHTML=rangeRows(key);
+      $('#range-check [aria-live]').textContent=key==='all'?
+        'Worst shows the highest rise and lowest contact share separately across all directions.':
+        selected.textContent+' shows the more demanding value from two simulation time steps.';
+    };
     const approach=$('#approach-check');
     approach.onclick=e=>{
       const button=e.target.closest('[data-approach]');

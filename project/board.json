@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Slowing the climb fixed the simulated overshoot",
-  "brief": "The 60 kg model peaked at 56.67 cm, below the 57.5 cm limit. Both 60 and 120 kg passed with the slower request, including disturbances. We will check the five intermediate weights next. The equipment layout remains unverified.",
+  "focus": "The slower climb passed at all seven simulated weights",
+  "brief": "All 21 conditions passed with 40 kg of virtual gear. The 60 kg model came closest to the height limit. Next we will check whether the gear fits and balances on three different body shapes.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 266,
+      "title": "Can the equipment fit and balance on three different body shapes?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The simulation assigns 24 kg above and 16 kg below the joint. The equipment inventory is incomplete and its placement could change how the model rotates.",
+      "next": "Compare one explicit inventory on the short profile and both near-80 kg profiles. Account for missing mass, estimate the centre and inertia from placement, and check clearance. Stop at a geometric exclusion or identify which layouts merit a fresh balance test.",
+      "source": "approach-range.md",
+      "ask": ""
+    },
+    {
+      "id": 265,
+      "title": "How much space does the assumed mass distribution need?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "If the wearer alone keeps the assumed centre and radii, the equipment mass must span at least 518 mm across the upper body and 661 mm across the lower body to match the model.",
+      "next": "Treat these as conditional bounds. Recalculate inertia from the equipment layout.",
+      "source": "approach-range.md",
+      "ask": ""
+    },
+    {
+      "id": 264,
+      "title": "Which wearer mass came closest to the limits?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The 60 kg model came within 8.25 mm of the peak limit and had the lowest contact share at 16.76%. At 120 kg the more demanding disturbance switched direction.",
+      "next": "Keep both directions in the next comparison. These samples use fixed geometry.",
+      "source": "approach-range.md",
+      "ask": ""
+    },
+    {
+      "id": 263,
+      "title": "Do the outcomes depend on the simulation time step?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 21 pairs agreed on outcomes. Halving the step changed peak rise by less than 0.074 mm. Some recorded phase labels differ at transitions.",
+      "next": "Keep the phase differences in the record and compare the worst values at either step.",
+      "source": "approach-range.md",
+      "ask": ""
+    },
+    {
       "id": 262,
       "title": "Does the same change work between 60 and 120 kg?",
       "owner": 0,
-      "state": "Next",
-      "finding": "Both endpoints passed with the slower request. The result depends on a hypothetical split of the equipment.",
-      "next": "Test the intermediate 70, 80, 90, 100 and 110 kg cases under steady and both disturbed conditions. Keep the slower request fixed. Preserve failures and verify the closest or failed cases at a finer step.",
-      "source": "approach-study.md",
+      "state": "Done",
+      "finding": "All five intermediate wearer masses passed in steady motion and under both pitch disturbances with the same slower speed request.",
+      "next": "Check the numerical agreement with a smaller time step.",
+      "source": "approach-range.md",
       "ask": ""
     },
     {
@@ -2644,6 +2684,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 266,
+      "text": "Prioritised equipment placement over further speed changes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 265,
+      "text": "Separated the assumed mass distribution in the climb simulation from the space available on each full-body drawing."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 264,
+      "text": "Combined 12 earlier endpoint runs and 30 intermediate runs into the seven-weight comparison."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 263,
+      "text": "Checked identical starting states within each pair and matched the first 76 frames to the steady control for each disturbance."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 262,
+      "text": "Completed 30 new integrations for 70, 80, 90, 100 and 110 kg with 40 kg of virtual gear."
+    },
     {
       "date": "2026-12-14",
       "id": 262,

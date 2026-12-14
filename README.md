@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare the two climb speeds](http://127.0.0.1:8765/#carried).** With 40 kg of virtual gear, requesting a 10% slower climb brought the 60 kg model's peak down from 58.02 cm to 56.67 cm. The study limit was 57.5 cm. Both endpoints passed steady and disturbed motion checks in the [new comparison](docs/approach-study.md). Next we will test the same change at intermediate wearer masses.
+**[Compare seven simulated wearer weights](http://127.0.0.1:8765/#carried).** With 40 kg of virtual gear, the [slower climb](docs/approach-study.md) passed all 21 conditions at both time steps. The 60 kg model peaked at 56.67 cm against a 57.5 cm limit. The [seven-mass study](docs/approach-range.md) explains why the position of the gear on three different body shapes matters next.
 
 **Why did we test a slower climb?** With 40 kg of virtual equipment, the 60 kg model rose too high in all six conditions even though it finished close to the target. The 120 kg model passed the motion checks. Both kept the two contacts loaded. The [endpoint trials](docs/traction-motion.md) use hypothetical weight distributions. Fitting the equipment onto the full-body model remains unresolved.
 

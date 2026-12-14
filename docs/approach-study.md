@@ -38,7 +38,7 @@ The original runs exactly reproduced the earlier input, initial state, setting, 
 
 The original four controls and 12 slower integrations ran at 0.5 and 0.25 ms. Every pair agreed on the outcome. The largest differences in final rise and peak line tension were under 0.012 mm and 0.038 N. The [previous phase label difference](traction-motion.md) at 1.10 seconds persists. The second label difference at 5.66 seconds appears only in the original 60 kg controls here.
 
-**Next decision.** Keep this single virtual change fixed and compare intermediate wearer masses at 10 kg intervals under both disturbance directions and steady conditions. Check for failures between the endpoints before carrying the change into the next full-body study. The test does not establish continuous coverage, a physical fit, a safe speed or a complete low-cost system.
+The [seven-mass study](approach-range.md) kept this single virtual change fixed and tested intermediate wearer masses at 10 kg intervals under both disturbance directions and steady conditions. The test does not establish continuous coverage, a physical fit, a safe speed or a complete low-cost system.
 
 ## Reproduce
 

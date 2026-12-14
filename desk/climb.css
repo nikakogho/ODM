@@ -79,7 +79,24 @@
 :is(#posture-check,#divided-check) .posture-notes p:last-child{margin-bottom:0}
 #prior-start,#prior-posture,#prior-lateral,#prior-flank,#prior-pair{margin:18px 0}
 #divided-check .rim-pair{margin-top:0}
-#prior-weight,#prior-traction,#prior-motion{margin:18px 0}
+#prior-weight,#prior-traction,#prior-motion,#prior-approach{margin:18px 0}
+#range-check{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.4fr);gap:32px;margin:18px 0 24px}
+#range-check .range-score{margin:0}
+.range-score strong{display:block;color:#125e75;font-size:34px;letter-spacing:-1px}
+.range-plot{padding:16px;background:#f6f9fc;border-radius:14px}
+.range-filter{display:flex;gap:4px;flex-wrap:wrap}
+.range-filter button{flex:auto;min-height:38px;padding:6px;border:1px solid #b4c8d6;border-radius:7px;font-size:14px;color:#173c54;background:white}
+.range-filter button[aria-pressed=true]{color:white;background:#174965;border-color:#174965}
+#range-check table{width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#range-check :is(td,th){padding:7px 3px;text-align:left}
+#range-check tbody th{white-space:nowrap}
+#range-check tbody th strong{display:block;color:#a94319}
+#range-check td:last-child{width:52%}
+.range-share{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:5px;text-align:right}
+.range-share svg{width:100%;height:14px;display:block}
+.range-plot p{margin:0}
+@media(max-width:840px){#range-check{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:470px){.range-plot{padding:12px 8px}.range-filter{display:grid;grid-template-columns:1fr 1fr}#range-check td:last-child{width:44%}#range-check table{font-size:13px}.range-share{grid-template-columns:minmax(0,1fr) 48px}}
 #approach-check{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.4fr);gap:32px;margin:22px 0}
 .rise-keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .rise-key{padding:10px 0 0 0;border-top:4px solid #ab4819;color:#913d16;font-size:14px}
