@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "What happens to the panels when you move?",
-  "brief": "The front panel gets shorter as the knee comes up. The back changes too. Picking a better starting size helps while standing, but all four sizing options missed larger changes in the recordings. Next we will check how much comes from the way the model bends.",
+  "focus": "Why did one section of the back panel double in length?",
+  "brief": "Part of the change came from how the model drew the panel. Redistributing its points cut the largest change from 101% to 58% with the ends in the same places. We will check the recorded torso movement next.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 128,
+      "title": "How much does the assumed torso direction change the result?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The model uses shoulder markers to estimate torso direction. The source clips also have clavicle and upper back markers. These can test sensitivity before changing the panel shape.",
+      "next": "Compare the original shoulder midpoint with the midpoint of CLAV and C7 in the same pelvic frame. Check angle offsets by clip and marker completeness. Preserve original arm and leg vectors. On the 662 samples and 13 builds, compare front and back endpoint ranges, panel changes, harness issues and carried gear overlaps. Keep the original control and stop at this grid.",
+      "source": "panel-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 127,
+      "title": "Check individual surface pairs and larger errors",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Forty drawings still had a hip panel crossing an arm or hand. The intersecting pairs were unchanged across the spacing options at both body resolutions. Full redistribution improved 1,037 cases by more than one percentage point and worsened one by that much.",
+      "next": "Retain the version with redistributed points as a sensitivity check. Test the torso motion assumption next.",
+      "source": "panel-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 126,
+      "title": "Redraw the upper panels with the same endpoints",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Using standing proportions along each posed path reduced the worst mesh edge change from 100.54% to 57.51%. The 95th percentile fell from 48.60% to 40.96%. Both variants retained the same 591 harness issues and no equipment overlaps.",
+      "next": "Keep the original as the viewer control. Check individual intersections and quantify how often the peak got worse.",
+      "source": "panel-motion.md",
+      "ask": ""
+    },
+    {
       "id": 125,
       "title": "Separate front and back movement from the drawing method",
       "owner": 1,
-      "state": "Next",
-      "finding": "The worst sampled panel edge is on the back. The largest range in full panel length is on the front. The pose examples understate both.",
-      "next": "Use the same 662 recorded poses and 13 builds. Decompose departures from standing along upper-panel columns into endpoint distance, extra length along the torso and redistribution between edges. Compare before and after the final surface correction. Preserve harness and equipment flags. Stop at the fixed sample grid and choose which geometry change to test next.",
-      "source": "band-settings.md",
+      "state": "Done",
+      "finding": "Movement of the ends was the largest term in all 8,606 front cases and 8,592 back cases. In the worst back example, local spacing accounted for 46.79 points of a 100.54% increase. The last surface correction did not explain that extreme.",
+      "next": "Compare different ways to space the mesh points while keeping the ends fixed.",
+      "source": "panel-motion.md",
       "ask": ""
     },
     {
@@ -1274,6 +1304,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 127,
+      "text": "Verified individual panel intersections at two body resolutions. Also repaired missing bars on the balance display."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 126,
+      "text": "Added a live back panel comparison. The same chest and waist endpoints can give very different local edge changes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 125,
+      "text": "Separated motion of the ends, curvature and local spacing in 8,606 drawings. The largest back change was sensitive to spacing."
+    },
     {
       "date": "2026-12-14",
       "id": 124,

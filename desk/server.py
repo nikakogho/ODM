@@ -20,8 +20,8 @@ TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-mo
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
           'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands',
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion', 'fixed-motion', 'fixed-rise', 'fixed-joint',
-          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay')
-SOURCES = ['band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
+          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay', 'panel-spacing')
+SOURCES = ['panel-motion.md', 'band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
            'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
            'thigh-shape.md', 'combined.md', 'chest-edges.md', 'arm-sections.md', 'leg-conflicts.md', 'leg-drop.md', 'leg-gap.md', 'hand-coverage.md', 'hand-replay.md', 'waist-axis.md', 'waist-tilt.md', 'waist-joint.md',
            'fixed-motion.md', 'fixed-between.md', 'fixed-survey.md', 'carried-middle.md', 'carried-reverse.md', 'carried-split.md', 'carried-peak.md', 'carried-space.md',
@@ -41,7 +41,7 @@ SOURCES = ['band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md
            'contact-centre.md', 'contact-mass.md', 'adjustment.md', 'contact-convergence.md', 'fit-coverage.md', 'cost-options.md', 'fit-study.md', 'evidence-review.md', 'cost-review.md', 'operating-model.md',
            'contact-first-decision-2026-10-23.md', 'stage-09a.md']
 STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
-          '/rig-model.js': 'rig-model.js', '/rig-panels.js': 'rig-panels.js', '/rig-bands.js': 'rig-bands.js',
+          '/panel-spacing.js': 'panel-spacing.js', '/rig-model.js': 'rig-model.js', '/rig-panels.js': 'rig-panels.js', '/rig-bands.js': 'rig-bands.js',
           '/carried.js': 'carried.js', '/fixed.js': 'fixed.js', '/hand.js': 'hand.js', '/hand-view.js': 'hand-view.js',
           '/balance-view.js': 'balance-view.js', '/thigh-view.js': 'thigh-view.js', '/chest-view.js': 'chest-view.js', '/arm-view.js': 'arm-view.js', '/leg-audit.js': 'leg-audit.js', '/rig-view.js': 'rig-view.js', '/rig-audit.js': '../scripts/rig_audit.js',
           '/body-motion.js': 'body-motion.js',

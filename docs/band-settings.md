@@ -44,7 +44,7 @@ The split improved 514 drawings over three linked settings, worsened 60 and tied
 
 Every menu’s largest single-edge mismatch occurred on the left back during a right-step sample in clip 01_02. In contrast, the largest whole-path bound across upper panels moved from the left front to the right front for every build. Those bounds ranged from 26.37% to 35.80%. The shortest and longest samples came from different clips. This measures the range across recordings, not a single transition. On the shorter example, the right front ranged by a factor of 2.12 and the displayed left front by 2.09.
 
-**Next compare movement on both sides.** Separate changes in the endpoints from changes introduced when the drawing follows the torso. Keep the actual right-step samples and check the front and back together before changing the layout.
+The [front and back comparison](panel-motion.md) separates changes in the endpoints from changes introduced when the drawing follows the torso. It retains the individual right-step samples.
 
 ## Reproduction
 

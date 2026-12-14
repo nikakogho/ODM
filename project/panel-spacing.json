@@ -1,0 +1,1912 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "spacingSha256": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+  "rule": "Lower the worst peak without raising the 95th percentile or adding any tracked issue or gear overlap.",
+  "sampled": {
+    "n": 8606,
+    "base": {
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "growth": {
+        "median": 16.6565616,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "shortening": {
+        "median": 20.13000522,
+        "p95": 39.11876222,
+        "worst": 61.61134521
+      },
+      "smaller": 0,
+      "bigger": 0,
+      "same": 8606,
+      "newIssues": 0,
+      "issueTypes": {},
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02"
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "retained": false
+    },
+    "half": {
+      "peak": {
+        "median": 20.20879894,
+        "p95": 43.76599831,
+        "worst": 77.14605444
+      },
+      "growth": {
+        "median": 16.65152099,
+        "p95": 43.74042117,
+        "worst": 77.14605444
+      },
+      "shortening": {
+        "median": 20.13000485,
+        "p95": 39.02067653,
+        "worst": 55.58679334
+      },
+      "smaller": 3508,
+      "bigger": 1370,
+      "same": 3728,
+      "newIssues": 0,
+      "issueTypes": {},
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02"
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "retained": true
+    },
+    "full": {
+      "peak": {
+        "median": 20.2110283,
+        "p95": 40.96304616,
+        "worst": 57.50651583
+      },
+      "growth": {
+        "median": 16.64998407,
+        "p95": 40.49091511,
+        "worst": 57.50651583
+      },
+      "shortening": {
+        "median": 20.13000448,
+        "p95": 38.85620709,
+        "worst": 49.60229963
+      },
+      "smaller": 3630,
+      "bigger": 1520,
+      "same": 3456,
+      "newIssues": 0,
+      "issueTypes": {},
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02"
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "retained": true
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "base": {
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "growth": {
+          "median": 22.39630909,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "shortening": {
+          "median": 23.82549943,
+          "p95": 42.58709893,
+          "worst": 61.61134521
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 4069,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 23.92639424,
+          "p95": 50.91125036,
+          "worst": 77.14605444
+        },
+        "growth": {
+          "median": 22.33086543,
+          "p95": 50.91125036,
+          "worst": 77.14605444
+        },
+        "shortening": {
+          "median": 23.82549855,
+          "p95": 42.24963958,
+          "worst": 55.58679334
+        },
+        "smaller": 2038,
+        "bigger": 564,
+        "same": 1467,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 23.92639456,
+          "p95": 45.27500167,
+          "worst": 57.50651583
+        },
+        "growth": {
+          "median": 22.28498486,
+          "p95": 45.14928917,
+          "worst": 57.50651583
+        },
+        "shortening": {
+          "median": 23.82549766,
+          "p95": 41.60425035,
+          "worst": 49.60229963
+        },
+        "smaller": 2085,
+        "bigger": 629,
+        "same": 1355,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "base": {
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "growth": {
+          "median": 14.72775855,
+          "p95": 32.69747595,
+          "worst": 55.73284405
+        },
+        "shortening": {
+          "median": 18.16834223,
+          "p95": 33.86798111,
+          "worst": 41.54069773
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 4537,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_04"
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 18.34124212,
+          "p95": 34.27150268,
+          "worst": 48.10139686
+        },
+        "growth": {
+          "median": 14.72775845,
+          "p95": 31.86310576,
+          "worst": 48.10139686
+        },
+        "shortening": {
+          "median": 18.16834223,
+          "p95": 33.86798369,
+          "worst": 41.54069719
+        },
+        "smaller": 1470,
+        "bigger": 806,
+        "same": 2261,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_04"
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 18.34124132,
+          "p95": 34.07433111,
+          "worst": 42.35802178
+        },
+        "growth": {
+          "median": 14.72775836,
+          "p95": 31.4006918,
+          "worst": 42.35802178
+        },
+        "shortening": {
+          "median": 18.16834223,
+          "p95": 33.84240939,
+          "worst": 41.54069666
+        },
+        "smaller": 1545,
+        "bigger": 891,
+        "same": 2101,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_04"
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "growth": {
+          "median": 16.27198729,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "shortening": {
+          "median": 19.88640251,
+          "p95": 37.84213865,
+          "worst": 48.9154822
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 41.20199768,
+          "worst": 62.12214416
+        },
+        "growth": {
+          "median": 16.27198705,
+          "p95": 41.20199768,
+          "worst": 62.12214416
+        },
+        "shortening": {
+          "median": 19.88640251,
+          "p95": 37.80281287,
+          "worst": 45.83444348
+        },
+        "smaller": 244,
+        "bigger": 122,
+        "same": 296,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 39.57048924,
+          "worst": 52.58905372
+        },
+        "growth": {
+          "median": 16.27198681,
+          "p95": 39.16125332,
+          "worst": 52.58905372
+        },
+        "shortening": {
+          "median": 19.88640251,
+          "p95": 37.66618362,
+          "worst": 43.68204273
+        },
+        "smaller": 254,
+        "bigger": 138,
+        "same": 270,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "growth": {
+          "median": 16.45629284,
+          "p95": 37.05591779,
+          "worst": 61.93653921
+        },
+        "shortening": {
+          "median": 19.9512087,
+          "p95": 37.1846037,
+          "worst": 43.12533954
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 37.63361621,
+          "worst": 52.57066249
+        },
+        "growth": {
+          "median": 16.45629243,
+          "p95": 35.46748525,
+          "worst": 52.57066249
+        },
+        "shortening": {
+          "median": 19.9512087,
+          "p95": 37.18459871,
+          "worst": 42.90600009
+        },
+        "smaller": 265,
+        "bigger": 108,
+        "same": 289,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 37.18459373,
+          "worst": 47.53145258
+        },
+        "growth": {
+          "median": 16.45629202,
+          "p95": 33.96458227,
+          "worst": 47.53145258
+        },
+        "shortening": {
+          "median": 19.9512087,
+          "p95": 37.18459373,
+          "worst": 42.90600181
+        },
+        "smaller": 269,
+        "bigger": 118,
+        "same": 275,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "growth": {
+          "median": 15.44010614,
+          "p95": 35.83867643,
+          "worst": 60.32438142
+        },
+        "shortening": {
+          "median": 19.41461673,
+          "p95": 34.31009934,
+          "worst": 40.47657746
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 35.87411006,
+          "worst": 52.37136053
+        },
+        "growth": {
+          "median": 15.44010186,
+          "p95": 34.49667043,
+          "worst": 52.37136053
+        },
+        "shortening": {
+          "median": 19.41461676,
+          "p95": 34.31010012,
+          "worst": 40.47657887
+        },
+        "smaller": 152,
+        "bigger": 165,
+        "same": 345,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 35.27354907,
+          "worst": 46.67518974
+        },
+        "growth": {
+          "median": 15.44009758,
+          "p95": 33.65839006,
+          "worst": 46.67518974
+        },
+        "shortening": {
+          "median": 19.41461679,
+          "p95": 34.3101009,
+          "worst": 40.47658028
+        },
+        "smaller": 169,
+        "bigger": 183,
+        "same": 310,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "growth": {
+          "median": 16.01719778,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "shortening": {
+          "median": 19.71331007,
+          "p95": 36.90068987,
+          "worst": 50.04088919
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 43.94230432,
+          "worst": 65.54827479
+        },
+        "growth": {
+          "median": 16.00301061,
+          "p95": 43.94230432,
+          "worst": 65.54827479
+        },
+        "shortening": {
+          "median": 19.71331006,
+          "p95": 36.76619886,
+          "worst": 45.606108
+        },
+        "smaller": 227,
+        "bigger": 116,
+        "same": 319,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 40.5233564,
+          "worst": 53.3649555
+        },
+        "growth": {
+          "median": 16.00345504,
+          "p95": 40.5233564,
+          "worst": 53.3649555
+        },
+        "shortening": {
+          "median": 19.71331004,
+          "p95": 36.40250226,
+          "worst": 42.43182823
+        },
+        "smaller": 244,
+        "bigger": 137,
+        "same": 281,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "growth": {
+          "median": 17.40660641,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "shortening": {
+          "median": 20.34732822,
+          "p95": 40.93486079,
+          "worst": 58.77410973
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.3805839,
+          "p95": 50.80279477,
+          "worst": 77.14605444
+        },
+        "growth": {
+          "median": 17.38855437,
+          "p95": 50.80279477,
+          "worst": 77.14605444
+        },
+        "shortening": {
+          "median": 20.34732801,
+          "p95": 40.93486286,
+          "worst": 52.82734324
+        },
+        "smaller": 320,
+        "bigger": 80,
+        "same": 262,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.37975762,
+          "p95": 44.12763048,
+          "worst": 57.50651583
+        },
+        "growth": {
+          "median": 17.35805056,
+          "p95": 44.12763048,
+          "worst": 57.50651583
+        },
+        "shortening": {
+          "median": 20.3473278,
+          "p95": 40.92600111,
+          "worst": 46.96510491
+        },
+        "smaller": 327,
+        "bigger": 91,
+        "same": 244,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "growth": {
+          "median": 16.4456287,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "shortening": {
+          "median": 19.99264031,
+          "p95": 39.89567954,
+          "worst": 55.88552071
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.06106723,
+          "p95": 47.54706012,
+          "worst": 71.26221256
+        },
+        "growth": {
+          "median": 16.41748038,
+          "p95": 47.54706012,
+          "worst": 71.26221256
+        },
+        "shortening": {
+          "median": 19.99264031,
+          "p95": 39.72703892,
+          "worst": 49.95529175
+        },
+        "smaller": 238,
+        "bigger": 139,
+        "same": 285,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.07370465,
+          "p95": 42.62731335,
+          "worst": 54.69069046
+        },
+        "growth": {
+          "median": 16.39739506,
+          "p95": 42.62731335,
+          "worst": 54.69069046
+        },
+        "shortening": {
+          "median": 19.99264031,
+          "p95": 39.03352869,
+          "worst": 46.0257665
+        },
+        "smaller": 246,
+        "bigger": 151,
+        "same": 265,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "growth": {
+          "median": 17.27989222,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "shortening": {
+          "median": 20.45409533,
+          "p95": 41.15318088,
+          "worst": 51.77193188
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 42.17554703,
+          "worst": 62.3750024
+        },
+        "growth": {
+          "median": 17.27989191,
+          "p95": 41.35149658,
+          "worst": 62.3750024
+        },
+        "shortening": {
+          "median": 20.45409533,
+          "p95": 41.1531828,
+          "worst": 49.62436798
+        },
+        "smaller": 330,
+        "bigger": 76,
+        "same": 256,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 41.15318471,
+          "worst": 52.95835652
+        },
+        "growth": {
+          "median": 17.2798916,
+          "p95": 38.78880107,
+          "worst": 52.95835652
+        },
+        "shortening": {
+          "median": 20.45409533,
+          "p95": 41.15318471,
+          "worst": 47.48558492
+        },
+        "smaller": 332,
+        "bigger": 85,
+        "same": 245,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "short": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "growth": {
+          "median": 18.23029516,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "shortening": {
+          "median": 20.84231932,
+          "p95": 42.95175296,
+          "worst": 61.61134521
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.86641918,
+          "p95": 46.94798528,
+          "worst": 71.97687997
+        },
+        "growth": {
+          "median": 18.2302948,
+          "p95": 46.94798528,
+          "worst": 71.97687997
+        },
+        "shortening": {
+          "median": 20.84231922,
+          "p95": 42.77949046,
+          "worst": 55.58679334
+        },
+        "smaller": 373,
+        "bigger": 51,
+        "same": 238,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.86641903,
+          "p95": 42.70835041,
+          "worst": 56.20681786
+        },
+        "growth": {
+          "median": 18.23029444,
+          "p95": 42.3579389,
+          "worst": 56.20681786
+        },
+        "shortening": {
+          "median": 20.84231912,
+          "p95": 42.51921976,
+          "worst": 49.60229963
+        },
+        "smaller": 379,
+        "bigger": 53,
+        "same": 230,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "tall": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "growth": {
+          "median": 15.86878277,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "shortening": {
+          "median": 19.74433816,
+          "p95": 36.53748306,
+          "worst": 45.05300674
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 39.65180745,
+          "worst": 59.30399267
+        },
+        "growth": {
+          "median": 15.86878252,
+          "p95": 39.65180745,
+          "worst": 59.30399267
+        },
+        "shortening": {
+          "median": 19.74433817,
+          "p95": 36.5211785,
+          "worst": 43.18260443
+        },
+        "smaller": 211,
+        "bigger": 143,
+        "same": 308,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 38.44466383,
+          "worst": 51.07979261
+        },
+        "growth": {
+          "median": 15.86878228,
+          "p95": 37.84492824,
+          "worst": 51.07979261
+        },
+        "shortening": {
+          "median": 19.74433819,
+          "p95": 36.50487397,
+          "worst": 42.59312169
+        },
+        "smaller": 224,
+        "bigger": 154,
+        "same": 284,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "light": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "growth": {
+          "median": 16.92642842,
+          "p95": 39.12451345,
+          "worst": 66.18683766
+        },
+        "shortening": {
+          "median": 20.23325186,
+          "p95": 38.75731625,
+          "worst": 45.94952373
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 38.78598147,
+          "worst": 55.86295024
+        },
+        "growth": {
+          "median": 16.92642815,
+          "p95": 37.42736882,
+          "worst": 55.86295024
+        },
+        "shortening": {
+          "median": 20.23325186,
+          "p95": 38.75731613,
+          "worst": 45.04446253
+        },
+        "smaller": 312,
+        "bigger": 73,
+        "same": 277,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 38.75731601,
+          "worst": 49.24992038
+        },
+        "growth": {
+          "median": 16.92642788,
+          "p95": 35.71674632,
+          "worst": 49.24992038
+        },
+        "shortening": {
+          "median": 20.23325186,
+          "p95": 38.75731601,
+          "worst": 44.14202522
+        },
+        "smaller": 314,
+        "bigger": 79,
+        "same": 269,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "growth": {
+          "median": 16.92115783,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "shortening": {
+          "median": 20.15769304,
+          "p95": 40.77325118,
+          "worst": 57.22622244
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 49.01809944,
+          "worst": 73.92175831
+        },
+        "growth": {
+          "median": 16.92475613,
+          "p95": 49.01809944,
+          "worst": 73.92175831
+        },
+        "shortening": {
+          "median": 20.15769304,
+          "p95": 40.31626585,
+          "worst": 51.06001542
+        },
+        "smaller": 258,
+        "bigger": 126,
+        "same": 278,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 43.89596882,
+          "worst": 56.55435015
+        },
+        "growth": {
+          "median": 16.93032281,
+          "p95": 43.89596882,
+          "worst": 56.55435015
+        },
+        "shortening": {
+          "median": 20.15769304,
+          "p95": 39.61136726,
+          "worst": 46.35912154
+        },
+        "smaller": 270,
+        "bigger": 136,
+        "same": 256,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "growth": {
+          "median": 17.58348925,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "shortening": {
+          "median": 20.66906354,
+          "p95": 41.77736314,
+          "worst": 56.88968897
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 46.93049644,
+          "worst": 72.17872234
+        },
+        "growth": {
+          "median": 17.58348912,
+          "p95": 46.93049644,
+          "worst": 72.17872234
+        },
+        "shortening": {
+          "median": 20.66906354,
+          "p95": 41.77736284,
+          "worst": 52.55256888
+        },
+        "smaller": 366,
+        "bigger": 56,
+        "same": 240,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 42.60743534,
+          "worst": 56.98220345
+        },
+        "growth": {
+          "median": 17.58348898,
+          "p95": 41.57371259,
+          "worst": 56.98220345
+        },
+        "shortening": {
+          "median": 20.66906354,
+          "p95": 41.76998128,
+          "worst": 48.25524793
+        },
+        "smaller": 369,
+        "bigger": 58,
+        "same": 235,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "growth": {
+          "median": 16.04320175,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "shortening": {
+          "median": 19.76368815,
+          "p95": 36.476413,
+          "worst": 46.11979469
+        },
+        "smaller": 0,
+        "bigger": 0,
+        "same": 662,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": false
+      },
+      "half": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 39.07891656,
+          "worst": 58.79607769
+        },
+        "growth": {
+          "median": 16.04319607,
+          "p95": 39.07891656,
+          "worst": 58.79607769
+        },
+        "shortening": {
+          "median": 19.76368816,
+          "p95": 36.47641432,
+          "worst": 43.74178436
+        },
+        "smaller": 212,
+        "bigger": 115,
+        "same": 335,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      },
+      "full": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 38.09945515,
+          "worst": 50.55413128
+        },
+        "growth": {
+          "median": 16.04319038,
+          "p95": 37.27620982,
+          "worst": 50.55413128
+        },
+        "shortening": {
+          "median": 19.76368817,
+          "p95": 36.47641564,
+          "worst": 42.09435005
+        },
+        "smaller": 233,
+        "bigger": 137,
+        "same": 292,
+        "newIssues": 0,
+        "issueTypes": {},
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02"
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "retained": true
+      }
+    }
+  }
+}

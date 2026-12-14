@@ -26,7 +26,7 @@ const balanceView=(()=>{
     const low=v<.10;
     return `<td class="balance-cell${low?' below':''}">
       <b>${(v*100).toFixed(2)}%</b>${low?' <span>Low</span>':''}
-      <div class="balance-scale" aria-hidden="true"><i style="width:${(v*200).toFixed(2)}%"></i></div>
+      <div class="balance-scale" aria-hidden="true"><svg><rect width="${(v*200).toFixed(2)}%" height="100%" rx="1"/></svg></div>
     </td>`;
   }
   function example(data,kg){

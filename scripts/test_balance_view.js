@@ -10,6 +10,8 @@ test('nine cells per mass show only the fine run with the requested allocation a
   for(const kg of [60,110,120]){
     const html=view.chart(data,kg);
     assert.equal((html.match(/class="balance-scale"/g)||[]).length,9);
+    assert.doesNotMatch(html,/style=/);
+    const widths=Array.from(html.matchAll(/<rect width="([.\d]+)%"/g),m=>m[1]);
     const displayed=Array.from(html.matchAll(/<b>([.\d]+)%<\/b>/g),m=>m[1]);
     let index=0,low=0;
     for(const fraction of [.4,.45,.5])for(const sign of [0,1,-1]){
@@ -21,6 +23,7 @@ test('nine cells per mass show only the fine run with the requested allocation a
         assert.equal(row.kg,kg);
       }
       const v=row.support.minimum_share;
+      assert.equal(widths[index],(v*200).toFixed(2));
       assert.equal(displayed[index++],(v*100).toFixed(2));
       if(v<.1)low++;
     }

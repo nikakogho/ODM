@@ -1,0 +1,2308 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "peak": {
+      "median": 20.20879927,
+      "p95": 48.60387716,
+      "worst": 100.54343849
+    },
+    "harness": 591,
+    "gear": 0,
+    "front": {
+      "before": {
+        "median": 15.11534312,
+        "p95": 37.59454689,
+        "worst": 51.18117749
+      },
+      "after": {
+        "median": 15.11534312,
+        "p95": 38.07607372,
+        "worst": 61.61134521
+      },
+      "dominant": {
+        "ends": 8606,
+        "bend": 0,
+        "spacing": 0
+      },
+      "correction": {
+        "bigger": 475,
+        "smaller": 2,
+        "same": 8129
+      },
+      "worstBefore": {
+        "profile": "short",
+        "clip": "01_02",
+        "group": "right-step",
+        "harness": false,
+        "gear": false,
+        "panel": "R front",
+        "column": 0,
+        "edge": 1,
+        "raw": {
+          "change": -51.18117749,
+          "ends": -48.5713559,
+          "bend": 1.7823571,
+          "spacing": -4.3921787
+        },
+        "final": {
+          "change": -51.18058259,
+          "ends": -49.71503496,
+          "bend": 0.15297445,
+          "spacing": -1.61852208
+        }
+      },
+      "worstAfter": {
+        "profile": "short",
+        "clip": "01_02",
+        "group": "right-step",
+        "harness": false,
+        "gear": false,
+        "panel": "R front",
+        "column": 0,
+        "edge": 0,
+        "raw": {
+          "change": -40.19376792,
+          "ends": -48.57135506,
+          "bend": 1.78235707,
+          "spacing": 6.59523007
+        },
+        "final": {
+          "change": -61.61134521,
+          "ends": -49.7150341,
+          "bend": 0.15297445,
+          "spacing": -12.04928556
+        }
+      }
+    },
+    "back": {
+      "before": {
+        "median": 14.92811077,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "after": {
+        "median": 14.97096708,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "dominant": {
+        "ends": 8592,
+        "bend": 0,
+        "spacing": 14
+      },
+      "correction": {
+        "bigger": 687,
+        "smaller": 0,
+        "same": 7919
+      },
+      "worstBefore": {
+        "profile": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "harness": false,
+        "gear": false,
+        "panel": "L back",
+        "column": 0,
+        "edge": 0,
+        "raw": {
+          "change": 100.54343849,
+          "ends": 42.22678963,
+          "bend": 11.53635177,
+          "spacing": 46.78029709
+        },
+        "final": {
+          "change": 100.54343849,
+          "ends": 42.22678963,
+          "bend": 11.52188036,
+          "spacing": 46.7947685
+        }
+      },
+      "worstAfter": {
+        "profile": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "harness": false,
+        "gear": false,
+        "panel": "L back",
+        "column": 0,
+        "edge": 0,
+        "raw": {
+          "change": 100.54343849,
+          "ends": 42.22678963,
+          "bend": 11.53635177,
+          "spacing": 46.78029709
+        },
+        "final": {
+          "change": 100.54343849,
+          "ends": 42.22678963,
+          "bend": 11.52188036,
+          "spacing": 46.7947685
+        }
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "peak": {
+        "median": 23.92639392,
+        "p95": 59.37894417,
+        "worst": 100.54343849
+      },
+      "harness": 153,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 22.91678175,
+          "p95": 40.42636291,
+          "worst": 51.18117749
+        },
+        "after": {
+          "median": 22.91678175,
+          "p95": 41.79666433,
+          "worst": 61.61134521
+        },
+        "dominant": {
+          "ends": 4069,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 423,
+          "smaller": 0,
+          "same": 3646
+        },
+        "worstBefore": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -51.18117749,
+            "ends": -48.5713559,
+            "bend": 1.7823571,
+            "spacing": -4.3921787
+          },
+          "final": {
+            "change": -51.18058259,
+            "ends": -49.71503496,
+            "bend": 0.15297445,
+            "spacing": -1.61852208
+          }
+        },
+        "worstAfter": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -40.19376792,
+            "ends": -48.57135506,
+            "bend": 1.78235707,
+            "spacing": 6.59523007
+          },
+          "final": {
+            "change": -61.61134521,
+            "ends": -49.7150341,
+            "bend": 0.15297445,
+            "spacing": -12.04928556
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 22.06603559,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "after": {
+          "median": 22.06603559,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "dominant": {
+          "ends": 4055,
+          "bend": 0,
+          "spacing": 14
+        },
+        "correction": {
+          "bigger": 311,
+          "smaller": 0,
+          "same": 3758
+        },
+        "worstBefore": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.53635177,
+            "spacing": 46.78029709
+          },
+          "final": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.52188036,
+            "spacing": 46.7947685
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.53635177,
+            "spacing": 46.78029709
+          },
+          "final": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.52188036,
+            "spacing": 46.7947685
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "peak": {
+        "median": 18.34124292,
+        "p95": 34.62072305,
+        "worst": 55.73284405
+      },
+      "harness": 438,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 12.94934368,
+          "p95": 30.50159094,
+          "worst": 40.71107841
+        },
+        "after": {
+          "median": 12.94934368,
+          "p95": 30.50159094,
+          "worst": 40.80814703
+        },
+        "dominant": {
+          "ends": 4537,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 52,
+          "smaller": 2,
+          "same": 4483
+        },
+        "worstBefore": {
+          "profile": "short",
+          "clip": "01_04",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 4,
+          "raw": {
+            "change": -40.71107841,
+            "ends": -40.72713296,
+            "bend": 0.01609267,
+            "spacing": -3.812e-05
+          },
+          "final": {
+            "change": -40.71107841,
+            "ends": -40.72713296,
+            "bend": 0.01609267,
+            "spacing": -3.812e-05
+          }
+        },
+        "worstAfter": {
+          "profile": "short",
+          "clip": "01_04",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L front",
+          "column": 4,
+          "edge": 0,
+          "raw": {
+            "change": -40.6620411,
+            "ends": -40.6660497,
+            "bend": 0.0039998,
+            "spacing": 8.8e-06
+          },
+          "final": {
+            "change": -40.80814703,
+            "ends": -40.6837435,
+            "bend": 0.00343035,
+            "spacing": -0.12783388
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 12.80811515,
+          "p95": 32.59567833,
+          "worst": 55.73284405
+        },
+        "after": {
+          "median": 12.82441387,
+          "p95": 32.59567833,
+          "worst": 55.73284405
+        },
+        "dominant": {
+          "ends": 4537,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 376,
+          "smaller": 0,
+          "same": 4161
+        },
+        "worstBefore": {
+          "profile": "larger-shorter",
+          "clip": "01_04",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R back",
+          "column": 4,
+          "edge": 0,
+          "raw": {
+            "change": 55.73284405,
+            "ends": 35.25102079,
+            "bend": 5.26122166,
+            "spacing": 15.2206016
+          },
+          "final": {
+            "change": 55.73284405,
+            "ends": 35.25102079,
+            "bend": 5.21892859,
+            "spacing": 15.26289467
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-shorter",
+          "clip": "01_04",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R back",
+          "column": 4,
+          "edge": 0,
+          "raw": {
+            "change": 55.73284405,
+            "ends": 35.25102079,
+            "bend": 5.26122166,
+            "spacing": 15.2206016
+          },
+          "final": {
+            "change": 55.73284405,
+            "ends": 35.25102079,
+            "bend": 5.21892859,
+            "spacing": 15.26289467
+          }
+        }
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "peak": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276
+      },
+      "harness": 34,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 14.43589215,
+          "p95": 36.25983764,
+          "worst": 42.45078695
+        },
+        "after": {
+          "median": 14.43589215,
+          "p95": 36.25983764,
+          "worst": 48.9154822
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 29,
+          "smaller": 0,
+          "same": 633
+        },
+        "worstBefore": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -42.45078695,
+            "ends": -42.32253967,
+            "bend": 0.67967852,
+            "spacing": -0.8079258
+          },
+          "final": {
+            "change": -42.45078293,
+            "ends": -42.85001383,
+            "bend": 0.09670635,
+            "spacing": 0.30252455
+          }
+        },
+        "worstAfter": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -40.37494651,
+            "ends": -42.3225395,
+            "bend": 0.67967852,
+            "spacing": 1.26791447
+          },
+          "final": {
+            "change": -48.9154822,
+            "ends": -42.85001366,
+            "bend": 0.09670635,
+            "spacing": -6.1621749
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 14.11364537,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "after": {
+          "median": 14.11364537,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 51,
+          "smaller": 0,
+          "same": 611
+        },
+        "worstBefore": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 77.77734276,
+            "ends": 38.19057168,
+            "bend": 8.32000134,
+            "spacing": 31.26676973
+          },
+          "final": {
+            "change": 77.77734276,
+            "ends": 38.19057168,
+            "bend": 8.27637363,
+            "spacing": 31.31039745
+          }
+        },
+        "worstAfter": {
+          "profile": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 77.77734276,
+            "ends": 38.19057168,
+            "bend": 8.32000134,
+            "spacing": 31.26676973
+          },
+          "final": {
+            "change": 77.77734276,
+            "ends": 38.19057168,
+            "bend": 8.27637363,
+            "spacing": 31.31039745
+          }
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "peak": {
+        "median": 20.11020324,
+        "p95": 38.29397742,
+        "worst": 61.93653921
+      },
+      "harness": 57,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 14.47890018,
+          "p95": 36.06292608,
+          "worst": 42.15687212
+        },
+        "after": {
+          "median": 14.47890018,
+          "p95": 36.06292608,
+          "worst": 43.12533954
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 6,
+          "smaller": 0,
+          "same": 656
+        },
+        "worstBefore": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -42.15687212,
+            "ends": -42.16609601,
+            "bend": 0.00944625,
+            "spacing": -0.00022236
+          },
+          "final": {
+            "change": -43.12533954,
+            "ends": -42.37362341,
+            "bend": 0.03398733,
+            "spacing": -0.78570346
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -42.15687212,
+            "ends": -42.16609601,
+            "bend": 0.00944625,
+            "spacing": -0.00022236
+          },
+          "final": {
+            "change": -43.12533954,
+            "ends": -42.37362341,
+            "bend": 0.03398733,
+            "spacing": -0.78570346
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 14.07877238,
+          "p95": 37.05591779,
+          "worst": 61.93653921
+        },
+        "after": {
+          "median": 14.07877238,
+          "p95": 37.05591779,
+          "worst": 61.93653921
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 2,
+          "smaller": 0,
+          "same": 660
+        },
+        "worstBefore": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 61.93653921,
+            "ends": 37.69486156,
+            "bend": 5.55773339,
+            "spacing": 18.68394426
+          },
+          "final": {
+            "change": 61.93653921,
+            "ends": 37.69486156,
+            "bend": 5.50992386,
+            "spacing": 18.7317538
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 61.93653921,
+            "ends": 37.69486156,
+            "bend": 5.55773339,
+            "spacing": 18.68394426
+          },
+          "final": {
+            "change": 61.93653921,
+            "ends": 37.69486156,
+            "bend": 5.50992386,
+            "spacing": 18.7317538
+          }
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "peak": {
+        "median": 19.66765274,
+        "p95": 36.5639999,
+        "worst": 60.32438142
+      },
+      "harness": 41,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 13.16398809,
+          "p95": 32.89469303,
+          "worst": 38.50500845
+        },
+        "after": {
+          "median": 13.16398809,
+          "p95": 32.89469303,
+          "worst": 39.99134278
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 9,
+          "smaller": 0,
+          "same": 653
+        },
+        "worstBefore": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -38.50500845,
+            "ends": -38.54603773,
+            "bend": 0.05333845,
+            "spacing": -0.01230918
+          },
+          "final": {
+            "change": -38.55813406,
+            "ends": -38.76878932,
+            "bend": 0.03164022,
+            "spacing": 0.17901504
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -38.47710826,
+            "ends": -38.54603763,
+            "bend": 0.05333845,
+            "spacing": 0.01559092
+          },
+          "final": {
+            "change": -39.99134278,
+            "ends": -38.76878922,
+            "bend": 0.03164022,
+            "spacing": -1.25419378
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 12.77388681,
+          "p95": 35.76359898,
+          "worst": 60.32438142
+        },
+        "after": {
+          "median": 12.77388681,
+          "p95": 35.76359898,
+          "worst": 60.32438142
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 25,
+          "smaller": 0,
+          "same": 637
+        },
+        "worstBefore": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 60.32438142,
+            "ends": 34.11510869,
+            "bend": 5.95482222,
+            "spacing": 20.25445051
+          },
+          "final": {
+            "change": 60.32438142,
+            "ends": 34.11510869,
+            "bend": 5.89321015,
+            "spacing": 20.31606258
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 60.32438142,
+            "ends": 34.11510869,
+            "bend": 5.95482222,
+            "spacing": 20.25445051
+          },
+          "final": {
+            "change": 60.32438142,
+            "ends": 34.11510869,
+            "bend": 5.89321015,
+            "spacing": 20.31606258
+          }
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "peak": {
+        "median": 19.8757853,
+        "p95": 50.11684224,
+        "worst": 84.72101035
+      },
+      "harness": 37,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 13.89771842,
+          "p95": 34.82490018,
+          "worst": 41.27262551
+        },
+        "after": {
+          "median": 13.89771842,
+          "p95": 35.18329527,
+          "worst": 50.04088919
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 62,
+          "smaller": 1,
+          "same": 599
+        },
+        "worstBefore": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -41.27262551,
+            "ends": -40.64555356,
+            "bend": 1.19070325,
+            "spacing": -1.81777519
+          },
+          "final": {
+            "change": -41.27258297,
+            "ends": -41.30525029,
+            "bend": 0.11447569,
+            "spacing": -0.08180836
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -36.35921331,
+            "ends": -40.5414697,
+            "bend": 1.22379588,
+            "spacing": 2.95846051
+          },
+          "final": {
+            "change": -50.04088919,
+            "ends": -41.19833373,
+            "bend": 0.11962617,
+            "spacing": -8.96218163
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 13.61457302,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "after": {
+          "median": 13.68993854,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "dominant": {
+          "ends": 659,
+          "bend": 0,
+          "spacing": 3
+        },
+        "correction": {
+          "bigger": 99,
+          "smaller": 0,
+          "same": 563
+        },
+        "worstBefore": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 84.72101035,
+            "ends": 36.74731503,
+            "bend": 9.66200945,
+            "spacing": 38.31168587
+          },
+          "final": {
+            "change": 84.72101035,
+            "ends": 36.74731503,
+            "bend": 9.62822402,
+            "spacing": 38.3454713
+          }
+        },
+        "worstAfter": {
+          "profile": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 84.72101035,
+            "ends": 36.74731503,
+            "bend": 9.66200945,
+            "spacing": 38.31168587
+          },
+          "final": {
+            "change": 84.72101035,
+            "ends": 36.74731503,
+            "bend": 9.62822402,
+            "spacing": 38.3454713
+          }
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "peak": {
+        "median": 20.38141034,
+        "p95": 59.67352785,
+        "worst": 100.54343849
+      },
+      "harness": 36,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 15.73425639,
+          "p95": 39.72414676,
+          "worst": 48.34654531
+        },
+        "after": {
+          "median": 15.73425639,
+          "p95": 40.42295176,
+          "worst": 58.77410973
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 66,
+          "smaller": 1,
+          "same": 595
+        },
+        "worstBefore": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -48.34654531,
+            "ends": -46.25114626,
+            "bend": 2.02350705,
+            "spacing": -4.1189061
+          },
+          "final": {
+            "change": -48.34647141,
+            "ends": -47.05549428,
+            "bend": 0.17518944,
+            "spacing": -1.46616657
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -37.72763079,
+            "ends": -46.25114601,
+            "bend": 2.02350704,
+            "spacing": 6.50000818
+          },
+          "final": {
+            "change": -58.77410973,
+            "ends": -47.05549403,
+            "bend": 0.17518943,
+            "spacing": -11.89380513
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 15.51267622,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "after": {
+          "median": 15.55253408,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "dominant": {
+          "ends": 658,
+          "bend": 0,
+          "spacing": 4
+        },
+        "correction": {
+          "bigger": 88,
+          "smaller": 0,
+          "same": 574
+        },
+        "worstBefore": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.53635177,
+            "spacing": 46.78029709
+          },
+          "final": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.52188036,
+            "spacing": 46.7947685
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.53635177,
+            "spacing": 46.78029709
+          },
+          "final": {
+            "change": 100.54343849,
+            "ends": 42.22678963,
+            "bend": 11.52188036,
+            "spacing": 46.7947685
+          }
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "peak": {
+        "median": 20.04823111,
+        "p95": 55.60522677,
+        "worst": 92.18116962
+      },
+      "harness": 24,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 14.68950009,
+          "p95": 37.24323081,
+          "worst": 45.2850055
+        },
+        "after": {
+          "median": 14.68950009,
+          "p95": 38.59835533,
+          "worst": 55.88552071
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 80,
+          "smaller": 0,
+          "same": 582
+        },
+        "worstBefore": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -45.2850055,
+            "ends": -43.48364038,
+            "bend": 2.08194959,
+            "spacing": -3.88331471
+          },
+          "final": {
+            "change": -45.28487931,
+            "ends": -44.16551914,
+            "bend": 0.14114862,
+            "spacing": -1.26050879
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -35.18867668,
+            "ends": -43.48364026,
+            "bend": 2.08194958,
+            "spacing": 6.213014
+          },
+          "final": {
+            "change": -55.88552071,
+            "ends": -44.16551901,
+            "bend": 0.14114862,
+            "spacing": -11.86115032
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 14.41821794,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "after": {
+          "median": 14.51427308,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "dominant": {
+          "ends": 659,
+          "bend": 0,
+          "spacing": 3
+        },
+        "correction": {
+          "bigger": 132,
+          "smaller": 0,
+          "same": 530
+        },
+        "worstBefore": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 92.18116962,
+            "ends": 39.62073664,
+            "bend": 10.72476678,
+            "spacing": 41.8356662
+          },
+          "final": {
+            "change": 92.18116962,
+            "ends": 39.62073664,
+            "bend": 10.72251868,
+            "spacing": 41.8379143
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 92.18116962,
+            "ends": 39.62073664,
+            "bend": 10.72476678,
+            "spacing": 41.8356662
+          },
+          "final": {
+            "change": 92.18116962,
+            "ends": 39.62073664,
+            "bend": 10.72251868,
+            "spacing": 41.8379143
+          }
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "peak": {
+        "median": 20.49613202,
+        "p95": 43.90339216,
+        "worst": 74.99249094
+      },
+      "harness": 45,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 16.01277079,
+          "p95": 40.41729001,
+          "worst": 47.06456253
+        },
+        "after": {
+          "median": 16.01277079,
+          "p95": 40.41729001,
+          "worst": 51.77193188
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 16,
+          "smaller": 0,
+          "same": 646
+        },
+        "worstBefore": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -47.06456253,
+            "ends": -47.06700811,
+            "bend": 0.36367135,
+            "spacing": -0.36122577
+          },
+          "final": {
+            "change": -47.06469328,
+            "ends": -47.55287809,
+            "bend": 0.07621279,
+            "spacing": 0.41197203
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -46.15401757,
+            "ends": -47.06700772,
+            "bend": 0.36367134,
+            "spacing": 0.54931881
+          },
+          "final": {
+            "change": -51.77193188,
+            "ends": -47.5528777,
+            "bend": 0.07621279,
+            "spacing": -4.29526698
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 15.72246962,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "after": {
+          "median": 15.72246962,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 3,
+          "smaller": 0,
+          "same": 659
+        },
+        "worstBefore": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 74.99249094,
+            "ends": 42.76116901,
+            "bend": 7.06792502,
+            "spacing": 25.16339691
+          },
+          "final": {
+            "change": 74.99249094,
+            "ends": 42.76116901,
+            "bend": 6.99634434,
+            "spacing": 25.23497759
+          }
+        },
+        "worstAfter": {
+          "profile": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 74.99249094,
+            "ends": 42.76116901,
+            "bend": 7.06792502,
+            "spacing": 25.16339691
+          },
+          "final": {
+            "change": 74.99249094,
+            "ends": 42.76116901,
+            "bend": 6.99634434,
+            "spacing": 25.23497759
+          }
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "peak": {
+        "median": 20.86641932,
+        "p95": 51.5358025,
+        "worst": 89.42675585
+      },
+      "harness": 75,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 16.89446857,
+          "p95": 42.05013507,
+          "worst": 51.18117749
+        },
+        "after": {
+          "median": 16.89446857,
+          "p95": 42.64675879,
+          "worst": 61.61134521
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 44,
+          "smaller": 0,
+          "same": 618
+        },
+        "worstBefore": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -51.18117749,
+            "ends": -48.5713559,
+            "bend": 1.7823571,
+            "spacing": -4.3921787
+          },
+          "final": {
+            "change": -51.18058259,
+            "ends": -49.71503496,
+            "bend": 0.15297445,
+            "spacing": -1.61852208
+          }
+        },
+        "worstAfter": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -40.19376792,
+            "ends": -48.57135506,
+            "bend": 1.78235707,
+            "spacing": 6.59523007
+          },
+          "final": {
+            "change": -61.61134521,
+            "ends": -49.7150341,
+            "bend": 0.15297445,
+            "spacing": -12.04928556
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 17.00403821,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "after": {
+          "median": 17.00403821,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 6,
+          "smaller": 0,
+          "same": 656
+        },
+        "worstBefore": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 89.42675585,
+            "ends": 45.74392354,
+            "bend": 8.86220371,
+            "spacing": 34.82062859
+          },
+          "final": {
+            "change": 89.42675585,
+            "ends": 45.74392354,
+            "bend": 8.7830794,
+            "spacing": 34.89975291
+          }
+        },
+        "worstAfter": {
+          "profile": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 89.42675585,
+            "ends": 45.74392354,
+            "bend": 8.86220371,
+            "spacing": 34.82062859
+          },
+          "final": {
+            "change": 89.42675585,
+            "ends": 45.74392354,
+            "bend": 8.7830794,
+            "spacing": 34.89975291
+          }
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "peak": {
+        "median": 19.85530994,
+        "p95": 42.43152993,
+        "worst": 72.81512694
+      },
+      "harness": 47,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 13.90247128,
+          "p95": 35.0517721,
+          "worst": 40.9170073
+        },
+        "after": {
+          "median": 13.90247128,
+          "p95": 35.0517721,
+          "worst": 45.05300674
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 21,
+          "smaller": 0,
+          "same": 641
+        },
+        "worstBefore": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -40.9170073,
+            "ends": -41.01005763,
+            "bend": 0.33745731,
+            "spacing": -0.24440698
+          },
+          "final": {
+            "change": -40.91689259,
+            "ends": -41.39208445,
+            "bend": 0.06690643,
+            "spacing": 0.40828543
+          }
+        },
+        "worstAfter": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -40.15333859,
+            "ends": -40.90897396,
+            "bend": 0.35635611,
+            "spacing": 0.39927926
+          },
+          "final": {
+            "change": -45.05300674,
+            "ends": -41.29302354,
+            "bend": 0.07138472,
+            "spacing": -3.83136792
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 13.57045224,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "after": {
+          "median": 13.57045224,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 82,
+          "smaller": 0,
+          "same": 580
+        },
+        "worstBefore": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 72.81512694,
+            "ends": 36.56684477,
+            "bend": 7.75683061,
+            "spacing": 28.49145155
+          },
+          "final": {
+            "change": 72.81512694,
+            "ends": 36.56684477,
+            "bend": 7.70915313,
+            "spacing": 28.53912904
+          }
+        },
+        "worstAfter": {
+          "profile": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 72.81512694,
+            "ends": 36.56684477,
+            "bend": 7.75683061,
+            "spacing": 28.49145155
+          },
+          "final": {
+            "change": 72.81512694,
+            "ends": 36.56684477,
+            "bend": 7.70915313,
+            "spacing": 28.53912904
+          }
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "peak": {
+        "median": 20.3740974,
+        "p95": 39.68399908,
+        "worst": 66.18683766
+      },
+      "harness": 65,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 15.15554956,
+          "p95": 37.59454689,
+          "worst": 43.82274106
+        },
+        "after": {
+          "median": 15.15554956,
+          "p95": 37.59454689,
+          "worst": 45.94952373
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 8,
+          "smaller": 0,
+          "same": 654
+        },
+        "worstBefore": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -43.82274106,
+            "ends": -43.86834905,
+            "bend": 0.08037359,
+            "spacing": -0.03476561
+          },
+          "final": {
+            "change": -43.90322973,
+            "ends": -44.18093991,
+            "bend": 0.04164182,
+            "spacing": 0.23606836
+          }
+        },
+        "worstAfter": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -43.74078291,
+            "ends": -43.86834863,
+            "bend": 0.08037359,
+            "spacing": 0.04719213
+          },
+          "final": {
+            "change": -45.94952373,
+            "ends": -44.18093949,
+            "bend": 0.04164182,
+            "spacing": -1.81022605
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 14.85898543,
+          "p95": 39.12451345,
+          "worst": 66.18683766
+        },
+        "after": {
+          "median": 14.85898543,
+          "p95": 39.12451345,
+          "worst": 66.18683766
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 3,
+          "smaller": 0,
+          "same": 659
+        },
+        "worstBefore": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 66.18683766,
+            "ends": 39.57758294,
+            "bend": 6.02026731,
+            "spacing": 20.5889874
+          },
+          "final": {
+            "change": 66.18683766,
+            "ends": 39.57758294,
+            "bend": 5.96147934,
+            "spacing": 20.64777538
+          }
+        },
+        "worstAfter": {
+          "profile": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 66.18683766,
+            "ends": 39.57758294,
+            "bend": 6.02026731,
+            "spacing": 20.5889874
+          },
+          "final": {
+            "change": 66.18683766,
+            "ends": 39.57758294,
+            "bend": 5.96147934,
+            "spacing": 20.64777538
+          }
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "peak": {
+        "median": 20.20589715,
+        "p95": 57.6578236,
+        "worst": 96.17631504
+      },
+      "harness": 33,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 15.04223582,
+          "p95": 37.97175605,
+          "worst": 46.43495374
+        },
+        "after": {
+          "median": 15.04223582,
+          "p95": 39.42566159,
+          "worst": 57.22622244
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 79,
+          "smaller": 0,
+          "same": 583
+        },
+        "worstBefore": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -46.43495374,
+            "ends": -44.28718286,
+            "bend": 2.17429928,
+            "spacing": -4.32207016
+          },
+          "final": {
+            "change": -46.43493781,
+            "ends": -45.04654915,
+            "bend": 0.15323085,
+            "spacing": -1.54161951
+          }
+        },
+        "worstAfter": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -35.25679412,
+            "ends": -44.28718266,
+            "bend": 2.17429927,
+            "spacing": 6.85608927
+          },
+          "final": {
+            "change": -57.22622244,
+            "ends": -45.04654895,
+            "bend": 0.15323085,
+            "spacing": -12.33290435
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 14.80254716,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "after": {
+          "median": 14.92627737,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "dominant": {
+          "ends": 658,
+          "bend": 0,
+          "spacing": 4
+        },
+        "correction": {
+          "bigger": 124,
+          "smaller": 0,
+          "same": 538
+        },
+        "worstBefore": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 96.17631504,
+            "ends": 40.50775076,
+            "bend": 11.16715845,
+            "spacing": 44.50140583
+          },
+          "final": {
+            "change": 96.17631504,
+            "ends": 40.50775076,
+            "bend": 11.15945052,
+            "spacing": 44.50911376
+          }
+        },
+        "worstAfter": {
+          "profile": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 96.17631504,
+            "ends": 40.50775076,
+            "bend": 11.16715845,
+            "spacing": 44.50140583
+          },
+          "final": {
+            "change": 96.17631504,
+            "ends": 40.50775076,
+            "bend": 11.15945052,
+            "spacing": 44.50911376
+          }
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "peak": {
+        "median": 20.72661848,
+        "p95": 52.53453675,
+        "worst": 90.96360587
+      },
+      "harness": 64,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 16.34735076,
+          "p95": 40.99167851,
+          "worst": 48.43117692
+        },
+        "after": {
+          "median": 16.34735076,
+          "p95": 41.04806726,
+          "worst": 56.88968897
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 32,
+          "smaller": 0,
+          "same": 630
+        },
+        "worstBefore": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -48.43117692,
+            "ends": -47.60392636,
+            "bend": 1.13313135,
+            "spacing": -1.9603819
+          },
+          "final": {
+            "change": -48.43064383,
+            "ends": -48.34278379,
+            "bend": 0.12760251,
+            "spacing": -0.21546255
+          }
+        },
+        "worstAfter": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -43.40624732,
+            "ends": -47.60392567,
+            "bend": 1.13313133,
+            "spacing": 3.06454701
+          },
+          "final": {
+            "change": -56.88968897,
+            "ends": -48.34278308,
+            "bend": 0.1276025,
+            "spacing": -8.67450839
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 16.33107102,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "after": {
+          "median": 16.33107102,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 23,
+          "smaller": 0,
+          "same": 639
+        },
+        "worstBefore": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 90.96360587,
+            "ends": 43.81120055,
+            "bend": 9.63715751,
+            "spacing": 37.5152478
+          },
+          "final": {
+            "change": 90.96360587,
+            "ends": 43.81120055,
+            "bend": 9.58263741,
+            "spacing": 37.56976791
+          }
+        },
+        "worstAfter": {
+          "profile": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 90.96360587,
+            "ends": 43.81120055,
+            "bend": 9.63715751,
+            "spacing": 37.5152478
+          },
+          "final": {
+            "change": 90.96360587,
+            "ends": 43.81120055,
+            "bend": 9.58263741,
+            "spacing": 37.56976791
+          }
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "peak": {
+        "median": 19.87960359,
+        "p95": 42.22275475,
+        "worst": 72.65031884
+      },
+      "harness": 33,
+      "gear": 0,
+      "front": {
+        "before": {
+          "median": 14.04698621,
+          "p95": 35.1242514,
+          "worst": 41.02972309
+        },
+        "after": {
+          "median": 14.04698621,
+          "p95": 35.1242514,
+          "worst": 46.11979469
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 23,
+          "smaller": 0,
+          "same": 639
+        },
+        "worstBefore": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 1,
+          "raw": {
+            "change": -41.02972309,
+            "ends": -41.04926699,
+            "bend": 0.41972419,
+            "spacing": -0.40018029
+          },
+          "final": {
+            "change": -41.02935495,
+            "ends": -41.51806429,
+            "bend": 0.07743956,
+            "spacing": 0.41126978
+          }
+        },
+        "worstAfter": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "R front",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": -39.86158704,
+            "ends": -40.96033231,
+            "bend": 0.44461988,
+            "spacing": 0.65412539
+          },
+          "final": {
+            "change": -46.11979469,
+            "ends": -41.4341086,
+            "bend": 0.08426984,
+            "spacing": -4.76995593
+          }
+        }
+      },
+      "back": {
+        "before": {
+          "median": 13.68317595,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "after": {
+          "median": 13.68317595,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "dominant": {
+          "ends": 662,
+          "bend": 0,
+          "spacing": 0
+        },
+        "correction": {
+          "bigger": 49,
+          "smaller": 0,
+          "same": 613
+        },
+        "worstBefore": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 72.65031884,
+            "ends": 36.81666815,
+            "bend": 7.57932796,
+            "spacing": 28.25432273
+          },
+          "final": {
+            "change": 72.65031884,
+            "ends": 36.81666815,
+            "bend": 7.52620868,
+            "spacing": 28.30744201
+          }
+        },
+        "worstAfter": {
+          "profile": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "harness": false,
+          "gear": false,
+          "panel": "L back",
+          "column": 0,
+          "edge": 0,
+          "raw": {
+            "change": 72.65031884,
+            "ends": 36.81666815,
+            "bend": 7.57932796,
+            "spacing": 28.25432273
+          },
+          "final": {
+            "change": 72.65031884,
+            "ends": 36.81666815,
+            "bend": 7.52620868,
+            "spacing": 28.30744201
+          }
+        }
+      }
+    }
+  }
+}

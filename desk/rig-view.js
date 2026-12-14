@@ -54,7 +54,21 @@ const rigView=(()=>{
         <td>${percent(row.peaks[pose][i])}</td></tr>`;
     }).join('');
   }
-  function mount(root,data,showSizing=false){
+  function compareSpacing(scene,standing,spacing){
+    const changed=spacing.shift(scene,spacing.reference(standing),1);
+    const lengths=s=>spacing.lines(s.panels.find(a=>a.name==='L back'))[0].lengths;
+    const reference=lengths(standing),base=lengths(scene),next=lengths(changed);
+    const max=Math.max(reference[8],base[8],next[8]);
+    const strip=(label,list)=>{
+      const pct=100*(list[1]/reference[1]-1);
+      const value=Math.abs(pct)<.05?'0.0%':(pct>0?'+':'')+pct.toFixed(1)+'%';
+      const cells=list.slice(1).map((p,i)=>
+        `<rect x="${100*list[i]/max}%" width="${100*(p-list[i])/max}%" height="100%" rx="2"/>`).join('');
+      return `<div class="panel-strip"><span>${label}</span><svg aria-hidden="true">${cells}</svg><b>${value}</b></div>`;
+    };
+    return strip('Standing',reference)+strip('Original',base)+strip('Respaced',next);
+  }
+  function mount(root,data,showSizing=false,showPanels=false){
     const profiles=data['rig-profiles'].profiles,poses=data['rig-poses'].poses;
     const totals=data['rig-bands'].pooled.next.counts;
     const pooled={...data['rig-comparison'].pooled,shaped:{body:totals.body,self:totals.fold}};
@@ -73,8 +87,22 @@ const rigView=(()=>{
       <input aria-label="Movement from standing to selected pose" type="range" min="0" max="100" value="100"><output></output></div></div>
     </div>
     <div class="sv-info"><div class="eyebrow">Full body · Wearer carries drive and power</div>
-      <h2>Where does the gear fit?</h2>
-      <p>The blocks represent the drive and power supply. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
+      <h2 class="rig-heading">Where does the gear fit?</h2>
+      <p class="rig-intro">The blocks represent the drive and power supply. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
+      <details id="panels" ${showPanels?'open':''}>
+        <summary>What changes when we redraw the panel?</summary>
+        <p class="panel-build"></p>
+        <p>Follow the left back panel from waist to chest. The model divides its inner edge into eight sections. Both drawings keep the ends fixed.</p>
+        <div class="panel-compare"></div>
+        <p>The number shows how much the first section (gold) changed from standing. The last row spreads the points along the same path using their standing proportions.</p>
+        <div class="fv-group" aria-label="Panel example" role="group">
+          <button type="button" data-panel="stand">Standing</button>
+          <button type="button" data-panel="right-step">Knee up</button>
+          <button type="button" data-panel="left-bent">Bent elbow</button>
+        </div>
+        <p class="panel-sample"></p>
+        <p>This is a change to the drawing. It cannot tell us how much real fabric stretches. ${source('panel-motion.md','Study')}</p>
+      </details>
       <details id="sizing" ${showSizing?'open':''}>
         <summary>What changes after sizing?</summary>
         <p class="size-note"></p>
@@ -228,6 +256,8 @@ const rigView=(()=>{
     gap.checked=saved?.matchGap??false;
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
     const sizing=find('#sizing'),examplesUI=root.querySelectorAll('[data-size-pose]');
+    const panelCheck=find('#panels'),panelControls=root.querySelectorAll('[data-panel]');
+    const standingScenes=new Map();
     let sizedBuild;
     function sizePreview(p,q,t){
       if(!sizing.open)return;
@@ -259,7 +289,11 @@ const rigView=(()=>{
     }
     pose.value='right-step';pack.value='pivot';
     let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
-    if(showSizing){
+    if(showPanels){
+      build.value='larger-shorter';design.value='combined';slider.value=100;
+      midpoint=false;scaled.checked=false;axis.checked=false;preferred='off';yaw=0;
+      close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
+    }else if(showSizing){
       build.value='short';design.value='combined';slider.value=100;
       midpoint=false;scaled.checked=false;axis.checked=false;preferred='pivot';yaw=Math.PI;
     }else if(saved){
@@ -273,6 +307,7 @@ const rigView=(()=>{
       const combined=design.value==='combined';
       const t=Number(slider.value)/100,l=combined?'inward':design.value;
       sizing.hidden=!combined;
+      panelCheck.hidden=!combined;
       if(combined)sizePreview(p,q,t);
       find('.combined-choice').hidden=!combined;
       find('#combined-wrist').checked=midpoint;
@@ -293,6 +328,14 @@ const rigView=(()=>{
       if(l==='inward'||l==='outward'){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
       }
+      if(combined&&panelCheck.open){
+        if(!standingScenes.has(p))standingScenes.set(p,rigBands.simulate(p,model.standing(),rigBands.combined));
+        find('.panel-build').textContent=p.label+' · '+(t===0?'Standing':q.label+(t===1?'':' (preview)'));
+        find('.panel-compare').innerHTML=compareSpacing(scene,standingScenes.get(p),panelSpacing);
+        for(const btn of panelControls)btn.setAttribute('aria-pressed',t===0?btn.dataset.panel==='stand':t===1&&q.id===btn.dataset.panel);
+        const results=data['panel-spacing'].byBuild[p.id];
+        find('.panel-sample').textContent=`Across ${results.n} recorded poses on this build, the largest change anywhere on the six panels went from ${results.base.peak.worst.toFixed(1)}% to ${results.full.peak.worst.toFixed(1)}%.`;
+      }
       const g=model.shape(p,position),direction=axis.checked?g.spine.y:model.Y;
       if(rise)scene=carried.shifted(scene,rigBands.reference(p),rise,direction);
       const test=data['carried-motion'][axis.checked?'alongTorso':'pooled'][4*rise];
@@ -311,6 +354,7 @@ const rigView=(()=>{
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
       if(opposite)for(const s of ['L','R'])marked.add(s+' thigh band');
       if(combined&&sizing.open)scene.panels.find(a=>a.name==='L front').color='#ffbc26';
+      if(combined&&panelCheck.open)scene.panels.find(a=>a.name==='L back').color='#ffbc26';
       for(const part of [...scene.panels,...scene.zones])if(marked.has(part.name))part.color='#ee3725';
       const inward=l==='inward';
       for(const option of pack.options){
@@ -319,6 +363,10 @@ const rigView=(()=>{
       pack.value=preferred;
       const limited=pack.selectedOptions[0].disabled;
       if(limited)pack.value='trunk';
+      const comparing=combined&&panelCheck.open;
+      find('.rig-heading').textContent=comparing?'How much does the back panel change?':'Where does the gear fit?';
+      const intro=pack.value==='off'?'Equipment hidden for this view. ':'The blocks represent the drive and power supply. ';
+      find('.rig-intro').textContent=intro+'Drag to turn or press Play to move from standing. Red marks an overlap or fold.';
       const notice=find('.rig-limited');
       notice.hidden=inward;
       notice.textContent=(limited?'Showing torso motion. ':'')+'Choose Closer shoulders to compare all four rear motions.';
@@ -447,6 +495,13 @@ const rigView=(()=>{
     }
     find('.rig-example').onclick=()=>showElbow(false);
     sizing.ontoggle=()=>paint(true);
+    panelCheck.ontoggle=()=>paint(true);
+    for(const button of panelControls)button.onclick=()=>{
+      const id=button.dataset.panel;
+      if(id!=='stand')pose.value=id;
+      slider.value=id==='stand'?0:100;
+      yaw=0;preferred='off';midpoint=false;change();
+    };
     for(const button of examplesUI)button.onclick=()=>{
       const id=button.dataset.sizePose;
       if(id!=='stand')pose.value=id;
@@ -513,6 +568,6 @@ const rigView=(()=>{
       observer.disconnect();cancelAnimationFrame(request);
     };
   }
-  return {mount,blend,settingTable};
+  return {mount,blend,settingTable,compareSpacing};
 })();
 if(typeof module!=='undefined')module.exports=rigView;

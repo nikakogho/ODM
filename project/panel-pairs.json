@@ -1,0 +1,2916 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/panel_pairs.js": "8b4b86f6b1ee26276d8ee0a82f423a69460ca06a2f1746068dba8d57ff66d2ce",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/panel_pairs.py": "5a3ba25e77483df2bb73fb9e8667a64d889fe68e502060ef3932d650c32e491a",
+    "project/panel-spacing.json": "6fccc1f7efcb74703c00d418c9c5f380cb2c89ab95d6e9fb392d755ecaafc65d",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "base": {
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "aboveOne": 0,
+      "belowMinusOne": 0,
+      "maxIncrease": 0,
+      "maxDecrease": 0,
+      "original": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      },
+      "fine": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      }
+    },
+    "half": {
+      "peak": {
+        "median": 20.20879894,
+        "p95": 43.76599831,
+        "worst": 77.14605444
+      },
+      "aboveOne": 0,
+      "belowMinusOne": 1020,
+      "maxIncrease": 0.51336251,
+      "maxDecrease": 23.39738406,
+      "original": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      },
+      "fine": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      }
+    },
+    "full": {
+      "peak": {
+        "median": 20.2110283,
+        "p95": 40.96304616,
+        "worst": 57.50651583
+      },
+      "aboveOne": 1,
+      "belowMinusOne": 1037,
+      "maxIncrease": 1.03068539,
+      "maxDecrease": 43.03692266,
+      "original": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      },
+      "fine": {
+        "any": 40,
+        "added": 0,
+        "cleared": 0,
+        "changed": 0,
+        "pairs": {
+          "L hip / L forearm": {
+            "total": 34,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L hand": {
+            "total": 39,
+            "added": 0,
+            "cleared": 0
+          },
+          "L hip / L thumb": {
+            "total": 28,
+            "added": 0,
+            "cleared": 0
+          },
+          "R hip / R forearm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        }
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "base": {
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 23.92639424,
+          "p95": 50.91125036,
+          "worst": 77.14605444
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 860,
+        "maxIncrease": 0.51336251,
+        "maxDecrease": 23.39738406,
+        "original": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 23.92639456,
+          "p95": 45.27500167,
+          "worst": 57.50651583
+        },
+        "aboveOne": 1,
+        "belowMinusOne": 873,
+        "maxIncrease": 1.03068539,
+        "maxDecrease": 43.03692266,
+        "original": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 6,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 4,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "base": {
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 18.34124212,
+          "p95": 34.27150268,
+          "worst": 48.10139686
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 160,
+        "maxIncrease": 0.12766437,
+        "maxDecrease": 7.63144719,
+        "original": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 18.34124132,
+          "p95": 34.07433111,
+          "worst": 42.35802178
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 164,
+        "maxIncrease": 0.27580381,
+        "maxDecrease": 13.37482227,
+        "original": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 34,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 29,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 33,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 24,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 41.20199768,
+          "worst": 62.12214416
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 74,
+        "maxIncrease": 0.22830092,
+        "maxDecrease": 15.6551986,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 39.57048924,
+          "worst": 52.58905372
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 74,
+        "maxIncrease": 0.45705073,
+        "maxDecrease": 25.18828904,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 37.63361621,
+          "worst": 52.57066249
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 29,
+        "maxIncrease": 2.934e-05,
+        "maxDecrease": 9.36587672,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 37.18459373,
+          "worst": 47.53145258
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 29,
+        "maxIncrease": 5.867e-05,
+        "maxDecrease": 14.40508663,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 35.87411006,
+          "worst": 52.37136053
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 44,
+        "maxIncrease": 0.02681049,
+        "maxDecrease": 7.95302089,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 35.27354907,
+          "worst": 46.67518974
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 45,
+        "maxIncrease": 0.05362971,
+        "maxDecrease": 13.64919168,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 43.94230432,
+          "worst": 65.54827479
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 109,
+        "maxIncrease": 0.51336251,
+        "maxDecrease": 19.17273555,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 40.5233564,
+          "worst": 53.3649555
+        },
+        "aboveOne": 1,
+        "belowMinusOne": 112,
+        "maxIncrease": 1.03068539,
+        "maxDecrease": 31.35605485,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.3805839,
+          "p95": 50.80279477,
+          "worst": 77.14605444
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 128,
+        "maxIncrease": 0.21039467,
+        "maxDecrease": 23.39738406,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.37975762,
+          "p95": 44.12763048,
+          "worst": 57.50651583
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 130,
+        "maxIncrease": 0.42111918,
+        "maxDecrease": 43.03692266,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.06106723,
+          "p95": 47.54706012,
+          "worst": 71.26221256
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 119,
+        "maxIncrease": 0.1987317,
+        "maxDecrease": 20.91895705,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.07370465,
+          "p95": 42.62731335,
+          "worst": 54.69069046
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 122,
+        "maxIncrease": 0.39770407,
+        "maxDecrease": 37.49047915,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 42.17554703,
+          "worst": 62.3750024
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 50,
+        "maxIncrease": 0.00064223,
+        "maxDecrease": 12.61748853,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 41.15318471,
+          "worst": 52.95835652
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 50,
+        "maxIncrease": 0.00128446,
+        "maxDecrease": 22.03413442,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.86641918,
+          "p95": 46.94798528,
+          "worst": 71.97687997
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 79,
+        "maxIncrease": 4.858e-05,
+        "maxDecrease": 17.44987587,
+        "original": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.86641903,
+          "p95": 42.70835041,
+          "worst": 56.20681786
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 80,
+        "maxIncrease": 9.716e-05,
+        "maxDecrease": 33.21993798,
+        "original": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 8,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 6,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 7,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "R hip / R forearm": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 39.65180745,
+          "worst": 59.30399267
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 65,
+        "maxIncrease": 0.17786002,
+        "maxDecrease": 13.51113427,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 38.44466383,
+          "worst": 51.07979261
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 68,
+        "maxIncrease": 0.35597428,
+        "maxDecrease": 21.73533433,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 38.78598147,
+          "worst": 55.86295024
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 41,
+        "maxIncrease": 3.579e-05,
+        "maxDecrease": 10.32388741,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 38.75731601,
+          "worst": 49.24992038
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 41,
+        "maxIncrease": 7.157e-05,
+        "maxDecrease": 16.93691728,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 49.01809944,
+          "worst": 73.92175831
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 126,
+        "maxIncrease": 0.1622334,
+        "maxDecrease": 22.25455673,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 43.89596882,
+          "worst": 56.55435015
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 130,
+        "maxIncrease": 0.41048152,
+        "maxDecrease": 39.62196489,
+        "original": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 3,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 46.93049644,
+          "worst": 72.17872234
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 87,
+        "maxIncrease": 0.0147631,
+        "maxDecrease": 18.78488353,
+        "original": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 42.60743534,
+          "worst": 56.98220345
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 88,
+        "maxIncrease": 0.02952682,
+        "maxDecrease": 33.98140241,
+        "original": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 5,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 5,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "base": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 0,
+        "maxIncrease": 0,
+        "maxDecrease": 0,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "half": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 39.07891656,
+          "worst": 58.79607769
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 69,
+        "maxIncrease": 0.1643211,
+        "maxDecrease": 13.85424115,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      },
+      "full": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 38.09945515,
+          "worst": 50.55413128
+        },
+        "aboveOne": 0,
+        "belowMinusOne": 68,
+        "maxIncrease": 0.32886746,
+        "maxDecrease": 22.09618756,
+        "original": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        },
+        "fine": {
+          "any": 2,
+          "added": 0,
+          "cleared": 0,
+          "changed": 0,
+          "pairs": {
+            "L hip / L forearm": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L hand": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            },
+            "L hip / L thumb": {
+              "total": 2,
+              "added": 0,
+              "cleared": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -49,7 +49,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#sizing">See the panel move ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#panels">Compare the back panel ${icon('arrow')}</a>
+        ${source('panel-motion.md','Motion study')}<a class="link" href="#sizing">Front panel</a>
         ${source('band-settings.md','Size comparison')}<a class="link" href="#carried">Compare balance</a>
         ${source('carried-middle.md','What the model can tell us')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
     </section>
@@ -358,9 +359,9 @@ function render(){
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
-    const sizing=location.hash==='#sizing';
-    const releaseRig=rigView.mount($('#rig-view'),data,sizing);
-    if(sizing)requestAnimationFrame(()=>$('#sizing')?.scrollIntoView({block:'center'}));
+    const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
+    const releaseRig=rigView.mount($('#rig-view'),data,sizing,panels);
+    if(sizing||panels)requestAnimationFrame(()=>$(panels?'#panels':'#sizing')?.scrollIntoView({block:'center'}));
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
     releaseMotion=()=>{releaseMap();releaseClimb();releaseRig()};
