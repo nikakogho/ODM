@@ -1,6 +1,6 @@
 # Moving the pull back stopped the model from balancing
 
-**Drop the 30 cm rear shift from this virtual layout.** Both wearer models kept rotating before the climb began. Raising the pull points alone passed startup. Shifting them back alone failed. Next, check whether a different path around the arms can keep the balanced pull points.
+**Drop the 30 cm rear shift from this virtual layout.** Both wearer models kept rotating before the climb began. Raising the pull points alone passed startup. Shifting them back alone failed. The [next comparison](bent-support.md) keeps the pull points fixed while moving the support.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Results and histories](../project/rear-start.json) | [Earlier drawing study](waist-route.md)
 
@@ -39,7 +39,7 @@ Halving the settling step from 1 to 0.5 ms kept the failures and zero counts. Sa
 
 The [frame recorder](../simulation/scripts/run_e04_campaign.py) labels a fixture centre as `anchor_m`. The line in the force model ends **100 mm away** from that centre. Pointing at the centre predicted 125 and 206 N of wall force in the original controls, while the simulator gave 100 and 165 N. Using the actual line ends resolves the discrepancy. The table keeps the drawn pull points fixed while using those actual ends for force and moment.
 
-The simulations already used the correct line ends. The recorded tilt failures still stand. Revisit calculated moments, travel and body clearance that relied on the centre before using them to choose a path. The old frozen comparison of unchanged pull direction applies only to its drawn rays.
+The simulations already used the correct line ends. The recorded tilt failures still stand. See the [revised moments, travel and clearance](endpoint-review.md). The old frozen comparison of unchanged pull direction applies only to its drawn rays.
 
 ## Reproduce
 

@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check arm clearance again using the actual line ends from the simulation.</span></li>
-    <li><b>Next test</b><span>Keep the pull points that balance and test a different path around the arms.</span></li>
+    <li class="now"><b>Working now</b><span>Check the few upper-arm crossings left after bending the supports.</span></li>
+    <li><b>Next test</b><span>Check space for real thickness and equipment before more climb tests.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -206,7 +206,45 @@ function clearanceResult(kg,probe){
       return `<div class="gap-row"><strong>${j?'+'+r.height/10+' cm':'Original'}</strong>
         ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
     }).join('')}
-    <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+    <p>This earlier marker check used the fixture centres. The newer waist comparison uses the actual line ends. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function bendResult(i){
+  const {preview,cases}=data['bent-support'], [[belt,bend],[,pull]]=preview[i];
+  const point=([x,y,z])=>[260+z+.30*x,378-y];
+  const {back,up,out}=cases['120'].rows[i];
+  const original=point([bend[0]-out,bend[1]-up,bend[2]+back]);
+  const [a,b,c]=[belt,bend,pull].map(point);
+  const n=x=>x.toLocaleString('en-US');
+  const rows=['60','120'].map(kg=>{
+    const d=cases[kg],r=d.rows[i];
+    return `<div class="waist-count"><span>${kg} kg start</span><b>${n(r.hits)} of ${n(r.retained)}</b></div>`;
+  });
+  const parts=cases['60'].rows[i].link+cases['120'].rows[i].link;
+  return `<svg role="img" aria-label="One side of the virtual support. The bend moves while the waist and pull point stay put." viewBox="0 0 490 457">
+    <path d="M${a} L${original} L${c}" fill="none" stroke="#9db1c2" stroke-width="5" stroke-dasharray="10 9"/>
+    <path d="M${a} L${b}" fill="none" stroke="#006c74" stroke-width="10"/>
+    <path d="M${b} L${c}" fill="none" stroke="#ae461f" stroke-width="10"/>
+    ${[a,b,c].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="white" stroke="#16364b" stroke-width="5"/>`).join('')}
+    <text x="${a[0]}" y="443">Waist</text><text x="${c[0]}" y="44">Pull point</text>
+    <text x="${b[0]}" y="${b[1]-29}">Bend</text>
+  </svg>
+  <p>Drawings with at least one crossing during movement</p>
+  ${rows.join('')}
+  <p>${parts?'Both parts of the support crossed the arms in the replay.':'Only the orange section between the bend and the pull point crossed the arms.'} The free lines stayed clear in these drawings.</p>`;
+}
+function bendPanel(){
+  const rows=data['bent-support'].cases['60'].rows;
+  const baseline=kg=>data['waist-route'].rear[kg].hits[1].toLocaleString('en-US');
+  return `<details class="source-list bend-panel"><summary>How much did bending the support help?</summary>
+    <p>One side of the model, viewed at an angle. The dashed route shows the original support from the rear of the belt. It crossed the body in ${baseline(60)} drawings at the 60 kg start and ${baseline(120)} at 120 kg. The pull point stays fixed.</p>
+    <label>Bend position<select id="bend-option">
+      ${rows.map((r,i)=>`<option value="${i}"${i===10?' selected':''}>${r.back/10} back · ${r.up/10} up · ${r.out/10} out (cm)</option>`).join('')}
+    </select></label>
+    <div id="bend-result" aria-live="polite">${bendResult(10)}</div>
+    <p>These are thin lines. Support thickness, weight and space for equipment are still unknown.</p>
+    ${source('bent-support.md','See the comparison')}
+    ${source('endpoint-review.md','Check the corrected line ends')}
+  </details>`;
 }
 function waistDrawing(option){
   const {preview:p,rear}=data['waist-route'];
@@ -248,7 +286,7 @@ function waistPanel(){
       <option value="2">10 cm back</option><option value="3">20 cm back</option><option value="4" selected>30 cm back</option>
     </select></label>
     <div id="waist-result" aria-live="polite">${waistDrawing(4)}</div>
-    <p>The crossing counts use earlier drawings with thin lines ending at the fixture centres. The balance test uses the simulated line ends, 10 cm away. We need to recheck those drawings.</p>
+    <p>We rechecked all five paths with the simulated line ends. No retained drawing changed its overall crossing result.</p>
     ${source('rear-start.md','Check the startup results')}
     ${source('waist-route.md','See all paths and coverage')}
   </details>`;
@@ -388,7 +426,7 @@ function momentPanel(){
     <select id="split-case"><option value="equal">50% / 50%</option><option value="left">60% / 40%</option><option value="right">40% / 60%</option><option value="parallel">Match the central direction</option></select>
     <div id="moment-result" aria-live="polite">${momentResult('reference','equal')}</div>
     <p>Last three rows show the median peak turning error in N·m per kN of net force. The best point can be anywhere if the force matches exactly. The last row keeps both points but splits tension equally.</p>
-    ${source('central-pull.md','Force comparison')}`;
+    ${source('central-pull.md','Original force method')}`;
 }
 function turnPanel(){
   const d=data['turn-travel'];
@@ -401,7 +439,7 @@ function turnPanel(){
     <select id="turn-case">${Object.entries(names).map(([value,name])=>`<option value="${value}">${name}</option>`).join('')}</select>
     <div id="turn-result" aria-live="polite">${turnChart('reference')}</div>
     <p>Of ${d.planned} windows, ${d.planned-d.n} lacked waist markers and ${d.n-d.matched.reference.n} placed an endpoint at or beyond the wall in at least one comparison. The remaining windows overlap. These are virtual distances.</p>
-    ${source('turn-travel.md','Movement comparison')}
+    ${source('endpoint-review.md','Updated movement and force results')}
     ${momentPanel()}
   </details>`;
 }
@@ -433,7 +471,8 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${bendPanel()}
       ${waistPanel()}
       ${shoulderPanel()}
       ${routePanel()}
@@ -1248,6 +1287,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='bend-option')$('#bend-result').innerHTML=bendResult(Number(e.target.value));
   if(e.target.id==='waist-option')$('#waist-result').innerHTML=waistDrawing(Number(e.target.value));
   if(e.target.id==='shoulder-start')$('#shoulder-result').innerHTML=shoulderResult(e.target.value);
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);

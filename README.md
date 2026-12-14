@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The rear layout failed before the climb](docs/rear-start.md)**. Moving the pull back by 30 cm kept both wearer models rotating. Raising it alone passed startup. The [earlier clearance drawings](docs/waist-route.md) placed the line ends 10 cm from the simulated endpoints. Recheck those paths before choosing another layout.
+**[Bending the supports cut the arm crossings](docs/bent-support.md)** from 10,740 to 22 drawings at the 60 kg start and from 11,176 to 31 at 120 kg. We kept the points that [balanced at startup](docs/rear-start.md). The [corrected line ends](docs/endpoint-review.md) changed the force estimates and left the earlier waist crossing counts intact. Check the remaining upper-arm conflicts before adding support thickness or equipment.
 
 ### Why this is the next decision
 

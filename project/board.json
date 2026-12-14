@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The rear layout tipped before the climb",
-  "brief": "Moving the pull behind the arms left both simulated wearers rotating. Raising the pull points without moving them back worked at startup. We also found a 10 cm error in the earlier line drawings and are checking which results change.",
+  "focus": "The support now clears most arm movements",
+  "brief": "We kept the pull points that balanced at startup and bent the supports around the arms. The best drawing still crossed an upper arm in a few frames. We need to check those frames before adding thickness or equipment.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 313,
+      "title": "Do the remaining arm crossings reflect the recorded motion?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "At 60 and 120 kg the best route had crossings in just three and four distinct frames. No flagged drawing failed under all three shoulder models.",
+      "next": "Locate those frames and compare the projected arms with the recorded markers. Check the narrowest gaps and sampling sensitivity around them. Decide whether to change the support path or improve the motion model before adding volume.",
+      "source": "bent-support.md",
+      "ask": ""
+    },
+    {
+      "id": 312,
+      "title": "Can the supports go around the arms without moving the pull?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Bending the supports kept the pull points fixed. The best of twelve paths cut the crossings to 22 and 31 drawings. Only the second segment crossed, always involving an upper arm. No option cleared every drawing.",
+      "next": "Check the few affected frames and nearby gaps before searching for a new path.",
+      "source": "bent-support.md",
+      "ask": ""
+    },
+    {
       "id": 311,
       "title": "Which earlier results change with the actual line ends?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The replay drew each line to the fixture centre, 10 cm from where the simulation applies the force. The corrected static calculation matches both reference wall loads.",
-      "next": "Verify the actual endpoints against the saved starts. Recheck the forearm conflicts and free lines on matched scenes, then check the earlier moment and travel conclusions before reusing them. Keep the balanced pull points fixed for the next route comparison.",
-      "source": "rear-start.md",
+      "state": "Done",
+      "finding": "The corrected endpoints changed no scene classifications on any of the five paths. The balanced layout has zero free-line crossings but both support segments cross the arms. Correcting the force directions reduced the maximum post-release momentum discrepancy from 0.15815 to 0.00202 N m s.",
+      "next": "Use the corrected points in the design comparison.",
+      "source": "endpoint-review.md",
       "ask": ""
     },
     {
@@ -3134,6 +3154,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 312,
+      "text": "Compared twelve support paths with unchanged pull points. The few remaining crossings depend on how the shoulders are modelled."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 311,
+      "text": "Replayed the same drawings and histories at the actual simulated endpoints. The route and two-point decisions stand. Earlier moment and distance estimates changed."
+    },
     {
       "date": "2026-12-14",
       "id": 310,

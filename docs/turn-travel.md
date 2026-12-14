@@ -1,5 +1,7 @@
 # Can one movement match both sides in a turn?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints.
+
 **Keep the two distances separate in the model.** One common movement missed the geometry of all 16 matched turn windows. Even fitting a fresh ratio and starting offset to each window left a median peak error of **22.3 mm per side**. That is a geometric discrepancy. We have no physical tolerance or evidence that two motors are necessary.
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Results](../project/turn-travel.json) · [Calculation](../scripts/turn_travel.py) · [Earlier cost and straight climb](drive-prices.md)

@@ -1,0 +1,3032 @@
+{
+  "sources": {
+    "project/endpoint-clearance.json": "87732e2be9825ecb09e0aeee129198c11fdc198d11321ec04691d08ea0243c4b",
+    "project/rear-start.json": "4f3a6b896dc405ce8c0beed5e38d3f7499bc0974fb5a63e4bfbec997fc3d7fae",
+    "scripts/endpoint_effects.py": "316330c0e203b3ea682a9b9045b6dc4a4341dda2ff520abd075e38eab8b6ef06",
+    "scripts/roll_response.py": "75550c711e05bf2342b40478659abb3c60dd8c3135e5440849a6b894a225efbc",
+    "project/central-pull.json": "51b61198ef41adad7a02b31f7b1212bf598d0f9db838abfc157e99d86bc1fc5a",
+    "project/turn-travel.json": "78c0a93c5fcbc97a2964d153c17d2235980814f035f13325601f80d680f485be",
+    "project/shared-travel.json": "477790721bc8259650b0ec8b4d892d47cae2f81ae91a1237e77807aff358def7"
+  },
+  "controls": [
+    {
+      "kg": 60.0,
+      "wallErrorN": 2.351211438167411e-05
+    },
+    {
+      "kg": 70.0,
+      "wallErrorN": 4.2428549448914055e-05
+    },
+    {
+      "kg": 80.0,
+      "wallErrorN": 4.019374648578378e-05
+    },
+    {
+      "kg": 90.0,
+      "wallErrorN": 2.0572035737131955e-06
+    },
+    {
+      "kg": 100.0,
+      "wallErrorN": 9.802501546118947e-05
+    },
+    {
+      "kg": 110.0,
+      "wallErrorN": 0.0003177382898797987
+    },
+    {
+      "kg": 120.0,
+      "wallErrorN": 0.0009323376515908421
+    }
+  ],
+  "turns": {
+    "matched": {
+      "reference": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.3838,
+          "median": 42.5011,
+          "max": 75.2328
+        },
+        "bestBiasMm": {
+          "min": 4.9706,
+          "median": 26.8779,
+          "max": 52.02
+        },
+        "freeRatioMm": {
+          "min": 4.4151,
+          "median": 23.2452,
+          "max": 41.1545
+        },
+        "commonMm": {
+          "min": 15.0799,
+          "median": 77.0083,
+          "max": 434.1864
+        }
+      },
+      "translate": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 4.4276,
+          "median": 10.2826,
+          "max": 30.7121
+        },
+        "bestBiasMm": {
+          "min": 2.2141,
+          "median": 6.8025,
+          "max": 15.8129
+        },
+        "freeRatioMm": {
+          "min": 1.3759,
+          "median": 5.112,
+          "max": 15.8044
+        },
+        "commonMm": {
+          "min": 15.6987,
+          "median": 76.9655,
+          "max": 431.9249
+        }
+      },
+      "rotate": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 7.0554,
+          "median": 37.8279,
+          "max": 57.6777
+        },
+        "bestBiasMm": {
+          "min": 4.2434,
+          "median": 21.2613,
+          "max": 42.483
+        },
+        "freeRatioMm": {
+          "min": 4.2343,
+          "median": 20.7966,
+          "max": 41.9409
+        },
+        "commonMm": {
+          "min": 0.1419,
+          "median": 2.6692,
+          "max": 20.5197
+        }
+      },
+      "narrow": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.0227,
+          "median": 35.3519,
+          "max": 63.3285
+        },
+        "bestBiasMm": {
+          "min": 4.3726,
+          "median": 22.0294,
+          "max": 42.4365
+        },
+        "freeRatioMm": {
+          "min": 3.7716,
+          "median": 19.9689,
+          "max": 34.595
+        },
+        "commonMm": {
+          "min": 15.0725,
+          "median": 76.749,
+          "max": 432.3359
+        }
+      },
+      "wide": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 6.9644,
+          "median": 49.8171,
+          "max": 87.5921
+        },
+        "bestBiasMm": {
+          "min": 5.7506,
+          "median": 30.8413,
+          "max": 61.6206
+        },
+        "freeRatioMm": {
+          "min": 5.2066,
+          "median": 25.7872,
+          "max": 47.7001
+        },
+        "commonMm": {
+          "min": 15.0857,
+          "median": 77.2164,
+          "max": 435.783
+        }
+      },
+      "lower": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.0845,
+          "median": 40.3502,
+          "max": 73.8424
+        },
+        "bestBiasMm": {
+          "min": 4.7693,
+          "median": 25.9598,
+          "max": 51.0164
+        },
+        "freeRatioMm": {
+          "min": 4.2598,
+          "median": 21.9319,
+          "max": 38.4765
+        },
+        "commonMm": {
+          "min": 14.7436,
+          "median": 77.7618,
+          "max": 455.7803
+        }
+      },
+      "yawLeft": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 7.7124,
+          "median": 49.9649,
+          "max": 87.0072
+        },
+        "bestBiasMm": {
+          "min": 6.3051,
+          "median": 30.7547,
+          "max": 59.5452
+        },
+        "freeRatioMm": {
+          "min": 5.646,
+          "median": 27.5787,
+          "max": 45.3267
+        },
+        "commonMm": {
+          "min": 16.0746,
+          "median": 77.3073,
+          "max": 434.9593
+        }
+      },
+      "yawRight": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 6.3605,
+          "median": 35.4198,
+          "max": 60.6504
+        },
+        "bestBiasMm": {
+          "min": 6.0941,
+          "median": 20.6221,
+          "max": 41.035
+        },
+        "freeRatioMm": {
+          "min": 6.0506,
+          "median": 18.3316,
+          "max": 33.8199
+        },
+        "commonMm": {
+          "min": 15.0968,
+          "median": 76.3043,
+          "max": 431.3802
+        }
+      },
+      "light": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.3177,
+          "median": 42.3998,
+          "max": 74.9256
+        },
+        "bestBiasMm": {
+          "min": 4.9533,
+          "median": 26.8751,
+          "max": 52.0116
+        },
+        "freeRatioMm": {
+          "min": 4.3592,
+          "median": 23.3762,
+          "max": 41.0252
+        },
+        "commonMm": {
+          "min": 15.3493,
+          "median": 76.8376,
+          "max": 433.1188
+        }
+      },
+      "heavy": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.4965,
+          "median": 42.6758,
+          "max": 75.7593
+        },
+        "bestBiasMm": {
+          "min": 5.0,
+          "median": 26.7308,
+          "max": 52.0259
+        },
+        "freeRatioMm": {
+          "min": 4.5271,
+          "median": 23.0091,
+          "max": 41.3735
+        },
+        "commonMm": {
+          "min": 14.6039,
+          "median": 77.3089,
+          "max": 436.0532
+        }
+      }
+    },
+    "audit": {
+      "distinctFrames": 846,
+      "stretches": 6,
+      "disjoint": {
+        "n": 6,
+        "wall": 0,
+        "errorMm": {
+          "min": 5.3838,
+          "median": 41.4711,
+          "max": 74.6512
+        },
+        "bestBiasMm": {
+          "min": 5.014,
+          "median": 21.6654,
+          "max": 52.02
+        },
+        "freeRatioMm": {
+          "min": 4.6239,
+          "median": 21.1226,
+          "max": 32.8377
+        },
+        "commonMm": {
+          "min": 24.5786,
+          "median": 164.9512,
+          "max": 434.1864
+        }
+      },
+      "smoothed": {
+        "n": 16,
+        "wall": 0,
+        "errorMm": {
+          "min": 4.6221,
+          "median": 38.9833,
+          "max": 76.8592
+        },
+        "bestBiasMm": {
+          "min": 3.0865,
+          "median": 24.3629,
+          "max": 42.6394
+        },
+        "freeRatioMm": {
+          "min": 2.9741,
+          "median": 21.2907,
+          "max": 39.9986
+        },
+        "commonMm": {
+          "min": 15.71,
+          "median": 63.173,
+          "max": 417.5078
+        }
+      }
+    },
+    "moments": {
+      "reference": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.01857,
+            "median": 0.1567268,
+            "max": 0.2724383
+          },
+          "midpointNmPerKn": {
+            "min": 4.7920194,
+            "median": 19.0154852,
+            "max": 53.0204855
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7555125,
+            "median": 18.70221,
+            "max": 53.0204726
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.3418464,
+            "max": 3.0402374
+          },
+          "midpointNmPerKn": {
+            "min": 71.0967667,
+            "median": 76.241904,
+            "max": 88.5777895
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5628452,
+            "median": 17.9445793,
+            "max": 50.8477994
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3798414,
+            "max": 3.19419
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9835156
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.5034712,
+            "max": 3.4143184
+          },
+          "midpointNmPerKn": {
+            "min": 71.0713986,
+            "median": 73.6535243,
+            "max": 88.7316207
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5628452,
+            "median": 17.9445793,
+            "max": 50.8477994
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3798414,
+            "max": 3.19419
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9835156
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.779527,
+            "median": 20.4498121,
+            "max": 53.2521507
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7555084,
+            "median": 18.6973353,
+            "max": 53.0099005
+          },
+          "sharedForcePct": {
+            "min": 0.01857,
+            "median": 0.1567268,
+            "max": 0.2724383
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.5696167,
+            "median": 4.4487547,
+            "max": 7.8534963
+          },
+          "imbalancePct": {
+            "min": 0.1604613,
+            "median": 1.258876,
+            "max": 2.2327821
+          }
+        }
+      },
+      "translate": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0149906,
+            "median": 0.0303402,
+            "max": 0.1048348
+          },
+          "midpointNmPerKn": {
+            "min": 0.4658885,
+            "median": 1.0123235,
+            "max": 3.2314221
+          },
+          "irreducibleNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.2991886,
+            "max": 2.4959208
+          },
+          "midpointNmPerKn": {
+            "min": 71.0773851,
+            "median": 71.3626626,
+            "max": 72.1873045
+          },
+          "irreducibleNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.2952662,
+            "max": 2.4804169
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813789,
+            "max": 70.983852
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.2965175,
+            "max": 2.4649129
+          },
+          "midpointNmPerKn": {
+            "min": 70.9813413,
+            "median": 71.7340471,
+            "max": 73.9884081
+          },
+          "irreducibleNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.2952662,
+            "max": 2.4804169
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813789,
+            "max": 70.983852
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "irreducibleNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedForcePct": {
+            "min": 0.0149906,
+            "median": 0.0303402,
+            "max": 0.1048348
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.4658884,
+            "median": 1.0123235,
+            "max": 3.2314203
+          },
+          "imbalancePct": {
+            "min": 0.1312448,
+            "median": 0.2852624,
+            "max": 0.9131343
+          }
+        }
+      },
+      "rotate": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0239601,
+            "median": 0.1335073,
+            "max": 0.2106148
+          },
+          "midpointNmPerKn": {
+            "min": 4.7213384,
+            "median": 20.2556333,
+            "max": 53.0307497
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7173475,
+            "median": 19.7990527,
+            "max": 53.0026224
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.299007,
+            "median": 2.4195723,
+            "max": 3.1515392
+          },
+          "midpointNmPerKn": {
+            "min": 70.9813413,
+            "median": 76.9582591,
+            "max": 89.033928
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5262583,
+            "median": 18.9958008,
+            "max": 50.8306913
+          },
+          "sharedForcePct": {
+            "min": 2.2998422,
+            "median": 2.4280234,
+            "max": 3.191465
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9813413
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.318055,
+            "median": 2.5368569,
+            "max": 3.2413216
+          },
+          "midpointNmPerKn": {
+            "min": 71.1770668,
+            "median": 74.2237249,
+            "max": 88.0808918
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5262583,
+            "median": 18.9958008,
+            "max": 50.8306913
+          },
+          "sharedForcePct": {
+            "min": 2.2998422,
+            "median": 2.4280234,
+            "max": 3.191465
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9813413
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.7449606,
+            "median": 20.7632017,
+            "max": 53.055073
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7173463,
+            "median": 19.7958504,
+            "max": 53.0020918
+          },
+          "sharedForcePct": {
+            "min": 0.0239601,
+            "median": 0.1335073,
+            "max": 0.2106148
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.7411938,
+            "median": 3.9490126,
+            "max": 5.9707251
+          },
+          "imbalancePct": {
+            "min": 0.2088298,
+            "median": 1.1190543,
+            "max": 1.7054211
+          }
+        }
+      },
+      "narrow": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0211247,
+            "median": 0.1548454,
+            "max": 0.2734949
+          },
+          "midpointNmPerKn": {
+            "min": 3.6179003,
+            "median": 14.3409561,
+            "max": 39.7653569
+          },
+          "irreducibleNmPerKn": {
+            "min": 3.5666374,
+            "median": 14.0256466,
+            "max": 39.7653299
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.820739,
+            "median": 2.8638665,
+            "max": 3.2861306
+          },
+          "midpointNmPerKn": {
+            "min": 53.2288114,
+            "median": 57.6988334,
+            "max": 66.4385824
+          },
+          "irreducibleNmPerKn": {
+            "min": 3.4212027,
+            "median": 13.4543794,
+            "max": 38.130185
+          },
+          "sharedForcePct": {
+            "min": 2.820739,
+            "median": 2.8540554,
+            "max": 3.4213212
+          },
+          "sharedMomentNmPerKn": {
+            "min": 53.2288114,
+            "median": 53.2288114,
+            "max": 53.2322422
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.820739,
+            "median": 2.9785979,
+            "max": 3.6527579
+          },
+          "midpointNmPerKn": {
+            "min": 53.3118515,
+            "median": 55.5505621,
+            "max": 66.6145689
+          },
+          "irreducibleNmPerKn": {
+            "min": 3.4212027,
+            "median": 13.4543794,
+            "max": 38.130185
+          },
+          "sharedForcePct": {
+            "min": 2.820739,
+            "median": 2.8540554,
+            "max": 3.4213212
+          },
+          "sharedMomentNmPerKn": {
+            "min": 53.2288114,
+            "median": 53.2288114,
+            "max": 53.2322422
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 3.5846453,
+            "median": 15.3373591,
+            "max": 39.939113
+          },
+          "irreducibleNmPerKn": {
+            "min": 3.5666313,
+            "median": 14.0230015,
+            "max": 39.7574254
+          },
+          "sharedForcePct": {
+            "min": 0.0211247,
+            "median": 0.1548454,
+            "max": 0.2734949
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.3963503,
+            "median": 2.7713726,
+            "max": 4.9424326
+          },
+          "imbalancePct": {
+            "min": 0.1488677,
+            "median": 1.0427591,
+            "max": 1.8735652
+          }
+        }
+      },
+      "wide": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0184487,
+            "median": 0.1487634,
+            "max": 0.2573428
+          },
+          "midpointNmPerKn": {
+            "min": 5.9718558,
+            "median": 23.6690769,
+            "max": 66.2756164
+          },
+          "irreducibleNmPerKn": {
+            "min": 5.9443873,
+            "median": 23.379741,
+            "max": 66.2756137
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 1.7639473,
+            "median": 1.8473727,
+            "max": 2.890814
+          },
+          "midpointNmPerKn": {
+            "min": 89.3617577,
+            "median": 94.0062221,
+            "max": 110.7172493
+          },
+          "irreducibleNmPerKn": {
+            "min": 5.7047879,
+            "median": 22.436649,
+            "max": 63.5655958
+          },
+          "sharedForcePct": {
+            "min": 1.7639473,
+            "median": 1.9284152,
+            "max": 3.0450108
+          },
+          "sharedMomentNmPerKn": {
+            "min": 88.7361916,
+            "median": 88.7361916,
+            "max": 88.7373177
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 1.7647993,
+            "median": 2.0467506,
+            "max": 3.2577266
+          },
+          "midpointNmPerKn": {
+            "min": 88.8227538,
+            "median": 91.5806296,
+            "max": 110.7957541
+          },
+          "irreducibleNmPerKn": {
+            "min": 5.7047879,
+            "median": 22.436649,
+            "max": 63.5655958
+          },
+          "sharedForcePct": {
+            "min": 1.7639473,
+            "median": 1.9284152,
+            "max": 3.0450108
+          },
+          "sharedMomentNmPerKn": {
+            "min": 88.7361916,
+            "median": 88.7361916,
+            "max": 88.7373177
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 5.9744088,
+            "median": 25.5622651,
+            "max": 66.5651884
+          },
+          "irreducibleNmPerKn": {
+            "min": 5.9443855,
+            "median": 23.3716692,
+            "max": 66.2623756
+          },
+          "sharedForcePct": {
+            "min": 0.0184487,
+            "median": 0.1487634,
+            "max": 0.2573428
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.9215195,
+            "median": 6.4690191,
+            "max": 11.4011741
+          },
+          "imbalancePct": {
+            "min": 0.2077382,
+            "median": 1.4644405,
+            "max": 2.5930181
+          }
+        }
+      },
+      "lower": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0173624,
+            "median": 0.1504577,
+            "max": 0.2562465
+          },
+          "midpointNmPerKn": {
+            "min": 4.7965592,
+            "median": 19.0116305,
+            "max": 52.8538962
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7555542,
+            "median": 18.6588205,
+            "max": 52.8536854
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.3398951,
+            "max": 3.0242166
+          },
+          "midpointNmPerKn": {
+            "min": 70.9907855,
+            "median": 76.4462618,
+            "max": 88.5102515
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5628857,
+            "median": 17.9029774,
+            "max": 50.6881488
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3811223,
+            "max": 3.1884674
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9837258
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.5000352,
+            "max": 3.4294795
+          },
+          "midpointNmPerKn": {
+            "min": 71.0763492,
+            "median": 73.7202001,
+            "max": 88.6530212
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5628857,
+            "median": 17.9029774,
+            "max": 50.6881488
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3811223,
+            "max": 3.1884674
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9837258
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.7787483,
+            "median": 20.4453832,
+            "max": 53.1457784
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7555496,
+            "median": 18.6544051,
+            "max": 52.840624
+          },
+          "sharedForcePct": {
+            "min": 0.0173624,
+            "median": 0.1504577,
+            "max": 0.2562465
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.5355609,
+            "median": 4.2324565,
+            "max": 7.3678112
+          },
+          "imbalancePct": {
+            "min": 0.1509131,
+            "median": 1.1960308,
+            "max": 2.0973548
+          }
+        }
+      },
+      "yawLeft": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0263835,
+            "median": 0.1797475,
+            "max": 0.3111996
+          },
+          "midpointNmPerKn": {
+            "min": 4.6610249,
+            "median": 19.0786527,
+            "max": 53.0335046
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.661024,
+            "median": 18.3202287,
+            "max": 52.9782228
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.3593023,
+            "max": 3.019589
+          },
+          "midpointNmPerKn": {
+            "min": 70.9813413,
+            "median": 76.1626912,
+            "max": 89.4722798
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.4721867,
+            "median": 17.5772616,
+            "max": 50.8070256
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.381946,
+            "max": 3.1996497
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9835034
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.521683,
+            "max": 3.4914175
+          },
+          "midpointNmPerKn": {
+            "min": 71.5690583,
+            "median": 74.8688492,
+            "max": 87.9740429
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.4721867,
+            "median": 17.5772616,
+            "max": 50.8070256
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.381946,
+            "max": 3.1996497
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9835034
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.6773938,
+            "median": 20.9419703,
+            "max": 53.588911
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.6610182,
+            "median": 18.3131696,
+            "max": 52.9674414
+          },
+          "sharedForcePct": {
+            "min": 0.0263835,
+            "median": 0.1797475,
+            "max": 0.3111996
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.813166,
+            "median": 5.1095825,
+            "max": 8.8973721
+          },
+          "imbalancePct": {
+            "min": 0.2290831,
+            "median": 1.4436369,
+            "max": 2.5356423
+          }
+        }
+      },
+      "yawRight": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0219165,
+            "median": 0.1180049,
+            "max": 0.2191062
+          },
+          "midpointNmPerKn": {
+            "min": 5.0978746,
+            "median": 19.9184827,
+            "max": 53.1443141
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.8705454,
+            "median": 19.6109072,
+            "max": 53.0126581
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2924392,
+            "median": 2.3301486,
+            "max": 3.1047152
+          },
+          "midpointNmPerKn": {
+            "min": 71.840097,
+            "median": 75.6977958,
+            "max": 87.4649187
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.6732097,
+            "median": 18.8155373,
+            "max": 50.8402387
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3775582,
+            "max": 3.1938393
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9838255
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2943874,
+            "median": 2.4755748,
+            "max": 3.3218474
+          },
+          "midpointNmPerKn": {
+            "min": 71.0442225,
+            "median": 72.5377397,
+            "max": 89.5584901
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.6732097,
+            "median": 18.8155373,
+            "max": 50.8402387
+          },
+          "sharedForcePct": {
+            "min": 2.2924392,
+            "median": 2.3775582,
+            "max": 3.1938393
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813413,
+            "median": 70.9813413,
+            "max": 70.9838255
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 5.1866334,
+            "median": 20.5039907,
+            "max": 53.1501805
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.8705424,
+            "median": 19.6074273,
+            "max": 53.0091647
+          },
+          "sharedForcePct": {
+            "min": 0.0219165,
+            "median": 0.1180049,
+            "max": 0.2191062
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.6721831,
+            "median": 3.5909991,
+            "max": 6.3441745
+          },
+          "imbalancePct": {
+            "min": 0.1894852,
+            "median": 1.0162826,
+            "max": 1.7983067
+          }
+        }
+      },
+      "light": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0183134,
+            "median": 0.1557043,
+            "max": 0.2709529
+          },
+          "midpointNmPerKn": {
+            "min": 4.7883608,
+            "median": 19.0036506,
+            "max": 52.9584181
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7508543,
+            "median": 18.7143556,
+            "max": 52.9581483
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2904777,
+            "median": 2.3396494,
+            "max": 3.034154
+          },
+          "midpointNmPerKn": {
+            "min": 71.1260939,
+            "median": 76.2276898,
+            "max": 88.5779912
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5583796,
+            "median": 17.9562424,
+            "max": 50.7881396
+          },
+          "sharedForcePct": {
+            "min": 2.2904777,
+            "median": 2.3781506,
+            "max": 3.1909918
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813732,
+            "median": 70.9813732,
+            "max": 70.9835477
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2904777,
+            "median": 2.5022964,
+            "max": 3.4140938
+          },
+          "midpointNmPerKn": {
+            "min": 71.071543,
+            "median": 73.6394614,
+            "max": 88.6614624
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5583796,
+            "median": 17.9562424,
+            "max": 50.7881396
+          },
+          "sharedForcePct": {
+            "min": 2.2904777,
+            "median": 2.3781506,
+            "max": 3.1909918
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813732,
+            "median": 70.9813732,
+            "max": 70.9835477
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.7756727,
+            "median": 20.4347122,
+            "max": 53.2019273
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7508504,
+            "median": 18.709526,
+            "max": 52.9472617
+          },
+          "sharedForcePct": {
+            "min": 0.0183134,
+            "median": 0.1557043,
+            "max": 0.2709529
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.5621804,
+            "median": 4.4346267,
+            "max": 7.8164418
+          },
+          "imbalancePct": {
+            "min": 0.1583667,
+            "median": 1.2548626,
+            "max": 2.221995
+          }
+        }
+      },
+      "heavy": {
+        "n": 16,
+        "equal": {
+          "directionPct": {
+            "min": 0.0188047,
+            "median": 0.156744,
+            "max": 0.2745041
+          },
+          "midpointNmPerKn": {
+            "min": 4.7953807,
+            "median": 19.0187301,
+            "max": 53.0804327
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7591481,
+            "median": 18.663916,
+            "max": 53.0800707
+          },
+          "sharedForcePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "imbalancePct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "left": {
+          "directionPct": {
+            "min": 2.2937716,
+            "median": 2.3435099,
+            "max": 3.0482592
+          },
+          "midpointNmPerKn": {
+            "min": 71.0426879,
+            "median": 76.2612962,
+            "max": 88.5473226
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5663313,
+            "median": 17.9078368,
+            "max": 50.904856
+          },
+          "sharedForcePct": {
+            "min": 2.2937716,
+            "median": 2.3806526,
+            "max": 3.1968508
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813196,
+            "median": 70.9813196,
+            "max": 70.9835688
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "right": {
+          "directionPct": {
+            "min": 2.2937716,
+            "median": 2.5031201,
+            "max": 3.4111427
+          },
+          "midpointNmPerKn": {
+            "min": 71.0710882,
+            "median": 73.6753017,
+            "max": 88.8246298
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.5663313,
+            "median": 17.9078368,
+            "max": 50.904856
+          },
+          "sharedForcePct": {
+            "min": 2.2937716,
+            "median": 2.3806526,
+            "max": 3.1968508
+          },
+          "sharedMomentNmPerKn": {
+            "min": 70.9813196,
+            "median": 70.9813196,
+            "max": 70.9835688
+          },
+          "imbalancePct": {
+            "min": 20.0,
+            "median": 20.0,
+            "max": 20.0
+          }
+        },
+        "parallel": {
+          "directionPct": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "midpointNmPerKn": {
+            "min": 4.7818522,
+            "median": 20.4577459,
+            "max": 53.29128
+          },
+          "irreducibleNmPerKn": {
+            "min": 4.7591436,
+            "median": 18.6589774,
+            "max": 53.0700895
+          },
+          "sharedForcePct": {
+            "min": 0.0188047,
+            "median": 0.156744,
+            "max": 0.2745041
+          },
+          "sharedMomentNmPerKn": {
+            "min": 0.5797292,
+            "median": 4.4692113,
+            "max": 7.910047
+          },
+          "imbalancePct": {
+            "min": 0.1633538,
+            "median": 1.2646973,
+            "max": 2.2493217
+          }
+        }
+      }
+    },
+    "straight": {
+      "rows": [
+        {
+          "kg": 60.0,
+          "dt": 0.0005,
+          "n": 543,
+          "duplicate": false,
+          "directionPct": 6.458e-06,
+          "midpointNmPerKn": 0.000180588,
+          "irreducibleNmPerKn": 9.17e-07,
+          "sharedForcePct": 6.638e-06,
+          "sharedMomentNmPerKn": 0.000175564,
+          "imbalancePct": 4.9455e-05
+        },
+        {
+          "kg": 70.0,
+          "dt": 0.0005,
+          "n": 537,
+          "duplicate": false,
+          "directionPct": 2.863e-06,
+          "midpointNmPerKn": 7.9962e-05,
+          "irreducibleNmPerKn": 4.6e-07,
+          "sharedForcePct": 2.942e-06,
+          "sharedMomentNmPerKn": 7.7756e-05,
+          "imbalancePct": 2.1903e-05
+        },
+        {
+          "kg": 80.0,
+          "dt": 0.0005,
+          "n": 532,
+          "duplicate": false,
+          "directionPct": 1.1787e-05,
+          "midpointNmPerKn": 0.00032953,
+          "irreducibleNmPerKn": 3.672e-06,
+          "sharedForcePct": 1.2121e-05,
+          "sharedMomentNmPerKn": 0.000320241,
+          "imbalancePct": 9.0209e-05
+        },
+        {
+          "kg": 90.0,
+          "dt": 0.0005,
+          "n": 527,
+          "duplicate": false,
+          "directionPct": 3.307e-06,
+          "midpointNmPerKn": 9.343e-05,
+          "irreducibleNmPerKn": 2.181e-06,
+          "sharedForcePct": 3.419e-06,
+          "sharedMomentNmPerKn": 9.0307e-05,
+          "imbalancePct": 2.5439e-05
+        },
+        {
+          "kg": 100.0,
+          "dt": 0.0005,
+          "n": 523,
+          "duplicate": false,
+          "directionPct": 1.8413e-05,
+          "midpointNmPerKn": 0.000516422,
+          "irreducibleNmPerKn": 1.8108e-05,
+          "sharedForcePct": 1.8973e-05,
+          "sharedMomentNmPerKn": 0.000500914,
+          "imbalancePct": 0.000141102
+        },
+        {
+          "kg": 110.0,
+          "dt": 0.0005,
+          "n": 519,
+          "duplicate": false,
+          "directionPct": 1.9391e-05,
+          "midpointNmPerKn": 0.000552533,
+          "irreducibleNmPerKn": 3.9335e-05,
+          "sharedForcePct": 2.0144e-05,
+          "sharedMomentNmPerKn": 0.000531725,
+          "imbalancePct": 0.000149782
+        },
+        {
+          "kg": 120.0,
+          "dt": 0.0005,
+          "n": 516,
+          "duplicate": false,
+          "directionPct": 2.3979e-05,
+          "midpointNmPerKn": 0.000682933,
+          "irreducibleNmPerKn": 6.0006e-05,
+          "sharedForcePct": 2.4907e-05,
+          "sharedMomentNmPerKn": 0.000657229,
+          "imbalancePct": 0.000185135
+        },
+        {
+          "kg": 60.0,
+          "dt": 0.00025,
+          "n": 543,
+          "duplicate": false,
+          "directionPct": 1.0624e-05,
+          "midpointNmPerKn": 0.000299805,
+          "irreducibleNmPerKn": 1.765e-06,
+          "sharedForcePct": 1.0971e-05,
+          "sharedMomentNmPerKn": 0.000290134,
+          "imbalancePct": 8.1728e-05
+        },
+        {
+          "kg": 120.0,
+          "dt": 0.00025,
+          "n": 515,
+          "duplicate": true,
+          "directionPct": 4.4393e-05,
+          "midpointNmPerKn": 0.00124564,
+          "irreducibleNmPerKn": 8.8385e-05,
+          "sharedForcePct": 4.5767e-05,
+          "sharedMomentNmPerKn": 0.001207648,
+          "imbalancePct": 0.000340182
+        }
+      ],
+      "n": 4755,
+      "gearKg": 66.743,
+      "peaks": {
+        "directionPct": 4.4393e-05,
+        "midpointNmPerKn": 0.00124564,
+        "irreducibleNmPerKn": 8.8385e-05,
+        "sharedForcePct": 4.5767e-05,
+        "sharedMomentNmPerKn": 0.001207648,
+        "imbalancePct": 0.000340182
+      }
+    }
+  },
+  "rolls": [
+    {
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "motion": {
+        "n": 567,
+        "throughS": 11.32,
+        "peakMissedNm": 0.000278,
+        "minimumSampleShare": 0.35280102,
+        "travelGapMm": 0.000125,
+        "tensionGapN": 0.000791,
+        "signedPeakN": 0.000791,
+        "directionPct": 1.039e-05,
+        "midpointNmPerKn": 0.000290173,
+        "irreducibleNmPerKn": 3.747e-06,
+        "sharedForcePct": 1.0687e-05,
+        "sharedMomentNmPerKn": 0.000281815,
+        "imbalancePct": 7.9385e-05
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "motion": {
+        "n": 145,
+        "throughS": 2.88,
+        "peakMissedNm": 19.948102,
+        "minimumSampleShare": 0.36614408,
+        "travelGapMm": 140.565942,
+        "tensionGapN": 57.675366,
+        "signedPeakN": 57.675366,
+        "directionPct": 0.455043155,
+        "midpointNmPerKn": 28.999606338,
+        "irreducibleNmPerKn": 2.909652968,
+        "sharedForcePct": 0.713300073,
+        "sharedMomentNmPerKn": 20.643968048,
+        "imbalancePct": 5.926105876
+      },
+      "aligned": {
+        "lastS": 2.88,
+        "n": 70,
+        "shared": {
+          "netNm": -10.697345128134401,
+          "equalNm": 4.551338292171033,
+          "differenceNm": -15.248683420305433,
+          "belowMm": 103.11392600546031,
+          "estimatedImpulseNms": -9.998450115834656
+        },
+        "independent": {
+          "netNm": -5.52664632319366,
+          "equalNm": 14.991952370685429,
+          "differenceNm": -20.51859869387909,
+          "belowMm": 100.49339013751025,
+          "estimatedImpulseNms": -2.8053443629179045
+        }
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "motion": {
+        "n": 145,
+        "throughS": 2.88,
+        "peakMissedNm": 19.948102,
+        "minimumSampleShare": 0.36614408,
+        "travelGapMm": 140.565942,
+        "tensionGapN": 57.675366,
+        "signedPeakN": -57.675366,
+        "directionPct": 0.455043155,
+        "midpointNmPerKn": 28.999606338,
+        "irreducibleNmPerKn": 2.909652968,
+        "sharedForcePct": 0.713300073,
+        "sharedMomentNmPerKn": 20.643968049,
+        "imbalancePct": 5.926105877
+      },
+      "aligned": {
+        "lastS": 2.88,
+        "n": 70,
+        "shared": {
+          "netNm": -10.697345128432772,
+          "equalNm": 4.551338291986382,
+          "differenceNm": -15.248683420419155,
+          "belowMm": 103.11392600547076,
+          "estimatedImpulseNms": -9.99845011585475
+        },
+        "independent": {
+          "netNm": -5.526646324285906,
+          "equalNm": 14.991952370191056,
+          "differenceNm": -20.518598694476964,
+          "belowMm": 100.49339013764957,
+          "estimatedImpulseNms": -2.805344363021756
+        }
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "motion": {
+        "n": 567,
+        "throughS": 11.315,
+        "peakMissedNm": 0.000185,
+        "minimumSampleShare": 0.35279592,
+        "travelGapMm": 0.000107,
+        "tensionGapN": 0.000526,
+        "signedPeakN": 0.000526,
+        "directionPct": 6.855e-06,
+        "midpointNmPerKn": 0.000194603,
+        "irreducibleNmPerKn": 3.21e-06,
+        "sharedForcePct": 7.109e-06,
+        "sharedMomentNmPerKn": 0.000187461,
+        "imbalancePct": 5.2806e-05
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "motion": {
+        "n": 145,
+        "throughS": 2.88,
+        "peakMissedNm": 19.963066,
+        "minimumSampleShare": 0.36614795,
+        "travelGapMm": 140.601252,
+        "tensionGapN": 57.719172,
+        "signedPeakN": 57.719172,
+        "directionPct": 0.455525883,
+        "midpointNmPerKn": 29.017101282,
+        "irreducibleNmPerKn": 2.90961745,
+        "sharedForcePct": 0.713856039,
+        "sharedMomentNmPerKn": 20.659455261,
+        "imbalancePct": 5.930605691
+      },
+      "aligned": {
+        "lastS": 2.88,
+        "n": 70,
+        "shared": {
+          "netNm": -10.699027430317727,
+          "equalNm": 4.55307346953416,
+          "differenceNm": -15.252100899851888,
+          "belowMm": 103.11373870425,
+          "estimatedImpulseNms": -9.999671453464874
+        },
+        "independent": {
+          "netNm": -5.5378036003228885,
+          "equalNm": 14.996194303448766,
+          "differenceNm": -20.533997903771656,
+          "belowMm": 100.49180277267311,
+          "estimatedImpulseNms": -2.8123640200822515
+        }
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "motion": {
+        "n": 145,
+        "throughS": 2.88,
+        "peakMissedNm": 19.963066,
+        "minimumSampleShare": 0.36614795,
+        "travelGapMm": 140.601252,
+        "tensionGapN": 57.719172,
+        "signedPeakN": -57.719172,
+        "directionPct": 0.455525883,
+        "midpointNmPerKn": 29.017101282,
+        "irreducibleNmPerKn": 2.90961745,
+        "sharedForcePct": 0.713856039,
+        "sharedMomentNmPerKn": 20.659455262,
+        "imbalancePct": 5.930605691
+      },
+      "aligned": {
+        "lastS": 2.88,
+        "n": 70,
+        "shared": {
+          "netNm": -10.699027430667684,
+          "equalNm": 4.553073469360138,
+          "differenceNm": -15.252100900027822,
+          "belowMm": 103.11373870425955,
+          "estimatedImpulseNms": -9.9996714535081
+        },
+        "independent": {
+          "netNm": -5.537803601487923,
+          "equalNm": 14.996194302964152,
+          "differenceNm": -20.533997904452075,
+          "belowMm": 100.4918027728039,
+          "estimatedImpulseNms": -2.812364020121768
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "motion": {
+        "n": 530,
+        "throughS": 10.575000000000001,
+        "peakMissedNm": 0.000204,
+        "minimumSampleShare": 0.45999786,
+        "travelGapMm": 6.1e-05,
+        "tensionGapN": 0.000581,
+        "signedPeakN": 0.000581,
+        "directionPct": 4.737e-06,
+        "midpointNmPerKn": 0.000132207,
+        "irreducibleNmPerKn": 1.855e-06,
+        "sharedForcePct": 4.885e-06,
+        "sharedMomentNmPerKn": 0.0001281,
+        "imbalancePct": 3.6084e-05
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "motion": {
+        "n": 139,
+        "throughS": 2.7600000000000002,
+        "peakMissedNm": 30.404544,
+        "minimumSampleShare": 0.46010117,
+        "travelGapMm": 141.694092,
+        "tensionGapN": 87.642593,
+        "signedPeakN": 87.642593,
+        "directionPct": 0.442883688,
+        "midpointNmPerKn": 27.413877576,
+        "irreducibleNmPerKn": 2.421162344,
+        "sharedForcePct": 0.681098992,
+        "sharedMomentNmPerKn": 19.780462105,
+        "imbalancePct": 5.661120928
+      },
+      "aligned": {
+        "lastS": 2.7600000000000002,
+        "n": 64,
+        "shared": {
+          "netNm": -17.912652952031237,
+          "equalNm": 7.148241623235684,
+          "differenceNm": -25.06089457526692,
+          "belowMm": 87.45821970299417,
+          "estimatedImpulseNms": -15.303687978353835
+        },
+        "independent": {
+          "netNm": -6.258738621123541,
+          "equalNm": 21.034383088416632,
+          "differenceNm": -27.293121709540173,
+          "belowMm": 85.0572430046389,
+          "estimatedImpulseNms": -4.729672441344698
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "motion": {
+        "n": 139,
+        "throughS": 2.7600000000000002,
+        "peakMissedNm": 30.404544,
+        "minimumSampleShare": 0.46010117,
+        "travelGapMm": 141.694092,
+        "tensionGapN": 87.642593,
+        "signedPeakN": -87.642593,
+        "directionPct": 0.442883688,
+        "midpointNmPerKn": 27.413877576,
+        "irreducibleNmPerKn": 2.421162344,
+        "sharedForcePct": 0.681098992,
+        "sharedMomentNmPerKn": 19.780462104,
+        "imbalancePct": 5.661120928
+      },
+      "aligned": {
+        "lastS": 2.7600000000000002,
+        "n": 64,
+        "shared": {
+          "netNm": -17.912652952314602,
+          "equalNm": 7.148241623101418,
+          "differenceNm": -25.06089457541602,
+          "belowMm": 87.45821970299694,
+          "estimatedImpulseNms": -15.303687978394123
+        },
+        "independent": {
+          "netNm": -6.258738621704367,
+          "equalNm": 21.034383088139492,
+          "differenceNm": -27.29312170984386,
+          "belowMm": 85.05724300467699,
+          "estimatedImpulseNms": -4.729672441400207
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "motion": {
+        "n": 530,
+        "throughS": 10.575000000000001,
+        "peakMissedNm": 7.8e-05,
+        "minimumSampleShare": 0.45999555,
+        "travelGapMm": 2.3e-05,
+        "tensionGapN": 0.000221,
+        "signedPeakN": 0.000221,
+        "directionPct": 1.8e-06,
+        "midpointNmPerKn": 5.0247e-05,
+        "irreducibleNmPerKn": 7.07e-07,
+        "sharedForcePct": 1.856e-06,
+        "sharedMomentNmPerKn": 4.8683e-05,
+        "imbalancePct": 1.3714e-05
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "motion": {
+        "n": 139,
+        "throughS": 2.7600000000000002,
+        "peakMissedNm": 30.40378,
+        "minimumSampleShare": 0.46009902,
+        "travelGapMm": 141.712211,
+        "tensionGapN": 87.640761,
+        "signedPeakN": 87.640761,
+        "directionPct": 0.442828905,
+        "midpointNmPerKn": 27.414096174,
+        "irreducibleNmPerKn": 2.421034218,
+        "sharedForcePct": 0.681081384,
+        "sharedMomentNmPerKn": 19.779648256,
+        "imbalancePct": 5.660911103
+      },
+      "aligned": {
+        "lastS": 2.7600000000000002,
+        "n": 64,
+        "shared": {
+          "netNm": -17.914240989276948,
+          "equalNm": 7.151670511844268,
+          "differenceNm": -25.065911501121214,
+          "belowMm": 87.45789424181771,
+          "estimatedImpulseNms": -15.304744525615295
+        },
+        "independent": {
+          "netNm": -6.297601148913088,
+          "equalNm": 21.037047305435774,
+          "differenceNm": -27.334648454348862,
+          "belowMm": 85.05632587936596,
+          "estimatedImpulseNms": -4.737374491765403
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "motion": {
+        "n": 139,
+        "throughS": 2.7600000000000002,
+        "peakMissedNm": 30.40378,
+        "minimumSampleShare": 0.46009902,
+        "travelGapMm": 141.712211,
+        "tensionGapN": 87.640761,
+        "signedPeakN": -87.640761,
+        "directionPct": 0.442828905,
+        "midpointNmPerKn": 27.414096174,
+        "irreducibleNmPerKn": 2.421034218,
+        "sharedForcePct": 0.681081384,
+        "sharedMomentNmPerKn": 19.779648256,
+        "imbalancePct": 5.660911103
+      },
+      "aligned": {
+        "lastS": 2.7600000000000002,
+        "n": 64,
+        "shared": {
+          "netNm": -17.914240988824815,
+          "equalNm": 7.151670511726645,
+          "differenceNm": -25.06591150055146,
+          "belowMm": 87.4578942418196,
+          "estimatedImpulseNms": -15.304744525641427
+        },
+        "independent": {
+          "netNm": -6.297601149339016,
+          "equalNm": 21.037047305138987,
+          "differenceNm": -27.334648454478003,
+          "belowMm": 85.0563258794127,
+          "estimatedImpulseNms": -4.737374491862679
+        }
+      }
+    }
+  ],
+  "releases": [
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        0,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3400443532908146,
+        "equalNms": 3.647425582841423,
+        "gapNms": -1.3073812295506084,
+        "minimumNm": 5.846716938976613,
+        "maximumNm": 11.273295760309395,
+        "belowAtReleaseMm": 102.38779951316701
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        0,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.340044353263003,
+        "equalNms": 3.6474255827624398,
+        "gapNms": -1.3073812294994371,
+        "minimumNm": 5.8467169386739215,
+        "maximumNm": 11.273295760004856,
+        "belowAtReleaseMm": 102.3877995132012
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        0,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3396093879659134,
+        "equalNms": 3.6486651028669574,
+        "gapNms": -1.3090557149010442,
+        "minimumNm": 5.84537002249337,
+        "maximumNm": 11.273101753617397,
+        "belowAtReleaseMm": 102.38714051201026
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        0,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3396093879477364,
+        "equalNms": 3.6486651028001504,
+        "gapNms": -1.3090557148524138,
+        "minimumNm": 5.845370022689082,
+        "maximumNm": 11.273101753504449,
+        "belowAtReleaseMm": 102.38714051203668
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.803501405496544,
+        "equalNms": 2.6390247661746553,
+        "gapNms": -0.8355233606781114,
+        "minimumNm": 7.863637066523722,
+        "maximumNm": 17.395388720812832,
+        "belowAtReleaseMm": 85.93860906432404
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.8035014054902587,
+        "equalNms": 2.639024766154556,
+        "gapNms": -0.835523360664297,
+        "minimumNm": 7.8636370674025216,
+        "maximumNm": 17.395388720391736,
+        "belowAtReleaseMm": 85.9386090643337
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.801739950891177,
+        "equalNms": 2.639363016411164,
+        "gapNms": -0.8376230655199869,
+        "minimumNm": 7.788704715062465,
+        "maximumNm": 17.393057941865038,
+        "belowAtReleaseMm": 85.93787906106887
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": false,
+      "opposing": [
+        0,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.8017399509069338,
+        "equalNms": 2.639363016398403,
+        "gapNms": -0.8376230654914689,
+        "minimumNm": 7.788704714624089,
+        "maximumNm": 17.393057941986513,
+        "belowAtReleaseMm": 85.93787906106898
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.869570942501952,
+        "equalNms": 15.023735089887923,
+        "gapNms": -12.15416414738597,
+        "minimumNm": 0.44522517323741795,
+        "maximumNm": 4.338032893186693,
+        "belowAtReleaseMm": 103.2610756444371
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.869570942446825,
+        "equalNms": 15.023735089520367,
+        "gapNms": -12.15416414707354,
+        "minimumNm": 0.44522517311042975,
+        "maximumNm": 4.33803289310319,
+        "belowAtReleaseMm": 103.2610756444412
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.8690925565048944,
+        "equalNms": 15.028359721331656,
+        "gapNms": -12.159267164826762,
+        "minimumNm": 0.44517188872066527,
+        "maximumNm": 4.337662118082761,
+        "belowAtReleaseMm": 103.2609984557964
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.86909255642436,
+        "equalNms": 15.02835972096039,
+        "gapNms": -12.159267164536029,
+        "minimumNm": 0.4451718888581695,
+        "maximumNm": 4.337662118207362,
+        "belowAtReleaseMm": 103.26099845579917
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.678074150582806,
+        "equalNms": 16.75292385923952,
+        "gapNms": -12.074849708656712,
+        "minimumNm": 2.198384864324339,
+        "maximumNm": 10.610167985010719,
+        "belowAtReleaseMm": 87.54752514011143
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.678074150522805,
+        "equalNms": 16.752923859105397,
+        "gapNms": -12.074849708582592,
+        "minimumNm": 2.198384864200932,
+        "maximumNm": 10.610167984677844,
+        "belowAtReleaseMm": 87.54752514011088
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.678754263230262,
+        "equalNms": 16.757818054653114,
+        "gapNms": -12.07906379142285,
+        "minimumNm": 2.199199326677558,
+        "maximumNm": 10.611474485108204,
+        "belowAtReleaseMm": 87.54727513883054
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": false,
+      "opposing": [
+        0,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.678754263174799,
+        "equalNms": 16.757818054514374,
+        "gapNms": -12.079063791339577,
+        "minimumNm": 2.199199326549774,
+        "maximumNm": 10.611474485454607,
+        "belowAtReleaseMm": 87.5472751388302
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": -0.09972032114712533,
+        "equalNms": -0.11108534120103777,
+        "gapNms": 0.011365020053912435,
+        "minimumNm": -0.6638039523222119,
+        "maximumNm": 0.028893570123329937,
+        "belowAtReleaseMm": 3.041745268700047
+      },
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.144024705067434,
+        "minNms": 4.044175538187057,
+        "lastNms": 4.173858689782421,
+        "estimatedLineNms": 0.0301036797065743,
+        "mostOpposingNms": -0.09978185716341242,
+        "maxDiscrepancyNms": 0.0002696949915874172,
+        "opposingFrames": 14
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": -0.09972032114602172,
+        "equalNms": -0.11108534121681472,
+        "gapNms": 0.011365020070792991,
+        "minimumNm": -0.6638039523312784,
+        "maximumNm": 0.02889357002163706,
+        "belowAtReleaseMm": 3.0417452687144797
+      },
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.144024704997587,
+        "minNms": 4.044175538099515,
+        "lastNms": 4.173858689683675,
+        "estimatedLineNms": 0.030103679673747476,
+        "mostOpposingNms": -0.09978185716269791,
+        "maxDiscrepancyNms": 0.00026969498766014205,
+        "opposingFrames": 14
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": -0.09986154864016471,
+        "equalNms": -0.11119129103108594,
+        "gapNms": 0.01132974239092124,
+        "minimumNm": -0.6645919812108048,
+        "maximumNm": 0.028599259104055363,
+        "belowAtReleaseMm": 3.041555874122359
+      },
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.145785745961987,
+        "minNms": 4.045792764246483,
+        "lastNms": 4.175516500208316,
+        "estimatedLineNms": 0.029876769965010527,
+        "mostOpposingNms": -0.09991705163272571,
+        "maxDiscrepancyNms": 0.0001460157186822103,
+        "opposingFrames": 14
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": -0.09986154866460026,
+        "equalNms": -0.11119129104785506,
+        "gapNms": 0.01132974238325479,
+        "minimumNm": -0.6645919810577823,
+        "maximumNm": 0.028599259263813792,
+        "belowAtReleaseMm": 3.0415558741294646
+      },
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.145785745929462,
+        "minNms": 4.045792764212848,
+        "lastNms": 4.175516500155085,
+        "estimatedLineNms": 0.029876769943233534,
+        "mostOpposingNms": -0.09991705165974336,
+        "maxDiscrepancyNms": 0.00014601571761043222,
+        "opposingFrames": 14
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": -0.12145290386365958,
+        "equalNms": -0.12164802717889762,
+        "gapNms": 0.00019512331523804808,
+        "minimumNm": -1.7026920586577603,
+        "maximumNm": -0.1841208004074133,
+        "belowAtReleaseMm": -12.878281620893217
+      },
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.793569569352716,
+        "minNms": 8.67119026712329,
+        "lastNms": 9.1127619573375,
+        "estimatedLineNms": 0.3200411288638566,
+        "mostOpposingNms": -0.12210284963112202,
+        "maxDiscrepancyNms": 0.0008487408790717188,
+        "opposingFrames": 7
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": -0.12145290386497948,
+        "equalNms": -0.12164802718507677,
+        "gapNms": 0.00019512332009728457,
+        "minimumNm": -1.7026920586195047,
+        "maximumNm": -0.1841208002929875,
+        "belowAtReleaseMm": -12.87828162089999
+      },
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.793569569341877,
+        "minNms": 8.671190267109791,
+        "lastNms": 9.112761957314913,
+        "estimatedLineNms": 0.32004112884909486,
+        "mostOpposingNms": -0.12210284963061328,
+        "maxDiscrepancyNms": 0.0008487408760587956,
+        "opposingFrames": 7
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": -0.12171022383512083,
+        "equalNms": -0.12168648560183538,
+        "gapNms": -2.3738233285427145e-05,
+        "minimumNm": -1.7052679996210713,
+        "maximumNm": -0.18566690859455548,
+        "belowAtReleaseMm": -12.878628000870474
+      },
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.795748400259619,
+        "minNms": 8.673116586833927,
+        "lastNms": 9.11490714744799,
+        "estimatedLineNms": 0.3195968247041304,
+        "mostOpposingNms": -0.12238920840720709,
+        "maxDiscrepancyNms": 0.00043807751575897225,
+        "opposingFrames": 7
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "separate",
+      "raised": true,
+      "matched": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": -0.12171022384482853,
+        "equalNms": -0.12168648560743009,
+        "gapNms": -2.373823739844393e-05,
+        "minimumNm": -1.7052679993554989,
+        "maximumNm": -0.1856669089978027,
+        "belowAtReleaseMm": -12.878628000878912
+      },
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.795748400245476,
+        "minNms": 8.6731165868162,
+        "lastNms": 9.114907147424319,
+        "estimatedLineNms": 0.3195968246823122,
+        "mostOpposingNms": -0.12238920841841093,
+        "maxDiscrepancyNms": 0.00043807750346913643,
+        "opposingFrames": 7
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": -0.10289761941441526,
+        "equalNms": 0.9100561249476699,
+        "gapNms": -1.012953744362085,
+        "minimumNm": -0.3743749697364933,
+        "maximumNm": 0.33486646380544016,
+        "belowAtReleaseMm": 3.3127450773059453
+      },
+      "coast": {
+        "throughS": 5.16,
+        "n": 134,
+        "atReleaseNms": 1.5267639292668371,
+        "minNms": 1.330505144988923,
+        "lastNms": 2.056961501740199,
+        "estimatedLineNms": 0.5310088257919419,
+        "mostOpposingNms": -0.19598303950035356,
+        "maxDiscrepancyNms": 0.0008112533185800075,
+        "opposingFrames": 46
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": -0.10289761945692191,
+        "equalNms": 0.9100561248592753,
+        "gapNms": -1.0129537443161973,
+        "minimumNm": -0.37437496968337314,
+        "maximumNm": 0.33486646371218853,
+        "belowAtReleaseMm": 3.312745077305168
+      },
+      "coast": {
+        "throughS": 5.16,
+        "n": 134,
+        "atReleaseNms": 1.5267639292517836,
+        "minNms": 1.3305051449632619,
+        "lastNms": 2.056961501690243,
+        "estimatedLineNms": 0.5310088257505361,
+        "mostOpposingNms": -0.1959830395182357,
+        "maxDiscrepancyNms": 0.0008112533120767651,
+        "opposingFrames": 46
+      }
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": -0.10298424726197254,
+        "equalNms": 0.910178736879412,
+        "gapNms": -1.0131629841413845,
+        "minimumNm": -0.3742769211455652,
+        "maximumNm": 0.33473676329603563,
+        "belowAtReleaseMm": 3.3127077187325993
+      },
+      "coast": {
+        "throughS": 5.14,
+        "n": 133,
+        "atReleaseNms": 1.5269484977004222,
+        "minNms": 1.330755276064537,
+        "lastNms": 2.046610012170199,
+        "estimatedLineNms": 0.5200808260585141,
+        "mostOpposingNms": -0.19600190727869832,
+        "maxDiscrepancyNms": 0.00041931158873742547,
+        "opposingFrames": 46
+      }
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": -0.10298424727565304,
+        "equalNms": 0.9101787367905096,
+        "gapNms": -1.0131629840661627,
+        "minimumNm": -0.3742769210495851,
+        "maximumNm": 0.3347367635103069,
+        "belowAtReleaseMm": 3.3127077187325993
+      },
+      "coast": {
+        "throughS": 5.14,
+        "n": 133,
+        "atReleaseNms": 1.5269484976868632,
+        "minNms": 1.3307552760419379,
+        "lastNms": 2.046610012119495,
+        "estimatedLineNms": 0.5200808260492493,
+        "mostOpposingNms": -0.19600190726816633,
+        "maxDiscrepancyNms": 0.0004193116166175681,
+        "opposingFrames": 46
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 0.11858340667635163,
+        "equalNms": 2.048125988082367,
+        "gapNms": -1.929542581406015,
+        "minimumNm": -0.815859073275476,
+        "maximumNm": 1.6197103280160832,
+        "belowAtReleaseMm": -12.301266986095571
+      },
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246577149627221,
+        "minNms": 4.01051781812008,
+        "lastNms": 5.6465473561238975,
+        "estimatedLineNms": 1.401989985613313,
+        "mostOpposingNms": -0.2355101597260608,
+        "maxDiscrepancyNms": 0.002019779116636533,
+        "opposingFrames": 22
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 0.11858340663731326,
+        "equalNms": 2.0481259880435507,
+        "gapNms": -1.9295425814062375,
+        "minimumNm": -0.8158590730059245,
+        "maximumNm": 1.619710327943551,
+        "belowAtReleaseMm": -12.30126698609979
+      },
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246577149620892,
+        "minNms": 4.010517818101367,
+        "lastNms": 5.646547356088519,
+        "estimatedLineNms": 1.4019899855479492,
+        "mostOpposingNms": -0.2355101597520121,
+        "maxDiscrepancyNms": 0.0020197790803224702,
+        "opposingFrames": 22
+      }
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 0.11876776084422035,
+        "equalNms": 2.0487787133147983,
+        "gapNms": -1.9300109524705782,
+        "minimumNm": -0.8153585258030489,
+        "maximumNm": 1.6195787683495837,
+        "belowAtReleaseMm": -12.30141132231366
+      },
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246963007642677,
+        "minNms": 4.011149755964857,
+        "lastNms": 5.647865401108704,
+        "estimatedLineNms": 1.4020438193978464,
+        "mostOpposingNms": -0.23533007787120822,
+        "maxDiscrepancyNms": 0.0011414259318192066,
+        "opposingFrames": 22
+      }
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "mode": "shared",
+      "raised": true,
+      "matched": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 0.11876776084742517,
+        "equalNms": 2.0487787132769792,
+        "gapNms": -1.930010952429554,
+        "minimumNm": -0.8153585256720817,
+        "maximumNm": 1.6195787680094895,
+        "belowAtReleaseMm": -12.3014113223171
+      },
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246963007629242,
+        "minNms": 4.011149755945891,
+        "lastNms": 5.647865401079615,
+        "estimatedLineNms": 1.402043819395882,
+        "mostOpposingNms": -0.23533007787667146,
+        "maxDiscrepancyNms": 0.0011414259455089226,
+        "opposingFrames": 22
+      }
+    }
+  ],
+  "heights": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+  ]
+}

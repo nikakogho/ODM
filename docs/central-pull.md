@@ -1,5 +1,7 @@
 # Does one central pull have the same effect as two?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints.
+
 **A single pull can come close to the same net force and still miss a turning effect.** In the virtual turns with equal line tensions the median peak force mismatch was 0.15%. Even if one force could act anywhere and match the net force exactly, the median peak missing moment was 18.4 N·m per kN. Keep the two pull points in the reference simulation. We have not established how many motors are needed.
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Results](../project/central-pull.json) · [Reproducible calculation](../scripts/central_pull.py) · [Turn selection](turn-travel.md)

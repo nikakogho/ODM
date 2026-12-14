@@ -1,5 +1,7 @@
 # Does the simulated climb recover when the disturbance ends?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints.
+
 **No. In all 16 runs the model kept tipping until it reached the limit.** The two lines exerted a turning moment in the same direction as the disturbance after it ended. That makes the position of the pull points worth testing. The body was already rotating, so the line forces alone cannot explain the result.
 
 [Dashboard chart](http://127.0.0.1:8765/#overview) | [Motion results](../project/pulse-response.json) | [Frozen poses](../project/pulse-geometry.json) | [Earlier sustained disturbance](common-command.md)

@@ -1,5 +1,7 @@
 # Did sharing one command help?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints.
+
 **It delayed the tilt fault. Both versions still failed all eight sideways tests.** All four straight climbs with the shared request finished, as did the four original controls. Keep both models for the next comparison. There is no evidence here for removing a drive from the mass or price estimate.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Results](../project/common-command.json) | [Independent controls](roll-timing.md) | [Costs](drive-prices.md)

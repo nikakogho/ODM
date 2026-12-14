@@ -1,5 +1,7 @@
 # Did higher pull points restore balance?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints. The corrected maximum momentum discrepancy is 0.00202 N·m·s. All recorded tilt failures remain.
+
 **They delayed the fault by 0.27 to 1.20 seconds. All 16 disturbed climbs still tipped too far.** The eight straight climbs passed. The [next comparison](line-clearance.md) checks both lines and their supports against moving arms and hands. The two-segment climbing model cannot detect those conflicts.
 
 [Dashboard curves](http://127.0.0.1:8765/#overview) | [All results](../project/raised-response.json) | [Original pulse](pulse-response.md) | [Recorded turns](turn-travel.md)

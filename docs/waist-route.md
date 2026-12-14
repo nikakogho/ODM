@@ -1,6 +1,6 @@
 # One rear waist route cleared the movement screen
 
-**[Update from the balance test](rear-start.md)**. The rear layout failed startup at both masses. The drawings here end the lines at the fixture centres, 10 cm from the simulated endpoints. Recheck clearance before reuse.
+**[Update from the balance test](rear-start.md)**. The rear layout failed startup at both masses. The drawings here end the lines at the fixture centres, 10 cm from the simulated endpoints. [Rechecking all five paths](endpoint-review.md) preserved the scene classifications.
 
 The link between the belt and the pull assembly crossed the forearms even while standing. Changing width alone did not fix it. Moving the link behind the arms and shifting the outer points back by 30 cm removed the observed surface crossings in this replay. This result says nothing about how the rig would balance or whether there is room for a physical support.
 

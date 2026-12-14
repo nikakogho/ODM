@@ -1,5 +1,7 @@
 # What happened when the simulated wearer tipped sideways?
 
+**[Updated geometry results](endpoint-review.md)**. This earlier analysis drew the lines to the fixture centres. The revised estimates use the force model's endpoints.
+
 **All four straight climbs finished. All eight sideways disturbances triggered the tilt limit.** The simulator also failed an energy check in all eight disturbed climbs. The [timing replay](roll-timing.md) later confirmed the controller detected excessive tilt before the numerical error crossed its limit. The full-run failures remain.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Results](../project/roll-response.json) | [Earlier force comparison](central-pull.md) | [Slower climb](approach-study.md)
