@@ -63,21 +63,42 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
-  function mount(root,data){
-    const v=data['divided-report'];
+  function cargo(data){
+    const v=data['cargo-results'],num=n=>n.toLocaleString('en-GB');
+    return `<div id="cargo-check">
+      <div class="posture-grid"><div>
+        <div class="rim-pair">
+          ${['Front and back','All behind'].map(label=>`<div><b>${label}</b>
+            <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}
+        </div>
+        <div class="filters" role="group" aria-label="Load position view">
+          ${['Side','Front','Back'].map(view=>`<button data-divided="${view.toLowerCase()}">${view}</button>`).join('')}
+        </div>
+        <p class="fine" data-divided-note aria-live="polite"></p>
+      </div><div class="posture-notes">
+        <h3>Where do the hands go?</h3>
+        <p>Both hands pass through the red box in this drawing. Across three body shapes and two recorded climbs, the first layout had overlaps in <b>${num(v.overlaps[0])} of ${num(v.frames)} drawings</b>.</p>
+        <h3>Why the second layout fails</h3>
+        <p>Moving all 11 boxes behind the body left ${num(v.overlaps[1])} crossings. Even with the missing upper weight placed as far forward as possible, the load centre was at least <b>${(-v.best/10).toFixed(1)} cm behind the waist</b>. The most generous balance check allowed ${(-v.limit/10).toFixed(1)} cm.</p>
+        <p class="fine">These are estimates for part of the 40 kg load. Other placements remain open.</p>
+      </div></div>
+    </div>`;
+  }
+  function mount(root,data,compare=false){
+    const v=data[compare?'cargo-results':'divided-report'];
     const p=data['rig-profiles'].profiles.find(r=>r.id===v.example.profile);
     const stand=rigModel.standing(),weights=beltCurve.reference(p,28);
     const ref=beltFront.prepare(rigPanels.simulate(p,stand,'wrap',{iterations:12,resolution:28,...rigBands.combined}),rigModel.shape(p,stand));
     const tiles=root.querySelectorAll('.rim-pair>div');
-    const scenes=[stand,v.example.pose].map((q,index)=>{
+    const scenes=[compare?v.example.pose:stand,v.example.pose].map((q,index)=>{
       const g=rigModel.shape(p,q),base=beltCurve.build(p,q,weights,data['belt-joint'].height,28);
       const joined=chestRim.join(chestRim.build(base,g),g,'direct');
       const scene=beltFront.change(joined,g,ref,13.5);
-      const volumes=dividedBoxes.boxes(p,q,v.items),hits=packSize.inspect(scene,volumes);
+      const volumes=dividedBoxes.boxes(p,q,compare?v.items[index]:v.items),hits=packSize.inspect(scene,volumes);
       const crosses=r=>!!(r.body.length||r.harness.length);
       const objects=hits.flatMap(r=>carried.meshes(r.box,crosses(r)));
       const count=hits.filter(crosses).length;
-      tiles[index].querySelector('span').textContent=count?`${count} volumes overlap`:'No overlap';
+      tiles[index].querySelector('span').textContent=count?(count===1?'1 box overlaps':`${count} volumes overlap`):'No overlap';
       tiles[index].classList.toggle('crossed',count>0);
       return rigPanels.view({...scene,scores:[],zones:[...scene.zones.filter(rigBands.primary),...objects]});
     });
@@ -88,13 +109,14 @@ const dividedView=(()=>{
         canvas.getContext('2d').putImageData(new ImageData(fitRender.draw(parts,w,h,yaw,.09),w,h),0,0);
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
-      root.querySelector('[data-divided-note]').textContent=view==='back'?
+      root.querySelector('[data-divided-note]').textContent=compare?
+        'Same climbing pose, same boxes. Red shows where the body and gear overlap.':view==='back'?
         'The overlaps in this frame are on the front. Turn the model to see them.':
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    render('front');
+    render(compare?'side':'front');
   }
-  return {panel,lateral,flank,pair,mount};
+  return {cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

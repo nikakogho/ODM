@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare seven simulated wearer weights](http://127.0.0.1:8765/#carried).** With 40 kg of virtual gear, the [slower climb](docs/approach-study.md) passed all 21 conditions at both time steps. The 60 kg model peaked at 56.67 cm against a 57.5 cm limit. The [seven-mass study](docs/approach-range.md) explains why the position of the gear on three different body shapes matters next.
+**[See where the gear gets in the way](http://127.0.0.1:8765/#carried).** A layout that cleared the body in 23,730 drawings put the load too far behind the waist to balance. The [three-shape study](docs/cargo.md) leaves open whether the motors and electronics can share the space in front.
+
+**[Compare seven simulated wearer weights](docs/approach-range.md).** With 40 kg of virtual gear, the [slower climb](docs/approach-study.md) passed all 21 conditions at both time steps. The 60 kg model peaked at 56.67 cm against a 57.5 cm limit. Those runs assumed a centred load.
 
 **Why did we test a slower climb?** With 40 kg of virtual equipment, the 60 kg model rose too high in all six conditions even though it finished close to the target. The 120 kg model passed the motion checks. Both kept the two contacts loaded. The [endpoint trials](docs/traction-motion.md) use hypothetical weight distributions. Fitting the equipment onto the full-body model remains unresolved.
 

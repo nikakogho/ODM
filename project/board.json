@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The slower climb passed at all seven simulated weights",
-  "brief": "All 21 conditions passed with 40 kg of virtual gear. The 60 kg model came closest to the height limit. Next we will check whether the gear fits and balances on three different body shapes.",
+  "focus": "The gear clears the hands when it sits too far back to balance",
+  "brief": "None of three layouts passed both checks. We will test whether the motors and electronics can share the space in front without blocking movement.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 270,
+      "title": "Can the motors and both electronics boxes share the space in front?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The independent estimates allow each group to use the same space. Only three groups could sit ahead of the waist in this comparison.",
+      "next": "Use the combined three-profile masks and check the remaining front positions against actual moving triangles and each other. Stop at a static exclusion or replay a candidate that clears all drawings. Keep both mass endpoints and the remaining upper weight.",
+      "source": "cargo.md",
+      "ask": ""
+    },
+    {
+      "id": 269,
+      "title": "Do these failures rule out every common layout?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "An optimistic search still leaves space in front for the motors and electronics when each gets first choice. Their best positions could conflict.",
+      "next": "Check the three groups together before dismissing the split.",
+      "source": "cargo.md",
+      "ask": ""
+    },
+    {
+      "id": 268,
+      "title": "Would the rear load balance at the start?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The revised load centre stayed at least 160.3 mm behind the waist. Even the most generous of 18 checks allowed only 124.6 mm.",
+      "next": "Do not carry this layout into motion simulations.",
+      "source": "cargo.md",
+      "ask": ""
+    },
+    {
+      "id": 267,
+      "title": "What did moving the gear behind the wearer fix?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The split layout had 2,172 overlaps in 23,730 drawings. The revised rear layout cleared every recorded drawing, including 21,744 withheld from the search.",
+      "next": "Compare the centre of each load with the static limit.",
+      "source": "cargo.md",
+      "ask": ""
+    },
+    {
       "id": 266,
       "title": "Can the equipment fit and balance on three different body shapes?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The simulation assigns 24 kg above and 16 kg below the joint. The equipment inventory is incomplete and its placement could change how the model rotates.",
-      "next": "Compare one explicit inventory on the short profile and both near-80 kg profiles. Account for missing mass, estimate the centre and inertia from placement, and check clearance. Stop at a geometric exclusion or identify which layouts merit a fresh balance test.",
-      "source": "approach-range.md",
+      "state": "Done",
+      "finding": "None of three layouts passed both checks. Eleven estimated boxes used 23.26 to 23.46 kg of the upper 24 kg. The lower load remains a centred assumption.",
+      "next": "Keep the unresolved space and weight visible. Separate clearance from balance.",
+      "source": "cargo.md",
       "ask": ""
     },
     {
@@ -2684,6 +2724,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 270,
+      "text": "Prioritised the remaining space in front before another motion run or a change in estimated mass."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 269,
+      "text": "Combined the three profiles on a 1 mm grid and bounded each group independently under continuous translation."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 268,
+      "text": "Reproduced the 40 kg settings for 60, 80 and 120 kg. Widened the midpoint window to include all three starts."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 267,
+      "text": "Replayed 7,910 complete frames for each of three profiles on two meshes. Counted each drawing once."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 266,
+      "text": "Updated two size estimates from catalogue tables. Computed centres and inertia for the same eleven boxes on three torso drawings."
+    },
     {
       "date": "2026-12-14",
       "id": 266,

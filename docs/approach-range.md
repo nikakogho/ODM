@@ -41,7 +41,7 @@ For example, squared radius about X is the sum of the mass-weighted variances al
 
 The [earlier width study](flank.md) considered 420 and 620 mm for upper volumes only. The smaller width falls 98 mm short of the conditional minimum for the upper gear. Extending the larger width to the lower gear as a hypothetical constraint would leave it 41.4 mm short. Width alone does not determine pitch inertia about X.
 
-These spans depend on an unmeasured assumption about the wearer alone. They are neither harness dimensions nor proof that the design fails. The next comparison should compute the centre and inertia from an explicit [partial inventory](traction-support.md) on the short and two near-80 kg profiles. The lighter example with the earlier limiter pair leaves just 0.54 to 0.74 kg of its 24 kg upper allowance. Keep unknown weights and dimensions visible. Check how much the result changes with more compact equipment before reusing the old motion result.
+These spans depend on an unmeasured assumption about the wearer alone. They are neither harness dimensions nor proof that the design fails. The [three-shape comparison](cargo.md) computes the centre and inertia from an explicit [partial inventory](traction-support.md) on the short and two near-80 kg profiles. The lighter example with the earlier limiter pair leaves just 0.54 to 0.74 kg of its 24 kg upper allowance. The motion result remains conditional on the assumed load.
 
 ## Reproduce
 
