@@ -34,7 +34,7 @@ The same 62.143 kg equipment estimate applies at both endpoints. The imposed mom
 
 All 18 light runs completed the simulated ascent. The two available 0.5 ms reference cases at 45% reproduced their archived frame and trajectory hashes. The largest differences between steps were under 0.0043 percentage points in contact share, 0.009 mm in rise and 0.0033 N in peak tension. The nine coarse runs each repeated their terminal frame. The finer runs had 546 paired frames and samples each. A phase label mismatch remained at 1.10 s throughout.
 
-**Next compare 110 kg at the same settings.** The [earlier 110 kg failure](span-refine.md) used different mass assumptions. Endpoint results cannot fill this gap.
+The [110 kg follow-up](carried-middle.md) used the same settings. One forward case fell short. The [earlier 110 kg failure](span-refine.md) used different mass assumptions.
 
 ## Limits
 

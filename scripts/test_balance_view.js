@@ -1,11 +1,13 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const view=require('../desk/balance-view');
-const data=Object.fromEntries(['balance','split','reverse','light'].map(name=>
+const data=Object.fromEntries(['balance','split','reverse','light','middle'].map(name=>
   ['carried-'+name,require('../project/carried-'+name)]));
 
-test('nine cells per endpoint show only the fine run with the requested allocation and direction',()=>{
-  for(const kg of [60,120]){
+data['segment-identity']=require('../project/segment-identity');
+
+test('nine cells per mass show only the fine run with the requested allocation and direction',()=>{
+  for(const kg of [60,110,120]){
     const html=view.chart(data,kg);
     assert.equal((html.match(/class="balance-scale"/g)||[]).length,9);
     const displayed=Array.from(html.matchAll(/<b>([.\d]+)%<\/b>/g),m=>m[1]);
@@ -24,6 +26,12 @@ test('nine cells per endpoint show only the fine run with the requested allocati
     }
     assert.equal((html.match(/>Low</g)||[]).length,low);
   }
+  const middle=view.chart(data,110);
+  assert.match(middle,/1 of 9 cases fell below/);
+  assert.match(middle,/9.25%/);
+  assert.match(middle,/57.82%/);
+  assert.match(middle,/91.57 kg/);
+  assert.match(view.panel(data),/data-balance="110"/);
   const heavy=view.chart(data,120);
   assert.equal((heavy.match(/>Low</g)||[]).length,2);
   assert.match(heavy,/8.60%/);
@@ -31,8 +39,8 @@ test('nine cells per endpoint show only the fine run with the requested allocati
   assert.match(heavy,/30.46%/);
 });
 
-test('the endpoint buttons change the result and preserve radio state',()=>{
-  const buttons=['60','120'].map(balance=>({dataset:{balance},setAttribute(k,v){this[k]=v}}));
+test('the person mass buttons change the result and preserve radio state',()=>{
+  const buttons=['60','110','120'].map(balance=>({dataset:{balance},setAttribute(k,v){this[k]=v}}));
   const chart={};
   view.mount({querySelectorAll:()=>buttons,querySelector:()=>chart},data);
   for(const button of buttons){
@@ -44,6 +52,9 @@ test('the endpoint buttons change the result and preserve radio state',()=>{
 
 test('missing or rejected runs are visible and never replaced by the other direction',()=>{
   const changed=structuredClone(data);
+  assert.equal(view.lookup(changed,100,.45,-1),undefined);
+  view.lookup(changed,110,.45,1).kg=60;
+  assert.equal(view.lookup(changed,110,.45,1),undefined);
   const row=view.lookup(changed,120,.45,-1);
   row.audit.signed_exposure=false;
   assert.match(view.chart(changed,120),/Unverified/);

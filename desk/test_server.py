@@ -91,6 +91,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(self.data['carried-split']['rows']), 8)
         self.assertEqual(len(self.data['carried-reverse']['rows']), 12)
         self.assertEqual(len(self.data['carried-light']['rows']), 18)
+        self.assertEqual(len(self.data['carried-middle']['rows']), 18)
+        self.assertEqual(len(self.data['segment-identity']['groups']), 3)
         self.assertEqual(self.data['carried-space']['sampled']['n'], 8606)
         motion = self.data['carried-motion']
         self.assertEqual(motion['pooled'][0], motion['alongTorso'][0])
@@ -120,7 +122,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
@@ -245,7 +247,15 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['masses'][-1]['passed'], 54)
         self.assertTrue(all(r['revised']==54 and r['revised_min']>=.1 for r in self.data['masses']))
         self.assertLess(self.data['shared']['minimum_share'], .1)
-        for option in self.data['cost-options']['options']:
+        options = self.data['cost-options']['options']
+        self.assertEqual([o['subtotal'] for o in options], [155, 253, 390, 464])
+        self.assertEqual([round(budget['headroom']-o['subtotal'], 2) for o in options],
+                         [1428.71, 1330.71, 1193.71, 1119.71])
+        self.assertIsNone(budget['total'])
+        self.assertIsNone(budget['remaining'])
+        for option in options:
+            self.assertEqual(option['currency'], budget['currency'])
+            self.assertEqual(option['scope'], 'One unoccupied drive study')
             self.assertAlmostEqual(sum(x['unit'] * x['qty'] for x in option['items']), option['subtotal'])
             self.assertIsNone(option['total'])
         for chart in self.data['coverage']['charts'].values():

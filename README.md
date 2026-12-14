@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Keep both directions in the balance check.** With a 120 kg simulated person and the same equipment estimate, reversing the disturbance changed the smaller contact’s minimum share of wall force from 8.60% to 32.34%. The forward case still misses the 10% criterion. [Compare the two endpoints](http://127.0.0.1:8765/#carried) or [read the checks](docs/carried-reverse.md).
+**Compare adjustment on the full-body model next.** The [110 kg simulation](docs/carried-middle.md) fell below the contact minimum in one of nine cases. Six pairs of different body and gear assumptions gave identical starting models. Balance alone cannot tell us where the gear belongs.
+
+**Keep both directions in the balance check.** With a 120 kg simulated person and the same equipment estimate, reversing the disturbance changed the smaller contact’s minimum share of wall force from 8.60% to 32.34%. The forward case still misses the 10% criterion. [Compare 60, 110 and 120 kg](http://127.0.0.1:8765/#carried) or [read the checks](docs/carried-reverse.md).
 
 **Use [Lower bands](docs/combined.md) as the virtual reference.** Lower chest sides and resized thigh bands together reduced harness issues from 1,389 to 591 in 8,606 sampled drawings. The dashboard opens on this version. Choose **See original** to compare the same pose. The [chest study](docs/chest-edges.md) and [thigh study](docs/leg-gap.md) explain the separate changes.
 
@@ -74,7 +76,7 @@ Each mass used a separately calibrated position and angle. The simulation adds 6
 | Can the old fixture simply get lighter? | [432 static checks](docs/contact-mass.md) exposed a problem with the original layout. [A separate virtual layout for each equipment mass](docs/contact-centre.md) recovered all 54 cases per mass. Physical clearance remains unknown. |
 | Can the same rig fit different people? | [Two manufacturers’ charts checked against 5,428 profiles](docs/fit-coverage.md). Each single size excluded some heights. Adjustment at donning remains unverified. |
 | Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). [Two finer timestep comparisons](docs/contact-convergence.md) agree for one 120 kg power-loss case. The coarse comparison still fails. |
-| What will it cost? | [Five spending options compared](docs/cost-options.md). No purchase proposed. Full project cost remains unknown. |
+| What will it cost? | [Four merchandise comparisons](docs/cost-options.md). No purchase proposed. Full project cost remains unknown. |
 | Do we need a sizing exercise? | No action needed. The optional [label trial](docs/adjustment-trial.md) is parked. [Three shortcuts](docs/adjustment-shortcuts.md) matched 27.7% of held-out survey targets. |
 
 [Current work and owners](project/board.json) · [Board changes](https://github.com/nikakogho/ODM/commits/main/project/board.json) · [Project history](https://github.com/nikakogho/ODM/commits/main/)

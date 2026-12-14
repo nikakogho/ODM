@@ -1,0 +1,159 @@
+{
+  "scope": "Can the virtual start distinguish equipment allocation from person allocation?",
+  "protocol": {
+    "people": [
+      60,
+      110,
+      120
+    ],
+    "reference_person": 0.55,
+    "reference_gear": 0.45,
+    "alternatives": [
+      0.4,
+      0.5
+    ],
+    "stop": "Three controls and six pairs. Compare settled inputs only."
+  },
+  "sources": {
+    "segment_identity.py": "3525919b4aa6cbce188cbdb600f2ef1b73ee8806fb73cdfe6e7bff88690ea65c",
+    "e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "carried_balance.py": "568fcefda119e2c66185ad2efc9d2cf2d2dc833046b7bfafebce897df429e543"
+  },
+  "groups": [
+    {
+      "kg": 60,
+      "control_input_hash": "0aa8e78b1f71fd6f65be835f3d4f37e5b790adf6d38264c3f78be6f59a667cc3",
+      "control_initialization_hash": "5a7fb8cd199c2d652ac14d078fd20b2beeb75d501d56520b1075e67e447695db",
+      "pairs": [
+        {
+          "kg": 60,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.4,
+          "alternative_person_lower": 0.49821416507499994,
+          "lower_kg": 57.857200764,
+          "upper_kg": 64.28580114600001,
+          "input_hash": "61135a7f7bcc471589813621ca3bb05b9368ac97e6ca9ad6068e2068e2e3c812",
+          "alternative_input_hash": "ac48fec1334278d78374c17caa68fa948226e713f657971c7d46ed7d379741f4",
+          "initialization_hash": "e4bf80268de9d33dd5387c0f3237b340a15a812163d0f41b0a6e64a0fc1fe431",
+          "alternative_initialization_hash": "431f70e7eff336b4718f14a21a77221e5af60177f0c0a8c531c328f4147180b2",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        },
+        {
+          "kg": 60,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.5,
+          "alternative_person_lower": 0.601785834925,
+          "lower_kg": 64.071500955,
+          "upper_kg": 58.071500955000005,
+          "input_hash": "33af00aaed15b2fc5bfddc939bc12b86d545b8819aff7f54dbcd91db9c356104",
+          "alternative_input_hash": "49a6037495b52c8adeffbb3562aafd62cf0e57d6f1788e0f3e073561cfeebd54",
+          "initialization_hash": "74433b609aa78a4ac7e0dce84f3d64e415d1f65b5228bc819590d2b4e57bab49",
+          "alternative_initialization_hash": "2ecc46d5907ce6f4341da067a67578135e45158ae22a0b91aa4bf41025f4dc39",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        }
+      ]
+    },
+    {
+      "kg": 110,
+      "control_input_hash": "1263fc1e6027f9d601b09d7565592febd07e3fbaff618431d4b4d2a2039ef2cc",
+      "control_initialization_hash": "698e43af6d673f1fe518707c0e0b318f3c93c9677208f594e37766e6f34af7b1",
+      "pairs": [
+        {
+          "kg": 110,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.4,
+          "alternative_person_lower": 0.5217531809500001,
+          "lower_kg": 85.35720076400001,
+          "upper_kg": 86.785801146,
+          "input_hash": "fca723990efbfec5bdbbb398c9a062e51e1d384b19048826a7cc807b06c4cecc",
+          "alternative_input_hash": "ebafcf2bb3450bf5bb5b59640ed92ff92cf5188ea09505cb02dc28b3429ce15f",
+          "initialization_hash": "4f88ac3cf479935adfcfe751ae756285f37e52dfef773e8cc513b12d2af8c1df",
+          "alternative_initialization_hash": "786fb369ac54c7435bc0ce0b2cb7ce69c2e9416e40e6460bf1cd1c612f08726d",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        },
+        {
+          "kg": 110,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.5,
+          "alternative_person_lower": 0.5782468190500001,
+          "lower_kg": 91.571500955,
+          "upper_kg": 80.571500955,
+          "input_hash": "58c65e20a417979a83cb12c859ed296daaae03379968d72142386572afde0d52",
+          "alternative_input_hash": "838aa807f57c66ac57d098177397bf75aaabbb270e8b8ed20df23a72d776f167",
+          "initialization_hash": "d7ee100dbb81622bb66a93a9972d1f64d509227d45a87847b67592bbf78378e6",
+          "alternative_initialization_hash": "eaed0be51f9f06a10335c60bb602fe48f842ba0d7c7243b280cbac21b803afe4",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "control_input_hash": "832e0d3c851f33c02fde5cfbe5b6ba126be53c6a4e9c069f372e4ebb58a955e3",
+      "control_initialization_hash": "493787264827b4089ecd586ef6687cdf0071ed6ab7ffb597153810ed0b1262a8",
+      "pairs": [
+        {
+          "kg": 120,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.4,
+          "alternative_person_lower": 0.5241070825374999,
+          "lower_kg": 90.857200764,
+          "upper_kg": 91.28580114600001,
+          "input_hash": "c8701077c8445a5f4722b2c1469eac17d4d71dd843bb0332bec2562cb83e9711",
+          "alternative_input_hash": "45dc8d865f8b46819f43fa0f8124b4067f66590bab2694b8ded866c66767e44d",
+          "initialization_hash": "4f84ba48ba39e8ec6e1b6d3503fd4c503d570b21db13315416d5688d7c97e2f7",
+          "alternative_initialization_hash": "d83304ceac80d0afb4a133f668fdac89b263eab6933dd1f4940039eb079475e8",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        },
+        {
+          "kg": 120,
+          "equipment_kg": 62.14300191,
+          "gear_lower": 0.5,
+          "alternative_person_lower": 0.5758929174625,
+          "lower_kg": 97.071500955,
+          "upper_kg": 85.071500955,
+          "input_hash": "3b4a1630ddbd13549814178500b6b516c4e59e76df9fe1e0af72cf8ab9da53a7",
+          "alternative_input_hash": "d1d3869a6fcf8c7d4efd91b45e2337584a34e5fdbdef6c6a8a3c41d3a1d08a0b",
+          "initialization_hash": "61a55f861ce84b5918f819fd4c8db95ca24af902f0b9297dd949fc92d8b14ff0",
+          "alternative_initialization_hash": "605a6f90c005f5d06030c624a8dc4a06b913091f2a657a9195c9dcb4dd696e91",
+          "state_matches_control": false,
+          "same": {
+            "scenario": true,
+            "state": true,
+            "eyes": true,
+            "report": true
+          }
+        }
+      ]
+    }
+  ]
+}

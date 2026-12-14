@@ -50,7 +50,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       <div class="motion-links"><a class="link" href="#carried">Compare balance ${icon('arrow')}</a>
-        ${source('carried-reverse.md','Direction study')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
+        ${source('carried-middle.md','What the model can tell us')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -308,7 +308,7 @@ function carriedMass(){
       <td>${r.equipmentKg.toFixed(1)} kg</td><td>${r.combinedKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
     <p>These are comparison loads from an earlier inventory. The estimate includes the entire line. The motor pair is counted once.</p>
     ${balanceView.panel(data)}
-    <p>These are the finer time step results. The simulations cannot establish a physical arrangement. ${source('carried-reverse.md','Check both time steps')}</p>
+    <p>These are the finer time step results. The simulations cannot establish a physical arrangement. ${source('carried-middle.md','110 kg and mass assumptions')} ${source('carried-reverse.md','60 and 120 kg')}</p>
     <details><summary>Earlier comparison including 90 kg</summary>
       <p>Minimum share of wall force at the less loaded contact. The model checks for at least 10% with and without a simulated forward disturbance.</p>
       <table><thead><tr><th>Person</th><th>Steady</th><th>Disturbed</th></tr></thead>
@@ -323,8 +323,10 @@ function budget(){
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   const scope=data['climb-scope'];
   return `<div class="columns"><section class="card inset"><div class="line"><h2>Additional purchases compared</h2>${source('cost-options.md','Cost review')}</div>
-   <p>${esc(options.recommendation)} The powered comparisons each include the same optional $155 measurement example. These subtotals omit fabrication, testing and delivery.</p>
-   ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>${o.currency==='GBP'?o.subtotal.toLocaleString('en-GB',{style:'currency',currency:'GBP'}):money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
+   <p>${esc(options.recommendation)} Prices from ${date(options.asOf)} include the same optional $155 measurement example. Fabrication, testing, delivery and the rest of the wearable remain unpriced.</p>
+   ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>+${money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
+   <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
+   <div class="line fine"><span>Gap to old target before missing costs</span><b>${money(c.headroom-o.subtotal)}</b></div>
    ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
    </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
    <section class="card inset"><div class="line"><h2>What makes up ${bridge.totalKg.toFixed(3)} kg?</h2>${source('mass-bridge.md','Mass audit')}</div>

@@ -1,4 +1,4 @@
-"""Offline acceptance and provenance checks for the two endpoint receipts."""
+"""Offline acceptance and provenance checks for the three signed comparisons."""
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from scripts import reverse_report as study
+from scripts import carried_middle as middle
 
 run = study.replay
 ROOT = run.SOURCE.parent
@@ -45,11 +46,15 @@ class FailurePaths(unittest.TestCase):
 class Receipts(unittest.TestCase):
     def check_receipt(self, filename, plan):
         report = json.loads((ROOT/filename).read_bytes())
-        for name, path in [('collector', Path(run.__file__)), ('reducer', Path(study.__file__)),
-                           ('split', run.SOURCE), ('reference', run.split.BASE), ('balance', run.peak.step.RECEIPT)]:
-            self.assertEqual(report[name+'_sha256'], sha256(path.read_bytes()).hexdigest())
         self.assertEqual(plan, report['protocol'])
-        prior = study.archive(plan['person_kg'])
+        if plan['person_kg'] == 110:
+            self.assertEqual(report['sources'], middle.files())
+            prior = {}
+        else:
+            for name, path in [('collector', Path(run.__file__)), ('reducer', Path(study.__file__)),
+                               ('split', run.SOURCE), ('reference', run.split.BASE), ('balance', run.peak.step.RECEIPT)]:
+                self.assertEqual(report[name+'_sha256'], sha256(path.read_bytes()).hexdigest())
+            prior = study.archive(plan['person_kg'])
         rows = {(r['lower'], r['dt_s'], r['sign']): r for r in report['rows']}
         self.assertEqual(len(report['rows']), plan['max_cases'])
         self.assertEqual(set(rows), {(f, t, s) for f in plan['lower'] for t in plan['steps_s'] for s in plan['signs']})
@@ -90,6 +95,15 @@ class Receipts(unittest.TestCase):
         for dt in run.PLAN['steps_s']:
             low, mid, high = [table[f, dt, -1]['support']['minimum_share'] for f in run.PLAN['lower']]
             self.assertTrue(.1 < low < high < mid)
+
+    def test_middle(self):
+        table = self.check_receipt('carried-middle.json', middle.PLAN)
+        for (f, dt, sign), row in table.items():
+            self.assertEqual(row['checks']['row_share'], (f, sign) != (.40, 1))
+            repeated = sign == -1 and dt == .00025 and f in (.4, .45)
+            self.assertEqual(row['recording'], 'duplicate' if repeated else 'paired')
+            self.assertEqual([round(d['t'], 2) for d in row['label_differences']],
+                             [1.1] if repeated else [1.1, 9.04])
 
     def test_light(self):
         table = self.check_receipt(FILES[1], run.ENDPOINT)

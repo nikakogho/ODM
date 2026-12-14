@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the gap between 60 and 120 kg",
-  "brief": "At 60 kg all nine simulated cases met the minimum contact share. At 120 kg two fell short. The original 120 kg case dropped to 8.60% against a 10% minimum. Next we will check 110 kg under the same assumptions.",
+  "focus": "How much adjustment does the full-body model need?",
+  "brief": "At 110 kg, one of nine simulated climbs fell below the contact minimum. Different gear and body weight assumptions can give exactly the same starting balance. Next we will compare a few shared size settings across 13 body shapes.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 122,
+      "title": "Can a small set of adjustments cover the full-body drawings?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The earlier comparison scaled every drawing to the same height and let each panel edge reset independently. Lower bands now serves as the virtual reference.",
+      "next": "Compare fixed, limited and individually reset standing references on Lower bands. Restore relative stature before comparing lengths. Select settings from standing geometry only and keep them through all 16 poses for each of the 13 profiles. Preserve the worst cases and separate changes in scoring from changes to the drawings. Stop at this grid.",
+      "source": "rig-adjust.md",
+      "ask": ""
+    },
+    {
+      "id": 121,
+      "title": "Can balance distinguish gear mass from body mass?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Six different pairs of assumptions gave identical starting models when each segment total was held fixed. The control starts differed. The check covers initialization only.",
+      "next": "Stop changing mass fractions to infer placement. Keep the contact failures visible and compare adjustment separately on the full-body drawings.",
+      "source": "carried-middle.md",
+      "ask": ""
+    },
+    {
       "id": 120,
       "title": "Check the earlier 110 kg failure with retained equipment",
       "owner": 2,
-      "state": "Next",
-      "finding": "The earlier 110 kg disturbance case tilted with different mass and preparation assumptions. In the new comparison 60 kg cleared the model criterion in both directions. The 120 kg reference fell short going forward.",
-      "next": "Use the pinned 110 kg archives at both time steps and the same 62.143 kg equipment estimate. Compare all three distributions in quiet, forward and reverse conditions. Check signed exposure, independent starts, reactions, numerical limits and recording exceptions. Preserve failures and stop at the fixed grid.",
-      "source": "carried-reverse.md",
+      "state": "Done",
+      "finding": "At 110 kg the forward 40% equipment case fell to 9.25% against the 10% minimum. The reference gave 16.27%. All 18 simulations finished. The earlier tilt used a different person distribution.",
+      "next": "Keep all three distributions as sensitivity checks. Determine whether the model can distinguish gear placement from the assumed person split.",
+      "source": "carried-middle.md",
       "ask": ""
     },
     {
@@ -38,7 +58,7 @@
       "owner": 2,
       "state": "Done",
       "finding": "All 18 light simulations cleared the 10% share check. Reverse gave the lowest share in each 60 kg row, while forward was lowest at 120 kg. The coarse light runs repeated their terminal frame.",
-      "next": "Check the earlier 110 kg failure under the same retained-equipment assumptions. Endpoint results cannot establish performance between them.",
+      "next": "Keep both directions when comparing mass assumptions. See the completed 110 kg follow-up.",
       "source": "carried-reverse.md",
       "ask": ""
     },
@@ -1148,7 +1168,7 @@
       "owner": 3,
       "state": "Done",
       "finding": "Reusing the controller avoids a $98 catalogue line if compatible. This advantage disappears if it adds more than $98 in other costs. Complete study costs are unknown.",
-      "next": "Defer buying. Revisit after confirming interfaces, review and test scope.",
+      "next": "Keep the four USD merchandise comparisons separate. The regional paper exercise is out of scope. Defer purchases until interfaces, review and study scope are known.",
       "source": "cost-options.md",
       "ask": ""
     },
@@ -1224,6 +1244,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 121,
+      "text": "Matched all six starts to the motion records. The model adds body and gear contributions together, so balance alone cannot select a physical layout."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 120,
+      "text": "Both time steps confirmed one contact share failure in nine 110 kg cases. The dashboard now compares 60, 110 and 120 kg."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 3,
+      "text": "Removed the regional paper exercise from active costs. Each of four alternatives now shows the gap to the old target before missing costs."
+    },
     {
       "date": "2026-12-14",
       "id": 119,

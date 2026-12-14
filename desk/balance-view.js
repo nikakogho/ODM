@@ -3,7 +3,7 @@ const balanceView=(()=>{
   const names=['Quiet','Forward','Reverse'];
   const signs=[0,1,-1];
   function lookup(data,kg,f,sign){
-    const match=r=>r.lower===f&&r.sign===sign&&r.dt_s===.00025;
+    const match=r=>r.kg===kg&&r.lower===f&&r.sign===sign&&r.dt_s===.00025;
     if(kg===120&&sign===1){
       if(f===.45){
         const row=data['carried-balance'].rows.find(r=>
@@ -12,7 +12,8 @@ const balanceView=(()=>{
       }
       return data['carried-split'].rows.find(match);
     }
-    return data[kg===120?'carried-reverse':'carried-light'].rows.find(match);
+    const table={60:'carried-light',110:'carried-middle',120:'carried-reverse'}[kg];
+    return data[table]?.rows.find(match);
   }
   function value(row){
     const v=row?.support?.minimum_share;
@@ -28,6 +29,17 @@ const balanceView=(()=>{
       <div class="balance-scale" aria-hidden="true"><i style="width:${(v*200).toFixed(2)}%"></i></div>
     </td>`;
   }
+  function example(data,kg){
+    const study=data['segment-identity'];
+    const pair=study?.groups.find(g=>g.kg===kg)?.pairs.find(p=>p.gear_lower===.50);
+    if(!pair||!['scenario','state','eyes','report'].every(k=>pair.same[k]))return '';
+    const {reference_person,reference_gear}=study.protocol;
+    return `<details><summary>Can this tell us where to carry the gear?</summary>
+      <p>No. At ${kg} kg, these two assumptions give the same starting balance.</p>
+      <ul><li>${Math.round(reference_person*100)}% of body mass and 50% of gear mass on the lower segment</li>
+      <li>About ${(pair.alternative_person_lower*100).toFixed(2)}% of body mass and ${Math.round(reference_gear*100)}% of gear mass on the lower segment</li></ul>
+      <p>Both put ${pair.lower_kg.toFixed(2)} kg on that segment. The model adds the two contributions together. Neither split has been measured.</p></details>`;
+  }
   function chart(data,kg){
     let low=0,missing=0;
     const results=[.4,.45,.5].map(f=>{
@@ -42,13 +54,14 @@ const balanceView=(()=>{
     const status=missing?`${missing} of 9 cases unverified`:`${low} of 9 cases fell below 10%`;
     return `<p><b>${kg} kg person · ${status}</b></p><table class="balance-table" aria-label="Minimum contact share for ${kg} kg plus equipment">
       <thead><tr><th scope="col">Gear on lower segment</th>${names.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead>
-      <tbody>${results.join('')}</tbody></table>`;
+      <tbody>${results.join('')}</tbody></table>${example(data,kg)}`;
   }
   function panel(data){
     return `<div id="balance-study">
       <div class="line"><h3>Does the direction matter?</h3>
         <div class="filters mass-buttons" role="group" aria-label="Simulated person mass">
           <button type="button" data-balance="60" aria-pressed="false">60 kg</button>
+          <button type="button" data-balance="110" aria-pressed="false">110 kg</button>
           <button type="button" data-balance="120" aria-pressed="true">120 kg</button>
         </div>
       </div>
