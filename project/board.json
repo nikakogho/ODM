@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the panels meet the belt without passing through it?",
-  "brief": "The new drawing keeps the front and back panels attached at the waist. But even standing still, the panels pass through the belt. Next we will try ending them at the belt edges.",
+  "focus": "Can a narrower belt leave more room to move?",
+  "brief": "Ending the panels at the belt edges stopped them passing through the belt in every pose we checked. But the panel edges changed length more compared with standing. We will try a narrower belt in the model.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 136,
+      "title": "Can a narrower belt reduce the change in panel lengths?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Moving the panels to opposite belt edges leaves less length between the waist and the chest or thighs. It also stops the panels cutting through the belt.",
+      "next": "Compare the direct rim with two narrower virtual belts, keeping the centre and panels attached. Screen the 13 standing and 208 grouped drawings first. Measure the minimum extension implied by endpoint distance against standing path length separately from edge spacing. Check crossings, folds, equipment overlaps and edge changes. Replay promising candidates on recorded motion and verify resolution sensitivity before replacing any default.",
+      "source": "waist-rims.md",
+      "ask": ""
+    },
+    {
+      "id": 135,
+      "title": "Does the added waist crossing persist on a finer grid?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The forearm crossing appeared in both drawings on finer grids. The one cleared thigh crossing disappeared from both. Across all samples at 56 and 112 points, the direct rim added no waist-to-body cases. The panel grid is still fixed.",
+      "next": "Keep the 28-point disagreement visible and include finer checks when comparing candidates.",
+      "source": "waist-rims.md",
+      "ask": ""
+    },
+    {
+      "id": 134,
+      "title": "Do shorter panels change length more?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All three rim options increased peak relative edge change against the respaced original in all 8,606 drawings. Direct had the smallest worst case of the three at 72.55%, versus 57.51% on the respaced original.",
+      "next": "Keep the direct rim as a comparison. Separate the effect of shorter paths from the way the edges are spaced.",
+      "source": "waist-rims.md",
+      "ask": ""
+    },
+    {
       "id": 133,
       "title": "Can the panels meet the belt without passing through it?",
       "owner": 1,
-      "state": "Next",
-      "finding": "Connecting the ends still lets the surfaces cross, even on all 13 standing builds. The current model puts both ends inside the height of the belt.",
-      "next": "Test a drawing that ends the upper panels at the top rim and the hip panels at the bottom rim. Match the edges before contouring. Start with standing and the 208 grouped drawings. Compare intersections for each side and panel, folds, equipment overlaps and edge changes against the original and the shared row. Retain only a change that removes standing crossings without introducing new issues, then check recorded poses.",
-      "source": "band-joins.md",
+      "state": "Done",
+      "finding": "All three drawings with panels ending at the rims cleared panel-to-belt crossings on 13 standing builds, 208 grouped poses and 8,606 recorded-pose drawings. Direct and respaced rims avoided equipment overlaps. Taper had 12. All three cleared four harness flags and added one.",
+      "next": "Compare the new edge changes against the respaced original and check the new waist flag on finer grids.",
+      "source": "waist-rims.md",
       "ask": ""
     },
     {
@@ -1354,6 +1384,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 136,
+      "text": "Next vary belt width while keeping the panel ends on the rims."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 135,
+      "text": "Repeated the waist checks at 56 and 112 points, with separate body and belt changes on the two disputed samples through 224."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 134,
+      "text": "Checked paired edge changes against the respaced original. The largest relative change increased in every sample."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 133,
+      "text": "The belt no longer cuts through the panels in the rim drawings. The taper version overlapped the carried equipment in 12 cases."
+    },
     {
       "date": "2026-12-14",
       "id": 133,

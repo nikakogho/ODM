@@ -1,0 +1,2888 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/rim_edges.js": "4a463528f2af72369c02a6906ac00956fd1a3040264ea8894a01b6fd2f2141cf",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/rim_edges.py": "33e00e4d69e2d6a0d2491c85cdb5b9d1291df7b1988b799ecae41319fed5b301",
+    "desk/rig-joins.js": "7080e95cfc847927c6decb821d111b75dc691399308186cf3a314e93e48a2364",
+    "project/band-joins.json": "c1dbae070d803718de6db1041d0eeda835d0b634bc3714f55c68e281c6a29f0c",
+    "desk/waist-ring.js": "bb77472599ce40a3db0841499d13e770f3d24453130bb902194d35847ddb0262",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+    "scripts/waist_ring.js": "e57df001772cdec23a09bc45705cd068b35821122524194ad3c430c827b9432e",
+    "project/waist-ring.json": "227fe7cf5d945ec2c6ab48dd1b226dad6c97439d21c695882fa4936467a87096",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "scripts/waist_rims.js": "55b07ee599f9274c1572a487a4119cae986a82e37a5608c4bd792b9ee29522c6",
+    "project/waist-rims.json": "91da8903821d46e5ccdcd29b8d1fc1502567d845fbb2d45f99b1af3b151d2925",
+    "project/panel-spacing.json": "6fccc1f7efcb74703c00d418c9c5f380cb2c89ab95d6e9fb392d755ecaafc65d"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "full": {
+      "higher": 0,
+      "lower": 0,
+      "same": 8606,
+      "peak": {
+        "median": 20.2110283,
+        "p95": 40.96304616,
+        "worst": 57.50651583
+      },
+      "byPanel": {
+        "L hip": 2028,
+        "R front": 2292,
+        "R hip": 1188,
+        "L front": 1908,
+        "L back": 955,
+        "R back": 235
+      },
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02",
+        "edge": {
+          "peak": 57.50651583,
+          "change": 57.50651583,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.45621169,
+          "current": 22.76947536
+        },
+        "control": {
+          "peak": 57.50651583,
+          "change": 57.50651583,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.45621169,
+          "current": 22.76947536
+        }
+      }
+    },
+    "taper": {
+      "higher": 8606,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 22.76619529,
+        "p95": 61.22100432,
+        "worst": 126.99027909
+      },
+      "byPanel": {
+        "L hip": 1719,
+        "L back": 3553,
+        "R hip": 1104,
+        "L front": 1370,
+        "R front": 267,
+        "R back": 593
+      },
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02",
+        "edge": {
+          "peak": 126.99027909,
+          "change": 126.99027909,
+          "panel": "L back",
+          "i": 0,
+          "j": 5,
+          "distance": 9.45593314,
+          "current": 21.46404902
+        },
+        "control": {
+          "peak": 57.50651583,
+          "change": 57.50651583,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.45621169,
+          "current": 22.76947536
+        }
+      }
+    },
+    "direct": {
+      "higher": 8606,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 22.71923851,
+        "p95": 50.04130546,
+        "worst": 72.55224148
+      },
+      "byPanel": {
+        "L hip": 1755,
+        "L back": 2861,
+        "R hip": 1110,
+        "L front": 2000,
+        "R front": 535,
+        "R back": 345
+      },
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "01_02",
+        "edge": {
+          "peak": 72.55224148,
+          "change": 72.55224148,
+          "panel": "L back",
+          "i": 5,
+          "j": 10,
+          "distance": 9.45262776,
+          "current": 16.31072108
+        },
+        "control": {
+          "peak": 57.50651583,
+          "change": 57.50651583,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.45621169,
+          "current": 22.76947536
+        }
+      }
+    },
+    "spaced": {
+      "higher": 8606,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 22.75934991,
+        "p95": 52.54991229,
+        "worst": 75.2001197
+      },
+      "byPanel": {
+        "L hip": 1716,
+        "L back": 3378,
+        "R hip": 1111,
+        "L front": 1622,
+        "R front": 347,
+        "R back": 432
+      },
+      "worst": {
+        "profile": "short",
+        "group": "right-step",
+        "clip": "01_02",
+        "edge": {
+          "peak": 75.2001197,
+          "change": 75.2001197,
+          "panel": "L back",
+          "i": 0,
+          "j": 5,
+          "distance": 8.5348019,
+          "current": 14.95298314
+        },
+        "control": {
+          "peak": 56.20681786,
+          "change": 56.20681786,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 13.80114295,
+          "current": 21.55832623
+        }
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 4069,
+        "peak": {
+          "median": 23.92639456,
+          "p95": 45.27500167,
+          "worst": 57.50651583
+        },
+        "byPanel": {
+          "L hip": 739,
+          "R front": 1147,
+          "R hip": 528,
+          "L front": 786,
+          "L back": 751,
+          "R back": 118
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "taper": {
+        "higher": 4069,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 29.48958264,
+          "p95": 75.06609104,
+          "worst": 126.99027909
+        },
+        "byPanel": {
+          "L hip": 650,
+          "L back": 1947,
+          "R hip": 456,
+          "L front": 557,
+          "R front": 154,
+          "R back": 305
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 126.99027909,
+            "change": 126.99027909,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.45593314,
+            "current": 21.46404902
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "direct": {
+        "higher": 4069,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 28.98007959,
+          "p95": 54.6075615,
+          "worst": 72.55224148
+        },
+        "byPanel": {
+          "L hip": 671,
+          "L back": 1432,
+          "R hip": 463,
+          "L front": 1031,
+          "R front": 338,
+          "R back": 134
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 72.55224148,
+            "change": 72.55224148,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 9.45262776,
+            "current": 16.31072108
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "spaced": {
+        "higher": 4069,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 29.22227819,
+          "p95": 57.71399671,
+          "worst": 75.2001197
+        },
+        "byPanel": {
+          "L hip": 650,
+          "L back": 1830,
+          "R hip": 462,
+          "L front": 743,
+          "R front": 199,
+          "R back": 185
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 75.2001197,
+            "change": 75.2001197,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.5348019,
+            "current": 14.95298314
+          },
+          "control": {
+            "peak": 56.20681786,
+            "change": 56.20681786,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 21.55832623
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 4537,
+        "peak": {
+          "median": 18.34124132,
+          "p95": 34.07433111,
+          "worst": 42.35802178
+        },
+        "byPanel": {
+          "L front": 1122,
+          "L hip": 1289,
+          "L back": 204,
+          "R hip": 660,
+          "R front": 1145,
+          "R back": 117
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_04",
+          "edge": {
+            "peak": 42.35802178,
+            "change": 42.35802178,
+            "panel": "R back",
+            "i": 2,
+            "j": 6,
+            "distance": 14.2818149,
+            "current": 20.33130916
+          },
+          "control": {
+            "peak": 42.35802178,
+            "change": 42.35802178,
+            "panel": "R back",
+            "i": 2,
+            "j": 6,
+            "distance": 14.2818149,
+            "current": 20.33130916
+          }
+        }
+      },
+      "taper": {
+        "higher": 4537,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 20.9847141,
+          "p95": 43.99441061,
+          "worst": 69.84647685
+        },
+        "byPanel": {
+          "L front": 813,
+          "L hip": 1069,
+          "R back": 288,
+          "R hip": 648,
+          "L back": 1606,
+          "R front": 113
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_04",
+          "edge": {
+            "peak": 69.84647685,
+            "change": 69.84647685,
+            "panel": "R back",
+            "i": 4,
+            "j": 9,
+            "distance": 9.45593314,
+            "current": 16.06056929
+          },
+          "control": {
+            "peak": 42.35802178,
+            "change": 42.35802178,
+            "panel": "R back",
+            "i": 2,
+            "j": 6,
+            "distance": 14.2818149,
+            "current": 20.33130916
+          }
+        }
+      },
+      "direct": {
+        "higher": 4537,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 20.94808093,
+          "p95": 42.40612442,
+          "worst": 53.96862846
+        },
+        "byPanel": {
+          "L front": 969,
+          "L hip": 1084,
+          "R back": 211,
+          "R hip": 647,
+          "L back": 1429,
+          "R front": 197
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-turn",
+          "clip": "01_04",
+          "edge": {
+            "peak": 53.96862846,
+            "change": -53.96862846,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.37130294,
+            "current": 5.2343667
+          },
+          "control": {
+            "peak": 41.54069666,
+            "change": -41.54069666,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 13.28645973,
+            "current": 7.7671718
+          }
+        }
+      },
+      "spaced": {
+        "higher": 4537,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 20.97996613,
+          "p95": 43.36189865,
+          "worst": 55.51178022
+        },
+        "byPanel": {
+          "L front": 879,
+          "L hip": 1066,
+          "R back": 247,
+          "R hip": 649,
+          "L back": 1548,
+          "R front": 148
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_04",
+          "edge": {
+            "peak": 55.51178022,
+            "change": 55.51178022,
+            "panel": "R back",
+            "i": 4,
+            "j": 9,
+            "distance": 8.5348019,
+            "current": 13.27262237
+          },
+          "control": {
+            "peak": 41.1817252,
+            "change": 41.1817252,
+            "panel": "R back",
+            "i": 4,
+            "j": 9,
+            "distance": 10.77686631,
+            "current": 15.21496578
+          }
+        }
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.00766815,
+          "p95": 39.57048924,
+          "worst": 52.58905372
+        },
+        "byPanel": {
+          "L hip": 158,
+          "R front": 158,
+          "R hip": 93,
+          "L front": 162,
+          "L back": 73,
+          "R back": 18
+        },
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 52.58905372,
+            "change": 52.58905372,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.27025034,
+            "current": 21.77483996
+          },
+          "control": {
+            "peak": 52.58905372,
+            "change": 52.58905372,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.27025034,
+            "current": 21.77483996
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.51631822,
+          "p95": 56.84502874,
+          "worst": 97.93036005
+        },
+        "byPanel": {
+          "L hip": 142,
+          "L back": 251,
+          "R hip": 86,
+          "L front": 116,
+          "R front": 27,
+          "R back": 40
+        },
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 97.93036005,
+            "change": 97.93036005,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.57401045,
+            "current": 18.94987335
+          },
+          "control": {
+            "peak": 52.58905372,
+            "change": 52.58905372,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.27025034,
+            "current": 21.77483996
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.5224043,
+          "p95": 48.67119631,
+          "worst": 57.39070132
+        },
+        "byPanel": {
+          "L hip": 145,
+          "L back": 185,
+          "R hip": 86,
+          "L front": 177,
+          "R front": 53,
+          "R back": 16
+        },
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 57.39070132,
+            "change": -57.39070132,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.97150272,
+            "current": 5.10097335
+          },
+          "control": {
+            "peak": 47.0651942,
+            "change": 47.0651942,
+            "panel": "R back",
+            "i": 3,
+            "j": 7,
+            "distance": 14.27025034,
+            "current": 20.98657138
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.5129716,
+          "p95": 50.38026409,
+          "worst": 64.44467695
+        },
+        "byPanel": {
+          "L hip": 142,
+          "L back": 231,
+          "R hip": 86,
+          "L front": 142,
+          "R front": 34,
+          "R back": 27
+        },
+        "worst": {
+          "profile": "middle",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 64.44467695,
+            "change": 64.44467695,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 12.41922181,
+            "current": 20.42274918
+          },
+          "control": {
+            "peak": 52.58905372,
+            "change": 52.58905372,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.27025034,
+            "current": 21.77483996
+          }
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.11020324,
+          "p95": 37.18459373,
+          "worst": 47.53145258
+        },
+        "byPanel": {
+          "L hip": 165,
+          "R front": 211,
+          "R hip": 93,
+          "L front": 155,
+          "L back": 33,
+          "R back": 5
+        },
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 47.53145258,
+            "change": 47.53145258,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.33988718,
+            "current": 19.68052934
+          },
+          "control": {
+            "peak": 47.53145258,
+            "change": 47.53145258,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.33988718,
+            "current": 19.68052934
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.68712319,
+          "p95": 50.67436304,
+          "worst": 79.42612367
+        },
+        "byPanel": {
+          "L hip": 133,
+          "L back": 281,
+          "R hip": 87,
+          "L front": 110,
+          "R back": 31,
+          "R front": 20
+        },
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 79.42612367,
+            "change": 79.42612367,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.71417451,
+            "current": 15.63550554
+          },
+          "control": {
+            "peak": 47.53145258,
+            "change": 47.53145258,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.33988718,
+            "current": 19.68052934
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.6861327,
+          "p95": 48.67544686,
+          "worst": 59.17099131
+        },
+        "byPanel": {
+          "L hip": 139,
+          "L back": 235,
+          "R hip": 86,
+          "L front": 133,
+          "R back": 25,
+          "R front": 44
+        },
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 59.17099131,
+            "change": -59.17099131,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.00433282,
+            "current": 4.49296
+          },
+          "control": {
+            "peak": 42.0745923,
+            "change": -42.0745923,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 12.96243975,
+            "current": 7.50854607
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.6861327,
+          "p95": 49.39246612,
+          "worst": 60.37276915
+        },
+        "byPanel": {
+          "L hip": 134,
+          "L back": 263,
+          "R hip": 87,
+          "L front": 124,
+          "R back": 24,
+          "R front": 30
+        },
+        "worst": {
+          "profile": "smaller-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 60.37276915,
+            "change": 60.37276915,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.71417451,
+            "current": 13.97516298
+          },
+          "control": {
+            "peak": 47.53145258,
+            "change": 47.53145258,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.33988718,
+            "current": 19.68052934
+          }
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 19.66765274,
+          "p95": 35.27354907,
+          "worst": 46.67518974
+        },
+        "byPanel": {
+          "L hip": 188,
+          "R hip": 97,
+          "L front": 203,
+          "R front": 121,
+          "L back": 44,
+          "R back": 9
+        },
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 46.67518974,
+            "change": 46.67518974,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.06968898,
+            "current": 20.63674301
+          },
+          "control": {
+            "peak": 46.67518974,
+            "change": 46.67518974,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.06968898,
+            "current": 20.63674301
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.07675577,
+          "p95": 47.47218846,
+          "worst": 75.88578661
+        },
+        "byPanel": {
+          "L hip": 154,
+          "L back": 190,
+          "R hip": 93,
+          "L front": 157,
+          "R front": 48,
+          "R back": 20
+        },
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 75.88578661,
+            "change": 75.88578661,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.63651942,
+            "current": 16.94926799
+          },
+          "control": {
+            "peak": 46.67518974,
+            "change": 46.67518974,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.06968898,
+            "current": 20.63674301
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.07675577,
+          "p95": 46.02206857,
+          "worst": 54.14816811
+        },
+        "byPanel": {
+          "L hip": 154,
+          "L back": 152,
+          "R hip": 93,
+          "L front": 189,
+          "R front": 63,
+          "R back": 11
+        },
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 54.14816811,
+            "change": -54.14816811,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.76601671,
+            "current": 5.3949342
+          },
+          "control": {
+            "peak": 41.30749871,
+            "change": 41.30749871,
+            "panel": "R back",
+            "i": 4,
+            "j": 8,
+            "distance": 14.22016859,
+            "current": 20.09416454
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.07675577,
+          "p95": 46.4195113,
+          "worst": 58.19191535
+        },
+        "byPanel": {
+          "L hip": 154,
+          "L back": 169,
+          "R hip": 93,
+          "L front": 176,
+          "R front": 58,
+          "R back": 12
+        },
+        "worst": {
+          "profile": "smaller-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 58.19191535,
+            "change": 58.19191535,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 12.18170922,
+            "current": 19.27047913
+          },
+          "control": {
+            "peak": 46.67518974,
+            "change": 46.67518974,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.06968898,
+            "current": 20.63674301
+          }
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 19.8757853,
+          "p95": 40.5233564,
+          "worst": 53.3649555
+        },
+        "byPanel": {
+          "L hip": 164,
+          "R front": 118,
+          "R hip": 93,
+          "L front": 147,
+          "L back": 110,
+          "R back": 30
+        },
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 53.3649555,
+            "change": 53.3649555,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.26827936,
+            "current": 21.8825403
+          },
+          "control": {
+            "peak": 53.3649555,
+            "change": 53.3649555,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.26827936,
+            "current": 21.8825403
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.60681971,
+          "p95": 62.96978889,
+          "worst": 106.71411118
+        },
+        "byPanel": {
+          "L hip": 146,
+          "L back": 219,
+          "R hip": 87,
+          "L front": 140,
+          "R front": 24,
+          "R back": 46
+        },
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 106.71411118,
+            "change": 106.71411118,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.66376039,
+            "current": 19.9763564
+          },
+          "control": {
+            "peak": 53.3649555,
+            "change": 53.3649555,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.26827936,
+            "current": 21.8825403
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.57317294,
+          "p95": 47.40980753,
+          "worst": 58.15151922
+        },
+        "byPanel": {
+          "L hip": 147,
+          "L back": 117,
+          "R hip": 87,
+          "L front": 235,
+          "R front": 62,
+          "R back": 14
+        },
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 58.15151922,
+            "change": 58.15151922,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 9.66096768,
+            "current": 15.27896716
+          },
+          "control": {
+            "peak": 53.3649555,
+            "change": 53.3649555,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.26827936,
+            "current": 21.8825403
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.61633075,
+          "p95": 50.51233604,
+          "worst": 65.40975757
+        },
+        "byPanel": {
+          "L hip": 145,
+          "L back": 187,
+          "R hip": 87,
+          "L front": 177,
+          "R front": 34,
+          "R back": 32
+        },
+        "worst": {
+          "profile": "smaller-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 65.40975757,
+            "change": 65.40975757,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 12.404117,
+            "current": 20.51761986
+          },
+          "control": {
+            "peak": 53.3649555,
+            "change": 53.3649555,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.26827936,
+            "current": 21.8825403
+          }
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.37975762,
+          "p95": 44.12763048,
+          "worst": 57.50651583
+        },
+        "byPanel": {
+          "L hip": 146,
+          "R front": 179,
+          "R hip": 88,
+          "L front": 111,
+          "L back": 110,
+          "R back": 28
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.02159845,
+          "p95": 75.1853499,
+          "worst": 126.99027909
+        },
+        "byPanel": {
+          "L hip": 125,
+          "L back": 309,
+          "R hip": 82,
+          "L front": 73,
+          "R back": 61,
+          "R front": 12
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 126.99027909,
+            "change": 126.99027909,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.45593314,
+            "current": 21.46404902
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.95473433,
+          "p95": 52.75347443,
+          "worst": 72.55224148
+        },
+        "byPanel": {
+          "L hip": 126,
+          "L back": 265,
+          "R hip": 83,
+          "L front": 126,
+          "R back": 33,
+          "R front": 29
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 72.55224148,
+            "change": 72.55224148,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 9.45262776,
+            "current": 16.31072108
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.02159845,
+          "p95": 56.29091988,
+          "worst": 72.95958592
+        },
+        "byPanel": {
+          "L hip": 125,
+          "L back": 307,
+          "R hip": 83,
+          "L front": 90,
+          "R back": 43,
+          "R front": 14
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 72.95958592,
+            "change": 72.95958592,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.45593314,
+            "current": 16.3549428
+          },
+          "control": {
+            "peak": 57.50651583,
+            "change": 57.50651583,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.45621169,
+            "current": 22.76947536
+          }
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.07370465,
+          "p95": 42.62731335,
+          "worst": 54.69069046
+        },
+        "byPanel": {
+          "L hip": 154,
+          "R front": 113,
+          "R hip": 92,
+          "L front": 152,
+          "L back": 126,
+          "R back": 25
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 54.69069046,
+            "change": 54.69069046,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.62005111,
+            "current": 24.16276492
+          },
+          "control": {
+            "peak": 54.69069046,
+            "change": 54.69069046,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.62005111,
+            "current": 24.16276492
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.57444182,
+          "p95": 68.16240032,
+          "worst": 113.23488934
+        },
+        "byPanel": {
+          "L hip": 143,
+          "L back": 266,
+          "R hip": 89,
+          "L front": 101,
+          "R front": 16,
+          "R back": 47
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 113.23488934,
+            "change": 113.23488934,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 10.82570165,
+            "current": 23.08417293
+          },
+          "control": {
+            "peak": 54.69069046,
+            "change": 54.69069046,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.62005111,
+            "current": 24.16276492
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.43050057,
+          "p95": 49.36005355,
+          "worst": 69.58030384
+        },
+        "byPanel": {
+          "L hip": 143,
+          "L back": 183,
+          "R hip": 90,
+          "L front": 181,
+          "R front": 41,
+          "R back": 24
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 69.58030384,
+            "change": 69.58030384,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 10.823145,
+            "current": 18.35392217
+          },
+          "control": {
+            "peak": 54.69069046,
+            "change": 54.69069046,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.62005111,
+            "current": 24.16276492
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.54607358,
+          "p95": 51.56813586,
+          "worst": 66.45886884
+        },
+        "byPanel": {
+          "L hip": 143,
+          "L back": 249,
+          "R hip": 90,
+          "L front": 125,
+          "R front": 26,
+          "R back": 29
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 66.45886884,
+            "change": 66.45886884,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 10.82570165,
+            "current": 18.02034051
+          },
+          "control": {
+            "peak": 54.69069046,
+            "change": 54.69069046,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.62005111,
+            "current": 24.16276492
+          }
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.49613202,
+          "p95": 41.15318471,
+          "worst": 52.95835652
+        },
+        "byPanel": {
+          "L hip": 144,
+          "R front": 246,
+          "R hip": 88,
+          "L front": 136,
+          "L back": 42,
+          "R back": 6
+        },
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 52.95835652,
+            "change": 52.95835652,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.78726457,
+            "current": 21.0887733
+          },
+          "control": {
+            "peak": 52.95835652,
+            "change": 52.95835652,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.78726457,
+            "current": 21.0887733
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.09481811,
+          "p95": 55.66149319,
+          "worst": 95.70041855
+        },
+        "byPanel": {
+          "L hip": 115,
+          "L back": 323,
+          "R hip": 79,
+          "L front": 84,
+          "R back": 50,
+          "R front": 11
+        },
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 95.70041855,
+            "change": 95.70041855,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.82544135,
+            "current": 17.27142567
+          },
+          "control": {
+            "peak": 52.95835652,
+            "change": 52.95835652,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.78726457,
+            "current": 21.0887733
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.03266807,
+          "p95": 51.50642651,
+          "worst": 62.19117273
+        },
+        "byPanel": {
+          "L hip": 120,
+          "L back": 291,
+          "R hip": 80,
+          "L front": 111,
+          "R back": 37,
+          "R front": 23
+        },
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "left-tuck",
+          "clip": "01_02",
+          "edge": {
+            "peak": 62.19117273,
+            "change": -62.19117273,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.47208171,
+            "current": 4.33745956
+          },
+          "control": {
+            "peak": 46.6697721,
+            "change": -46.6697721,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 13.40608022,
+            "current": 7.14949314
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.09390273,
+          "p95": 53.91412693,
+          "worst": 68.68322161
+        },
+        "byPanel": {
+          "L hip": 115,
+          "L back": 321,
+          "R hip": 80,
+          "L front": 94,
+          "R back": 38,
+          "R front": 14
+        },
+        "worst": {
+          "profile": "larger-thigh",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 68.68322161,
+            "change": 68.68322161,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.82544135,
+            "current": 14.8870388
+          },
+          "control": {
+            "peak": 52.95835652,
+            "change": 52.95835652,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.78726457,
+            "current": 21.0887733
+          }
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.86641903,
+          "p95": 42.70835041,
+          "worst": 56.20681786
+        },
+        "byPanel": {
+          "L hip": 126,
+          "L back": 66,
+          "R front": 244,
+          "R hip": 85,
+          "L front": 120,
+          "R back": 21
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 56.20681786,
+            "change": 56.20681786,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 21.55832623
+          },
+          "control": {
+            "peak": 56.20681786,
+            "change": 56.20681786,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 21.55832623
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.51662797,
+          "p95": 65.94408874,
+          "worst": 115.15805424
+        },
+        "byPanel": {
+          "L hip": 100,
+          "L back": 340,
+          "R back": 70,
+          "R hip": 74,
+          "L front": 70,
+          "R front": 8
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 115.15805424,
+            "change": 115.15805424,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.5348019,
+            "current": 18.36331369
+          },
+          "control": {
+            "peak": 56.20681786,
+            "change": 56.20681786,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 21.55832623
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.38894075,
+          "p95": 54.50895563,
+          "worst": 65.62889041
+        },
+        "byPanel": {
+          "L hip": 105,
+          "R back": 53,
+          "L back": 321,
+          "R hip": 76,
+          "L front": 91,
+          "R front": 16
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 65.62889041,
+            "change": -65.62889041,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.37130294,
+            "current": 3.90844299
+          },
+          "control": {
+            "peak": 49.40950941,
+            "change": 49.40950941,
+            "panel": "R back",
+            "i": 3,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 20.62021998
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.50167438,
+          "p95": 57.61219536,
+          "worst": 75.2001197
+        },
+        "byPanel": {
+          "L hip": 99,
+          "L back": 338,
+          "R back": 58,
+          "R hip": 76,
+          "L front": 82,
+          "R front": 9
+        },
+        "worst": {
+          "profile": "short",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 75.2001197,
+            "change": 75.2001197,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.5348019,
+            "current": 14.95298314
+          },
+          "control": {
+            "peak": 56.20681786,
+            "change": 56.20681786,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.80114295,
+            "current": 21.55832623
+          }
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 19.85530994,
+          "p95": 38.44466383,
+          "worst": 51.07979261
+        },
+        "byPanel": {
+          "L hip": 168,
+          "R front": 145,
+          "R hip": 94,
+          "L front": 173,
+          "L back": 65,
+          "R back": 17
+        },
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 51.07979261,
+            "change": 51.07979261,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.98903265,
+            "current": 21.13460152
+          },
+          "control": {
+            "peak": 51.07979261,
+            "change": 51.07979261,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.98903265,
+            "current": 21.13460152
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.31301838,
+          "p95": 53.32352102,
+          "worst": 91.97391234
+        },
+        "byPanel": {
+          "L hip": 144,
+          "L back": 230,
+          "R hip": 89,
+          "L front": 131,
+          "R front": 32,
+          "R back": 36
+        },
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 91.97391234,
+            "change": 91.97391234,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.44994106,
+            "current": 18.14142157
+          },
+          "control": {
+            "peak": 51.07979261,
+            "change": 51.07979261,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.98903265,
+            "current": 21.13460152
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.26056743,
+          "p95": 47.71633535,
+          "worst": 56.1294893
+        },
+        "byPanel": {
+          "L hip": 147,
+          "L back": 163,
+          "R hip": 89,
+          "L front": 191,
+          "R front": 58,
+          "R back": 14
+        },
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 56.1294893,
+            "change": -56.1294893,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.70748216,
+            "current": 5.13613221
+          },
+          "control": {
+            "peak": 45.68708369,
+            "change": 45.68708369,
+            "panel": "R back",
+            "i": 3,
+            "j": 7,
+            "distance": 13.98903265,
+            "current": 20.38021371
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.31301838,
+          "p95": 49.36177256,
+          "worst": 63.18189841
+        },
+        "byPanel": {
+          "L hip": 144,
+          "L back": 213,
+          "R hip": 89,
+          "L front": 154,
+          "R front": 39,
+          "R back": 23
+        },
+        "worst": {
+          "profile": "tall",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 63.18189841,
+            "change": 63.18189841,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 12.12049012,
+            "current": 19.77844587
+          },
+          "control": {
+            "peak": 51.07979261,
+            "change": 51.07979261,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.98903265,
+            "current": 21.13460152
+          }
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.3740974,
+          "p95": 38.75731601,
+          "worst": 49.24992038
+        },
+        "byPanel": {
+          "L hip": 158,
+          "R front": 235,
+          "R hip": 92,
+          "L front": 136,
+          "L back": 34,
+          "R back": 7
+        },
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 49.24992038,
+            "change": 49.24992038,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.53197059,
+            "current": 20.19645533
+          },
+          "control": {
+            "peak": 49.24992038,
+            "change": 49.24992038,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.53197059,
+            "current": 20.19645533
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.96829478,
+          "p95": 52.28592488,
+          "worst": 84.9721302
+        },
+        "byPanel": {
+          "L hip": 127,
+          "L back": 306,
+          "R hip": 85,
+          "L front": 95,
+          "R back": 35,
+          "R front": 14
+        },
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 84.9721302,
+            "change": 84.9721302,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.67493039,
+            "current": 16.04620355
+          },
+          "control": {
+            "peak": 49.24992038,
+            "change": 49.24992038,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.53197059,
+            "current": 20.19645533
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.96220806,
+          "p95": 49.96563366,
+          "worst": 61.09175849
+        },
+        "byPanel": {
+          "L hip": 132,
+          "L back": 263,
+          "R hip": 85,
+          "L front": 116,
+          "R back": 29,
+          "R front": 37
+        },
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 61.09175849,
+            "change": -61.09175849,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.13978334,
+            "current": 4.33429381
+          },
+          "control": {
+            "peak": 43.25137504,
+            "change": 43.25137504,
+            "panel": "R back",
+            "i": 4,
+            "j": 8,
+            "distance": 13.75085503,
+            "current": 19.69828891
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.9429443,
+          "p95": 51.08854429,
+          "worst": 63.43861876
+        },
+        "byPanel": {
+          "L hip": 126,
+          "L back": 295,
+          "R hip": 86,
+          "L front": 107,
+          "R back": 27,
+          "R front": 21
+        },
+        "worst": {
+          "profile": "light",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 63.43861876,
+            "change": 63.43861876,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.67493039,
+            "current": 14.17818642
+          },
+          "control": {
+            "peak": 49.24992038,
+            "change": 49.24992038,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.53197059,
+            "current": 20.19645533
+          }
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.20589715,
+          "p95": 43.89596882,
+          "worst": 56.55435015
+        },
+        "byPanel": {
+          "L hip": 152,
+          "R front": 121,
+          "R hip": 92,
+          "L front": 139,
+          "L back": 130,
+          "R back": 28
+        },
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 56.55435015,
+            "change": 56.55435015,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.07999682,
+            "current": 23.60839102
+          },
+          "control": {
+            "peak": 56.55435015,
+            "change": 56.55435015,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.07999682,
+            "current": 23.60839102
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.80720958,
+          "p95": 71.45539295,
+          "worst": 119.45587874
+        },
+        "byPanel": {
+          "L hip": 137,
+          "L back": 279,
+          "R hip": 86,
+          "L front": 93,
+          "R front": 14,
+          "R back": 53
+        },
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 119.45587874,
+            "change": 119.45587874,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 10.25017182,
+            "current": 22.49460463
+          },
+          "control": {
+            "peak": 56.55435015,
+            "change": 56.55435015,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.07999682,
+            "current": 23.60839102
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.68217417,
+          "p95": 50.7081615,
+          "worst": 70.87550966
+        },
+        "byPanel": {
+          "L hip": 138,
+          "L back": 207,
+          "R hip": 87,
+          "L front": 166,
+          "R front": 36,
+          "R back": 28
+        },
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 70.87550966,
+            "change": 70.87550966,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 10.2471368,
+            "current": 17.50984724
+          },
+          "control": {
+            "peak": 56.55435015,
+            "change": 56.55435015,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.07999682,
+            "current": 23.60839102
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.75312877,
+          "p95": 53.4349921,
+          "worst": 68.94768891
+        },
+        "byPanel": {
+          "L hip": 137,
+          "L back": 264,
+          "R hip": 86,
+          "L front": 115,
+          "R front": 22,
+          "R back": 38
+        },
+        "worst": {
+          "profile": "heavy",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 68.94768891,
+            "change": 68.94768891,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 10.25017182,
+            "current": 17.31742839
+          },
+          "control": {
+            "peak": 56.55435015,
+            "change": 56.55435015,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 15.07999682,
+            "current": 23.60839102
+          }
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 20.72661848,
+          "p95": 42.60743534,
+          "worst": 56.98220345
+        },
+        "byPanel": {
+          "L hip": 139,
+          "R front": 239,
+          "R hip": 88,
+          "L front": 114,
+          "L back": 60,
+          "R back": 22
+        },
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 56.98220345,
+            "change": 56.98220345,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.69495414,
+            "current": 21.49864077
+          },
+          "control": {
+            "peak": 56.98220345,
+            "change": 56.98220345,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.69495414,
+            "current": 21.49864077
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.35733997,
+          "p95": 67.34510013,
+          "worst": 117.20030202
+        },
+        "byPanel": {
+          "L hip": 111,
+          "L back": 326,
+          "R hip": 79,
+          "L front": 70,
+          "R back": 68,
+          "R front": 8
+        },
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 117.20030202,
+            "change": 117.20030202,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.60528589,
+            "current": 18.69070695
+          },
+          "control": {
+            "peak": 56.98220345,
+            "change": 56.98220345,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.69495414,
+            "current": 21.49864077
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.35733997,
+          "p95": 53.10980308,
+          "worst": 65.49233009
+        },
+        "byPanel": {
+          "L hip": 115,
+          "R back": 46,
+          "L back": 308,
+          "R hip": 79,
+          "L front": 98,
+          "R front": 16
+        },
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 65.49233009,
+            "change": 65.49233009,
+            "panel": "L back",
+            "i": 5,
+            "j": 10,
+            "distance": 8.60045989,
+            "current": 14.23310147
+          },
+          "control": {
+            "peak": 56.98220345,
+            "change": 56.98220345,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.69495414,
+            "current": 21.49864077
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 23.35733997,
+          "p95": 56.6602019,
+          "worst": 73.99093898
+        },
+        "byPanel": {
+          "L hip": 110,
+          "L back": 324,
+          "R hip": 79,
+          "L front": 81,
+          "R back": 60,
+          "R front": 8
+        },
+        "worst": {
+          "profile": "hip-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 73.99093898,
+            "change": 73.99093898,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 8.60528589,
+            "current": 14.97241773
+          },
+          "control": {
+            "peak": 56.98220345,
+            "change": 56.98220345,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 13.69495414,
+            "current": 21.49864077
+          }
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "full": {
+        "higher": 0,
+        "lower": 0,
+        "same": 662,
+        "peak": {
+          "median": 19.87960359,
+          "p95": 38.09945515,
+          "worst": 50.55413128
+        },
+        "byPanel": {
+          "L hip": 166,
+          "R front": 162,
+          "R hip": 93,
+          "L front": 160,
+          "L back": 62,
+          "R back": 19
+        },
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 50.55413128,
+            "change": 50.55413128,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.00537689,
+            "current": 21.08567351
+          },
+          "control": {
+            "peak": 50.55413128,
+            "change": 50.55413128,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.00537689,
+            "current": 21.08567351
+          }
+        }
+      },
+      "taper": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.36232447,
+          "p95": 53.1556029,
+          "worst": 91.90043872
+        },
+        "byPanel": {
+          "L hip": 142,
+          "L back": 233,
+          "R hip": 88,
+          "L front": 130,
+          "R back": 36,
+          "R front": 33
+        },
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 91.90043872,
+            "change": 91.90043872,
+            "panel": "L back",
+            "i": 0,
+            "j": 5,
+            "distance": 9.37562235,
+            "current": 17.99186042
+          },
+          "control": {
+            "peak": 50.55413128,
+            "change": 50.55413128,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.00537689,
+            "current": 21.08567351
+          }
+        }
+      },
+      "direct": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.33321747,
+          "p95": 47.49658362,
+          "worst": 56.24259906
+        },
+        "byPanel": {
+          "L hip": 144,
+          "L back": 171,
+          "R hip": 89,
+          "L front": 186,
+          "R front": 57,
+          "R back": 15
+        },
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 56.24259906,
+            "change": -56.24259906,
+            "panel": "L front",
+            "i": 1,
+            "j": 5,
+            "distance": 11.76099085,
+            "current": 5.14630392
+          },
+          "control": {
+            "peak": 45.14928917,
+            "change": 45.14928917,
+            "panel": "R back",
+            "i": 3,
+            "j": 7,
+            "distance": 14.00537689,
+            "current": 20.32870501
+          }
+        }
+      },
+      "spaced": {
+        "higher": 662,
+        "lower": 0,
+        "same": 0,
+        "peak": {
+          "median": 22.32233207,
+          "p95": 48.95679191,
+          "worst": 62.26647374
+        },
+        "byPanel": {
+          "L hip": 142,
+          "L back": 217,
+          "R hip": 89,
+          "L front": 155,
+          "R back": 21,
+          "R front": 38
+        },
+        "worst": {
+          "profile": "chest-broad",
+          "group": "right-step",
+          "clip": "01_02",
+          "edge": {
+            "peak": 62.26647374,
+            "change": 62.26647374,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 12.15503903,
+            "current": 19.72355322
+          },
+          "control": {
+            "peak": 50.55413128,
+            "change": 50.55413128,
+            "panel": "L back",
+            "i": 1,
+            "j": 7,
+            "distance": 14.00537689,
+            "current": 21.08567351
+          }
+        }
+      }
+    }
+  },
+  "viewer": {
+    "n": 208,
+    "full": {
+      "higher": 0,
+      "lower": 0,
+      "same": 208,
+      "peak": {
+        "median": 21.222982020742528,
+        "p95": 35.278259013405645,
+        "worst": 41.22111130814565
+      },
+      "byPanel": {
+        "L hip": 47,
+        "R front": 78,
+        "L back": 17,
+        "R hip": 13,
+        "L front": 52,
+        "R back": 1
+      },
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "viewer",
+        "edge": {
+          "peak": 41.22111130814565,
+          "change": 41.22111130814565,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.456211693851744,
+          "current": 20.41522280711554
+        },
+        "control": {
+          "peak": 41.22111130814565,
+          "change": 41.22111130814565,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.456211693851744,
+          "current": 20.41522280711554
+        }
+      }
+    },
+    "taper": {
+      "higher": 208,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 26.03386181533842,
+        "p95": 46.99989717120398,
+        "worst": 65.6231803254274
+      },
+      "byPanel": {
+        "L hip": 28,
+        "L back": 110,
+        "R hip": 13,
+        "L front": 49,
+        "R front": 2,
+        "R back": 6
+      },
+      "worst": {
+        "profile": "larger-shorter",
+        "group": "right-step",
+        "clip": "viewer",
+        "edge": {
+          "peak": 65.6231803254274,
+          "change": 65.6231803254274,
+          "panel": "L back",
+          "i": 0,
+          "j": 5,
+          "distance": 9.455933138894322,
+          "current": 15.66121719408279
+        },
+        "control": {
+          "peak": 41.22111130814565,
+          "change": 41.22111130814565,
+          "panel": "L back",
+          "i": 1,
+          "j": 7,
+          "distance": 14.456211693851744,
+          "current": 20.41522280711554
+        }
+      }
+    },
+    "direct": {
+      "higher": 208,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 25.87821291179994,
+        "p95": 44.082936548533446,
+        "worst": 50.545519637105826
+      },
+      "byPanel": {
+        "L hip": 30,
+        "L back": 94,
+        "L front": 67,
+        "R hip": 13,
+        "R front": 4
+      },
+      "worst": {
+        "profile": "short",
+        "group": "right-step",
+        "clip": "viewer",
+        "edge": {
+          "peak": 50.545519637105826,
+          "change": 50.545519637105826,
+          "panel": "L back",
+          "i": 25,
+          "j": 30,
+          "distance": 8.529522032175612,
+          "current": 12.840813265900204
+        },
+        "control": {
+          "peak": 40.39952820065794,
+          "change": -40.39952820065794,
+          "panel": "R front",
+          "i": 25,
+          "j": 30,
+          "distance": 10.77686600616826,
+          "current": 6.423062984859195
+        }
+      }
+    },
+    "spaced": {
+      "higher": 208,
+      "lower": 0,
+      "same": 0,
+      "peak": {
+        "median": 25.844789239909726,
+        "p95": 44.81797402370509,
+        "worst": 53.954754283133674
+      },
+      "byPanel": {
+        "L hip": 29,
+        "L back": 103,
+        "L front": 60,
+        "R hip": 13,
+        "R front": 2,
+        "R back": 1
+      },
+      "worst": {
+        "profile": "short",
+        "group": "right-step",
+        "clip": "viewer",
+        "edge": {
+          "peak": 53.954754283133674,
+          "change": 53.954754283133674,
+          "panel": "L back",
+          "i": 0,
+          "j": 5,
+          "distance": 8.534801895628878,
+          "current": 13.139733286967674
+        },
+        "control": {
+          "peak": 40.39952820065794,
+          "change": -40.39952820065794,
+          "panel": "R front",
+          "i": 25,
+          "j": 30,
+          "distance": 10.77686600616826,
+          "current": 6.423062984859195
+        }
+      }
+    }
+  }
+}

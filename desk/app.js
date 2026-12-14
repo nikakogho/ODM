@@ -49,12 +49,13 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#joins">See the waist close-up ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#rims">Compare the two belts ${icon('arrow')}</a>
+        <a class="link" href="#joins">Waist close-up</a>
         <a class="link" href="#torso">Torso motion</a>
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
@@ -266,6 +267,7 @@ function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
+    ${rimView.panel(data,source)}
     ${joinView.panel(data,source)}
     ${torsoView.panel(data,source)}
     ${balanceFinding()}
@@ -357,7 +359,7 @@ let releaseMotion;
 function render(){
   releaseMotion?.();
   releaseMotion=null;
-  page=['#joins','#torso'].includes(location.hash)?'Evidence':location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=['#rims','#joins','#torso'].includes(location.hash)?'Evidence':location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
@@ -380,7 +382,8 @@ function render(){
   if(page==='Evidence'){
     torsoView.mount($('#torso'),data);
     joinView.mount($('#joins'),data);
-    if(['#torso','#joins'].includes(location.hash)){
+    rimView.mount($('#rims'),data);
+    if(['#torso','#joins','#rims'].includes(location.hash)){
       const section=$(location.hash);
       requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
     }

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[See where the panels meet the waist](http://127.0.0.1:8765/#joins).** Drawing the belt and panels through the same points removed drift in 3,802 drawings. The [new crossing check](docs/band-joins.md) still found panels cutting through the belt on all 13 standing builds. Keep this as a comparison and test ending the panels at the belt edges next.
+**[Compare the two belts](http://127.0.0.1:8765/#rims).** Ending the panels at the belt edges cleared panel-to-belt crossings in all 8,606 recorded-pose drawings. The largest percentage change in a panel edge rose, and 588 drawings still failed another harness check. Keep the [new geometry](docs/waist-rims.md) as a comparison. The [earlier close-up](http://127.0.0.1:8765/#joins) shows how the original belt drifted away from the panel ends.
 
 **Keep the shoulder markers as the reference for torso movement.** They predicted two other back markers more closely in both clips. The [chest comparison](docs/torso-markers.md) did better at the front and exposed 46 additional drawings with a crossing or fold. [Compare recordings](http://127.0.0.1:8765/#torso).
 
