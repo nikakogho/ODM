@@ -1,6 +1,6 @@
 # Can the model balance while its feet unload?
 
-**Changing posture removes the fixed-angle obstacle in the sampled static model.** Holding the feet in place then relies on knowing the final position in advance. Next, let contact with the floor determine how the feet move during the transfer. We still have no simulation of the complete transition.
+**Changing posture removes the fixed-angle obstacle in the sampled static model.** Holding the feet in place then relies on knowing the final position in advance. The [next comparison](slip-path.md) lets floor friction determine when the feet move. We still have no simulation of the complete transition.
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Earlier fixed angles](start-floor.md) · [Free feet](../project/posture-path.json) · [Fixed contact](../project/fixed-foot.json) · [Sensitivity](../project/foot-offset.json)
 

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The model can balance at each tested stage of entry](docs/posture-path.md)** if posture changes and the feet can slide about a centimetre. Fixing the feet depends on a position chosen from the final pose. The next check will let floor contact determine when they move. These are static calculations. The [simulated lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md).
+**[Line length alone cannot tell us whether the virtual feet are unloaded](docs/slip-path.md).** In 18 of 45 comparisons the final length also occurred while the floor still carried 10–17% of the weight. Next we will check the response to small disturbances. These are equilibrium calculations. The [simulated lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md).
 
 | Major step | Where it stands |
 | --- | --- |

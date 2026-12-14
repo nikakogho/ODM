@@ -153,6 +153,29 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function slipResult(kg,mu){
+  const d=data['slip-path'].find(r=>r.profile==='middle'&&r.kg===Number(kg)&&r.mu===Number(mu));
+  const v=d.duplicate;
+  const bar=(label,f)=>`<div class="scope-row"><span>${label}</span>
+    <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${f*100}" height="1" fill="#167568"/><rect x="${f*100}" width="${(1-f)*100}" height="1" fill="#edb570"/></svg>
+    <b>${(100*f).toFixed(1)}%</b></div>`;
+  return `<p>Sliding starts when the lines carry ${(100*d.first).toFixed(1)}% of the weight. The feet shift ${d.travel.toFixed(1)} mm towards the wall overall.${d.back>.01?' This includes '+d.back.toFixed(1)+' mm of reverse movement.':''}</p>
+    ${v?`<strong>Weight carried by the lines at the same length</strong>
+    <p>Green shows line support. Amber shows floor support.</p>
+    ${bar('Earlier in the transfer',v.fraction)}${bar('At lift-off',1)}
+    <p>Both states have the same amount of line out. Each line lengthens by ${d.payout.toFixed(2)} mm over part of the transfer as tension rises.</p>`:
+    '<p>In this example the line shortens throughout. The final length appears only at lift-off.</p>'}`;
+}
+function slipPanel(){
+  return `<section id="slip-study">
+    <h3>How much weight is still on the feet?</h3>
+    <p>Middle drawing with 30 kg of simulated gear. Each point is a balance calculation. Floor grip is hypothetical.</p>
+    <label>Wearer mass<select id="slip-mass"><option value="60">60 kg</option><option value="90" selected>90 kg</option><option value="120">120 kg</option></select></label>
+    <label>Assumed friction<select id="slip-mu">${[0,.05,.1,.3,.6].map(v=>`<option value="${v}" ${v===.3?'selected':''}>${v.toFixed(2)}</option>`).join('')}</select></label>
+    <div id="slip-result" aria-live="polite">${slipResult(90,.3)}</div>
+    ${source('slip-path.md','See all 45 comparisons and limitations')}
+  </section>`;
+}
 function transferResult(kg,profile){
   const d=data['posture-path'][kg][profile];
   const rows=['1 mm back','Fitted position','1 mm forward'];
@@ -1194,7 +1217,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${transferPanel()}
+      ${slipPanel()}
+      <details class="source-list earlier-transfer"><summary>Compare free and fixed feet</summary>${transferPanel()}</details>
       <details class="source-list earlier-floor"><summary>Why the lift needs a different start</summary>${startPanel()}</details>
       <details class="source-list earlier-lift"><summary>Compare the lift with deeper bends</summary>${climbLengths()}</details>
       <details class="source-list earlier-sizes"><summary>Compare the original body measurements</summary>${spanPanel()}
@@ -2151,6 +2175,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);

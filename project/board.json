@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Changing posture helps, but the feet still need to move or grip",
-  "brief": "We found balanced poses from standing to full line support. The feet shifted about a centimetre in one model. Keeping them still worked only with a carefully chosen start. Next we will let the feet grip and slip in the same simulation.",
+  "focus": "The same line length can mean two different loads on the feet",
+  "brief": "In 18 of 45 virtual comparisons, the lines reached their lift-off length while the floor still carried 10–17% of the weight. We need to check which balanced poses can hold after a small disturbance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 368,
+      "title": "Which balanced poses respond to a disturbance by moving back?",
+      "owner": 2,
+      "state": "Next",
+      "source": "slip-path.md",
+      "ask": "",
+      "finding": "Two different static configurations can have the same paid length. Neither balance nor a reversal establishes stability.",
+      "next": "Check small disturbances on both sides of a repeated length and a monotone control. Hold paid lengths fixed and distinguish sticking, sliding and lost contact. Separate a local restoring tendency from a dynamic trajectory. Stop before inferring controller performance."
+    },
+    {
+      "id": 367,
+      "title": "Can two different loads occur at the same line length?",
+      "owner": 2,
+      "state": "Done",
+      "source": "slip-path.md",
+      "ask": "",
+      "finding": "All 18 length reversals gave an earlier match to the final paid length. The floor still supported 10.2–16.6% of total weight at that match. The other 27 cases shortened throughout.",
+      "next": "Test the response to small disturbances around those states."
+    },
+    {
+      "id": 366,
+      "title": "Does line length decrease throughout the transfer?",
+      "owner": 2,
+      "state": "Done",
+      "source": "slip-path.md",
+      "ask": "",
+      "finding": "Per-line tension increased at each step. At the two highest friction assumptions each line paid out 0.32–0.73 mm over part of the sequence. Both grids reproduced the reversals.",
+      "next": "Find different support shares that give the same paid length."
+    },
+    {
       "id": 365,
       "title": "What happens if the feet can grip and slip?",
       "owner": 2,
-      "state": "Next",
-      "source": "posture-path.md",
+      "state": "Done",
+      "source": "slip-path.md",
       "ask": "",
-      "finding": "Free contact lets the feet move. Locking the feet at a position chosen from the final pose hides the release problem.",
-      "next": "Start at the zero-line, zero-wall-load pose. Follow the same load fractions with a friction-limited horizontal floor reaction. Compare assumed friction cases, both directions of slip, refinement and any breaks. Stop before inferring a time history or control policy."
+      "finding": "Across 45 cases the feet slipped 9.4–11.8 mm towards the wall overall. Higher assumed friction delayed slip. In six cases they also reversed briefly. Three coarse calculations missed a short flat interval.",
+      "next": "Check what the static poses imply for the line lengths and compare the grids."
     },
     {
       "id": 364,
@@ -3674,6 +3704,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 367,
+      "text": "Solved for earlier matches to the final line length. Each of the 18 matches occurred before the first slip in that run."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 366,
+      "text": "Checked both zero-speed line tensions and two-segment balance in 9,045 poses. Found 18 reversals across 45 cases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 365,
+      "text": "Let floor friction determine grip and slip from a common unloaded wall condition. Compared five assumptions and two sampling grids."
+    },
     {
       "date": "2026-12-14",
       "id": 364,
