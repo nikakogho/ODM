@@ -29,7 +29,7 @@ We screened 252 symmetric pairs of bend locations in the virtual pelvic frame. O
 
 ## Decision
 
-The [settling check](high-start.md) now passes for the shared force points. Test the earlier sideways disturbance before optimising the shapes. If the balance model fails, both paths share that problem. A passing run would still leave clearance, thickness, actual carried mass, adjustment, cost and moving equipment interference open.
+The [settling check](high-start.md) now passes for the shared force points. The [sideways disturbance](high-response.md) still prevented twelve runs from finishing. If the balance model fails, both paths share that problem. A passing run would still leave clearance, thickness, actual carried mass, adjustment, cost and moving equipment interference open.
 
 ## Reproduction
 

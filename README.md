@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Two of 252 virtual routes avoided crossings](docs/end-routes.md)**. Both reached half a metre behind the waist centre. Even the better minimum arm gap was under 1 cm. The separate [balance model settled](docs/high-start.md) at both wearer masses. Replay the sideways disturbance before refining a support.
+**[The higher pull points prevented the tilt fault in all 16 disturbed simulations](docs/high-response.md)**. Only four passed the full climb and hold, all at 120 kg. The lighter model kept twisting. Check whether that motion decays before refining the [two tight support paths](docs/end-routes.md).
 
 ### Why this is the next decision
 

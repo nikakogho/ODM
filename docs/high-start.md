@@ -1,6 +1,6 @@
 # Both virtual wearer models settle with the higher pull points
 
-**Test the sideways disturbance next.** The virtual models at 60 and 120 kg both settled with the 45 cm pull points. The earlier 10 cm comparison also settled, then failed all sixteen [disturbed climbs](raised-response.md). Static balance alone cannot answer the moving question.
+**[Four of sixteen disturbed runs subsequently passed](high-response.md).** The virtual models at 60 and 120 kg both settled with the 45 cm pull points. The earlier 10 cm comparison also settled, then failed all sixteen [disturbed climbs](raised-response.md). Static balance alone cannot answer the moving question.
 
 [Startup records](../project/high-start.json) | [Two support routes](end-routes.md) | [Earlier controls](rear-start.md)
 

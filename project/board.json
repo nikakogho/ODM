@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Two routes cleared the arms, barely",
-  "brief": "Only two of 252 routes avoided crossings. Both reach half a metre behind the waist centre and leave less than 1 cm at the closest point. The model balances at rest. A sideways turn is the next test.",
+  "focus": "The model tipped less but kept twisting",
+  "brief": "All eight straight climbs passed. After a sideways turn, only the 120 kg model with shared commands finished the climb and hold. The lighter model reached the target but kept twisting.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 321,
+      "title": "Does the remaining twist die away?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The 60 kg model arrived at the target with shared commands but never stayed still for a full second. The final sample alone looked acceptable.",
+      "next": "Extend observation only for the four disturbed 60 kg shared runs. Verify the original 14 seconds match, preserve their failures and compare late rotation peaks. Stop at completion, first fault or a fixed extra observation window. Keep both integration steps and both directions.",
+      "source": "high-response.md",
+      "ask": ""
+    },
+    {
       "id": 320,
       "title": "Can the higher points resist a sideways turn?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The earlier raised model settled but failed all sixteen disturbed climbs. The new model has only passed startup.",
-      "next": "Repeat the pulse with straight controls, both directions, both command modes and both integration steps. Match the new starting geometry. Stop on faults and keep numerical failures visible before comparing timing or recovery.",
-      "source": "high-start.md",
+      "state": "Done",
+      "finding": "All sixteen disturbed runs avoided the previous tilt fault. Four passed the climb and hold, all at 120 kg with shared commands. The 60 kg model kept twisting. Separate commands left sideways motion at both weights.",
+      "next": "Keep the shared command as the comparison. Measure whether the twist decays without changing the original deadlines or acceptance rules.",
+      "source": "high-response.md",
       "ask": ""
     },
     {
@@ -3224,6 +3234,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 320,
+      "text": "Higher pull points avoided the tilt fault. All eight straight runs passed. Four of sixteen disturbed climbs completed, all with the 120 kg wearer."
+    },
     {
       "date": "2026-12-14",
       "id": 319,

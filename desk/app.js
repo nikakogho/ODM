@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the higher pull points help the model resist a sideways turn.</span></li>
-    <li><b>Next test</b><span>Compare disturbed climbs against straight climbs before refining the supports.</span></li>
+    <li class="now"><b>Working now</b><span>Check why the lighter model keeps turning after it reaches the target.</span></li>
+    <li><b>Next test</b><span>Test whether the remaining turn decays with more observation time. Keep the original limits.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -166,8 +166,8 @@ function turnChart(key){
 }
 function pulseCurve(kg,mode){
   const find=name=>data[name].plots.find(r=>r.kg===kg&&r.mode===mode).values;
-  const old=find('pulse-response'),raised=find('raised-response');
-  const last=raised.at(-1),limit=Math.ceil(Math.max(last[0],old.at(-1)[0],4));
+  const old=find('pulse-response'),raised=find('raised-response'),high=find('high-response');
+  const limit=Math.ceil(Math.max(high.at(-1)[0],raised.at(-1)[0],old.at(-1)[0],4));
   const x=s=>16+(s-1.5)*300/(limit-1.5),y=v=>148-600*v;
   const line=(values,color,dash)=>{
     const [s,v]=values.at(-1);
@@ -175,22 +175,25 @@ function pulseCurve(kg,mode){
     return `<polyline fill="none" stroke="${color}" stroke-dasharray="${dash}" stroke-width="3" points="${points}"/>
       <circle cx="${x(s)}" cy="${y(v)}" r="4" fill="${color}"/>`;
   };
-  const row=data['raised-response'].rows.find(r=>r.kg===kg&&r.mode===mode&&r.sign===1&&r.dt===.00025);
+  const which=r=>r.kg===kg&&r.mode===mode&&r.sign===1;
+  const row=data['high-response'].rows.find(r=>which(r)&&r.dt===.00025);
+  const pair=data['high-response'].pairs.find(which);
   const fault=v=>'Tilt fault at '+v.toFixed(3)+' s';
-  const result=row.passed?'Finished':row.tripS!==null?fault(row.tripS):row.executed?'Failed checks':'Stopped early';
+  const result=pair.passed?'Passed both steps':row.passed?'Steps disagree':row.tripS!==null?fault(row.tripS):row.executed?'Did not settle':'Stopped early';
   return `<figure class="pulse-chart">
     <figcaption>Simulated tilt over time</figcaption>
-    <svg viewBox="0 0 332 179" role="img" aria-label="Original pull points. ${fault(old.at(-1)[0])}. Raised points. ${result}.">
+    <svg viewBox="0 0 332 179" role="img" aria-label="Original pull points. ${fault(old.at(-1)[0])}. 10 cm higher. ${fault(raised.at(-1)[0])}. 45 cm higher. ${result}.">
       <rect x="16" y="28" width="${x(2.5)-16}" height="120" fill="#e7eef4"/>
       <path d="M16 148H316 M${x(2.5)} 28V148" fill="none" stroke="#8498a7"/>
       <path d="M16 28H316" stroke="#a14c25" stroke-dasharray="3 3"/>
       <text x="16" y="17" fill="#924018">Tilt limit · 0.2 rad</text>
       <text x="16" y="168">1.5 s</text><text x="316" y="168" text-anchor="end">${limit} s</text>
-      ${line(old,'#99501f','6 3')}${line(raised,'#11645a','none')}
+      ${line(old,'#99501f','6 3')}${line(raised,'#695495','2 3')}${line(high,'#11645a','none')}
     </svg>
     <div>
       <b class="pulse-separate">Original</b><strong>${fault(old.at(-1)[0])}</strong>
-      <b class="pulse-shared">Raised</b><strong>${result}</strong>
+      <b class="pulse-mid">+10 cm</b><strong>${fault(raised.at(-1)[0])}</strong>
+      <b class="pulse-shared">+45 cm</b><strong>${result}</strong>
     </div>
   </figure>`;
 }
@@ -453,22 +456,27 @@ function clearancePanel(){
 }
 function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Did higher pull points help?</summary>
-    <p>We moved both virtual pull points about 10 cm higher. The model still carried 40 kg of equipment and used two drives.</p>
+    <p>Compare three pull heights during the same sideways turn. The model carries 40 kg of virtual gear and uses two drives.</p>
     <div class="pulse-choices"><label>Simulated wearer
       <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
       <label>Drive commands
       <select id="roll-mode"><option value="shared">Shared average</option><option value="separate">Separate</option></select></label>
     </div>
     <div id="roll-result" aria-live="polite">${rollResult(60,'shared')}</div>
-    ${source('raised-response.md','All cases and limitations')}
+    ${source('high-response.md','See the 45 cm results')}
+    ${source('raised-response.md','Earlier 10 cm results')}
   </details>`;
 }
 function rollResult(kg,mode){
   const rows=data['common-command'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
   const time=(t,pass)=>pass?'Finished':t==null?'Incomplete':t.toFixed(3)+' s';
   const delay=rows.filter(r=>r.sign).map(r=>r.firstFaultS-r.referenceFaultS);
+  const outcome=mode==='separate'?'Sideways motion kept interrupting the settling period.':
+    kg===60?'The model reached the hold phase but kept twisting about its vertical axis.':
+    'The model completed the climb and hold in both directions at both time steps.';
   return `${pulseCurve(kg,mode)}
-    <p>The shaded second is the disturbance. The raised points delayed the tilt fault. Both curves stop at the first fault. The chart shows one direction at the finer time step.</p>
+    <p><strong>At +45 cm</strong> ${outcome}</p>
+    <p>The shaded second is the disturbance. The curves show one direction at the finer time step. Each ends at the first fault or when the run ends.</p>
     <details><summary>Earlier sustained disturbance</summary>
     <table><thead><tr><th>Disturbance</th><th>Separate</th><th>Shared</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>
@@ -538,6 +546,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${rollPanel()}
       ${routeGapPanel()}
       ${locationPanel()}
       ${bendPanel()}
@@ -545,7 +554,6 @@ function overview(){
       ${shoulderPanel()}
       ${routePanel()}
       ${clearancePanel()}
-      ${rollPanel()}
       ${turnPanel()}
       ${systemScreen()}
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
