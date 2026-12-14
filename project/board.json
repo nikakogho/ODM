@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Both drive and power travel with the wearer",
-  "brief": "Rear blocks conflicted less often than side blocks. How the waist moves matters. Actual worn mass is unknown. At 120 kg, both simulation time steps gave 8.60% at the less loaded contact, below the 10% check.",
+  "focus": "Can the same equipment follow different builds?",
+  "brief": "The previous drawing scaled the blocks with height. We are holding their size constant and measuring how far the back panels shift relative to them.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,36 @@
     }
   ],
   "tasks": [
+    {
+      "id": 95,
+      "title": "Check the missing peak line tension comparison",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The two step sizes agreed on the contact result. The earlier output omitted peak line tension.",
+      "next": "Recover the peak from unchanged simulation cases and compare it at both time steps.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 94,
+      "title": "Measure relative motion between the back panels and equipment",
+      "owner": 1,
+      "state": "Active",
+      "finding": "Two rear layouts were nearly clear, but a large gap could explain that result.",
+      "next": "Measure how far each panel moves in the equipment frame and count overlaps separately.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 93,
+      "title": "Keep equipment size constant across builds",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The earlier blocks shrank or grew with the mannequin.",
+      "next": "Compare both assumptions in standing and right step across the paired survey.",
+      "source": "",
+      "ask": ""
+    },
     {
       "id": 92,
       "title": "Repeat the carried balance comparison",
@@ -944,6 +974,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 94,
+      "text": "Opened a fixed-size equipment check. The original drawing scaled the equipment with each body."
+    },
     {
       "date": "2026-12-14",
       "id": 92,

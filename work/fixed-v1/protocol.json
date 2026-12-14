@@ -1,0 +1,9 @@
+{
+  "question": "Do conflict counts and relative back-panel motion favour the same drawing when individual equipment blocks stay the same size?",
+  "scale": "Reference stature 1728 survey units. Set each block size multiplier to 1728 / stature. Preserve the existing placement rule, including its body-relative spacing. Compare with multiplier 1.",
+  "samples": "13 synthetic builds by the same 662 scheduled complete samples in two clips. Standing separately. Survey check in two poses.",
+  "layouts": ["waist", "torso", "four-point rigid fit", "side control for intersections only"],
+  "fit": "Fit a single proper rigid motion using the waist and chest centre vertices on both back strips. Evaluate the seven interior rows on both strips, excluding all end rows. No body or collision inputs to the fit.",
+  "metrics": "Count body or harness overlaps and compare per-drawing RMS movement in equipment coordinates relative to standing, normalised by block height. Keep the 95th percentile and maximum. Check waist and chest separation separately. Never average away failure cases.",
+  "decision": "Keep a new virtual reference only if both recordings show lower 95th percentile relative motion than either original rear drawing with no added body or harness overlap cases versus the clearer control. These checks cannot validate a physical layout."
+}
