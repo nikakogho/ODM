@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare size settings](http://127.0.0.1:8765/#sizes).** Two extra reference sizes improved both standing length checks on 1,009 of 5,428 builds. In motion, 237 of those got worse on at least one check. [See the paired results](docs/path-menu.md).
+**[Compare moving panels](http://127.0.0.1:8765/#sharing).** Sharing some length between front and opposite back panels improved both upper-panel errors in 86,848 drawings of typical poses. A [recorded turn](docs/panel-share.md) exposed losses on 1,783 of 5,428 models. Only the virtual target lengths changed.
+
+**[Compare size settings](http://127.0.0.1:8765/#sizes).** Two extra reference sizes improved both [standing checks](docs/path-menu.md) on 1,009 of 5,428 builds. Of these, 596 kept both gains in each climb. Reducing the change raised that count to 900. [See the paired results](docs/path-clips.md).
 
 **[Compare thigh bands](http://127.0.0.1:8765/#legs).** A [standing adjustment](docs/hip-origin.md) cleared 223 of 956 builds with a harness issue across two poses. A [recorded turn](docs/turn-check.md) exposed new hip panel crossings on models already flagged. The [wider replay](docs/step-replay.md) found a new hip panel fold with the smaller shift. Both positions remain experimental.
 

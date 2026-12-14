@@ -1,6 +1,6 @@
 # Can we keep adjustment simple?
 
-**Keep the nine existing size settings as a comparison. Test two extra settings against recorded motion before adopting them.** Of 5,428 virtual builds, 1,009 improved on both standing checks with these options. Through 16 poses, 772 retained both improvements and 237 got worse on at least one check. All 178 that got worse on both had selected the shorter option.
+**Keep the nine existing size settings as a comparison. The [recorded climbs](path-clips.md) reversed some improvements from the two extra settings.** Of 5,428 virtual builds, 1,009 improved on both standing checks with these options. Through 16 poses, 772 retained both improvements and 237 got worse on at least one check. All 178 that got worse on both had selected the shorter option.
 
 [Compare the shorter and longer choices](http://127.0.0.1:8765/#sizes). The question is how much the drawn panels would have to change length from one fixed reference. This calculation leaves the mannequin, equipment and harness surfaces unchanged. It cannot establish physical fit, how to make an adjustment, how many adjustments a person can operate, cost, load capacity or safety.
 
@@ -48,7 +48,7 @@ Start from the original linked choice that minimizes standing path error. Switch
 
 The first pair has the fewest reversals of these three. Of 799 shorter choices, 213 got worse in motion on at least one measure. Of 210 longer choices, 24 did. Errors across all poses can still be large. The largest increase in peak edge error relative to the original choice was 14.57 percentage points.
 
-**Next comparison.** Keep the first pair as a candidate. Check shorter and longer separately on recorded motion with a fixed standing choice and a matched original control. Preserve losses on individual builds. These options were explored on the same survey, and the representative poses came from the same clips. This is an exploratory model comparison without independent validation.
+**Follow-up.** The [recorded comparison](path-clips.md) evaluates shorter and longer choices separately against the matched original control. These options were explored on the same survey, and the representative poses came from the same clips. This is an exploratory model comparison without independent validation.
 
 ## Reproduce
 

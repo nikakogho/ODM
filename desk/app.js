@@ -53,24 +53,51 @@ function surveyChart(grid){
     <p>Shoulder strips crossed the model’s head or neck on more builds. The thigh bands crossed each other on ${n(all.issues.opposite.total)} builds. The counts overlap.</p>
     <p>These are two simulated poses per survey record. The model uses body dimensions. Weight groups are for comparison only. Real fit remains unverified. ${source('current-survey.md','Study')}</p>`;
 }
+function shareResult(key){
+  const group=data['share-grid'][key];
+  const freq=v=>v.toLocaleString('en-GB');
+  const labels={fixed:'Fixed',partial:'Half change',diagonal:'Full change'};
+  const max=Math.max(...Object.keys(labels).map(k=>group[k].edge.worst));
+  return `<div class="length-bars">${Object.entries(labels).map(([id,label])=>{
+    const score=group[id].edge.worst;
+    return `<div><span>${label}</span><svg viewBox="0 0 100 10" aria-hidden="true" preserveAspectRatio="none"><rect width="${100*score/max}" height="10" fill="${id==='partial'?'#206054':'#688298'}"/></svg><b>${score.toFixed(1)}%</b></div>`;
+  }).join('')}</div>
+  <p>With half the change, errors fell for both whole panels and small sections in <b>${group.partial.bothBetter===group.n?'all '+freq(group.n):freq(group.partial.bothBetter)+' of '+freq(group.n)}</b> drawings. ${key==='survey'?'These combine 5,428 builds with 16 typical poses.':'These combine 13 example builds with 662 moments from two climbs by one performer.'}</p>`;
+}
+function sharePanel(){
+  const n=data['share-exception'].byModel.shoulders.both;
+  return `<section class="card wide inset" id="sharing">
+    <div class="line"><h2>Can the front and back share length?</h2>${source('panel-share.md','Study')}</div>
+    <p>As the model bends, we let the front left panel give up length to the back right, or the reverse. The other two panels form a second pair. We estimated the change from the panel ends, then compared using none, half or all of it.</p>
+    <div class="filters" role="group" aria-label="Motion samples">
+      <button data-share="survey" aria-pressed="true">Typical poses</button>
+      <button data-share="recorded" aria-pressed="false">Recorded climbs</button>
+    </div>
+    <h3>Worst length error in a small section of an upper panel</h3>
+    <p class="fine">Lower is better. A 100% error can mean a section is twice its target length.</p>
+    <div class="share-counts" aria-live="polite">${shareResult('survey')}</div>
+    <p class="mass-note warn">In one recorded turn, the half change made at least one error worse on ${n.toLocaleString('en-GB')} of 5,428 models. Using chest markers instead of shoulders changed that count to ${data['share-exception'].byModel.chest.both}.</p>
+    <p class="fine">Only the target lengths in the simulation changed. No physical mechanism has been tested.</p>
+    <a class="link" href="#sizes">Compare sizes chosen while standing ${icon('arrow')}</a>
+  </section>`;
+}
 function sizeResult(key){
-  const study=data['path-fallback'],motion=study.motion;
-  const row=key==='both'?{n:study.switched,...motion}:motion.byDirection[key];
+  const row=data['path-clips'][key==='both'?'combined':key];
   const fmt=v=>v.toLocaleString('en-GB');
-  return `<p><b>${fmt(row.n)}</b> models improved on both checks while standing. We kept those settings fixed through 16 poses.</p>
+  return `<p><b>${fmt(row.n)}</b> models improved on both checks while standing. With the setting fixed, ${fmt(row.library)} still improved when we compared the worst errors across 16 typical poses. Here’s what happened when we checked each recorded climb separately.</p>
     <div class="size-results">
-      <div><b>${fmt(row.bothBetter)}</b>Both still improved</div>
-      <div><b>${fmt(row.eitherWorse)}</b>At least one got worse</div>
+      <div><b>${fmt(row.recorded)}</b>Improved in both climbs</div>
+      <div><b>${fmt(row.loss)}</b>Worse on at least one check</div>
     </div>
     <svg role="img" aria-label="Results during motion" viewBox="0 0 100 3" preserveAspectRatio="none">
       <rect width="100" height="3" fill="#b34818"/>
-      <rect width="${100*row.bothBetter/row.n}" height="3" fill="#206054"/>
+      <rect width="${100*row.recorded/row.n}" height="3" fill="#206054"/>
     </svg>
-    <p class="fine">${row.bothWorse?'Both checks got worse on '+fmt(row.bothWorse)+' of the '+fmt(row.eitherWorse)+' models in orange.':'No model got worse on both checks.'}</p>`;
+    <p class="fine">With just a quarter of the size change, ${fmt(row.quarter)} models improved on both checks in both climbs.</p>`;
 }
 function sizePanel(){
   return `<section class="card wide inset" id="sizes">
-    <div class="line"><h2>Does a better standing size help in motion?</h2>${source('path-menu.md','Size study')}</div>
+    <div class="line"><h2>Does a better standing size help in motion?</h2>${source('path-clips.md','Recorded climbs')}</div>
     <p>We tested two extra sizes on 5,428 virtual builds. The upper panels change length more than the hip panels. We switched only when the new size matched both the overall panel lengths and the smaller sections more closely.</p>
     <div class="filters" role="group" aria-label="Show models by new setting">
       <button data-size-case="both" aria-pressed="true">All changes</button>
@@ -78,7 +105,7 @@ function sizePanel(){
       <button data-size-case="longer" aria-pressed="false">Longer</button>
     </div>
     <div class="size-counts" aria-live="polite">${sizeResult('both')}</div>
-    <p class="mass-note">These checks compare the largest length errors in a drawing. We still need to test the settings against recorded motion. Physical fit remains unknown.</p>
+    <p class="mass-note">Both recordings show the same climber. These results measure length errors in the drawing. Physical fit remains unknown.</p>
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
@@ -90,7 +117,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#sharing">Compare moving panels ${icon('arrow')}</a>
+        <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
         <a class="link" href="#legs">See what changed in a turn ${icon('arrow')}</a>
         <a class="link" href="#tracking">Compare head movement ${icon('arrow')}</a>
         <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a></div>
@@ -102,12 +130,13 @@ function overview(){
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('panel-share.md','Panel lengths')}${source('path-clips.md','Recorded sizes')}${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    ${location.hash==='#sharing'?sharePanel():''}
     ${location.hash==='#sizes'?sizePanel():''}
     ${location.hash==='#range'?`<section class="card wide inset" id="range">
       <div class="line"><h2>Fit across the size range</h2><a class="link" href="#overview">Close</a></div>
@@ -427,6 +456,14 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
+    if(location.hash==='#sharing'){
+      const options=main.querySelectorAll('[data-share]');
+      for(const button of options)button.onclick=()=>{
+        for(const choice of options)choice.setAttribute('aria-pressed',choice===button);
+        $('#sharing .share-counts').innerHTML=shareResult(button.dataset.share);
+      };
+      requestAnimationFrame(()=>$('#sharing')?.scrollIntoView({block:'start'}));
+    }
     if(location.hash==='#sizes'){
       const options=main.querySelectorAll('[data-size-case]');
       for(const button of options)button.onclick=()=>{

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check two extra sizes during movement",
-  "brief": "A shorter and a longer setting improved both standing checks on 1,009 virtual builds. In motion, 237 got worse on at least one check. We’ll replay the recorded climbs before changing the design.",
+  "focus": "Check when the panels should share length",
+  "brief": "As the model bends, the front can shorten while the back lengthens. Letting them share length helped in typical poses. One recorded turn exposed errors that depended on how we tracked the torso. We’ll check when to leave the lengths alone.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,73 @@
   ],
   "tasks": [
     {
+      "id": 187,
+      "title": "When should the target lengths stay fixed?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The paired length change helps typical movements but depends on how the torso moves in a turn.",
+      "next": "Compare endpoint changes with the same and opposite signs. Test leaving each pair unchanged for same-direction movement and limiting the change to the smaller opposing amount. Recheck the selected turn, the representative poses and both clips. Keep the fixed and half-change controls.",
+      "source": "panel-share.md",
+      "ask": ""
+    },
+    {
+      "id": 186,
+      "title": "Do more builds fail at that instant?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All three exceptions occurred in one left turn. At that time the half change worsened at least one check on 1,783 survey models with the shoulder estimate, zero with the chest estimate and 1,819 with the corrected chest estimate.",
+      "next": "Check whether the endpoints are moving in opposite directions before applying a change.",
+      "source": "panel-share.md",
+      "ask": ""
+    },
+    {
+      "id": 185,
+      "title": "What happens to the small sections of the panels?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Half the estimated diagonal change improved both upper-panel checks in all 86,848 survey drawings and 8,603 of 8,606 example drawings from recorded motion. The full change more than doubled the worst survey edge error.",
+      "next": "Replay the three exceptions across survey builds. Keep changes virtual.",
+      "source": "panel-share.md",
+      "ask": ""
+    },
+    {
+      "id": 184,
+      "title": "Which upper panels change length together?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Changing front and opposite back targets in opposite directions reduced the worst upper path error on every one of 8,606 drawings with all three torso estimates.",
+      "next": "Recompute small mesh edges and retain both individual and whole-model errors.",
+      "source": "panel-share.md",
+      "ask": ""
+    },
+    {
+      "id": 183,
+      "title": "Can one fixed length cover the range of movement?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Even choosing a separate constant target for every panel path with advance knowledge of both climbs left a median worst error of 41.10% in the shorter group and 25.80% in the longer group.",
+      "next": "Test whether opposite changes in front and back lengths reduce the disagreement.",
+      "source": "path-clips.md",
+      "ask": ""
+    },
+    {
+      "id": 182,
+      "title": "Would less adjustment preserve more gains?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "A quarter of the extra change improved both measures in each climb on 900 of the 1,009 builds. The other 109 had no such gain at any tested fraction.",
+      "next": "Keep the comparison conditional on the original group. Check how much variation a fixed target cannot absorb.",
+      "source": "path-clips.md",
+      "ask": ""
+    },
+    {
       "id": 181,
       "title": "Do the two extra size options help in the recorded climbs?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Both standing length checks improved on 799 shorter and 210 longer choices. The representative poses reversed some gains.",
-      "next": "Freeze those standing choices. Compare peak path and edge errors with the original linked choice on the 662 retained samples. Report each clip and each group separately, including reversals and missing samples. Start with the 210 longer choices.",
-      "source": "path-menu.md",
+      "state": "Done",
+      "finding": "Of 1,009 models that gained at standing, 596 improved on both measures in each recorded climb. Pooling the clips hid 19 losses.",
+      "next": "Test smaller changes without choosing settings from future poses.",
+      "source": "path-clips.md",
       "ask": ""
     },
     {
@@ -1834,6 +1894,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 186,
+      "text": "Replayed the difficult instant with 5,428 builds, two grids and three estimates of torso motion."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 185,
+      "text": "Rebuilt target grids for every pose and kept three local regressions hidden by larger hip errors."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 184,
+      "text": "Compared four ways of pairing upper panel lengths on both recorded climbs."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 183,
+      "text": "Calculated the minimum possible peak discrepancy for a fixed target on each path."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 182,
+      "text": "Tested intermediate size changes and checked whether the representative poses predicted the remaining losses."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 181,
+      "text": "Replayed 210 longer and 799 shorter choices through both recorded climbs. Reported missing samples, reversals and separate clip results."
+    },
     {
       "date": "2026-12-14",
       "id": 180,
