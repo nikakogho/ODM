@@ -1,6 +1,17 @@
 // Separate collisions in the mannequin itself from those involving the thigh bands.
 const legAudit=(()=>{
   const {audit}=typeof module==='undefined'?rigAudit:require('../scripts/rig_audit');
+  const m=typeof module==='undefined'?rigModel:require('./rig-model');
+  function stance(degrees){
+    const q=m.standing();
+    if(degrees===0)return q;
+    for(const [side,sign] of [['left',-1],['right',1]]){
+      const [x,y]=q[side].upperLeg;
+      const angle=Math.atan2(sign*x,-y)+degrees*Math.PI/180;
+      q[side].upperLeg=[sign*Math.sin(angle),-Math.cos(angle),0];
+    }
+    return q;
+  }
   function bounds(mesh){
     const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
     for(let i=0;i<mesh.positions.length;i++){
@@ -33,6 +44,6 @@ const legAudit=(()=>{
     if(sentences.length)sentences.push(thighs?'The model’s thighs also cross.':'The model’s thighs do not cross each other.');
     return sentences.join(' ');
   }
-  return {inspect,describe};
+  return {inspect,describe,stance};
 })();
 if(typeof module!=='undefined')module.exports=legAudit;

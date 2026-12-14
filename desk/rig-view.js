@@ -98,6 +98,7 @@ const rigView=(()=>{
         <button class="link" type="button">Restore original</button>
         <p>Study tables and waist comparisons below use the original arms.</p>
       </div>
+      ${thighView.panel()}
       ${chestView.panel()}
       ${armView.panel(data['arm-sections'])}
       <details class="hand-check"><summary>Why does the hand cross the shoulder?</summary>
@@ -158,6 +159,18 @@ const rigView=(()=>{
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
     const reference=new Map();
+    const thighPanel=find('.thigh-study'),ratio=find('#thigh-ratio');
+    const stances=root.querySelectorAll('[data-stance]');
+    let stance='standing';
+    ratio.value='1.2';
+    const showThigh=()=>{
+      stances.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.stance===stance));
+      const p=profiles.find(p=>p.id==='heavy');
+      find('.thigh-result').innerHTML=thighView.result(p,data['thigh-shape'],stance,+ratio.value);
+    };
+    thighPanel.ontoggle=()=>{if(thighPanel.open)showThigh()};
+    stances.forEach(btn=>btn.onclick=()=>{stance=btn.dataset.stance;showThigh()});
+    ratio.onchange=showThigh;
     const chestPanel=find('.chest-study');
     const chestChoices=root.querySelectorAll('[data-chest]');
     const showChest=key=>{

@@ -51,7 +51,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       <div class="motion-links"><a class="link" href="#carried">Carried mass ${icon('arrow')}</a>
-        ${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}${source('carried-peak.md','120 kg check')}</div>
+        ${source('carried-split.md','120 kg comparison')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -295,10 +295,13 @@ function evidence(){
 function carriedMass(){
   const estimate=data['carried-mass'];
   const runs=data['carried-balance'].rows;
-  const share=(person,sign)=>{
-    const row=runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained');
-    const mark=(row.case.support.minimum_share*100).toFixed(2)+'%';
-    return row.case.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
+  const splits=data['carried-split'];
+  const share=(person,sign,lower=splits.protocol.archived_lower)=>{
+    const row=lower===splits.protocol.archived_lower?
+      runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained').case:
+      splits.rows.find(r=>r.kg===person&&r.sign===sign&&r.lower===lower&&r.dt_s===.00025);
+    const mark=(row.support.minimum_share*100).toFixed(2)+'%';
+    return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
     <div class="line"><h2>Drive and power travel with the wearer</h2>${source('carried-mass.md','Mass assumptions')}</div>
@@ -313,6 +316,12 @@ function carriedMass(){
       <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
         <td>${share(r.personKg,0)}</td><td>${share(r.personKg,1)}</td></tr>`).join('')}</tbody></table>
       <p>The climb model assumes a mass distribution independently of the 3D viewer. ${source('carried-balance.md','Simulation details')}</p>
+      <h3>Same 120 kg person, same gear mass</h3>
+      <p>Only the assumed fraction of gear mass on the lower segment changed. Each simulation started from a new balance.</p>
+      <table><thead><tr><th>Lower share of gear</th><th>Steady</th><th>Disturbed</th></tr></thead>
+      <tbody>${[...splits.protocol.alternatives,splits.protocol.archived_lower].sort((a,b)=>a-b).map(f=>
+        `<tr><th>${Math.round(f*100)}%${f===splits.protocol.archived_lower?' · Original':''}</th><td>${share(120,0,f)}</td><td>${share(120,1,f)}</td></tr>`).join('')}</tbody></table>
+      <p>The result changes sides of the 10% threshold. The actual split is unknown. This does not establish where to place gear. ${source('carried-split.md','Check both time steps')}</p>
     </details>
   </section>`;
 }

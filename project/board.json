@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Why do the thigh bands still cross?",
-  "brief": "Lowering the chest and thigh bands cut flagged drawings from 1,389 to 591. The bands still cross each other on 694 standing survey builds. We are checking the mannequin shape next. The separate 120 kg balance check still fails.",
+  "focus": "How sensitive is the 120 kg balance result?",
+  "brief": "The original simulation still falls short of the 10% contact minimum at 8.60%. Changing only the assumed gear distribution before rebalancing gave 0.40% to 15.76%. The real distribution is unknown. Next we will reverse the simulated disturbance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 118,
+      "title": "Check the opposite direction at the same total mass",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Earlier reversals used different masses and preparation. The new forward result changes with the assumed distribution, even after matching each case to its own quiet control.",
+      "next": "Reverse the virtual disturbance for the 40%, 45% and 50% comparisons at 120 kg and both time steps. Verify matched starts, the signed disturbance, original numerical checks and minimum contact shares. Preserve incomplete cases. Do not tune the inputs.",
+      "source": "carried-split.md",
+      "ask": ""
+    },
+    {
+      "id": 117,
+      "title": "Test whether the 120 kg result depends on equipment distribution",
+      "owner": 2,
+      "state": "Done",
+      "finding": "At the original 45% lower allocation, the smaller contact fell to 8.60% under disturbance. With the same total mass, the 40% and 50% assumptions gave 0.40% and 15.76%. Both time steps agreed on all threshold decisions.",
+      "next": "Retain all three assumptions and the original failing reference. Check the opposite disturbance before interpreting the trend.",
+      "source": "carried-split.md",
+      "ask": ""
+    },
+    {
       "id": 116,
       "title": "Separate thigh band crossings from mannequin crossings",
       "owner": 2,
-      "state": "Next",
-      "finding": "694 of the 943 flagged survey builds have the thigh bands crossing each other while standing. The thigh outline and stance are assumptions.",
-      "next": "Pair body and band overlaps in the two survey poses at the existing thigh shape alternatives, keeping circumference fixed. Check the 115-120 kg group separately and determine which crossings persist on nonintersecting thighs. Keep all outcomes.",
-      "source": "combined.md",
+      "state": "Done",
+      "finding": "In 466 of 694 standing band crossings the thighs also crossed. In 228 the thighs stayed apart, including eight of 58 builds at 115 to 120 kg. None of the 228 kept that combination under every outline.",
+      "next": "Keep the current shape and angle as assumptions. The study cannot select a real shape. Retain the step failures at both resolutions.",
+      "source": "thigh-shape.md",
       "ask": ""
     },
     {
@@ -1184,6 +1204,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 117,
+      "text": "Verified eight 120 kg simulations at two assumed distributions, two time steps and two conditions. The minimum share crossed the 10% threshold as the model inputs changed. The actual equipment distribution is unknown."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 116,
+      "text": "Paired thigh and band intersections across three outlines and three standing angles. Rechecked the recorded right step at double resolution and added the standing section to the viewer."
+    },
     {
       "date": "2026-12-14",
       "id": 115,

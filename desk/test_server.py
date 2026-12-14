@@ -88,6 +88,7 @@ class DeskTests(unittest.TestCase):
         self.assertIsNone(self.data['carried-mass']['wearableKg'])
         self.assertTrue(self.data['carried-balance']['baseline_reproduced'])
         self.assertEqual(len(self.data['carried-balance']['rows']), 12)
+        self.assertEqual(len(self.data['carried-split']['rows']), 8)
         self.assertEqual(self.data['carried-space']['sampled']['n'], 8606)
         motion = self.data['carried-motion']
         self.assertEqual(motion['pooled'][0], motion['alongTorso'][0])
@@ -110,12 +111,14 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(comparison['sampled']['original']['combined']['harness']['total'], 591)
         self.assertEqual(comparison['sampled']['midpoint']['combined']['harness']['total'], 463)
         self.assertEqual(comparison['survey']['either']['harness']['total'], 943)
-        for name in ('chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
+        thighs = self.data['thigh-shape']['all']['standing']['1.2']
+        self.assertEqual((thighs['bands'], thighs['both'], thighs['bandsOnly']), (694, 466, 228))
+        for name in ('thigh-view.js', 'chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
-        for name in ('combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+        for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
+                     'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
