@@ -5,6 +5,18 @@
 }
 #rig-view .system-stage canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
 .rig-compare{font-size:13px;color:#25455c}
+#sizing .size-poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.size-poses button{display:block;text-align:center;border-radius:10px;border:1px solid #cbdde4;padding:0 0 8px;overflow:hidden;font-size:13px;font-weight:600;color:#23445b}
+.size-poses canvas{display:block;width:100%;background:#eaf1f4;margin-bottom:7px;transform:scaleX(-1)}
+.size-poses button:hover{border-color:#174c68}
+.size-poses button[aria-pressed=true]{background:#17435b;color:white;box-shadow:0 0 0 1px #17435b}
+.size-poses b{display:block;margin-top:4px;font-size:17px;font-variant-numeric:tabular-nums}
+#sizing table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
+#sizing :is(th,td){padding:7px 3px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+#sizing tr th:first-child{width:40%;text-align:left}
+#sizing details{padding:8px 0 0}
+#sizing details summary{font-size:14px;color:#215c72}
+@media(max-width:460px){.size-poses button{font-size:11px}.size-poses b{font-size:14px}}
 .thigh-study .fv-group button,.chest-study .fv-group button{padding:8px 5px;white-space:normal}
 .chest-slice{width:100%;display:block;margin:12px 0 8px;background:#f7fafc;border-radius:8px;overflow:hidden}
 .chest-caption{display:block;text-align:center;font-size:14px;color:#173951}

@@ -1,0 +1,4468 @@
+{
+  "scope": "Fixed drawings. Peak panel edge mismatch in percent. Absolute differences in common drawing units only.",
+  "rules": [
+    "fixed",
+    "linked3",
+    "linked9",
+    "split3",
+    "continuous",
+    "individual"
+  ],
+  "options": {
+    "levels": [
+      0.9,
+      1,
+      1.1
+    ],
+    "fine": [
+      0.9,
+      0.925,
+      0.95,
+      0.975,
+      1,
+      1.025,
+      1.05,
+      1.075,
+      1.1
+    ],
+    "reference": "middle",
+    "ratio": 1.2,
+    "normalizedHeight": 640,
+    "epsilon": 1e-8,
+    "layout": {
+      "drop": 0.25,
+      "matchGap": true,
+      "taper": "dip"
+    }
+  },
+  "sources": {
+    "scripts/band_settings.js": "351d70bf8e179bb75ac8ce6839676c4f8d39f7a96886d5fdd97ebb8d4fd228b1",
+    "scripts/rig_adjust.js": "36db02031bfc3f484f15e571a0ebac2cbe75c0bffbf530bbb90cad3b9511ba32",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66"
+  },
+  "standing": {
+    "n": 13,
+    "harness": 0,
+    "gear": 0,
+    "results": {
+      "fixed": {
+        "percent": {
+          "median": 8.97307683,
+          "p95": 17.52524397,
+          "worst": 17.52524397
+        },
+        "absolute": {
+          "median": 2.80788238,
+          "p95": 5.69825938,
+          "worst": 5.69825938
+        },
+        "worst": {
+          "profile": "short",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 13,
+          "j": 18
+        },
+        "vsFixed": {
+          "better": 0,
+          "worse": 0,
+          "same": 13
+        }
+      },
+      "linked3": {
+        "percent": {
+          "median": 7.14243149,
+          "p95": 12.82721926,
+          "worst": 12.82721926
+        },
+        "absolute": {
+          "median": 2.00057613,
+          "p95": 3.70913222,
+          "worst": 3.70913222
+        },
+        "worst": {
+          "profile": "short",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 3,
+          "j": 4
+        },
+        "vsFixed": {
+          "better": 5,
+          "worse": 0,
+          "same": 8
+        }
+      },
+      "linked9": {
+        "percent": {
+          "median": 6.12132109,
+          "p95": 10.83810159,
+          "worst": 10.83810159
+        },
+        "absolute": {
+          "median": 1.89579953,
+          "p95": 3.19770662,
+          "worst": 3.19770662
+        },
+        "worst": {
+          "profile": "short",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 13,
+          "j": 18
+        },
+        "vsFixed": {
+          "better": 10,
+          "worse": 0,
+          "same": 3
+        }
+      },
+      "split3": {
+        "percent": {
+          "median": 7.14243149,
+          "p95": 12.82721926,
+          "worst": 12.82721926
+        },
+        "absolute": {
+          "median": 1.94473535,
+          "p95": 3.70913222,
+          "worst": 3.70913222
+        },
+        "worst": {
+          "profile": "short",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 3,
+          "j": 4
+        },
+        "vsFixed": {
+          "better": 5,
+          "worse": 0,
+          "same": 8
+        }
+      },
+      "continuous": {
+        "percent": {
+          "median": 5.25608608,
+          "p95": 10.36290549,
+          "worst": 10.36290549
+        },
+        "absolute": {
+          "median": 1.64757201,
+          "p95": 3.04129447,
+          "worst": 3.04129447
+        },
+        "worst": {
+          "profile": "short",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 3,
+          "j": 4
+        },
+        "vsFixed": {
+          "better": 12,
+          "worse": 0,
+          "same": 1
+        }
+      },
+      "individual": {
+        "percent": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "absolute": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "worst": {
+          "profile": "middle",
+          "pose": "stand",
+          "panel": "L front",
+          "i": 0,
+          "j": 1
+        },
+        "vsFixed": {
+          "better": 12,
+          "worse": 0,
+          "same": 1
+        }
+      }
+    },
+    "threeToSplit": {
+      "better": 0,
+      "worse": 0,
+      "same": 13
+    },
+    "nineToSplit": {
+      "better": 0,
+      "worse": 9,
+      "same": 4
+    },
+    "nineToSplitAbsolute": {
+      "better": 2,
+      "worse": 7,
+      "same": 4
+    }
+  },
+  "moving": {
+    "n": 208,
+    "harness": 13,
+    "gear": 0,
+    "results": {
+      "fixed": {
+        "percent": {
+          "median": 25.2802926,
+          "p95": 45.73573236,
+          "worst": 66.56259031
+        },
+        "absolute": {
+          "median": 8.93236591,
+          "p95": 16.61157614,
+          "worst": 24.54412518
+        },
+        "worst": {
+          "profile": "heavy",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 0,
+          "worse": 0,
+          "same": 208
+        }
+      },
+      "linked3": {
+        "percent": {
+          "median": 23.13491338,
+          "p95": 39.69980876,
+          "worst": 51.42053664
+        },
+        "absolute": {
+          "median": 8.28316861,
+          "p95": 14.42289251,
+          "worst": 20.64693619
+        },
+        "worst": {
+          "profile": "heavy",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 78,
+          "worse": 2,
+          "same": 128
+        }
+      },
+      "linked9": {
+        "percent": {
+          "median": 24.05055731,
+          "p95": 40.11633961,
+          "worst": 53.84523775
+        },
+        "absolute": {
+          "median": 8.34847561,
+          "p95": 14.4295649,
+          "worst": 20.64693619
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 117,
+          "worse": 43,
+          "same": 48
+        }
+      },
+      "split3": {
+        "percent": {
+          "median": 23.01109848,
+          "p95": 39.69980876,
+          "worst": 51.42053664
+        },
+        "absolute": {
+          "median": 8.22364884,
+          "p95": 14.42289251,
+          "worst": 20.64693619
+        },
+        "worst": {
+          "profile": "heavy",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 93,
+          "worse": 3,
+          "same": 112
+        }
+      },
+      "continuous": {
+        "percent": {
+          "median": 23.39701184,
+          "p95": 39.80902287,
+          "worst": 52.50191292
+        },
+        "absolute": {
+          "median": 7.9870596,
+          "p95": 14.2333336,
+          "worst": 20.49009496
+        },
+        "worst": {
+          "profile": "larger-longer",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 149,
+          "worse": 43,
+          "same": 16
+        }
+      },
+      "individual": {
+        "percent": {
+          "median": 21.22298307,
+          "p95": 37.34188396,
+          "worst": 52.00601368
+        },
+        "absolute": {
+          "median": 7.40975989,
+          "p95": 14.0462276,
+          "worst": 20.4443474
+        },
+        "worst": {
+          "profile": "larger-shorter",
+          "pose": "right-step",
+          "panel": "L back",
+          "i": 0,
+          "j": 5
+        },
+        "vsFixed": {
+          "better": 170,
+          "worse": 22,
+          "same": 16
+        }
+      }
+    },
+    "threeToSplit": {
+      "better": 15,
+      "worse": 1,
+      "same": 192
+    },
+    "nineToSplit": {
+      "better": 90,
+      "worse": 54,
+      "same": 64
+    },
+    "nineToSplitAbsolute": {
+      "better": 88,
+      "worse": 56,
+      "same": 64
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 1,
+          "lower": 1
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 1,
+          "lower": 1
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 23.93289466,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.62925741
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 23.93288367,
+              "ratio": 1.62925703,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 23.93656842,
+              "ratio": 1.62938439,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.84462621,
+              "ratio": 1.17024783,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.75381821,
+              "ratio": 1.31894324,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 23.93288367,
+            "ratio": 1.62925703,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 23.93656842,
+            "ratio": 1.62938439,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93579901,
+            "path": 0.93579906,
+            "chord": 0.93578296
+          },
+          "left-step": {
+            "segment": 0.77966494,
+            "path": 0.77966508,
+            "chord": 0.77962918
+          },
+          "right-step": {
+            "segment": 0.66145524,
+            "path": 0.6614554,
+            "chord": 0.66141223
+          },
+          "forward-lean": {
+            "segment": 0.7717458,
+            "path": 0.77174588,
+            "chord": 0.77173086
+          },
+          "left-tuck": {
+            "segment": 0.72113878,
+            "path": 0.7211389,
+            "chord": 0.72112299
+          },
+          "left-forward": {
+            "segment": 0.89701139,
+            "path": 0.89701143,
+            "chord": 0.89700405
+          },
+          "left-bent": {
+            "segment": 1.07768085,
+            "path": 1.07768086,
+            "chord": 1.07769477
+          },
+          "left-reach": {
+            "segment": 0.81470464,
+            "path": 0.81470482,
+            "chord": 0.81463694
+          },
+          "right-reach": {
+            "segment": 0.72391983,
+            "path": 0.72391989,
+            "chord": 0.72388893
+          },
+          "right-bent": {
+            "segment": 0.9135778,
+            "path": 0.91357783,
+            "chord": 0.91357903
+          },
+          "both-up": {
+            "segment": 0.90133686,
+            "path": 0.9013369,
+            "chord": 0.9013393
+          },
+          "elbows-high": {
+            "segment": 0.91767092,
+            "path": 0.91767094,
+            "chord": 0.91767227
+          },
+          "hands-in": {
+            "segment": 0.8336527,
+            "path": 0.83365277,
+            "chord": 0.83364503
+          },
+          "both-forward": {
+            "segment": 0.79642195,
+            "path": 0.79642203,
+            "chord": 0.79641474
+          },
+          "left-turn": {
+            "segment": 0.99734702,
+            "path": 0.99734721,
+            "chord": 0.99725182
+          },
+          "right-turn": {
+            "segment": 0.77077552,
+            "path": 0.77077562,
+            "chord": 0.77074394
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "arms-low": [
+          13.4417635,
+          13.4417635,
+          13.4417635,
+          13.4417635,
+          13.4417635,
+          13.4417635
+        ],
+        "left-step": [
+          25.06250243,
+          25.06250243,
+          25.06250243,
+          25.06250243,
+          25.06250243,
+          25.06250243
+        ],
+        "right-step": [
+          39.80902287,
+          39.80902287,
+          39.80902287,
+          39.80902287,
+          39.80902287,
+          39.80902287
+        ],
+        "forward-lean": [
+          24.42943165,
+          24.42943165,
+          24.42943165,
+          24.42943165,
+          24.42943165,
+          24.42943165
+        ],
+        "left-tuck": [
+          30.51844856,
+          30.51844856,
+          30.51844856,
+          30.51844856,
+          30.51844856,
+          30.51844856
+        ],
+        "left-forward": [
+          15.34198294,
+          15.34198294,
+          15.34198294,
+          15.34198294,
+          15.34198294,
+          15.34198294
+        ],
+        "left-bent": [
+          10.64419637,
+          10.64419637,
+          10.64419637,
+          10.64419637,
+          10.64419637,
+          10.64419637
+        ],
+        "left-reach": [
+          22.12712654,
+          22.12712654,
+          22.12712654,
+          22.12712654,
+          22.12712654,
+          22.12712654
+        ],
+        "right-reach": [
+          31.99271314,
+          31.99271314,
+          31.99271314,
+          31.99271314,
+          31.99271314,
+          31.99271314
+        ],
+        "right-bent": [
+          19.57017435,
+          19.57017435,
+          19.57017435,
+          19.57017435,
+          19.57017435,
+          19.57017435
+        ],
+        "both-up": [
+          12.20009764,
+          12.20009764,
+          12.20009764,
+          12.20009764,
+          12.20009764,
+          12.20009764
+        ],
+        "elbows-high": [
+          9.78196652,
+          9.78196652,
+          9.78196652,
+          9.78196652,
+          9.78196652,
+          9.78196652
+        ],
+        "hands-in": [
+          18.97640609,
+          18.97640609,
+          18.97640609,
+          18.97640609,
+          18.97640609,
+          18.97640609
+        ],
+        "both-forward": [
+          23.03452823,
+          23.03452823,
+          23.03452823,
+          23.03452823,
+          23.03452823,
+          23.03452823
+        ],
+        "left-turn": [
+          16.19508732,
+          16.19508732,
+          16.19508732,
+          16.19508732,
+          16.19508732,
+          16.19508732
+        ],
+        "right-turn": [
+          30.22901107,
+          30.22901107,
+          30.22901107,
+          30.22901107,
+          30.22901107,
+          30.22901107
+        ]
+      }
+    },
+    "smaller-shorter": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 0.95,
+          "lower": 0.95
+        },
+        "split3": {
+          "upper": 0.9,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.94297008,
+          "lower": 0.95732701
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 23.74985144,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.62294571
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 23.74983786,
+              "ratio": 1.62294524,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 23.75437501,
+              "ratio": 1.62310133,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.64515887,
+              "ratio": 1.16556054,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.12658443,
+              "ratio": 1.30220026,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 23.74983786,
+            "ratio": 1.62294524,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 23.75437501,
+            "ratio": 1.62310133,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93707988,
+            "path": 0.93707995,
+            "chord": 0.93706113
+          },
+          "left-step": {
+            "segment": 0.78235073,
+            "path": 0.78235091,
+            "chord": 0.78230796
+          },
+          "right-step": {
+            "segment": 0.66414424,
+            "path": 0.66414444,
+            "chord": 0.6640916
+          },
+          "forward-lean": {
+            "segment": 0.77436886,
+            "path": 0.77436897,
+            "chord": 0.7743489
+          },
+          "left-tuck": {
+            "segment": 0.72430439,
+            "path": 0.72430455,
+            "chord": 0.72428304
+          },
+          "left-forward": {
+            "segment": 0.89855239,
+            "path": 0.89855244,
+            "chord": 0.89854275
+          },
+          "left-bent": {
+            "segment": 1.07787004,
+            "path": 1.07787006,
+            "chord": 1.07788796
+          },
+          "left-reach": {
+            "segment": 0.81701727,
+            "path": 0.81701749,
+            "chord": 0.81694012
+          },
+          "right-reach": {
+            "segment": 0.72645873,
+            "path": 0.7264588,
+            "chord": 0.72642311
+          },
+          "right-bent": {
+            "segment": 0.91539103,
+            "path": 0.91539107,
+            "chord": 0.91539334
+          },
+          "both-up": {
+            "segment": 0.90311862,
+            "path": 0.90311867,
+            "chord": 0.90312043
+          },
+          "elbows-high": {
+            "segment": 0.91894743,
+            "path": 0.91894746,
+            "chord": 0.91894801
+          },
+          "hands-in": {
+            "segment": 0.83603747,
+            "path": 0.83603756,
+            "chord": 0.83602669
+          },
+          "both-forward": {
+            "segment": 0.79922044,
+            "path": 0.79922055,
+            "chord": 0.79920976
+          },
+          "left-turn": {
+            "segment": 0.99833265,
+            "path": 0.99833287,
+            "chord": 0.99822863
+          },
+          "right-turn": {
+            "segment": 0.77371202,
+            "path": 0.77371214,
+            "chord": 0.77367842
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          8.61380194,
+          8.61380194,
+          5.34652972,
+          8.61380194,
+          4.54024859,
+          0
+        ],
+        "arms-low": [
+          16.31745138,
+          16.31745138,
+          11.91310671,
+          13.19413453,
+          11.25641209,
+          13.07335317
+        ],
+        "left-step": [
+          30.54418306,
+          30.54418306,
+          26.88861375,
+          26.44363563,
+          26.34356269,
+          24.91641471
+        ],
+        "right-step": [
+          39.44391383,
+          39.44391383,
+          36.2567514,
+          37.24983523,
+          35.78154054,
+          34.53726033
+        ],
+        "forward-lean": [
+          29.95338652,
+          29.95338652,
+          26.26672265,
+          26.01297031,
+          25.71703535,
+          24.2777479
+        ],
+        "left-tuck": [
+          35.60204232,
+          35.60204232,
+          32.21267612,
+          31.73996872,
+          31.70731637,
+          30.38409508
+        ],
+        "left-forward": [
+          18.40941578,
+          18.40941578,
+          14.11517451,
+          14.95042901,
+          13.47489648,
+          14.97149311
+        ],
+        "left-bent": [
+          17.03907687,
+          17.03907687,
+          12.6727125,
+          15.26857308,
+          12.0216808,
+          10.63409182
+        ],
+        "left-reach": [
+          27.81962222,
+          27.81962222,
+          24.02065496,
+          23.81406604,
+          23.45422306,
+          21.97109209
+        ],
+        "right-reach": [
+          36.43497077,
+          36.43497077,
+          33.08944292,
+          31.0850026,
+          32.59061953,
+          31.50778285
+        ],
+        "right-bent": [
+          19.35690207,
+          19.35690207,
+          17.1976659,
+          19.22509082,
+          16.3006808,
+          19.24509622
+        ],
+        "both-up": [
+          18.3284946,
+          18.3284946,
+          14.02999431,
+          14.69646318,
+          13.38908126,
+          11.95666118
+        ],
+        "elbows-high": [
+          15.83378161,
+          15.83378161,
+          12.09237226,
+          12.15640121,
+          11.23446108,
+          9.49728054
+        ],
+        "hands-in": [
+          24.96543793,
+          24.96543793,
+          21.01625045,
+          21.25621998,
+          20.42742048,
+          18.88247176
+        ],
+        "both-forward": [
+          28.72013387,
+          28.72013387,
+          24.96856197,
+          25.02860602,
+          24.40919679,
+          22.94155661
+        ],
+        "left-turn": [
+          19.79215102,
+          19.79215102,
+          16.56795404,
+          20.20989166,
+          15.67578851,
+          16.06256168
+        ],
+        "right-turn": [
+          34.86206134,
+          34.86206134,
+          31.43374878,
+          28.48591998,
+          30.92258207,
+          29.81295072
+        ]
+      }
+    },
+    "smaller-longer": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 0.95,
+          "lower": 0.95
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.97134817,
+          "lower": 0.95736731
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 21.36093091,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.5432651
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 21.36092454,
+              "ratio": 1.5432649,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 21.3633161,
+              "ratio": 1.54334224,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.52115835,
+              "ratio": 1.16265685,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 12.88851093,
+              "ratio": 1.29590841,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 21.36092454,
+            "ratio": 1.5432649,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 21.3633161,
+            "ratio": 1.54334224,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.94258331,
+            "path": 0.94258335,
+            "chord": 0.94257092
+          },
+          "left-step": {
+            "segment": 0.80149104,
+            "path": 0.80149113,
+            "chord": 0.80146522
+          },
+          "right-step": {
+            "segment": 0.6935037,
+            "path": 0.6935038,
+            "chord": 0.69347517
+          },
+          "forward-lean": {
+            "segment": 0.79410855,
+            "path": 0.79410861,
+            "chord": 0.79409952
+          },
+          "left-tuck": {
+            "segment": 0.74816129,
+            "path": 0.74816136,
+            "chord": 0.74815197
+          },
+          "left-forward": {
+            "segment": 0.90744595,
+            "path": 0.90744598,
+            "chord": 0.90744133
+          },
+          "left-bent": {
+            "segment": 1.07026006,
+            "path": 1.07026007,
+            "chord": 1.07026953
+          },
+          "left-reach": {
+            "segment": 0.83312165,
+            "path": 0.83312178,
+            "chord": 0.83306881
+          },
+          "right-reach": {
+            "segment": 0.74901397,
+            "path": 0.74901401,
+            "chord": 0.7489879
+          },
+          "right-bent": {
+            "segment": 0.9220267,
+            "path": 0.92202672,
+            "chord": 0.92202675
+          },
+          "both-up": {
+            "segment": 0.91136597,
+            "path": 0.91136599,
+            "chord": 0.91136882
+          },
+          "elbows-high": {
+            "segment": 0.92594015,
+            "path": 0.92594016,
+            "chord": 0.92594215
+          },
+          "hands-in": {
+            "segment": 0.85030213,
+            "path": 0.85030217,
+            "chord": 0.85029791
+          },
+          "both-forward": {
+            "segment": 0.81660522,
+            "path": 0.81660527,
+            "chord": 0.81660165
+          },
+          "left-turn": {
+            "segment": 0.99798088,
+            "path": 0.99798103,
+            "chord": 0.99789961
+          },
+          "right-turn": {
+            "segment": 0.79156955,
+            "path": 0.79156962,
+            "chord": 0.79154063
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          9.2952739,
+          9.2952739,
+          6.12132109,
+          9.2952739,
+          5.25608608,
+          0
+        ],
+        "arms-low": [
+          12.18125598,
+          12.18125598,
+          14.98648347,
+          12.18125598,
+          12.45932477,
+          12.78245709
+        ],
+        "left-step": [
+          22.0586038,
+          22.0586038,
+          28.29829273,
+          22.0586038,
+          25.47856873,
+          22.68888652
+        ],
+        "right-step": [
+          33.08599118,
+          33.08599118,
+          40.09051703,
+          33.08599118,
+          37.01162499,
+          32.00977523
+        ],
+        "forward-lean": [
+          22.98766873,
+          22.98766873,
+          27.91708528,
+          22.98766873,
+          25.10573941,
+          22.19072656
+        ],
+        "left-tuck": [
+          29.06987756,
+          29.06987756,
+          33.78087595,
+          29.06987756,
+          30.84065641,
+          28.33587555
+        ],
+        "left-forward": [
+          14.09438586,
+          14.09438586,
+          17.12885126,
+          14.09438586,
+          14.55460786,
+          14.68248982
+        ],
+        "left-bent": [
+          10.96328011,
+          10.96328011,
+          14.56028054,
+          10.96328011,
+          12.04248887,
+          9.9325205
+        ],
+        "left-reach": [
+          21.09782134,
+          21.09782134,
+          25.80423099,
+          21.09782134,
+          23.03932117,
+          20.43114784
+        ],
+        "right-reach": [
+          30.30001709,
+          30.30001709,
+          32.42883736,
+          30.30001709,
+          29.51833276,
+          29.57874486
+        ],
+        "right-bent": [
+          18.35779909,
+          18.35779909,
+          17.61061897,
+          18.35779909,
+          16.70555987,
+          18.91671601
+        ],
+        "both-up": [
+          12.28363841,
+          12.28363841,
+          17.32743825,
+          12.28363841,
+          14.74883033,
+          11.33052769
+        ],
+        "elbows-high": [
+          10.97884802,
+          10.97884802,
+          14.67546265,
+          10.97884802,
+          12.15513952,
+          9.27285268
+        ],
+        "hands-in": [
+          17.76384919,
+          17.76384919,
+          23.46009449,
+          17.76384919,
+          20.74670381,
+          17.173296
+        ],
+        "both-forward": [
+          21.90499825,
+          21.90499825,
+          26.99455834,
+          21.90499825,
+          24.20348765,
+          21.09685233
+        ],
+        "left-turn": [
+          15.87015901,
+          15.87015901,
+          18.86099609,
+          15.87015901,
+          16.24868383,
+          16.10059485
+        ],
+        "right-turn": [
+          28.57043601,
+          28.57043601,
+          28.23179389,
+          28.57043601,
+          26.46348013,
+          27.83126565
+        ]
+      }
+    },
+    "smaller-thigh": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 0.975,
+          "lower": 0.975
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.99225625,
+          "lower": 0.97728147
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 22.85751874,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.59260523
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 22.85751086,
+              "ratio": 1.59260496,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 22.86040802,
+              "ratio": 1.59270233,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.70086763,
+              "ratio": 1.16686761,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.36910204,
+              "ratio": 1.30864512,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 22.85751086,
+            "ratio": 1.59260496,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 22.86040802,
+            "ratio": 1.59270233,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93840709,
+            "path": 0.93840713,
+            "chord": 0.93839284
+          },
+          "left-step": {
+            "segment": 0.78840718,
+            "path": 0.78840729,
+            "chord": 0.78837688
+          },
+          "right-step": {
+            "segment": 0.67490916,
+            "path": 0.67490928,
+            "chord": 0.67487514
+          },
+          "forward-lean": {
+            "segment": 0.78071044,
+            "path": 0.7807105,
+            "chord": 0.78069999
+          },
+          "left-tuck": {
+            "segment": 0.73215856,
+            "path": 0.73215864,
+            "chord": 0.7321473
+          },
+          "left-forward": {
+            "segment": 0.90104518,
+            "path": 0.90104521,
+            "chord": 0.9010399
+          },
+          "left-bent": {
+            "segment": 1.07486386,
+            "path": 1.07486387,
+            "chord": 1.0748752
+          },
+          "left-reach": {
+            "segment": 0.82206974,
+            "path": 0.82206989,
+            "chord": 0.82200879
+          },
+          "right-reach": {
+            "segment": 0.73430117,
+            "path": 0.73430121,
+            "chord": 0.73427568
+          },
+          "right-bent": {
+            "segment": 0.9168154,
+            "path": 0.91681542,
+            "chord": 0.91681703
+          },
+          "both-up": {
+            "segment": 0.9051865,
+            "path": 0.90518653,
+            "chord": 0.90519007
+          },
+          "elbows-high": {
+            "segment": 0.92084172,
+            "path": 0.92084174,
+            "chord": 0.92084427
+          },
+          "hands-in": {
+            "segment": 0.84018685,
+            "path": 0.8401869,
+            "chord": 0.84018199
+          },
+          "both-forward": {
+            "segment": 0.8044284,
+            "path": 0.80442846,
+            "chord": 0.80442424
+          },
+          "left-turn": {
+            "segment": 0.99772958,
+            "path": 0.99772975,
+            "chord": 0.99763831
+          },
+          "right-turn": {
+            "segment": 0.77924946,
+            "path": 0.77924954,
+            "chord": 0.77922127
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          4.95235981,
+          4.95235981,
+          3.38633923,
+          4.95235981,
+          2.74281919,
+          0
+        ],
+        "arms-low": [
+          12.76700873,
+          12.76700873,
+          12.5418699,
+          12.76700873,
+          10.73913263,
+          13.06426952
+        ],
+        "left-step": [
+          24.48072117,
+          24.48072117,
+          27.67253453,
+          24.48072117,
+          25.45219112,
+          24.09618235
+        ],
+        "right-step": [
+          44.71120165,
+          44.71120165,
+          48.42174528,
+          44.71120165,
+          45.84055392,
+          43.56096728
+        ],
+        "forward-lean": [
+          23.74014302,
+          23.74014302,
+          26.9129672,
+          23.74014302,
+          24.70583337,
+          23.48096453
+        ],
+        "left-tuck": [
+          33.06298212,
+          33.06298212,
+          36.47485346,
+          33.06298212,
+          34.10142959,
+          32.00533342
+        ],
+        "left-forward": [
+          14.65839332,
+          14.65839332,
+          14.84624583,
+          14.65839332,
+          12.84896344,
+          14.9492089
+        ],
+        "left-bent": [
+          10.37290471,
+          10.37290471,
+          13.20297919,
+          10.37290471,
+          11.23427473,
+          10.43711248
+        ],
+        "left-reach": [
+          21.42243052,
+          21.42243052,
+          24.53582617,
+          21.42243052,
+          22.37003303,
+          21.28784747
+        ],
+        "right-reach": [
+          33.40120027,
+          33.40120027,
+          36.82174387,
+          33.40120027,
+          34.44228725,
+          32.35174383
+        ],
+        "right-bent": [
+          18.9361035,
+          18.9361035,
+          16.85754205,
+          18.9361035,
+          17.05163828,
+          19.21234208
+        ],
+        "both-up": [
+          12.15179884,
+          12.15179884,
+          15.02748599,
+          12.15179884,
+          13.02705167,
+          11.88328284
+        ],
+        "elbows-high": [
+          9.48892276,
+          9.48892276,
+          12.29633104,
+          9.48892276,
+          10.34339402,
+          9.50313
+        ],
+        "hands-in": [
+          18.53552888,
+          18.53552888,
+          21.57490141,
+          18.53552888,
+          19.46060148,
+          18.25293701
+        ],
+        "both-forward": [
+          22.38468849,
+          22.38468849,
+          25.52275742,
+          22.38468849,
+          23.33980063,
+          22.14977365
+        ],
+        "left-turn": [
+          16.33426398,
+          16.33426398,
+          17.69158006,
+          16.33426398,
+          15.64481468,
+          16.29319662
+        ],
+        "right-turn": [
+          29.28530253,
+          29.28530253,
+          28.98849815,
+          29.28530253,
+          28.7334323,
+          29.36174729
+        ]
+      }
+    },
+    "larger-shorter": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 1.05,
+          "lower": 1.05
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 1.02564684,
+          "lower": 1.04231848
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 26.80858646,
+        "panel": "L front",
+        "i": 4,
+        "j": 9,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.73256097
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 26.67452163,
+              "ratio": 1.72756489,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 26.68245849,
+              "ratio": 1.72786015,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.06477508,
+              "ratio": 1.17544472,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.52474646,
+              "ratio": 1.33985852,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 26.67452163,
+            "ratio": 1.72756489,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 26.68245849,
+            "ratio": 1.72786015,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.92908589,
+            "path": 0.92908585,
+            "chord": 0.92906648
+          },
+          "left-step": {
+            "segment": 0.7574353,
+            "path": 0.75743518,
+            "chord": 0.75738981
+          },
+          "right-step": {
+            "segment": 0.62618483,
+            "path": 0.62799574,
+            "chord": 0.62789816
+          },
+          "forward-lean": {
+            "segment": 0.74874404,
+            "path": 0.74874398,
+            "chord": 0.74872308
+          },
+          "left-tuck": {
+            "segment": 0.69316045,
+            "path": 0.69316035,
+            "chord": 0.69313805
+          },
+          "left-forward": {
+            "segment": 0.88642749,
+            "path": 0.88642746,
+            "chord": 0.88641741
+          },
+          "left-bent": {
+            "segment": 1.08490339,
+            "path": 1.08490339,
+            "chord": 1.08492021
+          },
+          "left-reach": {
+            "segment": 0.79630825,
+            "path": 0.79630808,
+            "chord": 0.79622607
+          },
+          "right-reach": {
+            "segment": 0.69750046,
+            "path": 0.69750042,
+            "chord": 0.69746096
+          },
+          "right-bent": {
+            "segment": 0.90462155,
+            "path": 0.90462153,
+            "chord": 0.90462181
+          },
+          "both-up": {
+            "segment": 0.89101052,
+            "path": 0.89101049,
+            "chord": 0.89101188
+          },
+          "elbows-high": {
+            "segment": 0.90917015,
+            "path": 0.90917014,
+            "chord": 0.90917042
+          },
+          "hands-in": {
+            "segment": 0.81660651,
+            "path": 0.81660646,
+            "chord": 0.8165952
+          },
+          "both-forward": {
+            "segment": 0.77565142,
+            "path": 0.77565137,
+            "chord": 0.77564029
+          },
+          "left-turn": {
+            "segment": 0.99744719,
+            "path": 0.99744704,
+            "chord": 0.9973388
+          },
+          "right-turn": {
+            "segment": 0.74881767,
+            "path": 0.74881761,
+            "chord": 0.74877884
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          8.95089287,
+          8.95089287,
+          5.8731507,
+          8.95089287,
+          4.52745022,
+          0
+        ],
+        "arms-low": [
+          14.33431788,
+          14.33431788,
+          18.41363607,
+          14.33431788,
+          17.81237318,
+          13.95426149
+        ],
+        "left-step": [
+          28.34854727,
+          28.34854727,
+          31.76052121,
+          28.34854727,
+          30.14022981,
+          27.50264215
+        ],
+        "right-step": [
+          50.23239536,
+          50.23239536,
+          43.07847177,
+          50.23239536,
+          46.47575472,
+          52.00601368
+        ],
+        "forward-lean": [
+          27.65417759,
+          27.65417759,
+          31.09921676,
+          27.65417759,
+          29.46322321,
+          26.80007484
+        ],
+        "left-tuck": [
+          36.31217644,
+          36.31217644,
+          37.34228162,
+          36.31217644,
+          35.85452462,
+          37.669899
+        ],
+        "left-forward": [
+          16.21408551,
+          16.21408551,
+          20.20389096,
+          16.21408551,
+          19.61582163,
+          15.84236873
+        ],
+        "left-bent": [
+          12.01436589,
+          12.01436589,
+          14.78991653,
+          12.01436589,
+          12.85341933,
+          11.30749175
+        ],
+        "left-reach": [
+          25.17417054,
+          25.17417054,
+          28.73730528,
+          25.17417054,
+          27.04523006,
+          24.29078926
+        ],
+        "right-reach": [
+          35.97941443,
+          35.97941443,
+          36.52556348,
+          35.97941443,
+          35.01841416,
+          37.58078227
+        ],
+        "right-bent": [
+          20.33338665,
+          20.33338665,
+          24.1270349,
+          20.33338665,
+          23.56787776,
+          19.97994517
+        ],
+        "both-up": [
+          13.81900943,
+          13.81900943,
+          17.92286612,
+          13.81900943,
+          15.97401076,
+          12.92823197
+        ],
+        "elbows-high": [
+          11.49310381,
+          11.49310381,
+          15.0147248,
+          11.49310381,
+          14.21771092,
+          10.19085596
+        ],
+        "hands-in": [
+          21.72559762,
+          21.72559762,
+          25.45295012,
+          21.72559762,
+          23.68289053,
+          20.80150306
+        ],
+        "both-forward": [
+          26.10892772,
+          26.10892772,
+          29.62755021,
+          26.10892772,
+          27.95661313,
+          25.236582
+        ],
+        "left-turn": [
+          19.48634453,
+          19.48634453,
+          20.14601744,
+          19.48634453,
+          19.55752159,
+          16.05120144
+        ],
+        "right-turn": [
+          31.61817281,
+          31.61817281,
+          34.8744503,
+          31.61817281,
+          33.32809663,
+          32.35856939
+        ]
+      }
+    },
+    "larger-longer": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "linked9": {
+          "upper": 1.075,
+          "lower": 1.075
+        },
+        "split3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "continuous": {
+          "upper": 1.08446922,
+          "lower": 1.07671269
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 24.9086626,
+        "panel": "L front",
+        "i": 4,
+        "j": 9,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.66342306
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 24.82263104,
+              "ratio": 1.66037509,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 24.83701001,
+              "ratio": 1.66088403,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.0495278,
+              "ratio": 1.17508399,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.70932366,
+              "ratio": 1.3449222,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 24.82263104,
+            "ratio": 1.66037509,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 24.83701001,
+            "ratio": 1.66088403,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93242945,
+            "path": 0.93242943,
+            "chord": 0.93241519
+          },
+          "left-step": {
+            "segment": 0.77097645,
+            "path": 0.77097637,
+            "chord": 0.77094437
+          },
+          "right-step": {
+            "segment": 0.64867875,
+            "path": 0.64986954,
+            "chord": 0.64967759
+          },
+          "forward-lean": {
+            "segment": 0.76321047,
+            "path": 0.76321043,
+            "chord": 0.76319732
+          },
+          "left-tuck": {
+            "segment": 0.71069528,
+            "path": 0.71069522,
+            "chord": 0.71068166
+          },
+          "left-forward": {
+            "segment": 0.89265309,
+            "path": 0.89265307,
+            "chord": 0.8926466
+          },
+          "left-bent": {
+            "segment": 1.07902719,
+            "path": 1.07902719,
+            "chord": 1.07903913
+          },
+          "left-reach": {
+            "segment": 0.80710298,
+            "path": 0.80710287,
+            "chord": 0.80704166
+          },
+          "right-reach": {
+            "segment": 0.71529012,
+            "path": 0.71529009,
+            "chord": 0.71526227
+          },
+          "right-bent": {
+            "segment": 0.90962291,
+            "path": 0.90962289,
+            "chord": 0.90962328
+          },
+          "both-up": {
+            "segment": 0.8968578,
+            "path": 0.89685778,
+            "chord": 0.89685995
+          },
+          "elbows-high": {
+            "segment": 0.91427381,
+            "path": 0.9142738,
+            "chord": 0.91427499
+          },
+          "hands-in": {
+            "segment": 0.82677689,
+            "path": 0.82677686,
+            "chord": 0.82677027
+          },
+          "both-forward": {
+            "segment": 0.78818019,
+            "path": 0.78818016,
+            "chord": 0.78817414
+          },
+          "left-turn": {
+            "segment": 0.9950693,
+            "path": 0.9950692,
+            "chord": 0.99498358
+          },
+          "right-turn": {
+            "segment": 0.76268215,
+            "path": 0.76268212,
+            "chord": 0.76265269
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          15.25172826,
+          9.00835402,
+          7.21091001,
+          9.00835402,
+          7.04037287,
+          0
+        ],
+        "arms-low": [
+          21.42779198,
+          21.50997291,
+          19.68462345,
+          21.50997291,
+          19.81237867,
+          13.82347911
+        ],
+        "left-step": [
+          39.60392603,
+          26.91266003,
+          29.86411724,
+          26.91266003,
+          28.73018747,
+          25.78306852
+        ],
+        "right-step": [
+          65.38363058,
+          50.34875508,
+          53.84523775,
+          50.34875508,
+          52.50191292,
+          48.92101235
+        ],
+        "forward-lean": [
+          38.78840656,
+          27.18396233,
+          29.10549447,
+          27.18396233,
+          27.97818875,
+          25.16702998
+        ],
+        "left-tuck": [
+          50.80097582,
+          37.0917962,
+          40.2799775,
+          37.0917962,
+          39.05509996,
+          35.78994428
+        ],
+        "left-forward": [
+          24.22708167,
+          23.23529852,
+          21.45007291,
+          23.23529852,
+          21.57501989,
+          15.7177651
+        ],
+        "left-bent": [
+          21.20928606,
+          16.85638985,
+          14.92281752,
+          16.85638985,
+          15.05814721,
+          10.72001534
+        ],
+        "left-reach": [
+          35.64469615,
+          25.06402269,
+          26.1811127,
+          25.06402269,
+          25.0793417,
+          22.76876058
+        ],
+        "right-reach": [
+          49.45715592,
+          35.87014174,
+          39.02991248,
+          35.87014174,
+          37.81595008,
+          34.56094323
+        ],
+        "right-bent": [
+          24.63152894,
+          26.95085678,
+          25.2520395,
+          26.95085678,
+          25.37093881,
+          19.79718634
+        ],
+        "both-up": [
+          24.41014058,
+          16.83359782,
+          15.73036333,
+          16.83359782,
+          15.03486223,
+          12.75248113
+        ],
+        "elbows-high": [
+          21.32265108,
+          18.11332544,
+          16.20898417,
+          18.11332544,
+          16.34226799,
+          10.09419944
+        ],
+        "hands-in": [
+          32.02196395,
+          23.25912813,
+          22.81112926,
+          23.25912813,
+          21.73878381,
+          19.50765865
+        ],
+        "both-forward": [
+          36.93353997,
+          24.48503633,
+          27.38003718,
+          24.48503633,
+          26.26779757,
+          23.75439825
+        ],
+        "left-turn": [
+          26.78346018,
+          23.39945962,
+          21.61805171,
+          23.39945962,
+          21.74273149,
+          16.04186375
+        ],
+        "right-turn": [
+          40.67670252,
+          30.91839189,
+          30.86204886,
+          30.91839189,
+          29.92906806,
+          31.31094823
+        ]
+      }
+    },
+    "larger-thigh": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 1,
+          "lower": 1
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.99016958,
+          "lower": 1.0333265
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 27.16043463,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.74576048
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 27.16041059,
+              "ratio": 1.74575957,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 27.16727058,
+              "ratio": 1.74601819,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.03507858,
+              "ratio": 1.17474225,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.31012681,
+              "ratio": 1.33399809,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 27.16041059,
+            "ratio": 1.74575957,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 27.16727058,
+            "ratio": 1.74601819,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.92833273,
+            "path": 0.92833283,
+            "chord": 0.92830894
+          },
+          "left-step": {
+            "segment": 0.75419347,
+            "path": 0.75419375,
+            "chord": 0.75413503
+          },
+          "right-step": {
+            "segment": 0.62256606,
+            "path": 0.6225664,
+            "chord": 0.6224879
+          },
+          "forward-lean": {
+            "segment": 0.74550928,
+            "path": 0.74550946,
+            "chord": 0.74547806
+          },
+          "left-tuck": {
+            "segment": 0.6892347,
+            "path": 0.68923496,
+            "chord": 0.68920115
+          },
+          "left-forward": {
+            "segment": 0.88515342,
+            "path": 0.8851535,
+            "chord": 0.88513877
+          },
+          "left-bent": {
+            "segment": 1.08685123,
+            "path": 1.08685125,
+            "chord": 1.0868752
+          },
+          "left-reach": {
+            "segment": 0.79339727,
+            "path": 0.7933976,
+            "chord": 0.79329945
+          },
+          "right-reach": {
+            "segment": 0.69410337,
+            "path": 0.69410349,
+            "chord": 0.69405583
+          },
+          "right-bent": {
+            "segment": 0.90435969,
+            "path": 0.90435976,
+            "chord": 0.90436139
+          },
+          "both-up": {
+            "segment": 0.89013365,
+            "path": 0.89013372,
+            "chord": 0.89013312
+          },
+          "elbows-high": {
+            "segment": 0.90831358,
+            "path": 0.90831362,
+            "chord": 0.90831172
+          },
+          "hands-in": {
+            "segment": 0.81455145,
+            "path": 0.81455159,
+            "chord": 0.81453377
+          },
+          "both-forward": {
+            "segment": 0.77310558,
+            "path": 0.77310576,
+            "chord": 0.77308731
+          },
+          "left-turn": {
+            "segment": 0.9974178,
+            "path": 0.99741808,
+            "chord": 0.99729949
+          },
+          "right-turn": {
+            "segment": 0.74683266,
+            "path": 0.74683285,
+            "chord": 0.74679147
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          7.01985045,
+          7.01985045,
+          7.01985045,
+          7.01985045,
+          5.33892022,
+          0
+        ],
+        "arms-low": [
+          16.15734089,
+          16.15734089,
+          16.15734089,
+          16.15734089,
+          16.98526563,
+          13.97889534
+        ],
+        "left-step": [
+          32.46419851,
+          32.46419851,
+          32.46419851,
+          32.46419851,
+          31.79370207,
+          27.94684152
+        ],
+        "right-step": [
+          42.58664249,
+          42.58664249,
+          42.58664249,
+          42.58664249,
+          42.01664184,
+          39.2543114
+        ],
+        "forward-lean": [
+          31.80879213,
+          31.80879213,
+          31.80879213,
+          31.80879213,
+          31.13178881,
+          27.24759602
+        ],
+        "left-tuck": [
+          38.17089469,
+          38.17089469,
+          38.17089469,
+          38.17089469,
+          37.55705442,
+          34.03524908
+        ],
+        "left-forward": [
+          18.67315585,
+          18.67315585,
+          18.67315585,
+          18.67315585,
+          18.82188783,
+          15.88203063
+        ],
+        "left-bent": [
+          15.44864994,
+          15.44864994,
+          15.44864994,
+          15.44864994,
+          14.6092229,
+          11.38507161
+        ],
+        "left-reach": [
+          29.35890129,
+          29.35890129,
+          29.35890129,
+          29.35890129,
+          28.65757542,
+          24.63383615
+        ],
+        "right-reach": [
+          36.75914631,
+          36.75914631,
+          36.75914631,
+          36.75914631,
+          36.13129019,
+          34.30264231
+        ],
+        "right-bent": [
+          20.25438321,
+          20.25438321,
+          20.25438321,
+          20.25438321,
+          22.82631235,
+          20.03147499
+        ],
+        "both-up": [
+          18.50607186,
+          18.50607186,
+          18.50607186,
+          18.50607186,
+          17.69699895,
+          13.06373562
+        ],
+        "elbows-high": [
+          15.53022997,
+          15.53022997,
+          15.53022997,
+          15.53022997,
+          14.69161285,
+          10.19197508
+        ],
+        "hands-in": [
+          26.10109325,
+          26.10109325,
+          26.10109325,
+          26.10109325,
+          25.36742382,
+          21.15811868
+        ],
+        "both-forward": [
+          30.34356971,
+          30.34356971,
+          30.34356971,
+          30.34356971,
+          29.65201964,
+          25.6843673
+        ],
+        "left-turn": [
+          19.67136981,
+          19.67136981,
+          19.67136981,
+          19.67136981,
+          18.55997631,
+          16.22726884
+        ],
+        "right-turn": [
+          35.1147872,
+          35.1147872,
+          35.1147872,
+          35.1147872,
+          34.47060586,
+          32.59441033
+        ]
+      }
+    },
+    "short": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 0.9,
+          "lower": 0.9
+        },
+        "linked9": {
+          "upper": 0.925,
+          "lower": 0.925
+        },
+        "split3": {
+          "upper": 0.9,
+          "lower": 0.9
+        },
+        "continuous": {
+          "upper": 0.92009627,
+          "lower": 0.94496782
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 28.58213903,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.80041991
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 28.58209859,
+              "ratio": 1.80041833,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 28.59352816,
+              "ratio": 1.80086657,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.20161465,
+              "ratio": 1.17868756,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.67606247,
+              "ratio": 1.34400809,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 28.58209859,
+            "ratio": 1.80041833,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 28.59352816,
+            "ratio": 1.80086657,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.92489857,
+            "path": 0.92489872,
+            "chord": 0.92486254
+          },
+          "left-step": {
+            "segment": 0.74296903,
+            "path": 0.74296949,
+            "chord": 0.74287602
+          },
+          "right-step": {
+            "segment": 0.60761385,
+            "path": 0.6076144,
+            "chord": 0.60748614
+          },
+          "forward-lean": {
+            "segment": 0.73434677,
+            "path": 0.73434707,
+            "chord": 0.7342934
+          },
+          "left-tuck": {
+            "segment": 0.67710888,
+            "path": 0.67710934,
+            "chord": 0.67704916
+          },
+          "left-forward": {
+            "segment": 0.879668,
+            "path": 0.87966813,
+            "chord": 0.87964357
+          },
+          "left-bent": {
+            "segment": 1.09396007,
+            "path": 1.09396011,
+            "chord": 1.09400148
+          },
+          "left-reach": {
+            "segment": 0.78322068,
+            "path": 0.78322117,
+            "chord": 0.78307615
+          },
+          "right-reach": {
+            "segment": 0.68419373,
+            "path": 0.68419393,
+            "chord": 0.68413802
+          },
+          "right-bent": {
+            "segment": 0.90194708,
+            "path": 0.90194719,
+            "chord": 0.90195651
+          },
+          "both-up": {
+            "segment": 0.88572319,
+            "path": 0.88572332,
+            "chord": 0.88572101
+          },
+          "elbows-high": {
+            "segment": 0.90423379,
+            "path": 0.90423387,
+            "chord": 0.90422948
+          },
+          "hands-in": {
+            "segment": 0.80639577,
+            "path": 0.80639601,
+            "chord": 0.80636481
+          },
+          "both-forward": {
+            "segment": 0.76365775,
+            "path": 0.76365805,
+            "chord": 0.76362463
+          },
+          "left-turn": {
+            "segment": 0.99791857,
+            "path": 0.99791896,
+            "chord": 0.99776121
+          },
+          "right-turn": {
+            "segment": 0.74028583,
+            "path": 0.74028609,
+            "chord": 0.74024805
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          17.52524397,
+          12.82721926,
+          10.83810159,
+          12.82721926,
+          10.36290549,
+          0
+        ],
+        "arms-low": [
+          26.75066643,
+          18.61185159,
+          20.81153128,
+          18.61185159,
+          20.38948944,
+          14.2866092
+        ],
+        "left-step": [
+          41.72582541,
+          35.25091713,
+          37.00089234,
+          35.25091713,
+          36.66513311,
+          29.34737068
+        ],
+        "right-step": [
+          50.84165516,
+          45.37961685,
+          46.85584342,
+          45.37961685,
+          46.57260701,
+          45.26386483
+        ],
+        "forward-lean": [
+          41.1548761,
+          34.616529,
+          36.38364984,
+          34.616529,
+          36.04460096,
+          28.6551415
+        ],
+        "left-tuck": [
+          46.98020043,
+          41.08911159,
+          42.68129776,
+          41.08911159,
+          42.37581275,
+          35.7178669
+        ],
+        "left-forward": [
+          29.06275475,
+          21.18083861,
+          23.31108621,
+          21.18083861,
+          22.90236597,
+          16.11682465
+        ],
+        "left-bent": [
+          25.66363635,
+          17.40404039,
+          19.63636363,
+          17.40404039,
+          19.20805863,
+          11.91691806
+        ],
+        "left-reach": [
+          38.7920684,
+          31.99118711,
+          33.82926314,
+          31.99118711,
+          33.47660043,
+          25.7904323
+        ],
+        "right-reach": [
+          44.18236269,
+          37.98040299,
+          39.65660832,
+          37.98040299,
+          39.33500296,
+          35.27826038
+        ],
+        "right-bent": [
+          28.11326598,
+          21.5724564,
+          22.28461187,
+          21.5724564,
+          23.92679167,
+          20.35573495
+        ],
+        "both-up": [
+          29.02771458,
+          21.14190509,
+          23.27320496,
+          21.14190509,
+          22.86428282,
+          13.9466562
+        ],
+        "elbows-high": [
+          26.16793457,
+          17.96437174,
+          20.18155088,
+          17.96437174,
+          19.75615151,
+          10.53757447
+        ],
+        "hands-in": [
+          35.98341645,
+          28.87046272,
+          30.79288265,
+          28.87046272,
+          30.42403729,
+          22.38039072
+        ],
+        "both-forward": [
+          39.92491605,
+          33.24990672,
+          35.05396329,
+          33.24990672,
+          34.70782774,
+          27.1594283
+        ],
+        "left-turn": [
+          28.63876634,
+          22.64984841,
+          22.85272036,
+          22.64984841,
+          22.44155722,
+          17.20481814
+        ],
+        "right-turn": [
+          42.90073752,
+          36.55637502,
+          38.27106759,
+          36.55637502,
+          37.94207787,
+          33.79218869
+        ]
+      }
+    },
+    "tall": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "linked9": {
+          "upper": 1.05,
+          "lower": 1.05
+        },
+        "split3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "continuous": {
+          "upper": 1.05696341,
+          "lower": 1.06184848
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 22.98756532,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.59698321
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 22.98755675,
+              "ratio": 1.59698292,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 22.9905342,
+              "ratio": 1.59708333,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.65579399,
+              "ratio": 1.16580995,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.26849142,
+              "ratio": 1.30596704,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 22.98755675,
+            "ratio": 1.59698292,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 22.9905342,
+            "ratio": 1.59708333,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93827016,
+            "path": 0.9382702,
+            "chord": 0.93825621
+          },
+          "left-step": {
+            "segment": 0.78760443,
+            "path": 0.78760455,
+            "chord": 0.78757425
+          },
+          "right-step": {
+            "segment": 0.67288714,
+            "path": 0.67288727,
+            "chord": 0.67285198
+          },
+          "forward-lean": {
+            "segment": 0.77986286,
+            "path": 0.77986292,
+            "chord": 0.77985116
+          },
+          "left-tuck": {
+            "segment": 0.73075303,
+            "path": 0.73075312,
+            "chord": 0.73074086
+          },
+          "left-forward": {
+            "segment": 0.90085215,
+            "path": 0.90085218,
+            "chord": 0.9008463
+          },
+          "left-bent": {
+            "segment": 1.07458947,
+            "path": 1.07458948,
+            "chord": 1.07460069
+          },
+          "left-reach": {
+            "segment": 0.8214829,
+            "path": 0.82148306,
+            "chord": 0.82142353
+          },
+          "right-reach": {
+            "segment": 0.73284061,
+            "path": 0.73284066,
+            "chord": 0.7328117
+          },
+          "right-bent": {
+            "segment": 0.91650858,
+            "path": 0.9165086,
+            "chord": 0.91650874
+          },
+          "both-up": {
+            "segment": 0.90494406,
+            "path": 0.90494409,
+            "chord": 0.9049466
+          },
+          "elbows-high": {
+            "segment": 0.92070262,
+            "path": 0.92070264,
+            "chord": 0.92070423
+          },
+          "hands-in": {
+            "segment": 0.83969454,
+            "path": 0.8396946,
+            "chord": 0.83968876
+          },
+          "both-forward": {
+            "segment": 0.80368112,
+            "path": 0.80368119,
+            "chord": 0.80367591
+          },
+          "left-turn": {
+            "segment": 0.99744319,
+            "path": 0.99744336,
+            "chord": 0.99735603
+          },
+          "right-turn": {
+            "segment": 0.77800798,
+            "path": 0.77800807,
+            "chord": 0.77797699
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          8.97307683,
+          6.00307427,
+          3.78388269,
+          6.00307427,
+          2.62582593,
+          0
+        ],
+        "arms-low": [
+          17.11669082,
+          13.87800482,
+          11.53970554,
+          13.87800482,
+          10.80486793,
+          13.04164574
+        ],
+        "left-step": [
+          31.80964775,
+          25.83107298,
+          25.53299786,
+          25.83107298,
+          24.70597068,
+          24.17546451
+        ],
+        "right-step": [
+          47.77736644,
+          35.01745072,
+          40.74034899,
+          35.01745072,
+          39.81313388,
+          37.34188396
+        ],
+        "forward-lean": [
+          31.30975853,
+          25.51427287,
+          25.05691289,
+          25.51427287,
+          24.23302222,
+          23.55743434
+        ],
+        "left-tuck": [
+          38.70012545,
+          31.78440142,
+          32.09535757,
+          31.78440142,
+          31.22509674,
+          29.702314
+        ],
+        "left-forward": [
+          19.50126686,
+          15.77172313,
+          13.81073035,
+          15.77172313,
+          13.06093094,
+          14.95375457
+        ],
+        "left-bent": [
+          17.52203221,
+          12.08527136,
+          11.92574496,
+          12.08527136,
+          11.18836408,
+          10.34079353
+        ],
+        "left-reach": [
+          28.94737906,
+          23.6054705,
+          22.80702768,
+          23.6054705,
+          21.99795954,
+          21.35140657
+        ],
+        "right-reach": [
+          38.05450921,
+          33.17626727,
+          31.48048497,
+          33.17626727,
+          30.614275,
+          31.13666259
+        ],
+        "right-bent": [
+          21.18030909,
+          19.94334285,
+          16.13112109,
+          19.94334285,
+          17.06695929,
+          19.16588627
+        ],
+        "both-up": [
+          19.69811605,
+          14.55879541,
+          13.99820576,
+          14.55879541,
+          13.24717125,
+          11.88757824
+        ],
+        "elbows-high": [
+          16.85793749,
+          11.91454483,
+          11.2932738,
+          11.91454483,
+          10.56005971,
+          9.46443895
+        ],
+        "hands-in": [
+          26.35820504,
+          20.15890992,
+          20.34114766,
+          20.15890992,
+          19.54832504,
+          18.28870952
+        ],
+        "both-forward": [
+          30.19224459,
+          24.42563892,
+          23.99261389,
+          24.42563892,
+          23.17573496,
+          22.21049217
+        ],
+        "left-turn": [
+          22.14786628,
+          17.12248725,
+          16.33130122,
+          17.12248725,
+          15.56489597,
+          16.21740278
+        ],
+        "right-turn": [
+          32.66683593,
+          31.44083018,
+          28.17610781,
+          31.44083018,
+          28.64929264,
+          29.34825622
+        ]
+      }
+    },
+    "light": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 0.9,
+          "lower": 0.9
+        },
+        "linked9": {
+          "upper": 0.925,
+          "lower": 0.925
+        },
+        "split3": {
+          "upper": 0.9,
+          "lower": 0.9
+        },
+        "continuous": {
+          "upper": 0.91602688,
+          "lower": 0.91902843
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 24.93308694,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.66428966
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 24.93306634,
+              "ratio": 1.66428893,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 24.93950141,
+              "ratio": 1.66451734,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.85556693,
+              "ratio": 1.17050551,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.58328037,
+              "ratio": 1.31436695,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 24.93306634,
+            "ratio": 1.66428893,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 24.93950141,
+            "ratio": 1.66451734,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93447596,
+            "path": 0.93447606,
+            "chord": 0.9344523
+          },
+          "left-step": {
+            "segment": 0.77314742,
+            "path": 0.77314768,
+            "chord": 0.77309042
+          },
+          "right-step": {
+            "segment": 0.65015266,
+            "path": 0.65015296,
+            "chord": 0.6500786
+          },
+          "forward-lean": {
+            "segment": 0.76488051,
+            "path": 0.76488069,
+            "chord": 0.76485014
+          },
+          "left-tuck": {
+            "segment": 0.71309416,
+            "path": 0.71309441,
+            "chord": 0.71306131
+          },
+          "left-forward": {
+            "segment": 0.89424316,
+            "path": 0.89424323,
+            "chord": 0.89422886
+          },
+          "left-bent": {
+            "segment": 1.08204234,
+            "path": 1.08204237,
+            "chord": 1.0820671
+          },
+          "left-reach": {
+            "segment": 0.80917025,
+            "path": 0.80917055,
+            "chord": 0.80907445
+          },
+          "right-reach": {
+            "segment": 0.71570163,
+            "path": 0.71570173,
+            "chord": 0.7156553
+          },
+          "right-bent": {
+            "segment": 0.9123924,
+            "path": 0.91239247,
+            "chord": 0.9123953
+          },
+          "both-up": {
+            "segment": 0.89924208,
+            "path": 0.89924215,
+            "chord": 0.89924205
+          },
+          "elbows-high": {
+            "segment": 0.91556559,
+            "path": 0.91556564,
+            "chord": 0.91556414
+          },
+          "hands-in": {
+            "segment": 0.82922956,
+            "path": 0.8292297,
+            "chord": 0.82921236
+          },
+          "both-forward": {
+            "segment": 0.79099972,
+            "path": 0.7909999,
+            "chord": 0.79098187
+          },
+          "left-turn": {
+            "segment": 0.99872769,
+            "path": 0.99872797,
+            "chord": 0.99860907
+          },
+          "right-turn": {
+            "segment": 0.76546161,
+            "path": 0.76546178,
+            "chord": 0.76542225
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          13.2228115,
+          7.14243149,
+          6.18682324,
+          7.14243149,
+          5.2678584,
+          0
+        ],
+        "arms-low": [
+          21.87176367,
+          13.19084852,
+          15.5370418,
+          13.19084852,
+          14.70966881,
+          13.47651361
+        ],
+        "left-step": [
+          35.81404779,
+          28.68227532,
+          30.60978139,
+          28.68227532,
+          29.93005629,
+          26.03361183
+        ],
+        "right-step": [
+          44.47966153,
+          38.31073504,
+          39.97801247,
+          38.31073504,
+          39.39005566,
+          36.01966205
+        ],
+        "forward-lean": [
+          35.23852601,
+          28.04280668,
+          29.98759569,
+          28.04280668,
+          29.30177584,
+          25.37039388
+        ],
+        "left-tuck": [
+          40.77028255,
+          34.18920283,
+          35.96787302,
+          34.18920283,
+          35.34063413,
+          31.74506066
+        ],
+        "left-forward": [
+          23.93544014,
+          15.48382238,
+          17.7680434,
+          15.48382238,
+          16.96252461,
+          15.33912311
+        ],
+        "left-bent": [
+          22.27467156,
+          13.63852395,
+          15.9726179,
+          13.63852395,
+          15.14951167,
+          10.95430537
+        ],
+        "left-reach": [
+          33.12460479,
+          25.69400532,
+          27.70227545,
+          25.69400532,
+          26.99406932,
+          22.93436078
+        ],
+        "right-reach": [
+          40.27597857,
+          33.63997619,
+          35.43349035,
+          33.63997619,
+          34.8010168,
+          32.30894902
+        ],
+        "right-bent": [
+          24.44226335,
+          16.87883346,
+          18.31596038,
+          16.87883346,
+          17.78520184,
+          19.69251294
+        ],
+        "both-up": [
+          23.88208982,
+          15.42454424,
+          17.71036737,
+          15.42454424,
+          16.9042836,
+          12.28414037
+        ],
+        "elbows-high": [
+          21.22684806,
+          12.47427563,
+          14.83983574,
+          12.47427563,
+          14.00563313,
+          9.83344229
+        ],
+        "hands-in": [
+          30.38111454,
+          22.64568282,
+          24.73634004,
+          22.64568282,
+          23.99908053,
+          19.77340988
+        ],
+        "both-forward": [
+          34.06800747,
+          26.74223052,
+          28.72217024,
+          26.74223052,
+          28.02395468,
+          24.02206807
+        ],
+        "left-turn": [
+          25.07383856,
+          17.4302465,
+          18.99874439,
+          17.4302465,
+          18.20528116,
+          16.0645499
+        ],
+        "right-turn": [
+          38.84904684,
+          32.05449649,
+          33.89086145,
+          32.05449649,
+          33.24327679,
+          30.6916683
+        ]
+      }
+    },
+    "heavy": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "linked9": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "split3": {
+          "upper": 1.1,
+          "lower": 1.1
+        },
+        "continuous": {
+          "upper": 1.10402447,
+          "lower": 1.10634567
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 25.51557855,
+        "panel": "L front",
+        "i": 4,
+        "j": 9,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.68512524
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 25.39663584,
+              "ratio": 1.68084425,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 25.41118973,
+              "ratio": 1.68136734,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.07837364,
+              "ratio": 1.17576655,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.6808316,
+              "ratio": 1.34413912,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 25.39663584,
+            "ratio": 1.68084425,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 25.41118973,
+            "ratio": 1.68136734,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93134413,
+            "path": 0.9313441,
+            "chord": 0.93132655
+          },
+          "left-step": {
+            "segment": 0.76684628,
+            "path": 0.76684617,
+            "chord": 0.76680536
+          },
+          "right-step": {
+            "segment": 0.64171785,
+            "path": 0.64335226,
+            "chord": 0.64316205
+          },
+          "forward-lean": {
+            "segment": 0.75898555,
+            "path": 0.75898549,
+            "chord": 0.75896674
+          },
+          "left-tuck": {
+            "segment": 0.70576989,
+            "path": 0.70576981,
+            "chord": 0.70574994
+          },
+          "left-forward": {
+            "segment": 0.89078748,
+            "path": 0.89078745,
+            "chord": 0.8907784
+          },
+          "left-bent": {
+            "segment": 1.08137495,
+            "path": 1.08137495,
+            "chord": 1.08139166
+          },
+          "left-reach": {
+            "segment": 0.80351929,
+            "path": 0.80351914,
+            "chord": 0.80344558
+          },
+          "right-reach": {
+            "segment": 0.7107512,
+            "path": 0.71075117,
+            "chord": 0.71072045
+          },
+          "right-bent": {
+            "segment": 0.9086834,
+            "path": 0.90868338,
+            "chord": 0.9086858
+          },
+          "both-up": {
+            "segment": 0.89533138,
+            "path": 0.89533136,
+            "chord": 0.89533317
+          },
+          "elbows-high": {
+            "segment": 0.91286912,
+            "path": 0.91286911,
+            "chord": 0.9128697
+          },
+          "hands-in": {
+            "segment": 0.82385206,
+            "path": 0.82385201,
+            "chord": 0.82384205
+          },
+          "both-forward": {
+            "segment": 0.784654,
+            "path": 0.78465395,
+            "chord": 0.78464427
+          },
+          "left-turn": {
+            "segment": 0.99539744,
+            "path": 0.99539731,
+            "chord": 0.99530052
+          },
+          "right-turn": {
+            "segment": 0.75956159,
+            "path": 0.75956155,
+            "chord": 0.75953213
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          17.04855499,
+          6.40777726,
+          6.40777726,
+          6.40777726,
+          5.79745397,
+          0
+        ],
+        "arms-low": [
+          21.3220723,
+          18.47090745,
+          18.47090745,
+          18.47090745,
+          18.93853402,
+          14.01640174
+        ],
+        "left-step": [
+          39.80576678,
+          27.09615162,
+          27.09615162,
+          27.09615162,
+          26.63285142,
+          26.32145408
+        ],
+        "right-step": [
+          66.56259031,
+          51.42053664,
+          51.42053664,
+          51.42053664,
+          50.86856742,
+          50.4759867
+        ],
+        "forward-lean": [
+          38.89350415,
+          26.26682195,
+          26.26682195,
+          26.26682195,
+          25.80654489,
+          25.69752941
+        ],
+        "left-tuck": [
+          51.26596273,
+          37.51451157,
+          37.51451157,
+          37.51451157,
+          37.01323361,
+          36.65670637
+        ],
+        "left-forward": [
+          24.10562481,
+          20.27525397,
+          20.27525397,
+          20.27525397,
+          20.73253135,
+          15.91933236
+        ],
+        "left-bent": [
+          22.8218126,
+          13.51077476,
+          13.51077476,
+          13.51077476,
+          14.00685118,
+          10.93929954
+        ],
+        "left-reach": [
+          35.86340213,
+          23.51218376,
+          23.51218376,
+          23.51218376,
+          23.06194811,
+          23.21646873
+        ],
+        "right-reach": [
+          50.99024508,
+          37.26385917,
+          37.26385917,
+          37.26385917,
+          36.7634949,
+          36.39282114
+        ],
+        "right-bent": [
+          25.38641466,
+          24.12859033,
+          24.12859033,
+          24.12859033,
+          24.56376613,
+          19.98320349
+        ],
+        "both-up": [
+          24.2847281,
+          13.53073287,
+          13.53073287,
+          13.53073287,
+          14.02669482,
+          12.85109811
+        ],
+        "elbows-high": [
+          21.36210482,
+          14.88078347,
+          14.88078347,
+          14.88078347,
+          15.36900193,
+          10.23012414
+        ],
+        "hands-in": [
+          32.02998733,
+          20.31695549,
+          20.31695549,
+          20.31695549,
+          20.77399368,
+          19.93995512
+        ],
+        "both-forward": [
+          37.00715029,
+          24.55195481,
+          24.55195481,
+          24.55195481,
+          24.0979289,
+          24.19536359
+        ],
+        "left-turn": [
+          28.8963167,
+          19.96428945,
+          19.96428945,
+          19.96428945,
+          20.42335043,
+          16.07799399
+        ],
+        "right-turn": [
+          41.44915452,
+          31.13441845,
+          31.13441845,
+          31.13441845,
+          31.38545231,
+          31.72860776
+        ]
+      }
+    },
+    "hip-broad": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 0.975,
+          "lower": 0.975
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.98130477,
+          "lower": 1.0140303
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 27.65638121,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.76458385
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 27.65633885,
+              "ratio": 1.76458223,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 27.66787977,
+              "ratio": 1.76502333,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 8.14473938,
+              "ratio": 1.17733855,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 14.4631819,
+              "ratio": 1.33817442,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 27.65633885,
+            "ratio": 1.76458223,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 27.66787977,
+            "ratio": 1.76502333,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.92737371,
+            "path": 0.92737388,
+            "chord": 0.92733897
+          },
+          "left-step": {
+            "segment": 0.75087727,
+            "path": 0.75087775,
+            "chord": 0.75078545
+          },
+          "right-step": {
+            "segment": 0.61805032,
+            "path": 0.61805092,
+            "chord": 0.61792059
+          },
+          "forward-lean": {
+            "segment": 0.74260486,
+            "path": 0.7426052,
+            "chord": 0.74254758
+          },
+          "left-tuck": {
+            "segment": 0.68657096,
+            "path": 0.68657146,
+            "chord": 0.68650817
+          },
+          "left-forward": {
+            "segment": 0.88375225,
+            "path": 0.8837524,
+            "chord": 0.88372617
+          },
+          "left-bent": {
+            "segment": 1.09060161,
+            "path": 1.09060167,
+            "chord": 1.09064425
+          },
+          "left-reach": {
+            "segment": 0.78968296,
+            "path": 0.78968347,
+            "chord": 0.78954534
+          },
+          "right-reach": {
+            "segment": 0.6928354,
+            "path": 0.69283563,
+            "chord": 0.69277118
+          },
+          "right-bent": {
+            "segment": 0.90531953,
+            "path": 0.90531967,
+            "chord": 0.90532602
+          },
+          "both-up": {
+            "segment": 0.88969622,
+            "path": 0.88969638,
+            "chord": 0.88969124
+          },
+          "elbows-high": {
+            "segment": 0.90759451,
+            "path": 0.9075946,
+            "chord": 0.90758754
+          },
+          "hands-in": {
+            "segment": 0.81274452,
+            "path": 0.8127448,
+            "chord": 0.81271075
+          },
+          "both-forward": {
+            "segment": 0.77118653,
+            "path": 0.77118688,
+            "chord": 0.77115
+          },
+          "left-turn": {
+            "segment": 0.99689239,
+            "path": 0.99689279,
+            "chord": 0.99674999
+          },
+          "right-turn": {
+            "segment": 0.74749874,
+            "path": 0.74749904,
+            "chord": 0.74745542
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          10.52270601,
+          10.52270601,
+          9.52170158,
+          10.52270601,
+          8.81803781,
+          0
+        ],
+        "arms-low": [
+          20.11456474,
+          20.11456474,
+          18.06622025,
+          20.11456474,
+          18.59263493,
+          14.1879522
+        ],
+        "left-step": [
+          35.98886982,
+          35.98886982,
+          34.34755879,
+          35.98886982,
+          34.76936783,
+          28.4610352
+        ],
+        "right-step": [
+          45.73573236,
+          45.73573236,
+          44.34434088,
+          45.73573236,
+          44.7019218,
+          45.88528348
+        ],
+        "forward-lean": [
+          35.40108859,
+          35.40108859,
+          33.74470625,
+          35.40108859,
+          34.17038854,
+          27.80412948
+        ],
+        "left-tuck": [
+          41.61343112,
+          41.61343112,
+          40.11633961,
+          41.61343112,
+          40.50108493,
+          34.83577442
+        ],
+        "left-forward": [
+          22.63073697,
+          22.63073697,
+          20.64690971,
+          22.63073697,
+          21.15674377,
+          16.03871842
+        ],
+        "left-bent": [
+          20.40903693,
+          20.40903693,
+          18.368243,
+          20.40903693,
+          18.89271723,
+          11.55144027
+        ],
+        "left-reach": [
+          32.87712586,
+          32.87712586,
+          31.15602653,
+          32.87712586,
+          31.59834078,
+          24.98334377
+        ],
+        "right-reach": [
+          39.69980876,
+          39.69980876,
+          38.15365002,
+          39.69980876,
+          38.55100538,
+          34.68557388
+        ],
+        "right-bent": [
+          22.49550051,
+          22.49550051,
+          20.50820565,
+          22.49550051,
+          23.56786595,
+          20.28230403
+        ],
+        "both-up": [
+          22.57281038,
+          22.57281038,
+          20.58749783,
+          22.57281038,
+          21.09771361,
+          13.49485274
+        ],
+        "elbows-high": [
+          19.60196609,
+          19.60196609,
+          17.54047804,
+          19.60196609,
+          18.07027056,
+          10.3905371
+        ],
+        "hands-in": [
+          29.89479232,
+          29.89479232,
+          28.09722289,
+          29.89479232,
+          28.55918959,
+          21.663668
+        ],
+        "both-forward": [
+          34.05449134,
+          34.05449134,
+          32.36358086,
+          34.05449134,
+          32.79813672,
+          26.32270409
+        ],
+        "left-turn": [
+          23.5574646,
+          23.5574646,
+          21.59739959,
+          23.5574646,
+          22.10112687,
+          16.55446714
+        ],
+        "right-turn": [
+          38.17227131,
+          38.17227131,
+          36.58694494,
+          38.17227131,
+          36.99436619,
+          33.03101475
+        ]
+      }
+    },
+    "chest-broad": {
+      "settings": {
+        "fixed": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "linked9": {
+          "upper": 1,
+          "lower": 1
+        },
+        "split3": {
+          "upper": 1,
+          "lower": 1
+        },
+        "continuous": {
+          "upper": 0.99291349,
+          "lower": 0.98645871
+        },
+        "individual": null
+      },
+      "floor": {
+        "percent": 23.04652372,
+        "panel": "L front",
+        "i": 19,
+        "j": 24,
+        "shortest": "right-step",
+        "longest": "left-bent",
+        "ratio": 1.59897291
+      },
+      "columns": {
+        "worst": {
+          "upper": {
+            "panel": "L front",
+            "family": "upper",
+            "column": 4,
+            "path": {
+              "percent": 23.04651747,
+              "ratio": 1.5989727,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            },
+            "chord": {
+              "percent": 23.04878951,
+              "ratio": 1.59904943,
+              "shortest": "right-step",
+              "longest": "left-bent"
+            }
+          },
+          "lower": {
+            "panel": "R hip",
+            "family": "lower",
+            "column": 0,
+            "path": {
+              "percent": 7.6687325,
+              "ratio": 1.16611345,
+              "shortest": "right-turn",
+              "longest": "left-turn"
+            },
+            "chord": {
+              "percent": 13.28224567,
+              "ratio": 1.30633279,
+              "shortest": "right-step",
+              "longest": "left-turn"
+            }
+          }
+        },
+        "critical": {
+          "panel": "L front",
+          "family": "upper",
+          "column": 4,
+          "path": {
+            "percent": 23.04651747,
+            "ratio": 1.5989727,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          },
+          "chord": {
+            "percent": 23.04878951,
+            "ratio": 1.59904943,
+            "shortest": "right-step",
+            "longest": "left-bent"
+          }
+        },
+        "series": {
+          "stand": {
+            "segment": 1,
+            "path": 1,
+            "chord": 1
+          },
+          "arms-low": {
+            "segment": 0.93832565,
+            "path": 0.93832568,
+            "chord": 0.93831314
+          },
+          "left-step": {
+            "segment": 0.78716057,
+            "path": 0.78716066,
+            "chord": 0.78713484
+          },
+          "right-step": {
+            "segment": 0.67212548,
+            "path": 0.67212558,
+            "chord": 0.67209797
+          },
+          "forward-lean": {
+            "segment": 0.77902778,
+            "path": 0.77902782,
+            "chord": 0.77902044
+          },
+          "left-tuck": {
+            "segment": 0.72977627,
+            "path": 0.72977633,
+            "chord": 0.72976845
+          },
+          "left-forward": {
+            "segment": 0.90048296,
+            "path": 0.90048298,
+            "chord": 0.90047914
+          },
+          "left-bent": {
+            "segment": 1.07471044,
+            "path": 1.07471044,
+            "chord": 1.07471788
+          },
+          "left-reach": {
+            "segment": 0.8215874,
+            "path": 0.82158753,
+            "chord": 0.82153192
+          },
+          "right-reach": {
+            "segment": 0.73100666,
+            "path": 0.7310067,
+            "chord": 0.7309776
+          },
+          "right-bent": {
+            "segment": 0.91554114,
+            "path": 0.91554115,
+            "chord": 0.9155395
+          },
+          "both-up": {
+            "segment": 0.9043449,
+            "path": 0.90434492,
+            "chord": 0.90434834
+          },
+          "elbows-high": {
+            "segment": 0.92017964,
+            "path": 0.92017965,
+            "chord": 0.92018234
+          },
+          "hands-in": {
+            "segment": 0.83903122,
+            "path": 0.83903125,
+            "chord": 0.83902819
+          },
+          "both-forward": {
+            "segment": 0.80284529,
+            "path": 0.80284533,
+            "chord": 0.80284306
+          },
+          "left-turn": {
+            "segment": 0.99886363,
+            "path": 0.99886379,
+            "chord": 0.9987754
+          },
+          "right-turn": {
+            "segment": 0.77615796,
+            "path": 0.77615804,
+            "chord": 0.77612351
+          }
+        }
+      },
+      "peaks": {
+        "stand": [
+          4.00585994,
+          4.00585994,
+          4.00585994,
+          4.00585994,
+          2.68813184,
+          0
+        ],
+        "arms-low": [
+          11.97848596,
+          11.97848596,
+          11.97848596,
+          11.97848596,
+          10.77019948,
+          13.08353047
+        ],
+        "left-step": [
+          24.73374718,
+          24.73374718,
+          24.73374718,
+          24.73374718,
+          24.19656506,
+          24.26647268
+        ],
+        "right-step": [
+          36.32209387,
+          36.32209387,
+          36.32209387,
+          36.32209387,
+          37.29503709,
+          37.16842108
+        ],
+        "forward-lean": [
+          24.08045965,
+          24.08045965,
+          24.08045965,
+          24.08045965,
+          23.53861496,
+          23.60912939
+        ],
+        "left-tuck": [
+          29.93049041,
+          29.93049041,
+          29.93049041,
+          29.93049041,
+          29.43039792,
+          29.49547878
+        ],
+        "left-forward": [
+          13.91439054,
+          13.91439054,
+          13.91439054,
+          13.91439054,
+          12.73267855,
+          14.9951312
+        ],
+        "left-bent": [
+          9.56670268,
+          9.56670268,
+          9.56670268,
+          9.56670268,
+          9.41801846,
+          10.46757537
+        ],
+        "left-reach": [
+          21.96485005,
+          21.96485005,
+          21.96485005,
+          21.96485005,
+          21.40790607,
+          21.48038521
+        ],
+        "right-reach": [
+          31.4038771,
+          31.4038771,
+          31.4038771,
+          31.4038771,
+          30.91430031,
+          30.97976557
+        ],
+        "right-bent": [
+          18.18810986,
+          18.18810986,
+          18.18810986,
+          18.18810986,
+          17.06506395,
+          19.21519716
+        ],
+        "both-up": [
+          12.43960025,
+          12.43960025,
+          12.43960025,
+          12.43960025,
+          11.81467369,
+          11.80665774
+        ],
+        "elbows-high": [
+          9.72550362,
+          9.72550362,
+          9.72550362,
+          9.72550362,
+          9.28134846,
+          9.4966612
+        ],
+        "hands-in": [
+          18.84223546,
+          18.84223546,
+          18.84223546,
+          18.84223546,
+          18.26300509,
+          18.33838477
+        ],
+        "both-forward": [
+          22.73412181,
+          22.73412181,
+          22.73412181,
+          22.73412181,
+          22.18266818,
+          22.25443308
+        ],
+        "left-turn": [
+          15.21506072,
+          15.21506072,
+          15.21506072,
+          15.21506072,
+          14.25512197,
+          16.18882933
+        ],
+        "right-turn": [
+          29.7464463,
+          29.7464463,
+          29.7464463,
+          29.7464463,
+          29.24504027,
+          29.31208732
+        ]
+      }
+    }
+  }
+}

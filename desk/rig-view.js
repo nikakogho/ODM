@@ -44,7 +44,17 @@ const rigView=(()=>{
     }
     return a;
   }
-  function mount(root,data){
+  const examples=[['right-step','Right knee up'],['stand','Standing'],['left-bent','Bent elbow']];
+  function settingTable(study,build,pose){
+    const row=study.byBuild[build],percent=v=>v.toFixed(1)+'%';
+    const labels={fixed:'Fixed',linked3:'3 sizes',linked9:'9 sizes',split3:'3 upper × 3 lower',individual:'Custom edges'};
+    return Object.entries(labels).map(([rule,label])=>{
+      const i=study.rules.indexOf(rule);
+      return `<tr><th scope="row">${label}</th><td>${percent(row.peaks.stand[i])}</td>
+        <td>${percent(row.peaks[pose][i])}</td></tr>`;
+    }).join('');
+  }
+  function mount(root,data,showSizing=false){
     const profiles=data['rig-profiles'].profiles,poses=data['rig-poses'].poses;
     const totals=data['rig-bands'].pooled.next.counts;
     const pooled={...data['rig-comparison'].pooled,shaped:{body:totals.body,self:totals.fold}};
@@ -65,6 +75,19 @@ const rigView=(()=>{
     <div class="sv-info"><div class="eyebrow">Full body · Wearer carries drive and power</div>
       <h2>Where does the gear fit?</h2>
       <p>The blocks represent the drive and power supply. Drag to turn or press Play to move from standing. Red marks an overlap or fold.</p>
+      <details id="sizing" ${showSizing?'open':''}>
+        <summary>What changes after sizing?</summary>
+        <p class="size-note"></p>
+        <div class="size-poses">${examples.map(([id,label])=>`<button type="button" data-size-pose="${id}">
+          <canvas width="250" height="210" aria-hidden="true"></canvas>${label}<b></b></button>`).join('')}</div>
+        <p>The numbers compare the gold panel’s inner edge with its standing length. These close-ups hide the arms. Select a pose for the full view.</p>
+        <details><summary>Compare the size settings</summary>
+          <p>We pick each setting while standing and keep it through the movement. The table shows the largest percentage difference from the chosen size across all six panels. Lower is better.</p>
+          <table><thead><tr><th scope="col">Setting</th><th scope="col">Standing</th><th class="size-target" scope="col"></th></tr></thead><tbody></tbody></table>
+          <p class="size-recordings"></p>
+          <p>Custom edges copy each build’s standing shape exactly. The settings only change how we score the same drawing. ${source('band-settings.md','All 13 builds')}</p>
+        </details>
+      </details>
       <div class="sv-options">
         <label>Pose<select id="rig-pose">${options(poses)}</select></label>
         <label>Build <span class="rig-mass"></span><select id="rig-profile">${options(profiles)}</select></label>
@@ -204,9 +227,42 @@ const rigView=(()=>{
     const gap=find('#rig-gap');
     gap.checked=saved?.matchGap??false;
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
+    const sizing=find('#sizing'),examplesUI=root.querySelectorAll('[data-size-pose]');
+    let sizedBuild;
+    function sizePreview(p,q,t){
+      if(!sizing.open)return;
+      const study=data['band-settings'],row=study.byBuild[p.id];
+      find('.size-note').textContent=`${p.label} · The same panel runs from the waist to the chest. The line we tracked is ${row.columns.critical.path.ratio.toFixed(2)} times as long in the bent-elbow pose as in the knee lift.`;
+      for(const button of examplesUI){
+        const id=button.dataset.sizePose;
+        button.setAttribute('aria-pressed',t===0?id==='stand':t===1&&q.id===id);
+        if(sizedBuild===p.id)continue;
+        button.querySelector('b').textContent=(100*row.columns.series[id].path).toFixed(1)+'%';
+        const target=id==='stand'?model.standing():poses.find(pose=>pose.id===id);
+        const s=rigBands.shoulders(rigBands.simulate(p,target,rigBands.combined),model.shape(p,target),-1);
+        s.panels.find(a=>a.name==='L front').color='#ffbc26';
+        // Use one camera scale across poses. Hide arms only in these close-ups.
+        const tiles=[...s.body.filter(a=>!/ (arm|forearm|hand|thumb)$/.test(a.name)),...s.zones,...s.panels]
+          .map(part=>model.normals({...part,positions:part.positions.map((x,i)=>
+            i%3===1?162+(x-100)*3.25:x*3.25)}));
+        for(const part of tiles.slice())if(part.group==='Transition'||/yoke|inset/.test(part.name)){
+          tiles.push({...part,indices:part.indices.slice().reverse(),normals:part.normals.map(x=>-x)});
+        }
+        const tile=button.querySelector('canvas'),{width:w,height:h}=tile;
+        tile.getContext('2d').putImageData(new ImageData(fitRender.draw(tiles,w,h,Math.PI,-.24),w,h),0,0);
+      }
+      sizedBuild=p.id;
+      const samples=data['band-replay'].byBuild[p.id];
+      find('.size-recordings').textContent=`With three sizes, ${samples.linked3.aboveViewer} of ${samples.n} recorded poses on this build exceeded the largest mismatch in the 16 example poses.`;
+      find('.size-target').textContent=q.label;
+      find('#sizing tbody').innerHTML=settingTable(study,p.id,q.id);
+    }
     pose.value='right-step';pack.value='pivot';
     let yaw=.73,drag=null,request,playing=false,close=false,begin=0,parts,dirty=true,rise=0,lastPreview=0;
-    if(saved){
+    if(showSizing){
+      build.value='short';design.value='combined';slider.value=100;
+      midpoint=false;scaled.checked=false;axis.checked=false;preferred='pivot';yaw=Math.PI;
+    }else if(saved){
       scaled.checked=saved.scaled;
       pose.value=saved.pose;build.value=saved.build;slider.value=saved.slider;
       axis.checked=saved.tilt;rise=saved.rise;pack.value=saved.pack;design.value=saved.design;yaw=saved.yaw;close=saved.close;
@@ -216,6 +272,8 @@ const rigView=(()=>{
       const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id===pose.value);
       const combined=design.value==='combined';
       const t=Number(slider.value)/100,l=combined?'inward':design.value;
+      sizing.hidden=!combined;
+      if(combined)sizePreview(p,q,t);
       find('.combined-choice').hidden=!combined;
       find('#combined-wrist').checked=midpoint;
       const target=midpoint?handMotion.centered(q,data['wrist-replay'].arms[q.id]):q;
@@ -252,6 +310,7 @@ const rigView=(()=>{
       const {panels:hits,bands,opposite}=rigBands.inspect(scene);
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
       if(opposite)for(const s of ['L','R'])marked.add(s+' thigh band');
+      if(combined&&sizing.open)scene.panels.find(a=>a.name==='L front').color='#ffbc26';
       for(const part of [...scene.panels,...scene.zones])if(marked.has(part.name))part.color='#ee3725';
       const inward=l==='inward';
       for(const option of pack.options){
@@ -387,6 +446,13 @@ const rigView=(()=>{
       change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     }
     find('.rig-example').onclick=()=>showElbow(false);
+    sizing.ontoggle=()=>paint(true);
+    for(const button of examplesUI)button.onclick=()=>{
+      const id=button.dataset.sizePose;
+      if(id!=='stand')pose.value=id;
+      slider.value=id==='stand'?0:100;
+      yaw=Math.PI;midpoint=false;change();
+    };
     find('.rig-control').onclick=()=>{design.value='inward';drop=0;change()};
     find('.rig-combine').onclick=()=>{design.value='combined';change()};
     find('#combined-wrist').onchange=()=>{midpoint=find('#combined-wrist').checked;change()};
@@ -447,6 +513,6 @@ const rigView=(()=>{
       observer.disconnect();cancelAnimationFrame(request);
     };
   }
-  return {mount,blend};
+  return {mount,blend,settingTable};
 })();
 if(typeof module!=='undefined')module.exports=rigView;

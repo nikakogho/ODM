@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "How much adjustment does the full-body model need?",
-  "brief": "At 110 kg, one of nine simulated climbs fell below the contact minimum. Different gear and body weight assumptions can give exactly the same starting balance. Next we will compare a few shared size settings across 13 body shapes.",
+  "focus": "What happens to the panels when you move?",
+  "brief": "The front panel gets shorter as the knee comes up. The back changes too. Picking a better starting size helps while standing, but all four sizing options missed larger changes in the recordings. Next we will check how much comes from the way the model bends.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 125,
+      "title": "Separate front and back movement from the drawing method",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The worst sampled panel edge is on the back. The largest range in full panel length is on the front. The pose examples understate both.",
+      "next": "Use the same 662 recorded poses and 13 builds. Decompose departures from standing along upper-panel columns into endpoint distance, extra length along the torso and redistribution between edges. Compare before and after the final surface correction. Preserve harness and equipment flags. Stop at the fixed sample grid and choose which geometry change to test next.",
+      "source": "band-settings.md",
+      "ask": ""
+    },
+    {
+      "id": 124,
+      "title": "Check the frozen settings on the original motion samples",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The recordings changed the worst whole path to the right front in every build. The largest single-edge mismatch stayed on the left back. With three linked sizes 749 of 8,606 drawings exceeded their own build's 16-pose maximum.",
+      "next": "Retain the original samples and both sides. Check whether the large back changes come from panel endpoints or from how the drawing bends around the waist.",
+      "source": "band-settings.md",
+      "ask": ""
+    },
+    {
+      "id": 123,
+      "title": "Does the whole front panel change or just one mesh edge?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "On all 13 builds the inner edge of the left front panel had the largest upper-panel range across the pose groups. Using the direct distance between the ends instead changed the minimum mismatch by less than 0.015 percentage points.",
+      "next": "Check whether both the side and the size of the change hold across the sampled recordings.",
+      "source": "band-settings.md",
+      "ask": ""
+    },
+    {
       "id": 122,
       "title": "Can a small set of adjustments cover the full-body drawings?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The earlier comparison scaled every drawing to the same height and let each panel edge reset independently. Lower bands now serves as the virtual reference.",
-      "next": "Compare fixed, limited and individually reset standing references on Lower bands. Restore relative stature before comparing lengths. Select settings from standing geometry only and keep them through all 16 poses for each of the 13 profiles. Preserve the worst cases and separate changes in scoring from changes to the drawings. Stop at this grid.",
-      "source": "rig-adjust.md",
+      "state": "Done",
+      "finding": "Nine linked sizes reduced standing peak percentage mismatch on nine of 13 builds against three upper by three lower choices. Only one build chose separate settings over three linked sizes. In 16 poses the split improved 15 drawings and worsened one against three linked.",
+      "next": "Keep three linked settings as a simple control. Check the front panel along its whole length and keep the standing advantage of nine settings separate.",
+      "source": "band-settings.md",
       "ask": ""
     },
     {
@@ -1244,6 +1274,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 124,
+      "text": "Replayed 662 recorded poses across 13 builds. All four sizing comparisons showed larger extremes than the viewer examples."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 123,
+      "text": "Added a three-pose comparison to the viewer. The shorter example shows the same panel edge at 60.8% and 109.4% of standing length."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 122,
+      "text": "Compared six sizing assumptions across 13 builds and 16 poses. Separate upper and lower choices changed the result on just one build versus three linked sizes."
+    },
     {
       "date": "2026-12-14",
       "id": 121,

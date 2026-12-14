@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Compare adjustment on the full-body model next.** The [110 kg simulation](docs/carried-middle.md) fell below the contact minimum in one of nine cases. Six pairs of different body and gear assumptions gave identical starting models. Balance alone cannot tell us where the gear belongs.
+**Check how the chest and waist move relative to each other.** [See the front panel change length](http://127.0.0.1:8765/#sizing). Nine linked sizes improved the standing comparison on nine of 13 builds versus separate upper and lower choices. During motion, all four tested approaches missed larger changes in the recordings. [Read the results](docs/band-settings.md).
+
+The [110 kg simulation](docs/carried-middle.md) fell below the contact minimum in one of nine cases. Six pairs of different body and gear assumptions gave identical starting models. Balance alone cannot tell us where the gear belongs.
 
 **Keep both directions in the balance check.** With a 120 kg simulated person and the same equipment estimate, reversing the disturbance changed the smaller contact’s minimum share of wall force from 8.60% to 32.34%. The forward case still misses the 10% criterion. [Compare 60, 110 and 120 kg](http://127.0.0.1:8765/#carried) or [read the checks](docs/carried-reverse.md).
 

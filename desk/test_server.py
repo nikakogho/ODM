@@ -93,6 +93,9 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(self.data['carried-light']['rows']), 18)
         self.assertEqual(len(self.data['carried-middle']['rows']), 18)
         self.assertEqual(len(self.data['segment-identity']['groups']), 3)
+        self.assertEqual(len(self.data['band-settings']['byBuild']), 13)
+        self.assertEqual(self.data['band-settings']['moving']['n'], 208)
+        self.assertEqual(self.data['band-replay']['sampled']['n'], 8606)
         self.assertEqual(self.data['carried-space']['sampled']['n'], 8606)
         motion = self.data['carried-motion']
         self.assertEqual(motion['pooled'][0], motion['alongTorso'][0])
@@ -122,7 +125,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

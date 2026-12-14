@@ -1,0 +1,1627 @@
+{
+  "scope": "Check frozen standing choices against the original two-clip sample clock.",
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "linked3": {
+      "median": 22.29540393,
+      "p95": 46.7644319,
+      "worst": 98.20348163,
+      "aboveViewer": 749,
+      "worstCase": {
+        "build": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "L back"
+      }
+    },
+    "linked9": {
+      "median": 22.67638741,
+      "p95": 47.75738087,
+      "worst": 98.53583631,
+      "aboveViewer": 722,
+      "worstCase": {
+        "build": "larger-longer",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "L back"
+      }
+    },
+    "split3": {
+      "median": 22.24368095,
+      "p95": 47.25140583,
+      "worst": 98.20348163,
+      "aboveViewer": 742,
+      "worstCase": {
+        "build": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "L back"
+      }
+    },
+    "individual": {
+      "median": 20.20879927,
+      "p95": 48.60387716,
+      "worst": 100.54343849,
+      "aboveViewer": 753,
+      "worstCase": {
+        "build": "larger-shorter",
+        "clip": "01_02",
+        "group": "right-step",
+        "panel": "L back"
+      }
+    },
+    "harness": 591,
+    "gear": 0,
+    "threeToSplit": {
+      "better": 514,
+      "worse": 60,
+      "same": 8032
+    },
+    "nineToSplit": {
+      "better": 3580,
+      "worse": 2378,
+      "same": 2648
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "linked3": {
+        "median": 25.78506431,
+        "p95": 56.06183026,
+        "worst": 98.20348163,
+        "aboveViewer": 687,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 26.45421093,
+        "p95": 57.22127155,
+        "worst": 98.53583631,
+        "aboveViewer": 673,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 25.56010789,
+        "p95": 56.33951827,
+        "worst": 98.20348163,
+        "aboveViewer": 682,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 23.92639392,
+        "p95": 59.37894417,
+        "worst": 100.54343849,
+        "aboveViewer": 689,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 153,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 239,
+        "worse": 46,
+        "same": 3784
+      },
+      "nineToSplit": {
+        "better": 1744,
+        "worse": 1073,
+        "same": 1252
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "linked3": {
+        "median": 20.33803244,
+        "p95": 37.07998793,
+        "worst": 54.71252307,
+        "aboveViewer": 62,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_04",
+          "group": "right-step",
+          "panel": "R back"
+        }
+      },
+      "linked9": {
+        "median": 20.45580808,
+        "p95": 37.71851436,
+        "worst": 56.69661154,
+        "aboveViewer": 49,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_04",
+          "group": "right-step",
+          "panel": "R back"
+        }
+      },
+      "split3": {
+        "median": 20.24818449,
+        "p95": 36.65237404,
+        "worst": 54.71252307,
+        "aboveViewer": 60,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_04",
+          "group": "right-step",
+          "panel": "R back"
+        }
+      },
+      "individual": {
+        "median": 18.34124292,
+        "p95": 34.62072305,
+        "worst": 55.73284405,
+        "aboveViewer": 64,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_04",
+          "group": "right-step",
+          "panel": "R back"
+        }
+      },
+      "harness": 438,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 275,
+        "worse": 14,
+        "same": 4248
+      },
+      "nineToSplit": {
+        "better": 1836,
+        "worse": 1305,
+        "same": 1396
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "linked3": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "middle",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 34,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 29.77043035,
+        "ratio": 1.8478033,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 10.35226098,
+        "ratio": 1.2309542,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 29.28329983,
+        "ratio": 1.82818626,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "linked3": {
+        "median": 21.92945159,
+        "p95": 41.89282987,
+        "worst": 49.7988491,
+        "aboveViewer": 62,
+        "worstCase": {
+          "build": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 19.02087777,
+        "p95": 38.83455775,
+        "worst": 57.68299905,
+        "aboveViewer": 62,
+        "worstCase": {
+          "build": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 20.97093495,
+        "p95": 40.87012691,
+        "worst": 66.44316567,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.11020324,
+        "p95": 38.29397742,
+        "worst": 61.93653921,
+        "aboveViewer": 62,
+        "worstCase": {
+          "build": "smaller-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 57,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 514,
+        "worse": 60,
+        "same": 88
+      },
+      "nineToSplit": {
+        "better": 259,
+        "worse": 403,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 29.36629223,
+        "ratio": 1.83150929,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "L hip",
+        "column": 4,
+        "percent": 9.92111246,
+        "ratio": 1.22027609,
+        "shortest": {
+          "clip": "01_04",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 28.91543421,
+        "ratio": 1.81355028,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "linked3": {
+        "median": 19.3420106,
+        "p95": 37.09377112,
+        "worst": 61.63143354,
+        "aboveViewer": 66,
+        "worstCase": {
+          "build": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 20.47178102,
+        "p95": 44.07412437,
+        "worst": 70.13835109,
+        "aboveViewer": 54,
+        "worstCase": {
+          "build": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 19.3420106,
+        "p95": 37.09377112,
+        "worst": 61.63143354,
+        "aboveViewer": 66,
+        "worstCase": {
+          "build": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 19.66765274,
+        "p95": 36.5639999,
+        "worst": 60.32438142,
+        "aboveViewer": 67,
+        "worstCase": {
+          "build": "smaller-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 41,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 564,
+        "worse": 98,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 26.36631029,
+        "ratio": 1.71614801,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "L hip",
+        "column": 4,
+        "percent": 9.78231796,
+        "ratio": 1.21686033,
+        "shortest": {
+          "clip": "01_04",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 25.96324574,
+        "ratio": 1.70136099,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "linked3": {
+        "median": 19.60386574,
+        "p95": 51.31960337,
+        "worst": 86.20102583,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 18.90593804,
+        "p95": 55.1995932,
+        "worst": 90.97541111,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 19.60386574,
+        "p95": 51.31960337,
+        "worst": 86.20102583,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 19.8757853,
+        "p95": 50.11684224,
+        "worst": 84.72101035,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "smaller-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 37,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 499,
+        "worse": 163,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 28.43647104,
+        "ratio": 1.79471964,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "L hip",
+        "column": 4,
+        "percent": 10.04975124,
+        "ratio": 1.22345133,
+        "shortest": {
+          "clip": "01_04",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 27.99598254,
+        "ratio": 1.77762279,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "linked3": {
+        "median": 20.86570075,
+        "p95": 57.81044436,
+        "worst": 98.20348163,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 24.40823975,
+        "p95": 50.2956613,
+        "worst": 88.7652206,
+        "aboveViewer": 58,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 20.86570075,
+        "p95": 57.81044436,
+        "worst": 98.20348163,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.38141034,
+        "p95": 59.67352785,
+        "worst": 100.54343849,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "larger-shorter",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 36,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 531,
+        "worse": 131,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 33.42284769,
+        "ratio": 2.00403356,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 11.14429087,
+        "ratio": 1.25084018,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 32.78419351,
+        "ratio": 1.97549059,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "linked3": {
+        "median": 24.97977503,
+        "p95": 57.09705272,
+        "worst": 94.02365821,
+        "aboveViewer": 54,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 24.77065867,
+        "p95": 60.75047255,
+        "worst": 98.53583631,
+        "aboveViewer": 54,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 24.97977503,
+        "p95": 57.09705272,
+        "worst": 94.02365821,
+        "aboveViewer": 54,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.04823111,
+        "p95": 55.60522677,
+        "worst": 92.18116962,
+        "aboveViewer": 54,
+        "worstCase": {
+          "build": "larger-longer",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 24,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 309,
+        "worse": 353,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 30.94030015,
+        "ratio": 1.89604502,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 11.26322161,
+        "ratio": 1.2538569,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 30.42878735,
+        "ratio": 1.87475225,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "linked3": {
+        "median": 21.80566635,
+        "p95": 44.33767292,
+        "worst": 64.02137612,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 21.80566635,
+        "p95": 44.33767292,
+        "worst": 64.02137612,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 21.80566635,
+        "p95": 44.33767292,
+        "worst": 64.02137612,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.49613202,
+        "p95": 43.90339216,
+        "worst": 74.99249094,
+        "aboveViewer": 59,
+        "worstCase": {
+          "build": "larger-thigh",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 45,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 33.92367578,
+        "ratio": 2.02680275,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 10.95020585,
+        "ratio": 1.24593444,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 33.27541068,
+        "ratio": 1.99739574,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "linked3": {
+        "median": 24.39417032,
+        "p95": 47.43904253,
+        "worst": 73.59876178,
+        "aboveViewer": 51,
+        "worstCase": {
+          "build": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 26.25859968,
+        "p95": 48.85960895,
+        "worst": 68.90690336,
+        "aboveViewer": 51,
+        "worstCase": {
+          "build": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 24.39417032,
+        "p95": 47.43904253,
+        "worst": 73.59876178,
+        "aboveViewer": 51,
+        "worstCase": {
+          "build": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.86641932,
+        "p95": 51.5358025,
+        "worst": 89.42675585,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "short",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 75,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 580,
+        "worse": 82,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 35.79529946,
+        "ratio": 2.11503672,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 11.38158048,
+        "ratio": 1.25686715,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 35.23102487,
+        "ratio": 2.08789817,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "linked3": {
+        "median": 20.92853884,
+        "p95": 40.26781815,
+        "worst": 69.04175455,
+        "aboveViewer": 73,
+        "worstCase": {
+          "build": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 18.12498983,
+        "p95": 45.95593604,
+        "worst": 77.09136191,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 20.92853884,
+        "p95": 40.26781815,
+        "worst": 69.04175455,
+        "aboveViewer": 73,
+        "worstCase": {
+          "build": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 19.85530994,
+        "p95": 42.43152993,
+        "worst": 72.81512694,
+        "aboveViewer": 57,
+        "worstCase": {
+          "build": "tall",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 47,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 185,
+        "worse": 477,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 28.54344017,
+        "ratio": 1.79890328,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "L hip",
+        "column": 4,
+        "percent": 9.96188353,
+        "ratio": 1.22128147,
+        "shortest": {
+          "clip": "01_04",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 28.07159327,
+        "ratio": 1.78054261,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "linked3": {
+        "median": 19.33646618,
+        "p95": 40.1346036,
+        "worst": 60.23585204,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 21.08455924,
+        "p95": 41.75258729,
+        "worst": 55.90515334,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 19.33646618,
+        "p95": 40.1346036,
+        "worst": 60.23585204,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.3740974,
+        "p95": 39.68399908,
+        "worst": 66.18683766,
+        "aboveViewer": 62,
+        "worstCase": {
+          "build": "light",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 65,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 598,
+        "worse": 64,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 30.90204406,
+        "ratio": 1.89444163,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 10.26005489,
+        "ratio": 1.22866194,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 30.3761254,
+        "ratio": 1.87257785,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "linked3": {
+        "median": 23.36305293,
+        "p95": 58.64745451,
+        "worst": 97.40772963,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 23.36305293,
+        "p95": 58.64745451,
+        "worst": 97.40772963,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 23.36305293,
+        "p95": 58.64745451,
+        "worst": 97.40772963,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.20589715,
+        "p95": 57.6578236,
+        "worst": 96.17631504,
+        "aboveViewer": 55,
+        "worstCase": {
+          "build": "heavy",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 33,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 31.67222556,
+        "ratio": 1.92706738,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 11.27711013,
+        "ratio": 1.25420971,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 31.17213652,
+        "ratio": 1.90579992,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "linked3": {
+        "median": 25.68997946,
+        "p95": 47.45925477,
+        "worst": 70.86907004,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 23.78746878,
+        "p95": 46.11205618,
+        "worst": 75.25032824,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 25.68997946,
+        "p95": 47.45925477,
+        "worst": 70.86907004,
+        "aboveViewer": 53,
+        "worstCase": {
+          "build": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 20.72661848,
+        "p95": 52.53453675,
+        "worst": 90.96360587,
+        "aboveViewer": 56,
+        "worstCase": {
+          "build": "hip-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 64,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 55,
+        "worse": 607,
+        "same": 0
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 34.5257764,
+        "ratio": 2.05463721,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "R hip",
+        "column": 4,
+        "percent": 11.16442801,
+        "ratio": 1.25135039,
+        "shortest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-turn"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 34.03245768,
+        "ratio": 2.03179402,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "linked3": {
+        "median": 19.27476059,
+        "p95": 41.34524237,
+        "worst": 71.58506882,
+        "aboveViewer": 59,
+        "worstCase": {
+          "build": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "linked9": {
+        "median": 19.27476059,
+        "p95": 41.34524237,
+        "worst": 71.58506882,
+        "aboveViewer": 59,
+        "worstCase": {
+          "build": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "split3": {
+        "median": 19.27476059,
+        "p95": 41.34524237,
+        "worst": 71.58506882,
+        "aboveViewer": 59,
+        "worstCase": {
+          "build": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "individual": {
+        "median": 19.87960359,
+        "p95": 42.22275475,
+        "worst": 72.65031884,
+        "aboveViewer": 57,
+        "worstCase": {
+          "build": "chest-broad",
+          "clip": "01_02",
+          "group": "right-step",
+          "panel": "L back"
+        }
+      },
+      "harness": 33,
+      "gear": 0,
+      "threeToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "nineToSplit": {
+        "better": 0,
+        "worse": 0,
+        "same": 662
+      },
+      "upper": {
+        "family": "upper",
+        "panel": "R front",
+        "column": 0,
+        "percent": 28.66076105,
+        "ratio": 1.80350622,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      },
+      "lower": {
+        "family": "lower",
+        "panel": "L hip",
+        "column": 4,
+        "percent": 9.97169809,
+        "ratio": 1.22152363,
+        "shortest": {
+          "clip": "01_04",
+          "group": "arms-low"
+        },
+        "longest": {
+          "clip": "01_02",
+          "group": "arms-low"
+        }
+      },
+      "tracked": {
+        "family": "upper",
+        "panel": "L front",
+        "column": 4,
+        "percent": 28.12241851,
+        "ratio": 1.78250876,
+        "shortest": {
+          "clip": "01_02",
+          "group": "right-step"
+        },
+        "longest": {
+          "clip": "01_04",
+          "group": "left-bent"
+        }
+      }
+    }
+  }
+}
