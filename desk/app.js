@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare the two drive estimates ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See the lighter climbing simulation ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>What would the climbing gear weigh?</h2>${source('traction-ledger.md','Study')}</div>
-    ${tractionStudy()}
+    <div class="line"><h2>Did the lighter model stop on target?</h2>${source('traction-motion.md','Study')}</div>
+    ${tractionMotion()}
+    <details id="prior-traction"><summary>What would the climbing gear weigh?</summary>
+      ${source('traction-ledger.md','Drive estimates')}${tractionStudy()}
+    </details>
     <details id="prior-weight"><summary>Why the older design failed the balance check</summary>
       ${source('weight-study.md','Earlier study')}${weightStudy()}
     </details>
@@ -479,6 +482,52 @@ function carriedMass(){
     </details>
   </section>`;
 }
+function trialHeight(kg){
+  const {limit,target,rows}=data['traction-motion'];
+  const group=rows.filter(r=>r.kg===kg);
+  const peak=Math.max(...group.map(r=>r.peak)),ok=group.every(r=>r.completed);
+  return `<div class="trial-height ${ok?'':'too-high'}">
+    <strong>${ok?'All six climbs passed the motion checks.':'All six climbs rose too high.'}</strong>
+    The highest point was ${(peak*100).toFixed(2)} cm. The target was ${100*target} cm and the study allowed up to ${(100*limit).toFixed(1)} cm.
+  </div>`;
+}
+function tractionBars(kg){
+  const {criterion,rows}=data['traction-motion'];
+  const selected=rows.filter(r=>r.kg===kg);
+  return [0.4,0.5].map(lower=>{
+    const group=selected.filter(r=>r.lower===lower);
+    const bars=[['Steady',0],['Forward',1],['Reverse',-1]].map(([label,sign])=>{
+      const {share}=group.find(r=>r.sign===sign);
+      const low=share==null||share<criterion;
+      const mark=share==null?'Unknown':(100*share).toFixed(2)+'%';
+      return `<div class="trial-row">
+        <span>${label}</span>
+        <svg aria-hidden="true" viewBox="0 0 50 16" preserveAspectRatio="none">
+          <rect y="3" width="50" height="10" fill="#d8e4ec"/>
+          <rect y="3" width="${100*share}" height="10" fill="${low?'#ad481d':'#206782'}"/>
+          <line x1="${100*criterion}" x2="${100*criterion}" y2="16" stroke="#10273a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <b>${mark}</b>
+        ${low?'<strong>Below threshold</strong>':''}
+      </div>`;
+    }).join('');
+    return `<div><h3>${lower*100}% of gear on lower body</h3>${bars}</div>`;
+  }).join('');
+}
+function tractionMotion(){
+  const {trial,criterion}=data['traction-motion'];
+  return `<div id="trial-check">
+    <p>We simulated a climb with <strong>${trial} kg of equipment</strong>. We changed how much moved with the lower body, then tested a steady climb and disturbances in both directions.</p>
+    <div class="trial-people" role="group" aria-label="Simulated wearer mass">Wearer
+      <button data-trial="60" aria-pressed="true">60 kg</button>
+      <button data-trial="120" aria-pressed="false">120 kg</button>
+    </div>
+    <div class="trial-outcome" aria-live="polite">${trialHeight(60)}</div>
+    <p>Both contacts stayed loaded. Each bar shows the lowest share of wall force carried by the less loaded of two contacts. The black line marks the ${criterion*100}% study threshold. An even split is 50%.</p>
+    <div class="trial-bars" aria-live="polite">${tractionBars(60)}</div>
+    <p class="fine">The simulation treats the equipment as two masses. We have yet to fit the parts into either distribution. ${source('traction-support.md','What still needs to fit')}</p>
+  </div>`;
+}
 function tractionStudy(){
   const study=data['traction-ledger'],target=study.trialKg;
   const range=(values,digits=1)=>{
@@ -504,7 +553,7 @@ function tractionStudy(){
   return `<div id="traction-check">
     <div><p><strong>The ${money(study.archivedCalipersUsd)} estimate covers four calipers in the older winding design.</strong> The climb simulation uses a different drive. It borrowed the old weight for comparison. We still lack a total price for either design.</p>
     <p>We compared two gearbox families for the climb. Both include the motors, battery, controls, brakes and allowances for the harness and lines.</p>
-    <p class="fine">The lighter estimate leaves about 2 kg for everything missing, including line handling. Next we will check how much of the old support weight still applies.</p></div>
+    <p class="fine">The lighter estimate leaves about 2 kg for everything missing, including line handling. The separate support study checks those assumptions.</p></div>
     <div class="traction-plot"><h3>Against the old ${target} kg trial</h3>
       <div class="traction-key"><span>Partial estimate</span><span>Old allowances</span></div>
       ${comparison}
@@ -642,6 +691,12 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    const trials=main.querySelectorAll('[data-trial]');
+    for(const button of trials)button.onclick=()=>{
+      for(const option of trials)option.setAttribute('aria-pressed',option===button);
+      $('#trial-check .trial-bars').innerHTML=tractionBars(Number(button.dataset.trial));
+      $('#trial-check .trial-outcome').innerHTML=trialHeight(Number(button.dataset.trial));
+    };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
     dividedView.mount($('#divided-check'),data);

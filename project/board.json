@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The climb uses a different drive",
-  "brief": "The four expensive calipers belong to an older design. Our lighter climbing estimate reaches about 38 kg before several missing parts, if we keep the old support assumptions. We are checking those assumptions next. The full price is still unknown.",
+  "focus": "The 60 kg model rose too high",
+  "brief": "With 40 kg of simulated gear, the lighter model went about 5 mm past the height limit in every test. The 120 kg model passed. Both kept contact with the wall. We are checking what happens as the climb slows down.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 258,
+      "title": "Why does the 60 kg model rise too far?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The high point occurs after the model switches to settling. Changing equipment distribution alone did not resolve it.",
+      "next": "Compare the steady 60 and 120 kg trajectories through the final approach. Locate where the extra rise develops and test a single virtual explanation against the unchanged controls.",
+      "source": "traction-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 257,
+      "title": "How far did the lighter model overshoot?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With a 60 kg wearer the model rose about 5.2 mm beyond the 575 mm limit before settling near 493 mm. The result barely changed when 4 kg moved between segments.",
+      "next": "Investigate the end of the climb without changing the acceptance limits.",
+      "source": "traction-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 256,
+      "title": "How does a lighter virtual climb handle disturbances?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 24 runs kept both contacts above the 10% threshold. The 60 kg model exceeded the height limit in all six conditions at both time steps. The 120 kg cases passed the motion checks.",
+      "next": "Recover the exact height reached and compare it with the target.",
+      "source": "traction-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 255,
+      "title": "Could the two old support allowances change the choice?",
+      "owner": 3,
+      "state": "Done",
+      "finding": "Including the earlier roller estimate leaves about 1.0 to 1.2 kg in the lighter 40 kg comparison. Setting aside the entire support allowance still leaves the heavier example over 40 kg.",
+      "next": "Keep installed weights and prices open. Compare two virtual distributions.",
+      "source": "traction-support.md",
+      "ask": ""
+    },
+    {
       "id": 254,
       "title": "How much of the old support estimate still applies?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The old inventory assigns 9.483 kg to interfaces and supports. That is the biggest unresolved allowance used in the comparison.",
-      "next": "Trace the four entries to their individual assumptions. Test the effect of possible overlaps and missing functions, then decide which mass distributions merit fresh virtual balance tests.",
-      "source": "traction-ledger.md",
+      "state": "Done",
+      "finding": "The old 9.483 kg included 7.983 kg for two disconnects and 1.5 kg for supports. The earlier combined allowance did not identify any deductible overlap.",
+      "next": "Compare both treatments and the old roller allowance.",
+      "source": "traction-support.md",
       "ask": ""
     },
     {
@@ -2564,6 +2604,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 258,
+      "text": "Prioritised the excess rise at the lighter endpoint before filling in the wearer range."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 257,
+      "text": "Reproduced the 12 finer trajectories and recovered maximum height separately from final rise."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 256,
+      "text": "Ran both endpoints with 40 kg of virtual equipment, two distributions, three disturbance conditions and two time steps."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 255,
+      "text": "Checked upper and whole-body allocations separately. The old disconnect pair exceeds the upper space in every tested split."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 254,
+      "text": "Reconciled all original masses across the 105 and 107 entry inventories after accounting for the reused names."
+    },
     {
       "date": "2026-12-14",
       "id": 254,

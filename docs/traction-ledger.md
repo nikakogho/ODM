@@ -53,7 +53,7 @@ Yes. As a separate stress test, assign only the motors, power, gears and brakes 
 
 Adding the old 4.96 kg limiter pair to the upper segment rules out the last two splits in both comparisons. These calculations check mass allocation alone. The old motion results used a different total. We cannot transfer their contact forces, balance results or clearances to either new case. No physical use has been evaluated.
 
-**Next decision.** Trace the 9.483 kg group to its individual allowances. Compare which functions overlap with the new estimates and what still needs separate mass. Use that evidence to decide which mass distributions warrant a fresh virtual balance test.
+The [interface audit](traction-support.md) traces the 9.483 kg group to its original entries. The [follow-up simulations](traction-motion.md) compare two distributions in both disturbance directions.
 
 ```sh
 python -B -m scripts.traction_ledger --output tmp/new-traction.json
