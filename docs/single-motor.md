@@ -2,7 +2,7 @@
 
 **Keep two motors in the baseline simulation.** One equivalent motor completed all 12 short virtual climbs, but used about 24% more battery energy at 60 kg and 44% more at 120 kg. The work delivered to the two mechanical paths changed by less than 0.01 J. Most of the extra energy went into winding heat.
 
-Both motors are already included in the [past purchase](../project/budget.json). Leaving one unused saves no new cash. Even crediting half the [2.8 kg motor allowance](traction-ledger.md) in isolation would remove just 1.4 kg before counting any new parts. The [earlier mass comparison](system-screen.md) with a different harness, full rope, frame and rollers starts at 31.93 kg. Neither a lighter assembly nor a lower price has been demonstrated. Compare the weight and price of the **same inventory** next, starting with the expensive, heavy component pairs. Leave actual spending unchanged.
+Both motors are already included in the [past purchase](../project/budget.json). Leaving one unused saves no new cash. Even crediting half the [2.8 kg motor allowance](traction-ledger.md) in isolation would remove just 1.4 kg before counting any new parts. The [earlier mass comparison](system-screen.md) with a different harness, full rope, frame and rollers starts at 31.93 kg. Neither a lighter assembly nor a lower price has been demonstrated. The [matched inventory comparison](basket-limits.md) checks how far changing those component pairs could get us. Leave actual spending unchanged.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Results](../project/single-motor.json) | [Equal travel](equal-motion.md) | [Price examples](drive-prices.md)
 

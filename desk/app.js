@@ -1341,6 +1341,22 @@ function weightStudy(){
       <p class="fine">Catalogue comparison only. No purchase proposed.</p></div>
     </div>`;
 }
+function pairLimits(index,which){
+  const p=data['basket-limits'],r=p.stock[index],c=r.cases[which];
+  const unknown=Object.entries(r.wornGrams).filter(([,g])=>g===null).map(([s])=>s);
+  const range=values=>[...new Set(values.map(v=>v.toFixed(2)))].join(' to ')+' kg';
+  const cash=c.roomUsd<0?`Already ${money(-c.roomUsd)} above the old target before replacements.`:
+    `${money(c.roomUsd)} left for replacements and all missing costs combined.`;
+  const after=c.afterCellsUsd.map(n=>money(n)).join(' or ');
+  return `<div class="basket-limits">
+    <div><b>${range(r.partialKg)} before changes</b>
+      <p>Includes ${p.metres} m of rope, frame and roller allowances and one harness.${unknown.length?
+        ' Only M/L has a recorded weight. Weights for '+esc(unknown.join(' and '))+' remain unknown.':''}</p></div>
+    <div><b>${cash}</b>
+      <p>The replacements and everything still missing would need to fit within ${range(c.roomKg)}.</p></div>
+  </div>
+  <p class="fine">After allowing for battery cells alone, the balance would be <b>${after}</b>. Both listings showed sold out.${c.afterCellsUsd.some(v=>v<0)?' Negative amounts mean a shortfall.':''}</p>`;
+}
 function basketResult(index){
   const p=data['drive-prices'],r=p.stock[index];
   const entries=[['Already paid',p.paidUsd],['Rope and harness stock',r.harnessAndLineUsd],['Two limiters',p.limiterPairUsd],['Two gearboxes',p.gearPairUsd],['Two brakes',p.brakePairUsd]];
@@ -1349,17 +1365,24 @@ function basketResult(index){
       <div class="line fine basket-new"><span>New items only</span><b>${money(r.newListedUsd)}</b></div></div>
     <div><b>${esc(r.harness)} · ${esc(r.sizes[0].join(' + '))}</b>
       <p>${r.outside.toLocaleString('en-US')} of ${p.sample.toLocaleString('en-US')} survey heights fall outside these sizes. The other records still need a fit check. Only one harness is worn at a time.</p>
-      <p>Battery, frame, installation, protection and review costs are still missing.</p></div></div>`;
+      <p>The complete battery, frame, installation, protection and review still need prices.</p></div></div>`;
 }
 function driveBasket(){
   const p=data['drive-prices'],q=data['equal-motion'].price;
   return `<section class="card inset wide" id="drive-prices">
-    <div class="line"><h2>Can a cheaper harness close the gap?</h2>${source('drive-prices.md','Price check')}</div>
+    <div class="line"><h2>What would have to get lighter and cheaper?</h2>${source('drive-prices.md','Price check')}</div>
     <p>The three drive component pairs, rope and previous spending already exceed ${money(p.historicalUsd)} by ${money(-p.beforeHarnessUsd)} before any harness. The examples include open-box gears and used brakes. No purchase proposed.</p>
-    <p id="gear-credit">Even subtracting one gearbox (${money(q.gearUsd)}) from the cheapest listed basket leaves ${money(q.reducedNewUsd)} in new items and ${money(q.reducedPartialUsd)} including past spending. No saving is confirmed. ${source('equal-motion.md','Why equal travel still uses two drives')}</p>
+    <p class="fine" id="gear-credit">Even subtracting one gearbox (${money(q.gearUsd)}) from the cheapest listed basket leaves ${money(q.reducedNewUsd)} in new items and ${money(q.reducedPartialUsd)} including past spending. No saving is confirmed. ${source('equal-motion.md','Why equal travel still uses two drives')}</p>
     <label for="basket-choice">Harnesses sharing the same drive</label>
     <select id="basket-choice">${p.stock.map((r,i)=>`<option value="${i}" ${i===3?'selected':''}>${esc(r.harness)} · ${r.count} size${r.count===1?'':'s'}</option>`).join('')}</select>
     <div aria-live="polite" id="basket-result">${basketResult(3)}</div>
+    <div class="limit-study">
+      <label for="pair-choice">Which parts would change?</label>
+      <select id="pair-choice">${data['basket-limits'].stock[0].cases.map((c,i)=>
+        `<option value="${i}" ${i===3?'selected':''}>${c.change.map(g=>({brake:'Brakes',gear:'Gearboxes',limiter:'Limiters'})[g]).join(' + ')}</option>`).join('')}</select>
+      <div aria-live="polite" id="pair-result">${pairLimits(3,3)}</div>
+      <p class="fine">Compared with 30 kg of equipment and $2,000 including past spending. All functions still need to be covered. ${source('basket-limits.md','Check weights and assumptions')}</p>
+    </div>
     <p class="fine">A separate, unverified powered ascender listing would cost ${money(p.integrated[1].pairUsd)} for two even if the discount applied twice. Its weight and functions are unknown.</p>
   </section>`;
 }
@@ -1485,7 +1508,13 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
-    $('#basket-choice').onchange=e=>$('#basket-result').innerHTML=basketResult(e.target.value);
+    const stock=$('#basket-choice'),pairs=$('#pair-choice');
+    const updateLimits=()=>$('#pair-result').innerHTML=pairLimits(stock.value,pairs.value);
+    stock.onchange=()=>{
+      $('#basket-result').innerHTML=basketResult(stock.value);
+      updateLimits();
+    };
+    pairs.onchange=updateLimits;
     const filters=main.querySelectorAll('[data-range-case]');
     for(const selected of filters)selected.onclick=()=>{
       for(const entry of filters)entry.setAttribute('aria-pressed',entry===selected);

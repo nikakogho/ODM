@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Keep two motors in the simulation",
-  "brief": "One motor completed the same half-metre climb but used about 24% more battery energy at 60 kg and 44% more at 120 kg. Both motors are already paid for. Next we will check which parts could make the rig both lighter and cheaper.",
+  "focus": "The example rig exceeds the simulated weight",
+  "brief": "With 40 m of rope, one full-body harness and a frame allowance, the estimate is already 32.1 to 32.3 kg and $2,411 including $416 spent. The simulation assumed 30 kg. We are comparing lighter, cheaper brakes and gearboxes together.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 332,
+      "title": "Can lighter brake and gearbox examples close both gaps?",
+      "owner": 3,
+      "state": "Next",
+      "finding": "The one-size comparison leaves about 8.89 kg and $572 to $628 for both replacement pairs and all outstanding items after the battery cell examples. Two sizes leave about half the money.",
+      "next": "Check the strongest alternatives with documented price and mass, including integrated options, against the same inventory. Keep missing functions explicit. Stop when a materially different comparison emerges or the listings cannot establish one. Do not repeat layout tuning without a better inventory.",
+      "source": "basket-limits.md",
+      "ask": ""
+    },
+    {
       "id": 331,
       "title": "What would a cheaper, lighter drive have to replace?",
       "owner": 3,
-      "state": "Next",
-      "finding": "Leaving an already purchased motor unused saves no new cash. The cheapest harness example and the 30 kg study use different inventory assumptions.",
-      "next": "Reconcile the same harness, rope, support and drive items by cost and mass. Identify the smallest groups that would need to change to reach both comparisons, retain unpriced gaps and stop exploring substitutions that cannot bridge the difference.",
-      "source": "single-motor.md",
+      "state": "Done",
+      "finding": "The EXPERT M/L, 40 m of rope, frame and drive examples total 32.11 to 32.31 kg and $2,411.31 including prior spending. For two sizes, changing both brake and gear pairs leaves $252 to $308 after the cell examples for replacements and every open cost. Both cell prices are sold-out examples.",
+      "next": "Compare alternatives for those two groups together. With three sizes, all three groups would need different prices under these assumptions.",
+      "source": "basket-limits.md",
       "ask": ""
     },
     {
@@ -3334,6 +3344,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 331,
+      "text": "Joined the same stock and worn inventory for all six harness options. Checked 42 replacement scenarios and two battery cell prices. Kept unknown sizes and incomplete costs visible in Budget."
+    },
     {
       "date": "2026-12-14",
       "id": 330,

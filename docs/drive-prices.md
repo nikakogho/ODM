@@ -4,6 +4,8 @@
 
 [Budget comparison](http://127.0.0.1:8765/#budget) · [Dated inputs](../project/price-inputs.json) · [Calculated prices](../project/drive-prices.json) · [Earlier weights](system-screen.md)
 
+[Compare the same inventory by mass and price](basket-limits.md) to see how much is left for replacement parts, battery cells and missing costs.
+
 ## What changed
 
 On 14 December 2026 we added two missing price comparisons to the [separate drive](drive-comparison.md). Assume reuse of the optional Flipsky purchase with no new motor or controller charge. The examples test price sensitivity only. There is no selection, order or evidence of suitability for carrying people.

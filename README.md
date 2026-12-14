@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Making both sides move together](docs/equal-motion.md)** cut peak tilt by about 90% in the simulated sideways disturbance. The load became less even. This still uses two motors. Even subtracting one gearbox from the cheapest partial estimate leaves $2,171.32 including past spending. The [one-motor simulation](docs/single-motor.md) used about 24% more battery energy at 60 kg and 44% more at 120 kg for the same half metre. Keep two motors as the baseline. Next, compare cost and mass for the same inventory.
+**[Compare brakes and gearboxes together](docs/basket-limits.md)**. Counting the same example harness, rope and drive puts the partial estimate at 32.11 to 32.31 kg and $2,411.31 including $416.29 spent. The [budget view](http://127.0.0.1:8765/#budget) shows what is left for replacements and unfinished work as you change the harness stock. No purchase proposed.
+
+**[Making both sides move together](docs/equal-motion.md)** cut peak tilt by about 90% in the simulated sideways disturbance. The load became less even. This still uses two motors. Even subtracting one gearbox from the cheapest partial estimate leaves $2,171.32 including past spending. The [one-motor simulation](docs/single-motor.md) used about 24% more battery energy at 60 kg and 44% more at 120 kg for the same half metre. Keep two motors as the baseline.
 
 [The earlier simulation completed a climb and return](docs/return-trip.md) at 60 and 120 kg with 30 kg of assumed gear. [Interrupting both drives during descent](docs/descent-loss.md) produced drops of about 4.5 and 7.8 cm with immediate detection. One coarse run failed an energy check. The model leaves ground contact disabled. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
 

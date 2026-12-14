@@ -1,0 +1,903 @@
+{
+  "sources": {
+    "project/basket-inputs.json": "b4b153ba64ef6f5b842466fb10b7ccb9225f05c7cfa65e14a7b0b6b9c6080a4d",
+    "project/drive-prices.json": "69d6c45936cb613f80300df1f20bfe1da4fcfe561c9fa3aed840ecf4311c3ad8",
+    "project/system-screen.json": "f5eb82bc7fcda63630b8b8da87cf59c2b3fa49e5f1419e3233f163a5cf929366",
+    "project/drive-comparison.json": "994b06c37425cdcdfd0d0cf3bc07fc69c5ceaed093b73b6156081db59c499653",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/price-inputs.json": "02e2e686227565f852c062b244cddc9e8d43804645bc5ac9cb893a8bf26ba31d",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "scripts/basket_limits.py": "c003dba63f6917d27d9192364b7865efca2e1cdd9e4677acf9828a7faba6e331"
+  },
+  "checked": "2026-12-14",
+  "metres": 40,
+  "lineKg": 3.28,
+  "cells": {
+    "examplesUsd": [
+      167.72,
+      223.72
+    ],
+    "maxKg": 1.96,
+    "allowanceLeftAtMaxKg": 0.54,
+    "packPriceUsd": null
+  },
+  "supportKg": 3.45934,
+  "fixedKg": {
+    "motor": 2.8,
+    "power": 2.5,
+    "controller": 0.8,
+    "other": 1.2
+  },
+  "groups": {
+    "brake": {
+      "kg": [
+        5.8,
+        5.8
+      ],
+      "usd": 727.1
+    },
+    "gear": {
+      "kg": [
+        5.2,
+        5.4
+      ],
+      "usd": 479.98
+    },
+    "limiter": {
+      "kg": [
+        4.96,
+        4.96
+      ],
+      "usd": 258.0
+    }
+  },
+  "historicalUsd": 2000.0,
+  "trialKg": 30,
+  "paidUsd": 416.29,
+  "stock": [
+    {
+      "harness": "AVAO",
+      "count": 1,
+      "wornGrams": {
+        "1": 1975
+      },
+      "partialKg": [
+        31.97434,
+        32.17434
+      ],
+      "noLineKg": [
+        28.69434,
+        28.89434
+      ],
+      "noSupportKg": [
+        28.515,
+        28.715
+      ],
+      "listedNewUsd": 2254.98,
+      "withPaidUsd": 2671.27,
+      "outside": 1346,
+      "minimum": 1,
+      "minimumWithCells": [
+        2,
+        2
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": 55.83,
+          "roomKg": [
+            3.62566,
+            3.82566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            -111.89,
+            -167.89
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": -191.29,
+          "roomKg": [
+            3.22566,
+            3.22566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -359.01,
+            -415.01
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -413.27,
+          "roomKg": [
+            2.78566,
+            2.98566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -580.99,
+            -636.99
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": 535.81,
+          "roomKg": [
+            9.02566,
+            9.02566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            368.09,
+            312.09
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": 313.83,
+          "roomKg": [
+            8.58566,
+            8.78566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            146.11,
+            90.11
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 66.71,
+          "roomKg": [
+            8.18566,
+            8.18566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            -101.01,
+            -157.01
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 793.81,
+          "roomKg": [
+            13.98566,
+            13.98566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            626.09,
+            570.09
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "AVAO",
+      "count": 2,
+      "wornGrams": {
+        "0": 1935,
+        "2": 2075
+      },
+      "partialKg": [
+        31.93434,
+        32.27434
+      ],
+      "noLineKg": [
+        28.65434,
+        28.99434
+      ],
+      "noSupportKg": [
+        28.475,
+        28.815
+      ],
+      "listedNewUsd": 2834.93,
+      "withPaidUsd": 3251.22,
+      "outside": 403,
+      "minimum": 3,
+      "minimumWithCells": [
+        3,
+        null
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": -524.12,
+          "roomKg": [
+            3.52566,
+            3.86566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -691.84,
+            -747.84
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": -771.24,
+          "roomKg": [
+            3.12566,
+            3.26566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -938.96,
+            -994.96
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -993.22,
+          "roomKg": [
+            2.68566,
+            3.02566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1160.94,
+            -1216.94
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": -44.14,
+          "roomKg": [
+            8.92566,
+            9.06566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -211.86,
+            -267.86
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": -266.12,
+          "roomKg": [
+            8.48566,
+            8.82566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -433.84,
+            -489.84
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": -513.24,
+          "roomKg": [
+            8.08566,
+            8.22566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -680.96,
+            -736.96
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 213.86,
+          "roomKg": [
+            13.88566,
+            14.02566
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            46.14,
+            -9.86
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "AVAO",
+      "count": 3,
+      "wornGrams": {
+        "0": 1935,
+        "1": 1975,
+        "2": 2075
+      },
+      "partialKg": [
+        31.93434,
+        32.27434
+      ],
+      "noLineKg": [
+        28.65434,
+        28.99434
+      ],
+      "noSupportKg": [
+        28.475,
+        28.815
+      ],
+      "listedNewUsd": 3414.88,
+      "withPaidUsd": 3831.17,
+      "outside": 403,
+      "minimum": null,
+      "minimumWithCells": [
+        null,
+        null
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": -1104.07,
+          "roomKg": [
+            3.52566,
+            3.86566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1271.79,
+            -1327.79
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": -1351.19,
+          "roomKg": [
+            3.12566,
+            3.26566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1518.91,
+            -1574.91
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -1573.17,
+          "roomKg": [
+            2.68566,
+            3.02566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1740.89,
+            -1796.89
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": -624.09,
+          "roomKg": [
+            8.92566,
+            9.06566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -791.81,
+            -847.81
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": -846.07,
+          "roomKg": [
+            8.48566,
+            8.82566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1013.79,
+            -1069.79
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": -1093.19,
+          "roomKg": [
+            8.08566,
+            8.22566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -1260.91,
+            -1316.91
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": -366.09,
+          "roomKg": [
+            13.88566,
+            14.02566
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -533.81,
+            -589.81
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "EXPERT",
+      "count": 1,
+      "wornGrams": {
+        "M/L": 2110
+      },
+      "partialKg": [
+        32.10934,
+        32.30934
+      ],
+      "noLineKg": [
+        28.82934,
+        29.02934
+      ],
+      "noSupportKg": [
+        28.65,
+        28.85
+      ],
+      "listedNewUsd": 1995.02,
+      "withPaidUsd": 2411.31,
+      "outside": 1395,
+      "minimum": 1,
+      "minimumWithCells": [
+        1,
+        1
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": 315.79,
+          "roomKg": [
+            3.49066,
+            3.69066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            148.07,
+            92.07
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": 68.67,
+          "roomKg": [
+            3.09066,
+            3.09066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            -99.05,
+            -155.05
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -153.31,
+          "roomKg": [
+            2.65066,
+            2.85066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -321.03,
+            -377.03
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": 795.77,
+          "roomKg": [
+            8.89066,
+            8.89066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            628.05,
+            572.05
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": 573.79,
+          "roomKg": [
+            8.45066,
+            8.65066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            406.07,
+            350.07
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 326.67,
+          "roomKg": [
+            8.05066,
+            8.05066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            158.95,
+            102.95
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 1053.77,
+          "roomKg": [
+            13.85066,
+            13.85066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            886.05,
+            830.05
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "EXPERT",
+      "count": 2,
+      "wornGrams": {
+        "M/L": 2110,
+        "XL": null
+      },
+      "partialKg": [
+        32.10934,
+        32.30934
+      ],
+      "noLineKg": [
+        28.82934,
+        29.02934
+      ],
+      "noSupportKg": [
+        28.65,
+        28.85
+      ],
+      "listedNewUsd": 2315.01,
+      "withPaidUsd": 2731.3,
+      "outside": 403,
+      "minimum": 2,
+      "minimumWithCells": [
+        2,
+        2
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": -4.2,
+          "roomKg": [
+            3.49066,
+            3.69066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -171.92,
+            -227.92
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": -251.32,
+          "roomKg": [
+            3.09066,
+            3.09066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -419.04,
+            -475.04
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -473.3,
+          "roomKg": [
+            2.65066,
+            2.85066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -641.02,
+            -697.02
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": 475.78,
+          "roomKg": [
+            8.89066,
+            8.89066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            308.06,
+            252.06
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": 253.8,
+          "roomKg": [
+            8.45066,
+            8.65066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            86.08,
+            30.08
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 6.68,
+          "roomKg": [
+            8.05066,
+            8.05066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            -161.04,
+            -217.04
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 733.78,
+          "roomKg": [
+            13.85066,
+            13.85066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            566.06,
+            510.06
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "EXPERT",
+      "count": 3,
+      "wornGrams": {
+        "S": null,
+        "M/L": 2110,
+        "XL": null
+      },
+      "partialKg": [
+        32.10934,
+        32.30934
+      ],
+      "noLineKg": [
+        28.82934,
+        29.02934
+      ],
+      "noSupportKg": [
+        28.65,
+        28.85
+      ],
+      "listedNewUsd": 2635.0,
+      "withPaidUsd": 3051.29,
+      "outside": 11,
+      "minimum": 2,
+      "minimumWithCells": [
+        3,
+        3
+      ],
+      "cases": [
+        {
+          "change": [
+            "brake"
+          ],
+          "roomUsd": -324.19,
+          "roomKg": [
+            3.49066,
+            3.69066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -491.91,
+            -547.91
+          ]
+        },
+        {
+          "change": [
+            "gear"
+          ],
+          "roomUsd": -571.31,
+          "roomKg": [
+            3.09066,
+            3.09066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -739.03,
+            -795.03
+          ]
+        },
+        {
+          "change": [
+            "limiter"
+          ],
+          "roomUsd": -793.29,
+          "roomKg": [
+            2.65066,
+            2.85066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -961.01,
+            -1017.01
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear"
+          ],
+          "roomUsd": 155.79,
+          "roomKg": [
+            8.89066,
+            8.89066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            -11.93,
+            -67.93
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "limiter"
+          ],
+          "roomUsd": -66.19,
+          "roomKg": [
+            8.45066,
+            8.65066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -233.91,
+            -289.91
+          ]
+        },
+        {
+          "change": [
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": -313.31,
+          "roomKg": [
+            8.05066,
+            8.05066
+          ],
+          "positive": false,
+          "afterCellsUsd": [
+            -481.03,
+            -537.03
+          ]
+        },
+        {
+          "change": [
+            "brake",
+            "gear",
+            "limiter"
+          ],
+          "roomUsd": 413.79,
+          "roomKg": [
+            13.85066,
+            13.85066
+          ],
+          "positive": true,
+          "afterCellsUsd": [
+            246.07,
+            190.07
+          ]
+        }
+      ]
+    }
+  ],
+  "completeKg": null,
+  "completeUsd": null,
+  "compatible": null
+}
