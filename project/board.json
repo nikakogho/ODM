@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Higher pull points delayed the tilt",
-  "brief": "All eight straight climbs finished. Raising the pull points delayed the fault, but the model still tipped too far in all 16 sideways tests. We are checking where the lines would cross moving arms before testing another layout.",
+  "focus": "Higher lines still need room for support",
+  "brief": "Raising the lines by 30 cm kept them farther from moving arms. Adding a straight support back to the waist erased that benefit. We will compare paths from the torso before running more climb simulations.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 306,
+      "title": "Can the torso support the higher points without crowding the arms?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The straight link back to waist height occupied much of the same space as the old line. The climbing model cannot see the link.",
+      "next": "Compare direct routes from the existing torso geometry with the original waist route. Include both arms, the trunk and the whole path. Check the body drawings as well as the recorded movement. Stop at a repeatable obstruction or a candidate for a coupled motion test. Preserve gaps in coverage.",
+      "source": "line-clearance.md",
+      "ask": ""
+    },
+    {
       "id": 305,
       "title": "Where can the lines go without crossing moving arms?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The higher positions delayed the fault. The climbing solver has two body segments and cannot see the hands, arms or full harness. A higher point also moved outward and toward the wall.",
-      "next": "Map the original, raised and higher comparison points into the existing full-body movement data. Screen both line paths against arm and hand motion. Preserve missing frames and sensitivity to waist registration and clearance. Stop at a repeatable conflict or a shortlist for the next motion comparison. Do not treat missing geometry as free space.",
-      "source": "raised-response.md",
+      "state": "Done",
+      "finding": "At a 50 mm gap, the original lines approached arms in 12 of 33 and 13 of 34 usable intervals. Raising them 30 cm reduced that to zero and one. Including a straight support back to the original points brought it to 13 and 14. Only five and six intervals were complete.",
+      "next": "Keep the 30 cm point as a virtual comparison only. Test the support and the line together. One recorded climber cannot establish fit.",
+      "source": "line-clearance.md",
       "ask": ""
     },
     {
@@ -3074,6 +3084,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 305,
+      "text": "Compared both free lines with moving arms and hands, then included a straight support to the waist. The support erased the improvement at the 50 mm comparison distance. Moved torso routing ahead of further height simulations."
+    },
     {
       "date": "2026-12-14",
       "id": 304,

@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Higher pull points delayed the tilt fault](docs/raised-response.md)** by 0.27–1.20 seconds. All eight straight climbs finished, but all 16 sideways tests still failed. Before another height change, we will check where both lines pass relative to moving arms and hands.
+**[The support still crowds the arms](docs/line-clearance.md)** in the virtual replay. Raising the lines by 30 cm removed most close approaches. Adding straight supports to the original waist points erased the gain. Compare routes from the torso next. Most of the recorded motion did not fit the virtual wall.
+
+**[Higher pull points delayed the tilt fault](docs/raised-response.md)** by 0.27–1.20 seconds. All eight straight climbs finished, but all 16 sideways tests still failed.
 
 [Sharing one command](docs/common-command.md) delayed the tilt fault under a sustained disturbance. Both versions use two simulated drives.
 

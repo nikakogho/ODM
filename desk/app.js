@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check both line paths against moving arms and hands.</span></li>
+    <li class="now"><b>Working now</b><span>Compare support paths around the arms and torso.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -193,6 +193,31 @@ function pulseCurve(kg,mode){
       <b class="pulse-shared">Raised</b><strong>${result}</strong>
     </div>
   </figure>`;
+}
+function clearanceResult(kg,probe){
+  const report=data['line-clearance'], item=report.cases[kg], i=report.probes.indexOf(probe);
+  const rows=item.reference.rows;
+  const n=item.reference.windows;
+  return `<p>One climber, two recordings. We could use parts of ${n} of ${report.scheduled} one-second intervals. Only ${item.reference.complete} were complete.</p>
+    <p>Intervals with a line or support within ${probe} mm of an arm or hand marker segment</p>
+    <div class="gap-legend"><span>Line alone</span><span>With straight support</span></div>
+    ${rows.map((r,j)=>{
+      const counts=[r.windows[i],item.linked.rows[j].windows[i]];
+      return `<div class="gap-row"><strong>${j?'+'+r.height/10+' cm':'Original'}</strong>
+        ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
+    }).join('')}
+    <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function clearancePanel(){
+  return `<details class="source-list gap-panel"><summary>Why do the arms still get in the way?</summary>
+    <div class="pulse-choices"><label>Model start
+      <select id="gap-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+      <label>Distance to check
+      <select id="gap-probe">${data['line-clearance'].probes.map(p=>`<option value="${p}"${p===50?' selected':''}>${p} mm</option>`).join('')}</select></label>
+    </div>
+    <div id="gap-result" aria-live="polite">${clearanceResult(60,50)}</div>
+    ${source('line-clearance.md','See the geometry and missing frames')}
+  </details>`;
 }
 function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Did higher pull points help?</summary>
@@ -281,6 +306,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${clearancePanel()}
       ${rollPanel()}
       ${turnPanel()}
       ${systemScreen()}
@@ -1090,6 +1116,8 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(['gap-person','gap-probe'].includes(e.target.id))
+    $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
   if(['roll-person','roll-mode'].includes(e.target.id))
     $('#roll-result').innerHTML=rollResult(Number($('#roll-person').value),$('#roll-mode').value);
   if(e.target.id==='turn-case')$('#turn-result').innerHTML=turnChart(e.target.value);
