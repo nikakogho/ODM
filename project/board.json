@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One adjustment kept both rows loaded in all 12 virtual holds",
-  "brief": "The fixed frame missed four cases. Moving both rows together worked at 60 and 120 kg, but we knew each starting position in advance. Next we will predict the setting for a 90 kg model.",
+  "focus": "Five of six models missed contact at the start",
+  "brief": "All six settled into a hold. Only the 120 kg model with 30 kg of gear met the contact rule from the first instant. We will test whether changing the starting distance prevents the gap and reduces the initial force spike.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 343,
+      "title": "Can a different starting distance prevent the contact gap?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The original pose left both rows clear of the wall at 60 and 90 kg. The simulation then produced a short force spike as contact began.",
+      "next": "Use the initial line reactions to predict a single starting distance for each virtual case before solving the motion. Retain the frame, orientations and attachment positions. Compare against all six original preparations at the same three steps, preserving failed starts and peak sensitivity. Stop before ascent.",
+      "source": "contact-entry.md",
+      "ask": ""
+    },
+    {
+      "id": 342,
+      "title": "Can the model reach the hold without the earlier wall support?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Only the 120 kg model with 30 kg of gear met the contact rule throughout preparation. The other five missed it for up to 165 ms. All six held through the last second at three time steps. The largest initial force spikes still depend on step size.",
+      "next": "Keep the five failures. Test whether choosing the initial wall distance from the starting forces avoids gaps before repeating an ascent.",
+      "source": "contact-entry.md",
+      "ask": ""
+    },
+    {
       "id": 341,
       "title": "Can we predict a setting for a 90 kg model?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The four starting settings came from the same cases used to test them. The intermediate result is unknown.",
-      "next": "Freeze the mean frame and use the midpoint of the 60 and 120 kg offsets for each gear load. Prepare independent 90 kg starts without using their contact positions to tune the frame. Check zero and both 2 mm shifts at both steps. Stop at failure or a complete comparison before ascent.",
-      "source": "shared-depth.md",
+      "state": "Done",
+      "finding": "The predicted setting and the unadjusted mean both passed every prepared hold for 90 kg at both steps. This mass alone cannot show a benefit from adjustment.",
+      "next": "Check whether the same points can support preparation from the original pose without first using the active wall model.",
+      "source": "midpoint.md",
       "ask": ""
     },
     {
@@ -3434,6 +3454,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 342,
+      "text": "Used the same four contacts from the beginning in 18 preparations. Five of six starts violated the initial rule. All eventually held. Retained the force traces and the sensitivity of the peak to the integration step."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 341,
+      "text": "Compared 24 holds on new 90 kg starts. Both the predicted and the fixed settings passed with 25 and 30 kg of gear. Both use the same interpolated line positions."
+    },
     {
       "date": "2026-12-14",
       "id": 340,

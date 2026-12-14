@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Getting into position](docs/contact-entry.md)** is still unresolved. With four wall points in place from the beginning, all six virtual cases eventually held. Only one maintained the required contact throughout. The [90 kg prediction](docs/midpoint.md) and the fixed frame both worked when starting already balanced.
+
 **[One adjustment for both rows](docs/shared-depth.md)** kept all four wall points loaded in 12 of 12 simulated holds after [softening the contacts](docs/soft-contact.md). The fixed average held in eight. Each setting used prior knowledge of the balanced position. Next we will check a prediction for 90 kg.
 
 **[Starting position matters](docs/start-shift.md)**. Shifting the already balanced 60 kg model 2 mm away from the wall immediately unloaded both upper points with all three gear loads. The 120 kg model held at that shift. Next we will test how much this depends on the assumed contact stiffness.

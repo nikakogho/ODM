@@ -29,6 +29,8 @@ Both versions retain the softer model's stiffness, damping and capacity. Body st
 
 Freeze the frame and interpolate only the offsets for an unseen 90 kg virtual body. The predictions are +2.30489 mm with 30 kg of gear and -2.30489 mm with 25 kg B. Compare those settings before fitting any new geometry. Even a pass would leave the model's dependence on a prepared pose unresolved.
 
+The [90 kg check](midpoint.md) found both the prediction and the fixed setting held. [Starting with the four points already installed](contact-entry.md) exposed a different problem before the hold.
+
 ## Reproduce
 
 Start from the [earlier runs](soft-contact.md#reproduce) and write to a new output file. Tests read the public summaries.

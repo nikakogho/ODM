@@ -715,9 +715,35 @@ function contactComparison(){
     <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. The forces came from virtual points. Their supporting frame was absent.</p>
     ${source('wide-contact.md','See the motion and contact checks')}`;
 }
+function entryPlot(kg,mode){
+  const r=data['contact-entry'][kg][mode];
+  const top=Math.ceil(r.peakN/50)*50;
+  const peakVisible=r.peakMs<=500;
+  const spread=r.peakMax-r.peakMin>=.1?` Peaks ranged from ${r.peakMin.toFixed(1)} to ${r.peakMax.toFixed(1)} N across time steps.`:'';
+  const path=i=>r.samples.map((p,n)=>(n?'L':'M')+(37+p[0]*.53).toFixed(1)+' '+(124-p[i]/top*108).toFixed(2)).join(' ');
+  return `<h3>Starting from the original pose</h3>
+    <p>${r.continuous?'Both rows carried enough force from the first instant.':
+      'The model missed the continuous contact test. Both rows first carried enough force after '+r.firstMs+' ms.'}
+      ${r.lateHold?'Contact held through the final second at all three time steps.':'The final hold needs review.'}</p>
+    <figure class="pulse-chart entry-chart">
+      <figcaption>Wall force in the first half second</figcaption>
+      <svg viewBox="0 0 316 151" role="img" aria-label="Row forces, peak of ${Math.round(r.peakN)} newtons on one row during preparation">
+        <path d="M37 16H302 M37 70H302 M37 124H302" stroke="#d0dce1" fill="none"/>
+        <text x="31" y="20" text-anchor="end">${top}</text><text x="31" y="74" text-anchor="end">${top/2}</text>
+        <text x="31" y="128" text-anchor="end">0</text>
+        <text x="37" y="144">0 ms</text><text x="169" y="144" text-anchor="middle">250</text><text x="302" y="144" text-anchor="end">500 ms</text>
+        <path d="${path(1)}" fill="none" stroke="#11645a" stroke-width="2.4"/>
+        <path d="${path(2)}" fill="none" stroke="#99501f" stroke-width="2.4" stroke-dasharray="6 3"/>
+        ${peakVisible?`<circle cx="${37+r.peakMs*.53}" cy="${124-r.peakN/top*108}" r="4" stroke="white" fill="#142f45"/>`:''}
+      </svg>
+      <div><b class="pulse-shared">Lower row (N)</b><b class="pulse-separate">Upper row (N)</b></div>
+    </figure>
+    <p>${peakVisible?'The dot marks the peak':'The peak fell outside the plot'} at ${r.peakMs} ms. One row reached ${r.peakN.toFixed(1)} N at the finest time step. The lines sample every 5 ms.${spread}</p>`;
+}
 function depthResult(kg,mode){
-  const variants={...data['soft-contact'][kg][mode],...data['shared-depth'][kg][mode]};
-  const rows=[['fixed','Fixed'],['translated','Together'],['separate','Separate']].map(([id,label])=>{
+  const variants=kg==='90'?data.midpoint[kg][mode]:{...data['soft-contact'][kg][mode],...data['shared-depth'][kg][mode]};
+  const choices=kg==='90'?[['fixed','Fixed'],['predicted','Predicted']]:[['fixed','Fixed'],['translated','Together'],['separate','Separate']];
+  const rows=choices.map(([id,label])=>{
     const cells=[-2,0,2].map(mm=>{
       const {status,share}=variants[id][mm];
       const value=status==='passed'?(share*100).toFixed(1)+'%':({separation:'Lost',share:'Low'}[status]||'Check');
@@ -725,22 +751,25 @@ function depthResult(kg,mode){
     });
     return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
   });
-  return `<table aria-label="Weakest row share at ${kg} kg with ${mode==='allocated'?25:30} kg of gear">
+  return `${entryPlot(kg,mode)}<h3>Starting already balanced</h3>
+    <table aria-label="Weakest row share at ${kg} kg with ${mode==='allocated'?25:30} kg of gear">
     <thead><tr><th scope="col">Rows</th><th scope="col">2 mm away</th><th scope="col">Start</th><th scope="col">2 mm closer</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table>`;
 }
 function depthPanel(){
-  if(!data['shared-depth']||!data['soft-contact'])return '';
+  if(!data['shared-depth']||!data['soft-contact']||!data['contact-entry'])return '';
   return `<section class="shift-panel depth-panel">
-    <h3>Can the two rows move together?</h3>
-    <p>We tried softer wall contacts on the balanced model. We left the rows fixed, moved both together or set each separately. Then we shifted the body.</p>
+    <h3>Can the model get into position?</h3>
+    <p>Two rows of wall contacts move together. Compare starting with them in place against adding them after the model is already balanced. Both lines start attached and under tension.</p>
     <div class="pulse-choices">
-      <label>Wearer <select id="depth-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+      <label>Wearer <select id="depth-person"><option value="60">60 kg</option><option value="90">90 kg</option><option value="120">120 kg</option></select></label>
       <label>Gear <select id="depth-load"><option value="allocated">25 kg B</option><option value="reference">30 kg</option></select></label>
     </div>
     <div id="depth-result" aria-live="polite">${depthResult('60','allocated')}</div>
     <p>Each percentage shows the smallest share of wall force carried by either row during a four-second hold. Both time steps had to pass. <b>Low</b> means below 10%. <b>Lost</b> means a point unloaded.</p>
-    <p>Moving both rows together held in all 12 cases. The model used a different setting for each wearer and gear combination. We still need a way to choose it without knowing the balanced position first.</p>
+    <p>At 60 and 120 kg we knew the balance position beforehand. At 90 kg we predicted the setting from those two cases. The fixed frame also held at 90 kg.</p>
+    ${source('contact-entry.md','See how contact began')}
+    ${source('midpoint.md','Check the prediction for 90 kg')}
     ${source('shared-depth.md','Compare the three settings')}
     ${source('soft-contact.md','How the softer model works')}
   </section>`;
@@ -790,9 +819,9 @@ function loadComparison(){
 }
 function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Wall contact, fit and climbing motion</summary>
+    ${depthPanel()}
     ${contactFit()}
     ${contactComparison()}
-    ${depthPanel()}
     ${shiftPanel()}
     <h3>Earlier tests with two wall contacts</h3>
     ${loadComparison()}
