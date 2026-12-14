@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "How far the model dropped after an interruption",
-  "brief": "With immediate detection, the simulated drop reached 4.5 cm at 60 kg and 7.8 cm at 120 kg. The coarsest 120 kg run failed an energy check. The two finer steps agreed. This leaves a real blackout and recovery untested.",
+  "focus": "Moving both sides together reduced tilt",
+  "brief": "Peak tilt fell about 90% in the sideways simulation. The lines carried less even loads. We still used two motors, and even subtracting one gearbox leaves the cheapest partial estimate at $2,171 including past spending.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 330,
+      "title": "Could one modeled motor cover the combined demand?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Equal movement worked with two identical drives. Their combined load and losses still matter. The mass and price of any replacement are unknown.",
+      "next": "Use the new traces to quantify simultaneous demand at the shared speed, including changing direction, losses and the difference between transient and sustained demand. Compare against the existing model assumptions before deciding on a new simulation. Keep hardware and actual spending unchanged.",
+      "source": "equal-motion.md",
+      "ask": ""
+    },
+    {
       "id": 329,
       "title": "Could a cheaper layout share the movement on both sides?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The simulation sends one shared request to two drives. The earlier turn comparison used recorded body motion. The four-contact simulation now has successful sideways runs with actual simulated line travel.",
-      "next": "Use the saved straight and sideways runs to compare movement and tension on the two sides. Quantify the error of forcing equal travel, including timing and both integration steps. Decide whether a simpler shared movement warrants a new simulation before changing the cost estimate.",
-      "source": "wide-contact.md",
+      "state": "Done",
+      "finding": "Travel differed by 24 and 32 mm in the earlier sideways runs. In 12 new virtual climbs, forcing equal movement cut peak tilt by about 90% during the disturbance but increased the tension difference. Both motors remain. Subtracting one gearbox still leaves a partial $2,171.32 including prior spending.",
+      "next": "Keep equal travel as a simulation option. Compare single-motor demand without crediting any purchase or mass saving.",
+      "source": "equal-motion.md",
       "ask": ""
     },
     {
@@ -3314,6 +3324,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 329,
+      "text": "Replayed 6,676 frames and ran twelve new climbs with equal travel. Added the motion and cost tradeoffs to the dashboard. No budget change."
+    },
     {
       "date": "2026-12-14",
       "id": 328,

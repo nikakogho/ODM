@@ -4,7 +4,7 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Recorded results](../project/wide-contact.json) | [Two-point comparison](light-pulse-response.md)
 
-The [straight return test](return-trip.md) continues from the top hold without resetting the simulation.
+The [straight return test](return-trip.md) continues from the top hold without resetting the simulation. A separate [equal travel test](equal-motion.md) repeats the ascent with the two sides constrained to move together.
 
 ## What changed
 

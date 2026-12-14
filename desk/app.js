@@ -146,6 +146,44 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function equalPanel(){
+  return `<details open class="source-list equal-panel"><summary>What changes when the lines move together?</summary>
+    <div class="return-grid">
+      <figure class="pulse-chart">
+        <figcaption>Difference in left and right tension</figcaption>
+        <svg viewBox="0 0 330 164" role="img" aria-label="Absolute difference in line tension from one to five seconds"></svg>
+        <div><b class="pulse-separate">Separate travel</b><b class="pulse-shared">Equal travel</b></div>
+      </figure>
+      <div><label>Simulated wearer <select id="equal-kg"><option value="120">120 kg</option><option value="60">60 kg</option></select></label>
+      <label>Motion <select id="equal-sign"><option value="1">Sideways turn</option><option value="0">Straight climb</option></select></label>
+      <p id="equal-note" aria-live="polite"></p></div>
+    </div>
+    <p>Both models use two drives and assume 30 kg of gear. One lets each side move separately. The other forces both sides to move the same distance.</p>
+    ${source('equal-motion.md','See the comparison and cost limits')}
+  </details>`;
+}
+function mountEqual(){
+  const kg=$('#equal-kg'),sign=$('#equal-sign'),svg=$('.equal-panel svg');
+  function update(){
+    const set=data['equal-motion'].cases[kg.value][sign.value];
+    const x=t=>41+68*(t-1),y=v=>135-Math.abs(v)*1.22;
+    const line=(rows,colour,dash)=>`<polyline fill="none" stroke="${colour}" stroke-width="2.6"
+      stroke-dasharray="${dash}" stroke-linejoin="round"
+      points="${rows.map(([t,v])=>x(t)+','+y(v)).join(' ')}"/>`;
+    const turn=sign.value==='1';
+    svg.innerHTML=`${turn?`<rect x="${x(1.5)}" y="30" width="68" height="105" fill="#e6eef4"/>
+      <text x="${x(2)}" y="19" text-anchor="middle">Turn</text>`:''}
+      ${[0,40,80].map(v=>`<path d="M41 ${y(v)}H313" stroke="#c7d6dc"/>
+        <text x="35" y="${y(v)+4}" text-anchor="end">${v} N</text>`).join('')}
+      ${[1,2,3,4,5].map(t=>`<text x="${x(t)}" y="155" text-anchor="middle">${t} s</text>`).join('')}
+      ${line(set.before,'#99501f','5 3')}${line(set.after,'#11645a','none')}`;
+    $('#equal-note').textContent=turn?
+      `Travel differed by up to ${set.gap.toFixed(1)} mm between sides. Forcing equal travel reduced peak tilt by ${Math.round(100*(1-set.newTilt/set.oldTilt))}%. The largest tension difference rose from ${set.oldGap.toFixed(1)} to ${set.newGap.toFixed(1)} N.`:
+      'On the straight climb, both sides moved together even when free to move separately. The two curves overlap at zero to the precision shown.';
+  }
+  kg.onchange=sign.onchange=update;
+  update();
+}
 function returnPanel(){
   return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
     <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
@@ -213,8 +251,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether a simpler drive could reduce weight and cost.</span></li>
-    <li><b>Next test</b><span>Compare how far each side actually moves during straight climbs and turns.</span></li>
+    <li class="now"><b>Working now</b><span>Check what one simulated drive would have to do to replace two.</span></li>
+    <li><b>Next test</b><span>Compare the combined demand with the assumptions behind the weight and price estimates.</span></li>
     <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
   </ol>`;
 }
@@ -702,6 +740,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${equalPanel()}
       ${returnPanel()}
       ${guidedView.panel()}
       ${rollPanel()}
@@ -1304,10 +1343,11 @@ function basketResult(index){
       <p>Battery, frame, installation, protection and review costs are still missing.</p></div></div>`;
 }
 function driveBasket(){
-  const p=data['drive-prices'];
+  const p=data['drive-prices'],q=data['equal-motion'].price;
   return `<section class="card inset wide" id="drive-prices">
     <div class="line"><h2>Can a cheaper harness close the gap?</h2>${source('drive-prices.md','Price check')}</div>
     <p>The three drive component pairs, rope and previous spending already exceed ${money(p.historicalUsd)} by ${money(-p.beforeHarnessUsd)} before any harness. The examples include open-box gears and used brakes. No purchase proposed.</p>
+    <p id="gear-credit">Even subtracting one gearbox (${money(q.gearUsd)}) from the cheapest listed basket leaves ${money(q.reducedNewUsd)} in new items and ${money(q.reducedPartialUsd)} including past spending. No saving is confirmed. ${source('equal-motion.md','Why equal travel still uses two drives')}</p>
     <label for="basket-choice">Harnesses sharing the same drive</label>
     <select id="basket-choice">${p.stock.map((r,i)=>`<option value="${i}" ${i===3?'selected':''}>${esc(r.harness)} · ${r.count} size${r.count===1?'':'s'}</option>`).join('')}</select>
     <div aria-live="polite" id="basket-result">${basketResult(3)}</div>
@@ -1354,6 +1394,7 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     drawRoutes();
+    mountEqual();
     mountReturn();
     guidedView.mount($('.guided-panel'),data);
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';

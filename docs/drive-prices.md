@@ -35,6 +35,8 @@ A cheaper [unbranded powered ascender listing](https://www.ebay.com/itm/14749943
 
 ## Do the left and right sides actually move differently?
 
+The newer [four-contact comparison](equal-motion.md) found a 24 to 32 mm travel difference in sideways runs. Enforcing equal travel changed the motion and kept both drives in the model.
+
 We [checked the recorded travel](../project/shared-travel.json) in nine [earlier straight simulations](span-motion.md). Seven wearer masses used a 0.5 ms integration step. The 60 and 120 kg models also ran at 0.25 ms. All used the older 66.743 kg equipment assumption. The script checks the archived trajectory hashes, retains the second initial sample and compares 4,755 readings. These runs used separate drives.
 
 For each side subtract the recorded paid length from its initial length. The average travel at each instant minimises the larger absolute error of reproducing both with one value. That error is half the left–right difference. The largest recorded difference was **0.000576 mm** rounded, in the finer 120 kg case. The finer run showed a larger difference than the coarser one. This measures near symmetry of the model, with no physical precision claim.
