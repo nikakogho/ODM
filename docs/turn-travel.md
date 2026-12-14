@@ -51,7 +51,7 @@ Let L and R be changes in distance from the first frame, positive for shortening
 
 A line of possible paired travels with fixed nonnegative ratio has a normal of the form (−w, 1−w), with w between zero and one. Its absolute components sum to one. For a given w, the best worst-case per-side error is half the range of (1−w)R − wL. The range is convex in w. The script bounds the remaining search uncertainty, includes both limiting cases and checks synthetic examples against a separate linear program. These are numerical comparisons of distance histories.
 
-**Next decision.** Compare the two-line force and moment with a single ideal pull at the midpoint. Separate a direction mismatch from a turning effect that a central pull cannot reproduce. Use explicit load assumptions for the turn windows. Do not count a cost reduction or rule out a shared drive from these geometric errors.
+The [force comparison](central-pull.md) found that a single force misses a turning effect even when it matches the combined pull. A shared drive remains an open question.
 
 ## Reproduce
 

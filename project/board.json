@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Could one central pull replace two?",
-  "brief": "When the waist turned, one side often needed to move farther. Forcing both sides to move equally left a typical peak mismatch of 4.3 cm per side in the virtual model. We still need to check the forces.",
+  "focus": "Can the two lines share the load equally?",
+  "brief": "One pull in the middle missed the turning effect of two lines. We are keeping two pull points in the model and testing whether they need separate control. The motor count is still open.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 299,
+      "title": "Does tipping sideways require unequal tension?",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Equal tension allows the two sides to move differently. The straight simulation scarcely tests how much the two tensions need to differ.",
+      "next": "Run the existing 40 kg virtual comparison with the previous pitch disturbance turned sideways. Include quiet controls and both directions at 60 and 120 kg at both integration steps. Compare unequal tension and the missing moment under a hypothetical equal split. Retain every failure.",
+      "source": "central-pull.md",
+      "ask": ""
+    },
+    {
       "id": 298,
       "title": "Can one central pull reproduce the effect of two lines?",
       "owner": 2,
-      "state": "Next",
-      "finding": "A fixed ratio cannot preserve the two geometric lengths during the sampled turns. The straight ascent was nearly symmetric. Neither test establishes the need for two powered units.",
-      "next": "Compare the combined force and moment from the two lines with an ideal central pull in the archived straight geometry, then break symmetry using the registered turn windows. Keep force assumptions explicit and separate unavoidable moment error from direction error. No actuator or savings claims.",
-      "source": "turn-travel.md",
+      "state": "Done",
+      "finding": "In 16 turn windows with assumed equal tensions, a central pull came within a median peak 0.15% of the combined force. Even allowing any single application point to match that force exactly left a median peak turning error of 18.41 N m per kN. The straight simulation had almost none.",
+      "next": "Keep both pull points in the model and distinguish equal tension from equal movement. Motor count remains open.",
+      "source": "central-pull.md",
       "ask": ""
     },
     {
@@ -3004,6 +3014,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 298,
+      "text": "A central pull missed the turning effect of two lines even when their combined force matched."
+    },
     {
       "date": "2026-12-14",
       "id": 297,

@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check if a single central pull can reproduce the forces and turning effects of two lines.</span></li>
+    <li class="now"><b>Working now</b><span>Test how the two lines share the load when the simulated wearer tips sideways.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -164,18 +164,36 @@ function turnChart(key){
       <b>${measure.median.toFixed(1)} mm</b></div>`).join('')}
     <p>Even choosing the ratio and starting difference separately for every window leaves a worst error of ${v.freeRatioMm.max.toFixed(1)} mm per side. This measures geometry only.</p>`;
 }
+function momentResult(key,split){
+  const v=data['central-pull'][key][split];
+  const metrics=[['Central force error',v.directionPct.median.toFixed(2)+'%'],
+    ['Missing turn at midpoint',v.midpointNmPerKn.median.toFixed(1)],
+    ['Missing turn at best point',v.irreducibleNmPerKn.median.toFixed(1)],
+    ['Two points, equal tension',v.sharedMomentNmPerKn.median.toFixed(1)]];
+  return metrics.map(([label,value])=>`<div class="line fine"><span>${label}</span><b>${value}</b></div>`).join('');
+}
+function momentPanel(){
+  return `<h3>What one pull misses</h3>
+    <p>A pull through the middle can match the direction of two forces and still miss their turning effect. Choose how much tension each line carries in the example.</p>
+    <label for="split-case">Assumed tension · left / right</label>
+    <select id="split-case"><option value="equal">50% / 50%</option><option value="left">60% / 40%</option><option value="right">40% / 60%</option><option value="parallel">Match the central direction</option></select>
+    <div id="moment-result" aria-live="polite">${momentResult('reference','equal')}</div>
+    <p>Last three rows show the median peak turning error in N·m per kN of net force. The best point can be anywhere if the force matches exactly. The last row keeps both points but splits tension equally.</p>
+    ${source('central-pull.md','Force comparison')}`;
+}
 function turnPanel(){
   const d=data['turn-travel'];
   const names={reference:'Original geometry',rotate:'Rotation only',translate:'Translation only',
     narrow:'25% narrower spacing',wide:'25% wider spacing',lower:'Different pivot',
     yawLeft:'Initial heading −15°',yawRight:'Initial heading +15°',light:'60 kg starting pose',heavy:'120 kg starting pose'};
-  return `<details class="source-list turn-panel"><summary>Why the two sides differ in a turn</summary>
+  return `<details class="source-list turn-panel"><summary>Compare movement and force in a turn</summary>
     <p>We replayed one climber’s waist movement. The distance to each fixed point changes as the waist turns. How well could one movement match both sides?</p>
     <label for="turn-case">Change the virtual geometry</label>
     <select id="turn-case">${Object.entries(names).map(([value,name])=>`<option value="${value}">${name}</option>`).join('')}</select>
     <div id="turn-result" aria-live="polite">${turnChart('reference')}</div>
-    <p>Of ${d.planned} windows, ${d.planned-d.n} lacked waist markers and ${d.n-d.matched.reference.n} placed an endpoint at or beyond the wall in at least one comparison. The remaining windows overlap. No motor or force was simulated.</p>
-    ${source('turn-travel.md','Methods and limitations')}
+    <p>Of ${d.planned} windows, ${d.planned-d.n} lacked waist markers and ${d.n-d.matched.reference.n} placed an endpoint at or beyond the wall in at least one comparison. The remaining windows overlap. These are virtual distances.</p>
+    ${source('turn-travel.md','Movement comparison')}
+    ${momentPanel()}
   </details>`;
 }
 function systemScreen(){
@@ -1016,6 +1034,8 @@ $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
   if(e.target.id==='turn-case')$('#turn-result').innerHTML=turnChart(e.target.value);
+  if(['turn-case','split-case'].includes(e.target.id))
+    $('#moment-result').innerHTML=momentResult($('#turn-case').value,$('#split-case').value);
   if(e.target.matches('[data-frame],[data-rope]'))
     $('#screen-result').innerHTML=screenResult($('[data-frame]').checked,$('[data-rope]').checked);
 });
