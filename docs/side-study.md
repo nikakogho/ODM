@@ -26,7 +26,7 @@ Values are rounded. The 1 mm allowance expands every face of each rear box, leav
 
 This excludes only the specified shared layout family in this virtual model. It does not rule out moving the front boxes, changing shapes or mass distribution, or adjusting individual placements at donning. No motion simulation from a new equilibrium was warranted. There is no evidence here of safe human use.
 
-**Next we will test the short shape independently**, starting with 1 mm on each face. That will show whether fitting the broader shapes is what forces the short model's gear too far back.
+The [adjustment study](adjust-study.md) tests the short shape independently with 1 mm on each face, then compares moving the boxes back with rearranging them for each broader shape.
 
 ## Reproduce
 

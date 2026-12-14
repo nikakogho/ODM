@@ -63,6 +63,28 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
+  function adjust(data){
+    const v=data['adjust-results'];
+    return `<div id="adjust-check">
+      <p>The close setting leaves room for the short model. See what happens when a broader model wears the same gear.</p>
+      <div class="posture-grid"><div>
+        <div class="rim-pair">
+          ${['Close setting','Moved back'].map(label=>`<div><b>${label}</b>
+            <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}
+        </div>
+        <div class="filters" role="group" aria-label="Adjustment view">
+          ${['Back','Side','Front'].map(view=>`<button data-divided="${view.toLowerCase()}">${view}</button>`).join('')}
+        </div>
+        <p class="fine" data-divided-note aria-live="polite"></p>
+      </div><div class="posture-notes">
+        <h3>Moving back clears the body</h3>
+        <p>With the close setting, the gear overlaps both broader models in every recorded pose. Moving each group back by ${Math.min(...Object.values(v.offsets))} to ${Math.max(...Object.values(v.offsets))} mm cleared all ${v.frames.toLocaleString('en-GB')} movement drawings across three shapes.</p>
+        <h3>Balance is still open</h3>
+        <p>Each shape balanced at rest with its own layout in a simplified test. The climb simulation allows less movement at the wall. Under that rule, the close setting fell short at 60 kg.</p>
+        <p class="fine">We kept the unplaced weight near the front boxes for this comparison. The drawings show clearance only.</p>
+      </div></div>
+    </div>`;
+  }
   function rear(data){
     const v=data['rear-results'];
     return `<div id="rear-check">
@@ -141,8 +163,8 @@ const dividedView=(()=>{
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    render(source==='rear-results'?'back':compare?'side':'front');
+    render(['rear-results','adjust-results'].includes(source)?'back':compare?'side':'front');
   }
-  return {rear,cargo,panel,lateral,flank,pair,mount};
+  return {adjust,rear,cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

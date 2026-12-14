@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See why the load still tips back ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare two equipment settings ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,12 +440,16 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Can the gear tuck in beside the arms?</h2>${source('side-study.md','Latest study')}</div>
+    <div class="line"><h2>Why the boxes need to move</h2>${source('adjust-study.md','Latest study')}</div>
+    ${dividedView.adjust(data)}
+    <details id="prior-side"><summary>Why one layout fell short</summary>
+    ${source('side-study.md','Side clearance study')}
     <div id="side-check">
       <p>We let the seven rear boxes use gaps beside the body. With the four front boxes fixed, a layout shared by three body shapes still puts the load too far back for the short 60 kg model.</p>
       <p>With 1 mm around each rear box, the balance calculation falls short by <b>${data['side-results'].filter(r=>r.marginMm===1).map(r=>r.shortfallMm.toFixed(2)+' mm').join(' to ')}</b> across the two weight estimates. Letting boxes touch nearly closes the gap in the lighter case.</p>
-      <p class="fine">These are limits from a simulation. The actual dimensions are less certain. Next we will let each body shape have its own layout.</p>
+      <p class="fine">These are limits from a simulation. The actual dimensions are less certain.</p>
     </div>
+    </details>
     <div class="line"><h3>Why one earlier layout balanced</h3>${source('rear-study.md','Earlier study')}</div>
     ${dividedView.rear(data)}
     <details id="prior-front"><summary>Can the hands move past the gear?</summary>
@@ -807,6 +811,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#adjust-check'),data,true,'adjust-results');
     dividedView.mount($('#rear-check'),data,true,'rear-results');
     dividedView.mount($('#front-check'),data,true,'front-recheck');
     dividedView.mount($('#cargo-check'),data,true);

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One layout still puts the gear too far back",
-  "brief": "Using the space beside the arms did not solve the balance problem on the short 60 kg model. Next we will check whether moving the boxes for each body shape helps.",
+  "focus": "Adjusting the boxes gives the arms room",
+  "brief": "Each shape now has a layout that clears its movement drawings. The load still sits too far back for the short 60 kg model in the main balance check. We will try moving it closer to the body.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 280,
+      "title": "Can the short layout balance with the actual wall adjustment?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The short design came close but depends on where the unassigned upper mass sits. The contact points cannot move vertically in the climb model.",
+      "next": "Search beyond the greedy placement order for the short shape. Keep 1 mm around rear boxes, fixed front boxes, both mass estimates and remaining upper weight at the front group centre. Stop at an exclusion or a triangle-checked candidate with depth-only wall registration.",
+      "source": "adjust-study.md",
+      "ask": ""
+    },
+    {
+      "id": 279,
+      "title": "Can the climb model use those wall contacts?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The static examples allowed vertical movement at the wall. Limiting translation to depth rules out the short layout by 0.067 and 2.449 mm when unplaced upper mass sits at the front group centre.",
+      "next": "Reconsider the short layout before trying another climb.",
+      "source": "adjust-study.md",
+      "ask": ""
+    },
+    {
       "id": 278,
       "title": "Would changing the layout at donning help?",
       "owner": 1,
-      "state": "Next",
-      "finding": "One layout had to clear all three shapes. That restriction may push the equipment farther back than needed on the short model.",
-      "next": "Test the short shape alone first. Keep the front edge, centred lower load and 1 mm allowance. Stop at an exclusion or a triangle-checked static candidate. Identify which shared positions would have to move.",
-      "source": "side-study.md",
+      "state": "Done",
+      "finding": "The short layout cleared 7,910 movement drawings but overlapped both broader shapes at every instant. Independent layouts cleared their own shapes. Moving everything back by 45 mm also cleared all three but lost balance.",
+      "next": "Check the wall adjustment assumption before using any static result.",
+      "source": "adjust-study.md",
       "ask": ""
     },
     {
@@ -2804,6 +2824,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 280,
+      "text": "Kept the registered short layout as the first test before extending to other masses or a moving climb."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 279,
+      "text": "Checked the actual wall adjustment rule on the short shape. Only the lighter estimate at the extreme front corner remains open among the six checked cases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 278,
+      "text": "Compared six arrangements on both mesh resolutions. Each shape had a layout that cleared its drawings and balanced with relaxed wall contact positions."
+    },
     {
       "date": "2026-12-14",
       "id": 278,

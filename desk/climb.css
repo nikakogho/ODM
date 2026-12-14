@@ -71,14 +71,14 @@
 #balance-study .depth-check p:last-child{margin-bottom:0}
 #balance-study .line{flex-wrap:wrap}
 #balance-study h3{margin:0}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .posture-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,2fr);gap:24px;align-items:start}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .filters{flex-wrap:wrap}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .crossed span{color:#ad331c;font-weight:600}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .posture-notes{background:#f1f6fa;border-radius:12px;padding:18px}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .posture-notes h3{margin:0}
-:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .posture-notes p:last-child{margin-bottom:0}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .posture-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,2fr);gap:24px;align-items:start}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .filters{flex-wrap:wrap}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .crossed span{color:#ad331c;font-weight:600}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .posture-notes{background:#f1f6fa;border-radius:12px;padding:18px}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .posture-notes h3{margin:0}
+:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .posture-notes p:last-child{margin-bottom:0}
 #prior-start,#prior-posture,#prior-lateral,#prior-flank,#prior-pair{margin:18px 0}
-#rear-check .rim-pair,#front-check .rim-pair,#cargo-check .rim-pair,#divided-check .rim-pair{margin-top:0}
+#adjust-check .rim-pair,#rear-check .rim-pair,#front-check .rim-pair,#cargo-check .rim-pair,#divided-check .rim-pair{margin-top:0}
 #prior-front,#prior-cargo,#prior-range,#prior-weight,#prior-traction,#prior-motion,#prior-approach{margin:18px 0}
 #range-check{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.4fr);gap:32px;margin:18px 0 24px}
 #range-check .range-score{margin:0}
@@ -160,7 +160,7 @@
 :is(#lateral-check,#flank-check,#pair-check,#weight-check) .offset-row svg{display:block;margin-top:5px;fill:#af421f}
 :is(#lateral-check,#flank-check,#pair-check,#weight-check) .offset-row+.offset-row svg{fill:#206782}
 @media(max-width:850px){:is(#lateral-check,#flank-check,#pair-check,#weight-check){grid-template-columns:minmax(0,1fr);gap:12px}}
-@media(max-width:850px){:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check) .posture-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:850px){:is(#posture-check,#divided-check,#cargo-check,#front-check,#rear-check,#adjust-check) .posture-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 #balance-study .balance-table{table-layout:fixed}
 #balance-study .shift-bar{display:block;width:100%;margin:6px 0 3px;background:#e3ebf1;border-radius:3px;fill:#206782}
 #balance-study .start-check{margin:16px 0}
