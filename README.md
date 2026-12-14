@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Starting position matters](docs/start-shift.md)**. Shifting the already balanced 60 kg model 2 mm away from the wall immediately unloaded both upper points with all three gear loads. The 120 kg model held at that shift. Next we will test how much this depends on the assumed contact stiffness.
+
 **[Where the feet end up](docs/sole-return.md)** depends on the floor and the leg position. In the original 30 kg simulation all 13 standing drawings cleared the ground with the waist at the joint. At the starting sole height, the feet crossed a hypothetical floor by 7 to 14 mm on return. Holding a left step kept them clear. In [20 follow-up simulations](docs/floor-response.md), all eight standing returns with a reacting floor stopped on unexpected ground support. Landing remains open.
 
 **[Reducing gear to 25 kg](docs/light-gear.md)** cut peak line torque at 120 kg from 22.05 to 21.30 Nm in the simulation. The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. Both weight splits kept the original simulated drives. No hardware has been selected. A [speed and torque comparison](docs/drive-window.md) found enough spare speed on paper to trade for torque. The two rated examples leave just 291 to 371 g at 25 kg for all missing parts, including that extra transmission. Every ascent also included loaded payout.

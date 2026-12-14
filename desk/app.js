@@ -715,6 +715,34 @@ function contactComparison(){
     <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. The forces came from virtual points. Their supporting frame was absent.</p>
     ${source('wide-contact.md','See the motion and contact checks')}`;
 }
+function shiftTable(kg){
+  const grid=data['start-shift'][kg];
+  const label={passed:'Held',separation:'Lost',share:'Low'};
+  const lines=[-4,-2,-1,-.5,0,.5,1,2,4].map(mm=>{
+    const direction=mm<0?'away':mm>0?'closer':'';
+    const cols=['reference','proportional','allocated'].map(mode=>{
+      const status=grid[mode][mm];
+      return `<td class="shift-${status}">${label[status]||'Check'}</td>`;
+    });
+    return `<tr><th scope="row">${Math.abs(mm)} ${direction}</th>${cols.join('')}</tr>`;
+  });
+  return `<p>${kg===60?'Moving 2 mm away unloaded both upper points immediately. At 4 mm closer, the weaker row fell below 10% after about 0.06 to 0.07 seconds.':'Only the 4 mm shift away caused a loss, and only with the two lighter loads.'}</p>
+    <table aria-label="Four-second hold after a shift, ${kg} kg wearer"><thead><tr>
+      <th scope="col">Shift (mm)</th><th scope="col">30 kg</th><th scope="col">25 kg A</th><th scope="col">25 kg B</th>
+    </tr></thead><tbody>${lines.join('')}</tbody></table>`;
+}
+function shiftPanel(){
+  if(!data['start-shift'])return '';
+  return `<section class="shift-panel">
+    <h3>What if the body starts a little farther from the wall?</h3>
+    <p>We shifted an already balanced model without adjusting the lines. Each column shows a different gear load.</p>
+    <label>Simulated wearer <select id="shift-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+    <div id="shift-result" aria-live="polite">${shiftTable(60)}</div>
+    <p><b>Held</b> for four seconds at both time steps. <b>Lost</b> means a point unloaded. <b>Low</b> means one row carried less than 10% of the wall force.</p>
+    <p>Of the 25 kg, A puts 5 kg below the waist and B puts 6.19 kg there. These are simulated shifts only. Physical fit remains open.</p>
+    ${source('start-shift.md','See how the starting positions were tested')}
+  </section>`;
+}
 function loadComparison(){
   const light=data['light-pulse-response'].pairs;
   const original=data['high-response'].pairs.filter(p=>p.mode==='shared');
@@ -734,6 +762,7 @@ function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Wall contact, fit and climbing motion</summary>
     ${contactFit()}
     ${contactComparison()}
+    ${shiftPanel()}
     <h3>Earlier tests with two wall contacts</h3>
     ${loadComparison()}
     <h3>Did higher pull points help?</h3>
@@ -1769,6 +1798,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='shift-person')$('#shift-result').innerHTML=shiftTable(Number(e.target.value));
   if(['roll-person','roll-mode'].includes(e.target.id))
     $('#roll-result').innerHTML=rollResult(Number($('#roll-person').value),$('#roll-mode').value);
   if(e.target.id==='turn-case')$('#turn-result').innerHTML=turnChart(e.target.value);

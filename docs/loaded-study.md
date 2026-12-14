@@ -1,5 +1,7 @@
 # Does the moving model reach the balanced pose?
 
+The [later four-point test](start-shift.md) measures sensitivity to shifting an already balanced model with lighter gear. The original approach to balance remains a separate question.
+
 **It reaches nearly the same pose, but loses contact on the way.** Inserting the previously calculated equilibrium into the moving model works at time zero. Starting from the original pose is a different test. With the two contacts fixed from the beginning, the load on at least one drops to zero before the model settles. A final balance check alone misses this failure.
 
 [Dashboard](http://127.0.0.1:8765/#carried) | [Layout and static checks](packed-study.md) | [Original preparation](../project/loaded-settle.json) | [Imported poses](../project/loaded-start.json) | [Fixed contacts during preparation](../project/loaded-fixed.json)

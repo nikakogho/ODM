@@ -50,6 +50,8 @@ Next check where the four points and their supports would go relative to the arm
 
 [The fit comparison](contact-fit.md) found that recorded hip turns exceed the movement seen in the model. Straight connections also crossed the drawn arms.
 
+The [starting position check](start-shift.md) found that moving the 60 kg model 2 mm away unloaded the upper points before a climb could begin.
+
 ## Reproduce
 
 Use the [earlier quiet and 40 kg runs](high-response.md), the [30 kg runs](light-pulse-response.md) and fresh output paths. Unit tests use the public summaries.

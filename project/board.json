@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "A nearly full virtual battery could not take all the returning power",
-  "brief": "Both recorded trips exceeded the battery model at 96.5% starting charge. The design still needs to account for the surplus energy. Next we will check how sensitive the four wall contacts are to the starting position.",
+  "focus": "A 2 mm shift broke upper contact for the 60 kg model",
+  "brief": "The earlier climbs started in balance. Shifting the lighter body 2 mm away from the wall immediately unloaded both upper points, even with less gear. The heavier body held. We will test whether this depends on how stiff the virtual contacts are.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,16 @@
     }
   ],
   "tasks": [
+    {
+      "id": 339,
+      "title": "Would softer contacts keep all four points loaded?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The upper points on the 60 kg model start with only 1.43 to 1.77 mm of compression. The original contact stiffness is an assumption.",
+      "next": "Compare the current wall model with half the stiffness at matched initial force and unchanged damping. Check both wearer weights with 30 kg and the allocated 25 kg load. Stop if either 2 mm direction fails at either time step or the unchanged start no longer holds. Report the extra compression before considering another climb.",
+      "source": "start-shift.md",
+      "ask": ""
+    },
     {
       "id": 338,
       "title": "Can a nearly full battery accept the returning power?",
@@ -576,10 +586,10 @@
       "id": 283,
       "title": "How much starting position error can the four contacts tolerate?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The earlier 40 kg setup lost contact before settling. We now have balanced virtual starts for two wearer masses and three 25 or 30 kg gear layouts. The effect of a small position error is unknown.",
-      "next": "Use the saved starts and keep the wall points fixed to the body. Compare small initial shifts toward and away from the wall at both integration steps. Require positive force at all four points and at least 10% on the weaker row throughout preparation. Stop at a failure or a bounded comparison before ascent.",
-      "source": "loaded-study.md",
+      "state": "Done",
+      "finding": "Both time steps agreed in all 54 comparisons. Moving the settled 60 kg body 2 mm away unloaded both upper points immediately with all three gear loads. Moving it 4 mm closer left one row below 10% after 60 to 70 ms. All 120 kg cases held at 2 mm either way.",
+      "next": "Keep the four-point climbs conditional on their prepared start. Try a more compliant wall model before refining the drive. These shifts do not measure physical fit.",
+      "source": "start-shift.md",
       "ask": ""
     },
     {
@@ -3404,6 +3414,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 283,
+      "text": "Compared 108 virtual holds with the lines unchanged. The 60 kg model lost upper contact immediately at 2 mm away. The 120 kg model held even at 4 mm away only with 30 kg of gear."
+    },
     {
       "date": "2026-12-14",
       "id": 283,
