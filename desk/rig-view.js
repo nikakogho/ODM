@@ -87,7 +87,8 @@ const rigView=(()=>{
       <p class="shift-gear"></p>
       <button type="button" class="link rig-rise-example">Show a waist overlap</button>
       <p class="shift-survey"></p>
-      <p>Choosing a shift selects closer shoulders. The chest and thigh ends stay fixed. The shift is hypothetical. ${source('carried-motion.md','See the comparison')}</p></details>
+      <p>Choosing a shift selects closer shoulders. The chest and thigh ends stay fixed. The shift is hypothetical.</p>
+      <p>Tilting the waist cleared some crossings and created others. ${source('waist-tilt.md','Tilt results')} ${source('waist-axis.md','Travel directions')}</p></details>
       <details><summary>Equipment motion <span>${study.sampled.n.toLocaleString('en-GB')} cases</span></summary>
       <p>13 builds, 662 recorded poses, one performer. Overlaps count drawings where the gear crosses the body or harness. Shift is the 95th percentile across drawings.</p>
       <div class="rig-list"><div><b>Motion</b><b>Overlaps</b><b>Shift</b></div>${Object.entries(packNames).map(([l,title])=>{

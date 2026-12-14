@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Does the waist need to tilt in the model?",
-  "brief": "The current drawing moves the waist without letting it turn. We are separating tilt from travel direction while keeping the gear and band sizes fixed. The 120 kg balance check remains unresolved.",
+  "focus": "Which fit issues survive every motion choice?",
+  "brief": "Tilting the waist helped in some poses but created new problems in others. We are identifying failures that changing the motion cannot explain in the current model.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 101,
+      "title": "Identify cases that fail across all 15 motion choices",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The direction and tilt comparisons each found persistent failures. They may involve different drawings.",
+      "next": "Cross the five directions and three orientations on the same drawings. Separate inherited fit issues from new failures. Stop tuning these motions after this check.",
+      "source": "",
+      "ask": ""
+    },
+    {
       "id": 100,
       "title": "Check the directions between pelvis and torso",
       "owner": 2,
-      "state": "Active",
-      "finding": "The endpoints gave very different answers on the same step.",
-      "next": "Check whether intermediate directions still leave the waist crossing the body.",
-      "source": "",
+      "state": "Done",
+      "finding": "All five travel directions left the waist crossing the body in 91 of 208 half-rise cases, including all 13 right steps.",
+      "next": "Check whether these same drawings also fail when direction and tilt vary together.",
+      "source": "waist-axis.md",
       "ask": ""
     },
     {
       "id": 99,
       "title": "Separate waist movement from tilt",
       "owner": 1,
-      "state": "Active",
-      "finding": "The current model slides the waist without changing its orientation.",
-      "next": "Keep the band size and centre fixed across three tilt assumptions. Count new failures as well as improvements.",
-      "source": "",
+      "state": "Done",
+      "finding": "Half tilt reduced waist crossings from 379 to 72 but introduced 88 new harness issues and 24 new equipment overlaps across 832 shifted drawings.",
+      "next": "Keep the original motion as a control. Neither tilt met the comparison rule.",
+      "source": "waist-tilt.md",
       "ask": ""
     },
     {
@@ -1024,6 +1034,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 99,
+      "text": "Rejected both tilt changes. Matched drawings exposed new issues hidden by the overall count."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 100,
+      "text": "Tested five movement directions and reproduced both endpoint comparisons."
+    },
     {
       "date": "2026-12-14",
       "id": 99,
