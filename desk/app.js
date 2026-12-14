@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare two equipment settings ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See what balanced at 60 kg ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,7 +440,9 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Why the boxes need to move</h2>${source('adjust-study.md','Latest study')}</div>
+    <div class="line"><h2>The new layout balances at rest</h2>${source('packed-study.md','Latest study')}</div>
+    ${dividedView.packed(data)}
+    <div class="line"><h3>Why the boxes need to move</h3>${source('adjust-study.md','Earlier study')}</div>
     ${dividedView.adjust(data)}
     <details id="prior-side"><summary>Why one layout fell short</summary>
     ${source('side-study.md','Side clearance study')}
@@ -811,6 +813,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#packed-check'),data,true,'packed-results');
     dividedView.mount($('#adjust-check'),data,true,'adjust-results');
     dividedView.mount($('#rear-check'),data,true,'rear-results');
     dividedView.mount($('#front-check'),data,true,'front-recheck');

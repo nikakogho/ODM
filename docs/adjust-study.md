@@ -64,7 +64,7 @@ The [climb model](../scripts/contact_span.py) rotates around the midpoint and tr
 
 These are deficits in upper load centre depth, not distances to move a box. The smallest is well below the precision of the assumed dimensions. This restricted calculation applies to the short layout alone. The 80 and 120 kg static solutions still use the relaxed contact model. Neither the drawings nor these static calculations establish stability, suitability for people or readiness to build.
 
-**Next decision.** Can a revised layout bring the short model into balance under depth-only registration at both mass estimates? Keep the unplaced upper weight at the front group's centre and check actual registration before considering a moving simulation.
+**Follow-up.** The [joint placement study](packed-study.md) rearranges the short layout and checks it with the original contact registration routine at both equipment mass estimates.
 
 ## Reproduce
 

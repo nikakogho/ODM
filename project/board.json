@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Adjusting the boxes gives the arms room",
-  "brief": "Each shape now has a layout that clears its movement drawings. The load still sits too far back for the short 60 kg model in the main balance check. We will try moving it closer to the body.",
+  "focus": "The short model balances at rest",
+  "brief": "The new layout cleared the movement drawings and balanced with both gear weight estimates. With the heavier estimate only two of nine settings worked. Next we will check whether the climb simulation can start in that pose.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 281,
+      "title": "Can the moving model start in the new balanced pose?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The short 60 kg case uses the hip reference and the unassigned upper mass at the front group centre. Moving the unassigned 0.54 kg back by 13 mm would rule out the heavier case at the same height.",
+      "next": "Reconstruct the 24 kg upper centre and inertia from the refined layout. Keep 16 kg centred below and reproduce the old control first. Compare the frozen initial state, contact loads, pose and residuals at both estimates with the depth-only static results. Stop at a matched initialization or the first incompatible assumption before timed motion.",
+      "source": "packed-study.md",
+      "ask": ""
+    },
+    {
       "id": 280,
       "title": "Can the short layout balance with the actual wall adjustment?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The short design came close but depends on where the unassigned upper mass sits. The contact points cannot move vertically in the climb model.",
-      "next": "Search beyond the greedy placement order for the short shape. Keep 1 mm around rear boxes, fixed front boxes, both mass estimates and remaining upper weight at the front group centre. Stop at an exclusion or a triangle-checked candidate with depth-only wall registration.",
-      "source": "adjust-study.md",
+      "state": "Done",
+      "finding": "A joint search and a direct check against moving triangles found a short layout with static solutions at both mass estimates using depth-only contact adjustment. With the heavier estimate just two of nine depth settings balanced.",
+      "next": "Rebuild the start state with the new equipment distribution before attempting motion.",
+      "source": "packed-study.md",
       "ask": ""
     },
     {
@@ -2824,6 +2834,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 281,
+      "text": "Prioritised an independently checked start over a new timed climb. The weight distribution differs from the centred control."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 280,
+      "text": "The best grid score still ruled out the heavier estimate. Recovering fractions of a millimetre from the surface approximation changed that result. The original contact solver reproduced both static solutions."
+    },
     {
       "date": "2026-12-14",
       "id": 280,

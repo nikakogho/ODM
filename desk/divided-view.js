@@ -63,6 +63,30 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
+  function packed(data){
+    const v=data['packed-results'];
+    return `<div id="packed-check">
+      <p>We raised the battery and rearranged the three pairs beside it. On the short 60 kg model, the new layout cleared ${v.frames.toLocaleString('en-GB')} movement drawings and balanced in a separate static test.</p>
+      <div class="posture-grid"><div>
+        <div class="rim-pair">
+          ${['Earlier layout','New layout'].map(label=>`<div><b>${label}</b>
+            <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}
+        </div>
+        <div class="filters" role="group" aria-label="Short model view">
+          ${['Back','Side','Front'].map(view=>`<button data-divided="${view.toLowerCase()}">${view}</button>`).join('')}
+        </div>
+        <p class="fine" data-divided-note aria-live="polite"></p>
+      </div><div class="posture-notes">
+        <h3>How much room for adjustment?</h3>
+        <p>We tried nine wall contact positions with each weight estimate. Both contacts need to carry at least 10% of the wall force.</p>
+        <table><thead><tr><th>Estimate</th><th>Balanced</th><th>Best split</th></tr></thead><tbody>
+          ${v.rows.map((r,i)=>`<tr><td>${i?'Heavier':'Lighter'}</td><td>${r.solutions} of ${r.samples}</td><td>${(r.best*100).toFixed(2)}%</td></tr>`).join('')}
+        </tbody></table>
+        <p class="fine">The last column shows the weaker contact. We used the hip reference and put the remaining upper weight near the front boxes. Moving it to the waist ruled out both cases.</p>
+        <p><b>No climb tested yet with this layout.</b> The heavier case barely clears the cutoff.</p>
+      </div></div>
+    </div>`;
+  }
   function adjust(data){
     const v=data['adjust-results'];
     return `<div id="adjust-check">
@@ -80,7 +104,7 @@ const dividedView=(()=>{
         <h3>Moving back clears the body</h3>
         <p>With the close setting, the gear overlaps both broader models in every recorded pose. Moving each group back by ${Math.min(...Object.values(v.offsets))} to ${Math.max(...Object.values(v.offsets))} mm cleared all ${v.frames.toLocaleString('en-GB')} movement drawings across three shapes.</p>
         <h3>Balance is still open</h3>
-        <p>Each shape balanced at rest with its own layout in a simplified test. The climb simulation allows less movement at the wall. Under that rule, the close setting fell short at 60 kg.</p>
+        <p>This earlier close setting fell short at 60 kg when we restricted the wall contacts to the movement allowed in the climb simulation.</p>
         <p class="fine">We kept the unplaced weight near the front boxes for this comparison. The drawings show clearance only.</p>
       </div></div>
     </div>`;
@@ -157,14 +181,15 @@ const dividedView=(()=>{
         canvas.getContext('2d').putImageData(new ImageData(fitRender.draw(parts,w,h,yaw,.09),w,h),0,0);
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
-      root.querySelector('[data-divided-note]').textContent=compare?
+      root.querySelector('[data-divided-note]').textContent=source==='packed-results'?
+        'Same pose on the short model. Both layouts clear the body here. Only the new one met the balance check with both weight estimates.':compare?
         'Same climbing pose and load. Red shows where the body and gear overlap.':view==='back'?
         'The overlaps in this frame are on the front. Turn the model to see them.':
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    render(['rear-results','adjust-results'].includes(source)?'back':compare?'side':'front');
+    render(['rear-results','adjust-results','packed-results'].includes(source)?'back':compare?'side':'front');
   }
-  return {adjust,rear,cargo,panel,lateral,flank,pair,mount};
+  return {packed,adjust,rear,cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;
