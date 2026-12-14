@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check if the pull point itself gets in the way of the arms.</span></li>
-    <li><b>Next test</b><span>Keep a single shape through movement and recheck balance if the pull moves.</span></li>
+    <li class="now"><b>Working now</b><span>Check the supports and lines with the pull points higher up.</span></li>
+    <li><b>Next test</b><span>Repeat startup if the full path clears the moving body.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -207,6 +207,34 @@ function clearanceResult(kg,probe){
         ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
     }).join('')}
     <p>This earlier marker check used the fixture centres. The newer waist comparison uses the actual line ends. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function locationResult(height,field){
+  const {cases,scenes}=data['pull-locations'];
+  const rows=kg=>cases[kg].filter(r=>r.rise===height);
+  const left=rows(60),right=rows(120),n=value=>value.toLocaleString('en-US');
+  return `<p>Number of drawings flagged out of ${n(scenes)} at each start. Width is the distance between the two points, rounded to the nearest centimetre.</p>
+    <div class="point-count"><b>Width</b><b>60 kg</b><b>120 kg</b></div>
+    ${left.map((r,i)=>`<div class="point-count${height===300&&r.out===0?' previous':''}"><span>${Math.round(r.spanMm/10)} cm</span>
+      <span>${n(r[field])}</span><span>${n(right[i][field])}</span></div>`).join('')}`;
+}
+function locationPanel(){
+  if(!data['pull-locations'])return '';
+  const {cases}=data['pull-locations'], c=data['pull-occupancy'];
+  return `<details class="source-list location-panel"><summary>Why move the pull points?</summary>
+    <p>At the 60 kg start, all twelve supports crossed an arm in ${c['60'].everyPath.scenes} drawings. In ${c['60'].blocked} of those, a pull point itself touched or entered the arm. The 120 kg result was similar.</p>
+    <div class="pulse-choices">
+      <label>Height above waist<select id="point-height">
+        ${[...new Set(cases['60'].map(r=>r.rise))].map(h=>`<option value="${h}"${h===300?' selected':''}>${h/10} cm</option>`).join('')}
+      </select></label>
+      <label>Count drawings with<select id="point-probe">
+        <option value="hits">Contact</option><option value="within10">Gap up to 1 cm</option><option value="within30">Gap up to 3 cm</option>
+      </select></label>
+    </div>
+    <div id="point-result" aria-live="polite">${locationResult(300,'hits')}</div>
+    <p>Orange marks the earlier position. Try 45 cm to see the narrowest clear pair. Zero applies only to these arm drawings. The support, line and moving balance need separate checks.</p>
+    ${source('pull-locations.md','Compare positions')}
+    ${source('pull-occupancy.md','How the points were checked')}
+  </details>`;
 }
 function bendResult(i){
   const cases=data['fixed-bends'], [[belt,bend],[,pull]]=data['bent-support'].preview[i];
@@ -474,6 +502,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${locationPanel()}
       ${bendPanel()}
       ${waistPanel()}
       ${shoulderPanel()}
@@ -1289,6 +1318,8 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(['point-height','point-probe'].includes(e.target.id))
+    $('#point-result').innerHTML=locationResult(Number($('#point-height').value),$('#point-probe').value);
   if(e.target.id==='bend-option')$('#bend-result').innerHTML=bendResult(Number(e.target.value));
   if(e.target.id==='waist-option')$('#waist-result').innerHTML=waistDrawing(Number(e.target.value));
   if(e.target.id==='shoulder-start')$('#shoulder-result').innerHTML=shoulderResult(e.target.value);

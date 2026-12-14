@@ -212,7 +212,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'pull-locations', 'pull-occupancy', 'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
@@ -334,6 +334,11 @@ class DeskTests(unittest.TestCase):
             self.assertFalse(entry['ready'])
             self.assertEqual(len(entry['need']),4)
             self.assertGreater(entry['need'][-1],entry['height'])
+        locations=self.data['pull-locations']
+        self.assertEqual(locations['scenes'],100984)
+        for kg,rows in locations['cases'].items():
+            self.assertEqual(len(rows),30)
+            self.assertEqual(rows[11]['hits'],self.data['pull-occupancy'][kg]['blocked'])
         bends=self.data['bent-support']
         self.assertEqual(len(bends['preview']),12)
         self.assertEqual([c['hits'] for c in self.data['arm-gaps'].values()],[43,56])

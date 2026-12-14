@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "All twelve supports still cross the arms",
-  "brief": "Our earlier replay changed the support shape between intervals. Keeping one shape on the waist and checking more movement revealed a recurring conflict near the pull point. We will check that point before trying another bend.",
+  "focus": "The higher pull points cleared the arm check",
+  "brief": "The earlier pull points sometimes landed inside a drawn arm. Moving them 15 cm higher left more than 3 cm of space in the replay. We still need to check the supports and lines that connect to them.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 317,
+      "title": "Can a complete path reach the higher points?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The 45 cm height cleared the endpoint check. A bend can still run through the body, and the line toward the wall has not been checked.",
+      "next": "Keep the same geometry throughout the replay. Compare the twelve bends at the new points on all recorded arms and against the full body, free lines and wall on matched scenes. Include the old height as a control. Isolate any remaining obstruction before another startup run.",
+      "source": "pull-locations.md",
+      "ask": ""
+    },
+    {
+      "id": 316,
+      "title": "Can another position clear the arms without losing pitch balance?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Eleven of thirty positions had zero endpoint contacts in the arm replay at both starts. The narrowest put the points 45 cm above the waist and about 81 cm apart. No arm came within 3 cm of either point. Frozen force and moment matched. Startup is untested.",
+      "next": "Test the complete path at this height with a fixed waist shape before a new startup.",
+      "source": "pull-locations.md",
+      "ask": ""
+    },
+    {
       "id": 315,
       "title": "Is the pull point itself in the way?",
       "owner": 2,
-      "state": "Next",
-      "finding": "In 521 and 515 scenes every bend had an arm crossing near the pull point. An intersection along that segment does not prove the endpoint is blocked.",
-      "next": "Measure the point against arm surfaces on the same body-local replay. Check containment as well as near misses and compare shoulder models. Separate a blocked endpoint from a blocked approach. Recheck startup if the pull moves.",
-      "source": "fixed-bends.md",
+      "state": "Done",
+      "finding": "At least one pull point overlapped the arm model in 485 and 484 scenes. Those scenes account for over three quarters of the crossings shared by all twelve bends. Bending the support alone cannot remove them.",
+      "next": "Screen changes to the pull points before another support comparison.",
+      "source": "pull-occupancy.md",
       "ask": ""
     },
     {
@@ -3174,6 +3194,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 316,
+      "text": "Found an 81 cm wide pair of points with no arm contacts at either start. A separate support and free-line check is still needed."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 315,
+      "text": "Separated pull point containment from support crossings. Both problems occur in the virtual replay."
+    },
     {
       "date": "2026-12-14",
       "id": 314,

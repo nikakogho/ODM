@@ -76,7 +76,10 @@
 .pitch-check{background:#f2f7f9;padding:13px;margin-top:12px;border-radius:12px}
 .pitch-check .outside{color:#9d371a}
 .pitch-check p:last-child{margin-bottom:0}
-.bend-panel select,.waist-path select{display:block;width:100%;max-width:350px;margin:6px 0 15px}
+.point-count{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 6px;border-top:1px solid #dfe7ec;font-size:14px;font-variant-numeric:tabular-nums}
+.point-count>*:not(:first-child){text-align:right}
+.point-count.previous{background:#fff1e7;color:#833b18;font-weight:600}
+.location-panel select,.bend-panel select,.waist-path select{display:block;width:100%;max-width:350px;margin:6px 0 15px}
 #bend-result{max-width:385px}
 #bend-result svg{width:100%;max-height:260px;display:block;background:#f2f7f9;border-radius:12px;margin:10px 0}
 #bend-result text{text-anchor:middle;font-size:27px;fill:#1a3746;font-weight:600}

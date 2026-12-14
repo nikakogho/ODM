@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[All twelve supports still cross the arms](docs/fixed-bends.md)**. The [earlier replay changed the support shape between intervals](docs/arm-gaps.md). Holding one shape fixed on the waist and checking more motion changed the ranking. Even the lowest count was 1,184 of 100,984 drawings at each wearer endpoint. Check the pull point before trying more bends.
+**[The higher pull points cleared the arm check](docs/pull-locations.md)**. The [previous points](docs/pull-occupancy.md) sometimes lay inside an arm. The narrowest clear comparison was about 81 cm wide, with no arm or hand within 3 cm of the points in these drawings. Check the complete support and line paths before repeating startup.
 
 ### Why this is the next decision
 

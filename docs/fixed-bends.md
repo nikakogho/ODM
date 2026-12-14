@@ -1,6 +1,6 @@
 # The support still crosses arms near the pull point
 
-**Check the pull point itself before trying more bends.** We kept one shape on the waist throughout both recorded climbs. All twelve options showed crossings on all thirteen body drawings. Most of the conflicts shared by all options involved the end of the support nearest the pull.
+**[The point test](pull-occupancy.md) confirmed that the point itself can be inside an arm.** We kept one shape on the waist throughout both recorded climbs. All twelve options showed crossings on all thirteen body drawings. Most of the conflicts shared by all options involved the end of the support nearest the pull.
 
 [Compare the paths](http://127.0.0.1:8765/#overview) | [All results](../project/fixed-bends.json) | [Why the replay changed](arm-gaps.md)
 
