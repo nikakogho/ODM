@@ -1,0 +1,3469 @@
+{
+  "sources": {
+    "scripts/turn_travel.py": "ff17046edef3f5edcda1bcbd43b38a94c475f0a3363e14471377ec2be04969be",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "scripts/span_replay.py": "ea62c6ce78bbe2abacb7ec32d942a3dda87a9736978445f01e86b7407920e6dd",
+    "scripts/motion_replay.py": "e083c5ed24375bcee23e31bc30a9c3845054c395fc8512d266a8637e9b04a224",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "work/span-motion-v1/summary.json": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910",
+    "scripts/line_clearance.py": "5842da6d535c3f272b93796f46bab28e580061f3c0a58937622d41ae86d6d44a",
+    "scripts/central_pull.py": "a0a17835f149c60c610dc5ea6be6f1ce16294476d210b7386a5a30a58381e61b",
+    "project/turn-travel.json": "78c0a93c5fcbc97a2964d153c17d2235980814f035f13325601f80d680f485be",
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "project/raised-response.json": "0df3d6928a4f299fcf60acd192bfc66e14559f07d5247df2120ae51171ffee40",
+    "scripts/torso_routes.py": "5e52116a44012ffb13f55055463d78e9ed7c71033c5527698c5b6e1b807e9835",
+    "scripts/torso_routes.js": "fa88df259c3ab05de55bca838b48c6ec9fe09fe3d768e44e857ed8919e0a4b03",
+    "project/line-clearance.json": "df775dd4e88c53eae52d75a4996dc536201083f8829b6978c302bf0cb4c0668b",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "scripts/reach_paths.js": "40373b4f69bd004292f9884c36d9253ee77c3398e3cf8b3a492dae04c269e861",
+    "scripts/reach_paths.py": "c2d9681a0c13a4d468a80954ddb6d5cb52b931979ffcf0eb0faaad566f37c3f9",
+    "project/torso-routes.json": "a8542e0239c74dbb98e4129a9194172857d852513ecfacad081c8707a3a4afb7",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/shoulder_travel.py": "958de63ffe7beef6e6c57bfb440668cc61e57e8a3ad67c26933d8d8c3304af5d",
+    "scripts/shoulder_travel.js": "90637c2180f5abfc0ba5335d4b470ccac581659163a958814ec11cce05c1d325",
+    "project/reach-paths.json": "cdffe5089c8d5d8bcb74573f4ea43615d210784cea33954c47cc375c74c72715",
+    "scripts/waist_route.js": "46cf5ed457ccde2ba3c04a863ee8fdbf6d73e0e31b4f99c273f46c4669348a80",
+    "scripts/waist_route.py": "e274d49a16323abbe034d52d706aab3c516acd89b61301382b262e54871a8dc0",
+    "project/shoulder-travel.json": "9a2f975ab1d932d71ad6089b7c790738ab04df7c299dacf0f9f62f7929f7b62b"
+  },
+  "resolution": 32,
+  "widths": [
+    -120,
+    -60,
+    0,
+    60,
+    120
+  ],
+  "coverage": {
+    "60": {
+      "waistFrames": 6655,
+      "retained": 1693,
+      "missing": 0,
+      "usable": 1693
+    },
+    "120": {
+      "waistFrames": 6655,
+      "retained": 1764,
+      "missing": 0,
+      "usable": 1764
+    }
+  },
+  "preview": {
+    "shapes": [
+      [
+        [
+          -345.94,
+          -13.98
+        ],
+        [
+          -345.8,
+          -15.63
+        ],
+        [
+          -345.07,
+          -23.62
+        ],
+        [
+          -344.61,
+          -25.29
+        ],
+        [
+          -342.39,
+          -32.87
+        ],
+        [
+          -341.62,
+          -34.45
+        ],
+        [
+          -338.01,
+          -41.37
+        ],
+        [
+          -336.96,
+          -42.79
+        ],
+        [
+          -332.1,
+          -48.84
+        ],
+        [
+          -330.8,
+          -50
+        ],
+        [
+          -324.86,
+          -54.99
+        ],
+        [
+          -323.39,
+          -55.85
+        ],
+        [
+          -316.54,
+          -59.61
+        ],
+        [
+          -314.99,
+          -60.14
+        ],
+        [
+          -307.45,
+          -62.52
+        ],
+        [
+          -305.9,
+          -62.71
+        ],
+        [
+          -297.91,
+          -63.6
+        ],
+        [
+          -296.43,
+          -63.47
+        ],
+        [
+          -288.25,
+          -62.8
+        ],
+        [
+          -286.92,
+          -62.4
+        ],
+        [
+          -278.84,
+          -60.13
+        ],
+        [
+          -277.71,
+          -59.52
+        ],
+        [
+          -270.03,
+          -55.67
+        ],
+        [
+          -269.13,
+          -54.93
+        ],
+        [
+          -262.16,
+          -49.58
+        ],
+        [
+          -261.5,
+          -48.78
+        ],
+        [
+          -255.56,
+          -42.06
+        ],
+        [
+          -255.12,
+          -41.26
+        ],
+        [
+          -250.49,
+          -33.39
+        ],
+        [
+          -250.25,
+          -32.66
+        ],
+        [
+          -247.19,
+          -23.91
+        ],
+        [
+          -247.1,
+          -23.27
+        ],
+        [
+          -245.8,
+          -13.98
+        ],
+        [
+          -245.83,
+          -13.44
+        ],
+        [
+          -246.41,
+          -3.99
+        ],
+        [
+          -246.52,
+          -3.56
+        ],
+        [
+          -249.01,
+          5.64
+        ],
+        [
+          -249.17,
+          5.99
+        ],
+        [
+          -253.5,
+          14.54
+        ],
+        [
+          -253.71,
+          14.81
+        ],
+        [
+          -259.71,
+          22.32
+        ],
+        [
+          -259.95,
+          22.54
+        ],
+        [
+          -267.37,
+          28.68
+        ],
+        [
+          -267.68,
+          28.85
+        ],
+        [
+          -276.18,
+          33.35
+        ],
+        [
+          -276.55,
+          33.47
+        ],
+        [
+          -285.75,
+          36.16
+        ],
+        [
+          -286.22,
+          36.21
+        ],
+        [
+          -295.7,
+          37.01
+        ],
+        [
+          -296.26,
+          36.94
+        ],
+        [
+          -305.61,
+          35.87
+        ],
+        [
+          -306.27,
+          35.64
+        ],
+        [
+          -315.11,
+          32.8
+        ],
+        [
+          -315.83,
+          32.38
+        ],
+        [
+          -323.8,
+          27.96
+        ],
+        [
+          -324.54,
+          27.3
+        ],
+        [
+          -331.38,
+          21.55
+        ],
+        [
+          -332.07,
+          20.64
+        ],
+        [
+          -337.57,
+          13.83
+        ],
+        [
+          -338.14,
+          12.66
+        ],
+        [
+          -342.14,
+          5.11
+        ],
+        [
+          -342.54,
+          3.72
+        ],
+        [
+          -344.96,
+          -4.28
+        ],
+        [
+          -345.11,
+          -5.84
+        ]
+      ],
+      [
+        [
+          245.8,
+          -13.98
+        ],
+        [
+          245.88,
+          -14.52
+        ],
+        [
+          247.19,
+          -23.91
+        ],
+        [
+          247.4,
+          -24.54
+        ],
+        [
+          250.49,
+          -33.39
+        ],
+        [
+          250.87,
+          -34.09
+        ],
+        [
+          255.56,
+          -42.06
+        ],
+        [
+          256.15,
+          -42.77
+        ],
+        [
+          262.16,
+          -49.58
+        ],
+        [
+          262.98,
+          -50.25
+        ],
+        [
+          270.03,
+          -55.67
+        ],
+        [
+          271.07,
+          -56.23
+        ],
+        [
+          278.84,
+          -60.13
+        ],
+        [
+          280.09,
+          -60.51
+        ],
+        [
+          288.25,
+          -62.8
+        ],
+        [
+          289.66,
+          -62.92
+        ],
+        [
+          297.91,
+          -63.6
+        ],
+        [
+          299.41,
+          -63.42
+        ],
+        [
+          307.45,
+          -62.52
+        ],
+        [
+          308.97,
+          -62.01
+        ],
+        [
+          316.54,
+          -59.61
+        ],
+        [
+          317.98,
+          -58.77
+        ],
+        [
+          324.86,
+          -54.99
+        ],
+        [
+          326.14,
+          -53.84
+        ],
+        [
+          332.1,
+          -48.84
+        ],
+        [
+          333.16,
+          -47.42
+        ],
+        [
+          338.01,
+          -41.37
+        ],
+        [
+          338.79,
+          -39.77
+        ],
+        [
+          342.39,
+          -32.87
+        ],
+        [
+          342.86,
+          -31.17
+        ],
+        [
+          345.07,
+          -23.62
+        ],
+        [
+          345.22,
+          -21.91
+        ],
+        [
+          345.94,
+          -13.98
+        ],
+        [
+          345.79,
+          -12.35
+        ],
+        [
+          344.96,
+          -4.28
+        ],
+        [
+          344.55,
+          -2.81
+        ],
+        [
+          342.14,
+          5.11
+        ],
+        [
+          341.52,
+          6.35
+        ],
+        [
+          337.57,
+          13.83
+        ],
+        [
+          336.81,
+          14.82
+        ],
+        [
+          331.38,
+          21.55
+        ],
+        [
+          330.57,
+          22.28
+        ],
+        [
+          323.8,
+          27.96
+        ],
+        [
+          322.99,
+          28.44
+        ],
+        [
+          315.11,
+          32.8
+        ],
+        [
+          314.35,
+          33.06
+        ],
+        [
+          305.61,
+          35.87
+        ],
+        [
+          304.95,
+          35.95
+        ],
+        [
+          295.7,
+          37.01
+        ],
+        [
+          295.14,
+          36.96
+        ],
+        [
+          285.75,
+          36.16
+        ],
+        [
+          285.31,
+          36.02
+        ],
+        [
+          276.18,
+          33.35
+        ],
+        [
+          275.83,
+          33.16
+        ],
+        [
+          267.37,
+          28.68
+        ],
+        [
+          267.11,
+          28.44
+        ],
+        [
+          259.71,
+          22.32
+        ],
+        [
+          259.51,
+          22.05
+        ],
+        [
+          253.5,
+          14.54
+        ],
+        [
+          253.36,
+          14.22
+        ],
+        [
+          249.01,
+          5.64
+        ],
+        [
+          248.92,
+          5.27
+        ],
+        [
+          246.41,
+          -3.99
+        ],
+        [
+          246.39,
+          -4.45
+        ]
+      ]
+    ],
+    "rx": 191.4,
+    "rz": 138.70000000000002,
+    "side": [
+      [
+        {
+          "a": [
+            -191.4,
+            0
+          ],
+          "b": [
+            -235,
+            0
+          ],
+          "crosses": false
+        },
+        {
+          "a": [
+            191.4,
+            0
+          ],
+          "b": [
+            235,
+            0
+          ],
+          "crosses": false
+        }
+      ],
+      [
+        {
+          "a": [
+            -191.4,
+            0
+          ],
+          "b": [
+            -295,
+            0
+          ],
+          "crosses": true
+        },
+        {
+          "a": [
+            191.4,
+            0
+          ],
+          "b": [
+            295,
+            0
+          ],
+          "crosses": true
+        }
+      ],
+      [
+        {
+          "a": [
+            -191.4,
+            0
+          ],
+          "b": [
+            -355,
+            0
+          ],
+          "crosses": true
+        },
+        {
+          "a": [
+            191.4,
+            0
+          ],
+          "b": [
+            355,
+            0
+          ],
+          "crosses": true
+        }
+      ],
+      [
+        {
+          "a": [
+            -191.4,
+            0
+          ],
+          "b": [
+            -415,
+            0
+          ],
+          "crosses": true
+        },
+        {
+          "a": [
+            191.4,
+            0
+          ],
+          "b": [
+            415,
+            0
+          ],
+          "crosses": true
+        }
+      ],
+      [
+        {
+          "a": [
+            -191.4,
+            0
+          ],
+          "b": [
+            -475,
+            0
+          ],
+          "crosses": true
+        },
+        {
+          "a": [
+            191.4,
+            0
+          ],
+          "b": [
+            475,
+            0
+          ],
+          "crosses": true
+        }
+      ]
+    ],
+    "rear": [
+      [
+        {
+          "a": [
+            -135.34,
+            98.08
+          ],
+          "b": [
+            -355,
+            0
+          ],
+          "crosses": true
+        },
+        {
+          "a": [
+            135.34,
+            98.08
+          ],
+          "b": [
+            355,
+            0
+          ],
+          "crosses": true
+        }
+      ],
+      [
+        {
+          "a": [
+            -135.34,
+            98.08
+          ],
+          "b": [
+            -355,
+            100
+          ],
+          "crosses": false
+        },
+        {
+          "a": [
+            135.34,
+            98.08
+          ],
+          "b": [
+            355,
+            100
+          ],
+          "crosses": false
+        }
+      ],
+      [
+        {
+          "a": [
+            -135.34,
+            98.08
+          ],
+          "b": [
+            -355,
+            200
+          ],
+          "crosses": false
+        },
+        {
+          "a": [
+            135.34,
+            98.08
+          ],
+          "b": [
+            355,
+            200
+          ],
+          "crosses": false
+        }
+      ],
+      [
+        {
+          "a": [
+            -135.34,
+            98.08
+          ],
+          "b": [
+            -355,
+            300
+          ],
+          "crosses": false
+        },
+        {
+          "a": [
+            135.34,
+            98.08
+          ],
+          "b": [
+            355,
+            300
+          ],
+          "crosses": false
+        }
+      ]
+    ]
+  },
+  "cases": {
+    "60": {
+      "scenes": 15149,
+      "frames": 1332,
+      "byProfile": {
+        "middle": 1170,
+        "smaller-shorter": 1196,
+        "smaller-longer": 1166,
+        "smaller-thigh": 1164,
+        "larger-shorter": 1168,
+        "larger-longer": 1107,
+        "larger-thigh": 1177,
+        "short": 1332,
+        "tall": 978,
+        "light": 1283,
+        "heavy": 1037,
+        "hip-broad": 1219,
+        "chest-broad": 1152
+      },
+      "markerNear": 1636,
+      "markerFar": 13513,
+      "unavoidable": 7514,
+      "unavoidableProfiles": 13,
+      "alwaysLinkForearm": 1694,
+      "adjustable": [],
+      "rows": [
+        {
+          "pooledValid": 69,
+          "pooledHits": 53,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 12795
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 11625
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 11617
+            }
+          },
+          "delta": -120,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 11,
+          "previousStanding": 13,
+          "models": {
+            "fixed": {
+              "hits": 11544,
+              "profiles": 13,
+              "frames": 1002,
+              "regions": {
+                "link": 2477,
+                "rise": 11370,
+                "line": 10300,
+                "forearm": 5532,
+                "upperArm": 11473,
+                "hand": 0,
+                "torso": 7,
+                "lower": 0,
+                "linkForearm": 2476,
+                "riseForearm": 5532,
+                "lineForearm": 0
+              },
+              "oldPath": 11544,
+              "linkOnly": 0,
+              "near": 1566,
+              "far": 9978,
+              "clips": {
+                "01_02": 3310,
+                "01_04": 8234
+              }
+            },
+            "chest": {
+              "hits": 11290,
+              "profiles": 13,
+              "frames": 980,
+              "regions": {
+                "link": 2546,
+                "rise": 11068,
+                "line": 9628,
+                "forearm": 5175,
+                "upperArm": 11248,
+                "hand": 0,
+                "torso": 7,
+                "lower": 0,
+                "linkForearm": 2535,
+                "riseForearm": 5173,
+                "lineForearm": 0
+              },
+              "oldPath": 11290,
+              "linkOnly": 0,
+              "near": 1453,
+              "far": 9837,
+              "clips": {
+                "01_02": 3310,
+                "01_04": 7980
+              }
+            },
+            "back": {
+              "hits": 11388,
+              "profiles": 13,
+              "frames": 980,
+              "regions": {
+                "link": 2777,
+                "rise": 11089,
+                "line": 9967,
+                "forearm": 5500,
+                "upperArm": 11343,
+                "hand": 0,
+                "torso": 7,
+                "lower": 0,
+                "linkForearm": 2767,
+                "riseForearm": 5499,
+                "lineForearm": 0
+              },
+              "oldPath": 11388,
+              "linkOnly": 0,
+              "near": 1476,
+              "far": 9912,
+              "clips": {
+                "01_02": 3299,
+                "01_04": 8089
+              }
+            }
+          },
+          "unanimous": 11071,
+          "unanimousWindows": 26,
+          "unanimousLinkForearm": 1787,
+          "anyModel": 11642,
+          "failuresByProfile": {
+            "middle": 901,
+            "smaller-shorter": 912,
+            "smaller-longer": 900,
+            "smaller-thigh": 900,
+            "larger-shorter": 901,
+            "larger-longer": 883,
+            "larger-thigh": 904,
+            "short": 972,
+            "tall": 772,
+            "light": 955,
+            "heavy": 826,
+            "hip-broad": 927,
+            "chest-broad": 889
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 11668
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 29,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 10992
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 10653
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 10524
+            }
+          },
+          "delta": -60,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 13,
+          "models": {
+            "fixed": {
+              "hits": 10811,
+              "profiles": 13,
+              "frames": 960,
+              "regions": {
+                "link": 9388,
+                "rise": 10236,
+                "line": 1166,
+                "forearm": 10329,
+                "upperArm": 7327,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9388,
+                "riseForearm": 9746,
+                "lineForearm": 0
+              },
+              "oldPath": 10238,
+              "linkOnly": 573,
+              "near": 1557,
+              "far": 9254,
+              "clips": {
+                "01_02": 3295,
+                "01_04": 7516
+              }
+            },
+            "chest": {
+              "hits": 10359,
+              "profiles": 13,
+              "frames": 940,
+              "regions": {
+                "link": 8990,
+                "rise": 9833,
+                "line": 828,
+                "forearm": 10048,
+                "upperArm": 7346,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 8987,
+                "riseForearm": 9520,
+                "lineForearm": 0
+              },
+              "oldPath": 9866,
+              "linkOnly": 493,
+              "near": 1527,
+              "far": 8832,
+              "clips": {
+                "01_02": 3258,
+                "01_04": 7101
+              }
+            },
+            "back": {
+              "hits": 10299,
+              "profiles": 13,
+              "frames": 931,
+              "regions": {
+                "link": 9269,
+                "rise": 9864,
+                "line": 850,
+                "forearm": 9917,
+                "upperArm": 7033,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9269,
+                "riseForearm": 9464,
+                "lineForearm": 0
+              },
+              "oldPath": 9864,
+              "linkOnly": 435,
+              "near": 1355,
+              "far": 8944,
+              "clips": {
+                "01_02": 3110,
+                "01_04": 7189
+              }
+            }
+          },
+          "unanimous": 9596,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 7901,
+          "anyModel": 11135,
+          "failuresByProfile": {
+            "middle": 859,
+            "smaller-shorter": 871,
+            "smaller-longer": 859,
+            "smaller-thigh": 860,
+            "larger-shorter": 859,
+            "larger-longer": 847,
+            "larger-thigh": 863,
+            "short": 918,
+            "tall": 748,
+            "light": 910,
+            "heavy": 799,
+            "hip-broad": 889,
+            "chest-broad": 853
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 11161
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 16,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 10262
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 9940
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 10177
+            }
+          },
+          "delta": 0,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10085,
+              "profiles": 13,
+              "frames": 899,
+              "regions": {
+                "link": 9731,
+                "rise": 3917,
+                "line": 0,
+                "forearm": 10084,
+                "upperArm": 391,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9731,
+                "riseForearm": 3913,
+                "lineForearm": 0
+              },
+              "oldPath": 3917,
+              "linkOnly": 6168,
+              "near": 1627,
+              "far": 8458,
+              "clips": {
+                "01_02": 3290,
+                "01_04": 6795
+              }
+            },
+            "chest": {
+              "hits": 9687,
+              "profiles": 13,
+              "frames": 888,
+              "regions": {
+                "link": 9423,
+                "rise": 3543,
+                "line": 0,
+                "forearm": 9686,
+                "upperArm": 610,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9423,
+                "riseForearm": 3540,
+                "lineForearm": 0
+              },
+              "oldPath": 3543,
+              "linkOnly": 6144,
+              "near": 1577,
+              "far": 8110,
+              "clips": {
+                "01_02": 3167,
+                "01_04": 6520
+              }
+            },
+            "back": {
+              "hits": 9921,
+              "profiles": 13,
+              "frames": 882,
+              "regions": {
+                "link": 9868,
+                "rise": 3424,
+                "line": 0,
+                "forearm": 9921,
+                "upperArm": 582,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9868,
+                "riseForearm": 3422,
+                "lineForearm": 0
+              },
+              "oldPath": 3424,
+              "linkOnly": 6497,
+              "near": 1602,
+              "far": 8319,
+              "clips": {
+                "01_02": 3166,
+                "01_04": 6755
+              }
+            }
+          },
+          "unanimous": 8870,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8522,
+          "anyModel": 10737,
+          "failuresByProfile": {
+            "middle": 830,
+            "smaller-shorter": 844,
+            "smaller-longer": 832,
+            "smaller-thigh": 826,
+            "larger-shorter": 828,
+            "larger-longer": 776,
+            "larger-thigh": 837,
+            "short": 914,
+            "tall": 717,
+            "light": 895,
+            "heavy": 755,
+            "hip-broad": 861,
+            "chest-broad": 822
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 10763
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 15,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17518,
+              "hits": 9888
+            },
+            "chest": {
+              "scenes": 15906,
+              "hits": 9692
+            },
+            "back": {
+              "scenes": 15401,
+              "hits": 10115
+            }
+          },
+          "delta": 60,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 9723,
+              "profiles": 13,
+              "frames": 895,
+              "regions": {
+                "link": 9481,
+                "rise": 260,
+                "line": 0,
+                "forearm": 9723,
+                "upperArm": 13,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9481,
+                "riseForearm": 260,
+                "lineForearm": 0
+              },
+              "oldPath": 260,
+              "linkOnly": 9463,
+              "near": 1562,
+              "far": 8161,
+              "clips": {
+                "01_02": 3241,
+                "01_04": 6482
+              }
+            },
+            "chest": {
+              "hits": 9498,
+              "profiles": 13,
+              "frames": 886,
+              "regions": {
+                "link": 9334,
+                "rise": 257,
+                "line": 0,
+                "forearm": 9498,
+                "upperArm": 59,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9334,
+                "riseForearm": 257,
+                "lineForearm": 0
+              },
+              "oldPath": 257,
+              "linkOnly": 9241,
+              "near": 1573,
+              "far": 7925,
+              "clips": {
+                "01_02": 3181,
+                "01_04": 6317
+              }
+            },
+            "back": {
+              "hits": 9868,
+              "profiles": 13,
+              "frames": 883,
+              "regions": {
+                "link": 9841,
+                "rise": 266,
+                "line": 0,
+                "forearm": 9868,
+                "upperArm": 126,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9841,
+                "riseForearm": 266,
+                "lineForearm": 0
+              },
+              "oldPath": 266,
+              "linkOnly": 9602,
+              "near": 1613,
+              "far": 8255,
+              "clips": {
+                "01_02": 3186,
+                "01_04": 6682
+              }
+            }
+          },
+          "unanimous": 8557,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8330,
+          "anyModel": 10637,
+          "failuresByProfile": {
+            "middle": 828,
+            "smaller-shorter": 845,
+            "smaller-longer": 830,
+            "smaller-thigh": 824,
+            "larger-shorter": 826,
+            "larger-longer": 742,
+            "larger-thigh": 833,
+            "short": 893,
+            "tall": 715,
+            "light": 893,
+            "heavy": 729,
+            "hip-broad": 860,
+            "chest-broad": 819
+          },
+          "clearProfiles": [],
+          "ownMatched": 15170,
+          "ownFailures": 10658
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 15,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17494,
+              "hits": 9482
+            },
+            "chest": {
+              "scenes": 15878,
+              "hits": 9449
+            },
+            "back": {
+              "scenes": 15380,
+              "hits": 10040
+            }
+          },
+          "delta": 120,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 9347,
+              "profiles": 13,
+              "frames": 883,
+              "regions": {
+                "link": 9252,
+                "rise": 95,
+                "line": 0,
+                "forearm": 9347,
+                "upperArm": 8,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9252,
+                "riseForearm": 95,
+                "lineForearm": 0
+              },
+              "oldPath": 95,
+              "linkOnly": 9252,
+              "near": 1396,
+              "far": 7951,
+              "clips": {
+                "01_02": 3074,
+                "01_04": 6273
+              }
+            },
+            "chest": {
+              "hits": 9265,
+              "profiles": 13,
+              "frames": 887,
+              "regions": {
+                "link": 9165,
+                "rise": 132,
+                "line": 0,
+                "forearm": 9265,
+                "upperArm": 55,
+                "hand": 1,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9165,
+                "riseForearm": 132,
+                "lineForearm": 0
+              },
+              "oldPath": 132,
+              "linkOnly": 9133,
+              "near": 1472,
+              "far": 7793,
+              "clips": {
+                "01_02": 3116,
+                "01_04": 6149
+              }
+            },
+            "back": {
+              "hits": 9814,
+              "profiles": 13,
+              "frames": 882,
+              "regions": {
+                "link": 9806,
+                "rise": 66,
+                "line": 0,
+                "forearm": 9814,
+                "upperArm": 107,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9806,
+                "riseForearm": 66,
+                "lineForearm": 0
+              },
+              "oldPath": 66,
+              "linkOnly": 9748,
+              "near": 1602,
+              "far": 8212,
+              "clips": {
+                "01_02": 3180,
+                "01_04": 6634
+              }
+            }
+          },
+          "unanimous": 8196,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8104,
+          "anyModel": 10567,
+          "failuresByProfile": {
+            "middle": 828,
+            "smaller-shorter": 845,
+            "smaller-longer": 828,
+            "smaller-thigh": 814,
+            "larger-shorter": 819,
+            "larger-longer": 721,
+            "larger-thigh": 833,
+            "short": 881,
+            "tall": 713,
+            "light": 891,
+            "heavy": 717,
+            "hip-broad": 859,
+            "chest-broad": 818
+          },
+          "clearProfiles": [],
+          "ownMatched": 15149,
+          "ownFailures": 10567
+        }
+      ]
+    },
+    "120": {
+      "scenes": 15885,
+      "frames": 1406,
+      "byProfile": {
+        "middle": 1222,
+        "smaller-shorter": 1248,
+        "smaller-longer": 1221,
+        "smaller-thigh": 1218,
+        "larger-shorter": 1218,
+        "larger-longer": 1158,
+        "larger-thigh": 1226,
+        "short": 1406,
+        "tall": 1045,
+        "light": 1350,
+        "heavy": 1099,
+        "hip-broad": 1274,
+        "chest-broad": 1200
+      },
+      "markerNear": 1733,
+      "markerFar": 14152,
+      "unavoidable": 7780,
+      "unavoidableProfiles": 13,
+      "alwaysLinkForearm": 1733,
+      "adjustable": [],
+      "rows": [
+        {
+          "pooledValid": 79,
+          "pooledHits": 61,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 13823
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 12116
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 12087
+            }
+          },
+          "delta": -120,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 11,
+          "previousStanding": 13,
+          "models": {
+            "fixed": {
+              "hits": 12024,
+              "profiles": 13,
+              "frames": 1035,
+              "regions": {
+                "link": 2532,
+                "rise": 11837,
+                "line": 10732,
+                "forearm": 5704,
+                "upperArm": 11946,
+                "hand": 0,
+                "torso": 22,
+                "lower": 0,
+                "linkForearm": 2530,
+                "riseForearm": 5704,
+                "lineForearm": 0
+              },
+              "oldPath": 12024,
+              "linkOnly": 0,
+              "near": 1660,
+              "far": 10364,
+              "clips": {
+                "01_02": 3428,
+                "01_04": 8596
+              }
+            },
+            "chest": {
+              "hits": 11747,
+              "profiles": 13,
+              "frames": 1013,
+              "regions": {
+                "link": 2610,
+                "rise": 11499,
+                "line": 10009,
+                "forearm": 5378,
+                "upperArm": 11699,
+                "hand": 0,
+                "torso": 22,
+                "lower": 0,
+                "linkForearm": 2598,
+                "riseForearm": 5376,
+                "lineForearm": 0
+              },
+              "oldPath": 11747,
+              "linkOnly": 0,
+              "near": 1533,
+              "far": 10214,
+              "clips": {
+                "01_02": 3428,
+                "01_04": 8319
+              }
+            },
+            "back": {
+              "hits": 11843,
+              "profiles": 13,
+              "frames": 1013,
+              "regions": {
+                "link": 2832,
+                "rise": 11521,
+                "line": 10327,
+                "forearm": 5666,
+                "upperArm": 11787,
+                "hand": 0,
+                "torso": 22,
+                "lower": 0,
+                "linkForearm": 2820,
+                "riseForearm": 5665,
+                "lineForearm": 0
+              },
+              "oldPath": 11843,
+              "linkOnly": 0,
+              "near": 1564,
+              "far": 10279,
+              "clips": {
+                "01_02": 3417,
+                "01_04": 8426
+              }
+            }
+          },
+          "unanimous": 11505,
+          "unanimousWindows": 26,
+          "unanimousLinkForearm": 1826,
+          "anyModel": 12121,
+          "failuresByProfile": {
+            "middle": 936,
+            "smaller-shorter": 943,
+            "smaller-longer": 938,
+            "smaller-thigh": 937,
+            "larger-shorter": 934,
+            "larger-longer": 920,
+            "larger-thigh": 937,
+            "short": 1001,
+            "tall": 827,
+            "light": 994,
+            "heavy": 874,
+            "hip-broad": 958,
+            "chest-broad": 922
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 12149
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 30,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 11430
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 11107
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 10934
+            }
+          },
+          "delta": -60,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 13,
+          "models": {
+            "fixed": {
+              "hits": 11257,
+              "profiles": 13,
+              "frames": 991,
+              "regions": {
+                "link": 9729,
+                "rise": 10665,
+                "line": 1266,
+                "forearm": 10762,
+                "upperArm": 7662,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9729,
+                "riseForearm": 10158,
+                "lineForearm": 0
+              },
+              "oldPath": 10668,
+              "linkOnly": 589,
+              "near": 1650,
+              "far": 9607,
+              "clips": {
+                "01_02": 3413,
+                "01_04": 7844
+              }
+            },
+            "chest": {
+              "hits": 10782,
+              "profiles": 13,
+              "frames": 969,
+              "regions": {
+                "link": 9349,
+                "rise": 10250,
+                "line": 891,
+                "forearm": 10467,
+                "upperArm": 7693,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9346,
+                "riseForearm": 9927,
+                "lineForearm": 0
+              },
+              "oldPath": 10282,
+              "linkOnly": 500,
+              "near": 1613,
+              "far": 9169,
+              "clips": {
+                "01_02": 3375,
+                "01_04": 7407
+              }
+            },
+            "back": {
+              "hits": 10703,
+              "profiles": 13,
+              "frames": 963,
+              "regions": {
+                "link": 9603,
+                "rise": 10255,
+                "line": 941,
+                "forearm": 10313,
+                "upperArm": 7373,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9603,
+                "riseForearm": 9847,
+                "lineForearm": 0
+              },
+              "oldPath": 10255,
+              "linkOnly": 448,
+              "near": 1419,
+              "far": 9284,
+              "clips": {
+                "01_02": 3227,
+                "01_04": 7476
+              }
+            }
+          },
+          "unanimous": 9993,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8189,
+          "anyModel": 11579,
+          "failuresByProfile": {
+            "middle": 892,
+            "smaller-shorter": 900,
+            "smaller-longer": 894,
+            "smaller-thigh": 895,
+            "larger-shorter": 890,
+            "larger-longer": 881,
+            "larger-thigh": 894,
+            "short": 946,
+            "tall": 799,
+            "light": 941,
+            "heavy": 844,
+            "hip-broad": 920,
+            "chest-broad": 883
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 11607
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 17,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 10638
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 10374
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 10572
+            }
+          },
+          "delta": 0,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10469,
+              "profiles": 13,
+              "frames": 932,
+              "regions": {
+                "link": 10099,
+                "rise": 4084,
+                "line": 0,
+                "forearm": 10468,
+                "upperArm": 451,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10099,
+                "riseForearm": 4077,
+                "lineForearm": 0
+              },
+              "oldPath": 4084,
+              "linkOnly": 6385,
+              "near": 1724,
+              "far": 8745,
+              "clips": {
+                "01_02": 3399,
+                "01_04": 7070
+              }
+            },
+            "chest": {
+              "hits": 10090,
+              "profiles": 13,
+              "frames": 915,
+              "regions": {
+                "link": 9806,
+                "rise": 3707,
+                "line": 0,
+                "forearm": 10088,
+                "upperArm": 661,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9806,
+                "riseForearm": 3703,
+                "lineForearm": 0
+              },
+              "oldPath": 3707,
+              "linkOnly": 6383,
+              "near": 1674,
+              "far": 8416,
+              "clips": {
+                "01_02": 3278,
+                "01_04": 6812
+              }
+            },
+            "back": {
+              "hits": 10305,
+              "profiles": 13,
+              "frames": 910,
+              "regions": {
+                "link": 10247,
+                "rise": 3582,
+                "line": 0,
+                "forearm": 10305,
+                "upperArm": 651,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10247,
+                "riseForearm": 3580,
+                "lineForearm": 0
+              },
+              "oldPath": 3582,
+              "linkOnly": 6723,
+              "near": 1699,
+              "far": 8606,
+              "clips": {
+                "01_02": 3283,
+                "01_04": 7022
+              }
+            }
+          },
+          "unanimous": 9215,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8843,
+          "anyModel": 11175,
+          "failuresByProfile": {
+            "middle": 862,
+            "smaller-shorter": 872,
+            "smaller-longer": 866,
+            "smaller-thigh": 860,
+            "larger-shorter": 858,
+            "larger-longer": 808,
+            "larger-thigh": 867,
+            "short": 943,
+            "tall": 769,
+            "light": 926,
+            "heavy": 800,
+            "hip-broad": 892,
+            "chest-broad": 852
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 11203
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 16,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18748,
+              "hits": 10263
+            },
+            "chest": {
+              "scenes": 16702,
+              "hits": 10104
+            },
+            "back": {
+              "scenes": 16150,
+              "hits": 10507
+            }
+          },
+          "delta": 60,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 10108,
+              "profiles": 13,
+              "frames": 929,
+              "regions": {
+                "link": 9847,
+                "rise": 282,
+                "line": 0,
+                "forearm": 10108,
+                "upperArm": 26,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9847,
+                "riseForearm": 282,
+                "lineForearm": 0
+              },
+              "oldPath": 282,
+              "linkOnly": 9826,
+              "near": 1658,
+              "far": 8450,
+              "clips": {
+                "01_02": 3357,
+                "01_04": 6751
+              }
+            },
+            "chest": {
+              "hits": 9879,
+              "profiles": 13,
+              "frames": 913,
+              "regions": {
+                "link": 9713,
+                "rise": 262,
+                "line": 0,
+                "forearm": 9879,
+                "upperArm": 74,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9713,
+                "riseForearm": 262,
+                "lineForearm": 0
+              },
+              "oldPath": 262,
+              "linkOnly": 9617,
+              "near": 1667,
+              "far": 8212,
+              "clips": {
+                "01_02": 3281,
+                "01_04": 6598
+              }
+            },
+            "back": {
+              "hits": 10250,
+              "profiles": 13,
+              "frames": 911,
+              "regions": {
+                "link": 10219,
+                "rise": 290,
+                "line": 0,
+                "forearm": 10250,
+                "upperArm": 163,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10219,
+                "riseForearm": 290,
+                "lineForearm": 0
+              },
+              "oldPath": 290,
+              "linkOnly": 9960,
+              "near": 1710,
+              "far": 8540,
+              "clips": {
+                "01_02": 3303,
+                "01_04": 6947
+              }
+            }
+          },
+          "unanimous": 8881,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8648,
+          "anyModel": 11073,
+          "failuresByProfile": {
+            "middle": 860,
+            "smaller-shorter": 873,
+            "smaller-longer": 864,
+            "smaller-thigh": 858,
+            "larger-shorter": 856,
+            "larger-longer": 772,
+            "larger-thigh": 863,
+            "short": 922,
+            "tall": 767,
+            "light": 924,
+            "heavy": 774,
+            "hip-broad": 891,
+            "chest-broad": 849
+          },
+          "clearProfiles": [],
+          "ownMatched": 15909,
+          "ownFailures": 11097
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 16,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18719,
+              "hits": 9843
+            },
+            "chest": {
+              "scenes": 16668,
+              "hits": 9866
+            },
+            "back": {
+              "scenes": 16123,
+              "hits": 10423
+            }
+          },
+          "delta": 120,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 9719,
+              "profiles": 13,
+              "frames": 916,
+              "regions": {
+                "link": 9607,
+                "rise": 112,
+                "line": 0,
+                "forearm": 9719,
+                "upperArm": 14,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9607,
+                "riseForearm": 112,
+                "lineForearm": 0
+              },
+              "oldPath": 112,
+              "linkOnly": 9607,
+              "near": 1487,
+              "far": 8232,
+              "clips": {
+                "01_02": 3183,
+                "01_04": 6536
+              }
+            },
+            "chest": {
+              "hits": 9658,
+              "profiles": 13,
+              "frames": 914,
+              "regions": {
+                "link": 9542,
+                "rise": 151,
+                "line": 0,
+                "forearm": 9658,
+                "upperArm": 67,
+                "hand": 1,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9542,
+                "riseForearm": 151,
+                "lineForearm": 0
+              },
+              "oldPath": 151,
+              "linkOnly": 9507,
+              "near": 1569,
+              "far": 8089,
+              "clips": {
+                "01_02": 3230,
+                "01_04": 6428
+              }
+            },
+            "back": {
+              "hits": 10194,
+              "profiles": 13,
+              "frames": 910,
+              "regions": {
+                "link": 10182,
+                "rise": 85,
+                "line": 0,
+                "forearm": 10194,
+                "upperArm": 134,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10182,
+                "riseForearm": 85,
+                "lineForearm": 0
+              },
+              "oldPath": 85,
+              "linkOnly": 10109,
+              "near": 1699,
+              "far": 8495,
+              "clips": {
+                "01_02": 3297,
+                "01_04": 6897
+              }
+            }
+          },
+          "unanimous": 8523,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8414,
+          "anyModel": 11000,
+          "failuresByProfile": {
+            "middle": 860,
+            "smaller-shorter": 873,
+            "smaller-longer": 862,
+            "smaller-thigh": 848,
+            "larger-shorter": 849,
+            "larger-longer": 751,
+            "larger-thigh": 863,
+            "short": 910,
+            "tall": 765,
+            "light": 922,
+            "heavy": 759,
+            "hip-broad": 890,
+            "chest-broad": 848
+          },
+          "clearProfiles": [],
+          "ownMatched": 15885,
+          "ownFailures": 11000
+        }
+      ]
+    }
+  },
+  "rear": {
+    "60": {
+      "scenes": 15175,
+      "frames": 1337,
+      "byProfile": {
+        "middle": 1172,
+        "smaller-shorter": 1198,
+        "smaller-longer": 1168,
+        "smaller-thigh": 1166,
+        "larger-shorter": 1170,
+        "larger-longer": 1108,
+        "larger-thigh": 1179,
+        "short": 1337,
+        "tall": 978,
+        "light": 1287,
+        "heavy": 1037,
+        "hip-broad": 1222,
+        "chest-broad": 1153
+      },
+      "markerNear": 1661,
+      "markerFar": 13514,
+      "unavoidable": 0,
+      "unavoidableProfiles": 0,
+      "alwaysLinkForearm": 0,
+      "adjustable": [
+        "middle",
+        "smaller-shorter",
+        "smaller-longer",
+        "smaller-thigh",
+        "larger-shorter",
+        "larger-longer",
+        "larger-thigh",
+        "short",
+        "tall",
+        "light",
+        "heavy",
+        "hip-broad",
+        "chest-broad"
+      ],
+      "rows": [
+        {
+          "pooledValid": 69,
+          "pooledHits": 16,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 10262
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 9940
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 10177
+            }
+          },
+          "delta": 0,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10111,
+              "profiles": 13,
+              "frames": 904,
+              "regions": {
+                "link": 9757,
+                "rise": 3931,
+                "line": 0,
+                "forearm": 10110,
+                "upperArm": 397,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9757,
+                "riseForearm": 3927,
+                "lineForearm": 0
+              },
+              "oldPath": 3931,
+              "linkOnly": 6180,
+              "near": 1652,
+              "far": 8459,
+              "clips": {
+                "01_02": 3290,
+                "01_04": 6821
+              }
+            },
+            "chest": {
+              "hits": 9713,
+              "profiles": 13,
+              "frames": 893,
+              "regions": {
+                "link": 9449,
+                "rise": 3555,
+                "line": 0,
+                "forearm": 9712,
+                "upperArm": 612,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9449,
+                "riseForearm": 3552,
+                "lineForearm": 0
+              },
+              "oldPath": 3555,
+              "linkOnly": 6158,
+              "near": 1602,
+              "far": 8111,
+              "clips": {
+                "01_02": 3167,
+                "01_04": 6546
+              }
+            },
+            "back": {
+              "hits": 9947,
+              "profiles": 13,
+              "frames": 887,
+              "regions": {
+                "link": 9894,
+                "rise": 3437,
+                "line": 0,
+                "forearm": 9947,
+                "upperArm": 596,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9894,
+                "riseForearm": 3435,
+                "lineForearm": 0
+              },
+              "oldPath": 3437,
+              "linkOnly": 6510,
+              "near": 1627,
+              "far": 8320,
+              "clips": {
+                "01_02": 3166,
+                "01_04": 6781
+              }
+            }
+          },
+          "unanimous": 8896,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8548,
+          "anyModel": 10763,
+          "failuresByProfile": {
+            "middle": 832,
+            "smaller-shorter": 846,
+            "smaller-longer": 834,
+            "smaller-thigh": 828,
+            "larger-shorter": 830,
+            "larger-longer": 777,
+            "larger-thigh": 839,
+            "short": 919,
+            "tall": 717,
+            "light": 899,
+            "heavy": 755,
+            "hip-broad": 864,
+            "chest-broad": 823
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 10763
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 12,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 10231
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 10596
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 10324
+            }
+          },
+          "delta": 0,
+          "rearDepth": 0,
+          "standing": 12,
+          "standingForearm": 12,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10081,
+              "profiles": 13,
+              "frames": 920,
+              "regions": {
+                "link": 9685,
+                "rise": 3931,
+                "line": 0,
+                "forearm": 10080,
+                "upperArm": 489,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9685,
+                "riseForearm": 3927,
+                "lineForearm": 0
+              },
+              "oldPath": 3931,
+              "linkOnly": 6150,
+              "near": 1652,
+              "far": 8429,
+              "clips": {
+                "01_02": 3224,
+                "01_04": 6857
+              }
+            },
+            "chest": {
+              "hits": 10368,
+              "profiles": 13,
+              "frames": 927,
+              "regions": {
+                "link": 10104,
+                "rise": 3555,
+                "line": 0,
+                "forearm": 10367,
+                "upperArm": 818,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10104,
+                "riseForearm": 3552,
+                "lineForearm": 0
+              },
+              "oldPath": 3555,
+              "linkOnly": 6813,
+              "near": 1629,
+              "far": 8739,
+              "clips": {
+                "01_02": 3282,
+                "01_04": 7086
+              }
+            },
+            "back": {
+              "hits": 10097,
+              "profiles": 13,
+              "frames": 919,
+              "regions": {
+                "link": 10003,
+                "rise": 3437,
+                "line": 0,
+                "forearm": 10097,
+                "upperArm": 708,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10003,
+                "riseForearm": 3435,
+                "lineForearm": 0
+              },
+              "oldPath": 3437,
+              "linkOnly": 6660,
+              "near": 1659,
+              "far": 8438,
+              "clips": {
+                "01_02": 3302,
+                "01_04": 6795
+              }
+            }
+          },
+          "unanimous": 9586,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 9194,
+          "anyModel": 10740,
+          "failuresByProfile": {
+            "middle": 837,
+            "smaller-shorter": 858,
+            "smaller-longer": 837,
+            "smaller-thigh": 831,
+            "larger-shorter": 834,
+            "larger-longer": 764,
+            "larger-thigh": 842,
+            "short": 862,
+            "tall": 724,
+            "light": 901,
+            "heavy": 758,
+            "hip-broad": 864,
+            "chest-broad": 828
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 10740
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 1981
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 2534
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 2689
+            }
+          },
+          "delta": 0,
+          "rearDepth": 100,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 1968,
+              "profiles": 13,
+              "frames": 270,
+              "regions": {
+                "link": 1724,
+                "rise": 393,
+                "line": 19,
+                "forearm": 1924,
+                "upperArm": 135,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 1724,
+                "riseForearm": 349,
+                "lineForearm": 0
+              },
+              "oldPath": 393,
+              "linkOnly": 1575,
+              "near": 244,
+              "far": 1724,
+              "clips": {
+                "01_02": 211,
+                "01_04": 1757
+              }
+            },
+            "chest": {
+              "hits": 2459,
+              "profiles": 13,
+              "frames": 310,
+              "regions": {
+                "link": 2158,
+                "rise": 410,
+                "line": 0,
+                "forearm": 2431,
+                "upperArm": 97,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 2158,
+                "riseForearm": 382,
+                "lineForearm": 0
+              },
+              "oldPath": 410,
+              "linkOnly": 2049,
+              "near": 387,
+              "far": 2072,
+              "clips": {
+                "01_02": 576,
+                "01_04": 1883
+              }
+            },
+            "back": {
+              "hits": 2625,
+              "profiles": 13,
+              "frames": 365,
+              "regions": {
+                "link": 2409,
+                "rise": 409,
+                "line": 0,
+                "forearm": 2623,
+                "upperArm": 131,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 2409,
+                "riseForearm": 407,
+                "lineForearm": 0
+              },
+              "oldPath": 409,
+              "linkOnly": 2216,
+              "near": 301,
+              "far": 2324,
+              "clips": {
+                "01_02": 949,
+                "01_04": 1676
+              }
+            }
+          },
+          "unanimous": 988,
+          "unanimousWindows": 12,
+          "unanimousLinkForearm": 845,
+          "anyModel": 3883,
+          "failuresByProfile": {
+            "middle": 309,
+            "smaller-shorter": 421,
+            "smaller-longer": 349,
+            "smaller-thigh": 285,
+            "larger-shorter": 265,
+            "larger-longer": 160,
+            "larger-thigh": 322,
+            "short": 182,
+            "tall": 380,
+            "light": 295,
+            "heavy": 276,
+            "hip-broad": 269,
+            "chest-broad": 370
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 3883
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 0
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 48
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 201
+            }
+          },
+          "delta": 0,
+          "rearDepth": 200,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "chest": {
+              "hits": 29,
+              "profiles": 10,
+              "frames": 4,
+              "regions": {
+                "link": 0,
+                "rise": 29,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 29,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 29,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 29,
+              "clips": {
+                "01_02": 0,
+                "01_04": 29
+              }
+            },
+            "back": {
+              "hits": 201,
+              "profiles": 13,
+              "frames": 24,
+              "regions": {
+                "link": 161,
+                "rise": 40,
+                "line": 4,
+                "forearm": 183,
+                "upperArm": 40,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 161,
+                "riseForearm": 22,
+                "lineForearm": 0
+              },
+              "oldPath": 40,
+              "linkOnly": 161,
+              "near": 0,
+              "far": 201,
+              "clips": {
+                "01_02": 0,
+                "01_04": 201
+              }
+            }
+          },
+          "unanimous": 0,
+          "unanimousWindows": 0,
+          "unanimousLinkForearm": 0,
+          "anyModel": 201,
+          "failuresByProfile": {
+            "middle": 15,
+            "smaller-shorter": 22,
+            "smaller-longer": 16,
+            "smaller-thigh": 15,
+            "larger-shorter": 14,
+            "larger-longer": 4,
+            "larger-thigh": 16,
+            "short": 16,
+            "tall": 16,
+            "light": 22,
+            "heavy": 11,
+            "hip-broad": 18,
+            "chest-broad": 16
+          },
+          "clearProfiles": [],
+          "ownMatched": 15175,
+          "ownFailures": 201
+        },
+        {
+          "pooledValid": 69,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 17528,
+              "hits": 0
+            },
+            "chest": {
+              "scenes": 15928,
+              "hits": 0
+            },
+            "back": {
+              "scenes": 15406,
+              "hits": 0
+            }
+          },
+          "delta": 0,
+          "rearDepth": 300,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "chest": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "back": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            }
+          },
+          "unanimous": 0,
+          "unanimousWindows": 0,
+          "unanimousLinkForearm": 0,
+          "anyModel": 0,
+          "failuresByProfile": {
+            "middle": 0,
+            "smaller-shorter": 0,
+            "smaller-longer": 0,
+            "smaller-thigh": 0,
+            "larger-shorter": 0,
+            "larger-longer": 0,
+            "larger-thigh": 0,
+            "short": 0,
+            "tall": 0,
+            "light": 0,
+            "heavy": 0,
+            "hip-broad": 0,
+            "chest-broad": 0
+          },
+          "clearProfiles": [
+            "middle",
+            "smaller-shorter",
+            "smaller-longer",
+            "smaller-thigh",
+            "larger-shorter",
+            "larger-longer",
+            "larger-thigh",
+            "short",
+            "tall",
+            "light",
+            "heavy",
+            "hip-broad",
+            "chest-broad"
+          ],
+          "ownMatched": 15175,
+          "ownFailures": 0
+        }
+      ]
+    },
+    "120": {
+      "scenes": 15913,
+      "frames": 1412,
+      "byProfile": {
+        "middle": 1224,
+        "smaller-shorter": 1251,
+        "smaller-longer": 1223,
+        "smaller-thigh": 1220,
+        "larger-shorter": 1220,
+        "larger-longer": 1159,
+        "larger-thigh": 1228,
+        "short": 1412,
+        "tall": 1045,
+        "light": 1353,
+        "heavy": 1099,
+        "hip-broad": 1277,
+        "chest-broad": 1202
+      },
+      "markerNear": 1758,
+      "markerFar": 14155,
+      "unavoidable": 0,
+      "unavoidableProfiles": 0,
+      "alwaysLinkForearm": 0,
+      "adjustable": [
+        "middle",
+        "smaller-shorter",
+        "smaller-longer",
+        "smaller-thigh",
+        "larger-shorter",
+        "larger-longer",
+        "larger-thigh",
+        "short",
+        "tall",
+        "light",
+        "heavy",
+        "hip-broad",
+        "chest-broad"
+      ],
+      "rows": [
+        {
+          "pooledValid": 79,
+          "pooledHits": 17,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 10638
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 10374
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 10572
+            }
+          },
+          "delta": 0,
+          "rearDepth": null,
+          "standing": 13,
+          "standingForearm": 13,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10497,
+              "profiles": 13,
+              "frames": 938,
+              "regions": {
+                "link": 10127,
+                "rise": 4100,
+                "line": 0,
+                "forearm": 10496,
+                "upperArm": 460,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10127,
+                "riseForearm": 4093,
+                "lineForearm": 0
+              },
+              "oldPath": 4100,
+              "linkOnly": 6397,
+              "near": 1749,
+              "far": 8748,
+              "clips": {
+                "01_02": 3399,
+                "01_04": 7098
+              }
+            },
+            "chest": {
+              "hits": 10118,
+              "profiles": 13,
+              "frames": 921,
+              "regions": {
+                "link": 9834,
+                "rise": 3723,
+                "line": 0,
+                "forearm": 10116,
+                "upperArm": 668,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 9834,
+                "riseForearm": 3719,
+                "lineForearm": 0
+              },
+              "oldPath": 3723,
+              "linkOnly": 6395,
+              "near": 1699,
+              "far": 8419,
+              "clips": {
+                "01_02": 3278,
+                "01_04": 6840
+              }
+            },
+            "back": {
+              "hits": 10333,
+              "profiles": 13,
+              "frames": 916,
+              "regions": {
+                "link": 10275,
+                "rise": 3595,
+                "line": 0,
+                "forearm": 10333,
+                "upperArm": 669,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10275,
+                "riseForearm": 3593,
+                "lineForearm": 0
+              },
+              "oldPath": 3595,
+              "linkOnly": 6738,
+              "near": 1724,
+              "far": 8609,
+              "clips": {
+                "01_02": 3283,
+                "01_04": 7050
+              }
+            }
+          },
+          "unanimous": 9243,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 8871,
+          "anyModel": 11203,
+          "failuresByProfile": {
+            "middle": 864,
+            "smaller-shorter": 875,
+            "smaller-longer": 868,
+            "smaller-thigh": 862,
+            "larger-shorter": 860,
+            "larger-longer": 809,
+            "larger-thigh": 869,
+            "short": 949,
+            "tall": 769,
+            "light": 929,
+            "heavy": 800,
+            "hip-broad": 895,
+            "chest-broad": 854
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 11203
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 12,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 10632
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 11029
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 10735
+            }
+          },
+          "delta": 0,
+          "rearDepth": 0,
+          "standing": 12,
+          "standingForearm": 12,
+          "previousStanding": 2,
+          "models": {
+            "fixed": {
+              "hits": 10492,
+              "profiles": 13,
+              "frames": 951,
+              "regions": {
+                "link": 10078,
+                "rise": 4100,
+                "line": 0,
+                "forearm": 10491,
+                "upperArm": 566,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10078,
+                "riseForearm": 4093,
+                "lineForearm": 0
+              },
+              "oldPath": 4100,
+              "linkOnly": 6392,
+              "near": 1749,
+              "far": 8743,
+              "clips": {
+                "01_02": 3330,
+                "01_04": 7162
+              }
+            },
+            "chest": {
+              "hits": 10786,
+              "profiles": 13,
+              "frames": 956,
+              "regions": {
+                "link": 10502,
+                "rise": 3723,
+                "line": 0,
+                "forearm": 10785,
+                "upperArm": 904,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10502,
+                "riseForearm": 3719,
+                "lineForearm": 0
+              },
+              "oldPath": 3723,
+              "linkOnly": 7063,
+              "near": 1726,
+              "far": 9060,
+              "clips": {
+                "01_02": 3395,
+                "01_04": 7391
+              }
+            },
+            "back": {
+              "hits": 10499,
+              "profiles": 13,
+              "frames": 950,
+              "regions": {
+                "link": 10397,
+                "rise": 3595,
+                "line": 0,
+                "forearm": 10499,
+                "upperArm": 784,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 10397,
+                "riseForearm": 3593,
+                "lineForearm": 0
+              },
+              "oldPath": 3595,
+              "linkOnly": 6904,
+              "near": 1756,
+              "far": 8743,
+              "clips": {
+                "01_02": 3419,
+                "01_04": 7080
+              }
+            }
+          },
+          "unanimous": 9962,
+          "unanimousWindows": 25,
+          "unanimousLinkForearm": 9546,
+          "anyModel": 11176,
+          "failuresByProfile": {
+            "middle": 869,
+            "smaller-shorter": 887,
+            "smaller-longer": 871,
+            "smaller-thigh": 865,
+            "larger-shorter": 864,
+            "larger-longer": 794,
+            "larger-thigh": 872,
+            "short": 891,
+            "tall": 776,
+            "light": 930,
+            "heavy": 803,
+            "hip-broad": 895,
+            "chest-broad": 859
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 11176
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 2084
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 2648
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 2833
+            }
+          },
+          "delta": 0,
+          "rearDepth": 100,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 2067,
+              "profiles": 13,
+              "frames": 278,
+              "regions": {
+                "link": 1788,
+                "rise": 436,
+                "line": 26,
+                "forearm": 2010,
+                "upperArm": 165,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 1788,
+                "riseForearm": 379,
+                "lineForearm": 0
+              },
+              "oldPath": 436,
+              "linkOnly": 1631,
+              "near": 257,
+              "far": 1810,
+              "clips": {
+                "01_02": 230,
+                "01_04": 1837
+              }
+            },
+            "chest": {
+              "hits": 2570,
+              "profiles": 13,
+              "frames": 325,
+              "regions": {
+                "link": 2237,
+                "rise": 446,
+                "line": 0,
+                "forearm": 2534,
+                "upperArm": 118,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 2237,
+                "riseForearm": 410,
+                "lineForearm": 0
+              },
+              "oldPath": 446,
+              "linkOnly": 2124,
+              "near": 405,
+              "far": 2165,
+              "clips": {
+                "01_02": 610,
+                "01_04": 1960
+              }
+            },
+            "back": {
+              "hits": 2749,
+              "profiles": 13,
+              "frames": 381,
+              "regions": {
+                "link": 2500,
+                "rise": 453,
+                "line": 0,
+                "forearm": 2748,
+                "upperArm": 150,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 2500,
+                "riseForearm": 452,
+                "lineForearm": 0
+              },
+              "oldPath": 453,
+              "linkOnly": 2296,
+              "near": 323,
+              "far": 2426,
+              "clips": {
+                "01_02": 995,
+                "01_04": 1754
+              }
+            }
+          },
+          "unanimous": 1041,
+          "unanimousWindows": 12,
+          "unanimousLinkForearm": 878,
+          "anyModel": 4056,
+          "failuresByProfile": {
+            "middle": 321,
+            "smaller-shorter": 433,
+            "smaller-longer": 362,
+            "smaller-thigh": 297,
+            "larger-shorter": 276,
+            "larger-longer": 172,
+            "larger-thigh": 337,
+            "short": 186,
+            "tall": 410,
+            "light": 309,
+            "heavy": 293,
+            "hip-broad": 276,
+            "chest-broad": 384
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 4056
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 0
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 59
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 214
+            }
+          },
+          "delta": 0,
+          "rearDepth": 200,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "chest": {
+              "hits": 39,
+              "profiles": 11,
+              "frames": 5,
+              "regions": {
+                "link": 0,
+                "rise": 39,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 39,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 39,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 39,
+              "clips": {
+                "01_02": 0,
+                "01_04": 39
+              }
+            },
+            "back": {
+              "hits": 214,
+              "profiles": 13,
+              "frames": 25,
+              "regions": {
+                "link": 161,
+                "rise": 53,
+                "line": 9,
+                "forearm": 189,
+                "upperArm": 53,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 161,
+                "riseForearm": 28,
+                "lineForearm": 0
+              },
+              "oldPath": 53,
+              "linkOnly": 161,
+              "near": 0,
+              "far": 214,
+              "clips": {
+                "01_02": 0,
+                "01_04": 214
+              }
+            }
+          },
+          "unanimous": 0,
+          "unanimousWindows": 0,
+          "unanimousLinkForearm": 0,
+          "anyModel": 214,
+          "failuresByProfile": {
+            "middle": 16,
+            "smaller-shorter": 23,
+            "smaller-longer": 17,
+            "smaller-thigh": 16,
+            "larger-shorter": 15,
+            "larger-longer": 5,
+            "larger-thigh": 17,
+            "short": 17,
+            "tall": 17,
+            "light": 23,
+            "heavy": 12,
+            "hip-broad": 19,
+            "chest-broad": 17
+          },
+          "clearProfiles": [],
+          "ownMatched": 15913,
+          "ownFailures": 214
+        },
+        {
+          "pooledValid": 79,
+          "pooledHits": 0,
+          "ownModels": {
+            "fixed": {
+              "scenes": 18758,
+              "hits": 0
+            },
+            "chest": {
+              "scenes": 16716,
+              "hits": 0
+            },
+            "back": {
+              "scenes": 16154,
+              "hits": 0
+            }
+          },
+          "delta": 0,
+          "rearDepth": 300,
+          "standing": 0,
+          "standingForearm": 0,
+          "previousStanding": 0,
+          "models": {
+            "fixed": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "chest": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            },
+            "back": {
+              "hits": 0,
+              "profiles": 0,
+              "frames": 0,
+              "regions": {
+                "link": 0,
+                "rise": 0,
+                "line": 0,
+                "forearm": 0,
+                "upperArm": 0,
+                "hand": 0,
+                "torso": 0,
+                "lower": 0,
+                "linkForearm": 0,
+                "riseForearm": 0,
+                "lineForearm": 0
+              },
+              "oldPath": 0,
+              "linkOnly": 0,
+              "near": 0,
+              "far": 0,
+              "clips": {
+                "01_02": 0,
+                "01_04": 0
+              }
+            }
+          },
+          "unanimous": 0,
+          "unanimousWindows": 0,
+          "unanimousLinkForearm": 0,
+          "anyModel": 0,
+          "failuresByProfile": {
+            "middle": 0,
+            "smaller-shorter": 0,
+            "smaller-longer": 0,
+            "smaller-thigh": 0,
+            "larger-shorter": 0,
+            "larger-longer": 0,
+            "larger-thigh": 0,
+            "short": 0,
+            "tall": 0,
+            "light": 0,
+            "heavy": 0,
+            "hip-broad": 0,
+            "chest-broad": 0
+          },
+          "clearProfiles": [
+            "middle",
+            "smaller-shorter",
+            "smaller-longer",
+            "smaller-thigh",
+            "larger-shorter",
+            "larger-longer",
+            "larger-thigh",
+            "short",
+            "tall",
+            "light",
+            "heavy",
+            "hip-broad",
+            "chest-broad"
+          ],
+          "ownMatched": 15913,
+          "ownFailures": 0
+        }
+      ]
+    }
+  }
+}

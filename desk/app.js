@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the waist path clears the whole body in motion.</span></li>
+    <li class="now"><b>Working now</b><span>Test whether the rear layout can balance at startup.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -208,6 +208,41 @@ function clearanceResult(kg,probe){
     }).join('')}
     <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
 }
+function waistDrawing(option){
+  const {preview:p,rear}=data['waist-route'];
+  const links=option===0?p.side[2]:p.rear[option-1];
+  const crosses=links.some(l=>l.crosses);
+  const summary=crosses?'Link crosses the forearms':'No forearm crossing while standing';
+  const number=n=>n.toLocaleString('en-US');
+  return `<svg role="img" aria-label="Top view of the belt, both forearms and the two links. ${summary}." viewBox="-440 -195 880 566">
+    <ellipse cx="0" cy="0" rx="${p.rx}" ry="${p.rz}" fill="#d5e5ea" stroke="#214057" stroke-width="19"/>
+    <text x="0" y="11">Waist</text>
+    ${p.shapes.map((points,i)=>`<polygon points="${points.map(a=>a.join(',')).join(' ')}" fill="#e6c9ad" stroke="#79583d" stroke-width="5"/>
+      <text x="${i?300:-300}" y="-107">Arm</text>`).join('')}
+    ${links.map(l=>`<g stroke="${l.crosses?'#ba3720':'#006c74'}" stroke-width="15" stroke-linecap="round">
+      <line x1="${l.a[0]}" y1="${l.a[1]}" x2="${l.b[0]}" y2="${l.b[1]}"/>
+      <circle cx="${l.b[0]}" cy="${l.b[1]}" r="13" fill="white"/></g>`).join('')}
+    <text x="0" y="327">Back</text>
+  </svg>
+  <strong>${summary}</strong>
+  <p>Drawings with a crossing during movement</p>
+  ${['60','120'].map(kg=>{
+    const c=rear[kg], hits=c.hits[option];
+    return `<div class="waist-count"><span>${kg} kg start</span><b>${number(hits)} of ${number(c.scenes)}</b></div>`;
+  }).join('')}`;
+}
+function waistPanel(){
+  return `<details class="source-list waist-path"><summary>What changed at the waist?</summary>
+    <p>Looking down at a standing drawing, the side links run through the arms. Move the links toward the back to compare the replay results.</p>
+    <label>Virtual path<select id="waist-option">
+      <option value="0">Original side links</option><option value="1">Rear belt, same outer points</option>
+      <option value="2">10 cm back</option><option value="3">20 cm back</option><option value="4" selected>30 cm back</option>
+    </select></label>
+    <div id="waist-result" aria-live="polite">${waistDrawing(4)}</div>
+    <p>Each count covers the whole path. A crossing in any of three shoulder models counts once per body shape and frame. The lines have no thickness. Missing movement and balance remain open.</p>
+    ${source('waist-route.md','See all paths and coverage')}
+  </details>`;
+}
 function shoulderResult(kg){
   const rows=data['shoulder-travel'][kg];
   const items=[['Fixed shoulders','fixed'],['Chest reference','chest'],['Back reference','back']];
@@ -222,7 +257,7 @@ function shoulderResult(kg){
     <p>With the back reference, the result swung from zero crossings to ${rows.backWithin.shoulder} just by changing the training movement. The waist path had no crossings in this group. It still has conflicts in other poses.</p>`;
 }
 function shoulderPanel(){
-  return `<details class="source-list shoulder-panel"><summary>Why check the waist path first?</summary>
+  return `<details class="source-list shoulder-panel"><summary>Why did we set the shoulder path aside?</summary>
     <p>The shoulder path looked clear in one version of the model. We checked whether that result held up when we changed how the shoulders move.</p>
     <label>Simulation start<select id="shoulder-start"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
     <div id="shoulder-result" aria-live="polite">${shoulderResult('60')}</div>
@@ -389,6 +424,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${waistPanel()}
       ${shoulderPanel()}
       ${routePanel()}
       ${clearancePanel()}
@@ -1202,6 +1238,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='waist-option')$('#waist-result').innerHTML=waistDrawing(Number(e.target.value));
   if(e.target.id==='shoulder-start')$('#shoulder-result').innerHTML=shoulderResult(e.target.value);
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))

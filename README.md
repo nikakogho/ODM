@@ -12,9 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Check the waist route first](docs/shoulder-travel.md)**. The waist path avoided the raised hands across all five shoulder models. One shoulder path went from zero crossings to almost every matched drawing when the training data changed. Other poses still block the waist path. Check that route across the full recordings before another climb test.
+**[A rear waist path cleared the movement screen](docs/waist-route.md)**. The original side links crossed the forearms on all 13 standing drawings. At 30 cm back, the rear links and lines had no crossings in the retained movement scenes. Much of the recording fell outside the virtual wall. Check startup balance next. The drawing omits support thickness and equipment volume.
 
 ### Why this is the next decision
+
+**[The shoulder path was sensitive to the model](docs/shoulder-travel.md)**. It went from zero crossings to almost every matched drawing when the training data changed. The waist path avoided the raised hands in all five models.
 
 **[The hand position changes the route decision](docs/reach-paths.md)**. The drawn left hand crossed the shoulder line in about half the matched raised-elbow scenes. Moving the hands to the recorded wrists removed the crossings but disconnected the arms.
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the waist path first",
-  "brief": "The waist path stayed clear during the raised reach. The shoulder path went from no crossings to almost every drawing when we changed the training movement. Other poses still blocked the waist path, so we are testing it across the full climb recordings.",
+  "focus": "One rear path cleared the movement screen",
+  "brief": "Side links crossed the forearms even while standing. Moving the links behind the waist removed those crossings in the usable drawings. Now we need to see whether the simulated wearer can balance with the pull coming from farther back.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 310,
+      "title": "Can the rear layout balance at startup?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Moving the outer points behind the waist changed the direction and turning effect of the pull. The previous moving model never used this geometry.",
+      "next": "Transfer the rear path into the contact simulation at both wearer endpoints with the unchanged carried mass. Check the initial force and moment balance, startup and contact history before any climb. Keep the earlier starts as controls. If it fails, isolate the cause before considering another geometry.",
+      "source": "waist-route.md",
+      "ask": ""
+    },
+    {
       "id": 309,
       "title": "Where does the waist route first fail across the climb?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The waist route avoided the raised hands, but earlier drawings showed arm conflicts near the waist and a broader marker replay flagged forearms.",
-      "next": "Use the recorded full-body poses and the previous waist path. Test its entire support and line with fixed and moving shoulders, body sizes and both model starts. Separate actual surface crossings from marker proximity. Identify the recurring obstruction and whether a single adjustment at donning can change the result. Stop at a robust failure or a candidate for the coupled climb test.",
-      "source": "shoulder-travel.md",
+      "state": "Done",
+      "finding": "All five side widths conflicted on all 13 standing drawings. At 20 cm back we still found 201 and 214 conflicts. At 30 cm back we found none in 15,175 and 15,913 matched scenes. Only part of the recordings survived the wall checks. The paths have zero thickness.",
+      "next": "Carry the 30 cm rear comparison into the startup model. This result concerns geometry only.",
+      "source": "waist-route.md",
       "ask": ""
     },
     {
@@ -3114,6 +3124,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 309,
+      "text": "Included the missing connection from the belt to the outer points. Every side width crossed a standing drawing on all 13 profiles. Selected the rear comparison for a virtual balance test after it cleared the retained motion scenes."
+    },
     {
       "date": "2026-12-14",
       "id": 308,
