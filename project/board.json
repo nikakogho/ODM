@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "How sensitive is the 120 kg balance result?",
-  "brief": "The original simulation still falls short of the 10% contact minimum at 8.60%. Changing only the assumed gear distribution before rebalancing gave 0.40% to 15.76%. The real distribution is unknown. Next we will reverse the simulated disturbance.",
+  "focus": "Check the gap between 60 and 120 kg",
+  "brief": "At 60 kg all nine simulated cases met the minimum contact share. At 120 kg two fell short. The original 120 kg case dropped to 8.60% against a 10% minimum. Next we will check 110 kg under the same assumptions.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 120,
+      "title": "Check the earlier 110 kg failure with retained equipment",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The earlier 110 kg disturbance case tilted with different mass and preparation assumptions. In the new comparison 60 kg cleared the model criterion in both directions. The 120 kg reference fell short going forward.",
+      "next": "Use the pinned 110 kg archives at both time steps and the same 62.143 kg equipment estimate. Compare all three distributions in quiet, forward and reverse conditions. Check signed exposure, independent starts, reactions, numerical limits and recording exceptions. Preserve failures and stop at the fixed grid.",
+      "source": "carried-reverse.md",
+      "ask": ""
+    },
+    {
+      "id": 119,
+      "title": "Compare all three conditions at the 60 kg endpoint",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 18 light simulations cleared the 10% share check. Reverse gave the lowest share in each 60 kg row, while forward was lowest at 120 kg. The coarse light runs repeated their terminal frame.",
+      "next": "Check the earlier 110 kg failure under the same retained-equipment assumptions. Endpoint results cannot establish performance between them.",
+      "source": "carried-reverse.md",
+      "ask": ""
+    },
+    {
       "id": 118,
       "title": "Check the opposite direction at the same total mass",
       "owner": 2,
-      "state": "Next",
-      "finding": "Earlier reversals used different masses and preparation. The new forward result changes with the assumed distribution, even after matching each case to its own quiet control.",
-      "next": "Reverse the virtual disturbance for the 40%, 45% and 50% comparisons at 120 kg and both time steps. Verify matched starts, the signed disturbance, original numerical checks and minimum contact shares. Preserve incomplete cases. Do not tune the inputs.",
-      "source": "carried-split.md",
+      "state": "Done",
+      "finding": "Reversing the disturbance at 120 kg gave minimum contact shares of 24.01%, 32.34% and 30.46% in the three distributions. All cleared 10% at both steps. The forward reference still fails at 8.60%.",
+      "next": "Keep both directions and all three assumptions. Compare the light endpoint against the same checks.",
+      "source": "carried-reverse.md",
       "ask": ""
     },
     {
@@ -1204,6 +1224,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 119,
+      "text": "Reproduced the archived 60 kg control and forward result, verified both directions and all three distributions at two time steps, and added an endpoint chart. The overview now starts with the current decision."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 118,
+      "text": "All six 120 kg quiet controls reproduced. The reverse comparison cleared the 10% minimum, with the highest share at the middle of the three tested distributions."
+    },
     {
       "date": "2026-12-14",
       "id": 117,

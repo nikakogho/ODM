@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**Keep both directions in the balance check.** With a 120 kg simulated person and the same equipment estimate, reversing the disturbance changed the smaller contact’s minimum share of wall force from 8.60% to 32.34%. The forward case still misses the 10% criterion. [Compare the two endpoints](http://127.0.0.1:8765/#carried) or [read the checks](docs/carried-reverse.md).
+
 **Use [Lower bands](docs/combined.md) as the virtual reference.** Lower chest sides and resized thigh bands together reduced harness issues from 1,389 to 591 in 8,606 sampled drawings. The dashboard opens on this version. Choose **See original** to compare the same pose. The [chest study](docs/chest-edges.md) and [thigh study](docs/leg-gap.md) explain the separate changes.
 
 **Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Across all 102,830 paired drawings the midpoint cleared 1,130 harness issues and introduced seven, so it remains an optional comparison. Open **Why does the hand cross the shoulder?** in the dashboard and select **View midpoint** to inspect it.
@@ -20,7 +22,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 **Use Turn only as the default drawing.** The blocks follow the back panels’ angle without their slide. They kept clear of the harness and body on all 13 builds across [7,910 complete frames](docs/fixed-between.md) from one performer. The [fixed-size comparison](docs/fixed-motion.md) found 2,762 overlaps in 8,606 sampled drawings when the blocks followed the slide too. The [harness chapter](docs/carried-motion.md) prompted a separate check. Raising the waist by half a band along the pelvis axis produced 65 overlaps in 208 grouped drawings even with Turn only. The equipment dimensions and actual movement remain unknown.
 
-**The 120 kg balance result depends on the assumed equipment distribution.** The [original comparison](docs/carried-balance.md) still fails at 8.60% against a 10% minimum contact share. At the same [62.143 kg estimated equipment total](docs/carried-mass.md), two [alternative distributions](docs/carried-split.md) gave 0.40% and 15.76% after rebalancing. Both time steps agreed on which cases fell short. The actual distribution remains unknown. The next check reverses the disturbance.
+**The 120 kg balance result depends on the assumed equipment distribution.** The [original comparison](docs/carried-balance.md) still fails at 8.60% against a 10% minimum contact share. At the same [62.143 kg estimated equipment total](docs/carried-mass.md), two [alternative distributions](docs/carried-split.md) gave 0.40% and 15.76% after rebalancing. Both time steps agreed on which cases fell short. The actual distribution remains unknown. The [reverse comparison](docs/carried-reverse.md) changes the ranking of those same assumptions.
 
 **How the original shoulder layout was selected.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
 

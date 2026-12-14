@@ -45,17 +45,17 @@ function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
-    <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card inset decision">
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Carried mass ${icon('arrow')}</a>
-        ${source('carried-split.md','120 kg comparison')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
+      <div class="motion-links"><a class="link" href="#carried">Compare balance ${icon('arrow')}</a>
+        ${source('carried-reverse.md','Direction study')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card wide" id="motion" aria-label="Climb replay"></section>
     <details class="card wide"><summary class="inset">Earlier step comparison · 7 builds</summary><section id="system-view"></section></details>
     <section class="card"><div class="head"><h2>Work queue <small>${queue.length}</small></h2><a class="link" href="#work">View all ${icon('arrow')}</a></div>
@@ -295,11 +295,8 @@ function evidence(){
 function carriedMass(){
   const estimate=data['carried-mass'];
   const runs=data['carried-balance'].rows;
-  const splits=data['carried-split'];
-  const share=(person,sign,lower=splits.protocol.archived_lower)=>{
-    const row=lower===splits.protocol.archived_lower?
-      runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained').case:
-      splits.rows.find(r=>r.kg===person&&r.sign===sign&&r.lower===lower&&r.dt_s===.00025);
+  const share=(person,sign)=>{
+    const row=runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained').case;
     const mark=(row.support.minimum_share*100).toFixed(2)+'%';
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
@@ -310,18 +307,14 @@ function carriedMass(){
     <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
       <td>${r.equipmentKg.toFixed(1)} kg</td><td>${r.combinedKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
     <p>These are comparison loads from an earlier inventory. The estimate includes the entire line. The motor pair is counted once.</p>
-    <details><summary>How did the model balance?</summary>
+    ${balanceView.panel(data)}
+    <p>These are the finer time step results. The simulations cannot establish a physical arrangement. ${source('carried-reverse.md','Check both time steps')}</p>
+    <details><summary>Earlier comparison including 90 kg</summary>
       <p>Minimum share of wall force at the less loaded contact. The model checks for at least 10% with and without a simulated forward disturbance.</p>
       <table><thead><tr><th>Person</th><th>Steady</th><th>Disturbed</th></tr></thead>
       <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
         <td>${share(r.personKg,0)}</td><td>${share(r.personKg,1)}</td></tr>`).join('')}</tbody></table>
       <p>The climb model assumes a mass distribution independently of the 3D viewer. ${source('carried-balance.md','Simulation details')}</p>
-      <h3>Same 120 kg person, same gear mass</h3>
-      <p>Only the assumed fraction of gear mass on the lower segment changed. Each simulation started from a new balance.</p>
-      <table><thead><tr><th>Lower share of gear</th><th>Steady</th><th>Disturbed</th></tr></thead>
-      <tbody>${[...splits.protocol.alternatives,splits.protocol.archived_lower].sort((a,b)=>a-b).map(f=>
-        `<tr><th>${Math.round(f*100)}%${f===splits.protocol.archived_lower?' · Original':''}</th><td>${share(120,0,f)}</td><td>${share(120,1,f)}</td></tr>`).join('')}</tbody></table>
-      <p>The result changes sides of the 10% threshold. The actual split is unknown. This does not establish where to place gear. ${source('carried-split.md','Check both time steps')}</p>
     </details>
   </section>`;
 }
@@ -380,7 +373,8 @@ function render(){
     });
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
-  if(location.hash==='#carried')requestAnimationFrame(()=>$('#carried')?.scrollIntoView({block:'center'}));
+  if(page==='Budget')balanceView.mount($('#balance-study'),data);
+  if(location.hash==='#carried')requestAnimationFrame(()=>$('#balance-study')?.scrollIntoView({block:'center'}));
 }
 function drawer(title,html){
   modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;

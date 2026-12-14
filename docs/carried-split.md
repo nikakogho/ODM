@@ -20,9 +20,9 @@ The two time steps agree on the threshold decision in every pair. Among the new 
 
 ## Decision
 
-Keep the 45% reference visible. Neither the [mass ledger](carried-mass.md) nor the [3D model](combined.md) establishes the moving mass distribution. Do not choose an allocation from its score. Check whether the pattern holds when the direction of the virtual disturbance is reversed. The earlier [reversal test](span-disturbance.md) used different masses and preparation.
+Keep the 45% reference visible. Neither the [mass ledger](carried-mass.md) nor the [3D model](combined.md) establishes the moving mass distribution. Do not choose an allocation from its score. The [reverse comparison](carried-reverse.md) found a different ranking when the direction changed. The earlier [reversal test](span-disturbance.md) used different masses and preparation.
 
-On the [dashboard](http://127.0.0.1:8765/#carried), expand **How did the model balance?** for the finer-step comparison. These simulation checks do not validate a load-bearing system or human use.
+On the [dashboard](http://127.0.0.1:8765/#carried), select **120 kg** in the direction comparison for the finer-step results. These simulation checks do not validate a load-bearing system or human use.
 
 ## Reproduction
 
