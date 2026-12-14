@@ -45,7 +45,7 @@ The [depth calculation](../scripts/slide_ranges.js) clips each triangle to the h
 
 We used the original dimensions for choosing examples and reduced each half-dimension by 0.001 mm to make the exclusion test more permissive. For each shape we compared the most favourable remaining centre with the [necessary balance bound](shift-study.md) at the actual height. All candidate drawings were checked again in both torso and world coordinates. Only the sampled settings failed movement. Other placements remain open.
 
-**Next check.** Include the moving hands and arms in the depth ranges before choosing a setting. If depth alone cannot work, identify the first conflicting group and test a different height or lateral position. Keep the original 40 kg control. No timed climb or human use.
+**Paused for the [weight and cost review](system-screen.md).** If we keep this drive, include the moving hands and arms in the depth ranges before choosing a setting. If depth alone cannot work, identify the first conflicting group and test a different height or lateral position. Keep the original 40 kg control. No timed climb or human use.
 
 ## Reproduce
 

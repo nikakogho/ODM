@@ -47,6 +47,22 @@
 .decision p{margin-top:4px}
 .decision .source-list{width:100%;margin-top:10px;padding:9px 0 0;color:#345974;font-size:14px}
 .source-list .motion-links{margin-top:10px}
+.roadmap{width:100%;padding:0;list-style:none;counter-reset:phase;margin:6px 0 10px}
+.roadmap li{display:grid;grid-template-columns:26px 102px 1fr;align-items:baseline;gap:9px;padding:8px 6px;color:#44576b;border-top:1px solid #dfe7ec;font-size:14px;line-height:1.42}
+.roadmap li::before{counter-increment:phase;content:counter(phase,decimal-leading-zero);font:600 12px Consolas,monospace;color:#597286}
+.roadmap li.now{background:#fff1e7;color:#833b18}
+.roadmap li.now::before{color:inherit}
+.decision + .summary{align-self:start}
+.system-screen label{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}
+.system-screen input{accent-color:#23665c;flex:none;width:16px;height:16px;margin:0}
+.system-screen table{width:100%;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
+.system-screen :is(td,th){text-align:right;padding:7px 2px}
+.system-screen th:first-child{text-align:left}
+@media(max-width:560px){
+ .roadmap li{grid-template-columns:21px 1fr;gap:2px 6px}
+ .roadmap li span{grid-column:2}
+ .system-screen table{font-size:12px}
+}
 #torso{scroll-margin-top:75px}
 .torso-results{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:16px}
 .torso-results h3{margin:8px 0}

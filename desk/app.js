@@ -143,20 +143,50 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function projectSteps(){
+  return `<ol class="roadmap" aria-label="Project milestones">
+    <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
+    <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
+    <li class="now"><b>Working now</b><span>Find a lighter drive we can afford. The current layout gets in the way of the arms.</span></li>
+    <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
+    <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
+  </ol>`;
+}
+function systemScreen(){
+  return `<details class="source-list system-screen"><summary>Compare weight and cost</summary>
+    <p>Each row counts two drives with power, one full-body harness and the same 40 m rope inventory. The cash column counts only items with prices. It excludes the ${money(c.paid)} already spent.</p>
+    <label><input type="checkbox" data-frame checked> Include the earlier frame and roller allowance</label>
+    <label><input type="checkbox" data-rope checked> Count all rope weight as carried</label>
+    <div aria-live="polite" id="screen-result">${screenResult(true,true)}</div>
+    <p>For separate parts we priced only the harness, rope and two limiters. The ACE-51 price excludes batteries, though their mass is counted. Compatibility and complete costs remain unknown.</p>
+    <p>Buying two harness sizes for one shared drive raises the separate parts subtotal to ${money(data['system-screen'].stock[1].paidPlusListedUsd)} including prior spending. Even the best pair misses ${data['system-screen'].stock[1].heightsOutside} survey heights. Only one harness is worn.</p>
+    ${source('system-screen.md','Sources and limits')}
+  </details>`;
+}
+function screenResult(frame,rope){
+  const key=frame?(rope?'stressFullKg':'stressDryKg'):(rope?'withLineKg':'withHarnessKg');
+  return `<table><thead><tr><th>Drive</th><th>Partial kg</th><th>Listed new</th></tr></thead>
+    <tbody>${data['system-screen'].cases.map(r=>{
+      const masses=r.grid.map(x=>x[key]);
+      return `<tr><th scope="row">${esc(r.name)}</th><td>${Math.min(...masses).toFixed(1)}–${Math.max(...masses).toFixed(1)}</td><td>${money(r.listedNewUsd)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
 function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
   return `<div class="columns">
     <section class="card inset decision">
-      <div class="eyebrow">Current decision</div>
+      <div class="eyebrow">Project overview · Virtual design</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">Compare body shapes ${icon('arrow')}</a>
+      ${projectSteps()}
+      <div class="motion-links">${source('system-screen.md','Weight and cost review')}<a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${systemScreen()}
+      <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
-        <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a></div>
-      <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
+        <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a>
         <a class="link" href="#chestjoin">Compare chest joins ${icon('arrow')}</a>
         <a class="link" href="#sharing">Compare moving panels ${icon('arrow')}</a>
         <a class="link" href="#legs">See what changed in a turn ${icon('arrow')}</a>
@@ -462,7 +492,7 @@ function gearWeight(){
       </svg>
       <div class="traction-key"><span>About ${Math.round(mid)} kg assigned to parts</span><span>About ${Math.round(trial-mid)} kg unassigned</span></div>
     </div>
-    <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
+    <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The ${trial} kg figure is an earlier test case. See the <a class="link" href="#overview">new weight and cost comparison</a>. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
     <div class="line"><h3>The gear clears 17 poses but gets in the way during a climb</h3>${source('slide-ranges.md','Movement study')}</div>
     ${dividedView.slides(data)}
     <details id="prior-light"><summary>Earlier layout and weight comparisons</summary>
@@ -935,6 +965,10 @@ function toast(text){
 }
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
+document.addEventListener('change',e=>{
+  if(e.target.matches('[data-frame],[data-rope]'))
+    $('#screen-result').innerHTML=screenResult($('[data-frame]').checked,$('[data-rope]').checked);
+});
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
