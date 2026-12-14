@@ -23,7 +23,7 @@ The [analysis](../scripts/sole_return.py) matches hashes for the archived inputs
 
 The [results](../project/sole-return.json) cover 4,126 saved times in four runs. Simulation steps are 0.5 and 0.25 ms. Body samples are up to 20 ms apart. The largest difference between steps in the minimum clearance for the held poses was under 0.028 mm. We do not interpolate between samples. The field `firstBelowS` includes tiny drift before ascent of less than 0.0000031 mm. Use `crossS` for the first positive to nonpositive return bracket and `groundCrossS` for the original ground.
 
-Next, compare two hypothetical floor stiffnesses against the existing unoccupied return. The [earlier ground option](../simulation/src/odm_sim/integration_i2_supported_transition_3d.py) allocates force from a requested acceleration. A new comparison needs to check foot clearance first, apply only upward contact forces, and account for their work. The held step gives a case where the solver should leave the motion unchanged.
+The [floor response comparison](floor-response.md) tested two hypothetical stiffnesses against this unoccupied return. The [earlier ground option](../simulation/src/odm_sim/integration_i2_supported_transition_3d.py) allocates force from a requested acceleration. The new comparison checked foot clearance first, applied only upward ground forces and accounted for their work. The held step left the motion unchanged.
 
 ## Reproduce
 

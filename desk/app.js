@@ -201,11 +201,19 @@ function solePanel(){
       `<option value="${esc(p.id)}" ${p.id==='middle'?'selected':''}>${esc(p.label)}</option>`).join('')}</select></label>
     <div id="sole-result" aria-live="polite"></div>
     <p class="fine">The line marks a hypothetical floor at the starting soles. Each picture shows the lower foot at its lowest point on return. The simulation applies no floor force, so a crossing shows where its motion would need to change.</p>
+    <div id="floor-result"></div>
   </section>`;
+}
+function drawFloor(response){
+  const when=response.times.map(t=>t.toFixed(3)).join(' or ');
+  $('#floor-result').innerHTML=`<div class="line"><h3>What if the floor pushes back?</h3>${source('floor-response.md','Simulation')}</div>
+    <p>We tested the middle drawing only. The existing controller treats ground support as a fault. With standing legs, all ${response.stops} runs stopped before the final hold at ${when} s. With the step held, all ${response.stepHolds} finished in the air. Landing remains open.</p>`;
 }
 function drawSoles(kg){
   const p=data['sole-return'][kg][$('#sole-profile').value];
   $('#sole-ground').textContent=`The original ground stayed at least ${p.ground.toFixed(1)} mm below the standing feet. Moving the floor up to the starting soles makes leg position matter.`;
+  const response=data['floor-response']?.[kg];
+  if(response)drawFloor(response);
   const foot=(key,title)=>{
     const y=p.minimum[key],amount=Math.abs(y).toFixed(1)+' mm '+(y<0?'below':'above');
     const shape=p.outlines[key].map(([x,h])=>(150+x)+','+(156-h)).join(' ');

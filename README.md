@@ -12,9 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Where the feet end up](docs/sole-return.md)** depends on the floor and the leg position. In the original 30 kg simulation all 13 standing drawings cleared the ground with the waist at the joint. At the starting sole height, the feet crossed a hypothetical floor by 7 to 14 mm on return. Holding a left step kept them clear. Next we will test a virtual floor that can push back.
+**[Where the feet end up](docs/sole-return.md)** depends on the floor and the leg position. In the original 30 kg simulation all 13 standing drawings cleared the ground with the waist at the joint. At the starting sole height, the feet crossed a hypothetical floor by 7 to 14 mm on return. Holding a left step kept them clear. In [20 follow-up simulations](docs/floor-response.md), all eight standing returns with a reacting floor stopped on unexpected ground support. Landing remains open.
 
-**[Reducing gear to 25 kg](docs/light-gear.md)** cut peak line torque at 120 kg from 22.05 to 21.30 Nm in the simulation. The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. Both weight splits kept the original simulated drives. No hardware has been selected.
+**[Reducing gear to 25 kg](docs/light-gear.md)** cut peak line torque at 120 kg from 22.05 to 21.30 Nm in the simulation. The [compact drive comparison](docs/geared-screen.md) gives 23.9 to 24.7 kg and $1,339 to $1,355 including past spending, both incomplete. The listings disagree about torque and braking. Both weight splits kept the original simulated drives. No hardware has been selected. Next we will check the cheaper drive examples against simultaneous speed and torque demand.
 
 [Separate brakes and gearboxes](docs/basket-limits.md) weigh more. Counting the same example harness, rope and drive puts the partial estimate at 32.11 to 32.31 kg and $2,411.31 including $416.29 spent. The [budget view](http://127.0.0.1:8765/#budget) shows what is left for replacements and unfinished work as you change the harness stock. No purchase proposed.
 

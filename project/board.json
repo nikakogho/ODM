@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The return ends with the feet still in the air",
-  "brief": "With 30 kg of gear, the standing feet stayed at least 6 cm above the original ground. Put a virtual floor at their starting height and they pass through it by 7 to 14 mm. Next we will let the floor push back in the simulation.",
+  "focus": "The simulation stops when the feet take weight",
+  "brief": "All eight standing returns with a virtual floor stopped because the controller expects the feet to stay unloaded. Landing remains open. We will keep the supported climb for comparing cheaper drives.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 336,
+      "title": "Can the cheaper drive match torque and speed together?",
+      "owner": 3,
+      "state": "Next",
+      "finding": "With 25 kg of gear the 120 kg simulation exceeded 20 Nm through most line travel. Whether the cheaper drive could trade unused speed for torque is unresolved.",
+      "next": "Use the recorded 25 and 30 kg ascent histories. Compare simultaneous torque, speed and mechanical power on each side with the separate catalogue rows. Test whether any single ideal speed ratio survives both wearer masses, then bound the effect of losses. Stop at a contradiction or an explicit range with unknowns. Do not infer availability, braking or hardware suitability.",
+      "source": "light-gear.md",
+      "ask": ""
+    },
+    {
       "id": 335,
       "title": "Can the return simulation react when the feet touch?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The return has no floor reaction. The current ground option estimates force from a target acceleration without testing the foot surfaces.",
-      "next": "Compare the middle standing drawing with a held step on the same virtual floor. Test two assumed floor stiffnesses and no force at both masses and steps. Check when force begins, energy and the final hold. Stop if the approach changes before contact or the model cannot account for the force.",
-      "source": "sole-return.md",
+      "state": "Done",
+      "finding": "The floor applied force through both feet. All eight standing returns stopped on unexpected ground support. Four zero-force controls and eight held steps reproduced the earlier motion. Timing changed the load at the stop.",
+      "next": "Keep the model for supported travel only. A landing needs a separate transition with leg movement and load transfer. Leave it open.",
+      "source": "floor-response.md",
       "ask": ""
     },
     {
@@ -3374,6 +3384,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 335,
+      "text": "Compared 20 virtual returns. The original controller stopped at ground contact in all eight standing cases with a reacting floor. The step stayed clear. No landing was demonstrated."
+    },
     {
       "date": "2026-12-14",
       "id": 334,
