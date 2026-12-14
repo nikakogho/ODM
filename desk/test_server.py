@@ -104,6 +104,12 @@ class DeskTests(unittest.TestCase):
         self.assertIn('middle', self.data['belt-joint']['byBuild'])
         self.assertEqual(self.data['belt-curve']['sampled']['28']['0']['body']['pairs']['L thigh'], 76)
         self.assertNotIn('byBuild', self.data['belt-curve'])
+        self.assertEqual(self.data['belt-between']['between']['n'], 94224)
+        self.assertNotIn('byBuild', self.data['belt-between'])
+        for grid in ('28', '56'):
+            survey = self.data['current-survey'][grid]
+            self.assertEqual(survey['either']['n'], 5428)
+            self.assertEqual(len(survey['byMass']), 7)
         self.assertEqual(self.data['waist-width']['sampled']['27']['harness']['total'], 505)
         self.assertEqual(self.data['waist-anchor']['sampled']['n'], 8606)
         self.assertEqual(self.data['waist-rims']['viewer']['standing']['direct']['upper']['total'], 0)
@@ -141,7 +147,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

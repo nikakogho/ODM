@@ -41,6 +41,18 @@ function spend(){
     <div class="line fine"><span>Historical target</span><b>${money(c.target)} USD</b></div>
     <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div></div>`;
 }
+function surveyChart(grid){
+  const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
+  return `<p><strong>${n(all.current.harness)} of ${n(all.n)} builds</strong> had a harness issue standing or raising the right knee. The earlier design flagged ${n(all.lower.harness)} builds. The revision added ${all.harness.added} and cleared ${all.harness.cleared}.</p>
+    <table><thead><tr><th>Wearer kg</th><th>Flagged builds</th><th>Share</th></tr></thead>
+    <tbody>${rows.byMass.map(v=>{
+      const k=v.current.harness,pct=100*k/v.n;
+      return `<tr><th scope="row">${v.minKg}–${v.maxKgInclusive}</th>
+       <td><div class="survey-bar"><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="${pct}" height="8"/></svg>${n(k)} / ${n(v.n)}</div></td><td>${pct.toFixed(1)}%</td></tr>`;
+    }).join('')}</tbody></table>
+    <p>Shoulder strips crossed the model’s head or neck on more builds. The thigh bands crossed each other on ${n(all.issues.opposite.total)} builds. The counts overlap.</p>
+    <p>These are two simulated poses per survey record. The model uses body dimensions. Weight groups are for comparison only. Real fit remains unverified. ${source('current-survey.md','Study')}</p>`;
+}
 function overview(){
   const asks = b.tasks.filter(t=>t.ask);
   const queue = sorted().filter(t=>!['Done','Parked'].includes(t.state));
@@ -49,7 +61,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#belt">Compare the belt on the full model ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a>
+        <a class="link" href="#belt">Compare belt edges ${icon('arrow')}</a></div>
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
         <a class="link" href="#shoulders">Shoulder curves</a><a class="link" href="#width">Belt widths</a><a class="link" href="#rims">Belt edges</a>
         <a class="link" href="#joins">Waist close-up</a>
@@ -57,12 +70,20 @@ function overview(){
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    ${location.hash==='#range'?`<section class="card wide inset" id="range">
+      <div class="line"><h2>Fit across the size range</h2><a class="link" href="#overview">Close</a></div>
+      <div class="fv-group" role="group" aria-label="Model detail">
+        <button data-grid="28" aria-pressed="true">Original grid</button>
+        <button data-grid="56" aria-pressed="false">Finer grid</button>
+      </div>
+      <div class="survey-chart" aria-live="polite">${surveyChart(28)}</div>
+    </section>`:''}
     <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card wide" id="motion" aria-label="Climb replay"></section>
     <details class="card wide"><summary class="inset">Earlier step comparison · 7 builds</summary><section id="system-view"></section></details>
@@ -370,6 +391,14 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
+    if(location.hash==='#range'){
+      const buttons=main.querySelectorAll('#range [data-grid]');
+      for(const button of buttons)button.onclick=()=>{
+        for(const other of buttons)other.setAttribute('aria-pressed',other===button);
+        $('#range .survey-chart').innerHTML=surveyChart(button.dataset.grid);
+      };
+      requestAnimationFrame(()=>$('#range')?.scrollIntoView({block:'start'}));
+    }
     const belt=location.hash==='#belt';
     const releaseRig=rigView.mount($('#rig-view'),data,sizing,panels,belt);
     if(belt)requestAnimationFrame(()=>$('#rig-view')?.scrollIntoView({block:'start'}));

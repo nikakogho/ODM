@@ -361,9 +361,11 @@ const rigView=(()=>{
       if(latest){
         midpoint=false;rise=0;
         for(const btn of curveButtons)btn.setAttribute('aria-pressed',btn.dataset.curve===design.value);
-        const row=data['belt-curve'].sampled;
+        const row=data['belt-curve'].sampled,extra=data['belt-between'].between;
         const count=row[28][curved?data['belt-joint'].height:0].body.pairs['L thigh']||0;
-        find('.belt-reading').innerHTML=`Left thigh crossings · <b>${count} of ${row.n.toLocaleString('en-GB')}</b> drawings from recorded motion. The 16 example poses show none with either edge. ${source('belt-curve.md','Study')}`;
+        const more=extra[28][curved?'curve':'level'].pairs['L thigh']||0;
+        const n=x=>x.toLocaleString('en-GB');
+        find('.belt-reading').innerHTML=`Left thigh crossings across 13 builds<br>Original sample · <b>${count} of ${n(row.n)}</b><br>Between samples · <b>${more} of ${n(extra.n)}</b> ${source('belt-curve.md','Study')}`;
       }
       sizing.hidden=!combined;
       panelCheck.hidden=!combined;

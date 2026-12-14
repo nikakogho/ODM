@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Does the curve work between samples?",
-  "brief": "Curving the lower belt edge cleared all 76 sampled thigh crossings without moving the hip panels. Other issues remain in 147 of 8,606 drawings. Next we will check the frames we skipped.",
+  "focus": "Can the shoulders leave more room for the neck?",
+  "brief": "The new shoulder curve helped during recorded climbs, but crossed the head or neck on more builds. We will test a smaller change near the arms. The belt curve still helped between samples.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,12 +23,52 @@
   ],
   "tasks": [
     {
+      "id": 151,
+      "title": "Is the new panel fold also the belt crossing?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "One right-step drawing showed a panel crossing the belt at each resolution. The current model also added a fold.",
+      "next": "Locate both events in memory. Compare the same survey cases and panels at three resolutions, distinguish the rim change from the curve and publish aggregates only.",
+      "source": "current-survey.md",
+      "ask": ""
+    },
+    {
+      "id": 150,
+      "title": "Can the shoulder strips clear the arms without crowding the neck?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "On the revised drawing each strip crosses the body on 39 survey builds, up from 25. The earlier change helped on recorded arm movements.",
+      "next": "Freeze the head and neck portion of each strip at its earlier shape. Change only the lower front. Compare named contact pairs on the survey and recorded clips at two resolutions. Retain both controls if new head or neck crossings persist.",
+      "source": "current-survey.md",
+      "ask": ""
+    },
+    {
+      "id": 149,
+      "title": "Do the ten remaining thigh crossings justify a larger curve?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Four timestamps on four builds account for all ten. All ten persisted on a third grid, but none persisted with a rounder thigh at the same circumference.",
+      "next": "Keep the smaller virtual curve as a reference. The larger one cleared these ten selected cases only in a targeted check.",
+      "source": "belt-curve.md",
+      "ask": ""
+    },
+    {
+      "id": 148,
+      "title": "Does the revised drawing work across the 60-120 kg range?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Standing or raising the right knee, 956 of 5,428 builds had harness issues, up from 943. The shoulder strips crossed the head and neck on more builds. Changing only the lower belt edge had no effect in these poses.",
+      "next": "Check whether changing only the lower front of the shoulder strips preserves the improvement in recorded motion. Investigate the new panel fold separately.",
+      "source": "current-survey.md",
+      "ask": ""
+    },
+    {
       "id": 147,
       "title": "Does the belt still clear the thigh between samples?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The curve was chosen on every twelfth frame with complete markers. The same clips have 7,248 more complete frames.",
-      "next": "Freeze both shapes. Reproduce the sampled counts, then check the other frames separately for both thighs, forearms and any new contact pairs. Keep the two clips and both mesh resolutions separate.",
+      "state": "Done",
+      "finding": "On 94,224 extra drawings the curve reduced left thigh crossings from 903 to 10. The finer grid went from 875 to the same 10. Neither grid showed a new belt-to-body pair.",
+      "next": "Look at the ten exceptions on the full model before deciding whether to change the curve.",
       "source": "belt-curve.md",
       "ask": ""
     },
@@ -1494,6 +1534,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 149,
+      "text": "Traced the ten residual crossings to four timestamps in one recording. The result depends on the assumed thigh shape."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 148,
+      "text": "Compared the current model and Lower bands on all 5,428 survey builds at two resolutions. Added a size range comparison to the dashboard."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 147,
+      "text": "Reproduced the sampled crossings and checked every other frame with complete markers. Ten belt-to-thigh crossings remained."
+    },
     {
       "date": "2026-12-14",
       "id": 146,

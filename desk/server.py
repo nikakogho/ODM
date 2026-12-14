@@ -20,8 +20,8 @@ TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-mo
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
           'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands',
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion', 'fixed-motion', 'fixed-rise', 'fixed-joint',
-          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay', 'panel-spacing', 'torso-markers', 'torso-holdout', 'band-joins', 'waist-ring', 'waist-rims', 'rim-edges', 'waist-width', 'waist-anchor', 'width-check', 'anchor-fine', 'shoulder-shape', 'belt-curve', 'belt-joint')
-SOURCES = ['belt-curve.md', 'shoulder-map.md', 'waist-width.md', 'waist-rims.md', 'band-joins.md', 'torso-markers.md', 'panel-motion.md', 'band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
+          'hand-replay', 'wrist-replay', 'leg-drop', 'leg-gap-survey', 'arm-sections', 'chest-shapes', 'combined', 'thigh-shape', 'carried-split', 'carried-reverse', 'carried-light', 'carried-middle', 'segment-identity', 'band-settings', 'band-replay', 'panel-spacing', 'torso-markers', 'torso-holdout', 'band-joins', 'waist-ring', 'waist-rims', 'rim-edges', 'waist-width', 'waist-anchor', 'width-check', 'anchor-fine', 'shoulder-shape', 'belt-curve', 'belt-joint', 'belt-between', 'current-survey')
+SOURCES = ['current-survey.md', 'belt-curve.md', 'shoulder-map.md', 'waist-width.md', 'waist-rims.md', 'band-joins.md', 'torso-markers.md', 'panel-motion.md', 'band-settings.md', 'rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
            'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
            'thigh-shape.md', 'combined.md', 'chest-edges.md', 'arm-sections.md', 'leg-conflicts.md', 'leg-drop.md', 'leg-gap.md', 'hand-coverage.md', 'hand-replay.md', 'waist-axis.md', 'waist-tilt.md', 'waist-joint.md',
            'fixed-motion.md', 'fixed-between.md', 'fixed-survey.md', 'carried-middle.md', 'carried-reverse.md', 'carried-split.md', 'carried-peak.md', 'carried-space.md',
@@ -206,6 +206,8 @@ class Desk(BaseHTTPRequestHandler):
                 tables = {k: json.loads((DATA / (k + '.json')).read_bytes()) for k in TABLES}
                 for report in ('waist-width', 'waist-anchor', 'width-check', 'anchor-fine', 'shoulder-shape', 'belt-curve'):
                     tables[report] = {'sampled': tables[report]['sampled']}
+                tables['belt-between'] = {'between': tables['belt-between']['between']}
+                tables['current-survey'] = {n: tables['current-survey'][n] for n in ('28', '56')}
                 tables['climbs'] = climb_comparison()
                 tables['waistShape'] = json.loads((ROOT / 'work/waist-shape-v1/summary.json').read_bytes())['minimax']
                 sweep = json.loads((ROOT / 'work/fit-sweep-v1/summary.json').read_bytes())
