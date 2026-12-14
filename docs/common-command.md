@@ -28,9 +28,9 @@ The report projects the line moments onto the disturbance axis with positive val
 - All eight disturbed cases later exceeded the 0.020 J interface error limit. The four 120 kg integrations ran through 14 s with incomplete climbs. The four 60 kg integrations ended near 8.9 s because the model could no longer represent traction. Their final rise is missing. None of the later motion supports a claim about stopping, recovery or actual slip.
 - The older collector expected complete sensor records and raised an error on the four interrupted runs. We replayed those four with a wrapper that preserves the simulator error, recorded frames, available readings and completed steps. The comparison uses the same controller and solver throughout. The numerical checks provide no clearance for human use.
 
-## Next decision
+## Follow-up
 
-A sustained disturbance keeps adding angular impulse. A one-second pulse can test whether the simulated climb regains balance once the input ends. Keep the same peak and first-second impulse, then check both controller versions for a return toward upright, continued wall contact and mission completion.
+A sustained disturbance keeps adding angular impulse. The [one-second pulse study](pulse-response.md) kept the same peak and first-second impulse. Neither version regained balance before the tilt limit.
 
 ## Reproduce
 

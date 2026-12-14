@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Test whether the model regains balance after a brief sideways disturbance ends.</span></li>
+    <li class="now"><b>Working now</b><span>Test whether higher pull points let the model regain balance.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -164,25 +164,56 @@ function turnChart(key){
       <b>${measure.median.toFixed(1)} mm</b></div>`).join('')}
     <p>Even choosing the ratio and starting difference separately for every window leaves a worst error of ${v.freeRatioMm.max.toFixed(1)} mm per side. This measures geometry only.</p>`;
 }
+function pulseCurve(kg){
+  const find=mode=>data['pulse-response'].plots.find(r=>r.kg===kg&&r.mode===mode).values;
+  const x=s=>16+(s-1.5)*120,y=v=>148-600*v;
+  const line=(mode,color,dash)=>{
+    const values=find(mode),[s,v]=values.at(-1);
+    const points=values.map(([s,v])=>x(s).toFixed(2)+','+y(v).toFixed(2)).join(' ');
+    return `<polyline fill="none" stroke="${color}" stroke-dasharray="${dash}" stroke-width="3" points="${points}"/>
+      <circle cx="${x(s)}" cy="${y(v)}" r="4" fill="${color}"/>`;
+  };
+  const delay=mode=>(find(mode).at(-1)[0]-2.5).toFixed(3)+' s';
+  return `<figure class="pulse-chart">
+    <figcaption>Tilt after a one-second disturbance</figcaption>
+    <svg viewBox="0 0 332 179" role="img" aria-label="The disturbance ends at 2.5 seconds. Both curves continue rising to the tilt limit.">
+      <rect x="16" y="28" width="120" height="120" fill="#e7eef4"/>
+      <path d="M16 148H316 M136 28V148" fill="none" stroke="#8498a7"/>
+      <path d="M16 28H316" stroke="#a14c25" stroke-dasharray="3 3"/>
+      <text x="16" y="17" fill="#924018">Tilt limit</text>
+      <text x="136" y="17" text-anchor="middle">Input ends</text>
+      <text x="16" y="168">1.5 s</text><text x="136" y="168" text-anchor="middle">2.5 s</text>
+      <text x="316" y="168" text-anchor="end">4 s</text>
+      ${line('separate','#99501f','6 3')}${line('shared','#11645a','none')}
+    </svg>
+    <div><span>Time from release to fault</span>
+      <b class="pulse-separate">Separate requests</b><strong>${delay('separate')}</strong>
+      <b class="pulse-shared">Shared request</b><strong>${delay('shared')}</strong>
+    </div>
+  </figure>`;
+}
 function rollPanel(){
-  return `<details class="source-list turn-panel roll-panel"><summary>Did sharing a command help?</summary>
-    <p>Both versions used two simulated drives and 40 kg of virtual equipment. We changed only whether each drive received its own current request or the average of the two.</p>
+  return `<details class="source-list turn-panel roll-panel"><summary>What happened after the sideways disturbance ended?</summary>
+    <p>We briefly tipped the model sideways. Both virtual drives received either separate current requests or their average. The simulated equipment weighed 40 kg in both cases.</p>
     <label for="roll-person">Simulated wearer</label>
     <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select>
     <div id="roll-result" aria-live="polite">${rollResult(60)}</div>
-    <p>Times show when the controller first detected excessive tilt. Both versions failed a later numerical check in every sideways test. We cannot use the later motion to judge recovery.</p>
-    ${source('common-command.md','See the comparison and limits')}
+    ${source('pulse-response.md','How we checked the motion')}
   </details>`;
 }
 function rollResult(kg){
   const rows=data['common-command'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
   const time=(t,pass)=>pass?'Finished':t==null?'Incomplete':t.toFixed(3)+' s';
   const delay=rows.filter(r=>r.sign).map(r=>r.firstFaultS-r.referenceFaultS);
-  return `<table><thead><tr><th>Disturbance</th><th>Separate</th><th>Shared</th></tr></thead>
+  return `${pulseCurve(kg)}
+    <p>The shaded area shows the one-second disturbance. Tilt kept increasing after it ended. We stopped each simulation at the tilt limit.</p>
+    <details><summary>Earlier sustained disturbance</summary>
+    <table><thead><tr><th>Disturbance</th><th>Separate</th><th>Shared</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>
     <td>${time(r.referenceFaultS,r.referenceMission)}</td>
     <td>${time(r.firstFaultS,r.mission)}</td></tr>`).join('')}</tbody></table>
-    <p>The shared command delayed the tilt fault by <b>${Math.min(...delay).toFixed(2)} seconds</b> in both directions. Neither version finished the sideways test.</p>`;
+    <p>The shared command delayed the tilt fault by <b>${Math.min(...delay).toFixed(2)} seconds</b> in both directions. Neither version finished the sideways test.</p>
+    ${source('common-command.md','See the earlier comparison')}</details>`;
 }
 function momentResult(key,split){
   const v=data['central-pull'][key][split];

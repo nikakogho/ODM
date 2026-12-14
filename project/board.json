@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Sharing control delayed the tilt",
-  "brief": "Both versions finished the straight climb. A shared command bought about half a second before the model tipped too far. Both versions used two simulated drives. Next we will see whether the model recovers when the sideways disturbance ends.",
+  "focus": "The model kept tipping after the disturbance ended",
+  "brief": "All 16 simulations reached the tilt limit. The two lines kept pulling in a way that added to the turn. In a calculation with the poses held still, moving the pull points higher reversed that effect. We will test the change in motion.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 304,
+      "title": "Do higher pull points actually restore balance?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "A 100 mm virtual rise reversed the line moment in all saved post-pulse poses. The line forces and motion will change when the geometry changes.",
+      "next": "Check reinitialisation for the 100 mm rise along each original line with both masses and unchanged wall support. If the starts match, compare quiet and mirrored pulse dynamics with both controllers at both steps. Stop at failed startup, first fault, energy failure or completion. No physical dimensions selected.",
+      "source": "pulse-response.md",
+      "ask": ""
+    },
+    {
+      "id": 303,
+      "title": "Can a change in pull point height reverse the turning effect?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "In the original 560 post-pulse frames the line moment always acted in the disturbance direction. A hypothetical 50 mm rise reversed it in 476 frames and 100 mm reversed it in all 560 at fixed pose and tension.",
+      "next": "Test the first sampled height that reversed the moment everywhere. A frozen comparison cannot predict recovery.",
+      "source": "pulse-response.md",
+      "ask": ""
+    },
+    {
       "id": 302,
       "title": "Can the virtual climb recover after a brief sideways disturbance?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Both controllers failed under a sustained turning moment. That test alone cannot tell whether a brief disturbance leaves the model tipping after it ends.",
-      "next": "Compare both controllers with a smooth pulse from 1.5 to 2.5 s at the same peak and same first-second impulse as before, then zero. Retain both directions, endpoint masses, steps and prior quiet controls. Check tilt after release, trip timing, energy, contact and completion. Stop on matched evidence or unresolved numerical disagreement.",
-      "source": "common-command.md",
+      "state": "Done",
+      "finding": "The one-second pulse ended at 2.5 s. Tilt increased at every controller check after that in all 16 simulations. Both contacts stayed loaded and all energy checks passed through the first tilt fault.",
+      "next": "Check the turning effect of the lines after the input ends. Keep both control versions for comparison.",
+      "source": "pulse-response.md",
       "ask": ""
     },
     {
@@ -3044,6 +3064,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 303,
+      "text": "A virtual change to pull point height reversed the line moment at fixed tension in 560 recorded poses. The next comparison will let the forces and motion change."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 302,
+      "text": "Every pulse ended before the tilt fault. Both controls failed to recover in both directions at both endpoint masses and integration steps."
+    },
     {
       "date": "2026-12-14",
       "id": 301,

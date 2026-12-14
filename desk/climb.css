@@ -228,6 +228,15 @@
  .postures span{font-size:11px}
 }
 .motion-links{display:flex;gap:10px 22px;flex-wrap:wrap}
+.pulse-chart{margin:16px 0;max-width:470px;color:#334c5c;font-size:14px}
+.pulse-chart figcaption{font-weight:650;margin-bottom:8px}
+.pulse-chart svg{display:block;width:100%;font-size:13px;fill:currentColor}
+.pulse-chart div{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.pulse-chart span{grid-column:1/-1}
+.pulse-chart b::before{content:"";display:inline-block;width:16px;border-top:3px solid;margin:0 6px 3px 0}
+.pulse-chart .pulse-separate{color:#99501f}
+.pulse-chart .pulse-separate::before{border-top-style:dashed}
+.pulse-chart .pulse-shared{color:#11645a}
 .balance{display:grid;grid-template-columns:1fr minmax(310px,42%);align-items:center;gap:24px}
 .balance figure{margin:0;background:#f5f9fa;border-radius:12px;padding:14px}
 .balance figcaption{font-size:14px;font-weight:650;text-align:center}

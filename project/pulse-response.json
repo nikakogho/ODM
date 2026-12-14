@@ -1,0 +1,2317 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "scripts/pulse_response.py": "63b2c96f75349ae52e21f501eaadfa6f9dda9f812b808747a1f56afa22a2ce95"
+  },
+  "plan": {
+    "startS": 1.5,
+    "releaseS": 2.5,
+    "peakS": 2.0,
+    "modes": [
+      "separate",
+      "shared"
+    ],
+    "profile": "Squared sine over one second, zero outside. Same peak and first-second integral.",
+    "stop": "First fault, numerical gate failure, or normal termination. No post-fault assessment.",
+    "grid": {
+      "axis": "world Z",
+      "equipment": 40,
+      "kg": [
+        60,
+        120
+      ],
+      "lower": 0.4,
+      "scale": 0.9,
+      "signs": [
+        0,
+        1,
+        -1
+      ],
+      "steps": [
+        0.0005,
+        0.00025
+      ],
+      "maxCases": 12,
+      "caseSeconds": 600,
+      "batchSeconds": 1800,
+      "question": "Does a sideways moment expose unequal tensions in the existing two-drive model?",
+      "control": "Keep previous wave, amplitude, onset, support and controller. No tuning."
+    }
+  },
+  "rows": [
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "7bb42348d26dec90690b40db1f2ab44b900bd0a908448d78bd4af0a02a418c7a",
+      "sensorsHash": "50b0d5ede901997f6be22d44491be866f0046242e73b66ef511f34b069879569",
+      "prefix": {
+        "count": 76,
+        "sha256": "ea10b792e3b92909fe2c513aa7206df7383aa04f1687bcfb5ac0b196a610b5e4"
+      },
+      "impulseNms": 7.354987500000021,
+      "peakNm": 14.709975,
+      "controllerSamples": 558,
+      "releaseRad": 0.11532416788716997,
+      "endRad": 0.2012100514109273,
+      "priorRad": 0.19940493470566317,
+      "minChangeRad": 0.0012668078682097628,
+      "rateAtRelease": 0.25345937382992045,
+      "rateAtEnd": 0.36377412522752134,
+      "minRate": 0.25345937382992045,
+      "endS": 2.785,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.785,
+      "completed": false,
+      "minimumShare": 0.36639830662644735,
+      "losses": 0,
+      "maxUtilization": 0.044499186496901724,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0039929511686604986,
+        "maximum_rotor_residual_j": 2.1316282072803006e-13,
+        "maximum_body_residual_j": 4.819972218683688e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 8.75477738342819,
+      "afterRelease": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3103958989673408,
+        "equalNms": 3.6139264226442895,
+        "gapNms": -1.3035305236769488,
+        "minimumNm": 5.765837778875266,
+        "maximumNm": 11.140463590248942,
+        "belowAtReleaseMm": 102.38779951316701
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "a991409670be7e6a9ccabedcf0389f644d4a56bb2481e02274dd25cc96ea760b",
+      "sensorsHash": "793840763e3e82ff4c43d1cd588161e8602f552095d979c1481a65f004f5566b",
+      "prefix": {
+        "count": 76,
+        "sha256": "ea10b792e3b92909fe2c513aa7206df7383aa04f1687bcfb5ac0b196a610b5e4"
+      },
+      "impulseNms": -7.354987500000021,
+      "peakNm": 14.709975,
+      "controllerSamples": 558,
+      "releaseRad": 0.11532416788614172,
+      "endRad": 0.2012100514087364,
+      "priorRad": 0.19940493470349718,
+      "minChangeRad": 0.001266807868191805,
+      "rateAtRelease": 0.25345937382678035,
+      "rateAtEnd": 0.3637741252230436,
+      "minRate": 0.25345937382678035,
+      "endS": 2.785,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.785,
+      "completed": false,
+      "minimumShare": 0.3663983066265896,
+      "losses": 0,
+      "maxUtilization": 0.0444991864966034,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.003992951168200703,
+        "maximum_rotor_residual_j": 1.7053025658242404e-13,
+        "maximum_body_residual_j": 4.819964033231372e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 8.754777383501047,
+      "afterRelease": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.310395898939711,
+        "equalNms": 3.6139264225656413,
+        "gapNms": -1.303530523625931,
+        "minimumNm": 5.765837778573626,
+        "maximumNm": 11.140463589945853,
+        "belowAtReleaseMm": 102.3877995132012
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "e599ce4cfe58c900020ac1efe1da990bb6ce709a363969aebd759bf67fe15954",
+      "sensorsHash": "4af86480e81fae924dab941f3b241b9e07743ac7bf3e4726903024275adeae1e",
+      "prefix": {
+        "count": 76,
+        "sha256": "383fbfec472dcbeb8b42c044d8bdd86c6585900bd87ccb775d3025fc951f9c5e"
+      },
+      "impulseNms": 7.354987499999969,
+      "peakNm": 14.709975,
+      "controllerSamples": 558,
+      "releaseRad": 0.11536612296240424,
+      "endRad": 0.2012938879079106,
+      "priorRad": 0.19948780729722146,
+      "minChangeRad": 0.001267440121770283,
+      "rateAtRelease": 0.2535861329819195,
+      "rateAtEnd": 0.36396635344098216,
+      "minRate": 0.2535861329819195,
+      "endS": 2.785,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.785,
+      "completed": false,
+      "minimumShare": 0.36639475105127,
+      "losses": 0,
+      "maxUtilization": 0.04449909014130564,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0018666885007369899,
+        "maximum_rotor_residual_j": 2.984279490192421e-13,
+        "maximum_body_residual_j": 2.1476689653354697e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 8.757599388819711,
+      "afterRelease": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3099568380129716,
+        "equalNms": 3.6151568260955305,
+        "gapNms": -1.3051999880825587,
+        "minimumNm": 5.7644810415904715,
+        "maximumNm": 11.1402450253822,
+        "belowAtReleaseMm": 102.38714051201026
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "0f92d4b2245f7c353e84a8881740e2e64e60ec367803e454ea3f12ee541206e0",
+      "sensorsHash": "723448e2679f0362c022b6c53c694283c77583e5231b4050aaa5545ce892375d",
+      "prefix": {
+        "count": 76,
+        "sha256": "383fbfec472dcbeb8b42c044d8bdd86c6585900bd87ccb775d3025fc951f9c5e"
+      },
+      "impulseNms": -7.354987499999969,
+      "peakNm": 14.709975,
+      "controllerSamples": 558,
+      "releaseRad": 0.1153661229617449,
+      "endRad": 0.2012938879061279,
+      "priorRad": 0.19948780729546337,
+      "minChangeRad": 0.0012674401217556003,
+      "rateAtRelease": 0.2535861329793102,
+      "rateAtEnd": 0.3639663534366103,
+      "minRate": 0.2535861329793102,
+      "endS": 2.785,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.785,
+      "completed": false,
+      "minimumShare": 0.36639475105150765,
+      "losses": 0,
+      "maxUtilization": 0.04449909014101112,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0018666884999039215,
+        "maximum_rotor_residual_j": 3.268496584496461e-13,
+        "maximum_body_residual_j": 2.1476710116985487e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 8.757599388596773,
+      "afterRelease": {
+        "throughS": 2.7800000000000002,
+        "n": 15,
+        "netNms": 2.3099568379949127,
+        "equalNms": 3.615156826028987,
+        "gapNms": -1.305199988034074,
+        "minimumNm": 5.764481041785729,
+        "maximumNm": 11.140245025269849,
+        "belowAtReleaseMm": 102.38714051203668
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "7bd17082f896858f2b71b66a8a8d8c7282963ffffb35df857c3523c60feb1d53",
+      "sensorsHash": "177f3a459687004e79a7c899ed65f0c1ee1856d32f0ce798b062d5d91b5233ea",
+      "prefix": {
+        "count": 76,
+        "sha256": "23aa89b220d7891214ae04feff5bf33ffcc811f51cc996011a3cb2ee9e6e3034"
+      },
+      "impulseNms": 14.709975000000043,
+      "peakNm": 29.41995,
+      "controllerSamples": 526,
+      "releaseRad": 0.15742742880798707,
+      "endRad": 0.2011763674628325,
+      "priorRad": 0.1993178092367022,
+      "minChangeRad": 0.0016237803606394263,
+      "rateAtRelease": 0.3258029197929986,
+      "rateAtEnd": 0.37243215490330767,
+      "minRate": 0.3258029197929986,
+      "endS": 2.625,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.625,
+      "completed": false,
+      "minimumShare": 0.4603330579451586,
+      "losses": 0,
+      "maxUtilization": 0.19471632313473525,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.006583408670606958,
+        "maximum_rotor_residual_j": 1.8474111129762605e-13,
+        "maximum_body_residual_j": 1.0373330042057205e-05
+      },
+      "energyPass": true,
+      "maxSentGapA": 11.53395966834799,
+      "afterRelease": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.7811763085284298,
+        "equalNms": 2.6141167408155566,
+        "gapNms": -0.832940432287127,
+        "minimumNm": 7.691402937456701,
+        "maximumNm": 17.197819830571632,
+        "belowAtReleaseMm": 85.93860906432404
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "f1e19b3bf0642f2fffe6bb99b94a2c7cef9ffd9e296d26e8355217b3d774d693",
+      "sensorsHash": "d7ff8a2616e17489bd236c406dcfdd390aac2d4b23c731c10cdff58949d03f58",
+      "prefix": {
+        "count": 76,
+        "sha256": "23aa89b220d7891214ae04feff5bf33ffcc811f51cc996011a3cb2ee9e6e3034"
+      },
+      "impulseNms": -14.709975000000043,
+      "peakNm": 29.41995,
+      "controllerSamples": 526,
+      "releaseRad": 0.15742742880786087,
+      "endRad": 0.20117636746237444,
+      "priorRad": 0.1993178092362544,
+      "minChangeRad": 0.0016237803606283796,
+      "rateAtRelease": 0.32580291979153536,
+      "rateAtEnd": 0.37243215490223425,
+      "minRate": 0.32580291979153536,
+      "endS": 2.625,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.625,
+      "completed": false,
+      "minimumShare": 0.4603330579451804,
+      "losses": 0,
+      "maxUtilization": 0.19471632313474338,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.006583408669864356,
+        "maximum_rotor_residual_j": 2.4158453015843406e-13,
+        "maximum_body_residual_j": 1.0373350050940644e-05
+      },
+      "energyPass": true,
+      "maxSentGapA": 11.533959668023188,
+      "afterRelease": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.7811763085220884,
+        "equalNms": 2.6141167407954424,
+        "gapNms": -0.8329404322733541,
+        "minimumNm": 7.691402938332033,
+        "maximumNm": 17.19781983015116,
+        "belowAtReleaseMm": 85.9386090643337
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "35069b1576912b6be1133f8cda06aaec5fb0565bc1ae8403a8ccdfbc54b0f282",
+      "sensorsHash": "ee4380d8e7fed2161b2c5b81b0f3a763443179fa96745acd496fc256ec13df73",
+      "prefix": {
+        "count": 76,
+        "sha256": "58fb2f4ce5611ae74aa11b4d0dc448ee10a904002e370c3bfde5f69baa8e8184"
+      },
+      "impulseNms": 14.709974999999938,
+      "peakNm": 29.41995,
+      "controllerSamples": 526,
+      "releaseRad": 0.1574586664713983,
+      "endRad": 0.20121754183933976,
+      "priorRad": 0.19935892008516126,
+      "minChangeRad": 0.0016241884387255545,
+      "rateAtRelease": 0.32588355300730504,
+      "rateAtEnd": 0.3724347231392615,
+      "minRate": 0.32588355300730504,
+      "endS": 2.625,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.625,
+      "completed": false,
+      "minimumShare": 0.4603311315055402,
+      "losses": 0,
+      "maxUtilization": 0.19471866928038448,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0031566530682499675,
+        "maximum_rotor_residual_j": 1.9895196601282805e-13,
+        "maximum_body_residual_j": 4.854545295529533e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 11.554475906430305,
+      "afterRelease": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.7794186621345467,
+        "equalNms": 2.614452246103361,
+        "gapNms": -0.835033583968814,
+        "minimumNm": 7.616706527765928,
+        "maximumNm": 17.19547842918587,
+        "belowAtReleaseMm": 85.93787906106887
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "14096754506cf4da56a1f844b5806931909615b829d63d9aa6488320cbc45d55",
+      "sensorsHash": "8c55e96d3225cec95e2505836e7fdbfd3b024c71470243400394ef1abc1ea971",
+      "prefix": {
+        "count": 76,
+        "sha256": "58fb2f4ce5611ae74aa11b4d0dc448ee10a904002e370c3bfde5f69baa8e8184"
+      },
+      "impulseNms": -14.709974999999938,
+      "peakNm": 29.41995,
+      "controllerSamples": 526,
+      "releaseRad": 0.1574586664716053,
+      "endRad": 0.2012175418392879,
+      "priorRad": 0.19935892008511602,
+      "minChangeRad": 0.0016241884387160344,
+      "rateAtRelease": 0.32588355300612115,
+      "rateAtEnd": 0.3724347231387036,
+      "minRate": 0.32588355300612115,
+      "endS": 2.625,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 2.625,
+      "completed": false,
+      "minimumShare": 0.46033113150554117,
+      "losses": 0,
+      "maxUtilization": 0.19471866928027642,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0031566530682654273,
+        "maximum_rotor_residual_j": 4.689582056016661e-13,
+        "maximum_body_residual_j": 4.85455893795006e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 11.554475906305695,
+      "afterRelease": {
+        "throughS": 2.62,
+        "n": 7,
+        "netNms": 1.7794186621501562,
+        "equalNms": 2.614452246090539,
+        "gapNms": -0.8350335839403829,
+        "minimumNm": 7.616706527328063,
+        "maximumNm": 17.195478429306263,
+        "belowAtReleaseMm": 85.93787906106898
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "3af680b81355ec66564170a8a4142022eb77e8d7f6f78ec1201aeff0c7dc1002",
+      "sensorsHash": "9067940236a63e00ec0e212ca88c539d34b349f529af3f1e8255c65cc924938e",
+      "prefix": {
+        "count": 76,
+        "sha256": "b40bbe879989c4a4935af49b68ac50fc9c6352364bab6bab59575eaf22fa37da"
+      },
+      "impulseNms": 7.354987500000021,
+      "peakNm": 14.709975,
+      "controllerSamples": 794,
+      "releaseRad": 0.041171960269251316,
+      "endRad": 0.2006654591960869,
+      "priorRad": 0.19967327343197583,
+      "minChangeRad": 0.00036436665338771684,
+      "rateAtRelease": 0.06992748774399452,
+      "rateAtEnd": 0.19532999312613,
+      "minRate": 0.06992748774399452,
+      "endS": 3.9650000000000003,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.9650000000000003,
+      "completed": false,
+      "minimumShare": 0.36195662578554566,
+      "losses": 0,
+      "maxUtilization": 0.05019147092168885,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0033628522110604932,
+        "maximum_rotor_residual_j": 7.958078640513122e-13,
+        "maximum_body_residual_j": 4.508820438786643e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.7650904844225397,
+        "equalNms": 14.881534888093311,
+        "gapNms": -12.116444403670773,
+        "minimumNm": 0.40396697862652786,
+        "maximumNm": 4.24022765862145,
+        "belowAtReleaseMm": 103.2610756444371
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "bb841d97c692427dbc3b589f84d3d180c5c0a9183e814961a38067114f7294ce",
+      "sensorsHash": "9a9bb8cc04d3b29a198d9eb35db2e8017f097c6690921f606a13bb6e60299aec",
+      "prefix": {
+        "count": 76,
+        "sha256": "b40bbe879989c4a4935af49b68ac50fc9c6352364bab6bab59575eaf22fa37da"
+      },
+      "impulseNms": -7.354987500000021,
+      "peakNm": 14.709975,
+      "controllerSamples": 794,
+      "releaseRad": 0.041171960270370137,
+      "endRad": 0.2006654591924706,
+      "priorRad": 0.19967327342838465,
+      "minChangeRad": 0.0003643666533789669,
+      "rateAtRelease": 0.06992748774310056,
+      "rateAtEnd": 0.19532999312158886,
+      "minRate": 0.06992748774310056,
+      "endS": 3.9650000000000003,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.9650000000000003,
+      "completed": false,
+      "minimumShare": 0.3619566257856554,
+      "losses": 0,
+      "maxUtilization": 0.05019147092176842,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.003362852210110793,
+        "maximum_rotor_residual_j": 1.9042545318370685e-12,
+        "maximum_body_residual_j": 4.508825441007502e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.7650904843679274,
+        "equalNms": 14.881534887727243,
+        "gapNms": -12.116444403359315,
+        "minimumNm": 0.40396697849976704,
+        "maximumNm": 4.240227658539396,
+        "belowAtReleaseMm": 103.2610756444412
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "0a9d0c437a570ad27c003c55e788131530be49c947e6579cd63b1ecb065d351b",
+      "sensorsHash": "2284a047b88f859c6d6b48619a85605c1694503e7a4ad7d0ac5166260b22baad",
+      "prefix": {
+        "count": 76,
+        "sha256": "67f90b04fb98eac2447b96288f630d6941bd193a8b5181c358402434db0b38f2"
+      },
+      "impulseNms": 7.354987499999969,
+      "peakNm": 14.709975,
+      "controllerSamples": 794,
+      "releaseRad": 0.04118110865535647,
+      "endRad": 0.20074262470104096,
+      "priorRad": 0.1997499623020336,
+      "minChangeRad": 0.0003644643382883367,
+      "rateAtRelease": 0.06994259551024565,
+      "rateAtEnd": 0.19542542467342053,
+      "minRate": 0.06994259551024565,
+      "endS": 3.9650000000000003,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.9650000000000003,
+      "completed": false,
+      "minimumShare": 0.3619517027264828,
+      "losses": 0,
+      "maxUtilization": 0.05019604967386256,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0015785256225458015,
+        "maximum_rotor_residual_j": 1.5347723092418164e-12,
+        "maximum_body_residual_j": 2.1474595541803865e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.7645933193015266,
+        "equalNms": 14.886123443878523,
+        "gapNms": -12.121530124576998,
+        "minimumNm": 0.4039097127331388,
+        "maximumNm": 4.239828109634146,
+        "belowAtReleaseMm": 103.2609984557964
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "898881c6123784e26bb9aa98942c4b3c9dffd128f1791bba870b69e1f7acd13e",
+      "initialHash": "3b640bcc1b8c4c4e7192313a412df80f54724caf67eab3b7813373ae35babe84",
+      "framesHash": "4ff811da4ea467cdc7d7973fe50c80c43b5942041be7709c6594d31aba4e0782",
+      "sensorsHash": "ffd8ca2a8889f47a85e0a0409984e224eb56d56bbb651eb396d0c549a104fa5a",
+      "prefix": {
+        "count": 76,
+        "sha256": "67f90b04fb98eac2447b96288f630d6941bd193a8b5181c358402434db0b38f2"
+      },
+      "impulseNms": -7.354987499999969,
+      "peakNm": 14.709975,
+      "controllerSamples": 794,
+      "releaseRad": 0.04118110865647764,
+      "endRad": 0.2007426246973712,
+      "priorRad": 0.19974996229838732,
+      "minChangeRad": 0.00036446433827992675,
+      "rateAtRelease": 0.06994259550928682,
+      "rateAtEnd": 0.19542542466926358,
+      "minRate": 0.06994259550928682,
+      "endS": 3.9650000000000003,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.9650000000000003,
+      "completed": false,
+      "minimumShare": 0.361951702726635,
+      "losses": 0,
+      "maxUtilization": 0.050196049673990606,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0015785256232364725,
+        "maximum_rotor_residual_j": 1.3358203432289883e-12,
+        "maximum_body_residual_j": 2.147458189938334e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.96,
+        "n": 74,
+        "netNms": 2.7645933192215693,
+        "equalNms": 14.886123443508733,
+        "gapNms": -12.121530124287164,
+        "minimumNm": 0.4039097128700746,
+        "maximumNm": 4.239828109759429,
+        "belowAtReleaseMm": 103.26099845579917
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "26fa151eeefc4770e1e0aa00ae14d3eafb441ef7b76e8eff43296c7deac53297",
+      "sensorsHash": "aed999803509845963502822de7504fc480f32eb9c4f82c3b689cce2b9889e05",
+      "prefix": {
+        "count": 76,
+        "sha256": "e80b63da7f77eb905f70b642262ed068357b707464d5deba8e1c7cf5c0e7aa1f"
+      },
+      "impulseNms": 14.709975000000043,
+      "peakNm": 29.41995,
+      "controllerSamples": 676,
+      "releaseRad": 0.06464546870659155,
+      "endRad": 0.2002726617724847,
+      "priorRad": 0.19902493942846244,
+      "minChangeRad": 0.0005616525246812942,
+      "rateAtRelease": 0.1140433660496573,
+      "rateAtEnd": 0.23914107618166144,
+      "minRate": 0.1140433660496573,
+      "endS": 3.375,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.375,
+      "completed": false,
+      "minimumShare": 0.46064181695630413,
+      "losses": 0,
+      "maxUtilization": 0.1943971556402868,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.004205239234637029,
+        "maximum_rotor_residual_j": 7.958078640513122e-13,
+        "maximum_body_residual_j": 1.0704644864745205e-05
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.566386745204518,
+        "equalNms": 16.60281757163347,
+        "gapNms": -12.03643082642895,
+        "minimumNm": 2.104188864792377,
+        "maximumNm": 10.452870120213845,
+        "belowAtReleaseMm": 87.54752514011143
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "d7c0adda5276c4d821a8e339521fb7ad695db502c5959bcf47cabc6da7ac2775",
+      "sensorsHash": "38ff968b08eacf3ef72bbbc2663b172a82f325bbfbd255ecda3e05f00059c8a5",
+      "prefix": {
+        "count": 76,
+        "sha256": "e80b63da7f77eb905f70b642262ed068357b707464d5deba8e1c7cf5c0e7aa1f"
+      },
+      "impulseNms": -14.709975000000043,
+      "peakNm": 29.41995,
+      "controllerSamples": 676,
+      "releaseRad": 0.06464546870776991,
+      "endRad": 0.2002726617716149,
+      "priorRad": 0.19902493942760852,
+      "minChangeRad": 0.0005616525246728704,
+      "rateAtRelease": 0.11404336604926073,
+      "rateAtEnd": 0.23914107617992775,
+      "minRate": 0.11404336604926073,
+      "endS": 3.375,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.375,
+      "completed": false,
+      "minimumShare": 0.460641816956313,
+      "losses": 0,
+      "maxUtilization": 0.19439715564016433,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.004205239233385466,
+        "maximum_rotor_residual_j": 4.263256414560601e-13,
+        "maximum_body_residual_j": 1.0704630767577328e-05
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.56638674514398,
+        "equalNms": 16.602817571499052,
+        "gapNms": -12.036430826355073,
+        "minimumNm": 2.1041888646684583,
+        "maximumNm": 10.452870119881368,
+        "belowAtReleaseMm": 87.54752514011088
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "3adba6f5b2c7a90103431821e03bff7c56e5c3a45bf90956de36a34d3bdc65d6",
+      "sensorsHash": "93b8515d06cc45b7a3ef20bfee8d43005b78136d9e213a8a9f77f2d35de1c139",
+      "prefix": {
+        "count": 76,
+        "sha256": "0208c204934add42ff3f33b974e932c0f93d7d31d30eb345f8d1f9ef3baa2b73"
+      },
+      "impulseNms": 14.709974999999938,
+      "peakNm": 29.41995,
+      "controllerSamples": 676,
+      "releaseRad": 0.0646603677824076,
+      "endRad": 0.20034142190517287,
+      "priorRad": 0.19909314260543112,
+      "minChangeRad": 0.0005617841196337015,
+      "rateAtRelease": 0.11406665575174531,
+      "rateAtEnd": 0.23924535562252797,
+      "minRate": 0.11406665575174531,
+      "endS": 3.375,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.375,
+      "completed": false,
+      "minimumShare": 0.46064014901633143,
+      "losses": 0,
+      "maxUtilization": 0.19439931859835874,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0019843696375558585,
+        "maximum_rotor_residual_j": 1.6484591469634324e-12,
+        "maximum_body_residual_j": 5.220653747528559e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.567053563433791,
+        "equalNms": 16.607684204926148,
+        "gapNms": -12.040630641492358,
+        "minimumNm": 2.104992908704105,
+        "maximumNm": 10.45415183274821,
+        "belowAtReleaseMm": 87.54727513883054
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "02e6bc04e3358eae451e02d90b947ac2b76a48cae7e0c5f32d4184ec808d9b09",
+      "initialHash": "c8dd8761f9002b4d22f5b7560370f2b0d0f296d930aca6b2b131e473b771c1ee",
+      "framesHash": "403bf1cc8b8797bf45466322a6f6560035977ff645e658349aab103a21cba3ab",
+      "sensorsHash": "18cf30f04df91e057e60b838e70be6e8c1bae003e1ba5af11e1d7f2133fef8b3",
+      "prefix": {
+        "count": 76,
+        "sha256": "0208c204934add42ff3f33b974e932c0f93d7d31d30eb345f8d1f9ef3baa2b73"
+      },
+      "impulseNms": -14.709974999999938,
+      "peakNm": 29.41995,
+      "controllerSamples": 676,
+      "releaseRad": 0.06466036778357337,
+      "endRad": 0.20034142190426177,
+      "priorRad": 0.19909314260453417,
+      "minChangeRad": 0.0005617841196269568,
+      "rateAtRelease": 0.11406665575122335,
+      "rateAtEnd": 0.23924535562109497,
+      "minRate": 0.11406665575122335,
+      "endS": 3.375,
+      "fault": "BODY_TILT_LIMIT",
+      "tripS": 3.375,
+      "completed": false,
+      "minimumShare": 0.460640149016259,
+      "losses": 0,
+      "maxUtilization": 0.19439931859842646,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.001984369636424413,
+        "maximum_rotor_residual_j": 9.379164112033322e-13,
+        "maximum_body_residual_j": 5.220640105108032e-06
+      },
+      "energyPass": true,
+      "maxSentGapA": 0.0,
+      "afterRelease": {
+        "throughS": 3.36,
+        "n": 44,
+        "netNms": 4.567053563377786,
+        "equalNms": 16.60768420478714,
+        "gapNms": -12.040630641409356,
+        "minimumNm": 2.1049929085757526,
+        "maximumNm": 10.45415183309268,
+        "belowAtReleaseMm": 87.5472751388302
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "kg": 60,
+      "sign": 1,
+      "mode": "separate",
+      "sameTrip": true,
+      "comparedStates": 5571,
+      "throughS": 2.785,
+      "tiltDifferenceRad": 8.383649698331941e-05,
+      "lineDifferenceN": 0.08878540027927784,
+      "peakDifferenceN": 0.0012710519502547868
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "mode": "separate",
+      "sameTrip": true,
+      "comparedStates": 5571,
+      "throughS": 2.785,
+      "tiltDifferenceRad": 8.38364973914929e-05,
+      "lineDifferenceN": 0.08878540105848742,
+      "peakDifferenceN": 0.0012710513502725007
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "mode": "separate",
+      "sameTrip": true,
+      "comparedStates": 5251,
+      "throughS": 2.625,
+      "tiltDifferenceRad": 4.1174376507274735e-05,
+      "lineDifferenceN": 0.22516874255995845,
+      "peakDifferenceN": 0.13927418097364352
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "mode": "separate",
+      "sameTrip": true,
+      "comparedStates": 5251,
+      "throughS": 2.625,
+      "tiltDifferenceRad": 4.117437691344983e-05,
+      "lineDifferenceN": 0.22516874421921784,
+      "peakDifferenceN": 0.13927418177308937
+    },
+    {
+      "kg": 60,
+      "sign": 1,
+      "mode": "shared",
+      "sameTrip": true,
+      "comparedStates": 7931,
+      "throughS": 3.9650000000000003,
+      "tiltDifferenceRad": 7.716550495406871e-05,
+      "lineDifferenceN": 0.011791825118962151,
+      "peakDifferenceN": 0.00882361320009295
+    },
+    {
+      "kg": 60,
+      "sign": -1,
+      "mode": "shared",
+      "sameTrip": true,
+      "comparedStates": 7931,
+      "throughS": 3.9650000000000003,
+      "tiltDifferenceRad": 7.716550490058371e-05,
+      "lineDifferenceN": 0.01179182516466426,
+      "peakDifferenceN": 0.008823613135518826
+    },
+    {
+      "kg": 120,
+      "sign": 1,
+      "mode": "shared",
+      "sameTrip": true,
+      "comparedStates": 6751,
+      "throughS": 3.375,
+      "tiltDifferenceRad": 6.876013268816705e-05,
+      "lineDifferenceN": 0.01956983271838908,
+      "peakDifferenceN": 0.00954735173706922
+    },
+    {
+      "kg": 120,
+      "sign": -1,
+      "mode": "shared",
+      "sameTrip": true,
+      "comparedStates": 6751,
+      "throughS": 3.375,
+      "tiltDifferenceRad": 6.876013264686676e-05,
+      "lineDifferenceN": 0.01956983271838908,
+      "peakDifferenceN": 0.009547351854052977
+    }
+  ],
+  "plots": [
+    {
+      "kg": 60,
+      "mode": "separate",
+      "values": [
+        [
+          1.5,
+          1.53e-05
+        ],
+        [
+          1.52,
+          1.5e-05
+        ],
+        [
+          1.54,
+          1.49e-05
+        ],
+        [
+          1.56,
+          1.7e-05
+        ],
+        [
+          1.58,
+          2.92e-05
+        ],
+        [
+          1.6,
+          5.99e-05
+        ],
+        [
+          1.62,
+          0.0001154
+        ],
+        [
+          1.64,
+          0.0002034
+        ],
+        [
+          1.66,
+          0.000333
+        ],
+        [
+          1.68,
+          0.0005139
+        ],
+        [
+          1.7,
+          0.0007564
+        ],
+        [
+          1.72,
+          0.0010711
+        ],
+        [
+          1.74,
+          0.0014686
+        ],
+        [
+          1.76,
+          0.0019596
+        ],
+        [
+          1.78,
+          0.0025544
+        ],
+        [
+          1.8,
+          0.003263
+        ],
+        [
+          1.82,
+          0.0040947
+        ],
+        [
+          1.84,
+          0.0050584
+        ],
+        [
+          1.86,
+          0.006162
+        ],
+        [
+          1.88,
+          0.0074125
+        ],
+        [
+          1.9,
+          0.0088161
+        ],
+        [
+          1.92,
+          0.0103777
+        ],
+        [
+          1.94,
+          0.0121013
+        ],
+        [
+          1.96,
+          0.0139894
+        ],
+        [
+          1.98,
+          0.0160438
+        ],
+        [
+          2.0,
+          0.0182648
+        ],
+        [
+          2.02,
+          0.0206516
+        ],
+        [
+          2.04,
+          0.0232024
+        ],
+        [
+          2.06,
+          0.0259144
+        ],
+        [
+          2.08,
+          0.0287837
+        ],
+        [
+          2.1,
+          0.0318055
+        ],
+        [
+          2.12,
+          0.0349746
+        ],
+        [
+          2.14,
+          0.0382848
+        ],
+        [
+          2.16,
+          0.0417297
+        ],
+        [
+          2.18,
+          0.0453022
+        ],
+        [
+          2.2,
+          0.0489956
+        ],
+        [
+          2.22,
+          0.0528026
+        ],
+        [
+          2.24,
+          0.0567164
+        ],
+        [
+          2.26,
+          0.0607304
+        ],
+        [
+          2.28,
+          0.0648385
+        ],
+        [
+          2.3,
+          0.069034
+        ],
+        [
+          2.32,
+          0.0733134
+        ],
+        [
+          2.34,
+          0.0776734
+        ],
+        [
+          2.36,
+          0.0821112
+        ],
+        [
+          2.38,
+          0.0866244
+        ],
+        [
+          2.4,
+          0.0912129
+        ],
+        [
+          2.42,
+          0.0958775
+        ],
+        [
+          2.44,
+          0.1006206
+        ],
+        [
+          2.46,
+          0.105446
+        ],
+        [
+          2.48,
+          0.110359
+        ],
+        [
+          2.5,
+          0.1153661
+        ],
+        [
+          2.52,
+          0.1204755
+        ],
+        [
+          2.54,
+          0.1256949
+        ],
+        [
+          2.56,
+          0.1310259
+        ],
+        [
+          2.58,
+          0.1364832
+        ],
+        [
+          2.6,
+          0.1420727
+        ],
+        [
+          2.62,
+          0.147802
+        ],
+        [
+          2.64,
+          0.1536772
+        ],
+        [
+          2.66,
+          0.1597056
+        ],
+        [
+          2.68,
+          0.1658939
+        ],
+        [
+          2.7,
+          0.1722492
+        ],
+        [
+          2.72,
+          0.1787788
+        ],
+        [
+          2.74,
+          0.18549
+        ],
+        [
+          2.76,
+          0.1923904
+        ],
+        [
+          2.78,
+          0.1994878
+        ],
+        [
+          2.785,
+          0.2012939
+        ]
+      ]
+    },
+    {
+      "kg": 120,
+      "mode": "separate",
+      "values": [
+        [
+          1.5,
+          3.7e-06
+        ],
+        [
+          1.52,
+          4e-07
+        ],
+        [
+          1.54,
+          4.7e-06
+        ],
+        [
+          1.56,
+          1.55e-05
+        ],
+        [
+          1.58,
+          4.09e-05
+        ],
+        [
+          1.6,
+          9.14e-05
+        ],
+        [
+          1.62,
+          0.0001792
+        ],
+        [
+          1.64,
+          0.0003175
+        ],
+        [
+          1.66,
+          0.000521
+        ],
+        [
+          1.68,
+          0.0008051
+        ],
+        [
+          1.7,
+          0.0011857
+        ],
+        [
+          1.72,
+          0.0016789
+        ],
+        [
+          1.74,
+          0.0023007
+        ],
+        [
+          1.76,
+          0.0030666
+        ],
+        [
+          1.78,
+          0.0039914
+        ],
+        [
+          1.8,
+          0.0050891
+        ],
+        [
+          1.82,
+          0.0063725
+        ],
+        [
+          1.84,
+          0.0078528
+        ],
+        [
+          1.86,
+          0.00954
+        ],
+        [
+          1.88,
+          0.0114422
+        ],
+        [
+          1.9,
+          0.0135659
+        ],
+        [
+          1.92,
+          0.0159155
+        ],
+        [
+          1.94,
+          0.0184938
+        ],
+        [
+          1.96,
+          0.0213015
+        ],
+        [
+          1.98,
+          0.0243375
+        ],
+        [
+          2.0,
+          0.0275988
+        ],
+        [
+          2.02,
+          0.0310809
+        ],
+        [
+          2.04,
+          0.0347774
+        ],
+        [
+          2.06,
+          0.0386763
+        ],
+        [
+          2.08,
+          0.0427623
+        ],
+        [
+          2.1,
+          0.0470423
+        ],
+        [
+          2.12,
+          0.0514976
+        ],
+        [
+          2.14,
+          0.05612
+        ],
+        [
+          2.16,
+          0.060896
+        ],
+        [
+          2.18,
+          0.0658141
+        ],
+        [
+          2.2,
+          0.0708621
+        ],
+        [
+          2.22,
+          0.0760287
+        ],
+        [
+          2.24,
+          0.081303
+        ],
+        [
+          2.26,
+          0.0866752
+        ],
+        [
+          2.28,
+          0.0921368
+        ],
+        [
+          2.3,
+          0.0976807
+        ],
+        [
+          2.32,
+          0.1033014
+        ],
+        [
+          2.34,
+          0.1089954
+        ],
+        [
+          2.36,
+          0.1147608
+        ],
+        [
+          2.38,
+          0.1205984
+        ],
+        [
+          2.4,
+          0.1265108
+        ],
+        [
+          2.42,
+          0.1325032
+        ],
+        [
+          2.44,
+          0.1385831
+        ],
+        [
+          2.46,
+          0.1447604
+        ],
+        [
+          2.48,
+          0.1510473
+        ],
+        [
+          2.5,
+          0.1574587
+        ],
+        [
+          2.52,
+          0.164011
+        ],
+        [
+          2.54,
+          0.170721
+        ],
+        [
+          2.56,
+          0.1776045
+        ],
+        [
+          2.58,
+          0.1846767
+        ],
+        [
+          2.6,
+          0.1919475
+        ],
+        [
+          2.62,
+          0.1993589
+        ],
+        [
+          2.625,
+          0.2012175
+        ]
+      ]
+    },
+    {
+      "kg": 60,
+      "mode": "shared",
+      "values": [
+        [
+          1.5,
+          1.53e-05
+        ],
+        [
+          1.52,
+          1.5e-05
+        ],
+        [
+          1.54,
+          1.49e-05
+        ],
+        [
+          1.56,
+          1.55e-05
+        ],
+        [
+          1.58,
+          1.91e-05
+        ],
+        [
+          1.6,
+          2.96e-05
+        ],
+        [
+          1.62,
+          5.02e-05
+        ],
+        [
+          1.64,
+          8.35e-05
+        ],
+        [
+          1.66,
+          0.0001328
+        ],
+        [
+          1.68,
+          0.0002017
+        ],
+        [
+          1.7,
+          0.000294
+        ],
+        [
+          1.72,
+          0.0004141
+        ],
+        [
+          1.74,
+          0.0005659
+        ],
+        [
+          1.76,
+          0.0007537
+        ],
+        [
+          1.78,
+          0.0009818
+        ],
+        [
+          1.8,
+          0.0012539
+        ],
+        [
+          1.82,
+          0.0015741
+        ],
+        [
+          1.84,
+          0.0019457
+        ],
+        [
+          1.86,
+          0.0023719
+        ],
+        [
+          1.88,
+          0.0028556
+        ],
+        [
+          1.9,
+          0.0033991
+        ],
+        [
+          1.92,
+          0.0040043
+        ],
+        [
+          1.94,
+          0.0046727
+        ],
+        [
+          1.96,
+          0.0054051
+        ],
+        [
+          1.98,
+          0.0062019
+        ],
+        [
+          2.0,
+          0.0070629
+        ],
+        [
+          2.02,
+          0.0079873
+        ],
+        [
+          2.04,
+          0.0089739
+        ],
+        [
+          2.06,
+          0.0100208
+        ],
+        [
+          2.08,
+          0.0111257
+        ],
+        [
+          2.1,
+          0.012286
+        ],
+        [
+          2.12,
+          0.0134983
+        ],
+        [
+          2.14,
+          0.0147593
+        ],
+        [
+          2.16,
+          0.0160651
+        ],
+        [
+          2.18,
+          0.0174114
+        ],
+        [
+          2.2,
+          0.0187942
+        ],
+        [
+          2.22,
+          0.0202089
+        ],
+        [
+          2.24,
+          0.021651
+        ],
+        [
+          2.26,
+          0.0231162
+        ],
+        [
+          2.28,
+          0.0246001
+        ],
+        [
+          2.3,
+          0.0260983
+        ],
+        [
+          2.32,
+          0.027607
+        ],
+        [
+          2.34,
+          0.0291225
+        ],
+        [
+          2.36,
+          0.0306413
+        ],
+        [
+          2.38,
+          0.0321606
+        ],
+        [
+          2.4,
+          0.0336778
+        ],
+        [
+          2.42,
+          0.0351909
+        ],
+        [
+          2.44,
+          0.0366984
+        ],
+        [
+          2.46,
+          0.0381994
+        ],
+        [
+          2.48,
+          0.0396936
+        ],
+        [
+          2.5,
+          0.0411811
+        ],
+        [
+          2.52,
+          0.0426627
+        ],
+        [
+          2.54,
+          0.0441385
+        ],
+        [
+          2.56,
+          0.0456095
+        ],
+        [
+          2.58,
+          0.0470769
+        ],
+        [
+          2.6,
+          0.0485409
+        ],
+        [
+          2.62,
+          0.0500023
+        ],
+        [
+          2.64,
+          0.051462
+        ],
+        [
+          2.66,
+          0.0529204
+        ],
+        [
+          2.68,
+          0.0543782
+        ],
+        [
+          2.7,
+          0.0558364
+        ],
+        [
+          2.72,
+          0.0572954
+        ],
+        [
+          2.74,
+          0.0587563
+        ],
+        [
+          2.76,
+          0.0602197
+        ],
+        [
+          2.78,
+          0.0616866
+        ],
+        [
+          2.8,
+          0.063158
+        ],
+        [
+          2.82,
+          0.0646348
+        ],
+        [
+          2.84,
+          0.066118
+        ],
+        [
+          2.86,
+          0.0676088
+        ],
+        [
+          2.88,
+          0.0691081
+        ],
+        [
+          2.9,
+          0.0706173
+        ],
+        [
+          2.92,
+          0.0721374
+        ],
+        [
+          2.94,
+          0.0736697
+        ],
+        [
+          2.96,
+          0.0752154
+        ],
+        [
+          2.98,
+          0.0767759
+        ],
+        [
+          3.0,
+          0.0783525
+        ],
+        [
+          3.02,
+          0.0799465
+        ],
+        [
+          3.04,
+          0.0815592
+        ],
+        [
+          3.06,
+          0.0831921
+        ],
+        [
+          3.08,
+          0.0848466
+        ],
+        [
+          3.1,
+          0.0865241
+        ],
+        [
+          3.12,
+          0.0882259
+        ],
+        [
+          3.14,
+          0.0899536
+        ],
+        [
+          3.16,
+          0.0917086
+        ],
+        [
+          3.18,
+          0.0934924
+        ],
+        [
+          3.2,
+          0.0953063
+        ],
+        [
+          3.22,
+          0.0971518
+        ],
+        [
+          3.24,
+          0.0990304
+        ],
+        [
+          3.26,
+          0.1009434
+        ],
+        [
+          3.28,
+          0.1028924
+        ],
+        [
+          3.3,
+          0.1048787
+        ],
+        [
+          3.32,
+          0.1069038
+        ],
+        [
+          3.34,
+          0.1089689
+        ],
+        [
+          3.36,
+          0.1110756
+        ],
+        [
+          3.38,
+          0.1132251
+        ],
+        [
+          3.4,
+          0.1154187
+        ],
+        [
+          3.42,
+          0.1176579
+        ],
+        [
+          3.44,
+          0.1199438
+        ],
+        [
+          3.46,
+          0.1222779
+        ],
+        [
+          3.48,
+          0.1246613
+        ],
+        [
+          3.5,
+          0.1270953
+        ],
+        [
+          3.52,
+          0.1295812
+        ],
+        [
+          3.54,
+          0.1321201
+        ],
+        [
+          3.56,
+          0.1347133
+        ],
+        [
+          3.58,
+          0.1373619
+        ],
+        [
+          3.6,
+          0.1400671
+        ],
+        [
+          3.62,
+          0.1428301
+        ],
+        [
+          3.64,
+          0.145652
+        ],
+        [
+          3.66,
+          0.148534
+        ],
+        [
+          3.68,
+          0.1514772
+        ],
+        [
+          3.7,
+          0.1544828
+        ],
+        [
+          3.72,
+          0.1575518
+        ],
+        [
+          3.74,
+          0.1606854
+        ],
+        [
+          3.76,
+          0.1638848
+        ],
+        [
+          3.78,
+          0.167151
+        ],
+        [
+          3.8,
+          0.1704852
+        ],
+        [
+          3.82,
+          0.1738887
+        ],
+        [
+          3.84,
+          0.1773624
+        ],
+        [
+          3.86,
+          0.1809077
+        ],
+        [
+          3.88,
+          0.1845257
+        ],
+        [
+          3.9,
+          0.1882177
+        ],
+        [
+          3.92,
+          0.1919849
+        ],
+        [
+          3.94,
+          0.1958285
+        ],
+        [
+          3.96,
+          0.19975
+        ],
+        [
+          3.965,
+          0.2007426
+        ]
+      ]
+    },
+    {
+      "kg": 120,
+      "mode": "shared",
+      "values": [
+        [
+          1.5,
+          3.7e-06
+        ],
+        [
+          1.52,
+          4e-07
+        ],
+        [
+          1.54,
+          4.5e-06
+        ],
+        [
+          1.56,
+          1.24e-05
+        ],
+        [
+          1.58,
+          2.55e-05
+        ],
+        [
+          1.6,
+          4.75e-05
+        ],
+        [
+          1.62,
+          8.39e-05
+        ],
+        [
+          1.64,
+          0.00014
+        ],
+        [
+          1.66,
+          0.000221
+        ],
+        [
+          1.68,
+          0.0003336
+        ],
+        [
+          1.7,
+          0.0004848
+        ],
+        [
+          1.72,
+          0.000681
+        ],
+        [
+          1.74,
+          0.0009292
+        ],
+        [
+          1.76,
+          0.0012364
+        ],
+        [
+          1.78,
+          0.0016095
+        ],
+        [
+          1.8,
+          0.0020546
+        ],
+        [
+          1.82,
+          0.002578
+        ],
+        [
+          1.84,
+          0.0031854
+        ],
+        [
+          1.86,
+          0.0038815
+        ],
+        [
+          1.88,
+          0.0046708
+        ],
+        [
+          1.9,
+          0.0055567
+        ],
+        [
+          1.92,
+          0.006542
+        ],
+        [
+          1.94,
+          0.0076285
+        ],
+        [
+          1.96,
+          0.0088172
+        ],
+        [
+          1.98,
+          0.0101081
+        ],
+        [
+          2.0,
+          0.0115004
+        ],
+        [
+          2.02,
+          0.012992
+        ],
+        [
+          2.04,
+          0.0145805
+        ],
+        [
+          2.06,
+          0.0162622
+        ],
+        [
+          2.08,
+          0.0180327
+        ],
+        [
+          2.1,
+          0.0198871
+        ],
+        [
+          2.12,
+          0.0218195
+        ],
+        [
+          2.14,
+          0.0238238
+        ],
+        [
+          2.16,
+          0.0258932
+        ],
+        [
+          2.18,
+          0.0280206
+        ],
+        [
+          2.2,
+          0.0301987
+        ],
+        [
+          2.22,
+          0.03242
+        ],
+        [
+          2.24,
+          0.0346773
+        ],
+        [
+          2.26,
+          0.0369633
+        ],
+        [
+          2.28,
+          0.0392708
+        ],
+        [
+          2.3,
+          0.0415934
+        ],
+        [
+          2.32,
+          0.0439248
+        ],
+        [
+          2.34,
+          0.0462596
+        ],
+        [
+          2.36,
+          0.0485929
+        ],
+        [
+          2.38,
+          0.0509206
+        ],
+        [
+          2.4,
+          0.0532396
+        ],
+        [
+          2.42,
+          0.0555476
+        ],
+        [
+          2.44,
+          0.0578434
+        ],
+        [
+          2.46,
+          0.0601268
+        ],
+        [
+          2.48,
+          0.0623985
+        ],
+        [
+          2.5,
+          0.0646604
+        ],
+        [
+          2.52,
+          0.0669152
+        ],
+        [
+          2.54,
+          0.069165
+        ],
+        [
+          2.56,
+          0.0714123
+        ],
+        [
+          2.58,
+          0.0736615
+        ],
+        [
+          2.6,
+          0.0759157
+        ],
+        [
+          2.62,
+          0.0781771
+        ],
+        [
+          2.64,
+          0.0804488
+        ],
+        [
+          2.66,
+          0.0827345
+        ],
+        [
+          2.68,
+          0.0850367
+        ],
+        [
+          2.7,
+          0.0873583
+        ],
+        [
+          2.72,
+          0.0897026
+        ],
+        [
+          2.74,
+          0.0920727
+        ],
+        [
+          2.76,
+          0.0944716
+        ],
+        [
+          2.78,
+          0.0969025
+        ],
+        [
+          2.8,
+          0.0993688
+        ],
+        [
+          2.82,
+          0.1018736
+        ],
+        [
+          2.84,
+          0.1044202
+        ],
+        [
+          2.86,
+          0.107012
+        ],
+        [
+          2.88,
+          0.1096525
+        ],
+        [
+          2.9,
+          0.112345
+        ],
+        [
+          2.92,
+          0.115093
+        ],
+        [
+          2.94,
+          0.1179
+        ],
+        [
+          2.96,
+          0.1207695
+        ],
+        [
+          2.98,
+          0.1237049
+        ],
+        [
+          3.0,
+          0.1267098
+        ],
+        [
+          3.02,
+          0.1297878
+        ],
+        [
+          3.04,
+          0.1329422
+        ],
+        [
+          3.06,
+          0.1361766
+        ],
+        [
+          3.08,
+          0.1394946
+        ],
+        [
+          3.1,
+          0.1428995
+        ],
+        [
+          3.12,
+          0.1463948
+        ],
+        [
+          3.14,
+          0.149984
+        ],
+        [
+          3.16,
+          0.1536705
+        ],
+        [
+          3.18,
+          0.1574577
+        ],
+        [
+          3.2,
+          0.1613489
+        ],
+        [
+          3.22,
+          0.1653475
+        ],
+        [
+          3.24,
+          0.1694568
+        ],
+        [
+          3.26,
+          0.1736801
+        ],
+        [
+          3.28,
+          0.1780207
+        ],
+        [
+          3.3,
+          0.1824819
+        ],
+        [
+          3.32,
+          0.187067
+        ],
+        [
+          3.34,
+          0.1917793
+        ],
+        [
+          3.36,
+          0.1966219
+        ],
+        [
+          3.375,
+          0.2003414
+        ]
+      ]
+    }
+  ]
+}

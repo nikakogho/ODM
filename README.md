@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Sharing one command delayed the tilt fault](docs/common-command.md)** by 0.67 s at 60 kg and 0.46 s at 120 kg. Both versions still failed the sustained sideways test. Both use two simulated drives. Next we will test whether the climb recovers when the disturbance ends.
+**[The model kept tipping after the disturbance ended](docs/pulse-response.md)** in all 16 virtual climbs. In the recorded poses, higher pull points reversed the turning effect of the two lines at unchanged tension. Next we will let the model move and the line forces change.
+
+[Sharing one command](docs/common-command.md) delayed the tilt fault under a sustained disturbance. Both versions use two simulated drives.
 
 **[Could one central pull replace two?](docs/central-pull.md)** A central pull closely matched the total force in the equal-tension turn comparison, but missed a turning effect. Keep two points in the virtual model. The motor count is open.
 
