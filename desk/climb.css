@@ -53,6 +53,16 @@
 .roadmap li.now{background:#fff1e7;color:#833b18}
 .roadmap li.now::before{color:inherit}
 .decision + .summary{align-self:start}
+.basket-note{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.basket-note p{margin:5px 0 9px;font-size:14px}
+#drive-prices label{display:block;margin:14px 0 6px;font-size:14px}
+#basket-choice{width:100%;max-width:330px}
+.basket-columns{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:20px 0 12px}
+.basket-columns .line{margin:7px 0;gap:12px;font-variant-numeric:tabular-nums}
+.basket-columns p{margin:6px 0 12px}
+.basket-new{border-top:1px solid var(--line);padding-top:9px}
+.basket-total{padding:12px 14px;margin-top:14px;font-size:15px;color:#833b18;background:#fff1e7;border-radius:8px}
+@media(max-width:740px){.basket-columns{grid-template-columns:1fr;gap:18px}}
 .system-screen label{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}
 .system-screen input{accent-color:#23665c;flex:none;width:16px;height:16px;margin:0}
 .system-screen table{width:100%;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}

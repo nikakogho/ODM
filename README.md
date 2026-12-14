@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare weight and cost first](docs/system-screen.md).** We paused the layout search. With one example full-body harness, 40 m of rope and the earlier frame and roller estimates, separate parts reach 31.93–32.27 kg before all functions are covered. A compact commercial pair weighs 8.91 kg with example batteries but lists for $5,000 before batteries. Neither is a complete rig. Next we are checking whether a lower-cost drive is credible before fitting it to the moving model.
+**[Does each side need its own drive?](docs/drive-prices.md)** The three component pairs, rope and prior spending total $2,091.32 before a harness, already over the old $2,000 comparison. The two sides moved almost identically in nine archived straight climbs. We will check a recorded turn before considering a shared drive. [Compare harness costs](http://127.0.0.1:8765/#budget).
+
+We paused the [layout search](docs/system-screen.md). With one example full-body harness, 40 m of rope and the earlier frame and roller estimates, separate parts reach 31.93–32.27 kg before all functions are covered. A compact commercial pair weighs 8.91 kg with example batteries but lists for $5,000 before batteries. Neither is a complete rig.
 
 ### What the models showed
 

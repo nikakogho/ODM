@@ -39,7 +39,10 @@ function spend(){
     <div class="amount">${money(c.paid)} <span>spent</span></div>
     <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with historical target"></progress>
     <div class="line fine"><span>Historical target</span><b>${money(c.target)} USD</b></div>
-    <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div></div>`;
+    <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div>
+    <div class="basket-note"><b>${money(data['drive-prices'].stock[3].withPaidUsd)} partial estimate</b>
+      <p>Includes the earlier spend and one lower-cost harness. Several parts remain unpriced.</p>
+      <a href="#budget" class="link">See the calculation ${icon('arrow')}</a></div></div>`;
 }
 function surveyChart(grid){
   const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
@@ -147,18 +150,18 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Find a lighter drive we can afford. The current layout gets in the way of the arms.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the two sides need to move independently before pricing a shared drive.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
 function systemScreen(){
-  return `<details class="source-list system-screen"><summary>Compare weight and cost</summary>
+  return `<details class="source-list system-screen"><summary>Compare weight and earlier prices</summary>
     <p>Each row counts two drives with power, one full-body harness and the same 40 m rope inventory. The cash column counts only items with prices. It excludes the ${money(c.paid)} already spent.</p>
     <label><input type="checkbox" data-frame checked> Include the earlier frame and roller allowance</label>
     <label><input type="checkbox" data-rope checked> Count all rope weight as carried</label>
     <div aria-live="polite" id="screen-result">${screenResult(true,true)}</div>
-    <p>For separate parts we priced only the harness, rope and two limiters. The ACE-51 price excludes batteries, though their mass is counted. Compatibility and complete costs remain unknown.</p>
+    <p>This earlier table counts only the harness, rope and two limiters in the separate parts price. <a class="link" href="#budget">See updated costs</a>. The ACE-51 price excludes batteries, though their mass is counted. Compatibility and complete costs remain unknown.</p>
     <p>Buying two harness sizes for one shared drive raises the separate parts subtotal to ${money(data['system-screen'].stock[1].paidPlusListedUsd)} including prior spending. Even the best pair misses ${data['system-screen'].stock[1].heightsOutside} survey heights. Only one harness is worn.</p>
     ${source('system-screen.md','Sources and limits')}
   </details>`;
@@ -180,7 +183,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links">${source('system-screen.md','Weight and cost review')}<a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
       ${systemScreen()}
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
@@ -761,11 +764,32 @@ function weightStudy(){
       <p class="fine">Catalogue comparison only. No purchase proposed.</p></div>
     </div>`;
 }
+function basketResult(index){
+  const p=data['drive-prices'],r=p.stock[index];
+  const entries=[['Already paid',p.paidUsd],['Rope and harness stock',r.harnessAndLineUsd],['Two limiters',p.limiterPairUsd],['Two gearboxes',p.gearPairUsd],['Two brakes',p.brakePairUsd]];
+  return `<div class="basket-total"><b>${money(r.withPaidUsd)}</b> partial cost · ${money(-r.leftUsd)} over the old target</div>
+    <div class="basket-columns"><div>${entries.map(([label,value])=>`<div class="line fine"><span>${label}</span><b>${money(value)}</b></div>`).join('')}
+      <div class="line fine basket-new"><span>New items only</span><b>${money(r.newListedUsd)}</b></div></div>
+    <div><b>${esc(r.harness)} · ${esc(r.sizes[0].join(' + '))}</b>
+      <p>${r.outside.toLocaleString('en-US')} of ${p.sample.toLocaleString('en-US')} survey heights fall outside these sizes. The other records still need a fit check. Only one harness is worn at a time.</p>
+      <p>Battery, frame, installation, protection and review costs are still missing.</p></div></div>`;
+}
+function driveBasket(){
+  const p=data['drive-prices'];
+  return `<section class="card inset wide" id="drive-prices">
+    <div class="line"><h2>Can a cheaper harness close the gap?</h2>${source('drive-prices.md','Price check')}</div>
+    <p>The three drive component pairs, rope and previous spending already exceed ${money(p.historicalUsd)} by ${money(-p.beforeHarnessUsd)} before any harness. The examples include open-box gears and used brakes. No purchase proposed.</p>
+    <label for="basket-choice">Harnesses sharing the same drive</label>
+    <select id="basket-choice">${p.stock.map((r,i)=>`<option value="${i}" ${i===3?'selected':''}>${esc(r.harness)} · ${r.count} size${r.count===1?'':'s'}</option>`).join('')}</select>
+    <div aria-live="polite" id="basket-result">${basketResult(3)}</div>
+    <p class="fine">A separate, unverified powered ascender listing would cost ${money(p.integrated[1].pairUsd)} for two even if the discount applied twice. Its weight and functions are unknown.</p>
+  </section>`;
+}
 function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   const scope=data['climb-scope'];
-  return `<div class="columns"><section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
+  return `<div class="columns">${driveBasket()}<section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} Prices from ${date(options.asOf)} include the same optional $155 measurement example. Fabrication, testing, delivery and the rest of the wearable remain unpriced.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>+${money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
@@ -879,6 +903,7 @@ function render(){
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
   if(page==='Budget'){
+    $('#basket-choice').onchange=e=>$('#basket-result').innerHTML=basketResult(e.target.value);
     const filters=main.querySelectorAll('[data-range-case]');
     for(const selected of filters)selected.onclick=()=>{
       for(const entry of filters)entry.setAttribute('aria-pressed',entry===selected);

@@ -42,9 +42,9 @@ No combination covers even this military sample by height. Heights inside a char
 
 Catalogue observations on 14 December 2026 use one AVAO International at $579.95 and 1.935, 1.975 or 2.075 kg. One white [AXIS 11 mm R074AA00](https://www.petzl.com/US/en/Professional/Ropes/AXIS-11-mm-%28length-in-feet%29) stock length of 150 ft lists at $209.95. We charge the whole price and count only 40 m at 82 g/m. These are comparison prices with no destination assumed. For ICX and ACX see the [manuals and listings](drive-comparison.md).
 
-## Next decision
+## Follow-up
 
-Cost & sourcing owns the comparison. Price the missing paired gear and brake costs, compare a lower-cost harness and seek a cheaper integrated reference. Stop each price check when a partial basket alone exceeds the historical benchmark or the missing evidence is explicit. Keep missing functions visible. Resume layout work only for a credible mass, cost and dimension estimate. Test recorded movement before a timed climb with the same load.
+The [gear and brake price comparison](drive-prices.md) puts this example over the historical target before a harness. It also checks a cheaper harness and a lower-priced powered unit. Resume layout work only for a credible mass, cost and dimension estimate. Test recorded movement before a timed climb with the same load.
 
 ```sh
 python -B -m scripts.system_screen --output tmp/system-check.json

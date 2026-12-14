@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can we keep the drive light and affordable?",
-  "brief": "We paused layout tweaks. The current parts come to about 32 kg in one comparison, with pieces still missing. A lighter commercial pair costs $5,000 before batteries. We are checking cheaper options.",
+  "focus": "Do we need two independent drives?",
+  "brief": "Our example parts exceed the old $2,000 target before we even count the harness. The two sides moved almost identically in a straight simulated climb. Next we will check a turn.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 297,
+      "title": "How much independent movement do the two sides need in a turn?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The straight simulation barely tests the difference between left and right. We have recorded turns and an earlier two-line geometry.",
+      "next": "Replay off-centre motion with both virtual line endpoints. Separate the common movement from the difference between sides, check a mirrored control and report sensitivity to uncertain attachment locations. Stop if the reference frames cannot be matched. No cost savings or shared-drive claims from geometry alone.",
+      "source": "drive-prices.md",
+      "ask": ""
+    },
+    {
+      "id": 296,
+      "title": "Do the two sides move differently during the straight reference climb?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "In 4,755 samples across nine archived runs the two sides differed by less than 0.001 mm of travel. This is a nearly symmetric 66.743 kg equipment control. A shared drive has not been simulated.",
+      "next": "Check off-centre motion before assuming the sides can share a drive.",
+      "source": "drive-prices.md",
+      "ask": ""
+    },
+    {
       "id": 295,
       "title": "Can a lighter drive fit the remaining budget?",
       "owner": 3,
-      "state": "Next",
-      "finding": "With one example harness and rope, $793.81 remains against the old $2,000 comparison before new drive costs. Counting the two older limiter examples leaves $535.81 for everything else.",
-      "next": "Price the missing gear and brake pairs for reuse and look for a cheaper integrated comparison. Include a lower-cost harness sensitivity. Stop each branch when listed items alone exceed the comparison, or identify the exact gaps. Do not infer equivalent functions from mass or price.",
-      "source": "system-screen.md",
+      "state": "Done",
+      "finding": "The listed gears, brakes, limiters and rope plus prior spending reach $2,091.32 before any harness. A lower-priced harness gives $2,411.31 including prior spending. Even two discounted unverified ascenders alone cost $2,088.10.",
+      "next": "Stop refining this basket against the old comparison. Check what the model needs from each of the two drives.",
+      "source": "drive-prices.md",
       "ask": ""
     },
     {
@@ -2974,6 +2994,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 296,
+      "text": "The two sides moved almost identically in the old straight climb. Those runs cannot establish what happens during a lateral shift."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 295,
+      "text": "A cheaper harness alone cannot close the gap. The cheaper basket is $1,995.02 new plus $416.29 already spent, with costs still missing."
+    },
     {
       "date": "2026-12-14",
       "id": 294,
