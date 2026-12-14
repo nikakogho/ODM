@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Counting all 50 m of line puts two estimates over 25 kg",
-  "brief": "The slower virtual climbs finished with more room below the height limit. The budget counted 10 m less line than the model tracks. Next we will check whether 30 kg still balances when more of it sits below the waist.",
+  "focus": "The revised 30 kg split completed all three virtual climbs",
+  "brief": "Moving 1.01 kg of gear lower changed the starting balance. The model still reached the top at 60, 90 and 120 kg. All three use the same body dimensions. Next we will vary torso length separately from weight.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 351,
+      "title": "Does a shorter or longer torso change the starting balance?",
+      "owner": 1,
+      "state": "Next",
+      "source": "lower-ascent.md",
+      "ask": "",
+      "finding": "The three successful wearer masses share one body geometry. The drawings span 348 to 420.5 mm from waist to shoulder. They have not affected the simulated motion.",
+      "next": "Use the extreme and middle shoulder heights in the 13 drawings as ratios for a sensitivity check on the upper centre of mass distance from the joint. Keep mass, inertia and frame fixed. Compare both extremes at 60 and 120 kg against the revised 30 kg holds at all three steps. Report any loss of contact and stop before ascent. Treat the ratios as a proxy only."
+    },
+    {
+      "id": 350,
+      "title": "Can the revised 30 kg split complete the climb?",
+      "owner": 2,
+      "state": "Done",
+      "source": "lower-ascent.md",
+      "ask": "",
+      "finding": "The 60, 90 and 120 kg cases all reached the top hold at both motion steps. The revised split changed the starting balance but made little difference to peak rise. All three cases still use one body geometry.",
+      "next": "Keep the revised split for the next virtual comparison. Check the effect of body proportions independently of wearer mass."
+    },
+    {
       "id": 349,
       "title": "Can the 30 kg model carry 7.01 kg on its lower segment?",
       "owner": 2,
-      "state": "Next",
-      "source": "line-inventory.md",
+      "state": "Done",
+      "source": "lower-ascent.md",
       "ask": "",
-      "finding": "The 30 kg model previously put only 6 kg below. The new bookkeeping moves 1.01 kg from the upper segment to the lower one.",
-      "next": "Keep total gear at 30 kg, with 22.99 kg above and 7.01 kg below. Use the same fixed frame and starting distance rule. Test the four-second virtual hold at the endpoint wearer masses at both preparation steps before any slower climb. Stop at the first failed pair and identify the limiting check."
+      "finding": "All nine preparations kept contact and passed the four-second hold. The weaker row carried at least 27.9% of the wall force.",
+      "next": "Carry the complete 1 ms preparation state into each climb. Keep the adjusted starting line lengths visible."
     },
     {
       "id": 347,
@@ -3514,6 +3534,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 350,
+      "text": "Replayed the revised starts and completed six straight ascents at a requested 12 cm/s. Added both weight distributions to the overview with separate new and cumulative cost estimates."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 349,
+      "text": "Verified all nine four-second holds after moving 1.01 kg of the 30 kg gear allowance to the lower segment. Recalculating the initial balance shortened the paid lengths by 3.76 to 6.26 mm."
+    },
     {
       "date": "2026-12-14",
       "id": 348,

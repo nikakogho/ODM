@@ -24,7 +24,7 @@ The Robodo example leaves 271 g under 25 kg and lacks a clear torque category. A
 
 ## Why the mass split also matters
 
-Using the [earlier allocation](light-gear.md), the harness (2.11 kg), rollers (0.8 kg allowance) and 50 m of line (4.10 kg) total **7.01 kg on the lower segment**. That exceeds the lower share in the 25 kg B simulation by 0.82 kg and the one in the 30 kg simulation by 1.01 kg. Even the larger overall allowance needs a different distribution under this assumption. The next comparison can keep 30 kg total and shift 1.01 kg down, leaving 22.99 kg above. Actual placement and load transfer remain unknown.
+Using the [earlier allocation](light-gear.md), the harness (2.11 kg), rollers (0.8 kg allowance) and 50 m of line (4.10 kg) total **7.01 kg on the lower segment**. That exceeds the lower share in the 25 kg B simulation by 0.82 kg and the one in the 30 kg simulation by 1.01 kg. Even the larger overall allowance needs a different distribution under this assumption. The [revised comparison](lower-ascent.md) keeps 30 kg total and shifts 1.01 kg down, leaving 22.99 kg above. Actual placement and load transfer remain unknown.
 
 ## Reproduce
 

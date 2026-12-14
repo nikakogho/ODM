@@ -35,13 +35,19 @@ function activity(list) {
   return `<div class="timeline">${list.map(e=>`<button data-id="${e.id}"><time>${date(e.date)}</time>${esc(e.text)}</button>`).join('')}</div>`;
 }
 function spend(){
+  const prices=data['line-inventory'].rows;
+  const range=key=>{
+    const values=prices.map(p=>p[key]);
+    return money(Math.min(...values))+' to '+money(Math.max(...values));
+  };
   return `<div class="spend"><div class="line"><h2>Budget</h2><a href="#budget" aria-label="Open budget">${icon('out')}</a></div>
     <div class="amount">${money(c.paid)} <span>spent</span></div>
     <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with historical target"></progress>
     <div class="line fine"><span>Historical target</span><b>${money(c.target)} USD</b></div>
     <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div>
-    <div class="basket-note"><b>${money(data['drive-prices'].stock[3].withPaidUsd)} partial estimate</b>
-      <p>Includes the earlier spend and one lower-cost harness. Several parts remain unpriced.</p>
+    <div class="basket-note"><b>Compact drive examples · 50 m</b>
+      <p>${range('twoStockNewUsd')} in priced items, or ${range('twoStockWithPaidUsd')} including past spending.</p>
+      <p>These partial estimates include one harness and two stock lengths. Power, controls and other costs remain open.</p>
       <a href="#budget" class="link">See the calculation ${icon('arrow')}</a></div></div>`;
 }
 function surveyChart(grid){
@@ -146,6 +152,39 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function lowerResults(mode){
+  const revised=mode==='lower';
+  const holds=revised?data['lower-hold']:data['fixed-entry'].both;
+  const climbs=revised?data['lower-ascent']:data['slower-climb'];
+  const rows=['60','90','120'].map(kg=>{
+    const hold=holds[kg][mode],r=climbs[kg][mode];
+    return `<tr><th scope="row">${kg} kg</th><td>${hold.continuous?'Held':'Lost'}</td>
+      <td>${(r.peak/10).toFixed(1)}</td><td>${(r.final/10).toFixed(1)}</td>
+      <td>${r.passed?r.end.toFixed(2):'Failed'}</td></tr>`;
+  });
+  const lower=revised?7.01:6;
+  const share=Math.min(...Object.values(holds).map(x=>x[mode].minShare));
+  return `<div class="mass-split"><span>Upper ${(30-lower).toFixed(2)} kg</span><span>Lower ${lower.toFixed(2)} kg</span></div>
+    <svg class="split-bar" viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><rect x="${30-lower}" width="${lower}" height="1" fill="#755781"/></svg>
+    <table aria-label="Straight climbs with ${lower} kg of gear on the lower segment">
+      <thead><tr><th>Wearer</th><th>Start</th><th>Peak<br>cm</th><th>End<br>cm</th><th>Time<br>s</th></tr></thead>
+      <tbody>${rows.join('')}</tbody>
+    </table>
+    <p>The weaker row of wall contacts took at least ${(share*100).toFixed(1)}% of the force during the four-second start. The model needs 10%.</p>`;
+}
+function lowerPanel(){
+  return `<section id="lower-gear">
+    <div class="line"><h3>Where the 30 kg sits</h3>
+      <select id="lower-split" aria-label="Gear distribution">
+        <option value="lower">Revised split</option><option value="reference">Earlier split</option>
+      </select>
+    </div>
+    <p>The revised split puts the harness, rollers and all 50 m of line on the lower segment.</p>
+    <div id="lower-results" aria-live="polite">${lowerResults('lower')}</div>
+    <p class="fine">The climb targets 50 cm at a requested 12 cm/s. Time includes the top hold and excludes the start. These are simulated weights and positions.</p>
+    ${source('lower-ascent.md','Compare the runs')} · ${source('line-inventory.md','Check the weights')}
+  </section>`;
+}
 function fixedRise(kg,mode){
   const r=data['fixed-ascent'][kg][mode],s=data['slower-climb'][kg][mode];
   const x=t=>42+t*270/14000, y=h=>163-h*.24;
@@ -185,7 +224,7 @@ function frameFit(kg,mode,pose){
 }
 function fixedPanel(){
   if(!data['fixed-ascent'])return '';
-  return `<details open class="source-list fixed-panel"><summary>Climb with one fixed frame</summary>
+  return `<details class="source-list fixed-panel"><summary>Earlier gear split · compare two climb speeds</summary>
     <p>All six starts use the same frame and line attachment positions. Starting distance and line lengths vary. The plot tracks the model's centre of mass.</p>
     <div class="pulse-choices">
       <label>Wearer <select id="fixed-person"><option value="60">60 kg</option><option value="90">90 kg</option><option value="120">120 kg</option></select></label>
@@ -205,7 +244,7 @@ function fixedPanel(){
   </details>`;
 }
 function equalPanel(){
-  return `<details open class="source-list equal-panel"><summary>What changes when the lines move together?</summary>
+  return `<details class="source-list equal-panel"><summary>What changes when the lines move together?</summary>
     <div class="return-grid">
       <figure class="pulse-chart">
         <figcaption>Difference in left and right tension</figcaption>
@@ -312,7 +351,7 @@ function chargeView(){
   </section>`;
 }
 function returnPanel(){
-  return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
+  return `<details class="source-list trip-panel"><summary>See the return trip</summary>
     <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
       <svg viewBox="0 0 334 157" role="img" aria-label="Height of the centre of mass during one virtual climb and return"></svg>
       <div><b class="pulse-shared">Simulated height</b><b class="pulse-separate">Return target</b></div>
@@ -1001,6 +1040,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${lowerPanel()}
       ${fixedPanel()}
       ${equalPanel()}
       ${returnPanel()}
@@ -1948,6 +1988,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='lower-split')$('#lower-results').innerHTML=lowerResults(e.target.value);
   if(['fixed-person','fixed-load','frame-pose'].includes(e.target.id))
     $('#frame-result').innerHTML=frameFit($('#fixed-person').value,$('#fixed-load').value,$('#frame-pose').value);
   if(['fixed-person','fixed-load'].includes(e.target.id))

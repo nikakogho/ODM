@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Two partial estimates exceed 25 kg](docs/line-inventory.md)** when we count all 50 m of line in the simulation. The previous estimate counted 40 m. Next we will check whether 30 kg balances with 7.01 kg on the lower segment.
+**[Moving 1.01 kg lower](docs/lower-ascent.md)** kept the total at 30 kg. The revised model held and completed the straight climb at 60, 90 and 120 kg. Peak rise changed by less than 0.012 mm at the same speed. All three cases still share one body geometry. Next we will test sensitivity to torso proportions.
+
+**[Two partial estimates exceed 25 kg](docs/line-inventory.md)** when we count all 50 m of line in the simulation. The previous estimate counted 40 m. The revised split allows 7.01 kg below for the harness, rollers and line.
 
 **[A slower climb reduced overshoot](docs/slower-climb.md)** in all six cases. The smallest gap below the simulation height limit increased from 0.78 to 15.19 mm. Every run finished within 11.74 seconds.
 
