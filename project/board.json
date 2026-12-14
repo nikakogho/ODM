@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the two lines share the load equally?",
-  "brief": "One pull in the middle missed the turning effect of two lines. We are keeping two pull points in the model and testing whether they need separate control. The motor count is still open.",
+  "focus": "The virtual climb tipped sideways",
+  "brief": "The model completed the straight climb. When we added a sideways disturbance it tilted too far in all eight runs. Those runs also failed a numerical check, so we are verifying the result before changing the design.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 300,
+      "title": "Is the first tilt fault numerically reliable?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The two time steps gave the same sampled tilt time, but interface energy mismatch exceeded 0.02 J. The largest tension over the full 120 kg run also moved by 25 N.",
+      "next": "Locate the first interface error and peak tension relative to the tilt fault. Use the existing roll controls and the shortest replay needed to isolate the prefix. Verify against stored frame and sensor hashes, check finer steps only if needed, and preserve full-run failures.",
+      "source": "roll-response.md",
+      "ask": ""
+    },
+    {
       "id": 299,
       "title": "Does tipping sideways require unequal tension?",
       "owner": 2,
-      "state": "Active",
-      "finding": "Equal tension allows the two sides to move differently. The straight simulation scarcely tests how much the two tensions need to differ.",
-      "next": "Run the existing 40 kg virtual comparison with the previous pitch disturbance turned sideways. Include quiet controls and both directions at 60 and 120 kg at both integration steps. Compare unequal tension and the missing moment under a hypothetical equal split. Retain every failure.",
-      "source": "central-pull.md",
+      "state": "Done",
+      "finding": "All four quiet replays matched the earlier slower climb. Both directions at both weights and steps triggered the tilt limit before any recorded loss of wall contact. All eight disturbed runs failed the full-run interface energy check. The tension gaps are provisional.",
+      "next": "Separate the first tilt event from the full-run numerical failure. Do not infer a motor count or change the design on these results alone.",
+      "source": "roll-response.md",
       "ask": ""
     },
     {
@@ -3014,6 +3024,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 299,
+      "text": "The simulated climb tipped too far in both directions. A failed energy check means the result needs closer examination."
+    },
     {
       "date": "2026-12-14",
       "id": 298,

@@ -76,13 +76,13 @@
 @media(max-width:740px){.basket-columns{grid-template-columns:1fr;gap:18px}}
 .system-screen label{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}
 .system-screen input{accent-color:#23665c;flex:none;width:16px;height:16px;margin:0}
-.system-screen table{width:100%;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
-.system-screen :is(td,th){text-align:right;padding:7px 2px}
-.system-screen th:first-child{text-align:left}
+.system-screen table,.roll-panel table{width:100%;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
+.system-screen :is(td,th),.roll-panel :is(td,th){text-align:right;padding:7px 2px}
+.system-screen th:first-child,.roll-panel th:first-child{text-align:left}
 @media(max-width:560px){
  .roadmap li{grid-template-columns:21px 1fr;gap:2px 6px}
  .roadmap li span{grid-column:2}
- .system-screen table{font-size:12px}
+ .system-screen table,.roll-panel table{font-size:12px}
 }
 #torso{scroll-margin-top:75px}
 .torso-results{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:16px}

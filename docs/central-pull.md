@@ -4,6 +4,8 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Results](../project/central-pull.json) · [Reproducible calculation](../scripts/central_pull.py) · [Turn selection](turn-travel.md)
 
+The [sideways simulation](roll-response.md) then tested how far the two tensions diverged in the existing two-drive model. The results are provisional because the disturbed runs failed a numerical check.
+
 ## Two choices that look similar
 
 A central pull applies one force at the midpoint. It supplies zero moment about that point. Two lines retain separate application points and can create a moment even with equal tension. Giving both lines equal tension still allows their lengths to change differently. The [travel comparison](turn-travel.md) had tested making the changes equal instead.

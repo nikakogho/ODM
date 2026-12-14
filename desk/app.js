@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Test how the two lines share the load when the simulated wearer tips sideways.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the simulation is accurate up to the first tilt fault.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -163,6 +163,23 @@ function turnChart(key){
       <svg aria-hidden="true" viewBox="0 0 60 8" preserveAspectRatio="none"><rect width="60" height="8" fill="#edf2f5"/><rect width="${measure.median}" height="8" fill="#246d79"/></svg>
       <b>${measure.median.toFixed(1)} mm</b></div>`).join('')}
     <p>Even choosing the ratio and starting difference separately for every window leaves a worst error of ${v.freeRatioMm.max.toFixed(1)} mm per side. This measures geometry only.</p>`;
+}
+function rollPanel(){
+  return `<details class="source-list turn-panel roll-panel"><summary>What happened when the model tipped sideways?</summary>
+    <p>We kept the same simulated two-drive climb and 40 kg of virtual equipment. After 1.5 seconds we gradually applied a turning moment about the front-to-back axis.</p>
+    <label for="roll-person">Simulated wearer</label>
+    <select id="roll-person"><option value="60">60 kg</option><option value="120">120 kg</option></select>
+    <div id="roll-result" aria-live="polite">${rollResult(60)}</div>
+    <p>Peak gap compares the two line tensions before a recorded fault or through the full quiet climb. Both time steps show the tilt fault under load, but the disturbed runs failed an energy check. These times and gaps are provisional.</p>
+    ${source('roll-response.md','Checks and limitations')}
+  </details>`;
+}
+function rollResult(kg){
+  const rows=data['roll-response'].rows.filter(r=>r.kg===kg&&r.dt===.00025).sort((a,b)=>a.sign-b.sign);
+  return `<table><thead><tr><th>Tip</th><th>Tilt fault</th><th>Peak gap</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>
+    <td>${r.firstFrameFault==null?'None':r.firstFrameFault.toFixed(2)+' s'}</td>
+    <td>${r.motion.tensionGapN<.01?'&lt;0.01':r.motion.tensionGapN.toFixed(1)} N</td></tr>`).join('')}</tbody></table>`;
 }
 function momentResult(key,split){
   const v=data['central-pull'][key][split];
@@ -225,6 +242,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${rollPanel()}
       ${turnPanel()}
       ${systemScreen()}
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
@@ -1033,6 +1051,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='roll-person')$('#roll-result').innerHTML=rollResult(Number(e.target.value));
   if(e.target.id==='turn-case')$('#turn-result').innerHTML=turnChart(e.target.value);
   if(['turn-case','split-case'].includes(e.target.id))
     $('#moment-result').innerHTML=momentResult($('#turn-case').value,$('#split-case').value);

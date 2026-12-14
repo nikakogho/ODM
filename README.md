@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Can the two lines share tension equally?](docs/central-pull.md)** A single central pull closely matched the total force in the equal-tension turn comparison, but missed a turning effect. Keep two points in the virtual model and test how much their loads differ when the simulated wearer tips sideways. The motor count is open.
+**[Can the model handle a sideways disturbance?](docs/roll-response.md)** All four straight climbs finished. All eight disturbed climbs triggered the tilt limit and failed a numerical energy check. We need to establish when the error crossed its limit before drawing design conclusions.
+
+**[Could one central pull replace two?](docs/central-pull.md)** A central pull closely matched the total force in the equal-tension turn comparison, but missed a turning effect. Keep two points in the virtual model. The motor count is open.
 
 **[Can both sides move together?](docs/turn-travel.md)** In 16 matched windows from recorded turns, equal movement missed the virtual distances by a median peak of 43.1 mm per side. Even fitting the ratio and starting offset separately in each window left 22.3 mm.
 
