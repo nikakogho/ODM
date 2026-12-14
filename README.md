@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Open **Why does the hand cross the shoulder?** in the dashboard to compare the three versions.
+**Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Across all 102,830 paired drawings the midpoint cleared 1,130 harness issues and introduced seven, so it remains an optional comparison. Open **Why does the hand cross the shoulder?** in the dashboard and select **View midpoint** to inspect it.
 
 **Resolve waist movement before choosing a layout.** In the [right-step study](docs/fixed-motion.md#where-the-drawings-break-down), shifting the drawn waist by a quarter of its height made it cross the body on 5,428 of 5,428 builds along the pelvis axis and 783 along the torso axis. The equipment stayed clear in both cases. The direction and amount of actual movement are unknown. On the dashboard, open **What if the waist rides up?** and choose **Show a waist overlap** for an example at half a band.
 

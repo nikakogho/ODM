@@ -1,10 +1,18 @@
 #system-view,#rig-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+@media(min-width:861px){
+  #rig-view{overflow:clip;background:linear-gradient(to right,#e2ecf0 46%,white 46%)}
+  #rig-view .system-stage{position:sticky;top:0;align-self:start;height:clamp(510px,100vh,880px);max-height:100%}
+}
 #rig-view .system-stage canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
 .rig-compare{font-size:13px;color:#25455c}
 .hand-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;color:#25455c;text-align:center;font-size:13px}
 .hand-images>div{background:#ecf3f6;border-radius:8px;padding-bottom:8px;overflow:hidden}
 .hand-images canvas{display:block;width:100%;transform:scaleX(-1);margin-bottom:7px}
 .hand-images span{display:block;font-size:12px;margin-top:3px}
+.wrist-status{background:#fff4dd;color:#62430b;padding:10px 12px;border-radius:8px;font-size:13px;margin-top:10px}
+.wrist-status button{margin-left:10px;font-size:13px}
+#rig-view .wrist-status p{font-size:12px;margin:5px 0 0}
+.wrist-choice{max-width:100%;flex-wrap:wrap}
 @media(max-width:520px){.hand-images,.hand-images span{font-size:11px}}
 #rig-view .rig-limited{font-size:13px;background:#f2f6f8;padding:10px;border-radius:6px}
 #rig-view details label{display:flex;gap:8px;align-items:center;margin:12px 0}

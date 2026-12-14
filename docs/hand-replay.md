@@ -33,7 +33,40 @@ Removing all 10 scheduled frames with unusual wrist-bar lengths leaves 8,476 dra
 
 The 66 consecutive frames from 01_04 used here include six of the scheduled frames. This is a closer look at a single brief movement, not a separate validation set. All 858 build and frame pairs had a thumb crossing the torso and a hand or thumb crossing a shoulder strip with either original or rotated hands. Both midpoint comparisons cleared those two issues throughout, but left 16 forearm-to-harness crossings and 264 drawings with at least one harness issue. In the 13 drawings of the grouped median, seven retained some harness issue. Geometry does not establish fit or load performance.
 
-**Decision.** Keep the main viewer on the original geometry while the midpoint is independently checked on the unsampled frames. The hand-only study was planned. The midpoint was explored after seeing that result. All earlier counts stay attached to the original control.
+The hand-only study was planned. The midpoint was explored after seeing that result. All earlier counts stay attached to the original control.
+
+## Between the original samples
+
+**The midpoint stays optional.** The initial schedule missed seven new full-harness failures, three in 01_02 and four in 01_04. The midpoint cleared far more failures overall, but that does not cancel the new cases. In the dashboard choose **View midpoint** under the hand comparison to try it on the main mannequin. The regular study tables and waist comparisons keep their original arm positions.
+
+Each comparison uses the same build at the same recorded instant. The additional 7,248 complete frames exclude all 662 scheduled frames. This totals 7,910 frames on 13 builds, or 102,830 paired drawings. The 734 incomplete frames stay excluded. Both clips come from the same performer and adjacent frames are correlated.
+
+| Paired drawings | Newly flagged for any harness issue | Previously flagged, now clear |
+| --- | ---: | ---: |
+| Original schedule, 8,606 | 0 | 96 |
+| Additional 01_02, 44,395 | 3 | 52 |
+| Additional 01_04, 49,829 | 4 | 982 |
+| **All 102,830** | **7** | **1,130** |
+
+The check reports changes to the whole-harness verdict. It skips recounting unrelated issues when the arm verdict cannot change that result. The next table gives actual counts for specific surfaces across all 102,830 comparisons.
+
+| Overlap | Original | Wrist midpoint | Newly present | Cleared |
+| --- | ---: | ---: | ---: | ---: |
+| Hand or thumb against trunk | 917 | 0 | 0 | 917 |
+| Hand or thumb against head or neck | 2,653 | 0 | 0 | 2,653 |
+| Hand or thumb against shoulder strip | 984 | 0 | 0 | 984 |
+| Hand or thumb against any checked harness surface | 1,442 | 112 | 52 | 1,382 |
+| Forearm against any checked harness surface | 679 | 178 | 28 | 529 |
+
+None of the extra frames added a forearm or hand overlap with the equipment blocks. The 106 extra frames with unusual wrist spans can be set aside without changing the seven additions or 1,034 clearances outside the original schedule. An unflagged wrist span does not guarantee tracking accuracy.
+
+The [additional-frame comparison](../scripts/wrist_between.js) skips nonoverlapping bounding boxes before running the original surface tests. A second check runs the full-scene audit for each newly flagged pair at 28, 56 and 84 samples around the body and band rings. The panel grids stay unchanged. This is a numerical sensitivity check on a subset chosen for its failures.
+
+**All seven midpoint cases still had a crossing at both finer resolutions.** Six involved the right forearm on the broad-hip build. Two crossed the right hip panel and four crossed the waist. The seventh involved the left thumb and hip panel on the larger-thigh build. In four of the seven cases, finer sampling also exposed a problem in the original drawing. Only three remained newly flagged relative to the original at all three resolutions. Those were frames 4266 and 4267 of 01_02 and frame 4067 of 01_04, all zero-based.
+
+[Off-schedule results](../project/wrist-between.json) · [Individual cases](../project/wrist-cases.json)
+
+Run `python -B -m scripts.wrist_between` and then `python -B -m scripts.wrist_cases` to reproduce the additional comparisons. Run `python -B -m unittest scripts.test_wrist_between` for the original schedule and counterexample checks.
 
 ## Reproduction
 

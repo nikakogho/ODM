@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The wrist marker choice changes the shoulder result",
-  "brief": "The midpoint cleared the hand crossing in the bent-elbow pose. Other harness issues remain. We are checking the rest of both recordings before changing the viewer default.",
+  "focus": "Keep both arm models and check the hips next",
+  "brief": "The wrist midpoint cleared 1,130 harness issues and added seven. Six involved the right forearm near the hip or waist. The separate 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,12 +23,22 @@
   ],
   "tasks": [
     {
+      "id": 106,
+      "title": "Check the remaining thigh and hip conflicts",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The bent-elbow case exposed an error in the mannequin. The original right step also flags three thigh bands, and the forward lean flags two opposite-band crossings.",
+      "next": "Attribute these five cases to specific mannequin and band surfaces. Test both arm assumptions and check whether mannequin thigh crossings already exist. Keep the 5,428-build survey separate.",
+      "source": "waist-joint.md",
+      "ask": ""
+    },
+    {
       "id": 105,
       "title": "Check the wrist midpoint between sampled frames",
       "owner": 2,
-      "state": "Active",
-      "finding": "The first comparison cleared 96 whole-harness failures but introduced six new local crossings on already flagged drawings.",
-      "next": "Check both recordings separately. Preserve new overlaps even if the same pose has another issue.",
+      "state": "Done",
+      "finding": "Across 102,830 paired drawings the wrist midpoint cleared 1,130 whole-harness issues and introduced seven. All seven midpoint cases still had a crossing at finer resolution. Three remained new at all resolutions.",
+      "next": "Keep both views. Six added cases involved the right forearm against the waist or hip on the broad-hip build.",
       "source": "hand-replay.md",
       "ask": ""
     },
@@ -38,7 +48,7 @@
       "owner": 1,
       "state": "Done",
       "finding": "Aiming the forearm at the wrist midpoint cleared all 858 bent-elbow hand conflicts. There were still 264 drawings with other harness issues.",
-      "next": "Keep both forearm models visible while checking frames between samples.",
+      "next": "The full replay in task 105 supports retaining the midpoint as a comparison.",
       "source": "hand-replay.md",
       "ask": ""
     },
@@ -1074,6 +1084,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 105,
+      "text": "Checked the additional 94,224 drawings and reran all seven new failures at three resolutions. Added an optional live wrist-midpoint preview to the dashboard."
+    },
     {
       "date": "2026-12-14",
       "id": 104,

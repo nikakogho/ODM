@@ -79,11 +79,19 @@ const rigView=(()=>{
       </div>
       <div class="sv-result" role="status"></div>
       <div class="rig-replay"></div>
+      <div class="wrist-status" hidden><b>Wrist midpoint preview</b>
+        <button class="link" type="button">Restore original</button>
+        <p>Study tables and waist comparisons below use the original arms.</p>
+      </div>
       <details class="hand-check"><summary>Why does the hand cross the shoulder?</summary>
         <p>Same bent elbow, same harness. The orange hand changes direction in the middle view. In the last view the forearm points to the centre of the wrist markers.</p>
         <div class="fv-group" aria-label="Hand comparison angle"><button data-hand-angle="3.88">Front angle</button><button data-hand-angle="4.71">Side</button></div>
         <div class="hand-images">${handView.labels.map((name,i)=>`<div data-hand="${i}"><canvas width="350" height="350" aria-hidden="true"></canvas><b>${name}</b><span></span></div>`).join('')}</div>
         <p class="hand-caption"></p>
+        <div class="fv-group wrist-choice" aria-label="Show the bent elbow on the main model">
+          <button data-wrist="original">View original</button>
+          <button data-wrist="midpoint">View midpoint</button>
+        </div>
         <p>Only the left hand and thumb against the torso and shoulder strip are scored here. ${source('hand-replay.md','Full comparison')} ${source('hand-coverage.md','Marker checks')}</p>
       </details>
       <details><summary>What if the waist rides up?</summary>
@@ -128,12 +136,12 @@ const rigView=(()=>{
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
     const reference=new Map();
     const handCheck=find('.hand-check');
-    let handYaw=3.88;
+    let handYaw=3.88,midpoint=saved?.midpoint??false;
     function drawHands(){
       if(!handCheck.open)return;
       const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id==='left-bent');
       handView.draw(handCheck,p,q,data,handYaw);
-      handCheck.querySelector('.hand-caption').textContent=`${p.label} · Closer shoulders. The comparison uses a fixed pose and does not change the main drawing.`;
+      handCheck.querySelector('.hand-caption').textContent=`${p.label} · Closer shoulders. Select a view to inspect the bent elbow on the main model.`;
       handCheck.querySelectorAll('[data-hand-angle]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.handAngle===handYaw));
     }
     handCheck.ontoggle=drawHands;
@@ -152,7 +160,11 @@ const rigView=(()=>{
     function calculate(){
       const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id===pose.value);
       const t=Number(slider.value)/100,l=design.value;
-      const position=blend(q,t);
+      const target=midpoint?handMotion.centered(q,data['wrist-replay'].arms[q.id]):q;
+      const position=blend(target,t);
+      find('.wrist-status').hidden=!midpoint;
+      root.querySelectorAll('[data-wrist]').forEach(btn=>btn.setAttribute('aria-pressed',
+        q.id==='left-bent'&&t===1&&midpoint===(btn.dataset.wrist==='midpoint')));
       let scene=runs[l]&&l!=='wrap'?rigBands.simulate(p,position):rigPanels.simulate(p,position,l);
       if(l==='inward'||l==='outward'){
         scene=rigBands.shoulders(scene,model.shape(p,position),l==='inward'?-1:1);
@@ -218,7 +230,7 @@ const rigView=(()=>{
           i%3===1?162+scale*(x-center):x*scale)}));
       }
       find('output').textContent=t===0?'Standing':t===1?'Full pose':slider.value+'%';
-      find('.rig-note').textContent=copy[l]+(q.id==='left-bent'&&t===1?
+      find('.rig-note').textContent=copy[l]+(!midpoint&&q.id==='left-bent'&&t===1?
         ' In this pose the drawn left thumb also crosses the torso. The shoulder result is uncertain.':'');
       find('.rig-mass').textContent='· '+p.massKg.toFixed(1)+' kg';
       const replay=data['rig-replay'];
@@ -226,6 +238,11 @@ const rigView=(()=>{
       const actual=(l==='whole'?replay:replay.variants[l])?.overall.sampled;
       if(rise){
         find('.rig-replay').textContent=`Waist raised by ${rise*100}% of band height along the ${axis.checked?'torso':'pelvis'} axis. This shift is hypothetical.`;
+      }else if(midpoint){
+        const row=data['wrist-replay'].byPose[q.id];
+        find('.rig-replay').textContent=l==='inward'&&t===1?
+          `Across all 13 builds in this pose, ${row.harness.midpoint.total} had harness issues with the wrist midpoint and ${row.harness.original} with the original arms.`:
+          'Midpoint preview · Only the current geometry is scored here.';
       }else if(runs[l]){
         const stats=sample[runs[l]].counts;
         const check=study.byProfile[p.id][scaled.checked?'scaled':'fixed'][pack.value];
@@ -281,17 +298,22 @@ const rigView=(()=>{
     function change(){
       pause();find('.rig-replay').textContent='Updating comparison…';paint(true);
     }
-    find('.rig-example').onclick=()=>{
+    function showElbow(useMidpoint){
+      midpoint=useMidpoint;
       design.value='inward';pose.value='left-bent';slider.value=100;yaw=3.78;rise=0;
       close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
-      change();canvas.scrollIntoView({block:'nearest'});
-    };
+      change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
+    }
+    find('.rig-example').onclick=()=>showElbow(false);
+    root.querySelectorAll('[data-wrist]').forEach(btn=>btn.onclick=()=>showElbow(btn.dataset.wrist==='midpoint'));
+    find('.wrist-status button').onclick=()=>{midpoint=false;change()};
     find('.rig-rise-example').onclick=()=>{
+      midpoint=false;
       build.value='middle';pose.value='right-turn';design.value='inward';
       drawHands();
       slider.value=100;preferred='pivot';rise=.5;axis.checked=false;scaled.checked=false;
       close=true;yaw=1.36;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
-      change();canvas.scrollIntoView({block:'nearest'});
+      change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     };
     for(const el of [build,design,slider,scaled])el.oninput=change;
     pack.oninput=()=>{preferred=pack.value;change()};
@@ -327,7 +349,7 @@ const rigView=(()=>{
     const observer=new ResizeObserver(()=>paint());
     observer.observe(canvas);paint();
     return ()=>{
-      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,tilt:axis.checked,scaled:scaled.checked};
+      saved={pose:pose.value,build:build.value,slider:slider.value,design:design.value,pack:pack.value,preferred,yaw,close,rise,tilt:axis.checked,scaled:scaled.checked,midpoint};
       observer.disconnect();cancelAnimationFrame(request);
     };
   }
