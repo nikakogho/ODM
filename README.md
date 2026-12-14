@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Line length alone cannot tell us whether the virtual feet are unloaded](docs/slip-path.md).** In 18 of 45 comparisons the final length also occurred while the floor still carried 10–17% of the weight. Next we will check the response to small disturbances. These are equilibrium calculations. The [simulated lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md).
+**The next milestone is a timed simulation from the floor.** The [half-metre lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md). Several stances balance at the [same line length](docs/slip-path.md), even after checking [small disturbances](docs/foot-response.md). Further static comparisons alone cannot show which stance the moving model reaches.
 
 | Major step | Where it stands |
 | --- | --- |

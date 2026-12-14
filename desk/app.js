@@ -156,6 +156,7 @@ function sizePanel(){
 function slipResult(kg,mu){
   const d=data['slip-path'].find(r=>r.profile==='middle'&&r.kg===Number(kg)&&r.mu===Number(mu));
   const v=d.duplicate;
+  const nearby=data['foot-response'].find(r=>r.kg===d.kg&&r.mu===d.mu);
   const bar=(label,f)=>`<div class="scope-row"><span>${label}</span>
     <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${f*100}" height="1" fill="#167568"/><rect x="${f*100}" width="${(1-f)*100}" height="1" fill="#edb570"/></svg>
     <b>${(100*f).toFixed(1)}%</b></div>`;
@@ -163,7 +164,14 @@ function slipResult(kg,mu){
     ${v?`<strong>Weight carried by the lines at the same length</strong>
     <p>Green shows line support. Amber shows floor support.</p>
     ${bar('Earlier in the transfer',v.fraction)}${bar('At lift-off',1)}
-    <p>Both states have the same amount of line out. Each line lengthens by ${d.payout.toFixed(2)} mm over part of the transfer as tension rises.</p>`:
+    <p>Both states have the same amount of line out. Each line lengthens by ${d.payout.toFixed(2)} mm over part of the transfer as tension rises.</p>
+    <strong>Can the feet balance elsewhere?</strong>
+    <p>At that same line length, the model also balances with the feet 0.1 mm either side of the earlier position. The floor force changes with each position.</p>
+    ${nearby.loads.map((n,i)=>`<div class="scope-row"><span>${['Away from wall','Earlier position','Towards wall'][i]}</span>
+      <svg viewBox="0 0 250 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${n}" height="1" fill="#ae6024"/></svg>
+      <b>${n.toFixed(1)} N</b></div>`).join('')}
+    <p>The body initially accelerates back after a small shift, even while the feet stay put. We still need to simulate what happens over time.</p>
+    ${source('foot-response.md','Check the disturbances and limits')}`:
     '<p>In this example the line shortens throughout. The final length appears only at lift-off.</p>'}`;
 }
 function slipPanel(){

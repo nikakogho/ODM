@@ -41,7 +41,7 @@ The 18 cases are nine examples repeated at two coefficients. This count is a com
 - At all 9,045 coarse states we checked both zero-speed line tensions against the existing line law and applied the corresponding forces to the three-dimensional constrained body model. Maximum line force discrepancy was below 0.000001 N. Force and torque balance alone cannot establish stability.
 - We solved for the first earlier match to the terminal paid length, advancing from the preceding friction state. The repeated lengths agreed within 0.0000001 mm numerically. That numerical agreement describes the equation solve only. The two positions may be separated by an unstable part of the equilibrium curve.
 
-Next check whether small disturbances in the model return towards these balanced poses or move away from them with line length held fixed. Keep the static results separate from any time-domain observations.
+The [disturbance comparison](foot-response.md) found nearby balanced positions even when the body initially accelerates back. It leaves the motion between them open.
 
 ## Reproduce
 

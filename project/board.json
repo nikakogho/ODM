@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The same line length can mean two different loads on the feet",
-  "brief": "In 18 of 45 virtual comparisons, the lines reached their lift-off length while the floor still carried 10–17% of the weight. We need to check which balanced poses can hold after a small disturbance.",
+  "focus": "Can the simulated climb start from the floor?",
+  "brief": "The half-metre climb starts with the feet already clear. We found several balanced positions at the same line length. To see which one the body actually reaches, we need to simulate the transfer over time.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 369,
+      "title": "Can the model move from standing to lift-off in one timed run?",
+      "owner": 2,
+      "state": "Next",
+      "source": "foot-response.md",
+      "ask": "",
+      "finding": "The current climb starts above the floor. Static poses and initial accelerations leave the actual sequence of contact changes open.",
+      "next": "Start with one unoccupied middle drawing at 90 kg and 30 kg of gear. Replay a continuous transfer with changing floor contact, compare two time steps and check force and energy consistency. Report the first unresolved contact event or whether the feet clear. Keep landing and hardware decisions separate."
+    },
+    {
       "id": 368,
       "title": "Which balanced poses respond to a disturbance by moving back?",
       "owner": 2,
-      "state": "Next",
-      "source": "slip-path.md",
+      "state": "Done",
+      "source": "foot-response.md",
       "ask": "",
-      "finding": "Two different static configurations can have the same paid length. Neither balance nor a reversal establishes stability.",
-      "next": "Check small disturbances on both sides of a repeated length and a monotone control. Hold paid lengths fixed and distinguish sticking, sliding and lost contact. Separate a local restoring tendency from a dynamic trajectory. Stop before inferring controller performance."
+      "finding": "At both poses for the 18 repeated lengths, initial acceleration opposed all 486 disturbances in the shifted coordinate. The feet could still stay displaced. All 108 nearby positions tested also balanced. The lower-grip controls had 18 inconclusive responses.",
+      "next": "Stop trying to select a starting pose from static balance. Track the motion from the floor."
     },
     {
       "id": 367,
@@ -3704,6 +3714,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 368,
+      "text": "Checked 729 initial disturbances and solved for 108 nearby stances at unchanged line lengths. A restoring acceleration alone could not establish return to the original position. Prioritised a timed transfer from the floor."
+    },
     {
       "date": "2026-12-14",
       "id": 367,
