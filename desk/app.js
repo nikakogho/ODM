@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See what happens with smaller boxes ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See the weight and cost comparison ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Would smaller boxes work?</h2>${source('pair-clearance.md','Study')}</div>
-    ${dividedView.pair(data)}
+    <div class="line"><h2>Which estimates matter most?</h2>${source('weight-study.md','Study')}</div>
+    ${weightStudy()}
+    <details id="prior-pair"><summary>Would smaller boxes work?</summary>
+      ${source('pair-clearance.md','Earlier study')}${dividedView.pair(data)}
+    </details>
     <details id="prior-flank"><summary>Earlier balance test with the sides available</summary>
       ${source('flank.md','Earlier study')}${dividedView.flank(data)}
     </details>
@@ -473,6 +476,18 @@ function carriedMass(){
     </details>
   </section>`;
 }
+function weightStudy(){
+  const w=data['weight-report'],price=c.caliperComparison;
+  return `<div id="weight-check">
+    <div><p><strong>Review the four calipers and the two gear units first.</strong> Together they account for 19 kg of the estimated 35.3 kg upper load.</p>
+    <p>We varied each of ${w.categories} weight estimates by up to 25%, one at a time. All ${w.designs} layouts still failed the balance check on the short model at ${w.wearer} kg.</p>
+    <p class="fine">Changing several weights together left some cases undecided. No layout is cleared for use.</p></div>
+    <div class="offset-bars"><h3>Four calipers alone</h3>
+      <div class="line"><strong>${money(price.additional)}</strong> ${link(price.source,'Listed price')}</div>
+      <p>That is ${money(price.additional-c.target)} above the old ${money(c.target)} project target before other parts or delivery.</p>
+      <p class="fine">Catalogue comparison only. No purchase proposed.</p></div>
+    </div>`;
+}
 function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
@@ -483,7 +498,7 @@ function budget(){
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
    <div class="line fine"><span>Gap to old target before missing costs</span><b>${money(c.headroom-o.subtotal)}</b></div>
    ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
-   </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} below the old target</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
+   </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} left after recorded purchases</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
    <section class="card inset"><div class="line"><h2>What makes up ${bridge.totalKg.toFixed(3)} kg?</h2>${source('mass-bridge.md','Mass audit')}</div>
    <p>The ${bridge.rows} archived entries exceed the 40 kg trial by ${bridge.gapTo40Kg.toFixed(3)} kg. Setting aside four entries for the earlier stage still leaves ${scope.retainedKg.toFixed(3)} kg. The amount actually carried and the cost of fixed supports remain unknown. ${source('climb-scope.md','Climb-only comparison')}</p>
    ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>

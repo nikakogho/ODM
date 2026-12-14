@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check which weight estimates matter",
-  "brief": "A smaller battery box fit on its own. The full load still sat too far back in all 18 size comparisons. Next we will check whether uncertain weights could change that conclusion.",
+  "focus": "Recheck the heaviest parts first",
+  "brief": "Four calipers at the comparison price already exceed the old $2,000 project target. Changing one weight estimate did not solve balance. We are checking why the earlier design counted four calipers and two gear units.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 250,
+      "title": "Which heavy hardware assumptions still apply?",
+      "owner": 3,
+      "state": "Next",
+      "finding": "Two catalogue estimates account for over half the upper equipment weight. Pricing just one of these groups already exceeds the old benchmark.",
+      "next": "Trace the quantities and masses of the calipers and gear units to the archived design. Separate supported costs from placeholders and identify which alternatives merit a new virtual comparison.",
+      "source": "weight-study.md",
+      "ask": ""
+    },
+    {
+      "id": 249,
+      "title": "How much would the four archived calipers cost?",
+      "owner": 3,
+      "state": "Done",
+      "finding": "At the listed comparison price they would cost $2,709.12 before delivery or taxes. This exceeds the old whole-project benchmark by $709.12. The full cost remains unknown.",
+      "next": "Keep the price separate from the $416.29 already spent. No order proposed.",
+      "source": "weight-study.md",
+      "ask": ""
+    },
+    {
+      "id": 248,
+      "title": "Which two groups deserve better evidence?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Calipers and gear units account for 18.96 kg. Holding either estimate fixed left fewer unresolved hip cases than fixing any other category alongside the motors.",
+      "next": "Compare the catalogue assumptions with the budget.",
+      "source": "weight-study.md",
+      "ask": ""
+    },
+    {
+      "id": 247,
+      "title": "Could several estimates be wrong together?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "At original dimensions the 60 kg case still fails throughout the combined 10% range. Some combinations at 25% remain undecided. None demonstrates balance.",
+      "next": "Identify the most influential categories.",
+      "source": "weight-study.md",
+      "ask": ""
+    },
+    {
       "id": 246,
       "title": "Which weight estimates could change the decision?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The size tests held all weights constant. Much of the load comes from estimates that have never been measured.",
-      "next": "Use the existing mass evidence to vary one category at a time. Update the total weight, gravitational moments and contact bounds together. Identify which estimates warrant better evidence before making new design choices.",
-      "source": "pair-clearance.md",
+      "state": "Done",
+      "finding": "Changing one weight by up to 25% still leaves the short model at 60 kg out of balance across all 19 layouts. The narrowest calculated gap is about a quarter of a millimetre.",
+      "next": "Check several weight changes together.",
+      "source": "weight-study.md",
       "ask": ""
     },
     {
@@ -2484,6 +2524,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 250,
+      "text": "Prioritised checking the two largest mass assumptions before further layout changes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 249,
+      "text": "Checked the manufacturer listing and separated the hypothetical four-unit price from paid inventory."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 248,
+      "text": "Compared eight evidence priorities using 2,432 cases each."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 247,
+      "text": "Covered the full 10% range at original dimensions and tested combinations of extreme weights across all layouts."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 246,
+      "text": "Recomputed the weight, contact forces and balance limits for 17,100 intervals across two joint references."
+    },
     {
       "date": "2026-12-14",
       "id": 245,

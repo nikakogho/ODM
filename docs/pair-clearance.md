@@ -2,7 +2,7 @@
 
 **None of the 18 individual size changes restored the 60 kg case on the short model.** The smaller limiter and gear pairs still crossed moving surfaces in every remaining position near the front or sides. A 10% smaller battery box cleared those surfaces alone. It occupied space the other electronics needed.
 
-This closes the single-category comparison for these estimates. Before changing several sizes at once, check how strongly the conclusion depends on the estimated masses. The model keeps the 35.337 kg upper load and 26.806 kg lower load separate from wearer mass. The design still needs to cover wearers from 60 to 120 kg. No result here establishes physical suitability.
+This closes the single-category comparison for these estimates. The [follow-up study](weight-study.md) checks how strongly the conclusion depends on estimated masses. The model keeps the 35.337 kg upper load and 26.806 kg lower load separate from wearer mass. The design still needs to cover wearers from 60 to 120 kg. No result here establishes physical suitability.
 
 [Dashboard](http://127.0.0.1:8765/#carried) · [Results](../project/pair-clearance.json) · [Earlier side study](flank.md) · [Mass evidence](carried-mass.md)
 
