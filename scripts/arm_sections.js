@@ -5,14 +5,7 @@ const {resize}=require('./rig_arms'),{audit}=require('./rig_audit');
 const sides=28;
 const directions={closer:-5,original:0,wider:5};
 
-function standing(degrees){
-  const q=m.standing();
-  if(!degrees)return q;
-  const angle=Math.atan(.26)+degrees*Math.PI/180;
-  for(const [side,s] of [['left',-1],['right',1]])
-    q[side].upperArm=[s*Math.sin(angle),-Math.cos(angle),0];
-  return q;
-}
+const standing=m.armPose;
 
 // Use the existing mid-arm mesh ring. This is a drawing proxy only.
 function ringLength(mesh,axis){

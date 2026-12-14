@@ -92,6 +92,7 @@ const rigView=(()=>{
         <button class="link" type="button">Restore original</button>
         <p>Study tables and waist comparisons below use the original arms.</p>
       </div>
+      ${chestView.panel()}
       ${armView.panel(data['arm-sections'])}
       <details class="hand-check"><summary>Why does the hand cross the shoulder?</summary>
         <p>Same bent elbow, same harness. The orange hand changes direction in the middle view. In the last view the forearm points to the centre of the wrist markers.</p>
@@ -151,6 +152,17 @@ const rigView=(()=>{
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
     const reference=new Map();
+    const chestPanel=find('.chest-study');
+    const chestChoices=root.querySelectorAll('[data-chest]');
+    const showChest=key=>{
+      chestChoices.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.chest===key));
+      const profile=profiles.find(p=>p.id==='middle');
+      find('.chest-result').innerHTML=chestView.result(profile,data['chest-shapes'],key);
+    };
+    chestPanel.ontoggle=()=>{
+      if(chestPanel.open&&!find('.chest-result').innerHTML)showChest('tapered');
+    };
+    chestChoices.forEach(btn=>btn.onclick=()=>showChest(btn.dataset.chest));
     const sizeChoice=find('#arm-size'),taper=find('#arm-taper');
     sizeChoice.value='original';taper.checked=false;
     sizeChoice.onchange=taper.onchange=()=>{

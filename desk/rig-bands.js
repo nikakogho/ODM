@@ -23,20 +23,28 @@ const rigBands=(()=>{
   }
   // Pull in the outer sides only, then apply the usual trunk contour.
   // Leave the front and back arcs where the connecting panels end unchanged.
-  function chestSide(v,g){
+  function chestSide(v,g,shape='taper',angle){
     const x=m.dot(m.sub(v,g.spine.o),g.spine.x);
     const t=m.clamp((Math.abs(x)/(g.A+7)-.8)/.2);
-    return m.sub(v,m.mul(g.spine.x,Math.sign(x)*4*t*t*(3-2*t)));
+    const narrow=m.sub(v,m.mul(g.spine.x,Math.sign(x)*4*t*t*(3-2*t)));
+    if(shape==='taper')return narrow;
+    // The normalised angle is shared across all four rows, including the rims.
+    const q=m.clamp((Math.abs(Math.sin(angle))-.8)/.2);
+    const h=m.dot(m.sub(v,g.spine.o),g.spine.y)-g.H;
+    const weight=shape==='dip'?1:(h+10.5)/21;
+    return m.sub(narrow,m.mul(g.spine.y,5.25*q*q*(3-2*q)*weight));
   }
   function deform(scene,g,taper=false){
+    if(![false,true,'dip','trim'].includes(taper))throw Error('Unknown chest shape');
     const update=outward(g);
     let drift=0;
     function move(mesh){
       if(/thigh|hip|yoke|^[LR] inset/.test(mesh.name))return mesh;
       const side=taper&&/^Chest( inset)?$/.test(mesh.name);
-      const p=mesh.positions.slice();
+      const p=mesh.positions.slice(),ring=p.length/12;
       for(let i=0;i<p.length;i+=3){
-        const v=p.slice(i,i+3),u=update(side?chestSide(v,g):v);
+        const v=p.slice(i,i+3);
+        const u=update(side?chestSide(v,g,taper===true?'taper':taper,2*Math.PI*(i/3%ring)/ring):v);
         if(mesh.group==='Transition'&&(i<15||i>=p.length-15))drift=Math.max(drift,m.len(m.sub(v,u)));
         for(let j=0;j<3;j++)p[i+j]=u[j];
       }
@@ -82,6 +90,6 @@ const rigBands=(()=>{
     const thighs=zones.filter(z=>z.name.endsWith('thigh band'));
     return {panels,bands,opposite:audit([thighs[0]],[thighs[1]]).body.length>0};
   }
-  return {simulate,inspect,reference,primary,shoulders,deform};
+  return {simulate,inspect,reference,primary,shoulders,deform,chestSide};
 })();
 if(typeof module!=='undefined')module.exports=rigBands;

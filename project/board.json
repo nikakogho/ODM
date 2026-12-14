@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Find where the chest band meets the arms",
-  "brief": "Narrowing the sides cleared 24 of 285 chest crossings in motion. The result is sensitive to how the arms are drawn. The dashboard now compares four arm sizes and three positions. The 120 kg balance check still fails.",
+  "focus": "Check the chest and thigh changes together",
+  "brief": "The lowered chest band cleared the upper arms in both recorded clips. It still crossed them on 169 of 5,428 standing survey builds. The separate 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 115,
+      "title": "Compare the combined full-body drawing with the original",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The lower chest sides and resized thigh bands improved separate comparisons. The counts can overlap and the wrist assumption can change which issues remain.",
+      "next": "Pair the original, chest only, quarter-lower resized thighs only and both together, with each wrist direction. Count new and cleared whole-harness and equipment issues across the same 8,606 drawings. Show the combined view on the main model if the comparison holds.",
+      "source": "chest-edges.md",
+      "ask": ""
+    },
+    {
+      "id": 114,
+      "title": "Compare two changes to the upper edge",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Lowering both edges and trimming the top each cleared 211 of 1,375 sampled harness flags and added none. Both left 169 standing chest crossings on 5,428 survey builds. Lowering both edges preserved more of the band surface.",
+      "next": "Use lower sides in the next combined comparison. Keep both alternatives and the original model available.",
+      "source": "chest-edges.md",
+      "ask": ""
+    },
+    {
       "id": 113,
       "title": "Locate the remaining crossings on the chest band",
       "owner": 1,
-      "state": "Next",
-      "finding": "Narrowing the sides had a small effect. The drawing also expands the upper edge to follow the trunk, so the original and narrower sides can end up at the same location.",
-      "next": "Separate upper and lower edge crossings from the band interior. Check whether the trunk contour reverses the shape change on affected surfaces, then use that result to choose the next virtual comparison.",
-      "source": "arm-sections.md",
+      "state": "Done",
+      "finding": "All 261 sampled upper-arm crossings with the narrower band involved the upper rim. In 206 the rim alone crossed. Before the band followed the trunk, it missed the arms but cut through the trunk in all 8,606 drawings.",
+      "next": "Compare lowering both edges at the sides with trimming just the upper edge.",
+      "source": "chest-edges.md",
       "ask": ""
     },
     {
@@ -1154,6 +1174,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 114,
+      "text": "Added an interactive chest section and checked two alternatives across 102,830 drawings of one performer. Both removed the 3,147 chest crossings with the upper arms. The standing survey still shows crossings."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 113,
+      "text": "Located crossings on the connected mesh. The trunk contour moved the upper rim back into the arms in all 261 affected sampled drawings."
+    },
     {
       "date": "2026-12-14",
       "id": 112,

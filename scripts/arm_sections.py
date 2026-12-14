@@ -28,10 +28,10 @@ def survey():
     return records
 
 
-def batch(rows,ratio):
+def batch(rows,ratio,js=Path(__file__).with_suffix('.js')):
     items = [{k:r[k] for k in (*rig.MM,'flexed')} for r in rows]
     data = json.dumps(dict(rows=items,medianRatio=ratio),allow_nan=False)
-    proc = subprocess.run(['node',str(Path(__file__).with_suffix('.js'))],input=data,
+    proc = subprocess.run(['node',str(js)],input=data,
                           text=True,capture_output=True,timeout=300)
     if proc.returncode:
         raise ValueError(proc.stderr[:500])

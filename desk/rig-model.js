@@ -21,6 +21,14 @@ const rigModel=(()=>{
       upperLeg:unit([s*.09,-1,0]),lowerLeg:unit([s*.06,-1,0])});
     return {id:'stand',label:'Standing',left:limb(-1),right:limb(1),torsoRight:X,torsoUp:Y};
   }
+  function armPose(degrees){
+    const q=standing();
+    if(!degrees)return q;
+    const angle=Math.atan(.26)+degrees*Math.PI/180;
+    for(const [side,s] of [['left',-1],['right',1]])
+      q[side].upperArm=[s*Math.sin(angle),-Math.cos(angle),0];
+    return q;
+  }
   function radii(perimeter,ratio){
     // Preserve circumference across shape assumptions. Midpoint quadrature.
     let sum=0;
@@ -151,6 +159,6 @@ const rigModel=(()=>{
     }
     return {body,zones};
   }
-  return {X,Y,Z,add,sub,mul,dot,len,unit,cross,mix,clamp,frame,standing,radii,shape,trunk,bandCenter,bandShape,figure,surface,normals,palette};
+  return {X,Y,Z,add,sub,mul,dot,len,unit,cross,mix,clamp,frame,standing,armPose,radii,shape,trunk,bandCenter,bandShape,figure,surface,normals,palette};
 })();
 if(typeof module!=='undefined')module.exports=rigModel;

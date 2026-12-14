@@ -153,6 +153,13 @@ function audit(panels,body) {
   };
 }
 
-return {audit};
+// Keep the full connectivity when locating a crossing on a mesh.
+function crossingFaces(surface,targets){
+  const part=mesh(surface),others=targets.map(mesh).filter(t=>overlap(part,t));
+  if(part.degenerate||others.some(t=>t.degenerate))throw Error('Degenerate surface');
+  for(const t of others)t.tree=tree(t.faces.slice());
+  return part.faces.filter(f=>others.some(t=>visit(f,t.tree,part,t))).map(f=>f.id);
+}
+return {audit,crossingFaces};
 })();
 if(typeof module!=='undefined')module.exports=rigAudit;

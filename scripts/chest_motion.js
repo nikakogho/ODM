@@ -4,11 +4,11 @@ const m=require('../desk/rig-model'),b=require('../desk/rig-bands'),fixed=requir
 const {profiles}=require('../project/rig-profiles');
 const {score}=require('./rig_bands'),{audit}=require('./rig_audit');
 
-function compare(p,frames){
+function compare(p,frames,layouts={original:false,tapered:true}){
   const rest=b.reference(p),ref=fixed.reference(p);
   return frames.map(q=>{
     const g=m.shape(p,q),row={};
-    for(const [name,taper] of [['original',false],['tapered',true]]){
+    for(const [name,taper] of Object.entries(layouts)){
       const scene=b.shoulders(b.simulate(p,q,{taper},rest),g,-1);
       const {flags,hits}=score(scene);
       const gear=fixed.inspect(scene,g,ref,fixed.sample(scene),'pivot',fixed.scale(p));
