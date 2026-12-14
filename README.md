@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare thigh bands](http://127.0.0.1:8765/#legs).** A standing adjustment cleared 223 of 956 builds with a harness issue across two poses. Changing the assumed leg shape or stance changed which builds switched. The [full comparison](docs/hip-origin.md) explains why recorded turns are next.
+**[Compare thigh bands](http://127.0.0.1:8765/#legs).** A [standing adjustment](docs/hip-origin.md) cleared 223 of 956 builds with a harness issue across two poses. A [recorded turn](docs/turn-check.md) exposed new hip panel crossings on models already flagged. A smaller adjustment reduced those crossings, but the drawn thighs overlapped at that instant.
 
 **[Compare head movement](http://127.0.0.1:8765/#tracking).** Letting the head shift as it turns improved marker predictions. Neither shorter shoulder curve consistently cleared a moving head conflict across 24 model variants, and both added arm crossings. [See the paired comparison](docs/head-motion.md).
 

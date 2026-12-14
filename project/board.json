@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the lower thigh bands during turns",
-  "brief": "A standing adjustment cleared 223 of the 956 flagged models across two poses. Which models benefited depended on leg shape and stance. We will check the turns that previously made a hip panel cross the thigh before changing the main design.",
+  "focus": "Test a smaller thigh band adjustment",
+  "brief": "Lowering the bands cleared standing clashes but introduced new hip crossings in one turn. A smaller change helped there, but the model’s own thighs overlapped. We’ll compare the full harness in poses where the legs stay apart.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 175,
+      "title": "Does the smaller shift help when the thighs stay apart?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The smaller shift cleared the standing bands. Its effect on the full harness in other poses is unknown.",
+      "next": "Freeze the five-choice setting for the same 228 builds. Compare with the current and full shifts at standing, 16 representative poses and 25 left-turn samples. Count new pairs, existing issues and gear separately with and without thigh overlap. Recheck changes on a finer grid.",
+      "source": "turn-check.md",
+      "ask": ""
+    },
+    {
+      "id": 174,
+      "title": "Can a different leg estimate resolve the overlap?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 228 pairs of drawn thighs overlapped under all 16 combinations at that instant. Different leg estimates changed which surfaces crossed the hip panel.",
+      "next": "Keep the difficult case visible and assess the broader replay separately.",
+      "source": "turn-check.md",
+      "ask": ""
+    },
+    {
+      "id": 173,
+      "title": "Does a smaller adjustment clear the standing bands?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "With five choices, 202 builds moved one interval and 26 moved two. All 228 cleared the standing band checks. At the difficult instant, 14 acquired new crossings on at least one grid compared with 93 for the full shift. More existing conflicts remained.",
+      "next": "Separate model errors from harness problems before adopting a change.",
+      "source": "turn-check.md",
+      "ask": ""
+    },
+    {
+      "id": 172,
+      "title": "Do other left turns add conflicts?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across 5,700 drawings at 25 sampled times, all new hip or thigh band pairs appeared at the same instant with both wrist estimates and both grids.",
+      "next": "Try a smaller change at that instant.",
+      "source": "turn-check.md",
+      "ask": ""
+    },
+    {
       "id": 171,
       "title": "Does the standing switch add hip panel crossings on recorded turns?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The 16 representative poses omit four known conflicts after lowering the bands on other virtual builds. None of the 13 synthetic examples would select the lower position under the new rule.",
-      "next": "Recover the exact sampled turns that introduced the earlier hip contacts. Verify them first. Freeze the standing switch for the 228 affected survey builds and compare both positions at those times with both wrist models and mesh resolutions. Keep newly exposed pairs even when another issue was already present.",
-      "source": "hip-origin.md",
+      "state": "Done",
+      "finding": "All four earlier conflicts reproduced at one instant. On the 228 switched builds the full shift cut harness flags from 216 to 91, yet introduced 54 right hip crossings on the original grid and 86 on the finer grid.",
+      "next": "Check the other left turns for the same tradeoff.",
+      "source": "turn-check.md",
       "ask": ""
     },
     {
@@ -1734,6 +1774,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 174,
+      "text": "Repeated the turn with four thigh directions, two rotations and two grids. The mannequin overlap persisted."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 173,
+      "text": "Compared two, three and five standing choices at three mesh resolutions."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 172,
+      "text": "Checked both hip panels and thigh bands against the body on every scheduled left turn."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 171,
+      "text": "Replayed the full harness on the selected builds. Already flagged models hid every new hip crossing."
+    },
     {
       "date": "2026-12-14",
       "id": 170,

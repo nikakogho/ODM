@@ -1,6 +1,6 @@
 # Choosing between two thigh band positions
 
-**Keep the current model as the reference. Test the second setting on the turns that previously caused trouble.** In the standing survey, changing the band position on 228 virtual builds removed all 228 band-to-band crossings in that group. Five builds still had another harness issue. Across both standing and a right step, the number of builds flagged fell from 956 to 733. The result depends on the assumed thigh shape and leg angle.
+**Keep the current model as the reference. The [follow-up on recorded turns](turn-check.md) found hip crossings that the representative poses missed.** In the standing survey, changing the band position on 228 virtual builds removed all 228 band-to-band crossings in that group. Five builds still had another harness issue. Across both standing and a right step, the number of builds flagged fell from 956 to 733. The result depends on the assumed thigh shape and leg angle.
 
 [Compare the two positions](http://127.0.0.1:8765/#legs). The middle example starts with each leg two degrees closer to show how the rule works. Select Original stance for the reference counts. The drawing doubles horizontal distances for visibility. These are geometric comparisons on an unoccupied model. They cannot establish fit or safe use.
 

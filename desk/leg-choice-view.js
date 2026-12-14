@@ -5,7 +5,15 @@ const legChoiceView=(()=>{
   function panel(data,source){
     const report=data['thigh-choice'],survey=report.survey;
     return `<section id="legs" class="card inset wide comparison-card">
-      <div class="line"><h2>When does lowering the thigh bands help?</h2>${source('hip-origin.md','Study')}</div>
+      <div class="line"><h2>What a left turn revealed</h2>${source('turn-check.md','Turn study')}</div>
+      <p>We lowered the bands on ${data['turn-check']['28'].n} models where the bands crossed while standing. During a turn, fewer models had problems overall. The right hip panel started crossing the thigh on some models that already had another problem.</p>
+      <div class="filters" role="group" aria-label="Surface detail">
+        <button type="button" data-turn-grid="28" aria-pressed="true">Original mesh</button>
+        <button type="button" data-turn-grid="56" aria-pressed="false">Finer mesh</button>
+      </div>
+      <div class="turn-results" aria-live="polite"></div>
+      <p class="mass-note warn">The model’s own thighs overlapped in all 228 drawings at that moment. We’re checking the smaller adjustment in other poses before changing the design.</p>
+      <div class="line"><h3>How the standing adjustment works</h3>${source('hip-origin.md','Standing study')}</div>
       <p>Compare the same model with two band positions. The lines show the inner edges of the bands. Orange means the bands cross each other.</p>
       <div class="filters" role="group" aria-label="Standing example">${options.map(([key,label])=>
         `<button type="button" data-leg-example="${key}" aria-pressed="${key==='closer'}">${label}</button>`).join('')}</div>
@@ -20,6 +28,18 @@ const legChoiceView=(()=>{
   }
   function mount(root,data){
     const p=data['rig-profiles'].profiles.find(v=>v.id==='middle');
+    const grids=root.querySelectorAll('[data-turn-grid]');
+    function showTurn(n){
+      const {harness,newHip,smaller}=data['turn-check'][n];
+      for(const b of grids)b.setAttribute('aria-pressed',b.dataset.turnGrid===n);
+      root.querySelector('.turn-results').innerHTML=`<div class="turn-totals">
+        <div><b>${harness.before}</b>Flagged before</div>
+        <div><b>${harness.after}</b>Flagged after</div>
+        <div><b>${newHip}</b>New hip crossings</div></div>
+        <p>A smaller adjustment cleared the standing band crossings too. It cut new hip crossings from <b>${newHip} to ${smaller}</b> in this turn.</p>`;
+    }
+    for(const b of grids)b.onclick=()=>showTurn(b.dataset.turnGrid);
+    showTurn('28');
     const buttons=root.querySelectorAll('[data-leg-example]');
     function update(key){
       const stance=key==='closer'||key==='wider'?key:'standing';

@@ -106,6 +106,11 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['choice-motion']['three']['original']['limb'], 248)
         self.assertEqual(self.data['thigh-choice']['selection']['baseline']['switches'], 228)
         self.assertEqual(self.data['thigh-choice']['survey']['after'], 733)
+        turn = self.data['turn-check']
+        self.assertEqual(turn['28']['harness']['after'], 91)
+        self.assertEqual(turn['28']['newHip'], 54)
+        self.assertEqual(turn['56']['newHip'], 86)
+        self.assertEqual(turn['56']['smaller'], 11)
         self.assertEqual(self.data['head-holdout']['all']['moving']['median'], 3.86)
         self.assertEqual(self.data['head-zero']['all']['other']['long'], 428)
         self.assertEqual(self.data['head-control']['base']['three']['alone'], 178)
@@ -156,7 +161,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
