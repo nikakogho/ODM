@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The hand position changes the result",
-  "brief": "The shoulder line crossed a drawn hand in about half the usable raised-elbow scenes. The drawn wrists were about 13 cm from the recorded positions. We are checking how much the shoulders move before we choose a line path.",
+  "focus": "Check the waist path first",
+  "brief": "The waist path stayed clear during the raised reach. The shoulder path went from no crossings to almost every drawing when we changed the training movement. Other poses still blocked the waist path, so we are testing it across the full climb recordings.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 309,
+      "title": "Where does the waist route first fail across the climb?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The waist route avoided the raised hands, but earlier drawings showed arm conflicts near the waist and a broader marker replay flagged forearms.",
+      "next": "Use the recorded full-body poses and the previous waist path. Test its entire support and line with fixed and moving shoulders, body sizes and both model starts. Separate actual surface crossings from marker proximity. Identify the recurring obstruction and whether a single adjustment at donning can change the result. Stop at a robust failure or a candidate for the coupled climb test.",
+      "source": "shoulder-travel.md",
+      "ask": ""
+    },
+    {
       "id": 308,
       "title": "Can one shoulder model follow both low and raised arms?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The fixed shoulder breadth of the middle drawing was 410 mm. The recorded shoulder markers were about 224 mm apart with elbows raised. These measurements represent different landmarks. Moving entire arms to the markers removed most scenes at the wall.",
-      "next": "Check shoulder motion relative to independent trunk markers in the same person across both clips. Compare fixed positions with a connected moving-shoulder model on held-out movement. Keep the wrist error and body intersections visible. Stop at a reliable improvement or keep both assumptions as bounds for the route decision.",
-      "source": "reach-paths.md",
+      "state": "Done",
+      "finding": "The moving shoulder estimate improved low-arm wrist error on the chest reference but worsened raised-elbow wrist error from 130 to 139 mm. With the back reference, changing the training movement took shoulder crossings from zero to 335 of 335 and 450 of 451. No waist crossings on these matched drawings.",
+      "next": "Keep fixed shoulders as a comparison and moving shoulders for sensitivity. Stop tuning the shoulder model. Test the waist route against motion beyond the raised-elbow group.",
+      "source": "shoulder-travel.md",
       "ask": ""
     },
     {
@@ -3104,6 +3114,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 308,
+      "text": "Checked shoulder motion against independent torso markers and held-out reaches. The shoulder path was sensitive to the training movement. Chose the waist path for the next full-body comparison and ended shoulder tuning."
+    },
     {
       "date": "2026-12-14",
       "id": 307,

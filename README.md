@@ -12,7 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The hand position changes the route decision](docs/reach-paths.md)**. The drawn left hand crossed the shoulder line in about half the matched raised-elbow scenes. Moving the hands to the recorded wrists removed the crossings but disconnected the arms. Check shoulder movement before selecting a route.
+**[Check the waist route first](docs/shoulder-travel.md)**. The waist path avoided the raised hands across all five shoulder models. One shoulder path went from zero crossings to almost every matched drawing when the training data changed. Other poses still block the waist path. Check that route across the full recordings before another climb test.
+
+### Why this is the next decision
+
+**[The hand position changes the route decision](docs/reach-paths.md)**. The drawn left hand crossed the shoulder line in about half the matched raised-elbow scenes. Moving the hands to the recorded wrists removed the crossings but disconnected the arms.
 
 **[A line behind the shoulder crossed the hand](docs/torso-routes.md)** in the middle drawing with raised elbows. All 13 body drawings showed an arm or hand crossing in that pose. The marker replay rarely flagged the same route, but it omitted most of that movement.
 

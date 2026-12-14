@@ -1,0 +1,1999 @@
+{
+  "sources": {
+    "scripts/turn_travel.py": "ff17046edef3f5edcda1bcbd43b38a94c475f0a3363e14471377ec2be04969be",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "scripts/span_replay.py": "ea62c6ce78bbe2abacb7ec32d942a3dda87a9736978445f01e86b7407920e6dd",
+    "scripts/motion_replay.py": "e083c5ed24375bcee23e31bc30a9c3845054c395fc8512d266a8637e9b04a224",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "work/span-motion-v1/summary.json": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910",
+    "scripts/line_clearance.py": "5842da6d535c3f272b93796f46bab28e580061f3c0a58937622d41ae86d6d44a",
+    "scripts/central_pull.py": "a0a17835f149c60c610dc5ea6be6f1ce16294476d210b7386a5a30a58381e61b",
+    "project/turn-travel.json": "78c0a93c5fcbc97a2964d153c17d2235980814f035f13325601f80d680f485be",
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "project/raised-response.json": "0df3d6928a4f299fcf60acd192bfc66e14559f07d5247df2120ae51171ffee40",
+    "scripts/torso_routes.py": "5e52116a44012ffb13f55055463d78e9ed7c71033c5527698c5b6e1b807e9835",
+    "scripts/torso_routes.js": "fa88df259c3ab05de55bca838b48c6ec9fe09fe3d768e44e857ed8919e0a4b03",
+    "project/line-clearance.json": "df775dd4e88c53eae52d75a4996dc536201083f8829b6978c302bf0cb4c0668b",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "scripts/reach_paths.js": "40373b4f69bd004292f9884c36d9253ee77c3398e3cf8b3a492dae04c269e861",
+    "scripts/reach_paths.py": "c2d9681a0c13a4d468a80954ddb6d5cb52b931979ffcf0eb0faaad566f37c3f9",
+    "project/torso-routes.json": "a8542e0239c74dbb98e4129a9194172857d852513ecfacad081c8707a3a4afb7",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/shoulder_travel.py": "958de63ffe7beef6e6c57bfb440668cc61e57e8a3ad67c26933d8d8c3304af5d",
+    "scripts/shoulder_travel.js": "90637c2180f5abfc0ba5335d4b470ccac581659163a958814ec11cce05c1d325",
+    "project/reach-paths.json": "cdffe5089c8d5d8bcb74573f4ea43615d210784cea33954c47cc375c74c72715"
+  },
+  "resolution": 32,
+  "markers": {
+    "01_02": {
+      "training": "01_04",
+      "total": 4346,
+      "used": 3723,
+      "spanMm": {
+        "all": [
+          263.44,
+          308.29,
+          333.62
+        ],
+        "low": [
+          263.25,
+          308.81,
+          333.63
+        ],
+        "both": [],
+        "elbows": []
+      },
+      "chest": {
+        "all": {
+          "frames": 3723,
+          "shoulder": {
+            "fixed": [
+              18.04,
+              29.85,
+              84.69
+            ],
+            "pivot": [
+              15.52,
+              26.15,
+              75.01
+            ],
+            "improved": 5307,
+            "perSideMedian": {
+              "fixed": [
+                31.92,
+                27.75
+              ],
+              "pivot": [
+                28.87,
+                23.41
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              24.78,
+              44.88,
+              98.84
+            ],
+            "pivot": [
+              19.42,
+              40.99,
+              93.4
+            ],
+            "improved": 4954,
+            "perSideMedian": {
+              "fixed": [
+                49.38,
+                38.47
+              ],
+              "pivot": [
+                43.34,
+                38.07
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              19.24,
+              35.82,
+              83.39
+            ],
+            "pivot": [
+              17.73,
+              31.89,
+              77.94
+            ],
+            "improved": 4836,
+            "perSideMedian": {
+              "fixed": [
+                39.12,
+                30.97
+              ],
+              "pivot": [
+                33.7,
+                29.31
+              ]
+            }
+          }
+        },
+        "low": {
+          "frames": 3689,
+          "shoulder": {
+            "fixed": [
+              18.0,
+              29.85,
+              84.92
+            ],
+            "pivot": [
+              15.48,
+              26.57,
+              75.08
+            ],
+            "improved": 5239,
+            "perSideMedian": {
+              "fixed": [
+                31.89,
+                27.78
+              ],
+              "pivot": [
+                29.16,
+                23.52
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              24.72,
+              44.65,
+              98.99
+            ],
+            "pivot": [
+              19.38,
+              40.67,
+              93.69
+            ],
+            "improved": 4888,
+            "perSideMedian": {
+              "fixed": [
+                49.2,
+                38.23
+              ],
+              "pivot": [
+                43.04,
+                37.71
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              19.16,
+              35.82,
+              83.61
+            ],
+            "pivot": [
+              17.66,
+              31.72,
+              78.07
+            ],
+            "improved": 4802,
+            "perSideMedian": {
+              "fixed": [
+                39.01,
+                31.09
+              ],
+              "pivot": [
+                33.36,
+                29.22
+              ]
+            }
+          }
+        },
+        "both": {
+          "frames": 0,
+          "shoulder": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "wrist": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "observedDirections": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          }
+        },
+        "elbows": {
+          "frames": 0,
+          "shoulder": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "wrist": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "observedDirections": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          }
+        }
+      },
+      "back": {
+        "all": {
+          "frames": 3723,
+          "shoulder": {
+            "fixed": [
+              13.94,
+              32.92,
+              82.0
+            ],
+            "pivot": [
+              13.57,
+              25.33,
+              84.28
+            ],
+            "improved": 4443,
+            "perSideMedian": {
+              "fixed": [
+                40.38,
+                23.3
+              ],
+              "pivot": [
+                28.8,
+                22.51
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              22.52,
+              44.96,
+              96.55
+            ],
+            "pivot": [
+              16.73,
+              41.84,
+              94.9
+            ],
+            "improved": 4210,
+            "perSideMedian": {
+              "fixed": [
+                55.43,
+                35.6
+              ],
+              "pivot": [
+                43.68,
+                40.1
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              17.22,
+              39.07,
+              83.81
+            ],
+            "pivot": [
+              15.34,
+              32.49,
+              88.94
+            ],
+            "improved": 4209,
+            "perSideMedian": {
+              "fixed": [
+                46.16,
+                29.17
+              ],
+              "pivot": [
+                34.41,
+                30.65
+              ]
+            }
+          }
+        },
+        "low": {
+          "frames": 3689,
+          "shoulder": {
+            "fixed": [
+              13.86,
+              33.22,
+              82.06
+            ],
+            "pivot": [
+              13.52,
+              25.24,
+              84.52
+            ],
+            "improved": 4409,
+            "perSideMedian": {
+              "fixed": [
+                40.5,
+                23.36
+              ],
+              "pivot": [
+                29.12,
+                22.24
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              22.45,
+              44.69,
+              96.65
+            ],
+            "pivot": [
+              16.67,
+              41.54,
+              95.01
+            ],
+            "improved": 4205,
+            "perSideMedian": {
+              "fixed": [
+                55.27,
+                35.44
+              ],
+              "pivot": [
+                43.17,
+                39.7
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              17.12,
+              39.13,
+              83.94
+            ],
+            "pivot": [
+              15.29,
+              32.18,
+              89.07
+            ],
+            "improved": 4209,
+            "perSideMedian": {
+              "fixed": [
+                46.12,
+                29.17
+              ],
+              "pivot": [
+                34.13,
+                30.32
+              ]
+            }
+          }
+        },
+        "both": {
+          "frames": 0,
+          "shoulder": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "wrist": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "observedDirections": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          }
+        },
+        "elbows": {
+          "frames": 0,
+          "shoulder": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "wrist": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          },
+          "observedDirections": {
+            "fixed": [],
+            "pivot": [],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [],
+              "pivot": []
+            }
+          }
+        }
+      }
+    },
+    "01_04": {
+      "training": "01_02",
+      "total": 4298,
+      "used": 4161,
+      "spanMm": {
+        "all": [
+          248.01,
+          320.81,
+          336.7
+        ],
+        "low": [
+          312.3,
+          332.66,
+          337.78
+        ],
+        "both": [
+          223.63,
+          267.0,
+          305.81
+        ],
+        "elbows": [
+          213.71,
+          224.43,
+          236.6
+        ]
+      },
+      "chest": {
+        "all": {
+          "frames": 4161,
+          "shoulder": {
+            "fixed": [
+              21.3,
+              38.94,
+              75.61
+            ],
+            "pivot": [
+              18.15,
+              32.17,
+              58.83
+            ],
+            "improved": 6228,
+            "perSideMedian": {
+              "fixed": [
+                37.84,
+                39.94
+              ],
+              "pivot": [
+                30.83,
+                33.9
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              25.38,
+              42.98,
+              121.0
+            ],
+            "pivot": [
+              24.81,
+              46.14,
+              127.71
+            ],
+            "improved": 4036,
+            "perSideMedian": {
+              "fixed": [
+                44.73,
+                41.21
+              ],
+              "pivot": [
+                49.96,
+                41.83
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              23.43,
+              37.91,
+              79.99
+            ],
+            "pivot": [
+              22.0,
+              37.91,
+              79.78
+            ],
+            "improved": 5011,
+            "perSideMedian": {
+              "fixed": [
+                38.28,
+                37.24
+              ],
+              "pivot": [
+                41.78,
+                35.38
+              ]
+            }
+          }
+        },
+        "low": {
+          "frames": 2562,
+          "shoulder": {
+            "fixed": [
+              19.63,
+              29.03,
+              77.4
+            ],
+            "pivot": [
+              16.71,
+              27.0,
+              66.29
+            ],
+            "improved": 3594,
+            "perSideMedian": {
+              "fixed": [
+                29.44,
+                28.71
+              ],
+              "pivot": [
+                26.1,
+                27.41
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              25.11,
+              39.26,
+              92.07
+            ],
+            "pivot": [
+              22.89,
+              37.6,
+              73.53
+            ],
+            "improved": 3321,
+            "perSideMedian": {
+              "fixed": [
+                40.53,
+                37.77
+              ],
+              "pivot": [
+                36.6,
+                38.55
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              23.05,
+              32.89,
+              77.49
+            ],
+            "pivot": [
+              20.85,
+              29.34,
+              65.22
+            ],
+            "improved": 3793,
+            "perSideMedian": {
+              "fixed": [
+                34.82,
+                30.39
+              ],
+              "pivot": [
+                29.51,
+                29.19
+              ]
+            }
+          }
+        },
+        "both": {
+          "frames": 1325,
+          "shoulder": {
+            "fixed": [
+              30.9,
+              50.43,
+              75.32
+            ],
+            "pivot": [
+              20.13,
+              38.18,
+              53.5
+            ],
+            "improved": 2347,
+            "perSideMedian": {
+              "fixed": [
+                47.2,
+                52.4
+              ],
+              "pivot": [
+                35.58,
+                40.68
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              25.94,
+              57.69,
+              133.67
+            ],
+            "pivot": [
+              30.81,
+              85.08,
+              146.82
+            ],
+            "improved": 461,
+            "perSideMedian": {
+              "fixed": [
+                55.1,
+                63.89
+              ],
+              "pivot": [
+                104.99,
+                62.6
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              28.4,
+              49.22,
+              81.06
+            ],
+            "pivot": [
+              31.76,
+              64.46,
+              84.92
+            ],
+            "improved": 921,
+            "perSideMedian": {
+              "fixed": [
+                45.05,
+                56.15
+              ],
+              "pivot": [
+                70.62,
+                53.58
+              ]
+            }
+          }
+        },
+        "elbows": {
+          "frames": 304,
+          "shoulder": {
+            "fixed": [
+              38.55,
+              47.26,
+              81.33
+            ],
+            "pivot": [
+              35.35,
+              42.69,
+              56.39
+            ],
+            "improved": 523,
+            "perSideMedian": {
+              "fixed": [
+                44.3,
+                50.83
+              ],
+              "pivot": [
+                44.5,
+                38.15
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              113.26,
+              130.34,
+              175.4
+            ],
+            "pivot": [
+              120.69,
+              138.54,
+              192.05
+            ],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [
+                121.08,
+                144.38
+              ],
+              "pivot": [
+                129.68,
+                157.24
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              65.37,
+              78.07,
+              89.75
+            ],
+            "pivot": [
+              73.01,
+              80.71,
+              86.71
+            ],
+            "improved": 131,
+            "perSideMedian": {
+              "fixed": [
+                73.12,
+                82.21
+              ],
+              "pivot": [
+                79.86,
+                81.6
+              ]
+            }
+          }
+        },
+        "buffered": {
+          "frames": 304,
+          "shoulder": {
+            "fixed": [
+              49.61,
+              58.69,
+              83.28
+            ],
+            "pivot": [
+              30.67,
+              43.06,
+              59.09
+            ],
+            "improved": 457,
+            "perSideMedian": {
+              "fixed": [
+                60.34,
+                57.7
+              ],
+              "pivot": [
+                42.58,
+                51.5
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              108.43,
+              126.33,
+              168.15
+            ],
+            "pivot": [
+              134.18,
+              142.55,
+              196.64
+            ],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [
+                118.28,
+                138.21
+              ],
+              "pivot": [
+                139.79,
+                158.34
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              81.43,
+              97.38,
+              105.56
+            ],
+            "pivot": [
+              83.82,
+              93.49,
+              106.5
+            ],
+            "improved": 271,
+            "perSideMedian": {
+              "fixed": [
+                86.81,
+                98.5
+              ],
+              "pivot": [
+                92.98,
+                96.59
+              ]
+            }
+          }
+        }
+      },
+      "withinTraining": {
+        "used": 3377,
+        "both": 541
+      },
+      "back": {
+        "all": {
+          "frames": 4161,
+          "shoulder": {
+            "fixed": [
+              16.45,
+              34.67,
+              71.01
+            ],
+            "pivot": [
+              14.1,
+              31.83,
+              59.92
+            ],
+            "improved": 4441,
+            "perSideMedian": {
+              "fixed": [
+                33.45,
+                35.49
+              ],
+              "pivot": [
+                29.47,
+                33.55
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              24.0,
+              42.16,
+              119.95
+            ],
+            "pivot": [
+              20.93,
+              42.62,
+              137.38
+            ],
+            "improved": 4028,
+            "perSideMedian": {
+              "fixed": [
+                44.02,
+                40.72
+              ],
+              "pivot": [
+                46.44,
+                40.63
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              21.78,
+              36.06,
+              70.91
+            ],
+            "pivot": [
+              18.89,
+              35.48,
+              81.39
+            ],
+            "improved": 5009,
+            "perSideMedian": {
+              "fixed": [
+                35.99,
+                36.07
+              ],
+              "pivot": [
+                36.51,
+                34.33
+              ]
+            }
+          }
+        },
+        "low": {
+          "frames": 2562,
+          "shoulder": {
+            "fixed": [
+              14.68,
+              25.46,
+              58.26
+            ],
+            "pivot": [
+              13.8,
+              26.29,
+              54.74
+            ],
+            "improved": 2430,
+            "perSideMedian": {
+              "fixed": [
+                24.04,
+                25.97
+              ],
+              "pivot": [
+                24.43,
+                27.23
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              22.18,
+              35.85,
+              59.97
+            ],
+            "pivot": [
+              19.6,
+              35.98,
+              58.7
+            ],
+            "improved": 2840,
+            "perSideMedian": {
+              "fixed": [
+                35.36,
+                36.18
+              ],
+              "pivot": [
+                35.15,
+                36.68
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              20.6,
+              29.24,
+              57.44
+            ],
+            "pivot": [
+              17.73,
+              28.23,
+              51.65
+            ],
+            "improved": 3114,
+            "perSideMedian": {
+              "fixed": [
+                28.73,
+                29.63
+              ],
+              "pivot": [
+                25.85,
+                29.21
+              ]
+            }
+          }
+        },
+        "both": {
+          "frames": 1325,
+          "shoulder": {
+            "fixed": [
+              28.88,
+              50.31,
+              84.14
+            ],
+            "pivot": [
+              16.85,
+              44.59,
+              69.58
+            ],
+            "improved": 1742,
+            "perSideMedian": {
+              "fixed": [
+                52.33,
+                49.38
+              ],
+              "pivot": [
+                49.06,
+                43.29
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              29.66,
+              74.79,
+              147.58
+            ],
+            "pivot": [
+              24.66,
+              93.33,
+              207.87
+            ],
+            "improved": 931,
+            "perSideMedian": {
+              "fixed": [
+                76.63,
+                74.15
+              ],
+              "pivot": [
+                108.36,
+                61.22
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              33.76,
+              60.99,
+              83.28
+            ],
+            "pivot": [
+              27.62,
+              63.68,
+              121.0
+            ],
+            "improved": 1519,
+            "perSideMedian": {
+              "fixed": [
+                54.6,
+                64.65
+              ],
+              "pivot": [
+                82.56,
+                55.15
+              ]
+            }
+          }
+        },
+        "elbows": {
+          "frames": 304,
+          "shoulder": {
+            "fixed": [
+              28.71,
+              54.62,
+              69.69
+            ],
+            "pivot": [
+              39.78,
+              59.47,
+              84.12
+            ],
+            "improved": 304,
+            "perSideMedian": {
+              "fixed": [
+                41.13,
+                62.05
+              ],
+              "pivot": [
+                70.68,
+                46.6
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              126.46,
+              144.34,
+              167.19
+            ],
+            "pivot": [
+              134.65,
+              193.93,
+              227.28
+            ],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [
+                146.21,
+                139.62
+              ],
+              "pivot": [
+                214.68,
+                148.48
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              65.9,
+              75.13,
+              94.89
+            ],
+            "pivot": [
+              68.1,
+              104.41,
+              128.99
+            ],
+            "improved": 304,
+            "perSideMedian": {
+              "fixed": [
+                68.59,
+                82.03
+              ],
+              "pivot": [
+                126.72,
+                74.13
+              ]
+            }
+          }
+        },
+        "buffered": {
+          "frames": 304,
+          "shoulder": {
+            "fixed": [
+              45.81,
+              66.34,
+              80.9
+            ],
+            "pivot": [
+              43.48,
+              57.69,
+              68.96
+            ],
+            "improved": 444,
+            "perSideMedian": {
+              "fixed": [
+                49.91,
+                74.3
+              ],
+              "pivot": [
+                57.99,
+                53.99
+              ]
+            }
+          },
+          "wrist": {
+            "fixed": [
+              105.33,
+              118.42,
+              147.23
+            ],
+            "pivot": [
+              135.31,
+              150.06,
+              180.03
+            ],
+            "improved": 0,
+            "perSideMedian": {
+              "fixed": [
+                117.42,
+                123.68
+              ],
+              "pivot": [
+                149.62,
+                150.96
+              ]
+            }
+          },
+          "observedDirections": {
+            "fixed": [
+              81.72,
+              94.91,
+              117.5
+            ],
+            "pivot": [
+              97.78,
+              108.59,
+              123.55
+            ],
+            "improved": 41,
+            "perSideMedian": {
+              "fixed": [
+                85.32,
+                102.76
+              ],
+              "pivot": [
+                108.74,
+                106.89
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "drawings": {
+    "60": {
+      "previous": 77,
+      "pairs": {
+        "chest": {
+          "fixed": {
+            "scenes": 714,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              119.75,
+              135.05,
+              160.67
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 320,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 320
+          },
+          "chest": {
+            "scenes": 714,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              109.21,
+              121.73,
+              144.3
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 327,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 327
+          }
+        },
+        "chestWithin": {
+          "fixed": {
+            "scenes": 823,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              113.88,
+              134.18,
+              159.16
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 395,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 395
+          },
+          "chestWithin": {
+            "scenes": 823,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              114.45,
+              124.16,
+              137.99
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 750,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 750
+          }
+        },
+        "back": {
+          "fixed": {
+            "scenes": 335,
+            "frames": 75,
+            "profiles": 11,
+            "wristMm": [
+              128.79,
+              145.13,
+              164.75
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 75,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 75
+          },
+          "back": {
+            "scenes": 335,
+            "frames": 75,
+            "profiles": 11,
+            "wristMm": [
+              64.17,
+              95.68,
+              152.64
+            ],
+            "intrusions": 0,
+            "unconfirmed": 68,
+            "shoulder": 0,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 0
+          }
+        },
+        "backWithin": {
+          "fixed": {
+            "scenes": 657,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              125.26,
+              137.17,
+              161.04
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 283,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 283
+          },
+          "backWithin": {
+            "scenes": 657,
+            "frames": 77,
+            "profiles": 13,
+            "wristMm": [
+              90.39,
+              112.69,
+              125.83
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 655,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 655
+          }
+        }
+      },
+      "all": {
+        "fixed": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            109.85,
+            130.57,
+            154.82
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 2692,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 2692
+        },
+        "chest": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            104.04,
+            117.97,
+            139.23
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 2381,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 2381
+        },
+        "chestWithin": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            112.42,
+            125.6,
+            139.84
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 3701,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 3701
+        },
+        "back": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            65.18,
+            103.46,
+            136.79
+          ],
+          "intrusions": 0,
+          "unconfirmed": 2237,
+          "shoulder": 49,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 19
+        },
+        "backWithin": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            90.54,
+            111.73,
+            126.46
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 3695,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 3695
+        }
+      },
+      "own": {
+        "fixed": {
+          "scenes": 823,
+          "frames": 77,
+          "profiles": 13,
+          "wristMm": [
+            113.88,
+            134.18,
+            159.16
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 395,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 395
+        },
+        "chest": {
+          "scenes": 714,
+          "frames": 77,
+          "profiles": 13,
+          "wristMm": [
+            109.21,
+            121.73,
+            144.3
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 327,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 327
+        },
+        "chestWithin": {
+          "scenes": 998,
+          "frames": 77,
+          "profiles": 13,
+          "wristMm": [
+            114.34,
+            124.6,
+            138.19
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 925,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 925
+        },
+        "back": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            64.17,
+            95.68,
+            152.64
+          ],
+          "intrusions": 0,
+          "unconfirmed": 68,
+          "shoulder": 0,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 0
+        },
+        "backWithin": {
+          "scenes": 657,
+          "frames": 77,
+          "profiles": 13,
+          "wristMm": [
+            90.39,
+            112.69,
+            125.83
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 655,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 655
+        }
+      },
+      "common": {
+        "fixed": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            128.79,
+            145.13,
+            164.75
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 75,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 75
+        },
+        "chest": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            116.65,
+            131.63,
+            149.66
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 106,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 106
+        },
+        "chestWithin": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            114.9,
+            128.44,
+            139.53
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 284,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 284
+        },
+        "back": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            64.17,
+            95.68,
+            152.64
+          ],
+          "intrusions": 0,
+          "unconfirmed": 68,
+          "shoulder": 0,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 0
+        },
+        "backWithin": {
+          "scenes": 335,
+          "frames": 75,
+          "profiles": 11,
+          "wristMm": [
+            91.34,
+            114.15,
+            128.09
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 335,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 335
+        }
+      }
+    },
+    "120": {
+      "previous": 84,
+      "pairs": {
+        "chest": {
+          "fixed": {
+            "scenes": 858,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              114.08,
+              134.33,
+              159.16
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 447,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 447
+          },
+          "chest": {
+            "scenes": 858,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              107.29,
+              121.2,
+              143.69
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 470,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 470
+          }
+        },
+        "chestWithin": {
+          "fixed": {
+            "scenes": 946,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              113.25,
+              133.51,
+              158.49
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 521,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 521
+          },
+          "chestWithin": {
+            "scenes": 946,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              114.76,
+              124.29,
+              137.79
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 881,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 881
+          }
+        },
+        "back": {
+          "fixed": {
+            "scenes": 451,
+            "frames": 84,
+            "profiles": 11,
+            "wristMm": [
+              127.26,
+              141.73,
+              163.27
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 135,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 135
+          },
+          "back": {
+            "scenes": 451,
+            "frames": 84,
+            "profiles": 11,
+            "wristMm": [
+              64.34,
+              93.82,
+              150.98
+            ],
+            "intrusions": 0,
+            "unconfirmed": 122,
+            "shoulder": 0,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 0
+          }
+        },
+        "backWithin": {
+          "fixed": {
+            "scenes": 817,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              119.49,
+              134.87,
+              159.52
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 418,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 418
+          },
+          "backWithin": {
+            "scenes": 817,
+            "frames": 84,
+            "profiles": 13,
+            "wristMm": [
+              90.36,
+              112.49,
+              125.3
+            ],
+            "intrusions": 0,
+            "unconfirmed": 0,
+            "shoulder": 815,
+            "waist": 0,
+            "shoulderAndInside": 0,
+            "shoulderJoinedOutside": 815
+          }
+        }
+      },
+      "all": {
+        "fixed": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            109.85,
+            130.57,
+            154.82
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 2709,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 2709
+        },
+        "chest": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            104.04,
+            117.97,
+            139.23
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 2419,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 2419
+        },
+        "chestWithin": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            112.42,
+            125.6,
+            139.84
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 3718,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 3718
+        },
+        "back": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            65.18,
+            103.46,
+            136.79
+          ],
+          "intrusions": 0,
+          "unconfirmed": 2237,
+          "shoulder": 61,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 29
+        },
+        "backWithin": {
+          "scenes": 3952,
+          "frames": 304,
+          "profiles": 13,
+          "wristMm": [
+            90.54,
+            111.73,
+            126.46
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 3701,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 3701
+        }
+      },
+      "own": {
+        "fixed": {
+          "scenes": 946,
+          "frames": 84,
+          "profiles": 13,
+          "wristMm": [
+            113.25,
+            133.51,
+            158.49
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 521,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 521
+        },
+        "chest": {
+          "scenes": 858,
+          "frames": 84,
+          "profiles": 13,
+          "wristMm": [
+            107.29,
+            121.2,
+            143.69
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 470,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 470
+        },
+        "chestWithin": {
+          "scenes": 1092,
+          "frames": 84,
+          "profiles": 13,
+          "wristMm": [
+            114.75,
+            124.9,
+            138.04
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 1027,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 1027
+        },
+        "back": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            64.34,
+            93.82,
+            150.98
+          ],
+          "intrusions": 0,
+          "unconfirmed": 122,
+          "shoulder": 0,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 0
+        },
+        "backWithin": {
+          "scenes": 817,
+          "frames": 84,
+          "profiles": 13,
+          "wristMm": [
+            90.36,
+            112.49,
+            125.3
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 815,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 815
+        }
+      },
+      "common": {
+        "fixed": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            127.26,
+            141.73,
+            163.27
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 135,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 135
+        },
+        "chest": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            115.67,
+            126.54,
+            148.56
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 178,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 178
+        },
+        "chestWithin": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            114.77,
+            127.8,
+            138.99
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 402,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 402
+        },
+        "back": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            64.34,
+            93.82,
+            150.98
+          ],
+          "intrusions": 0,
+          "unconfirmed": 122,
+          "shoulder": 0,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 0
+        },
+        "backWithin": {
+          "scenes": 451,
+          "frames": 84,
+          "profiles": 11,
+          "wristMm": [
+            90.63,
+            113.68,
+            126.82
+          ],
+          "intrusions": 0,
+          "unconfirmed": 0,
+          "shoulder": 450,
+          "waist": 0,
+          "shoulderAndInside": 0,
+          "shoulderJoinedOutside": 450
+        }
+      }
+    }
+  }
+}

@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check how the shoulders move during a reach.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the waist path clears the whole body in motion.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -207,6 +207,27 @@ function clearanceResult(kg,probe){
         ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
     }).join('')}
     <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function shoulderResult(kg){
+  const rows=data['shoulder-travel'][kg];
+  const items=[['Fixed shoulders','fixed'],['Chest reference','chest'],['Back reference','back']];
+  const n=rows.fixed.scenes;
+  return `<p>Each bar counts shoulder line crossings in the same ${n} drawings with elbows raised. Each drawing combines one body shape and one moment in the reach.</p>
+    <div class="gap-legend"><span>Learned from another climb</span><span>Learned from other moments in this climb</span></div>
+    ${items.map(([label,key])=>{
+      const pair=key==='fixed'?[rows.fixed]:[rows[key],rows[key+'Within']];
+      return `<div class="gap-row"><strong>${label}</strong>
+        ${pair.map((v,i)=>`<div aria-label="${key==='fixed'?'Fixed reference':i?'Same climb':'Other climb'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v.shoulder}" height="8"/></svg><b>${v.shoulder} / ${n}</b></div>`).join('')}</div>`;
+    }).join('')}
+    <p>With the back reference, the result swung from zero crossings to ${rows.backWithin.shoulder} just by changing the training movement. The waist path had no crossings in this group. It still has conflicts in other poses.</p>`;
+}
+function shoulderPanel(){
+  return `<details class="source-list shoulder-panel"><summary>Why check the waist path first?</summary>
+    <p>The shoulder path looked clear in one version of the model. We checked whether that result held up when we changed how the shoulders move.</p>
+    <label>Simulation start<select id="shoulder-start"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
+    <div id="shoulder-result" aria-live="polite">${shoulderResult('60')}</div>
+    ${source('shoulder-travel.md','See the wrist errors and missing poses')}
+  </details>`;
 }
 function reachResult(kg){
   const r=data['reach-paths'][kg];
@@ -368,6 +389,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${shoulderPanel()}
       ${routePanel()}
       ${clearancePanel()}
       ${rollPanel()}
@@ -1180,6 +1202,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='shoulder-start')$('#shoulder-result').innerHTML=shoulderResult(e.target.value);
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
