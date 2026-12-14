@@ -1,6 +1,6 @@
 # The model stopped tipping but still struggled to settle
 
-**Four of sixteen disturbed climbs passed.** All four used the 120 kg wearer and a shared command to two separate drives. The 60 kg model reached the target but kept twisting during the hold. The next test will measure whether that twist dies away after the original 14 second deadline. The original result stays a failure.
+**Four of sixteen disturbed climbs passed.** All four used the 120 kg wearer and a shared command to two separate drives. The 60 kg model reached the target but kept twisting during the hold. [Longer observations](twist-response.md) showed the lighter model reached a full second of steady hold after about 27.5 seconds. The original runs still missed their 14 second deadline.
 
 [Dashboard curves](http://127.0.0.1:8765/#overview) | [Simulation results](../project/high-response.json) | [Earlier 10 cm comparison](raised-response.md) | [Startup](high-start.md)
 

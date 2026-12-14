@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check why the lighter model keeps turning after it reaches the target.</span></li>
-    <li><b>Next test</b><span>Test whether the remaining turn decays with more observation time. Keep the original limits.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether reducing the assumed gear load changes the climb and hold.</span></li>
+    <li><b>Next test</b><span>Compare 30 and 40 kg of gear at both wearer weights, with the same 14 second deadline.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -454,6 +454,38 @@ function clearancePanel(){
     ${source('line-clearance.md','See the geometry and missing frames')}
   </details>`;
 }
+function twistChart(){
+  const d=data['twist-response'];
+  const {windows,limit}=d;
+  const start=windows[0].startS,end=windows.at(-1).endS;
+  const x=t=>12+(t-start)*306/(end-start);
+  const peak=Math.ceil(100*Math.max(limit,...windows.map(r=>r.spin)))/100;
+  const y=v=>147-v*105/peak;
+  const bars=windows.map(r=>{
+    const width=Math.max(1,x(r.endS)-x(r.startS)-2);
+    return `<rect x="${x(r.startS)+1}" y="${y(r.spin)}" width="${width}" height="${147-y(r.spin)}" fill="${r.endS<=14?'#6a8093':'#11645a'}"/>`;
+  }).join('');
+  const value=v=>v.toFixed(3);
+  return `<figure class="twist-chart">
+    <figcaption>How long did the twist last?</figcaption>
+    <svg viewBox="0 0 332 181" role="img" aria-label="Peak rotation speed before and after the 14 second deadline. The dashed line is the original speed limit.">
+      <text x="12" y="16">Peak rotation speed · rad/s</text>
+      <path d="M12 147H318" stroke="#8498a7"/>
+      ${bars}
+      <path d="M${x(14)} 29V150" stroke="#243f52" stroke-dasharray="3 2"/>
+      <path d="M12 ${y(limit)}H318" stroke="white" stroke-width="4"/>
+      <path d="M12 ${y(limit)}H318" stroke="#a14c25" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="12" y="166">${start} s</text>
+      <text x="${x(14)}" y="166" text-anchor="middle">14 s</text>
+      <text x="318" y="166" text-anchor="end">${Number(end.toFixed(3))} s</text>
+    </svg>
+    <p>Each bar shows the highest rotation speed of either segment in one second or the final partial second. The dashed line marks ${value(limit)} rad/s. Green shows extra observation time after the 14 second deadline.</p>
+    <div class="waist-count"><span>Before deadline</span><b>${value(d.early.spin)} rad/s</b></div>
+    <div class="waist-count"><span>End of replay</span><b>${value(d.late.spin)} rad/s</b></div>
+    <p>Peaks over the last three seconds of each period. The model needs a full second within the limits. It first reached that mark at ${end.toFixed(3)} s. The original run still missed the deadline.</p>
+    ${source('twist-response.md','See the extended observation')}
+  </figure>`;
+}
 function rollPanel(){
   return `<details class="source-list turn-panel roll-panel"><summary>Did higher pull points help?</summary>
     <p>Compare three pull heights during the same sideways turn. The model carries 40 kg of virtual gear and uses two drives.</p>
@@ -472,11 +504,12 @@ function rollResult(kg,mode){
   const time=(t,pass)=>pass?'Finished':t==null?'Incomplete':t.toFixed(3)+' s';
   const delay=rows.filter(r=>r.sign).map(r=>r.firstFaultS-r.referenceFaultS);
   const outcome=mode==='separate'?'Sideways motion kept interrupting the settling period.':
-    kg===60?'The model reached the hold phase but kept twisting about its vertical axis.':
+    kg===60?'The model kept twisting at the 14 second deadline. We observed four longer runs to see when it settled.':
     'The model completed the climb and hold in both directions at both time steps.';
   return `${pulseCurve(kg,mode)}
     <p><strong>At +45 cm</strong> ${outcome}</p>
     <p>The shaded second is the disturbance. The curves show one direction at the finer time step. Each ends at the first fault or when the run ends.</p>
+    ${kg===60&&mode==='shared'?twistChart():''}
     <details><summary>Earlier sustained disturbance</summary>
     <table><thead><tr><th>Disturbance</th><th>Separate</th><th>Shared</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${['One way','None','Opposite'][r.sign+1]}</th>

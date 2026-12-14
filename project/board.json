@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The model tipped less but kept twisting",
-  "brief": "All eight straight climbs passed. After a sideways turn, only the 120 kg model with shared commands finished the climb and hold. The lighter model reached the target but kept twisting.",
+  "focus": "The lighter model needed almost twice as long",
+  "brief": "The 60 kg model kept twisting after it reached the target. It took about 27.5 seconds to complete the hold, missing the 14 second deadline. Next we will test whether carrying less changes that.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 322,
+      "title": "Does a lighter gear assumption help the model settle?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The upper drive allowance is 24 kg. Previous static checks reduced the lower allowance from 16 to 6 kg. No complete hardware inventory validates either load.",
+      "next": "Check both virtual starts with 30 kg total gear and the same local force points. If they settle, compare the shared command at both wearer weights, both integration steps, straight and both pulse directions against the original 14 second outcomes. Stop on the same numerical and motion faults.",
+      "source": "twist-response.md",
+      "ask": ""
+    },
+    {
       "id": 321,
       "title": "Does the remaining twist die away?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The 60 kg model arrived at the target with shared commands but never stayed still for a full second. The final sample alone looked acceptable.",
-      "next": "Extend observation only for the four disturbed 60 kg shared runs. Verify the original 14 seconds match, preserve their failures and compare late rotation peaks. Stop at completion, first fault or a fixed extra observation window. Keep both integration steps and both directions.",
-      "source": "high-response.md",
+      "state": "Done",
+      "finding": "All four 60 kg shared-command runs needed about 27.5 seconds to complete a one-second hold. The first 14 seconds reproduced exactly and retain their failing verdict. Both body segments twisted together.",
+      "next": "Keep the 14 second check. Change the assumed lower gear load and check both wearer weights before tuning anything else.",
+      "source": "twist-response.md",
       "ask": ""
     },
     {
@@ -3234,6 +3244,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 321,
+      "text": "The lighter model eventually held for one second after about 27.5 seconds. This leaves the four original deadline failures in place."
+    },
     {
       "date": "2026-12-14",
       "id": 320,

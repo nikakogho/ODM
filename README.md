@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The higher pull points prevented the tilt fault in all 16 disturbed simulations](docs/high-response.md)**. Only four passed the full climb and hold, all at 120 kg. The lighter model kept twisting. Check whether that motion decays before refining the [two tight support paths](docs/end-routes.md).
+**[The 60 kg model settled late](docs/twist-response.md)**. It took about 27.5 seconds to meet the hold condition after a sideways disturbance. Only the 120 kg model with shared commands finished within the [original 14 seconds](docs/high-response.md). Compare lighter gear before refining the [two tight support paths](docs/end-routes.md).
 
 ### Why this is the next decision
 
