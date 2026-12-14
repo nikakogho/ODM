@@ -1,6 +1,11 @@
 #system-view,#rig-view{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}
 #rig-view .system-stage canvas{top:52px;height:calc(100% - 117px);transform:scaleX(-1)}
 .rig-compare{font-size:13px;color:#25455c}
+.hand-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;color:#25455c;text-align:center;font-size:13px}
+.hand-images>div{background:#ecf3f6;border-radius:8px;padding-bottom:8px;overflow:hidden}
+.hand-images canvas{display:block;width:100%;transform:scaleX(-1);margin-bottom:7px}
+.hand-images span{display:block;font-size:12px;margin-top:3px}
+@media(max-width:520px){.hand-images,.hand-images span{font-size:11px}}
 #rig-view .rig-limited{font-size:13px;background:#f2f6f8;padding:10px;border-radius:6px}
 #rig-view details label{display:flex;gap:8px;align-items:center;margin:12px 0}
 #rig-view input[type=checkbox]{margin:0;flex:none;width:17px;height:17px;accent-color:#08796a}

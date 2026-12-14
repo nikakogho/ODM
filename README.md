@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**Check the mannequin before changing the shoulder strip.** In the [hand comparison](docs/hand-replay.md), turning the drawn hand left the bent-elbow crossing in place. Aiming the forearm at the wrist-bar midpoint cleared it in all 858 drawings of that movement. Other harness issues remained in 264. Open **Why does the hand cross the shoulder?** in the dashboard to compare the three versions.
+
 **Resolve waist movement before choosing a layout.** In the [right-step study](docs/fixed-motion.md#where-the-drawings-break-down), shifting the drawn waist by a quarter of its height made it cross the body on 5,428 of 5,428 builds along the pelvis axis and 783 along the torso axis. The equipment stayed clear in both cases. The direction and amount of actual movement are unknown. On the dashboard, open **What if the waist rides up?** and choose **Show a waist overlap** for an example at half a band.
 
 **Use Turn only as the default drawing.** The blocks follow the back panels’ angle without their slide. They kept clear of the harness and body on all 13 builds across [7,910 complete frames](docs/fixed-between.md) from one performer. The [fixed-size comparison](docs/fixed-motion.md) found 2,762 overlaps in 8,606 sampled drawings when the blocks followed the slide too. The [harness chapter](docs/carried-motion.md) prompted a separate check. Raising the waist by half a band along the pelvis axis produced 65 overlaps in 208 grouped drawings even with Turn only. The equipment dimensions and actual movement remain unknown.

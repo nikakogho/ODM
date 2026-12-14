@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Does the hand model explain the shoulder conflict?",
-  "brief": "Both clips have hand observations. The bent-elbow example comes from one clip. We are checking whether hand direction changes the result without hiding new overlaps.",
+  "focus": "The wrist marker choice changes the shoulder result",
+  "brief": "The midpoint cleared the hand crossing in the bent-elbow pose. Other harness issues remain. We are checking the rest of both recordings before changing the viewer default.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 105,
+      "title": "Check the wrist midpoint between sampled frames",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The first comparison cleared 96 whole-harness failures but introduced six new local crossings on already flagged drawings.",
+      "next": "Check both recordings separately. Preserve new overlaps even if the same pose has another issue.",
+      "source": "hand-replay.md",
+      "ask": ""
+    },
+    {
+      "id": 104,
+      "title": "Separate forearm direction from hand movement",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Aiming the forearm at the wrist midpoint cleared all 858 bent-elbow hand conflicts. There were still 264 drawings with other harness issues.",
+      "next": "Keep both forearm models visible while checking frames between samples.",
+      "source": "hand-replay.md",
+      "ask": ""
+    },
+    {
       "id": 103,
       "title": "Check hand marker consistency",
       "owner": 2,
-      "state": "Active",
-      "finding": "The second wrist and hand markers are present, but some wrist-bar spans vary sharply.",
-      "next": "Verify the original sample clock and measure how many drawings depend on unusual marker distances.",
-      "source": "",
+      "state": "Done",
+      "finding": "The 7,910 complete body frames all have hand markers. Ten of 662 sampled frames have unusual wrist-bar spans. The 66 bent-elbow frames are from one clip and none has that flag.",
+      "next": "Keep the full and unflagged comparisons separate.",
+      "source": "hand-coverage.md",
       "ask": ""
     },
     {
       "id": 102,
       "title": "Check the hand direction against recorded markers",
       "owner": 1,
-      "state": "Active",
-      "finding": "The model fixes each hand to its forearm. In the bent-elbow pose the drawn thumb passes through the torso on every build.",
-      "next": "Compare wrist-to-hand direction against fixed hands on the same poses. Track torso and harness crossings separately.",
-      "source": "waist-joint.md",
+      "state": "Done",
+      "finding": "Turning the hand alone left all 858 bent-elbow hand and shoulder conflicts. Both the left hand and thumb remained fixed to a wrist aimed at one end of the marker bar.",
+      "next": "Use the original hands as a comparison when testing the wrist midpoint.",
+      "source": "hand-replay.md",
       "ask": ""
     },
     {
@@ -1054,6 +1074,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 104,
+      "text": "Added a three-view arm comparison. The wrist midpoint cleared the hand conflict in the bent-elbow example."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 102,
+      "text": "Turning only the hands left the original bent-elbow problem in place."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 103,
+      "text": "Verified marker coverage, descriptions and wrist-bar consistency on both pinned clips."
+    },
     {
       "date": "2026-12-14",
       "id": 102,

@@ -79,6 +79,13 @@ const rigView=(()=>{
       </div>
       <div class="sv-result" role="status"></div>
       <div class="rig-replay"></div>
+      <details class="hand-check"><summary>Why does the hand cross the shoulder?</summary>
+        <p>Same bent elbow, same harness. The orange hand changes direction in the middle view. In the last view the forearm points to the centre of the wrist markers.</p>
+        <div class="fv-group" aria-label="Hand comparison angle"><button data-hand-angle="3.88">Front angle</button><button data-hand-angle="4.71">Side</button></div>
+        <div class="hand-images">${handView.labels.map((name,i)=>`<div data-hand="${i}"><canvas width="350" height="350" aria-hidden="true"></canvas><b>${name}</b><span></span></div>`).join('')}</div>
+        <p class="hand-caption"></p>
+        <p>Only the left hand and thumb against the torso and shoulder strip are scored here. ${source('hand-replay.md','Full comparison')} ${source('hand-coverage.md','Marker checks')}</p>
+      </details>
       <details><summary>What if the waist rides up?</summary>
       <p>${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=411s','Watch the reference')} The creator reports tipping forward and the harness moving up. Try raising the waist by a fraction of its height.</p>
       <div class="fv-group" aria-label="Imposed waist shift">${['None','¼ band','½ band'].map((v,i)=>`<button data-rise="${i/4}">${v}</button>`).join('')}</div>
@@ -120,6 +127,18 @@ const rigView=(()=>{
     const design=find('#rig-design'),build=find('#rig-profile'),pose=find('#rig-pose');
     const pack=find('#rig-pack'),axis=find('#rise-axis'),scaled=find('#rig-scaled');
     const reference=new Map();
+    const handCheck=find('.hand-check');
+    let handYaw=3.88;
+    function drawHands(){
+      if(!handCheck.open)return;
+      const p=profiles.find(p=>p.id===build.value),q=poses.find(q=>q.id==='left-bent');
+      handView.draw(handCheck,p,q,data,handYaw);
+      handCheck.querySelector('.hand-caption').textContent=`${p.label} · Closer shoulders. The comparison uses a fixed pose and does not change the main drawing.`;
+      handCheck.querySelectorAll('[data-hand-angle]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.handAngle===handYaw));
+    }
+    handCheck.ontoggle=drawHands;
+    handCheck.querySelectorAll('[data-hand-angle]').forEach(btn=>btn.onclick=()=>{handYaw=+btn.dataset.handAngle;drawHands()});
+    build.addEventListener('change',drawHands);
     let preferred=saved?.preferred||'pivot';
     const slider=find('input'),play=find('.sv-play'),zoom=find('.rig-zoom');
     pose.value='right-step';pack.value='pivot';
@@ -269,6 +288,7 @@ const rigView=(()=>{
     };
     find('.rig-rise-example').onclick=()=>{
       build.value='middle';pose.value='right-turn';design.value='inward';
+      drawHands();
       slider.value=100;preferred='pivot';rise=.5;axis.checked=false;scaled.checked=false;
       close=true;yaw=1.36;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
       change();canvas.scrollIntoView({block:'nearest'});
