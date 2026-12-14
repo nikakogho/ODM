@@ -32,6 +32,47 @@ const rimView=(()=>{
       </details>
     </section>`;
   }
+  function widthPanel(data,source){
+    return `<section id="width" class="card inset wide comparison-card">
+      <div class="line"><h2>How much of the waist should the belt cover?</h2>${source('waist-width.md','Study')}</div>
+      <p>A narrower green belt leaves room for longer panels. Moving only the top edge keeps the blue hip panels in place.</p>
+      <div class="filters" role="group" aria-label="Belt width">
+        <button type="button" data-belt="27" aria-pressed="true">25% narrower</button>
+        <button type="button" data-belt="18" aria-pressed="false">50% narrower</button>
+      </div>
+      <div class="filters" role="group" aria-label="Which belt edges move">
+        <button type="button" data-edge="both" aria-pressed="false">Both edges</button>
+        <button type="button" data-edge="top" aria-pressed="true">Top edge only</button>
+      </div>
+      <div class="rim-pair">
+        ${['Full width','Narrower'].map(name=>`<div><b>${name}</b><canvas width="600" height="504" aria-hidden="true"></canvas>
+          <span></span></div>`).join('')}
+      </div>
+      <div class="filters" role="group" aria-label="Pose in belt drawing">
+        ${choices.map(([id,name])=>`<button type="button" data-rim="${id}" aria-pressed="${id==='stand'}">${name}</button>`).join('')}
+      </div>
+      <p class="fine">Middle build. The views hide the arms and equipment. The count under each view only checks whether a panel cuts through the belt.</p>
+      <div class="rim-score" aria-live="polite"></div>
+      <p class="fine">The table uses the original mesh. The model uses two recordings of one performer, with height scaled to 640 drawing units. We cannot infer fabric stretch or fit from these drawings.</p>
+      <a class="link" href="#rims">Why the panels stop at the belt edges</a>
+    </section>`;
+  }
+  function comparison(data,w,top){
+    const rows=data[top?'waist-anchor':'waist-width'].sampled;
+    const a=rows[36],b=rows[w],n=rows.n.toLocaleString('en-GB');
+    const fine=data[top?'anchor-fine':'width-check'].sampled;
+    const row=(name,x,y)=>`<tr><th scope="row">${name}</th><td>${x}</td><td>${y}</td></tr>`;
+    return `<h3>Across all ${n} drawings</h3>
+      <p>Compared with the full width, this version cleared <b>${b.harness.cleared}</b> previously flagged drawings and added <b>${b.harness.added}</b> new ones. With a finer model it cleared <b>${fine[w].harness.cleared}</b> and added <b>${fine[w].harness.added}</b>.</p>
+      <table><thead><tr><th>Check</th><th>Full width</th><th>Narrower</th></tr></thead>
+        <tbody>${row('Harness flags',a.harness.total,b.harness.total)}
+        ${row('Equipment overlaps',a.gear.total,b.gear.total)}
+        ${row('Largest edge change',a.peak.worst.toFixed(1)+'%',b.peak.worst.toFixed(1)+'%')}</tbody></table>
+      <p>The largest change in drawing units went from ${fine[36].absolute.worst.toFixed(2)} to ${fine[w].absolute.worst.toFixed(2)}. A longer starting edge can make the percentage look smaller.</p>
+      <details><summary>Can we fix that by moving points on the panels?</summary>
+        <p>Only partly. In one pose, even a straight line between two ends is ${b.floor.worst.toFixed(1)}% longer than the path between them when standing. At full width this lower bound was ${a.floor.worst.toFixed(1)}%. The largest edge change can occur in a different pose.</p>
+      </details>`;
+  }
   function draw(tile,scene){
     const belt=waistRims.waist(scene),m=rigModel;
     const parts=[];
@@ -58,25 +99,37 @@ const rimView=(()=>{
   }
   function mount(root,data){
     const p=data['rig-profiles'].profiles.find(p=>p.id==='middle');
-    let views,yaw=2.45;
+    const widths=root.id==='width';
+    let views,yaw=2.45,belt=27,top=true,current='stand';
     const paint=()=>views.forEach(draw=>draw(yaw));
     function pose(id){
       const q=id==='stand'?rigModel.standing():data['rig-poses'].poses.find(q=>q.id===id);
       const g=rigModel.shape(p,q),raw=rigPanels.simulate(p,q,'wrap',{iterations:12,...rigBands.combined});
-      const base=rigBands.shoulders(rigBands.deform(raw,g,rigBands.combined.taper),g,-1);
-      const next=waistRims.build(raw,g,true);
+      current=id;
+      const direct=waistRims.build(raw,g,true);
+      const base=widths?direct:rigBands.shoulders(rigBands.deform(raw,g,rigBands.combined.taper),g,-1);
+      const next=widths?(top?waistAnchor:waistWidth).build(raw,g,belt):direct;
+      if(widths){
+        root.querySelector('.rim-score').innerHTML=comparison(data,belt,top);
+        root.querySelector('.rim-pair>div:last-child b').textContent=belt===27?'25% narrower':'50% narrower';
+      }
       views=Array.from(root.querySelectorAll('.rim-pair>div'),(tile,i)=>draw(tile,i?next:base));
       paint();
     }
-    for(const key of ['rim','rim-angle']){
+    for(const key of ['rim','rim-angle','edge','belt']){
       const controls=root.querySelectorAll('[data-'+key+']');
       for(const button of controls)button.onclick=()=>{
         for(const other of controls)other.setAttribute('aria-pressed',button===other);
         if(key==='rim')pose(button.dataset.rim);
-        else {yaw=+button.dataset.rimAngle;paint()}
+        else if(key==='rim-angle'){yaw=+button.dataset.rimAngle;paint()}
+        else {
+          if(key==='edge')top=button.dataset.edge==='top';
+          if(key==='belt')belt=+button.dataset.belt;
+          pose(current);
+        }
       };
     }
     pose('stand');
   }
-  return {panel,mount};
+  return {panel,widthPanel,mount};
 })();

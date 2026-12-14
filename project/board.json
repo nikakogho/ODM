@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can a narrower belt leave more room to move?",
-  "brief": "Ending the panels at the belt edges stopped them passing through the belt in every pose we checked. But the panel edges changed length more compared with standing. We will try a narrower belt in the model.",
+  "focus": "Where do the shoulder strips cross the body?",
+  "brief": "We are keeping the full-width belt for comparison. Every narrower option introduced a new crossing in at least one test. The next check will show which parts of the shoulder strips need to move.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 139,
+      "title": "Where do the shoulder strips cross the body?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The full-width rim comparison flags the left shoulder strip in 319 drawings and the right in 124. These counts can overlap and arm shape matters.",
+      "next": "On the full-width direct rim, locate crossing triangles and the body surfaces involved. Check both shoulders across 13 builds and 16 grouped poses before the recordings. Compare the prior arm-width assumptions at the same poses and preserve the endpoints. Identify which part of the strip could change without creating neck, head or equipment overlaps.",
+      "source": "waist-width.md",
+      "ask": ""
+    },
+    {
+      "id": 138,
+      "title": "Can we narrow the belt without moving the hip panels?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Lowering just the top by 25% of the original width cleared 12 drawings and added none at the original resolution. The finer run exposed three new left back crossings. At half width the finer model added 300 failed drawings.",
+      "next": "Keep the full-width rim as the comparison. Revisit narrower belts with a changed panel path. Prioritise the shoulder strips next.",
+      "source": "waist-width.md",
+      "ask": ""
+    },
+    {
+      "id": 137,
+      "title": "Do smaller percentages mean less movement?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The worst absolute edge change rose from 7.53 to 8.69 and 9.54 drawing units. At 56 points both centred options cleared all 73 left thigh to waist crossings but added hip panel intersections with the arms or hands.",
+      "next": "Check whether keeping the hip panels fixed avoids those added crossings.",
+      "source": "waist-width.md",
+      "ask": ""
+    },
+    {
       "id": 136,
       "title": "Can a narrower belt reduce the change in panel lengths?",
       "owner": 1,
-      "state": "Next",
-      "finding": "Moving the panels to opposite belt edges leaves less length between the waist and the chest or thighs. It also stops the panels cutting through the belt.",
-      "next": "Compare the direct rim with two narrower virtual belts, keeping the centre and panels attached. Screen the 13 standing and 208 grouped drawings first. Measure the minimum extension implied by endpoint distance against standing path length separately from edge spacing. Check crossings, folds, equipment overlaps and edge changes. Replay promising candidates on recorded motion and verify resolution sensitivity before replacing any default.",
-      "source": "waist-rims.md",
+      "state": "Done",
+      "finding": "Narrowing the belt symmetrically by 25% or 50% reduced the worst minimum extension from 62.60% to 57.31% and 52.73%. Both options added hip panel crossings. Neither showed equipment overlaps or panel-to-belt crossings.",
+      "next": "Verify the crossings and compare absolute edge changes before choosing a width.",
+      "source": "waist-width.md",
       "ask": ""
     },
     {
@@ -1384,6 +1414,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 139,
+      "text": "Next investigate shoulder crossings with the belt held fixed."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 138,
+      "text": "Each narrower drawing introduced new problems in at least one resolution. Retained the full-width control."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 137,
+      "text": "Repeated the centred comparison at twice the angular resolution, identifying surface pairs and measuring edge changes in drawing units."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 136,
+      "text": "Compared full width with two narrower belts in 8,606 drawings after the standing and grouped checks."
+    },
     {
       "date": "2026-12-14",
       "id": 136,
