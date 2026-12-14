@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Keep both arm models and check the hips next",
-  "brief": "The wrist midpoint cleared 1,130 harness issues and added seven. Six involved the right forearm near the hip or waist. The separate 120 kg balance check still fails.",
+  "focus": "Test whether lower thigh bands clear the pelvis",
+  "brief": "In 8,606 drawings the thigh bands crossed the pelvis in 312 and each other in 298. Open Compare designs to see both examples. The separate 120 kg balance check still fails.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 108,
+      "title": "Compare lower thigh bands with the current position",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Pelvis crossings persisted across three thigh outlines. Moving a band also changes the connected hip panel.",
+      "next": "Compare virtual positions with matching hip panel ends and standing references. Count newly introduced issues, cleared issues and edge changes across the same 8,606 drawings before changing the default.",
+      "source": "leg-conflicts.md",
+      "ask": ""
+    },
+    {
+      "id": 107,
+      "title": "Replay the thigh bands against each body surface",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Across 8,606 sampled drawings at the default shape, the bands crossed the pelvis in 312 and each other in 298. The thighs never crossed each other. A deeper thigh outline removed the 298 band crossings but raised the pelvis count to 327.",
+      "next": "Keep the default shape. Test a change to the harness with the mannequin held fixed.",
+      "source": "leg-conflicts.md",
+      "ask": ""
+    },
+    {
       "id": 106,
       "title": "Check the remaining thigh and hip conflicts",
       "owner": 1,
-      "state": "Next",
-      "finding": "The bent-elbow case exposed an error in the mannequin. The original right step also flags three thigh bands, and the forward lean flags two opposite-band crossings.",
-      "next": "Attribute these five cases to specific mannequin and band surfaces. Test both arm assumptions and check whether mannequin thigh crossings already exist. Keep the 5,428-build survey separate.",
-      "source": "waist-joint.md",
+      "state": "Done",
+      "finding": "Three right-step drawings had the right thigh band cross the pelvis. Two forward leans had the bands cross each other. All five persisted with either arm model and three mesh densities. In the separate survey, 883 right-step pelvis crossings occurred with the thighs clear of each other.",
+      "next": "Inspect both examples under Compare designs. Check recorded poses separately.",
+      "source": "leg-conflicts.md",
       "ask": ""
     },
     {
@@ -1084,6 +1104,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 107,
+      "text": "Reproduced the earlier band counts across 662 sampled poses and compared three thigh outlines. Half of the pelvis crossings came from the right-step and forward-lean groups together."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 106,
+      "text": "Added two leg examples to Compare designs. The viewer now identifies each body surface crossed by a thigh band."
+    },
     {
       "date": "2026-12-14",
       "id": 105,

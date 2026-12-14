@@ -116,7 +116,13 @@ const rigView=(()=>{
       </details>
       <details><summary>Compare designs <span>${bands.n.toLocaleString('en-GB')} cases</span></summary>
       <p class="rig-note"></p>
-      <button type="button" class="link rig-example">Show a shoulder crossing</button>
+      <p>Show a crossing on the model</p>
+      <div class="fv-group">
+        <button type="button" class="rig-example">Shoulder</button>
+        <button type="button" data-leg="right-step">Pelvis</button>
+        <button type="button" data-leg="forward-lean">Thigh bands</button>
+      </div>
+      <p>The two leg examples hide the gear to isolate the harness. ${source('leg-conflicts.md','Thigh study')}</p>
       <p>These four versions were checked on all 13 builds in 662 recorded poses. Lower counts mean fewer drawings with a crossing or fold. Select a row to view it.</p>
       <div class="rig-list"><div><b>Design</b><b>Cases</b><b>Rate</b></div>${layouts.filter(l=>runs[l.id]).map(l=>{
         const n=bands[runs[l.id]].counts.any;
@@ -263,12 +269,16 @@ const rigView=(()=>{
       if(hits.other.length)errors.push('overlapping panels');
       const drift=scene.drift>1e-7||scene.scores.some(s=>s.drift>1e-7);
       const max=key=>Math.max(...scene.scores.map(s=>s[key])).toFixed(1);
-      const where=[...new Set([...marked].map(s=>s.replace(/ [01]$/,'').replace(/^L /,'left ').replace(/^R /,'right ').replace('yoke','shoulder strip')))];
+      const legIssue=opposite||bands.body.some(s=>s.endsWith(' thigh band'));
+      const detail=legIssue?legAudit.describe(legAudit.inspect(scene)):'';
+      const where=[...new Set([...marked].filter(s=>!detail||!s.endsWith(' thigh band')||bands.self.includes(s))
+        .map(s=>s.replace(/ [01]$/,'').replace(/^L /,'left ').replace(/^R /,'right ').replace('yoke','shoulder strip')))];
       const status=errors.length?errors.join(' · '):'No crossing detected in this pose';
       result.classList.toggle('issue',!!errors.length);
       result.innerHTML=`<b>${esc(status[0].toUpperCase()+status.slice(1))}</b>
         ${touched.size?`<div>Blocks overlap ${esc([...touched].map(s=>s.replace(/^L /,'left ').replace(/^R /,'right ').toLowerCase()).join(', '))}</div>`:''}
         ${where.length?`<div>${esc(where.join(', '))}</div>`:''}
+        ${detail?`<div>${esc(detail)}</div>`:''}
         ${scene.scores.length?`<div>Largest panel edge changes from standing &nbsp; +${max('elongation')}% / −${max('shortening')}%</div>`:''}
         ${drift?'Panel ends moved. ':''}Geometry only. Fit and loads are unverified.`;
       root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===l));
@@ -305,6 +315,13 @@ const rigView=(()=>{
       change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
     }
     find('.rig-example').onclick=()=>showElbow(false);
+    root.querySelectorAll('[data-leg]').forEach(btn=>btn.onclick=()=>{
+      build.value='heavy';pose.value=btn.dataset.leg;design.value='inward';slider.value=100;
+      preferred='off';rise=0;axis.checked=false;scaled.checked=false;midpoint=false;
+      close=true;yaw=pose.value==='right-step'?2.5:Math.PI;
+      zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
+      drawHands();change();requestAnimationFrame(()=>canvas.scrollIntoView({block:'center'}));
+    });
     root.querySelectorAll('[data-wrist]').forEach(btn=>btn.onclick=()=>showElbow(btn.dataset.wrist==='midpoint'));
     find('.wrist-status button').onclick=()=>{midpoint=false;change()};
     find('.rig-rise-example').onclick=()=>{
