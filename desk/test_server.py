@@ -97,6 +97,9 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(fixed['fixed']['fit']['any'], 2762)
         self.assertEqual(fixed['fixed']['pivot']['any'], 0)
         self.assertEqual(self.data['fixed-rise'][3]['pivot']['any'], 65)
+        joint = self.data['fixed-joint']['cases']
+        self.assertEqual(joint['torso']['pivot']['harness'], 5427)
+        self.assertEqual(joint['pelvis']['pivot']['gear'], 2085)
         for name in ('fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)

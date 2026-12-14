@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Turn with the panels, then check the waist",
-  "brief": "The default drawing kept the gear clear on both recordings. Moving the waist independently created overlaps. The harness itself still has fit issues and the 120 kg balance check still fails.",
+  "focus": "The waist is the main unresolved fit problem during a step",
+  "brief": "The gear stayed clear on both recordings, but the waist can cross the body when it rides up in the drawing. The video gives no measured shift. The separate 120 kg balance check still fails at 8.60% against a 10% target.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,10 +26,10 @@
       "id": 98,
       "title": "Count gear and harness conflicts together",
       "owner": 2,
-      "state": "Active",
-      "finding": "A clear equipment drawing can hide a harness issue.",
-      "next": "Compare the same 5,428 sets of measurements with the two half-band shifts and unchanged standing and step controls.",
-      "source": "",
+      "state": "Done",
+      "finding": "On the right step every gear overlap was on a drawing already flagged for a harness issue. A quarter-band shift caused 5,428 waist crossings along the pelvis versus 783 along the torso.",
+      "next": "Keep motion direction explicit. The overlap counts cannot determine which movement is real.",
+      "source": "fixed-motion.md",
       "ask": ""
     },
     {
@@ -277,9 +277,9 @@
       "title": "Resolve the connection between pelvis and thighs",
       "owner": 1,
       "state": "Blocked",
-      "finding": "The harness chapter showed waist and thigh coverage. With identical imposed travel, the direction relative to the torso changed how often the drawing overlapped the body.",
+      "finding": "The waist crossed the trunk most often under a pelvis-axis shift. A torso-axis shift exposed crossings at the pelvis. Doubling mesh resolution preserved the pattern.",
       "next": "Keep both directions under comparison. Resolving fit requires measured relative body and harness motion on the same subject.",
-      "source": "carried-motion.md",
+      "source": "fixed-motion.md",
       "ask": ""
     },
     {
@@ -1004,6 +1004,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 98,
+      "text": "Checked both rear drawings against the same harness on 5,428 builds. Traced waist crossings to the body surfaces in 208 grouped drawings at two resolutions."
+    },
     {
       "date": "2026-12-14",
       "id": 97,

@@ -85,6 +85,8 @@ const rigView=(()=>{
       <p><label><input type="checkbox" id="rise-axis"> Follow the torso’s tilt instead of the pelvis</label></p>
       <p class="shift-result"></p>
       <p class="shift-gear"></p>
+      <button type="button" class="link rig-rise-example">Show a waist overlap</button>
+      <p class="shift-survey"></p>
       <p>Choosing a shift selects closer shoulders. The chest and thigh ends stay fixed. The shift is hypothetical. ${source('carried-motion.md','See the comparison')}</p></details>
       <details><summary>Equipment motion <span>${study.sampled.n.toLocaleString('en-GB')} cases</span></summary>
       <p>13 builds, 662 recorded poses, one performer. Overlaps count drawings where the gear crosses the body or harness. Shift is the 95th percentile across drawings.</p>
@@ -142,6 +144,13 @@ const rigView=(()=>{
       find('.shift-result').textContent=`Closer shoulders · ${test.counts.any} of ${test.n} typical drawings had a harness crossing or fold under this assumption.`;
       const pair=data['fixed-rise']?.find(r=>r.rise===rise&&(!rise||r.axis===(axis.checked?'torso':'pelvis')));
       find('.shift-gear').textContent=pair?`Fixed-size equipment overlapped in ${pair.pivot.any} of ${pair.n} drawings with “Turn only” and ${pair.trunk.any} with “Torso”.${rise?'':" Try half a band and change the direction."}`:'';
+      const survey=data['fixed-joint'];
+      const key=rise===0?'step':rise===.25?(axis.checked?'quarterTorso':'quarterPelvis'):(axis.checked?'torso':'pelvis');
+      const joint=survey?.cases[key];
+      if(joint){
+        const n=v=>v.toLocaleString('en-GB');
+        find('.shift-survey').textContent=`Separate check · Right step on ${n(survey.n)} builds. The waist crossed the body in ${n(joint.pivot.waistBody)}. The blocks overlapped in ${n(joint.pivot.gear)} with Turn only and ${n(joint.trunk.gear)} with Torso.`;
+      }
       root.querySelectorAll('[data-rise]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rise===rise));
       const {panels:hits,bands,opposite}=rigBands.inspect(scene);
       const marked=new Set([...hits.body,...hits.self,...hits.other,...bands.body,...bands.self]);
@@ -254,6 +263,12 @@ const rigView=(()=>{
     find('.rig-example').onclick=()=>{
       design.value='inward';pose.value='left-bent';slider.value=100;yaw=3.78;rise=0;
       close=true;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
+      change();canvas.scrollIntoView({block:'nearest'});
+    };
+    find('.rig-rise-example').onclick=()=>{
+      build.value='middle';pose.value='right-turn';design.value='inward';
+      slider.value=100;preferred='pivot';rise=.5;axis.checked=false;scaled.checked=false;
+      close=true;yaw=1.36;zoom.textContent='Full body';zoom.setAttribute('aria-pressed','true');
       change();canvas.scrollIntoView({block:'nearest'});
     };
     for(const el of [build,design,slider,scaled])el.oninput=change;

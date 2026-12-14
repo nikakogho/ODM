@@ -42,6 +42,31 @@ We repeated the [video-inspired shifts](carried-motion.md) in the 208 grouped dr
 
 The half-band pelvis case produced harness overlaps in both drawings. Along the torso axis the upper tail improved while most individual cases got worse. The clips contain one performer and no simultaneous measurement of harness or gear motion. These comparisons cannot establish physical attachment, fit, comfort or performance under load. The [120 kg contact failure](carried-peak.md) belongs to a separate calculation. No change to this viewer resolves it.
 
+## Where the drawings break down
+
+**The waist crosses the body before any equipment overlap appears in the quarter-band cases.** This is a comparison of discrete imposed shifts. We cannot tell how the waist actually moves from the video. Translating the band after shaping it does not let it deform around the body again.
+
+We checked each of the [5,428 paired survey builds](rig-coverage.md) with both rear equipment motions in the same pose. Each row uses all 5,428 builds. Harness issues include crossings and folds across the whole design. The waist column counts only waist-to-body crossings. The last two columns count drawings with equipment overlaps.
+
+| Drawing | Any harness issue | Waist crosses body | Turn only | Torso |
+| --- | ---: | ---: | ---: | ---: |
+| Standing | 3,087 | 89 | 0 | 0 |
+| Right step | 1,079 | 0 | 0 | 0 |
+| Right step, quarter along pelvis | 5,428 | 5,428 | 0 | 0 |
+| Right step, quarter along torso | 1,760 | 783 | 0 | 0 |
+| Right step, half along pelvis | 5,428 | 5,428 | 2,085 | 1,312 |
+| Right step, half along torso | 5,427 | 5,423 | 0 | 0 |
+
+Every equipment overlap in this survey involved the waist and occurred on a drawing already flagged for a harness issue. In the half-band pelvis case Turn only had **more** equipment overlaps than Torso. This reverses the order in the 13-build, 16-pose comparison. Both the builds and the pose mix differ. The [joint counts](../project/fixed-joint.json) preserve the distinction. The [runner](../scripts/fixed_joint.py) verifies the unshifted controls and keeps only aggregate counts.
+
+### Which parts cross?
+
+We traced waist crossings separately in the 208 grouped drawings. With a quarter-band rise along the pelvis, the waist crossed the trunk in 122 cases and the right forearm in one. Along the torso, it crossed the pelvis in one and the right forearm in one. For a half-band rise along the torso, 89 of the 94 waist crossings involved the pelvis, including 13 that also involved the trunk.
+
+Doubling the number of samples around the mannequin and bands from 28 to 56 changed the quarter-band totals from 123 and 2 to 120 and 2. Half-band totals changed from 160 and 94 to 156 and 91. The [surface breakdown](../project/fixed-waist.json) shows how sensitive the exact counts are to the mesh. This supports keeping both axes available while the relative motion remains unknown. The numbers describe a geometric limitation of this model and cannot estimate wearer failure rates.
+
 ## Reproduce
+
+Run `python -B -m scripts.fixed_joint` with access to the pinned survey files and `node scripts/fixed_waist.js` to refresh the joint counts and surface breakdown. Offline checks use `python -B -m unittest scripts.test_fixed_joint` and `node --test scripts/test_fixed_waist.js`.
 
 Use the [pinned motion inputs](rig-replay.md). `python -B -m scripts.fixed_motion` regenerates the [scheduled results](../project/fixed-motion.json), checking the original scaled counts. `node scripts/fixed_rise.js` regenerates the [waist comparison](../project/fixed-rise.json). `node scripts/fit_preview.js --fixed` redraws the image. Run `node --test scripts/test_fixed_motion.js` and `python -B -m unittest scripts.test_fixed_motion` for offline checks. The independent solver check uses NumPy.
