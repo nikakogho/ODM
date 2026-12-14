@@ -1,6 +1,6 @@
 # Straight climbs with a single fixed frame
 
-**All six cases completed the straight ascent and top hold at both time steps.** The same frame and line attachment positions worked in this simulation. The closest case came within 0.78 mm of the peak height limit. Keep the fixed version for the next full-body clearance check.
+**All six cases completed the straight ascent and top hold at both time steps.** The same frame and line attachment positions worked in this simulation. The closest case came within 0.78 mm of the peak height limit. The [full-body replay](frame-fit.md) checks this frame against the 13 drawings.
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Paired results](../project/fixed-ascent.json) | [Simulation](../scripts/fixed_climb.py) | [Independent checks](../scripts/fixed_ascent_report.py)
 

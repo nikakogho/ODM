@@ -174,6 +174,14 @@ function fixedRise(kg,mode){
     <p>The weaker row carried at least ${(Math.floor(1000*r.share)/10).toFixed(1)}% of the wall force.</p>
   </div>`;
 }
+function frameFit(kg,mode,pose){
+  const r=data['frame-fit'][kg][mode][pose];
+  const gap=r.gap===31?'at least 31 mm':r.gap.toFixed(1)+' mm';
+  const where=r.gap<31?' The broad-chest drawing came closest to the upper wall link at 9.14 s.':'';
+  return `<p><strong>The smallest arm gap was ${gap}.</strong>${where}</p>
+    <p>With the drawing aligned at the simulated joint, ${r.direct} of 13 shapes crossed a link, line, wall or floor. Routing the lower link from the belt gave ${r.belt} of 13.</p>
+    <p>With the drawing 10.6 cm lower, the upper wall link crossed an arm on ${r.earlier} of 13 shapes.</p>`;
+}
 function fixedPanel(){
   if(!data['fixed-ascent'])return '';
   return `<details open class="source-list fixed-panel"><summary>Climb with one fixed frame</summary>
@@ -185,6 +193,14 @@ function fixedPanel(){
     <div id="fixed-result" class="return-grid" aria-live="polite">${fixedRise('60','allocated')}</div>
     <p class="fine">The chart uses the finer time step. Both steps must pass. The limit applies only to this simulation.</p>
     ${source('fixed-ascent.md','Compare all six climbs')}
+    <h3>Where do the arms come closest?</h3>
+    <div class="pulse-choices"><label>Held pose <select id="frame-pose">
+      <option value="hands-in">Hands in</option><option value="arms-low">Arms low</option>
+      <option value="elbows-high">Elbows high</option><option value="stand">Standing</option>
+    </select></label></div>
+    <div id="frame-result" aria-live="polite">${frameFit('60','allocated','hands-in')}</div>
+    <p class="fine">Uses the wearer and gear selected above. Gaps are measured to link and line centrelines at saved times. Each drawing follows the same recorded motion.</p>
+    ${source('frame-fit.md','See the tightest pose across all six climbs')}
   </details>`;
 }
 function equalPanel(){
@@ -1926,6 +1942,8 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(['fixed-person','fixed-load','frame-pose'].includes(e.target.id))
+    $('#frame-result').innerHTML=frameFit($('#fixed-person').value,$('#fixed-load').value,$('#frame-pose').value);
   if(['fixed-person','fixed-load'].includes(e.target.id))
     $('#fixed-result').innerHTML=fixedRise($('#fixed-person').value,$('#fixed-load').value);
   if(['depth-person','depth-load'].includes(e.target.id))

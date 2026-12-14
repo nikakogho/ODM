@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One fixed frame completed all six straight climbs in simulation",
-  "brief": "The model reached the top hold at 60, 90 and 120 kg with both gear loads. The lightest case came within 0.78 mm of the height limit. Next we will check whether the frame gets in the way of the arms or torso.",
+  "focus": "The fixed frame cleared the drawings when aligned at the model joint",
+  "brief": "The closest arm came within 25.2 mm of a support centreline in the straight climbs. Moving the drawings lower caused crossings. Physical fit is open. Next we will test whether slowing down keeps the lightest case farther from the height limit.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 347,
+      "title": "Can a slower climb reduce overshoot and still finish on time?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "With 60 kg of wearer and 25 kg of assumed gear the model nearly reached its 575 mm height limit. Both solver steps completed the hold before 14 seconds.",
+      "next": "Compare a 0.120 m/s cruise request with 0.135 m/s from the same prepared lightest case at both solver steps. Keep all checks and the 14 second deadline. Stop on a failed pair or no reduction at either step. Otherwise check the other five cases before recommending a change.",
+      "source": "fixed-ascent.md",
+      "ask": ""
+    },
+    {
       "id": 346,
       "title": "Does the fixed frame clear the arms and torso?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The straight climbs use a fixed frame. Earlier full-body checks used different points and left as little as 5.3 mm from an arm to a support centreline.",
-      "next": "Replay the six fine straight climbs against the 13 drawings with the same waist registration and held arm poses as the earlier comparison. Reuse the saved trajectories. Identify the limiting link, pose and drawing, count crossings, and stop before adding any assumed support thickness.",
-      "source": "guided-fit.md",
+      "state": "Done",
+      "finding": "The direct links crossed no body surfaces at the shared joint. With hands in, the broad-chest drawing came within 25.2 mm of the upper link at 120 kg with 30 kg of gear. The earlier waist alignment gave arm crossings in 7 of 78 hands-in comparisons.",
+      "next": "Keep direct links for straight virtual climbs. The belt route crossed low arms in 77 of 78 comparisons. Link thickness, actual waist position and turns remain open.",
+      "source": "frame-fit.md",
       "ask": ""
     },
     {
@@ -3484,6 +3494,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 346,
+      "text": "Replayed 3,338 distinct times from six climbs on 13 drawings in four held poses. Both mesh resolutions agreed on all crossing flags. Verified the nearest arm gap triangle by triangle at 9.14 seconds."
+    },
     {
       "date": "2026-12-14",
       "id": 345,
