@@ -21,7 +21,7 @@ These are maxima per side across both integration steps and all three disturbanc
 
 The highest torque occurred at only 13.02 rpm, drawing 30.1 W at that instant. The highest mechanical line power occurred at 21.23 Nm and 45.75 rpm. The calculation multiplies torque and speed **at the same instant on the same side**. Multiplying separate maxima would overstate peak power.
 
-Every side also let out line under load during the ascent. Each side paid out a cumulative 52 to 81 mm, with 29.9 to 39.2 J of reverse line work across these runs. These are totals per side per run. The work could go into several parts of the system. It cannot be counted as recovered battery energy or attributed entirely to a brake. The descent and interruptions need separate evidence.
+Every side also let out line under load during the ascent. Each side paid out a cumulative 52 to 81 mm, with 29.9 to 39.2 J of reverse line work across these runs. These are totals per side per run. The work could go into several parts of the system. It cannot be counted as recovered battery energy or attributed entirely to a brake. The [return energy comparison](return-energy.md) separates the battery, brakes and other losses on the 30 kg trips.
 
 ## What the listings would have to deliver
 

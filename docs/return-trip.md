@@ -29,6 +29,8 @@ The [interrupted return comparison](descent-loss.md) measures how far the model 
 
 The [foot clearance replay](sole-return.md) compares the soles against the original ground and a separate floor at their standing start. Neither surface applied force during these runs.
 
+The [return energy audit](return-energy.md) reconciles the two simulated drives and battery in each phase. Settling used more energy than the battery gained while the target moved down.
+
 ## Reproduce
 
 Use the quiet archive from the [earlier roll runs](roll-response.md) and fresh paths. The offline tests use public files only.

@@ -227,6 +227,21 @@ function drawSoles(kg){
   $('#sole-result').innerHTML=`<div class="sole-pair">${foot('stand','Standing legs')}${foot('left-step','Left step')}</div>
     <p>With standing legs the soles crossed that level between ${p.cross[0].toFixed(2)} and ${p.cross[1].toFixed(2)} seconds. With the step held, they stayed above it.</p>`;
 }
+function tripEnergy(kg,interrupted){
+  const e=data['return-energy']?.[kg];
+  if(!e)return '';
+  const stat=(label,value)=>`<div><span>${label}</span><strong>${value.toFixed(1)} J</strong></div>`;
+  const title=interrupted?'Three seconds after the interruption':'Does going down recharge the battery?';
+  const values=interrupted?
+    stat('Brakes, normal trip',e.normalBrake)+stat('Brakes, interrupted',e.brake)+stat('Battery used, interrupted',e.lossNet):
+    stat('Brake release',e.stages[0])+stat('Recovered while lowering',-e.stages[1])+
+    stat('Settling',e.stages[2])+stat('Braking and hold',e.stages[3]);
+  const note=interrupted?
+    'Both runs cover the same three seconds. The interrupted model moves less and keeps the electronics powered. This comparison uses the 0.25 ms simulation.':
+    `The battery gained charge while the target moved down. Settling alone used more than that gain. From brake release through the final hold, the return used <b>${(e.net+e.stages[3]).toFixed(1)} J net</b> across both drives.`;
+  return `<div class="line"><h3>${title}</h3>${source('return-energy.md','Energy check')}</div>
+    <div class="geared-stats">${values}</div><p class="fine">${note}</p>`;
+}
 function returnPanel(){
   return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
     <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
@@ -240,6 +255,7 @@ function returnPanel(){
     <p id="trip-note" aria-live="polite"></p>
     <p>Both runs use 30 kg of assumed gear. The model stays supported throughout. Ground contact is disabled. Landing and physical fit are open.</p>
     <div id="trip-doc"></div></div></div>
+    <section id="trip-energy" aria-live="polite"></section>
     ${solePanel()}
   </details>`;
 }
@@ -250,6 +266,7 @@ function mountReturn(){
     const r=data['return-trip'][mass.value],loss=data['descent-loss'][mass.value];
     const interrupted=$('#trip-loss').checked;
     panel.querySelector('.sole-study').hidden=interrupted;
+    $('#trip-energy').innerHTML=tripEnergy(mass.value,interrupted);
     if(!interrupted)drawSoles(mass.value);
     const rows=interrupted?r.plot.filter(p=>p[0]<loss.triggerS)
       .concat(loss.plot.map(([t,drop])=>[loss.triggerS+t,null,loss.startMm-drop])):r.plot;

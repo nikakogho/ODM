@@ -37,6 +37,8 @@ The original 120 kg pair failed. The coarser run exceeded the 0.02 J energy mism
 
 After the coarse failure, a single additional 0.125 ms comparison at 120 kg kept the same interruption time and used its own uninterrupted control. The two finer runs agreed within 0.063 mm on maximum drop, 0.057 mm on final height and 0.92 N on peak tension. Keep this narrower result alongside the failed original comparison. Neither establishes physical stopping performance.
 
+The [matched energy windows](return-energy.md) give brake work and battery use over the same three seconds in each trip. The electronics remained powered.
+
 ## Reproduce
 
 Use the quiet archive from the [roll runs](roll-response.md) and fresh paths. The offline tests use the saved public summaries.

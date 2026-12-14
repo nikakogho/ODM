@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The cheaper drives have a weight problem",
-  "brief": "The two rated examples could trade spare speed for torque on paper. At 25 kg there is only 291 to 371 g left for the extra gearing and every missing part. Both lines also let out under load. We will check where that energy goes.",
+  "focus": "Going down still used battery energy",
+  "brief": "The simulated battery gained charge while the target moved down. Settling at the bottom used more than it gained. Next we will check whether a nearly full battery could accept that returning power.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 338,
+      "title": "Can a nearly full battery accept the returning power?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Our energy comparison starts at about 80% charge. The virtual battery model tapers charge acceptance. The 30 kg return briefly puts energy back into the pack.",
+      "next": "Replay the saved bus demand through the existing battery model for both wearer masses. First reproduce the original current and charge. Then compare higher initial charge and identify the first mismatch, energy that cannot be assigned and sensitivity to time step. Keep this a fixed demand check and stop at the first unsupported transition.",
+      "source": "return-energy.md",
+      "ask": ""
+    },
+    {
       "id": 337,
       "title": "Where does reverse power go on the return trip?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Even the ascent includes reverse line work. Catalogue torque and speed do not tell us what happens during descent or an interruption.",
-      "next": "Use the matched 30 kg trips to compare both sides over ascent, return and final hold. Check signed work against the existing energy accounting and identify which terms cannot be attributed. Keep any interrupted cases separate and preserve their failures. Stop when the accounting closes or a missing term is isolated.",
-      "source": "drive-window.md",
+      "state": "Done",
+      "finding": "While the target moved down the simulated battery recovered 88 J at 60 kg and 72 J at 120 kg. Settling alone used 112 J and 97 J. During the interrupted three seconds the model kept the electronics powered and the brakes absorbed 38 J and 105 J. The coarse heavy interruption still failed an energy check.",
+      "next": "Keep the matched interruption and normal trip separate. Check whether the virtual battery can accept the returning power at higher initial charge.",
+      "source": "return-energy.md",
       "ask": ""
     },
     {
@@ -3394,6 +3404,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 337,
+      "text": "Replayed ten trips with energy recording. The normal return used another 68 J and 120 J through the final hold. The earlier numerical failure remains visible."
+    },
     {
       "date": "2026-12-14",
       "id": 336,
