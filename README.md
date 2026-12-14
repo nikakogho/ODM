@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Less gear reduced twisting but increased tilt](docs/light-pulse-response.md)**. With either 30 or 40 kg of assumed gear the 60 kg model missed the hold after a sideways turn. The 120 kg model passed. Pause weight trials and check what causes the twist before refining the [two tight support paths](docs/end-routes.md).
+**[Four wall contacts let both virtual wearers finish](docs/wide-contact.md)**. At 60 and 120 kg, the model climbed half a metre and held after both sideways turns with 30 kg of assumed gear. Now check whether an 80 cm span fits around the arms and [existing support paths](docs/end-routes.md). Intermediate weights and actual hardware remain open.
 
 ### Why this is the next decision
 

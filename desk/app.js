@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Find out why the 60 kg model keeps twisting after reaching the target.</span></li>
-    <li><b>Next test</b><span>Check how much of the twist the two lines explain in the recorded motion.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the four wall contacts can fit around a moving body.</span></li>
+    <li><b>Next test</b><span>Compare the space for supports across 13 body shapes. Keep missing poses visible.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -486,6 +486,29 @@ function twistChart(){
     ${source('twist-response.md','See the extended observation')}
   </figure>`;
 }
+function contactComparison(){
+  const two=data['light-pulse-response'].pairs, four=data['wide-contact'].pairs;
+  function result(cases,kg){
+    const trials=cases.filter(p=>p.kg===kg&&p.sign!==0);
+    if(![-1,1].every(sign=>trials.some(p=>p.sign===sign)))return 'Incomplete';
+    if(trials.some(p=>p.continuous===false))return 'Lost contact';
+    return trials.every(p=>p.passed)?'Passed':'Failed';
+  }
+  const point=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#186d79"/>`;
+  return `<h3>What changed at the wall?</h3>
+    <p>Looking at the wall, each dot is a place where the virtual rig presses against it. We split each central contact into a pair, keeping the same total spring stiffness.</p>
+    <svg role="img" aria-label="Two stacked contacts compared with two rows of two contacts, 80 centimetres across" viewBox="0 0 254 120" class="contact-diagram">
+      <path d="M62 13V88 M151 13H231V88H151Z" stroke="#96afbb" stroke-dasharray="3 3" fill="none"/>
+      ${[62,151,231].map(x=>point(x,13)+point(x,88)).join('')}
+      <text x="62" y="57" fill="#344f63" font-size="12" text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke">Centre</text>
+      <text x="191" y="57" fill="#344f63" font-size="12" text-anchor="middle">80 cm</text>
+      <g text-anchor="middle" fill="#344f63" font-size="12"><text x="62" y="111">Two points</text><text x="191" y="111">Four points</text></g>
+    </svg>
+    <table class="contact-result"><thead><tr><th scope="col">Wearer</th><th scope="col">Two points</th><th scope="col">Four points</th></tr></thead>
+      <tbody>${[60,120].map(kg=>`<tr><th scope="row">${kg} kg</th><td>${result(two,kg)}</td><td>${result(four,kg)}</td></tr>`).join('')}</tbody></table>
+    <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. We have yet to fit their supports around the moving body.</p>
+    ${source('wide-contact.md','See the motion and contact checks')}`;
+}
 function loadComparison(){
   const light=data['light-pulse-response'].pairs;
   const original=data['high-response'].pairs.filter(p=>p.mode==='shared');
@@ -494,7 +517,7 @@ function loadComparison(){
     if(![-1,1].every(sign=>trials.some(p=>p.sign===sign)))return 'Incomplete';
     return trials.every(p=>p.passed)?'Passed':'Missed hold';
   }
-  return `<h3>Did less gear help after a sideways turn?</h3>
+  return `<p><b>Did less gear help after a sideways turn?</b></p>
     <p>Both gear loads are assumptions. We kept 24 kg above the waist and reduced the lower allowance from 16 to 6 kg. The two drives shared a command.</p>
     <table class="load-result"><thead><tr><th scope="col">Wearer</th><th scope="col">40 kg gear</th><th scope="col">30 kg gear</th></tr></thead>
       <tbody>${[60,120].map(kg=>`<tr><th scope="row">${kg} kg</th><td>${result(original,kg)}</td><td>${result(light,kg)}</td></tr>`).join('')}</tbody></table>
@@ -502,7 +525,9 @@ function loadComparison(){
     ${source('light-pulse-response.md','See the gear comparison')}`;
 }
 function rollPanel(){
-  return `<details class="source-list turn-panel roll-panel"><summary>Compare gear weight and pull height</summary>
+  return `<details class="source-list turn-panel roll-panel"><summary>Compare wall contacts, gear and pull height</summary>
+    ${contactComparison()}
+    <h3>Earlier tests with two wall contacts</h3>
     ${loadComparison()}
     <h3>Did higher pull points help?</h3>
     <p>Compare three pull heights during the same sideways turn. The model carries 40 kg of virtual gear and uses two drives.</p>

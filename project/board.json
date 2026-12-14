@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Less gear helped, but the twist remains",
-  "brief": "We compared 30 and 40 kg of assumed gear. After a sideways turn, the 120 kg model finished with either load. The 60 kg model reached the target but could not hold still for a full second before time ran out.",
+  "focus": "Both virtual wearers finished the climb",
+  "brief": "Four wall contacts reduced the twist. With 30 kg of assumed gear, the 60 and 120 kg models both climbed half a metre and held after a sideways turn. The new layout spans 80 cm. We still need to see if it fits.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 324,
+      "title": "Do the four wall contacts leave room for movement?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The contact points span 80 cm. The virtual climb omits the frame that would hold them there.",
+      "next": "Place the four contacts relative to the lower body at each start. Check the space for supports against body and arm motion on 13 shapes, separating missing or incompatible wall registrations. Stop if the mappings disagree or the supports cross the body.",
+      "source": "wide-contact.md",
+      "ask": ""
+    },
+    {
       "id": 323,
       "title": "What turns the model about the vertical axis?",
       "owner": 2,
-      "state": "Next",
-      "finding": "With 30 or 40 kg of gear the 60 kg model twists too quickly to finish the hold. The sideways disturbance acts on a different axis.",
-      "next": "Check the vertical angular momentum against corrected line moments and the wall model in the existing shared-command runs. Compare straight controls, signs, time steps and weights. Stop if the residual cannot be attributed or the recording is too sparse.",
-      "source": "light-pulse-response.md",
+      "state": "Done",
+      "finding": "Unequal line tensions accounted for most of the early twist. With four points the wall opposed the turn. All twelve virtual climbs with 30 kg of gear passed. No point unloaded.",
+      "next": "Keep four contacts as the motion comparison. Check how much room their supports need.",
+      "source": "wide-contact.md",
       "ask": ""
     },
     {
@@ -3254,6 +3264,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 323,
+      "text": "Reconstructed vertical angular momentum in 24 earlier runs. Splitting the wall rows into four points let the 60 kg model complete the disturbed climb in 11.57 seconds. The 120 kg model finished in 10.625 seconds. All straight controls matched."
+    },
     {
       "date": "2026-12-14",
       "id": 322,

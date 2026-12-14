@@ -34,6 +34,8 @@ We verified that only the two equipment fields changed in the configuration for 
 
 Before changing the controller or support geometry, compare the vertical angular momentum with the integrated line moments. Check whether the remaining moment can be accounted for by the wall model. An unexplained difference cannot identify a cause. This remains an unoccupied virtual study.
 
+[The follow-up](wide-contact.md) compared the recorded turning moments and tested four wall contacts with the same assumed gear.
+
 ## Reproduce
 
 Use the [original quiet archive and 40 kg runs](high-response.md) and fresh output paths. The report checks the start, unchanged configuration fields, 76 matching frames before the pulse, delivered moment, command history, numerical checks and outcome for each case. Tests use committed data only.
