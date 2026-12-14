@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Three base sizes are worth comparing](docs/size-spans.md)** in the virtual design. Three groups cut the widest remaining measurement range to 73.6% of its original span. The best two groups require 86.8%. The advantage depends on measurement precision. Actual fit, adjustment travel and cost remain open.
+**[Keep one adjustable base as the control](docs/panel-spans.md)** and compare two groups by back waist length. On the same panel measure a third group reduced the widest remaining range by 3.5 percentage points. The [separate stock comparison](docs/size-choice.md) puts three example harnesses over the historical budget before missing costs. No custom size has a price or demonstrated fit.
+
+**[Body measurements alone](docs/size-spans.md)** favour three virtual groups. Three groups cut the widest remaining measurement range to 73.6% of its original span. The best two groups require 86.8%. The advantage depends on measurement precision. Actual fit, adjustment travel and cost remain open.
 
 **[Moving 1.01 kg lower](docs/lower-ascent.md)** kept the total at 30 kg. The revised model held and completed the straight climb at 60, 90 and 120 kg. Peak rise changed by less than 0.012 mm at the same speed. All three cases still share one body geometry. The [upper body balance check](docs/torso-hold.md) changed the simulated centre of mass and preserved contact in all 12 new holds.
 

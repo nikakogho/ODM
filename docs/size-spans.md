@@ -4,6 +4,8 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Aggregate results](../project/size-spans.json) | [Method](../scripts/size_spans.py) | [Earlier size study](fit-study.md) | [Balance check](torso-hold.md)
 
+The [second-choice check](size-choice.md) revisits missed records and stock costs. The [panel comparison](panel-spans.md) finds a smaller benefit from a third group in the drawing.
+
 ## What the percentages mean
 
 For each group, measure the span from smallest to largest waist circumference, thigh circumference and back waist length. Divide each by its full-sample span. Report the largest fraction across all dimensions and groups. A smaller value means less variation within a group on this measure. It gives all three dimensions equal weight relative to their observed ranges. It is sensitive to extreme records.

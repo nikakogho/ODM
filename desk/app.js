@@ -48,6 +48,7 @@ function spend(){
     <div class="basket-note"><b>Compact drive examples · 50 m</b>
       <p>${range('twoStockNewUsd')} in priced items, or ${range('twoStockWithPaidUsd')} including past spending.</p>
       <p>These partial estimates include one harness and two stock lengths. Power, controls and other costs remain open.</p>
+      <p>Stocking three harnesses would put every example over the historical target.</p>
       <a href="#budget" class="link">See the calculation ${icon('arrow')}</a></div></div>`;
 }
 function surveyChart(grid){
@@ -151,6 +152,42 @@ function sizePanel(){
     <p class="mass-note">Both recordings show the same climber. These results measure length errors in the drawing. Physical fit remains unknown.</p>
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
+}
+function panelBars(metric){
+  const options=data['panel-split'];
+  const rows=options.map(r=>{
+    const value=metric==='worst'?Math.max(...r.retained):r.retained[Number(metric)];
+    return `<div class="scope-row"><span>${esc(r.name)}</span>
+      <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${value*100}" height="1" fill="${r.name==='One group'?'#8192a2':'#167568'}"/></svg>
+      <b>${(100*value).toFixed(1)}%</b></div>`;
+  });
+  return rows.join('');
+}
+function basePanel(){
+  return `<section id="panel-study">
+    <h3>How much would each size need to adjust?</h3>
+    <p>We compared panel targets in 5,428 standing drawings. Each bar shows the widest spread within a group compared with using one group. Shorter bars mean less variation.</p>
+    <label>What to compare
+      <select id="panel-metric">
+        <option value="worst">Widest of four ranges</option>
+        <option value="0">Upper · whole paths</option><option value="1">Hip · whole paths</option>
+        <option value="2">Upper · local edges</option><option value="3">Hip · local edges</option>
+      </select>
+    </label>
+    <div id="panel-bars" aria-live="polite">${panelBars('worst')}</div>
+    <p>Using back length, the third group cuts the widest remaining range by 3.5 percentage points. We have no measured strap travel.</p>
+    ${source('panel-spans.md','See how the panels were compared')}
+  </section>`;
+}
+function stockEffect(seller){
+  const rows=data['size-choice'].prices.rows.filter(r=>r.seller===seller);
+  return `<details class="source-list stock-check"><summary>What would extra harnesses cost?</summary>
+    <p>Archived prices for ${esc(seller)} and two stock lengths. One harness is worn at a time. The virtual size groups are separate from these catalogue examples.</p>
+    <table><thead><tr><th>Stock</th><th>New items</th><th>With past spend</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><th scope="row">${r.count}</th><td>${money(r.newUsd)}</td><td>${money(r.includingPaidUsd)}</td></tr>`).join('')}</tbody></table>
+    <p>With three harnesses, the partial total is ${money(-rows[2].roomUsd)} above the historical ${money(c.target)} comparison before missing costs.</p>
+    ${source('size-choice.md','See the price assumptions')}
+  </details>`;
 }
 function spanResults(mm){
   const d=data['size-spans'],r=d.sensitivity[mm];
@@ -1080,7 +1117,11 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${spanPanel()}
+      ${basePanel()}
+      <details class="source-list earlier-sizes"><summary>Compare the original body measurements</summary>${spanPanel()}
+        <p>Checking waist, thigh and back together flagged 17 of 5,428 held-out records with three groups. Seven matched a neighbouring group. Ten stayed outside all three.</p>
+        ${source('size-choice.md','See when a second choice helped')}
+      </details>
       ${torsoPanel()}
       <details class="source-list lower-panel"><summary>Compare two ways to carry 30 kg</summary>${lowerPanel()}</details>
       ${fixedPanel()}
@@ -1688,6 +1729,7 @@ function gearedResult(index){
     <p class="line-balance"><strong>With ${inv.availableM} m the partial weight is ${full.partialKg.toFixed(2)} kg.</strong>
     That is ${Math.abs(full.room25Kg).toFixed(2)} kg ${full.room25Kg<0?'over':'under'} 25 kg before missing parts.
     Two stock lengths would bring the listed items to ${money(full.twoStockNewUsd)} new or ${money(full.twoStockWithPaidUsd)} including past spending.</p>
+    ${stockEffect(r.seller)}
     <p>${label} The earlier simulation with 30 kg of gear reached ${d.peakNm.toFixed(2)} Nm of line load on one side during ascent.</p>`;
 }
 function gearLoads(person){
@@ -2030,6 +2072,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);
   if(e.target.id==='span-error')$('#span-results').innerHTML=spanResults(Number(e.target.value));
   if(e.target.id==='lower-split')$('#lower-results').innerHTML=lowerResults(e.target.value);
   if(['fixed-person','fixed-load','frame-pose'].includes(e.target.id))
