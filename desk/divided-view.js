@@ -1,11 +1,21 @@
 const dividedView=(()=>{
   const bar=(label,mm,max)=>`<div class="offset-row"><div><span>${label}</span>
     <b>${(mm/10).toFixed(1)} cm</b></div><svg aria-hidden="true" width="100%" height="9"><rect rx="3" width="${100*mm/max}%" height="9"/></svg></div>`;
+  function pair(data){
+    const v=data['pair-clearance'];
+    return `<div id="pair-check">
+      <div><p><strong>All ${v.count} size changes still left the load too far back.</strong> We shrank one equipment category at a time by 5% or 10% in each direction. The weight stayed the same.</p>
+      <p class="fine">We checked ${v.frames.toLocaleString('en-GB')} frames from two climbs on the short model. Each change missed the balance requirement at 60 kg. These are estimates from drawings.</p></div>
+      <div class="offset-bars"><h3>What fit on its own?</h3>
+      <p>The 10% smaller battery box cleared the body and harness. It took up space the other electronics needed.</p>
+      <p>The smaller limiter and gear pairs still crossed the moving surfaces.</p></div>
+    </div>`;
+  }
   function flank(data){
     const v=data['flank-report'],limit=Math.max(...v.limits.filter(r=>r.kg===60).map(r=>-r.minDepthMm));
     return `<div id="flank-check">
       <div><p><strong>The load still sits too far back.</strong> We let smaller boxes sit beside the waist and checked ${v.frames.toLocaleString('en-GB')} frames from two climbs. Even the wider layout missed the balance requirement on the short model at 60 kg.</p>
-      <p>The boxes representing the two limiters deserve a closer look. Reducing each dimension by 5% changed the result from ruled out to uncertain. We still need to check whether those smaller boxes actually fit.</p></div>
+      <p>The boxes representing the two limiters deserve a closer look. Reducing each dimension by 5% changed the result from ruled out to uncertain. The later test above checked the full surfaces.</p></div>
       <div class="offset-bars"><h3>How far behind the waist?</h3>
       ${bar('Load sits at least',v.offset,v.offset)}
       ${bar('Balance allows at most',limit,v.offset)}
@@ -85,6 +95,6 @@ const dividedView=(()=>{
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
     render('front');
   }
-  return {panel,lateral,flank,mount};
+  return {panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

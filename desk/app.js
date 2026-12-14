@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See why the load sits too far back ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">See what happens with smaller boxes ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>Does using the sides help?</h2>${source('flank.md','Study')}</div>
-    ${dividedView.flank(data)}
+    <div class="line"><h2>Would smaller boxes work?</h2>${source('pair-clearance.md','Study')}</div>
+    ${dividedView.pair(data)}
+    <details id="prior-flank"><summary>Earlier balance test with the sides available</summary>
+      ${source('flank.md','Earlier study')}${dividedView.flank(data)}
+    </details>
     <details id="prior-lateral"><summary>Earlier test with a gap between front and back</summary>
       ${source('lateral.md','Earlier study')}${dividedView.lateral(data)}
     </details>

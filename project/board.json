@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check the space for two smaller boxes",
-  "brief": "Using the sides still left the load too far back for the short model at 60 kg. One pair of size estimates changed the result. Next we will check whether the smaller boxes really clear the arms during a climb.",
+  "focus": "Check which weight estimates matter",
+  "brief": "A smaller battery box fit on its own. The full load still sat too far back in all 18 size comparisons. Next we will check whether uncertain weights could change that conclusion.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 246,
+      "title": "Which weight estimates could change the decision?",
+      "owner": 0,
+      "state": "Next",
+      "finding": "The size tests held all weights constant. Much of the load comes from estimates that have never been measured.",
+      "next": "Use the existing mass evidence to vary one category at a time. Update the total weight, gravitational moments and contact bounds together. Identify which estimates warrant better evidence before making new design choices.",
+      "source": "pair-clearance.md",
+      "ask": ""
+    },
+    {
+      "id": 245,
+      "title": "Which size changes can restore balance at 60 kg?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "All 18 individual size changes missed the 60 kg balance requirement on the short drawing. The closest miss was only 2.55 mm, so the weight assumptions deserve scrutiny.",
+      "next": "Retain the distinction between a model exclusion and an actual hardware measurement.",
+      "source": "pair-clearance.md",
+      "ask": ""
+    },
+    {
+      "id": 244,
+      "title": "Does the smaller battery leave room for the rest?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "One 10% smaller battery box cleared all 7,927 drawings per mesh alone. Its position prevented the two other centred electronics estimates from sitting in front.",
+      "next": "Keep the passing individual box as a control for future comparisons.",
+      "source": "pair-clearance.md",
+      "ask": ""
+    },
+    {
+      "id": 243,
+      "title": "Could the smaller gear pair clear the model?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "At 10% smaller, all 148 remaining intervals near the front intersected a moving surface. The original and 5% smaller estimates had no intervals left there.",
+      "next": "Stop this size-only alternative.",
+      "source": "pair-clearance.md",
+      "ask": ""
+    },
+    {
       "id": 242,
       "title": "Is the apparent space for the smaller pair real?",
       "owner": 0,
-      "state": "Next",
-      "finding": "The vertex check can miss a triangle crossing a box. The apparent front space for the smaller pair could disappear with a more exact test.",
-      "next": "Compare original, 5% and 10% smaller limiter volumes against actual triangles on the short model. Preserve both meshes and the full frame set. Only expand the layout search if a forward position survives.",
-      "source": "flank.md",
+      "state": "Done",
+      "finding": "The triangles blocked all 378 remaining position intervals for the 5% smaller limiter pair and all 6,685 for the 10% smaller pair. The apparent room disappeared.",
+      "next": "Keep the original size estimates and preserve the missed crossings.",
+      "source": "pair-clearance.md",
       "ask": ""
     },
     {
@@ -2444,6 +2484,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 245,
+      "text": "Recalculated the position limits under the shared-space constraints and checked both joint references."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 244,
+      "text": "Verified the battery example in world and torso coordinates, then checked its effect on the other boxes."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 243,
+      "text": "Checked the gear pair at the same three sizes against both mesh resolutions."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 242,
+      "text": "Checked the smaller limiter pair against full moving surfaces and independently verified the exclusions."
+    },
     {
       "date": "2026-12-14",
       "id": 241,

@@ -2,7 +2,7 @@
 
 **The short model still cannot balance at 60 kg with the original box estimates.** Even if we give the boxes the full space beside the torso, the upper equipment centre stays at least 82.2 mm behind the waist centre. The more generous balance calculation allows about 70.5 mm. This one case is enough to miss the coverage goal.
 
-The result depends on the estimated sizes. The next comparison should check the two limiter boxes against the actual triangles in the drawings. Making their three dimensions 5% smaller in the model removed the exclusion under both joint assumptions. That change has no hardware evidence yet and a fitting arrangement remains unproven.
+The result depends on the estimated sizes. The [next comparison](pair-clearance.md) checks the two limiter boxes against the actual triangles in the drawings. Making their three dimensions 5% smaller in the model removed the exclusion under both joint assumptions. That change has no hardware evidence yet and a fitting arrangement remains unproven.
 
 [Compare on the dashboard](http://127.0.0.1:8765/#carried) · [Results](../project/flank-report.json) · [Previous front and rear study](lateral.md) · [Size estimates](block-volume.md)
 
