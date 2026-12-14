@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The waist is the main unresolved fit problem during a step",
-  "brief": "The gear stayed clear on both recordings, but the waist can cross the body when it rides up in the drawing. The video gives no measured shift. The separate 120 kg balance check still fails at 8.60% against a 10% target.",
+  "focus": "Does the waist need to tilt in the model?",
+  "brief": "The current drawing moves the waist without letting it turn. We are separating tilt from travel direction while keeping the gear and band sizes fixed. The 120 kg balance check remains unresolved.",
   "roles": [
     {
       "name": "Project lead",
@@ -22,6 +22,26 @@
     }
   ],
   "tasks": [
+    {
+      "id": 100,
+      "title": "Check the directions between pelvis and torso",
+      "owner": 2,
+      "state": "Active",
+      "finding": "The endpoints gave very different answers on the same step.",
+      "next": "Check whether intermediate directions still leave the waist crossing the body.",
+      "source": "",
+      "ask": ""
+    },
+    {
+      "id": 99,
+      "title": "Separate waist movement from tilt",
+      "owner": 1,
+      "state": "Active",
+      "finding": "The current model slides the waist without changing its orientation.",
+      "next": "Keep the band size and centre fixed across three tilt assumptions. Count new failures as well as improvements.",
+      "source": "",
+      "ask": ""
+    },
     {
       "id": 98,
       "title": "Count gear and harness conflicts together",
@@ -1004,6 +1024,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 99,
+      "text": "Opened a paired motion comparison. Keep the original drawing unless tilt reduces issues without introducing new ones."
+    },
     {
       "date": "2026-12-14",
       "id": 98,
