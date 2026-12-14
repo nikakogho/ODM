@@ -31,7 +31,7 @@ For each prepared start we moved each virtual pull point along its initial line 
 | 50 mm | 4 of 88 | 472 of 472 |
 | 100 mm | 88 of 88 | 472 of 472 |
 
-The [calculation](../scripts/pulse_geometry.py) sampled rises through 300 mm in 50 mm increments. **100 mm was the first tested rise to reverse the sign everywhere.** The points also moved outward and toward the wall. This is a choice for the next virtual comparison. The replay omitted changes in tension, body motion, carried mass, fit and clearance. An actual change in the simulated geometry needs its own equilibrium check and new runs.
+The [calculation](../scripts/pulse_geometry.py) sampled rises through 300 mm in 50 mm increments. **100 mm was the first tested rise to reverse the sign everywhere.** The points also moved outward and toward the wall. This is a choice for the next virtual comparison. The replay omitted changes in tension, body motion, carried mass, fit and clearance. The [new equilibrium checks and moving trials](raised-response.md) found a delay in the tilt fault. All 16 disturbed climbs still failed.
 
 ## Verification and stopping rule
 

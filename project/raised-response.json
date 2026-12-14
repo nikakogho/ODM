@@ -1,0 +1,4184 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/raised_response.py": "c569c403f1a4acaed3155db3b686368a0be20ba9b11cda22bc56936a386e9260",
+    "scripts/contact_passive.py": "1b4a3b5d27b959c44ded47331303a292656b5fbcbc7e8bdedbb22a810b5b0682",
+    "scripts/roll_cases.py": "f6d889b31bcc36512318d6fb0a4b520ea37b0063e97581f82c927b62c033b53c"
+  },
+  "plan": {
+    "riseMm": 100,
+    "experiment": {
+      "startS": 1.5,
+      "releaseS": 2.5,
+      "peakS": 2.0,
+      "modes": [
+        "separate",
+        "shared"
+      ],
+      "profile": "Squared sine over one second, zero outside. Same peak and first-second integral.",
+      "stop": "First fault, numerical gate failure, or normal termination. No post-fault assessment.",
+      "grid": {
+        "axis": "world Z",
+        "equipment": 40,
+        "kg": [
+          60,
+          120
+        ],
+        "lower": 0.4,
+        "scale": 0.9,
+        "signs": [
+          0,
+          1,
+          -1
+        ],
+        "steps": [
+          0.0005,
+          0.00025
+        ],
+        "maxCases": 12,
+        "caseSeconds": 600,
+        "batchSeconds": 1800,
+        "question": "Does a sideways moment expose unequal tensions in the existing two-drive model?",
+        "control": "Keep previous wave, amplitude, onset, support and controller. No tuning."
+      }
+    },
+    "modes": [
+      "separate",
+      "shared"
+    ],
+    "maxCases": 24,
+    "adjustment": "Use the mass-specific initial directions from the frozen pose comparison.",
+    "gate": "Require original initialization checks and the same two-contact start procedure."
+  },
+  "starts": [
+    {
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7942627693054125e-13,
+          0.020649645692167373,
+          0.47648701678944244
+        ],
+        [
+          -2.0378058297654137e-13,
+          0.7687727630945167,
+          0.42339853584586273
+        ]
+      ],
+      "wrenchError": 1.8059331807762646e-11,
+      "eyeM": [
+        [
+          -0.36661654569390806,
+          1.209616369619619,
+          7.559466323916506
+        ],
+        [
+          0.36661654569400115,
+          1.2096163696192508,
+          7.559466323916496
+        ]
+      ],
+      "comM": [
+        4.276064088271269e-14,
+        1.2129784728734512,
+        7.554999447086189
+      ],
+      "loads": [
+        65.13710665929827,
+        33.690408499600366
+      ],
+      "kg": 60,
+      "dt": 0.0005
+    },
+    {
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7942627693054125e-13,
+          0.020649645692167373,
+          0.47648701678944244
+        ],
+        [
+          -2.0378058297654137e-13,
+          0.7687727630945167,
+          0.42339853584586273
+        ]
+      ],
+      "wrenchError": 1.8059331807762646e-11,
+      "eyeM": [
+        [
+          -0.36661654569390806,
+          1.209616369619619,
+          7.559466323916506
+        ],
+        [
+          0.36661654569400115,
+          1.2096163696192508,
+          7.559466323916496
+        ]
+      ],
+      "comM": [
+        4.276064088271269e-14,
+        1.2129784728734512,
+        7.554999447086189
+      ],
+      "loads": [
+        65.13710665929827,
+        33.690408499600366
+      ],
+      "kg": 60,
+      "dt": 0.00025
+    },
+    {
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7922327659058644e-13,
+          0.02145330153966457,
+          0.48830051148454146
+        ],
+        [
+          -2.0403687894224788e-13,
+          0.7697266044443715,
+          0.43737262363527696
+        ]
+      ],
+      "wrenchError": 8.824585506772564e-11,
+      "eyeM": [
+        [
+          -0.36666506322224635,
+          1.22363014944213,
+          7.549083907174438
+        ],
+        [
+          0.3666650632222895,
+          1.2236301494417692,
+          7.549083907174436
+        ]
+      ],
+      "comM": [
+        3.703744182433853e-14,
+        1.211557401118369,
+        7.557167635186525
+      ],
+      "loads": [
+        81.40992746538345,
+        82.46351128661011
+      ],
+      "kg": 120,
+      "dt": 0.0005
+    },
+    {
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "ready": true,
+      "gates": {
+        "linear_acceleration": true,
+        "angular_acceleration": true,
+        "speed": true,
+        "angular_speed": true,
+        "joint_gap": true
+      },
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "startFault": "NONE",
+      "tips": [
+        [
+          1.7922327659058644e-13,
+          0.02145330153966457,
+          0.48830051148454146
+        ],
+        [
+          -2.0403687894224788e-13,
+          0.7697266044443715,
+          0.43737262363527696
+        ]
+      ],
+      "wrenchError": 8.824585506772564e-11,
+      "eyeM": [
+        [
+          -0.36666506322224635,
+          1.22363014944213,
+          7.549083907174438
+        ],
+        [
+          0.3666650632222895,
+          1.2236301494417692,
+          7.549083907174436
+        ]
+      ],
+      "comM": [
+        3.703744182433853e-14,
+        1.211557401118369,
+        7.557167635186525
+      ],
+      "loads": [
+        81.40992746538345,
+        82.46351128661011
+      ],
+      "kg": 120,
+      "dt": 0.00025
+    }
+  ],
+  "shifts": [
+    {
+      "kg": 60,
+      "dt": 0.0005,
+      "eyeChangeMm": [
+        [
+          -11.616545693950375,
+          100.01494721806536,
+          12.751061696484989
+        ],
+        [
+          11.61654569395887,
+          100.01494721806492,
+          12.751061696480548
+        ]
+      ],
+      "originalBelowMm": 103.36210323299811,
+      "raisedBelowMm": 3.362103253832238,
+      "comShiftMm": 0.030169177260166664,
+      "originalNormalN": [
+        62.18367097936038,
+        37.43002586438671
+      ],
+      "newNormalN": [
+        65.13710665929827,
+        33.690408499600366
+      ],
+      "contactShiftMm": 0.22310296705616012,
+      "spanChangeMm": -1.1102230246251565e-13
+    },
+    {
+      "kg": 60,
+      "dt": 0.00025,
+      "eyeChangeMm": [
+        [
+          -11.616545693950375,
+          100.01494721806536,
+          12.751061696484989
+        ],
+        [
+          11.61654569395887,
+          100.01494721806492,
+          12.751061696480548
+        ]
+      ],
+      "originalBelowMm": 103.36210323299811,
+      "raisedBelowMm": 3.362103253832238,
+      "comShiftMm": 0.030169177260166664,
+      "originalNormalN": [
+        62.18367097936038,
+        37.43002586438671
+      ],
+      "newNormalN": [
+        65.13710665929827,
+        33.690408499600366
+      ],
+      "contactShiftMm": 0.22310296705616012,
+      "spanChangeMm": -1.1102230246251565e-13
+    },
+    {
+      "kg": 120,
+      "dt": 0.0005,
+      "eyeChangeMm": [
+        [
+          -11.66506322226757,
+          100.00759691615424,
+          13.108575484253038
+        ],
+        [
+          11.66506322226829,
+          100.00759691615468,
+          13.108575484250373
+        ]
+      ],
+      "originalBelowMm": 87.92725141356583,
+      "raisedBelowMm": -12.07274832376104,
+      "comShiftMm": 0.04265971354846264,
+      "originalNormalN": [
+        76.67116701883359,
+        88.46160825209282
+      ],
+      "newNormalN": [
+        81.40992746538345,
+        82.46351128661011
+      ],
+      "contactShiftMm": 0.3578970323474893,
+      "spanChangeMm": 0.0
+    },
+    {
+      "kg": 120,
+      "dt": 0.00025,
+      "eyeChangeMm": [
+        [
+          -11.66506322226757,
+          100.00759691615424,
+          13.108575484253038
+        ],
+        [
+          11.66506322226829,
+          100.00759691615468,
+          13.108575484250373
+        ]
+      ],
+      "originalBelowMm": 87.92725141356583,
+      "raisedBelowMm": -12.07274832376104,
+      "comShiftMm": 0.04265971354846264,
+      "originalNormalN": [
+        76.67116701883359,
+        88.46160825209282
+      ],
+      "newNormalN": [
+        81.40992746538345,
+        82.46351128661011
+      ],
+      "contactShiftMm": 0.3578970323474893,
+      "spanChangeMm": 0.0
+    }
+  ],
+  "rows": [
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "d372ed3ca4dc05b78959587562e99add89061d147f7d67e962a27937e933c3ca"
+      },
+      "framesHash": "66cc3df201ba7f8d222ef01fc9f2fa6422aec59670261f699e62f2e27b00c08f",
+      "sensorsHash": "3bd303ce94fbecc761dfc0e721e6b590fcbc10e1257b50e89a3aec05da3e98c5",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 2.3967533735458346e-08,
+      "endS": 11.32,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0023868974983787946,
+        "maximum_rotor_residual_j": 3.353761712787673e-12,
+        "maximum_body_residual_j": 4.083185103809228e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4944416371681821,
+      "maxRiseM": 0.5667317195098525,
+      "throughS": 11.32,
+      "releaseRad": 1.8879872850974377e-05,
+      "peakAfterRad": 0.000402250573134107,
+      "peakAfterS": 7.675,
+      "finalRad": 0.0003266782366893881,
+      "peakRad": 0.000402250573134107,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.3405170401775657,
+      "losses": 0,
+      "maxUse": 0.07994847566741108
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "9855bef9eb58f17cbb440fc643bdcf7f3266b77295a96a2f19a72001346836f2"
+      },
+      "framesHash": "d01df728c750ddcc6b64629f0d5278d147b879d124c700300503379919c3e752",
+      "sensorsHash": "ce2b485bececa02f5df2aea4d19ddabd9cc15faa87ae33522ae932d901a31d83",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 2.5400421321819522e-08,
+      "endS": 11.315,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0011139221533311477,
+        "maximum_rotor_residual_j": 5.5706550483591855e-12,
+        "maximum_body_residual_j": 1.9469221115286928e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4944507493276695,
+      "maxRiseM": 0.5666975277817665,
+      "throughS": 11.315,
+      "releaseRad": 1.8874512664138076e-05,
+      "peakAfterRad": 0.00040218812744919247,
+      "peakAfterS": 7.67,
+      "finalRad": 0.00032668566888980163,
+      "peakRad": 0.00040218812744919247,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.3405165509966768,
+      "losses": 0,
+      "maxUse": 0.07994907759258818
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "3deff9c23d2cb3b4025e7b67e5d230789d4e738b63f63ad2c7ff402380fca155"
+      },
+      "framesHash": "531b3d52a845d965ad376f81466cb1cc2fcfd305a349968f02f5ba2306a09f42",
+      "sensorsHash": "a2f4f0d8ee6eb643cf3d118201ed9a552b18c7918ea02c128271fe6b8c7c56c2",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 5.45489253767073e-08,
+      "endS": 10.575000000000001,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002601521071511764,
+        "maximum_rotor_residual_j": 5.5706550483591855e-12,
+        "maximum_body_residual_j": 9.599596069165273e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4976278768890645,
+      "maxRiseM": 0.5505813868552802,
+      "throughS": 10.575000000000001,
+      "releaseRad": 0.00020491465217740637,
+      "peakAfterRad": 0.0010171992449071667,
+      "peakAfterS": 7.1000000000000005,
+      "finalRad": 0.0005901049771212606,
+      "peakRad": 0.0010171992449071667,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.47324630384209243,
+      "losses": 0,
+      "maxUse": 0.1577536152771064
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b3c98d1cf2a4159d48a2c863f894c518d7a9c42937dfac7ae0d14ee62c9b8845"
+      },
+      "framesHash": "ea0856f5754d31134973ecad119d5bcad74169e849e13c5a3caf059ec4f46192",
+      "sensorsHash": "b5959c21f8993be25114aa5ff5f945a9137ed107690404adb1162f9bc6bd53a9",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 9.084528507230516e-08,
+      "endS": 10.575000000000001,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.001238300088861132,
+        "maximum_rotor_residual_j": 5.9117155615240335e-12,
+        "maximum_body_residual_j": 4.685420208261348e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4976313376258765,
+      "maxRiseM": 0.5505633759104789,
+      "throughS": 10.575000000000001,
+      "releaseRad": 0.0002050311752360957,
+      "peakAfterRad": 0.0010168691402648034,
+      "peakAfterS": 7.1000000000000005,
+      "finalRad": 0.000590121167078436,
+      "peakRad": 0.0010168691402648034,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.47325717958020314,
+      "losses": 0,
+      "maxUse": 0.15775843922622917
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "d372ed3ca4dc05b78959587562e99add89061d147f7d67e962a27937e933c3ca"
+      },
+      "framesHash": "180755f508eb0b82d63762983dce64ea2b0ca15556f56c0b967c3a5e61cf23ca",
+      "sensorsHash": "19f01a9b6d0d8146dd2c7c71c6159b7bc72d0aa26c2e387f662bc1d35068604a",
+      "appliedImpulseNms": 7.354987500000021,
+      "maxSentGapA": 2.370140339873773,
+      "endS": 3.1350000000000002,
+      "tripS": 3.1350000000000002,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002262199369957492,
+        "maximum_rotor_residual_j": 2.7000623958883807e-13,
+        "maximum_body_residual_j": 4.034796347696101e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.1350000000000002,
+      "releaseRad": 0.09606051259923726,
+      "peakAfterRad": 0.20078877191815367,
+      "peakAfterS": 3.1350000000000002,
+      "finalRad": 0.20078877191815367,
+      "peakRad": 0.20078877191815367,
+      "rateAtEnd": 0.1718924487973826,
+      "minimumShare": 0.33828415866356426,
+      "losses": 0,
+      "maxUse": 0.07994847566741108,
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.144024705067434,
+        "minNms": 4.044175538187057,
+        "lastNms": 4.173858689782421,
+        "estimatedLineNms": -0.025874932501116638,
+        "mostOpposingNms": -0.12124803115462757,
+        "maxDiscrepancyNms": 0.05570891721610352,
+        "opposingFrames": 16
+      },
+      "matched": {
+        "oldTripS": 2.785,
+        "throughS": 2.785,
+        "raisedRad": 0.14265386735630675,
+        "oldReleaseRad": 0.11532416788716997,
+        "moments": {
+          "throughS": 2.7800000000000002,
+          "n": 15,
+          "netNms": -0.1205362979677392,
+          "equalNms": -0.13186552917499614,
+          "gapNms": 0.011329231207256962,
+          "minimumNm": -0.7236156293830049,
+          "maximumNm": -0.059544273995982167,
+          "belowAtReleaseMm": 3.041745268700047
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "d372ed3ca4dc05b78959587562e99add89061d147f7d67e962a27937e933c3ca"
+      },
+      "framesHash": "6e6a9f2a6ac79ee748ba04a19a6562fd90c738216fc44e61fb8014f5c55607ed",
+      "sensorsHash": "7e9527816e3ca1a99916a13a245038e9c84cfade138bbe32fd54907a0e464cb1",
+      "appliedImpulseNms": -7.354987500000021,
+      "maxSentGapA": 2.370140339905708,
+      "endS": 3.1350000000000002,
+      "tripS": 3.1350000000000002,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0022621993696866757,
+        "maximum_rotor_residual_j": 3.694822225952521e-13,
+        "maximum_body_residual_j": 4.034798166685505e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.1350000000000002,
+      "releaseRad": 0.09606051259793953,
+      "peakAfterRad": 0.20078877191431735,
+      "peakAfterS": 3.1350000000000002,
+      "finalRad": 0.20078877191431735,
+      "peakRad": 0.20078877191431735,
+      "rateAtEnd": 0.17189244879306642,
+      "minimumShare": 0.3382841586636523,
+      "losses": 0,
+      "maxUse": 0.07994847566741108,
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.144024704997587,
+        "minNms": 4.044175538099515,
+        "lastNms": 4.173858689683675,
+        "estimatedLineNms": -0.025874932533266982,
+        "mostOpposingNms": -0.12124803116139418,
+        "maxDiscrepancyNms": 0.055708917219354316,
+        "opposingFrames": 16
+      },
+      "matched": {
+        "oldTripS": 2.785,
+        "throughS": 2.785,
+        "raisedRad": 0.14265386735399604,
+        "oldReleaseRad": 0.11532416788614172,
+        "moments": {
+          "throughS": 2.7800000000000002,
+          "n": 15,
+          "netNms": -0.12053629796645225,
+          "equalNms": -0.13186552919053657,
+          "gapNms": 0.011329231224084324,
+          "minimumNm": -0.7236156293916451,
+          "maximumNm": -0.059544274096538174,
+          "belowAtReleaseMm": 3.0417452687144797
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "9855bef9eb58f17cbb440fc643bdcf7f3266b77295a96a2f19a72001346836f2"
+      },
+      "framesHash": "3bd2912633238d697b29a6fdbd02b5f6fbf124938568538b97b8ea8e73b1e98c",
+      "sensorsHash": "10dad2b0b14b7bdf5990d9f4881abd68e99a9452bca5772fd81ebefb25eb8a92",
+      "appliedImpulseNms": 7.354987499999969,
+      "maxSentGapA": 2.3713999675241304,
+      "endS": 3.13,
+      "tripS": 3.13,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0010457911945586055,
+        "maximum_rotor_residual_j": 2.2737367544323206e-13,
+        "maximum_body_residual_j": 1.8468251710146433e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.13,
+      "releaseRad": 0.09609235759780094,
+      "peakAfterRad": 0.2000116442514053,
+      "peakAfterS": 3.13,
+      "finalRad": 0.2000116442514053,
+      "peakRad": 0.2000116442514053,
+      "rateAtEnd": 0.17180298956271065,
+      "minimumShare": 0.33833076598429246,
+      "losses": 0,
+      "maxUse": 0.07994907759258818,
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.145785745961987,
+        "minNms": 4.045792764246483,
+        "lastNms": 4.175516500208316,
+        "estimatedLineNms": -0.026114076501853253,
+        "mostOpposingNms": -0.1213995168287269,
+        "maxDiscrepancyNms": 0.05584483074818157,
+        "opposingFrames": 16
+      },
+      "matched": {
+        "oldTripS": 2.785,
+        "throughS": 2.785,
+        "raisedRad": 0.14270436940781484,
+        "oldReleaseRad": 0.11536612296240424,
+        "moments": {
+          "throughS": 2.7800000000000002,
+          "n": 15,
+          "netNms": -0.12068163383265301,
+          "equalNms": -0.1319756998282155,
+          "gapNms": 0.0112940659955625,
+          "minimumNm": -0.7244195229467891,
+          "maximumNm": -0.05985766467401277,
+          "belowAtReleaseMm": 3.041555874122359
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "9855bef9eb58f17cbb440fc643bdcf7f3266b77295a96a2f19a72001346836f2"
+      },
+      "framesHash": "7ef956a0a567c1ea41f2dceb0ac296dadd63851422bc13fba7d0c4651b80bc75",
+      "sensorsHash": "10fd9e796edd4d8fa5374b5a23ad477607c1b1e6efa20ac3bea19580e405a4ec",
+      "appliedImpulseNms": -7.354987499999969,
+      "maxSentGapA": 2.371399967589692,
+      "endS": 3.13,
+      "tripS": 3.13,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0010457911944026209,
+        "maximum_rotor_residual_j": 5.968558980384842e-13,
+        "maximum_body_residual_j": 1.846821987783187e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.13,
+      "releaseRad": 0.09609235759761794,
+      "peakAfterRad": 0.20001164425000967,
+      "peakAfterS": 3.13,
+      "finalRad": 0.20001164425000967,
+      "peakRad": 0.20001164425000967,
+      "rateAtEnd": 0.17180298956047296,
+      "minimumShare": 0.3383307659844346,
+      "losses": 0,
+      "maxUse": 0.07994907759258818,
+      "coast": {
+        "throughS": 3.12,
+        "n": 32,
+        "atReleaseNms": 4.145785745929462,
+        "minNms": 4.045792764212848,
+        "lastNms": 4.175516500155085,
+        "estimatedLineNms": -0.02611407652345859,
+        "mostOpposingNms": -0.12139951685166807,
+        "maxDiscrepancyNms": 0.05584483074908169,
+        "opposingFrames": 16
+      },
+      "matched": {
+        "oldTripS": 2.785,
+        "throughS": 2.785,
+        "raisedRad": 0.14270436940718,
+        "oldReleaseRad": 0.1153661229617449,
+        "moments": {
+          "throughS": 2.7800000000000002,
+          "n": 15,
+          "netNms": -0.12068163385699819,
+          "equalNms": -0.13197569984491908,
+          "gapNms": 0.011294065987920895,
+          "minimumNm": -0.7244195229041281,
+          "maximumNm": -0.05985766451456698,
+          "belowAtReleaseMm": 3.0415558741294646
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "3deff9c23d2cb3b4025e7b67e5d230789d4e738b63f63ad2c7ff402380fca155"
+      },
+      "framesHash": "bd163872b1976f8c7fa119d0161feedd2544c4cc5cd6adf12b4c7c74abc0ebda",
+      "sensorsHash": "3f988f2d0b812baddba76e19e5de5667055fe4a4edc66a394c251393588d78de",
+      "appliedImpulseNms": 14.709975000000043,
+      "maxSentGapA": 3.2307302522786507,
+      "endS": 2.895,
+      "tripS": 2.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0027974368005051135,
+        "maximum_rotor_residual_j": 4.831690603168681e-13,
+        "maximum_body_residual_j": 9.75487182586221e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 2.895,
+      "releaseRad": 0.1248055392496626,
+      "peakAfterRad": 0.20025765442417903,
+      "peakAfterS": 2.895,
+      "finalRad": 0.20025765442417903,
+      "peakRad": 0.20025765442417903,
+      "rateAtEnd": 0.209527233038265,
+      "minimumShare": 0.491389310121511,
+      "losses": 0,
+      "maxUse": 0.15607111876954666,
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.793569569352716,
+        "minNms": 8.67119026712329,
+        "lastNms": 9.1127619573375,
+        "estimatedLineNms": 0.26478351830184066,
+        "mostOpposingNms": -0.14001967260771267,
+        "maxDiscrepancyNms": 0.05440886968294423,
+        "opposingFrames": 8
+      },
+      "matched": {
+        "oldTripS": 2.625,
+        "throughS": 2.625,
+        "raisedRad": 0.14765517726093597,
+        "oldReleaseRad": 0.15742742880798707,
+        "moments": {
+          "throughS": 2.62,
+          "n": 7,
+          "netNms": -0.13661002471852102,
+          "equalNms": -0.13680487960261947,
+          "gapNms": 0.00019485488409845802,
+          "minimumNm": -1.8187006121531795,
+          "maximumNm": -0.32051762908946557,
+          "belowAtReleaseMm": -12.878281620893217
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "3deff9c23d2cb3b4025e7b67e5d230789d4e738b63f63ad2c7ff402380fca155"
+      },
+      "framesHash": "61d69ea8fb9e2fc0378c3528f9c183126bf31971363e4392218ee1e32e70b5af",
+      "sensorsHash": "3c7df826f7b59932712fcf2c77c56a5c33ba4e5d0e51c0a0aeda69eb5c83d3f0",
+      "appliedImpulseNms": -14.709975000000043,
+      "maxSentGapA": 3.230730252360768,
+      "endS": 2.895,
+      "tripS": 2.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002797436799560508,
+        "maximum_rotor_residual_j": 1.2221335055073723e-12,
+        "maximum_body_residual_j": 9.754875463841017e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 2.895,
+      "releaseRad": 0.1248055392501872,
+      "peakAfterRad": 0.2002576544242361,
+      "peakAfterS": 2.895,
+      "finalRad": 0.2002576544242361,
+      "peakRad": 0.2002576544242361,
+      "rateAtEnd": 0.20952723303767726,
+      "minimumShare": 0.4913893101215073,
+      "losses": 0,
+      "maxUse": 0.1560711187695522,
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.793569569341877,
+        "minNms": 8.671190267109791,
+        "lastNms": 9.112761957314913,
+        "estimatedLineNms": 0.2647835182868204,
+        "mostOpposingNms": -0.1400196726073233,
+        "maxDiscrepancyNms": 0.054408869686215666,
+        "opposingFrames": 8
+      },
+      "matched": {
+        "oldTripS": 2.625,
+        "throughS": 2.625,
+        "raisedRad": 0.14765517726135263,
+        "oldReleaseRad": 0.15742742880786087,
+        "moments": {
+          "throughS": 2.62,
+          "n": 7,
+          "netNms": -0.13661002471993697,
+          "equalNms": -0.13680487960887958,
+          "gapNms": 0.00019485488894259721,
+          "minimumNm": -1.8187006121157765,
+          "maximumNm": -0.32051762897617664,
+          "belowAtReleaseMm": -12.87828162089999
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b3c98d1cf2a4159d48a2c863f894c518d7a9c42937dfac7ae0d14ee62c9b8845"
+      },
+      "framesHash": "41846d4a34dfbaadb5d2608b0adc33b274171bc04b747fd954c4b10a53f2b6df",
+      "sensorsHash": "9f7ecd8250dd01576436f2647b83dd6c205650a3670a8722bdcb1b853e8679d2",
+      "appliedImpulseNms": 14.709974999999938,
+      "maxSentGapA": 3.232020141802444,
+      "endS": 2.895,
+      "tripS": 2.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0012984655922894466,
+        "maximum_rotor_residual_j": 1.5916157281026244e-12,
+        "maximum_body_residual_j": 4.629558588931104e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 2.895,
+      "releaseRad": 0.12483420481144177,
+      "peakAfterRad": 0.2003042766041618,
+      "peakAfterS": 2.895,
+      "finalRad": 0.2003042766041618,
+      "peakRad": 0.2003042766041618,
+      "rateAtEnd": 0.20958095193116433,
+      "minimumShare": 0.4913864389613057,
+      "losses": 0,
+      "maxUse": 0.15607497263567102,
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.795748400259619,
+        "minNms": 8.673116586833927,
+        "lastNms": 9.11490714744799,
+        "estimatedLineNms": 0.26433343428328326,
+        "mostOpposingNms": -0.1403076130694393,
+        "maxDiscrepancyNms": 0.054825312905088186,
+        "opposingFrames": 8
+      },
+      "matched": {
+        "oldTripS": 2.625,
+        "throughS": 2.625,
+        "raisedRad": 0.14768869025213974,
+        "oldReleaseRad": 0.1574586664713983,
+        "moments": {
+          "throughS": 2.62,
+          "n": 7,
+          "netNms": -0.13686864775032576,
+          "equalNms": -0.13684537384303763,
+          "gapNms": -2.327390728812189e-05,
+          "minimumNm": -1.8212851539253734,
+          "maximumNm": -0.32207726081941246,
+          "belowAtReleaseMm": -12.878628000870474
+        }
+      }
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b3c98d1cf2a4159d48a2c863f894c518d7a9c42937dfac7ae0d14ee62c9b8845"
+      },
+      "framesHash": "e802b46e9826621f6ac4cefbf7b95d8c26b3fa2165eecd76a28173e6b131881d",
+      "sensorsHash": "9a3e2e80560575e57a717275c4ff7538d45f0de96ee4dca746869cbf511b7a4a",
+      "appliedImpulseNms": -14.709974999999938,
+      "maxSentGapA": 3.232020141729155,
+      "endS": 2.895,
+      "tripS": 2.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0012984655925689253,
+        "maximum_rotor_residual_j": 9.379164112033322e-13,
+        "maximum_body_residual_j": 4.629560862667859e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 2.895,
+      "releaseRad": 0.12483420481196228,
+      "peakAfterRad": 0.20030427660418504,
+      "peakAfterS": 2.895,
+      "finalRad": 0.20030427660418504,
+      "peakRad": 0.20030427660418504,
+      "rateAtEnd": 0.20958095193073797,
+      "minimumShare": 0.4913864389613179,
+      "losses": 0,
+      "maxUse": 0.15607497263571285,
+      "coast": {
+        "throughS": 2.88,
+        "n": 20,
+        "atReleaseNms": 8.795748400245476,
+        "minNms": 8.6731165868162,
+        "lastNms": 9.114907147424319,
+        "estimatedLineNms": 0.26433343426122125,
+        "mostOpposingNms": -0.14030761308072615,
+        "maxDiscrepancyNms": 0.05482531291762183,
+        "opposingFrames": 8
+      },
+      "matched": {
+        "oldTripS": 2.625,
+        "throughS": 2.625,
+        "raisedRad": 0.14768869025254308,
+        "oldReleaseRad": 0.1574586664716053,
+        "moments": {
+          "throughS": 2.62,
+          "n": 7,
+          "netNms": -0.13686864776010396,
+          "equalNms": -0.13684537384871595,
+          "gapNms": -2.3273911388020695e-05,
+          "minimumNm": -1.8212851536616768,
+          "maximumNm": -0.3220772612221481,
+          "belowAtReleaseMm": -12.878628000878912
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "b95d739e95384d3cdeb194283dad16ec06eabfaa9d5cf2951d2bd8630a7bf28d"
+      },
+      "framesHash": "69b6f76e680949bc2428d5bce5a1bfd6e34e048648304dba11b3fdeefca7035e",
+      "sensorsHash": "f6476d81a374ec5329645290cb2a0576ca7b06a25f8dc7eb34a57a5dbf5d3e26",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 11.32,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002386897502889729,
+        "maximum_rotor_residual_j": 5.002220859751105e-12,
+        "maximum_body_residual_j": 4.083170551894e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.4944416371682221,
+      "maxRiseM": 0.5667317195097028,
+      "throughS": 11.32,
+      "releaseRad": 1.887987285102988e-05,
+      "peakAfterRad": 0.00040225057313364855,
+      "peakAfterS": 7.675,
+      "finalRad": 0.00032667823668946583,
+      "peakRad": 0.00040225057313364855,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.34051704017756856,
+      "losses": 0,
+      "maxUse": 0.0799484756674022
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "a9143914b4504f1f02c9f55dc93663c28fd120c93d3f893c209116118a9f31c6"
+      },
+      "framesHash": "8013ab3fe052adb4c9fafcc7d2cff043463d718814bc8cefe3c1651654a1a9fa",
+      "sensorsHash": "ef7382c9ec0e24b71d216bd9f39ed724706fc385722c87334f2c497d62cdee9d",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 11.315,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0011139221550801482,
+        "maximum_rotor_residual_j": 3.637978807091713e-12,
+        "maximum_body_residual_j": 1.946899601534824e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49445074932767863,
+      "maxRiseM": 0.5666975277818458,
+      "throughS": 11.315,
+      "releaseRad": 1.8874512664373995e-05,
+      "peakAfterRad": 0.0004021881274485952,
+      "peakAfterS": 7.67,
+      "finalRad": 0.0003266856688898646,
+      "peakRad": 0.0004021881274485952,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.3405165509966735,
+      "losses": 0,
+      "maxUse": 0.07994907759258967
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b8f7541b288920d0d41986c34cdabb5b9b1b0c8e611fa7f056766bf2b5cc3e50"
+      },
+      "framesHash": "abcaa9aa189b384cca714a5f0b7759c3cf7f6c35582fccfb29afafc145aa774d",
+      "sensorsHash": "66dd940878ce8bef3305cf5a7a3d1e18a41df55b464ba2fe4f45a6ec447269a0",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 10.575000000000001,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002601521068822667,
+        "maximum_rotor_residual_j": 7.617018127348274e-12,
+        "maximum_body_residual_j": 9.599611075827852e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49762787688908716,
+      "maxRiseM": 0.5505813868550977,
+      "throughS": 10.575000000000001,
+      "releaseRad": 0.00020491465217685126,
+      "peakAfterRad": 0.0010171992449062924,
+      "peakAfterS": 7.1000000000000005,
+      "finalRad": 0.0005901049771224056,
+      "peakRad": 0.0010171992449062924,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.4732463038421821,
+      "losses": 0,
+      "maxUse": 0.15775361527701612
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 0,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "8d161abdbaa3558ed653f65690c7c1b87df9cd25c253da74a29dc3890a530d13"
+      },
+      "framesHash": "9fe720622caacb29f5c340d4d6948a104a475cafcc5ad4c42700c456c49b9736",
+      "sensorsHash": "638d85905a5fcf2a2c419ad71a9ec2e1a834bf41fc8f97d882057b9e01a03502",
+      "appliedImpulseNms": 0.0,
+      "maxSentGapA": 0.0,
+      "endS": 10.575000000000001,
+      "tripS": null,
+      "fault": "NONE",
+      "collectedTo": "I2_2C_SHORT_SUPPORTED_ASCENT_COMPLETE",
+      "executed": true,
+      "mission": true,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0012383000828369319,
+        "maximum_rotor_residual_j": 9.890754881780595e-12,
+        "maximum_body_residual_j": 4.6854315769451205e-06
+      },
+      "checks": {
+        "mission": true,
+        "initial_wrench": true,
+        "complete_audit": true,
+        "both_loaded": true,
+        "row_share": true,
+        "power": true,
+        "utilization": true,
+        "span": true
+      },
+      "missionChecks": {
+        "completed": true,
+        "terminal_brakes": true,
+        "numerical": true,
+        "expected_outcome": true,
+        "final_speed": true,
+        "final_angular_speed": true,
+        "no_ground": true,
+        "no_brace": true,
+        "retained_wall": true,
+        "rise_error": true,
+        "overshoot": true
+      },
+      "passed": true,
+      "finalRiseM": 0.49763133762580636,
+      "maxRiseM": 0.550563375910333,
+      "throughS": 10.575000000000001,
+      "releaseRad": 0.00020503117523481895,
+      "peakAfterRad": 0.0010168691402627492,
+      "peakAfterS": 7.1000000000000005,
+      "finalRad": 0.0005901211670767659,
+      "peakRad": 0.0010168691402627492,
+      "rateAtEnd": 0.0,
+      "minimumShare": 0.4732571795802447,
+      "losses": 0,
+      "maxUse": 0.15775843922612887
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "b95d739e95384d3cdeb194283dad16ec06eabfaa9d5cf2951d2bd8630a7bf28d"
+      },
+      "framesHash": "58a67879b37caf43cf0d82b7e7ab0a8001638ad7ecd96976ad96b7cce627db3e",
+      "sensorsHash": "ed28388ae349eb2c014ba1dbd844422e62daddc3fa2085139e3a70b0a62a70a9",
+      "appliedImpulseNms": 7.354987500000021,
+      "maxSentGapA": 0.0,
+      "endS": 5.165,
+      "tripS": 5.165,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002370994997822843,
+        "maximum_rotor_residual_j": 2.3874235921539366e-12,
+        "maximum_body_residual_j": 4.140011697018053e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 5.165,
+      "releaseRad": 0.03917225312264488,
+      "peakAfterRad": 0.2004174311380213,
+      "peakAfterS": 5.165,
+      "finalRad": 0.2004174311380213,
+      "peakRad": 0.2004174311380213,
+      "rateAtEnd": 0.08596091632472488,
+      "minimumShare": 0.34051704017756856,
+      "losses": 0,
+      "maxUse": 0.0799484756674022,
+      "coast": {
+        "throughS": 5.16,
+        "n": 134,
+        "atReleaseNms": 1.5267639292668371,
+        "minNms": 1.330505144988923,
+        "lastNms": 2.056961501740199,
+        "estimatedLineNms": 0.37205144406201845,
+        "mostOpposingNms": -0.2468660172232119,
+        "maxDiscrepancyNms": 0.1581461284113434,
+        "opposingFrames": 51
+      },
+      "matched": {
+        "oldTripS": 3.9650000000000003,
+        "throughS": 3.9650000000000003,
+        "raisedRad": 0.11450613127655529,
+        "oldReleaseRad": 0.041171960269251316,
+        "moments": {
+          "throughS": 3.96,
+          "n": 74,
+          "netNms": -0.18314053592850854,
+          "equalNms": 0.8263966263170898,
+          "gapNms": -1.0095371622455982,
+          "minimumNm": -0.417608271009982,
+          "maximumNm": 0.2792562445155795,
+          "belowAtReleaseMm": 3.3127450773059453
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "b95d739e95384d3cdeb194283dad16ec06eabfaa9d5cf2951d2bd8630a7bf28d"
+      },
+      "framesHash": "a747f2059b1ce2b2fcb6a49a6e96463093367bd85c6cc60f9fe1f2ed98dcc9dc",
+      "sensorsHash": "fc40452c73f9db2c547ff3e089c7147c1c7d2ae57aad622b74ba06df38f91e86",
+      "appliedImpulseNms": -7.354987500000021,
+      "maxSentGapA": 0.0,
+      "endS": 5.165,
+      "tripS": 5.165,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.002370994999592999,
+        "maximum_rotor_residual_j": 1.3073986337985843e-12,
+        "maximum_body_residual_j": 4.140025566812255e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 5.165,
+      "releaseRad": 0.03917225312400721,
+      "peakAfterRad": 0.2004174311344184,
+      "peakAfterS": 5.165,
+      "finalRad": 0.2004174311344184,
+      "peakRad": 0.2004174311344184,
+      "rateAtEnd": 0.08596091632261503,
+      "minimumShare": 0.34051704017756856,
+      "losses": 0,
+      "maxUse": 0.0799484756674022,
+      "coast": {
+        "throughS": 5.16,
+        "n": 134,
+        "atReleaseNms": 1.5267639292517836,
+        "minNms": 1.3305051449632619,
+        "lastNms": 2.056961501690243,
+        "estimatedLineNms": 0.37205144402216783,
+        "mostOpposingNms": -0.24686601724372503,
+        "maxDiscrepancyNms": 0.1581461284162915,
+        "opposingFrames": 51
+      },
+      "matched": {
+        "oldTripS": 3.9650000000000003,
+        "throughS": 3.9650000000000003,
+        "raisedRad": 0.11450613127512278,
+        "oldReleaseRad": 0.041171960270370137,
+        "moments": {
+          "throughS": 3.96,
+          "n": 74,
+          "netNms": -0.1831405359708512,
+          "equalNms": 0.8263966262290106,
+          "gapNms": -1.0095371621998617,
+          "minimumNm": -0.4176082709573734,
+          "maximumNm": 0.2792562444234079,
+          "belowAtReleaseMm": 3.312745077305168
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "a9143914b4504f1f02c9f55dc93663c28fd120c93d3f893c209116118a9f31c6"
+      },
+      "framesHash": "67cf6a20b94e7f08a390453e25955cecb04ae11740a1e184d79b9447e8f442b3",
+      "sensorsHash": "067276f51292bfb995a4d584637bb6281a4f60c0575833f48f10479573f2edab",
+      "appliedImpulseNms": 7.354987499999969,
+      "maxSentGapA": 0.0,
+      "endS": 5.16,
+      "tripS": 5.16,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.001098571315798083,
+        "maximum_rotor_residual_j": 1.9326762412674725e-12,
+        "maximum_body_residual_j": 1.9669948869704967e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 5.16,
+      "releaseRad": 0.03917964980179314,
+      "peakAfterRad": 0.20003679784019915,
+      "peakAfterS": 5.16,
+      "finalRad": 0.20003679784019915,
+      "peakRad": 0.20003679784019915,
+      "rateAtEnd": 0.08586566230273336,
+      "minimumShare": 0.3405165509966735,
+      "losses": 0,
+      "maxUse": 0.07994907759258967,
+      "coast": {
+        "throughS": 5.14,
+        "n": 133,
+        "atReleaseNms": 1.5269484977004222,
+        "minNms": 1.330755276064537,
+        "lastNms": 2.046610012170199,
+        "estimatedLineNms": 0.3629651269074108,
+        "mostOpposingNms": -0.24690232181849614,
+        "maxDiscrepancyNms": 0.15669638756236592,
+        "opposingFrames": 51
+      },
+      "matched": {
+        "oldTripS": 3.9650000000000003,
+        "throughS": 3.9650000000000003,
+        "raisedRad": 0.11452972769704864,
+        "oldReleaseRad": 0.04118110865535647,
+        "moments": {
+          "throughS": 3.96,
+          "n": 74,
+          "netNms": -0.18323896696058425,
+          "equalNms": 0.8265066142126759,
+          "gapNms": -1.00974558117326,
+          "minimumNm": -0.4175150581065452,
+          "maximumNm": 0.27911391117118,
+          "belowAtReleaseMm": 3.3127077187325993
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "f9986be22988cd90b7513d419b1aa8f21959781bbc1e80bfb62fd17603d891e4",
+      "initialHash": "60e083259d9641a2b97e4e342e1268fe959473852d7d95bd145ae7e49a453a7a",
+      "startHash": "2b6c09179a4c94a5f1444b2e8f72e9a54744c1175313170174b9fcd24723f96f",
+      "prefix": {
+        "count": 76,
+        "sha256": "a9143914b4504f1f02c9f55dc93663c28fd120c93d3f893c209116118a9f31c6"
+      },
+      "framesHash": "69876747e1debe764d0552ebd833ced29f2867bd7306b9aa648435515b02e82c",
+      "sensorsHash": "266f61620c03bb6c749a195fb0495ed757f3c72e0a527a0157cb57ceac47e71a",
+      "appliedImpulseNms": -7.354987499999969,
+      "maxSentGapA": 0.0,
+      "endS": 5.16,
+      "tripS": 5.16,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0010985713141878368,
+        "maximum_rotor_residual_j": 2.9558577807620168e-12,
+        "maximum_body_residual_j": 1.9669691937451717e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 5.16,
+      "releaseRad": 0.03917964980314915,
+      "peakAfterRad": 0.2000367978365377,
+      "peakAfterS": 5.16,
+      "finalRad": 0.2000367978365377,
+      "peakRad": 0.2000367978365377,
+      "rateAtEnd": 0.08586566230028081,
+      "minimumShare": 0.3405165509966735,
+      "losses": 0,
+      "maxUse": 0.07994907759258967,
+      "coast": {
+        "throughS": 5.14,
+        "n": 133,
+        "atReleaseNms": 1.5269484976868632,
+        "minNms": 1.3307552760419379,
+        "lastNms": 2.046610012119495,
+        "estimatedLineNms": 0.3629651268996049,
+        "mostOpposingNms": -0.24690232181869323,
+        "maxDiscrepancyNms": 0.15669638753302684,
+        "opposingFrames": 51
+      },
+      "matched": {
+        "oldTripS": 3.9650000000000003,
+        "throughS": 3.9650000000000003,
+        "raisedRad": 0.11452972769559779,
+        "oldReleaseRad": 0.04118110865647764,
+        "moments": {
+          "throughS": 3.96,
+          "n": 74,
+          "netNms": -0.18323896697417497,
+          "equalNms": 0.8265066141241101,
+          "gapNms": -1.009745581098285,
+          "minimumNm": -0.41751505801113353,
+          "maximumNm": 0.2791139113853376,
+          "belowAtReleaseMm": 3.3127077187325993
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b8f7541b288920d0d41986c34cdabb5b9b1b0c8e611fa7f056766bf2b5cc3e50"
+      },
+      "framesHash": "0180d00fede6df8f033a2db55411f4c3574b763a8ed2e99c523d6049f5d1bfb9",
+      "sensorsHash": "26c0f9c010403146af780c8eb4f02bb381cedf3f7378cd34983c6e05c698cf78",
+      "appliedImpulseNms": 14.709975000000043,
+      "maxSentGapA": 0.0,
+      "endS": 3.895,
+      "tripS": 3.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0027484881259745644,
+        "maximum_rotor_residual_j": 2.0463630789890885e-12,
+        "maximum_body_residual_j": 9.881602181849303e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.895,
+      "releaseRad": 0.059888580484752145,
+      "peakAfterRad": 0.2001201539215598,
+      "peakAfterS": 3.895,
+      "finalRad": 0.2001201539215598,
+      "peakRad": 0.2001201539215598,
+      "rateAtEnd": 0.13237648329237786,
+      "minimumShare": 0.48232809920381414,
+      "losses": 0,
+      "maxUse": 0.15793911402864386,
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246577149627221,
+        "minNms": 4.01051781812008,
+        "lastNms": 5.6465473561238975,
+        "estimatedLineNms": 1.269153488200119,
+        "mostOpposingNms": -0.27890827374624794,
+        "maxDiscrepancyNms": 0.1308167182965574,
+        "opposingFrames": 24
+      },
+      "matched": {
+        "oldTripS": 3.375,
+        "throughS": 3.375,
+        "raisedRad": 0.13297610562271062,
+        "oldReleaseRad": 0.06464546870659155,
+        "moments": {
+          "throughS": 3.36,
+          "n": 44,
+          "netNms": 0.030809405283732758,
+          "equalNms": 1.953641066114276,
+          "gapNms": -1.9228316608305431,
+          "minimumNm": -0.9073109911887514,
+          "maximumNm": 1.5179341209988593,
+          "belowAtReleaseMm": -12.301266986095571
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.0005,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "b8f7541b288920d0d41986c34cdabb5b9b1b0c8e611fa7f056766bf2b5cc3e50"
+      },
+      "framesHash": "b9862f3f20a9cbbc8ba5d8f52e9d5d77c47eb41dcde11f11e3699078d244b826",
+      "sensorsHash": "4f83177d1d620c402040814d5f341692c5a502e4aed20e2e9ffc8ff59e560baf",
+      "appliedImpulseNms": -14.709975000000043,
+      "maxSentGapA": 0.0,
+      "endS": 3.895,
+      "tripS": 3.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0027484881257746115,
+        "maximum_rotor_residual_j": 1.0800249583553523e-12,
+        "maximum_body_residual_j": 9.881649930321146e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.895,
+      "releaseRad": 0.05988858048612949,
+      "peakAfterRad": 0.20012015392051793,
+      "peakAfterS": 3.895,
+      "finalRad": 0.20012015392051793,
+      "peakRad": 0.20012015392051793,
+      "rateAtEnd": 0.13237648329131826,
+      "minimumShare": 0.48232809920372827,
+      "losses": 0,
+      "maxUse": 0.15793911402865754,
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246577149620892,
+        "minNms": 4.010517818101367,
+        "lastNms": 5.646547356088519,
+        "estimatedLineNms": 1.2691534881339355,
+        "mostOpposingNms": -0.27890827376998456,
+        "maxDiscrepancyNms": 0.13081671833369124,
+        "opposingFrames": 24
+      },
+      "matched": {
+        "oldTripS": 3.375,
+        "throughS": 3.375,
+        "raisedRad": 0.13297610562257767,
+        "oldReleaseRad": 0.06464546870776991,
+        "moments": {
+          "throughS": 3.36,
+          "n": 44,
+          "netNms": 0.030809405244061734,
+          "equalNms": 1.9536410660748234,
+          "gapNms": -1.9228316608307616,
+          "minimumNm": -0.9073109914971837,
+          "maximumNm": 1.5179341209258155,
+          "belowAtReleaseMm": -12.30126698609979
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "8d161abdbaa3558ed653f65690c7c1b87df9cd25c253da74a29dc3890a530d13"
+      },
+      "framesHash": "4d14e28310b5da7027df2eb5eaee3a5936c2f5bf0df4ceb53fe5d9eb4bba0c6d",
+      "sensorsHash": "9a3e3e05d518e63daed9169ef8733f996bc6b9a7b487f6e38f944e90d17df8a5",
+      "appliedImpulseNms": 14.709974999999938,
+      "maxSentGapA": 0.0,
+      "endS": 3.895,
+      "tripS": 3.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.001277387280746632,
+        "maximum_rotor_residual_j": 1.7053025658242404e-12,
+        "maximum_body_residual_j": 4.802534476766596e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.895,
+      "releaseRad": 0.05989911704488257,
+      "peakAfterRad": 0.20016163265714088,
+      "peakAfterS": 3.895,
+      "finalRad": 0.20016163265714088,
+      "peakRad": 0.20016163265714088,
+      "rateAtEnd": 0.1324087190421146,
+      "minimumShare": 0.48232229206445126,
+      "losses": 0,
+      "maxUse": 0.1579433500981579,
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246963007642677,
+        "minNms": 4.011149755964857,
+        "lastNms": 5.647865401108704,
+        "estimatedLineNms": 1.2691956609870187,
+        "mostOpposingNms": -0.27872752567370246,
+        "maxDiscrepancyNms": 0.13170673247900844,
+        "opposingFrames": 24
+      },
+      "matched": {
+        "oldTripS": 3.375,
+        "throughS": 3.375,
+        "raisedRad": 0.1330027525922256,
+        "oldReleaseRad": 0.0646603677824076,
+        "moments": {
+          "throughS": 3.36,
+          "n": 44,
+          "netNms": 0.030987008237018467,
+          "equalNms": 1.954285284425135,
+          "gapNms": -1.9232982761881166,
+          "minimumNm": -0.9067252451697527,
+          "maximumNm": 1.5177946016261785,
+          "belowAtReleaseMm": -12.30141132231366
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "dt": 0.00025,
+      "inputHash": "50194f9a0009f45222a3d24f76758ad8694f435320906c90b36b7a25d226a97d",
+      "initialHash": "12183fc76b0906421abc47182f9544760536708d252e4f56e2eded9f22e1ec48",
+      "startHash": "df43130ddedadd87d4558d757cd1b8dd751b2a569751b132811c2f937a4a3855",
+      "prefix": {
+        "count": 76,
+        "sha256": "8d161abdbaa3558ed653f65690c7c1b87df9cd25c253da74a29dc3890a530d13"
+      },
+      "framesHash": "5e60b4e7e945f8e23c67ba863a5268bd559bdf2e02969124fea5c34e01928086",
+      "sensorsHash": "741f9f4552cd440624f94afd119a73df9ac6e590d24e47c9f73b3da092e99dde",
+      "appliedImpulseNms": -14.709974999999938,
+      "maxSentGapA": 0.0,
+      "endS": 3.895,
+      "tripS": 3.895,
+      "fault": "BODY_TILT_LIMIT",
+      "collectedTo": "ComparisonEnd: fault",
+      "executed": false,
+      "mission": false,
+      "energyPass": true,
+      "energyJ": {
+        "maximum_interface_mismatch_j": 0.0012773872808219814,
+        "maximum_rotor_residual_j": 3.126388037344441e-12,
+        "maximum_body_residual_j": 4.8025231080828235e-06
+      },
+      "checks": null,
+      "missionChecks": null,
+      "passed": false,
+      "finalRiseM": null,
+      "maxRiseM": null,
+      "throughS": 3.895,
+      "releaseRad": 0.05989911704626261,
+      "peakAfterRad": 0.20016163265612238,
+      "peakAfterS": 3.895,
+      "finalRad": 0.20016163265612238,
+      "peakRad": 0.20016163265612238,
+      "rateAtEnd": 0.1324087190413652,
+      "minimumShare": 0.48232229206441973,
+      "losses": 0,
+      "maxUse": 0.15794335009825672,
+      "coast": {
+        "throughS": 3.88,
+        "n": 70,
+        "atReleaseNms": 4.246963007629242,
+        "minNms": 4.011149755945891,
+        "lastNms": 5.647865401079615,
+        "estimatedLineNms": 1.2691956609839903,
+        "mostOpposingNms": -0.2787275256796426,
+        "maxDiscrepancyNms": 0.13170673246638276,
+        "opposingFrames": 24
+      },
+      "matched": {
+        "oldTripS": 3.375,
+        "throughS": 3.375,
+        "raisedRad": 0.13300275259210217,
+        "oldReleaseRad": 0.06466036778357337,
+        "moments": {
+          "throughS": 3.36,
+          "n": 44,
+          "netNms": 0.030987008239453644,
+          "equalNms": 1.95428528438669,
+          "gapNms": -1.9232982761472364,
+          "minimumNm": -0.9067252450176966,
+          "maximumNm": 1.5177946012864822,
+          "belowAtReleaseMm": -12.3014113223171
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 0,
+      "throughCommon": {
+        "comparedStates": 22631,
+        "throughS": 11.315,
+        "tiltDifferenceRad": 1.6776622716330463e-06,
+        "lineDifferenceN": 1.3350039234111932,
+        "peakDifferenceN": 0.002426008729116802,
+        "fullPeakDifferenceN": 0.002426008729116802
+      },
+      "sameTrip": true,
+      "full": {
+        "kg": 60.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 9.112159487401073e-06,
+        "peak_difference_n": 0.002426008729116802,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 0,
+      "throughCommon": {
+        "comparedStates": 21151,
+        "throughS": 10.575000000000001,
+        "tiltDifferenceRad": 4.655362654692628e-07,
+        "lineDifferenceN": 0.5776516906790903,
+        "peakDifferenceN": 0.020830335482401097,
+        "fullPeakDifferenceN": 0.020830335482401097
+      },
+      "sameTrip": true,
+      "full": {
+        "kg": 120.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 3.4607368120109783e-06,
+        "peak_difference_n": 0.020830335482401097,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": 1,
+      "throughCommon": {
+        "comparedStates": 6261,
+        "throughS": 3.13,
+        "tiltDifferenceRad": 7.406781554064601e-05,
+        "lineDifferenceN": 0.01167403039863757,
+        "peakDifferenceN": 0.0009012400979031554,
+        "fullPeakDifferenceN": 0.0009012400979031554
+      },
+      "sameTrip": false,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "separate",
+      "kg": 60,
+      "sign": -1,
+      "throughCommon": {
+        "comparedStates": 6261,
+        "throughS": 3.13,
+        "tiltDifferenceRad": 7.406781795801787e-05,
+        "lineDifferenceN": 0.01167403039863757,
+        "peakDifferenceN": 0.0009012406510464643,
+        "fullPeakDifferenceN": 0.0009012406510464643
+      },
+      "sameTrip": false,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": 1,
+      "throughCommon": {
+        "comparedStates": 5791,
+        "throughS": 2.895,
+        "tiltDifferenceRad": 4.662217998277485e-05,
+        "lineDifferenceN": 0.019833012380445325,
+        "peakDifferenceN": 0.0012387610380528713,
+        "fullPeakDifferenceN": 0.0012387610380528713
+      },
+      "sameTrip": true,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "sign": -1,
+      "throughCommon": {
+        "comparedStates": 5791,
+        "throughS": 2.895,
+        "tiltDifferenceRad": 4.66221799489408e-05,
+        "lineDifferenceN": 0.019833012380445325,
+        "peakDifferenceN": 0.001238760654359794,
+        "fullPeakDifferenceN": 0.001238760654359794
+      },
+      "sameTrip": true,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 0,
+      "throughCommon": {
+        "comparedStates": 22631,
+        "throughS": 11.315,
+        "tiltDifferenceRad": 1.6776622762542954e-06,
+        "lineDifferenceN": 1.3350039203851907,
+        "peakDifferenceN": 0.002426008512372846,
+        "fullPeakDifferenceN": 0.002426008512372846
+      },
+      "sameTrip": true,
+      "full": {
+        "kg": 60.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 9.112159456536872e-06,
+        "peak_difference_n": 0.002426008512372846,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 0,
+      "throughCommon": {
+        "comparedStates": 21151,
+        "throughS": 10.575000000000001,
+        "tiltDifferenceRad": 4.655362650805763e-07,
+        "lineDifferenceN": 0.5776516823207203,
+        "peakDifferenceN": 0.0208304151323091,
+        "fullPeakDifferenceN": 0.0208304151323091
+      },
+      "sameTrip": true,
+      "full": {
+        "kg": 120.0,
+        "agreement": true,
+        "checks": {
+          "same_inputs": true,
+          "same_outcome": true,
+          "numerical": true,
+          "rise": true,
+          "peak": true
+        },
+        "rise_difference_m": 3.4607367191963334e-06,
+        "peak_difference_n": 0.0208304151323091,
+        "both_missions_passed": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": 1,
+      "throughCommon": {
+        "comparedStates": 10321,
+        "throughS": 5.16,
+        "tiltDifferenceRad": 3.865268161895585e-05,
+        "lineDifferenceN": 0.011674030401991331,
+        "peakDifferenceN": 0.0006216175398776613,
+        "fullPeakDifferenceN": 0.0006216175398776613
+      },
+      "sameTrip": false,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "sign": -1,
+      "throughCommon": {
+        "comparedStates": 10321,
+        "throughS": 5.16,
+        "tiltDifferenceRad": 3.8652681552009405e-05,
+        "lineDifferenceN": 0.011674030401991331,
+        "peakDifferenceN": 0.0006216175775080046,
+        "fullPeakDifferenceN": 0.0006216175775080046
+      },
+      "sameTrip": false,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": 1,
+      "throughCommon": {
+        "comparedStates": 7791,
+        "throughS": 3.895,
+        "tiltDifferenceRad": 4.147873558107973e-05,
+        "lineDifferenceN": 0.01983301239317825,
+        "peakDifferenceN": 0.0002848312531114061,
+        "fullPeakDifferenceN": 0.0002848312531114061
+      },
+      "sameTrip": true,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "sign": -1,
+      "throughCommon": {
+        "comparedStates": 7791,
+        "throughS": 3.895,
+        "tiltDifferenceRad": 4.147873560444992e-05,
+        "lineDifferenceN": 0.01983301239317825,
+        "peakDifferenceN": 0.0002848315587016259,
+        "fullPeakDifferenceN": 0.0002848315587016259
+      },
+      "sameTrip": true,
+      "full": {
+        "agreement": false,
+        "reason": "incomplete execution"
+      },
+      "passed": false
+    }
+  ],
+  "plots": [
+    {
+      "mode": "separate",
+      "kg": 60,
+      "values": [
+        [
+          1.5,
+          1.783e-05
+        ],
+        [
+          1.52,
+          1.765e-05
+        ],
+        [
+          1.54,
+          1.751e-05
+        ],
+        [
+          1.56,
+          1.923e-05
+        ],
+        [
+          1.58,
+          3.04e-05
+        ],
+        [
+          1.6,
+          6.021e-05
+        ],
+        [
+          1.62,
+          0.00011506
+        ],
+        [
+          1.64,
+          0.00020236
+        ],
+        [
+          1.66,
+          0.00033086
+        ],
+        [
+          1.68,
+          0.00051008
+        ],
+        [
+          1.7,
+          0.00075002
+        ],
+        [
+          1.72,
+          0.00106086
+        ],
+        [
+          1.74,
+          0.00145283
+        ],
+        [
+          1.76,
+          0.00193594
+        ],
+        [
+          1.78,
+          0.00251989
+        ],
+        [
+          1.8,
+          0.00321385
+        ],
+        [
+          1.82,
+          0.00402632
+        ],
+        [
+          1.84,
+          0.004965
+        ],
+        [
+          1.86,
+          0.00603664
+        ],
+        [
+          1.88,
+          0.00724697
+        ],
+        [
+          1.9,
+          0.00860056
+        ],
+        [
+          1.92,
+          0.01010077
+        ],
+        [
+          1.94,
+          0.01174969
+        ],
+        [
+          1.96,
+          0.0135481
+        ],
+        [
+          1.98,
+          0.01549547
+        ],
+        [
+          2.0,
+          0.01758993
+        ],
+        [
+          2.02,
+          0.01982835
+        ],
+        [
+          2.04,
+          0.02220634
+        ],
+        [
+          2.06,
+          0.02471835
+        ],
+        [
+          2.08,
+          0.02735774
+        ],
+        [
+          2.1,
+          0.03011688
+        ],
+        [
+          2.12,
+          0.03298727
+        ],
+        [
+          2.14,
+          0.03595971
+        ],
+        [
+          2.16,
+          0.03902436
+        ],
+        [
+          2.18,
+          0.042171
+        ],
+        [
+          2.2,
+          0.0453891
+        ],
+        [
+          2.22,
+          0.04866803
+        ],
+        [
+          2.24,
+          0.05199722
+        ],
+        [
+          2.26,
+          0.05536633
+        ],
+        [
+          2.28,
+          0.0587654
+        ],
+        [
+          2.3,
+          0.06218503
+        ],
+        [
+          2.32,
+          0.06561649
+        ],
+        [
+          2.34,
+          0.06905191
+        ],
+        [
+          2.36,
+          0.07248436
+        ],
+        [
+          2.38,
+          0.07590799
+        ],
+        [
+          2.4,
+          0.07931813
+        ],
+        [
+          2.42,
+          0.08271132
+        ],
+        [
+          2.44,
+          0.08608542
+        ],
+        [
+          2.46,
+          0.08943966
+        ],
+        [
+          2.48,
+          0.09277466
+        ],
+        [
+          2.5,
+          0.09609236
+        ],
+        [
+          2.52,
+          0.09939583
+        ],
+        [
+          2.54,
+          0.10268803
+        ],
+        [
+          2.56,
+          0.10597149
+        ],
+        [
+          2.58,
+          0.10924812
+        ],
+        [
+          2.6,
+          0.11251948
+        ],
+        [
+          2.62,
+          0.11578683
+        ],
+        [
+          2.64,
+          0.11905124
+        ],
+        [
+          2.66,
+          0.12231363
+        ],
+        [
+          2.68,
+          0.12557482
+        ],
+        [
+          2.7,
+          0.12883557
+        ],
+        [
+          2.72,
+          0.13209656
+        ],
+        [
+          2.74,
+          0.13535846
+        ],
+        [
+          2.76,
+          0.13862192
+        ],
+        [
+          2.78,
+          0.14188755
+        ],
+        [
+          2.8,
+          0.14515597
+        ],
+        [
+          2.82,
+          0.14842779
+        ],
+        [
+          2.84,
+          0.1517036
+        ],
+        [
+          2.86,
+          0.154984
+        ],
+        [
+          2.88,
+          0.15826959
+        ],
+        [
+          2.9,
+          0.16156096
+        ],
+        [
+          2.92,
+          0.16485869
+        ],
+        [
+          2.94,
+          0.16816337
+        ],
+        [
+          2.96,
+          0.17147557
+        ],
+        [
+          2.98,
+          0.17479586
+        ],
+        [
+          3.0,
+          0.17812481
+        ],
+        [
+          3.02,
+          0.18146297
+        ],
+        [
+          3.04,
+          0.1848109
+        ],
+        [
+          3.06,
+          0.18816913
+        ],
+        [
+          3.08,
+          0.1915382
+        ],
+        [
+          3.1,
+          0.19491862
+        ],
+        [
+          3.12,
+          0.1983109
+        ],
+        [
+          3.13,
+          0.20001164
+        ]
+      ]
+    },
+    {
+      "mode": "separate",
+      "kg": 120,
+      "values": [
+        [
+          1.5,
+          8.8e-06
+        ],
+        [
+          1.52,
+          5.46e-06
+        ],
+        [
+          1.54,
+          3.39e-06
+        ],
+        [
+          1.56,
+          1.352e-05
+        ],
+        [
+          1.58,
+          3.941e-05
+        ],
+        [
+          1.6,
+          9.015e-05
+        ],
+        [
+          1.62,
+          0.0001776
+        ],
+        [
+          1.64,
+          0.00031507
+        ],
+        [
+          1.66,
+          0.00051687
+        ],
+        [
+          1.68,
+          0.00079801
+        ],
+        [
+          1.7,
+          0.00117384
+        ],
+        [
+          1.72,
+          0.00165972
+        ],
+        [
+          1.74,
+          0.00227069
+        ],
+        [
+          1.76,
+          0.00302118
+        ],
+        [
+          1.78,
+          0.00392469
+        ],
+        [
+          1.8,
+          0.00499356
+        ],
+        [
+          1.82,
+          0.00623875
+        ],
+        [
+          1.84,
+          0.00766958
+        ],
+        [
+          1.86,
+          0.00929363
+        ],
+        [
+          1.88,
+          0.01111654
+        ],
+        [
+          1.9,
+          0.01314193
+        ],
+        [
+          1.92,
+          0.01537136
+        ],
+        [
+          1.94,
+          0.01780423
+        ],
+        [
+          1.96,
+          0.02043785
+        ],
+        [
+          1.98,
+          0.02326743
+        ],
+        [
+          2.0,
+          0.02628618
+        ],
+        [
+          2.02,
+          0.02948541
+        ],
+        [
+          2.04,
+          0.03285467
+        ],
+        [
+          2.06,
+          0.0363819
+        ],
+        [
+          2.08,
+          0.04005364
+        ],
+        [
+          2.1,
+          0.04385525
+        ],
+        [
+          2.12,
+          0.04777111
+        ],
+        [
+          2.14,
+          0.05178493
+        ],
+        [
+          2.16,
+          0.05587995
+        ],
+        [
+          2.18,
+          0.06003927
+        ],
+        [
+          2.2,
+          0.06424606
+        ],
+        [
+          2.22,
+          0.06848391
+        ],
+        [
+          2.24,
+          0.07273702
+        ],
+        [
+          2.26,
+          0.07699057
+        ],
+        [
+          2.28,
+          0.08123099
+        ],
+        [
+          2.3,
+          0.08544602
+        ],
+        [
+          2.32,
+          0.08962505
+        ],
+        [
+          2.34,
+          0.09375918
+        ],
+        [
+          2.36,
+          0.09784149
+        ],
+        [
+          2.38,
+          0.10186709
+        ],
+        [
+          2.4,
+          0.10583325
+        ],
+        [
+          2.42,
+          0.1097395
+        ],
+        [
+          2.44,
+          0.11358759
+        ],
+        [
+          2.46,
+          0.11738156
+        ],
+        [
+          2.48,
+          0.12112763
+        ],
+        [
+          2.5,
+          0.1248342
+        ],
+        [
+          2.52,
+          0.12851146
+        ],
+        [
+          2.54,
+          0.13216941
+        ],
+        [
+          2.56,
+          0.13581704
+        ],
+        [
+          2.58,
+          0.13946217
+        ],
+        [
+          2.6,
+          0.14311164
+        ],
+        [
+          2.62,
+          0.14677147
+        ],
+        [
+          2.64,
+          0.15044702
+        ],
+        [
+          2.66,
+          0.15414307
+        ],
+        [
+          2.68,
+          0.15786389
+        ],
+        [
+          2.7,
+          0.16161341
+        ],
+        [
+          2.72,
+          0.16539516
+        ],
+        [
+          2.74,
+          0.16921243
+        ],
+        [
+          2.76,
+          0.17306827
+        ],
+        [
+          2.78,
+          0.17696551
+        ],
+        [
+          2.8,
+          0.18090682
+        ],
+        [
+          2.82,
+          0.18489474
+        ],
+        [
+          2.84,
+          0.18893167
+        ],
+        [
+          2.86,
+          0.19301989
+        ],
+        [
+          2.88,
+          0.19716161
+        ],
+        [
+          2.895,
+          0.20030428
+        ]
+      ]
+    },
+    {
+      "mode": "shared",
+      "kg": 60,
+      "values": [
+        [
+          1.5,
+          1.783e-05
+        ],
+        [
+          1.52,
+          1.765e-05
+        ],
+        [
+          1.54,
+          1.748e-05
+        ],
+        [
+          1.56,
+          1.793e-05
+        ],
+        [
+          1.58,
+          2.096e-05
+        ],
+        [
+          1.6,
+          3.059e-05
+        ],
+        [
+          1.62,
+          5.04e-05
+        ],
+        [
+          1.64,
+          8.306e-05
+        ],
+        [
+          1.66,
+          0.00013173
+        ],
+        [
+          1.68,
+          0.00019985
+        ],
+        [
+          1.7,
+          0.00029124
+        ],
+        [
+          1.72,
+          0.00041003
+        ],
+        [
+          1.74,
+          0.00056027
+        ],
+        [
+          1.76,
+          0.00074612
+        ],
+        [
+          1.78,
+          0.00097166
+        ],
+        [
+          1.8,
+          0.00124076
+        ],
+        [
+          1.82,
+          0.00155712
+        ],
+        [
+          1.84,
+          0.00192416
+        ],
+        [
+          1.86,
+          0.00234493
+        ],
+        [
+          1.88,
+          0.00282213
+        ],
+        [
+          1.9,
+          0.00335797
+        ],
+        [
+          1.92,
+          0.00395423
+        ],
+        [
+          1.94,
+          0.00461215
+        ],
+        [
+          1.96,
+          0.00533244
+        ],
+        [
+          1.98,
+          0.00611526
+        ],
+        [
+          2.0,
+          0.00696021
+        ],
+        [
+          2.02,
+          0.00786633
+        ],
+        [
+          2.04,
+          0.00883212
+        ],
+        [
+          2.06,
+          0.00985553
+        ],
+        [
+          2.08,
+          0.01093402
+        ],
+        [
+          2.1,
+          0.01206458
+        ],
+        [
+          2.12,
+          0.01324377
+        ],
+        [
+          2.14,
+          0.01446777
+        ],
+        [
+          2.16,
+          0.01573242
+        ],
+        [
+          2.18,
+          0.01703333
+        ],
+        [
+          2.2,
+          0.01836586
+        ],
+        [
+          2.22,
+          0.01972529
+        ],
+        [
+          2.24,
+          0.02110678
+        ],
+        [
+          2.26,
+          0.02250553
+        ],
+        [
+          2.28,
+          0.02391681
+        ],
+        [
+          2.3,
+          0.02533601
+        ],
+        [
+          2.32,
+          0.02675877
+        ],
+        [
+          2.34,
+          0.02818098
+        ],
+        [
+          2.36,
+          0.02959887
+        ],
+        [
+          2.38,
+          0.03100907
+        ],
+        [
+          2.4,
+          0.03240863
+        ],
+        [
+          2.42,
+          0.03379509
+        ],
+        [
+          2.44,
+          0.03516653
+        ],
+        [
+          2.46,
+          0.03652157
+        ],
+        [
+          2.48,
+          0.03785936
+        ],
+        [
+          2.5,
+          0.03917965
+        ],
+        [
+          2.52,
+          0.04048263
+        ],
+        [
+          2.54,
+          0.04176802
+        ],
+        [
+          2.56,
+          0.04303627
+        ],
+        [
+          2.58,
+          0.04428795
+        ],
+        [
+          2.6,
+          0.04552289
+        ],
+        [
+          2.62,
+          0.04674135
+        ],
+        [
+          2.64,
+          0.04794352
+        ],
+        [
+          2.66,
+          0.04912935
+        ],
+        [
+          2.68,
+          0.05029904
+        ],
+        [
+          2.7,
+          0.05145274
+        ],
+        [
+          2.72,
+          0.05259054
+        ],
+        [
+          2.74,
+          0.0537127
+        ],
+        [
+          2.76,
+          0.05481941
+        ],
+        [
+          2.78,
+          0.05591093
+        ],
+        [
+          2.8,
+          0.05698759
+        ],
+        [
+          2.82,
+          0.05804971
+        ],
+        [
+          2.84,
+          0.05909766
+        ],
+        [
+          2.86,
+          0.06013186
+        ],
+        [
+          2.88,
+          0.06115276
+        ],
+        [
+          2.9,
+          0.06216084
+        ],
+        [
+          2.92,
+          0.06315662
+        ],
+        [
+          2.94,
+          0.06414066
+        ],
+        [
+          2.96,
+          0.06511352
+        ],
+        [
+          2.98,
+          0.06607581
+        ],
+        [
+          3.0,
+          0.06702818
+        ],
+        [
+          3.02,
+          0.06797129
+        ],
+        [
+          3.04,
+          0.0689058
+        ],
+        [
+          3.06,
+          0.06983243
+        ],
+        [
+          3.08,
+          0.0707519
+        ],
+        [
+          3.1,
+          0.07166494
+        ],
+        [
+          3.12,
+          0.07257231
+        ],
+        [
+          3.14,
+          0.07347476
+        ],
+        [
+          3.16,
+          0.07437306
+        ],
+        [
+          3.18,
+          0.07526799
+        ],
+        [
+          3.2,
+          0.07616033
+        ],
+        [
+          3.22,
+          0.07705085
+        ],
+        [
+          3.24,
+          0.07794032
+        ],
+        [
+          3.26,
+          0.07882954
+        ],
+        [
+          3.28,
+          0.07971924
+        ],
+        [
+          3.3,
+          0.0806102
+        ],
+        [
+          3.32,
+          0.08150315
+        ],
+        [
+          3.34,
+          0.08239882
+        ],
+        [
+          3.36,
+          0.08329793
+        ],
+        [
+          3.38,
+          0.08420115
+        ],
+        [
+          3.4,
+          0.08510916
+        ],
+        [
+          3.42,
+          0.0860226
+        ],
+        [
+          3.44,
+          0.08694209
+        ],
+        [
+          3.46,
+          0.08786822
+        ],
+        [
+          3.48,
+          0.08880156
+        ],
+        [
+          3.5,
+          0.08974263
+        ],
+        [
+          3.52,
+          0.09069193
+        ],
+        [
+          3.54,
+          0.09164993
+        ],
+        [
+          3.56,
+          0.09261706
+        ],
+        [
+          3.58,
+          0.09359371
+        ],
+        [
+          3.6,
+          0.09458025
+        ],
+        [
+          3.62,
+          0.09557699
+        ],
+        [
+          3.64,
+          0.09658423
+        ],
+        [
+          3.66,
+          0.09760222
+        ],
+        [
+          3.68,
+          0.09863118
+        ],
+        [
+          3.7,
+          0.09967129
+        ],
+        [
+          3.72,
+          0.10072269
+        ],
+        [
+          3.74,
+          0.1017855
+        ],
+        [
+          3.76,
+          0.10285979
+        ],
+        [
+          3.78,
+          0.10394563
+        ],
+        [
+          3.8,
+          0.10504301
+        ],
+        [
+          3.82,
+          0.10615194
+        ],
+        [
+          3.84,
+          0.10727237
+        ],
+        [
+          3.86,
+          0.10840424
+        ],
+        [
+          3.88,
+          0.10954745
+        ],
+        [
+          3.9,
+          0.1107019
+        ],
+        [
+          3.92,
+          0.11186746
+        ],
+        [
+          3.94,
+          0.11304396
+        ],
+        [
+          3.96,
+          0.11423124
+        ],
+        [
+          3.98,
+          0.11542912
+        ],
+        [
+          4.0,
+          0.11663741
+        ],
+        [
+          4.02,
+          0.11785588
+        ],
+        [
+          4.04,
+          0.11908433
+        ],
+        [
+          4.06,
+          0.12032253
+        ],
+        [
+          4.08,
+          0.12157026
+        ],
+        [
+          4.1,
+          0.12282728
+        ],
+        [
+          4.12,
+          0.12409336
+        ],
+        [
+          4.14,
+          0.12536827
+        ],
+        [
+          4.16,
+          0.12665177
+        ],
+        [
+          4.18,
+          0.12794364
+        ],
+        [
+          4.2,
+          0.12924366
+        ],
+        [
+          4.22,
+          0.13055162
+        ],
+        [
+          4.24,
+          0.13186731
+        ],
+        [
+          4.26,
+          0.13319053
+        ],
+        [
+          4.28,
+          0.13452109
+        ],
+        [
+          4.3,
+          0.13585884
+        ],
+        [
+          4.32,
+          0.13720359
+        ],
+        [
+          4.34,
+          0.13855522
+        ],
+        [
+          4.36,
+          0.13991358
+        ],
+        [
+          4.38,
+          0.14127856
+        ],
+        [
+          4.4,
+          0.14265006
+        ],
+        [
+          4.42,
+          0.144028
+        ],
+        [
+          4.44,
+          0.14541229
+        ],
+        [
+          4.46,
+          0.14680291
+        ],
+        [
+          4.48,
+          0.1481998
+        ],
+        [
+          4.5,
+          0.14960295
+        ],
+        [
+          4.52,
+          0.15101237
+        ],
+        [
+          4.54,
+          0.15242806
+        ],
+        [
+          4.56,
+          0.15385006
+        ],
+        [
+          4.58,
+          0.15527842
+        ],
+        [
+          4.6,
+          0.15671319
+        ],
+        [
+          4.62,
+          0.15815445
+        ],
+        [
+          4.64,
+          0.15960231
+        ],
+        [
+          4.66,
+          0.16105685
+        ],
+        [
+          4.68,
+          0.16251819
+        ],
+        [
+          4.7,
+          0.16398647
+        ],
+        [
+          4.72,
+          0.16546182
+        ],
+        [
+          4.74,
+          0.16694439
+        ],
+        [
+          4.76,
+          0.16843433
+        ],
+        [
+          4.78,
+          0.1699318
+        ],
+        [
+          4.8,
+          0.17143697
+        ],
+        [
+          4.82,
+          0.17295001
+        ],
+        [
+          4.84,
+          0.1744711
+        ],
+        [
+          4.86,
+          0.17600041
+        ],
+        [
+          4.88,
+          0.17753812
+        ],
+        [
+          4.9,
+          0.1790844
+        ],
+        [
+          4.92,
+          0.18063943
+        ],
+        [
+          4.94,
+          0.18220339
+        ],
+        [
+          4.96,
+          0.18377642
+        ],
+        [
+          4.98,
+          0.1853587
+        ],
+        [
+          5.0,
+          0.18695037
+        ],
+        [
+          5.02,
+          0.18855158
+        ],
+        [
+          5.04,
+          0.19016246
+        ],
+        [
+          5.06,
+          0.19178313
+        ],
+        [
+          5.08,
+          0.19341371
+        ],
+        [
+          5.1,
+          0.19505429
+        ],
+        [
+          5.12,
+          0.19670495
+        ],
+        [
+          5.14,
+          0.19836577
+        ],
+        [
+          5.16,
+          0.2000368
+        ]
+      ]
+    },
+    {
+      "mode": "shared",
+      "kg": 120,
+      "values": [
+        [
+          1.5,
+          8.8e-06
+        ],
+        [
+          1.52,
+          5.46e-06
+        ],
+        [
+          1.54,
+          3.11e-06
+        ],
+        [
+          1.56,
+          9.83e-06
+        ],
+        [
+          1.58,
+          2.314e-05
+        ],
+        [
+          1.6,
+          4.541e-05
+        ],
+        [
+          1.62,
+          8.197e-05
+        ],
+        [
+          1.64,
+          0.00013783
+        ],
+        [
+          1.66,
+          0.00021837
+        ],
+        [
+          1.68,
+          0.00033022
+        ],
+        [
+          1.7,
+          0.00048017
+        ],
+        [
+          1.72,
+          0.00067463
+        ],
+        [
+          1.74,
+          0.0009204
+        ],
+        [
+          1.76,
+          0.00122452
+        ],
+        [
+          1.78,
+          0.00159348
+        ],
+        [
+          1.8,
+          0.0020334
+        ],
+        [
+          1.82,
+          0.00255025
+        ],
+        [
+          1.84,
+          0.00314942
+        ],
+        [
+          1.86,
+          0.00383549
+        ],
+        [
+          1.88,
+          0.00461244
+        ],
+        [
+          1.9,
+          0.00548352
+        ],
+        [
+          1.92,
+          0.00645104
+        ],
+        [
+          1.94,
+          0.00751639
+        ],
+        [
+          1.96,
+          0.00868008
+        ],
+        [
+          1.98,
+          0.00994167
+        ],
+        [
+          2.0,
+          0.01129969
+        ],
+        [
+          2.02,
+          0.01275177
+        ],
+        [
+          2.04,
+          0.01429462
+        ],
+        [
+          2.06,
+          0.01592407
+        ],
+        [
+          2.08,
+          0.01763508
+        ],
+        [
+          2.1,
+          0.01942191
+        ],
+        [
+          2.12,
+          0.02127813
+        ],
+        [
+          2.14,
+          0.02319671
+        ],
+        [
+          2.16,
+          0.02517014
+        ],
+        [
+          2.18,
+          0.02719058
+        ],
+        [
+          2.2,
+          0.02924989
+        ],
+        [
+          2.22,
+          0.03133982
+        ],
+        [
+          2.24,
+          0.0334521
+        ],
+        [
+          2.26,
+          0.03557861
+        ],
+        [
+          2.28,
+          0.03771147
+        ],
+        [
+          2.3,
+          0.03984311
+        ],
+        [
+          2.32,
+          0.04196649
+        ],
+        [
+          2.34,
+          0.04407516
+        ],
+        [
+          2.36,
+          0.04616331
+        ],
+        [
+          2.38,
+          0.04822592
+        ],
+        [
+          2.4,
+          0.05025883
+        ],
+        [
+          2.42,
+          0.05225881
+        ],
+        [
+          2.44,
+          0.05422357
+        ],
+        [
+          2.46,
+          0.05615185
+        ],
+        [
+          2.48,
+          0.05804343
+        ],
+        [
+          2.5,
+          0.05989912
+        ],
+        [
+          2.52,
+          0.06172054
+        ],
+        [
+          2.54,
+          0.06350863
+        ],
+        [
+          2.56,
+          0.06526496
+        ],
+        [
+          2.58,
+          0.06699263
+        ],
+        [
+          2.6,
+          0.06869361
+        ],
+        [
+          2.62,
+          0.07036892
+        ],
+        [
+          2.64,
+          0.07202064
+        ],
+        [
+          2.66,
+          0.07365103
+        ],
+        [
+          2.68,
+          0.07526143
+        ],
+        [
+          2.7,
+          0.07685339
+        ],
+        [
+          2.72,
+          0.07842905
+        ],
+        [
+          2.74,
+          0.07999021
+        ],
+        [
+          2.76,
+          0.08153837
+        ],
+        [
+          2.78,
+          0.08307546
+        ],
+        [
+          2.8,
+          0.08460352
+        ],
+        [
+          2.82,
+          0.0861243
+        ],
+        [
+          2.84,
+          0.08763964
+        ],
+        [
+          2.86,
+          0.08915163
+        ],
+        [
+          2.88,
+          0.09066223
+        ],
+        [
+          2.9,
+          0.09217335
+        ],
+        [
+          2.92,
+          0.09368702
+        ],
+        [
+          2.94,
+          0.09520532
+        ],
+        [
+          2.96,
+          0.09673021
+        ],
+        [
+          2.98,
+          0.09826369
+        ],
+        [
+          3.0,
+          0.0998078
+        ],
+        [
+          3.02,
+          0.10136452
+        ],
+        [
+          3.04,
+          0.10293578
+        ],
+        [
+          3.06,
+          0.10452353
+        ],
+        [
+          3.08,
+          0.10612966
+        ],
+        [
+          3.1,
+          0.10775602
+        ],
+        [
+          3.12,
+          0.10940438
+        ],
+        [
+          3.14,
+          0.1110765
+        ],
+        [
+          3.16,
+          0.11277404
+        ],
+        [
+          3.18,
+          0.11449859
+        ],
+        [
+          3.2,
+          0.11625168
+        ],
+        [
+          3.22,
+          0.11803475
+        ],
+        [
+          3.24,
+          0.11984916
+        ],
+        [
+          3.26,
+          0.12169617
+        ],
+        [
+          3.28,
+          0.12357698
+        ],
+        [
+          3.3,
+          0.12549266
+        ],
+        [
+          3.32,
+          0.12744419
+        ],
+        [
+          3.34,
+          0.12943248
+        ],
+        [
+          3.36,
+          0.13145831
+        ],
+        [
+          3.38,
+          0.13352239
+        ],
+        [
+          3.4,
+          0.13562531
+        ],
+        [
+          3.42,
+          0.13776757
+        ],
+        [
+          3.44,
+          0.13994959
+        ],
+        [
+          3.46,
+          0.14217168
+        ],
+        [
+          3.48,
+          0.14443407
+        ],
+        [
+          3.5,
+          0.1467369
+        ],
+        [
+          3.52,
+          0.14908023
+        ],
+        [
+          3.54,
+          0.15146405
+        ],
+        [
+          3.56,
+          0.15388825
+        ],
+        [
+          3.58,
+          0.15635268
+        ],
+        [
+          3.6,
+          0.1588571
+        ],
+        [
+          3.62,
+          0.16140124
+        ],
+        [
+          3.64,
+          0.16398473
+        ],
+        [
+          3.66,
+          0.16660719
+        ],
+        [
+          3.68,
+          0.16926818
+        ],
+        [
+          3.7,
+          0.17196721
+        ],
+        [
+          3.72,
+          0.17470377
+        ],
+        [
+          3.74,
+          0.17747732
+        ],
+        [
+          3.76,
+          0.1802873
+        ],
+        [
+          3.78,
+          0.18313311
+        ],
+        [
+          3.8,
+          0.18601417
+        ],
+        [
+          3.82,
+          0.18892985
+        ],
+        [
+          3.84,
+          0.19187954
+        ],
+        [
+          3.86,
+          0.19486265
+        ],
+        [
+          3.88,
+          0.19787855
+        ],
+        [
+          3.895,
+          0.20016163
+        ]
+      ]
+    }
+  ]
+}

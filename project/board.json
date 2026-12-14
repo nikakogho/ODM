@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The model kept tipping after the disturbance ended",
-  "brief": "All 16 simulations reached the tilt limit. The two lines kept pulling in a way that added to the turn. In a calculation with the poses held still, moving the pull points higher reversed that effect. We will test the change in motion.",
+  "focus": "Higher pull points delayed the tilt",
+  "brief": "All eight straight climbs finished. Raising the pull points delayed the fault, but the model still tipped too far in all 16 sideways tests. We are checking where the lines would cross moving arms before testing another layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 305,
+      "title": "Where can the lines go without crossing moving arms?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The higher positions delayed the fault. The climbing solver has two body segments and cannot see the hands, arms or full harness. A higher point also moved outward and toward the wall.",
+      "next": "Map the original, raised and higher comparison points into the existing full-body movement data. Screen both line paths against arm and hand motion. Preserve missing frames and sensitivity to waist registration and clearance. Stop at a repeatable conflict or a shortlist for the next motion comparison. Do not treat missing geometry as free space.",
+      "source": "raised-response.md",
+      "ask": ""
+    },
+    {
       "id": 304,
       "title": "Do higher pull points actually restore balance?",
       "owner": 2,
-      "state": "Next",
-      "finding": "A 100 mm virtual rise reversed the line moment in all saved post-pulse poses. The line forces and motion will change when the geometry changes.",
-      "next": "Check reinitialisation for the 100 mm rise along each original line with both masses and unchanged wall support. If the starts match, compare quiet and mirrored pulse dynamics with both controllers at both steps. Stop at failed startup, first fault, energy failure or completion. No physical dimensions selected.",
-      "source": "pulse-response.md",
+      "state": "Done",
+      "finding": "All four starts passed. All eight quiet climbs finished. All 16 pulse cases still reached the tilt limit. The delay was 0.27 to 1.20 s. At 60 kg the two steps differed by one controller update.",
+      "next": "Keep the failed attempts. Check moving-arm clearance before spending more time on higher positions.",
+      "source": "raised-response.md",
       "ask": ""
     },
     {
@@ -3064,6 +3074,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 304,
+      "text": "Re-settled both virtual wearer masses with higher pull points. All eight straight climbs passed. The 16 pulse runs still tipped too far. Time to check the moving arms against the line paths before another geometry change."
+    },
     {
       "date": "2026-12-14",
       "id": 303,

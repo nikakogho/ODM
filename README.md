@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The model kept tipping after the disturbance ended](docs/pulse-response.md)** in all 16 virtual climbs. In the recorded poses, higher pull points reversed the turning effect of the two lines at unchanged tension. Next we will let the model move and the line forces change.
+**[Higher pull points delayed the tilt fault](docs/raised-response.md)** by 0.27–1.20 seconds. All eight straight climbs finished, but all 16 sideways tests still failed. Before another height change, we will check where both lines pass relative to moving arms and hands.
 
 [Sharing one command](docs/common-command.md) delayed the tilt fault under a sustained disturbance. Both versions use two simulated drives.
 
