@@ -1,0 +1,733 @@
+{
+  "sources": {
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/thigh_choice.js": "6acb7c304e7a69c2674483e96d90bc33806386e3390792b5f2267476ac0afcac",
+    "scripts/thigh_choice.py": "29518842c9917fcfbd935bd7c206fbe171387a25e1559c359007c17fbe1376f4",
+    "desk/thigh-choice.js": "1b5d931947b182045403e45a1ebaf94fccc16fba49776ec91cac194291c0b724",
+    "desk/leg-audit.js": "deccbf34e06d1b7e7fa00a15b08500a6b86c660c9f5fbf086ba7acfe28234470",
+    "scripts/waist_rims.js": "55b07ee599f9274c1572a487a4119cae986a82e37a5608c4bd792b9ee29522c6",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "scripts/rig_adjust.js": "36db02031bfc3f484f15e571a0ebac2cbe75c0bffbf530bbb90cad3b9511ba32",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/thigh-shape.json": "cf8953984ddaf4a9dc39a816aca2a16db3e97f061966beda003d1495f813b6a9",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf",
+    "scripts/turn_check.py": "0f4d41214f381e53b80e44a2b80915c247495808c4eb68b2a37baee87a4c01a8",
+    "scripts/turn_check.js": "7e25e4b1dad2841d3fd9596417c9351cfc3f729bb1b5a352efefdd6083d9971c",
+    "scripts/leg_drop.js": "064d4d54714bfc68346457c5eafb44dd1e53326b69fb440d29e4f7b2f527fb87",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "project/leg-drop.json": "7d44e484dd718359c30327840a1cc7ee2cbc3108bd1008d1c23fd6949ca1f384",
+    "project/thigh-choice.json": "c1e8d0351aabacda643b8aabb7b4bfe377a5c0a866437617db9709a2cabcfcfc",
+    "scripts/path_run.py": "4fce722d49ff0cb17475dc4611012c65c9c420303c77a0757119936ff31e1986",
+    "scripts/path_menu.js": "e1c2a7f421df58714aee01b70374dba995e4c8732e634123178c7fa0e29dfe90",
+    "scripts/band_settings.js": "351d70bf8e179bb75ac8ce6839676c4f8d39f7a96886d5fdd97ebb8d4fd228b1",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/path_menu.py": "8793dbd1592bd8a83fcc95b96ea6fad6d72b627d4d46354a4ddbb64e31a38aa4",
+    "project/body-sizes.json": "6693b69149929d3b45a87f4589c1cbf5955c4691a9f23c4424e5b0509ef4b628",
+    "scripts/body_sizes.py": "be228c545eef7ea1f39500dc978b36d8bd93a51827c3a886caaf1d8f89cd97e9",
+    "scripts/fit_coverage.py": "65618291c563150ae04d5a9b31f7820d696124e43046bcfeb4f8fd890a856c0f",
+    "scripts/size_spans.py": "58a806558f51a032f1039cef61e8e5964c5aacdd918fd6725d64105966d5a729",
+    "project/path-menu.json": "b104fd2ea54690b69c9fdbdbfbc880c047acc61d9f39c4b256325d9d38d4621d",
+    "project/size-spans.json": "eb76677ef1f694a685d33584154b834c8566cbf129cb871422494ee5e3f4ef92",
+    "scripts/size_choice.py": "4e91a68da5aaeddefdab468ba6daec5e77cdf2d8f3eb73a61b20303580fdebd9",
+    "scripts/panel_spans.py": "59b71d85183d71fe6970fbcf28e47b777aad8b97eedea2d1e374f5c2e65d8719",
+    "project/panel-spans.json": "6bb7909765789fc957e6a63a1420e305e8906acd8d79ed1a866c8ff766daab97",
+    "scripts/panel_split.py": "3a0d560614dd263759b574785cbf09f58cab9d66c783b5f995957bdc7d940cd0",
+    "project/panel-split.json": "7c6ff193da57931644c24ce0c95567a209a3f78f342574a6eaa4ccd6fb1766c6",
+    "scripts/panel_bands.py": "249eb8dbf40b895202ac4c195293a0881a06a99c331d3c434150f04c5899eb32",
+    "project/panel-bands.json": "2188f79d73aa48921dc5642d8d8e97c98b1f0ce2b46485de77fd45dc1fb79848",
+    "scripts/setting_motion.py": "1d4510294ece16ae488c417b706a3eab0e6c9b4e281663d2bd0a0e211c03ef89"
+  },
+  "n": 5428,
+  "movingPoses": 16,
+  "allocation": {
+    "one": [
+      9
+    ],
+    "two": [
+      4,
+      5
+    ],
+    "twoReverse": [
+      5,
+      4
+    ],
+    "three": [
+      3,
+      3,
+      3
+    ]
+  },
+  "summary": {
+    "one": {
+      "standingPath": {
+        "mean": 8.43637,
+        "median": 7.03575,
+        "p95": 19.78121,
+        "worst": 56.80454
+      },
+      "standing": {
+        "mean": 9.85168,
+        "median": 8.45593,
+        "p95": 20.4603,
+        "worst": 56.80454
+      },
+      "motionPath": {
+        "mean": 47.2937,
+        "median": 45.94374,
+        "p95": 60.84977,
+        "worst": 92.24807
+      },
+      "motion": {
+        "mean": 49.3346,
+        "median": 47.62297,
+        "p95": 62.40615,
+        "worst": 95.73956
+      },
+      "all": {
+        "mean": 49.3346,
+        "median": 47.62297,
+        "p95": 62.40615,
+        "worst": 95.73956
+      }
+    },
+    "two": {
+      "standingPath": {
+        "mean": 8.768,
+        "median": 7.32332,
+        "p95": 20.54849,
+        "worst": 57.68573
+      },
+      "standing": {
+        "mean": 10.40063,
+        "median": 9.07758,
+        "p95": 21.44176,
+        "worst": 57.68573
+      },
+      "motionPath": {
+        "mean": 47.77819,
+        "median": 46.35675,
+        "p95": 61.56449,
+        "worst": 92.40621
+      },
+      "motion": {
+        "mean": 49.69997,
+        "median": 47.91259,
+        "p95": 63.15801,
+        "worst": 95.82648
+      },
+      "all": {
+        "mean": 49.69997,
+        "median": 47.91259,
+        "p95": 63.15801,
+        "worst": 95.82648
+      }
+    },
+    "twoPooled": {
+      "standingPath": {
+        "mean": 8.58492,
+        "median": 7.14935,
+        "p95": 20.31481,
+        "worst": 57.68573
+      },
+      "standing": {
+        "mean": 10.02155,
+        "median": 8.69181,
+        "p95": 21.06387,
+        "worst": 57.68573
+      },
+      "motionPath": {
+        "mean": 47.36008,
+        "median": 46.01702,
+        "p95": 60.76531,
+        "worst": 92.40621
+      },
+      "motion": {
+        "mean": 49.31484,
+        "median": 47.59171,
+        "p95": 62.15148,
+        "worst": 95.82648
+      },
+      "all": {
+        "mean": 49.31484,
+        "median": 47.59171,
+        "p95": 62.15148,
+        "worst": 95.82648
+      }
+    },
+    "twoReverse": {
+      "standingPath": {
+        "mean": 8.66221,
+        "median": 7.30283,
+        "p95": 20.46583,
+        "worst": 57.21779
+      },
+      "standing": {
+        "mean": 10.33622,
+        "median": 9.01799,
+        "p95": 21.18719,
+        "worst": 57.21779
+      },
+      "motionPath": {
+        "mean": 47.60322,
+        "median": 46.22858,
+        "p95": 61.41936,
+        "worst": 92.32223
+      },
+      "motion": {
+        "mean": 49.59718,
+        "median": 47.87523,
+        "p95": 63.14151,
+        "worst": 95.78032
+      },
+      "all": {
+        "mean": 49.59718,
+        "median": 47.87523,
+        "p95": 63.14151,
+        "worst": 95.78032
+      }
+    },
+    "twoReversePooled": {
+      "standingPath": {
+        "mean": 8.54566,
+        "median": 7.16855,
+        "p95": 20.31594,
+        "worst": 57.21779
+      },
+      "standing": {
+        "mean": 9.91994,
+        "median": 8.60523,
+        "p95": 20.74251,
+        "worst": 57.21779
+      },
+      "motionPath": {
+        "mean": 47.34733,
+        "median": 45.9675,
+        "p95": 60.88576,
+        "worst": 92.32223
+      },
+      "motion": {
+        "mean": 49.34867,
+        "median": 47.63777,
+        "p95": 62.55424,
+        "worst": 95.78032
+      },
+      "all": {
+        "mean": 49.34867,
+        "median": 47.63777,
+        "p95": 62.55424,
+        "worst": 95.78032
+      }
+    },
+    "three": {
+      "standingPath": {
+        "mean": 8.83401,
+        "median": 7.41092,
+        "p95": 20.88231,
+        "worst": 57.20089
+      },
+      "standing": {
+        "mean": 10.76594,
+        "median": 9.40373,
+        "p95": 21.84667,
+        "worst": 57.20089
+      },
+      "motionPath": {
+        "mean": 47.84406,
+        "median": 46.38179,
+        "p95": 62.15234,
+        "worst": 92.3192
+      },
+      "motion": {
+        "mean": 49.89546,
+        "median": 48.0466,
+        "p95": 63.81637,
+        "worst": 95.77866
+      },
+      "all": {
+        "mean": 49.89546,
+        "median": 48.0466,
+        "p95": 63.81637,
+        "worst": 95.77866
+      }
+    },
+    "threePooled": {
+      "standingPath": {
+        "mean": 8.56937,
+        "median": 7.19578,
+        "p95": 20.30219,
+        "worst": 57.20089
+      },
+      "standing": {
+        "mean": 9.93251,
+        "median": 8.58187,
+        "p95": 20.83591,
+        "worst": 57.20089
+      },
+      "motionPath": {
+        "mean": 47.39325,
+        "median": 46.0539,
+        "p95": 60.81419,
+        "worst": 92.3192
+      },
+      "motion": {
+        "mean": 49.38942,
+        "median": 47.69434,
+        "p95": 62.39589,
+        "worst": 95.77866
+      },
+      "all": {
+        "mean": 49.38942,
+        "median": 47.69434,
+        "p95": 62.39589,
+        "worst": 95.77866
+      }
+    },
+    "linked": {
+      "standingPath": {
+        "mean": 8.90114,
+        "median": 7.47194,
+        "p95": 20.88098,
+        "worst": 57.78445
+      },
+      "standing": {
+        "mean": 9.89959,
+        "median": 8.41709,
+        "p95": 21.30124,
+        "worst": 57.78445
+      },
+      "motionPath": {
+        "mean": 47.75649,
+        "median": 46.38044,
+        "p95": 61.58247,
+        "worst": 92.42393
+      },
+      "motion": {
+        "mean": 49.68369,
+        "median": 47.92009,
+        "p95": 63.22287,
+        "worst": 95.83622
+      },
+      "all": {
+        "mean": 49.68369,
+        "median": 47.92009,
+        "p95": 63.22287,
+        "worst": 95.83622
+      }
+    },
+    "individual": {
+      "standingPath": {
+        "mean": 7.89994,
+        "median": 6.75794,
+        "p95": 18.01462,
+        "worst": 48.23713
+      },
+      "standing": {
+        "mean": 8.26755,
+        "median": 7.06503,
+        "p95": 18.03394,
+        "worst": 48.23713
+      },
+      "motionPath": {
+        "mean": 46.70149,
+        "median": 45.47405,
+        "p95": 59.13032,
+        "worst": 90.71055
+      },
+      "motion": {
+        "mean": 48.6672,
+        "median": 47.02823,
+        "p95": 60.63077,
+        "worst": 94.89455
+      },
+      "all": {
+        "mean": 48.6672,
+        "median": 47.02823,
+        "p95": 60.63077,
+        "worst": 94.89455
+      }
+    },
+    "hindsight": {
+      "standingPath": {
+        "mean": 3.6131,
+        "median": 2.75902,
+        "p95": 8.85449,
+        "worst": 40.04768
+      },
+      "standing": {
+        "mean": 14.00487,
+        "median": 11.17508,
+        "p95": 34.40997,
+        "worst": 74.39423
+      },
+      "motionPath": {
+        "mean": 44.55676,
+        "median": 43.47155,
+        "p95": 53.41158,
+        "worst": 89.24086
+      },
+      "motion": {
+        "mean": 44.97626,
+        "median": 43.79181,
+        "p95": 54.77007,
+        "worst": 94.08681
+      },
+      "all": {
+        "mean": 44.97626,
+        "median": 43.79181,
+        "p95": 54.77007,
+        "worst": 94.08681
+      }
+    }
+  },
+  "byFold": {
+    "one": [
+      62.59435,
+      62.36015,
+      63.25374,
+      63.59054,
+      60.81168
+    ],
+    "two": [
+      63.4722,
+      62.6896,
+      63.82105,
+      63.79169,
+      61.75837
+    ],
+    "twoPooled": [
+      62.82403,
+      61.42137,
+      62.90777,
+      63.1812,
+      60.96731
+    ],
+    "twoReverse": [
+      63.69829,
+      62.65356,
+      63.66579,
+      63.5203,
+      61.45842
+    ],
+    "twoReversePooled": [
+      62.96045,
+      62.55797,
+      63.37469,
+      63.1989,
+      60.97171
+    ],
+    "three": [
+      64.3343,
+      63.61005,
+      64.60905,
+      64.29253,
+      61.90149
+    ],
+    "threePooled": [
+      62.77602,
+      62.46764,
+      63.04277,
+      62.75934,
+      60.8616
+    ],
+    "linked": [
+      63.39756,
+      63.18123,
+      63.96979,
+      64.15511,
+      61.9258
+    ],
+    "individual": [
+      61.28435,
+      59.77878,
+      60.84284,
+      62.22891,
+      59.18066
+    ],
+    "hindsight": [
+      55.52207,
+      53.69222,
+      54.77007,
+      56.09027,
+      53.63048
+    ]
+  },
+  "vsOne": {
+    "two": {
+      "standing": {
+        "better": 1924,
+        "worse": 3504,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2470,
+        "worse": 2958,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2423,
+        "worse": 3005,
+        "tie": 0
+      },
+      "reversed": 732,
+      "bothWorse": 2634
+    },
+    "twoPooled": {
+      "standing": {
+        "better": 2430,
+        "worse": 2998,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2686,
+        "worse": 2742,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2685,
+        "worse": 2743,
+        "tie": 0
+      },
+      "reversed": 956,
+      "bothWorse": 2383
+    },
+    "twoReverse": {
+      "standing": {
+        "better": 1906,
+        "worse": 3522,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2196,
+        "worse": 3232,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2365,
+        "worse": 3063,
+        "tie": 0
+      },
+      "reversed": 909,
+      "bothWorse": 2796
+    },
+    "twoReversePooled": {
+      "standing": {
+        "better": 2469,
+        "worse": 2959,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2384,
+        "worse": 3044,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2619,
+        "worse": 2809,
+        "tie": 0
+      },
+      "reversed": 1148,
+      "bothWorse": 2564
+    },
+    "three": {
+      "standing": {
+        "better": 1580,
+        "worse": 3848,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2321,
+        "worse": 3107,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2283,
+        "worse": 3145,
+        "tie": 0
+      },
+      "reversed": 656,
+      "bothWorse": 2766
+    },
+    "threePooled": {
+      "standing": {
+        "better": 2637,
+        "worse": 2791,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2624,
+        "worse": 2804,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2489,
+        "worse": 2939,
+        "tie": 0
+      },
+      "reversed": 1088,
+      "bothWorse": 2522
+    },
+    "linked": {
+      "standing": {
+        "better": 2669,
+        "worse": 2759,
+        "tie": 0
+      },
+      "motion": {
+        "better": 2225,
+        "worse": 3203,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 2112,
+        "worse": 3316,
+        "tie": 0
+      },
+      "reversed": 1262,
+      "bothWorse": 2917
+    },
+    "individual": {
+      "standing": {
+        "better": 5428,
+        "worse": 0,
+        "tie": 0
+      },
+      "motion": {
+        "better": 3474,
+        "worse": 1954,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 3366,
+        "worse": 2062,
+        "tie": 0
+      },
+      "reversed": 1954,
+      "bothWorse": 1628
+    },
+    "hindsight": {
+      "standing": {
+        "better": 719,
+        "worse": 4709,
+        "tie": 0
+      },
+      "motion": {
+        "better": 5428,
+        "worse": 0,
+        "tie": 0
+      },
+      "motionPath": {
+        "better": 3852,
+        "worse": 1576,
+        "tie": 0
+      },
+      "reversed": 0,
+      "bothWorse": 0
+    }
+  },
+  "vsRestricted": {
+    "two": {
+      "standing": {
+        "better": 1445,
+        "worse": 0,
+        "tie": 3983
+      },
+      "motion": {
+        "better": 922,
+        "worse": 523,
+        "tie": 3983
+      },
+      "motionPath": {
+        "better": 985,
+        "worse": 460,
+        "tie": 3983
+      },
+      "reversed": 523,
+      "bothWorse": 382
+    },
+    "twoReverse": {
+      "standing": {
+        "better": 1423,
+        "worse": 0,
+        "tie": 4005
+      },
+      "motion": {
+        "better": 888,
+        "worse": 535,
+        "tie": 4005
+      },
+      "motionPath": {
+        "better": 912,
+        "worse": 511,
+        "tie": 4005
+      },
+      "reversed": 535,
+      "bothWorse": 417
+    },
+    "three": {
+      "standing": {
+        "better": 2339,
+        "worse": 0,
+        "tie": 3089
+      },
+      "motion": {
+        "better": 1412,
+        "worse": 927,
+        "tie": 3089
+      },
+      "motionPath": {
+        "better": 1368,
+        "worse": 971,
+        "tie": 3089
+      },
+      "reversed": 927,
+      "bothWorse": 782
+    }
+  },
+  "limitingFamily": {
+    "better": 5428,
+    "worse": 0,
+    "tie": 0
+  },
+  "minimumByFamily": {
+    "upper": {
+      "mean": 44.97626,
+      "median": 43.79181,
+      "p95": 54.77007,
+      "worst": 94.08681
+    },
+    "hip": {
+      "mean": 23.20023,
+      "median": 22.28458,
+      "p95": 27.88158,
+      "worst": 35.73942
+    }
+  }
+}

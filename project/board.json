@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Test one adjustable base before adding more sizes",
-  "brief": "Splitting by back length helped the standing drawings. Going from two to three groups reduced the widest panel range by only 3.5 percentage points. Next we will check whether settings chosen while standing still work in motion.",
+  "focus": "The virtual lift skips the move from standing into support",
+  "brief": "We paused work on extra sizes. Across 5,428 drawings, dividing nine settings between more sizes gave little benefit in motion. In the straight lift torso tilt changed by less than one degree. We need to check the missing transition.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 359,
+      "title": "Can the simulation start with both feet supported?",
+      "owner": 2,
+      "state": "Next",
+      "source": "ascent-panels.md",
+      "ask": "",
+      "finding": "The revised lifts begin in a prepared hold. Earlier returns stopped on floor contact. Neither includes the transfer between feet and line support.",
+      "next": "Audit the existing virtual start and floor states at 60, 90 and 120 kg with 30 kg of gear. Quantify what would have to change for the feet to reach one fixed floor. Separate any geometric impossibility from missing leg motion or load transfer. Stop before assuming a supported transition."
+    },
+    {
+      "id": 358,
+      "title": "Does the simulated lift exercise the same bends?",
+      "owner": 1,
+      "state": "Done",
+      "source": "ascent-panels.md",
+      "ask": "",
+      "finding": "Upper segment inclination relative to drawing vertical changed by less than 0.54 degrees within each straight climb. On 13 drawings the largest ideal local error was 0.39% during the lift, 9.67% with standing included and 34.12% across standing and 16 poses.",
+      "next": "Check the missing entry phase. Keep the broad pose comparison for other movements."
+    },
+    {
+      "id": 357,
+      "title": "Can custom panel proportions eliminate the mismatch?",
+      "owner": 2,
+      "state": "Done",
+      "source": "ascent-panels.md",
+      "ask": "",
+      "finding": "Even ideal fixed lengths for each edge left a 39.25% error at the 95th percentile. Front panels limited every drawing. Two poses defined the extremes on 5,410 drawings.",
+      "next": "Compare the same 13 synthetic drawings under the ascent rotations and the broader pose set."
+    },
+    {
       "id": 356,
       "title": "Can one standing setting work through movement?",
       "owner": 1,
-      "state": "Next",
-      "source": "panel-spans.md",
+      "state": "Done",
+      "source": "ascent-panels.md",
       "ask": "",
-      "finding": "Body dimensions and panel ranges tell different stories. The latest calculation chose different ideal scales for whole paths and local edges.",
-      "next": "Fit one upper and one hip target per drawing while standing using both path and edge errors. Freeze the settings for all 16 poses. Compare one base against two and three back-length groups at the same total number of setting choices. Preserve reversals and stop before assuming actual hardware travel."
+      "finding": "One base gave 62.41% moving error at the 95th percentile. Splitting nine options between three bases gave 63.82%. Allowing everyone to choose from the four-plus-five pool gave 62.15%. These are drawing errors.",
+      "next": "Pause size optimization and test how much error remains with ideal fixed targets."
     },
     {
       "id": 355,
@@ -3584,6 +3614,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 358,
+      "text": "Replayed 1,683 saved upper segment orientations on 13 drawings. The narrow motion of the supported lift leaves entry from standing untested."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 357,
+      "text": "Relaxed the fixed target by family, by panel and by individual edge or path. Removing turn poses changed the edge minimum on just 17 drawings."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 356,
+      "text": "Rechecked nine total settings across one, two and three bases on five folds. Retained pooled controls and recorded reversals. Paused further size searches."
+    },
     {
       "date": "2026-12-14",
       "id": 355,

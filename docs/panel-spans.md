@@ -26,7 +26,7 @@ The original three groups beat two by back length on both local edge measures. T
 - For each of five folds we refitted the measurement and cuts using the other four folds. We froze the assignment rule, then added omitted records to the ranges. The two-group rule selected back length every time, with a worst retained span of 90.4–90.7%. The three-group rule selected back length three times and shoulder height twice. Its worst retained span was 86.9% in every fold.
 - Before expanding the ranges, 10 omitted records fell outside at least one of the two path ranges for two groups, versus 17 for three. For local edges the counts were 9 and 16. The same record can fail both. The one-group controls missed five and four respectively. More groups do not automatically improve coverage.
 
-This is standing geometry only. No trial has established a usable adjustment range, how a wearer could set it, a single setting satisfying both measures in motion, or a load-bearing fit. Next, choose one pair of settings while standing and keep them through the 16 existing poses.
+This is standing geometry only. No trial has established a usable adjustment range, how a wearer could set it, a single setting satisfying both measures in motion, or a load-bearing fit. The [motion comparison](ascent-panels.md) kept each pair of standing settings through the 16 poses and checked the separate straight lift.
 
 ## Reproduce
 

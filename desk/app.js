@@ -153,6 +153,38 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function climbLengthBars(metric){
+  const d=data['ascent-panels'],rows=[['16 climbing poses',d.control],
+    ...d.cases.map(c=>[c.kg+' kg · straight lift',c.withStanding])];
+  return rows.map(([label,r],i)=>{
+    const value=r[metric].worst;
+    return `<div class="scope-row"><span>${label}</span>
+      <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${value}" height="1" fill="${i?'#167568':'#8192a2'}"/></svg>
+      <b>${value.toFixed(1)}%</b></div>`;
+  }).join('');
+}
+function climbLengths(){
+  const d=data['ascent-panels'];
+  return `<section id="lift-study">
+    <h3>How far do the panels move from their target lengths?</h3>
+    <p>The straight lift keeps the torso almost still. The broader climbing poses include deep bends. Both comparisons include standing.</p>
+    <label>Choose a fixed target
+      <select id="lift-metric">
+        <option value="standingChoice">Set while standing</option>
+        <option value="family">Best scale after replay</option>
+        <option value="local">Best per edge after replay</option>
+      </select>
+    </label>
+    <div id="lift-bars" aria-live="polite">${climbLengthBars('standingChoice')}</div>
+    <p>Largest upper panel length error across 13 drawings. Each wearer mass has 30 kg of simulated gear. The last two options use advance knowledge of every pose. No material stretch was measured.</p>
+    <details class="source-list"><summary>Would extra sizes help?</summary>
+      <p>Across 5,428 drawings, nine choices on one base gave ${d.sizes[0].toFixed(1)}% error at the 95th percentile in motion. Sharing nine choices between two sizes gave ${d.sizes[2].toFixed(1)}–${d.sizes[1].toFixed(1)}%. Three sizes gave ${d.sizes[3].toFixed(1)}%.</p>
+      <p>Even with an ideal target for every edge, the same two poses set the extremes for ${d.pairCount.toLocaleString('en-GB')} drawings.</p>
+      ${basePanel()}
+    </details>
+    ${source('ascent-panels.md','See the comparisons and limits')}
+  </section>`;
+}
 function panelBars(metric){
   const options=data['panel-split'];
   const rows=options.map(r=>{
@@ -1117,7 +1149,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${basePanel()}
+      ${climbLengths()}
       <details class="source-list earlier-sizes"><summary>Compare the original body measurements</summary>${spanPanel()}
         <p>Checking waist, thigh and back together flagged 17 of 5,428 held-out records with three groups. Seven matched a neighbouring group. Ten stayed outside all three.</p>
         ${source('size-choice.md','See when a second choice helped')}
@@ -2072,6 +2104,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);
   if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);
   if(e.target.id==='span-error')$('#span-results').innerHTML=spanResults(Number(e.target.value));
   if(e.target.id==='lower-split')$('#lower-results').innerHTML=lowerResults(e.target.value);

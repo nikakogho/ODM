@@ -16,7 +16,9 @@ The useful comparison is the compact packaging. The footage cannot establish whi
 
 The [old winding inventory](traction-ledger.md) counted 62.143 kg after setting aside 4.600 kg from the original 66.743 kg. Its brake and air system, interfaces and supports, and gear units alone totalled 35.006 kg. Those are assumptions about our earlier design. None came from weighing JLaser's equipment.
 
-The [current simulation](loaded-study.md) uses a **60 kg wearer plus 40 kg of equipment**. The 40 kg is a comparison case. Here is how much of that case the [current layout](cargo.md) explains, using [the drive estimates](../project/traction-ledger.json).
+The [later climbs](lower-ascent.md) use 30 kg of assumed gear with 60, 90 and 120 kg wearers. The [newer partial inventory](line-inventory.md) considers compact drive examples and 50 m of line. The complete weight is still unknown.
+
+The [earlier simulation](loaded-study.md) used a **60 kg wearer plus 40 kg of equipment**. The 40 kg was a comparison case. Here is how much of that case the [earlier layout](cargo.md) explains, using [the drive estimates](../project/traction-ledger.json).
 
 | Equipment group | kg |
 |---|---:|

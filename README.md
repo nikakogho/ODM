@@ -12,7 +12,20 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Keep one adjustable base as the control](docs/panel-spans.md)** and compare two groups by back waist length. On the same panel measure a third group reduced the widest remaining range by 3.5 percentage points. The [separate stock comparison](docs/size-choice.md) puts three example harnesses over the historical budget before missing costs. No custom size has a price or demonstrated fit.
+**[The lift skips entry from standing](docs/ascent-panels.md).** Across all three straight lifts torso inclination changed by less than one degree per run. The model starts already supported. We paused extra sizing work after checking 5,428 drawings in motion. Next we will check whether the virtual feet can start on a common floor.
+
+| Major step | Where it stands |
+| --- | --- |
+| Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
+| Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
+| Simulate supported travel | [Three straight climbs](docs/lower-ascent.md) reached half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. |
+| Connect standing and climbing | Current priority. The simulation starts in support and [stops on unexpected floor contact](docs/floor-response.md). Entry, landing and recovery remain open. |
+| Select hardware | Open. [Partial estimates](docs/line-inventory.md) reach 24.7–25.5 kg. The complete weight and cost are unknown. No human use has been approved. |
+
+<details>
+<summary>Earlier decisions, tests and limitations</summary>
+
+**[One adjustable base was the control](docs/panel-spans.md)** for the comparison with two groups by back waist length. On the same panel measure a third group reduced the widest remaining range by 3.5 percentage points. The [separate stock comparison](docs/size-choice.md) puts three example harnesses over the historical budget before missing costs. No custom size has a price or demonstrated fit.
 
 **[Body measurements alone](docs/size-spans.md)** favour three virtual groups. Three groups cut the widest remaining measurement range to 73.6% of its original span. The best two groups require 86.8%. The advantage depends on measurement precision. Actual fit, adjustment travel and cost remain open.
 
@@ -164,7 +177,7 @@ Try the [measurement comparison](http://127.0.0.1:8765/#fit). On 5,428 survey re
 
 The [vest viewer](http://127.0.0.1:8765/#vest) is an optional [torso study](docs/fit-shell.md). Its [mannequin](docs/fit-perimeter.md) understated waist circumference by about 50 mm at the median. This work is parked.
 
-## What the motion model shows
+### Earlier motion model results
 
 **The mass split changes the result.** After changing the lower share of simulated person mass from 50% to 55% and rebalancing, [all nine new climbs](docs/body-balance.md) finished. At 120 kg the less loaded contact fell to 4.23% of the total reaction, below the model's 10% check. The new split is hypothetical.
 
@@ -196,6 +209,8 @@ Each mass used a separately calibrated position and angle. The simulation adds 6
 | Which simulations still count? | [Seven sampled masses completed the pad-assisted model](docs/evidence-review.md). [Two finer timestep comparisons](docs/contact-convergence.md) agree for one 120 kg power-loss case. The coarse comparison still fails. |
 | What will it cost? | [Four merchandise comparisons](docs/cost-options.md). No purchase proposed. Full project cost remains unknown. |
 | Do we need a sizing exercise? | No action needed. The optional [label trial](docs/adjustment-trial.md) is parked. [Three shortcuts](docs/adjustment-shortcuts.md) matched 27.7% of held-out survey targets. |
+
+</details>
 
 [Current work and owners](project/board.json) · [Board changes](https://github.com/nikakogho/ODM/commits/main/project/board.json) · [Project history](https://github.com/nikakogho/ODM/commits/main/)
 
