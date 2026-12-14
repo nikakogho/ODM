@@ -61,7 +61,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#shoulders">Compare shoulder curves ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#choice">Tilt the model’s head ${icon('arrow')}</a>
+        <a class="link" href="#shoulders">Compare shoulder curves ${icon('arrow')}</a>
         <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a>
         <a class="link" href="#belt">Compare belt edges ${icon('arrow')}</a></div>
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
@@ -71,7 +72,7 @@ function overview(){
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('choice-motion.md','Head movement')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
@@ -291,6 +292,7 @@ function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
+    ${settingView.panel(data,source)}
     ${shoulderView.panel(data,source)}
     ${location.hash==='#rims'?rimView.panel(data,source):rimView.widthPanel(data,source)}
     ${joinView.panel(data,source)}
@@ -384,7 +386,7 @@ let releaseMotion;
 function render(){
   releaseMotion?.();
   releaseMotion=null;
-  page=['#shoulders','#width','#rims','#joins','#torso'].includes(location.hash)?'Evidence':location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=['#choice','#shoulders','#width','#rims','#joins','#torso'].includes(location.hash)?'Evidence':location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
@@ -417,9 +419,10 @@ function render(){
   if(page==='Evidence'){
     torsoView.mount($('#torso'),data);
     joinView.mount($('#joins'),data);
+    settingView.mount($('#choice'),data);
     shoulderView.mount($('#shoulders'),data);
     rimView.mount($('#rims')||$('#width'),data);
-    if(['#shoulders','#torso','#joins','#rims','#width'].includes(location.hash)){
+    if(['#choice','#shoulders','#torso','#joins','#rims','#width'].includes(location.hash)){
       const section=$(location.hash);
       requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
     }

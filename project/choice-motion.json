@@ -1,0 +1,1839 @@
+{
+  "sources": {
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/front_survey.py": "03f0649ebb06fc01f4704b060c97a81fdb562d89051aa19c7ca228fc28fed5c4",
+    "scripts/front_survey.js": "55c309ec34fce2350e19fa3a84dbd65940ab2af070f07463579e60d6ecf44f39",
+    "scripts/shoulder_front.js": "01b81eb0b4cf799aa089073294f1cdac50a041ee0e740f9503d1ffb4c8a92145",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "desk/shoulder-front.js": "bdad26017db04708fbd62586b3ebbad415d1146353c2b7e9acb6048b5986bbe7",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf",
+    "scripts/front_joint.js": "57a8ad018ec3db6533e9f5d852078811efe5c2dd35481d5e5679fe9fdcdfccbb",
+    "scripts/front_coverage.py": "9a72f5cdba3c22c2f69e27beea0c20e5b074f70448c017e54f8901438d0a7310",
+    "project/front-survey.json": "1336fd6582f22f08917f076f9af20af64b4bcf6f9b1a0dda7cd024e77e4c4bcb",
+    "scripts/front_choice.py": "4b058769e2c5fb6b25c17307968ca873ec2b0c875bf5058335cb936f7e33f988",
+    "scripts/front_choice.js": "bd4d55611a95214112b45d9088274cdd1b66fbe8ee8e2ef375927631258ef153",
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/choice_motion.js": "d44b1eca69f64a1a787761c5ede9cf8706c64649b0cc5483385f13b38bf59c4a",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/shoulder_map.py": "ec728e6416d199265fff56ed2e19804a06482d6e9c94e029030d721c8bdcf32b",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/rig_arms.js": "815a58441796df2dd82fb195d9a44865ca46ddf8574955b67552f1bb52d356de",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "project/rig-bands.json": "15ddc08aee7d9c1f0820d7dd3d3e9ae214a892a99c32e05f9b665a6dbbf65186",
+    "project/waist-width.json": "a522c56729c9b69b94e9aa1989c2db9c7912c6856e7ba7b5c90138e26b9832c5",
+    "project/wrist-replay.json": "ca2974dda06237c6c9fd547c0e0f2d710556c4823d9c83a55bfd04bcb4bb1420",
+    "scripts/choice_motion.py": "bb9b1cf4b5c71f5e081732ccb5a512cf1a52ab98b53bed5e2fb420c54e01c073",
+    "project/front-choice.json": "473180137b456c8f75f6d028e8f68161a76c25dd80fc123fb4ffe638cc465e97",
+    "desk/shoulder-blend.js": "54a3fcd235b3fe377f8d43e265dd8e5e619173eb078dcf95daaae1153ab438af",
+    "scripts/front_joint.py": "64831e0dba212df74a6dd24cf7b4dbaff15c6ce8f448e462b51dac6f61620c76",
+    "project/front-joint.json": "2233ee69197cc9d6690f6adade6c1242890c8bd98e765a3661e3202fae2a2164"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "builds": 14,
+  "choices": {
+    "long": {
+      "1": 14
+    },
+    "short": {
+      "0": 14
+    },
+    "three": {
+      "0": 3,
+      "0.5": 11
+    },
+    "five": {
+      "0": 2,
+      "0.25": 1,
+      "0.5": 4,
+      "0.75": 7
+    }
+  },
+  "sampled": {
+    "n": 9268,
+    "28": {
+      "long": {
+        "checks": {},
+        "original": {
+          "anyBody": 9268,
+          "head": 9268,
+          "limb": 101,
+          "pairs": {
+            "L yoke / Head": 7944,
+            "L yoke / L arm": 1,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 56,
+            "L yoke / Neck": 1324,
+            "R yoke / Head": 7944,
+            "R yoke / Neck": 1324
+          },
+          "times": 9,
+          "long": {
+            "total": 101,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 101,
+            "added": 0,
+            "cleared": 503,
+            "addedPair": 0,
+            "clearedPair": 534,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 441,
+              "L yoke / L hand": 10,
+              "L yoke / L thumb": 21,
+              "R yoke / R arm": 184
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 9268,
+          "head": 9268,
+          "limb": 1,
+          "pairs": {
+            "L yoke / Head": 7944,
+            "L yoke / L arm": 1,
+            "L yoke / Neck": 1324,
+            "R yoke / Head": 7944,
+            "R yoke / Neck": 1324
+          },
+          "times": 1,
+          "long": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 1,
+            "added": 0,
+            "cleared": 502,
+            "addedPair": 0,
+            "clearedPair": 503,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 441,
+              "R yoke / R arm": 184
+            }
+          }
+        }
+      },
+      "short": {
+        "checks": {},
+        "original": {
+          "anyBody": 604,
+          "head": 0,
+          "limb": 604,
+          "pairs": {
+            "L yoke / L arm": 442,
+            "L yoke / L hand": 94,
+            "L yoke / L thumb": 77,
+            "R yoke / R arm": 184
+          },
+          "times": 77,
+          "long": {
+            "total": 604,
+            "added": 503,
+            "cleared": 0,
+            "addedPair": 534,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 441,
+              "L yoke / L hand": 10,
+              "L yoke / L thumb": 21,
+              "R yoke / R arm": 184
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 604,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          }
+        },
+        "midpoint": {
+          "anyBody": 503,
+          "head": 0,
+          "limb": 503,
+          "pairs": {
+            "L yoke / L arm": 442,
+            "R yoke / R arm": 184
+          },
+          "times": 69,
+          "long": {
+            "total": 503,
+            "added": 502,
+            "cleared": 0,
+            "addedPair": 503,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 441,
+              "R yoke / R arm": 184
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 503,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          }
+        }
+      },
+      "three": {
+        "checks": {},
+        "original": {
+          "anyBody": 248,
+          "head": 0,
+          "limb": 248,
+          "pairs": {
+            "L yoke / L arm": 130,
+            "L yoke / L hand": 92,
+            "L yoke / L thumb": 71,
+            "R yoke / R arm": 47
+          },
+          "times": 50,
+          "long": {
+            "total": 248,
+            "added": 147,
+            "cleared": 0,
+            "addedPair": 169,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 129,
+              "L yoke / L hand": 8,
+              "L yoke / L thumb": 15,
+              "R yoke / R arm": 47
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 248,
+            "added": 0,
+            "cleared": 356,
+            "addedPair": 0,
+            "clearedPair": 387,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 312,
+              "L yoke / L hand": 2,
+              "L yoke / L thumb": 6,
+              "R yoke / R arm": 137
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 147,
+          "head": 0,
+          "limb": 147,
+          "pairs": {
+            "L yoke / L arm": 130,
+            "R yoke / R arm": 47
+          },
+          "times": 42,
+          "long": {
+            "total": 147,
+            "added": 146,
+            "cleared": 0,
+            "addedPair": 146,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 129,
+              "R yoke / R arm": 47
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 147,
+            "added": 0,
+            "cleared": 356,
+            "addedPair": 0,
+            "clearedPair": 379,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 312,
+              "R yoke / R arm": 137
+            }
+          }
+        }
+      },
+      "five": {
+        "checks": {},
+        "original": {
+          "anyBody": 209,
+          "head": 0,
+          "limb": 209,
+          "pairs": {
+            "L yoke / L arm": 99,
+            "L yoke / L hand": 91,
+            "L yoke / L thumb": 69,
+            "R yoke / R arm": 30
+          },
+          "times": 50,
+          "long": {
+            "total": 209,
+            "added": 108,
+            "cleared": 0,
+            "addedPair": 127,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 98,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 13,
+              "R yoke / R arm": 30
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 209,
+            "added": 0,
+            "cleared": 395,
+            "addedPair": 0,
+            "clearedPair": 420,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 343,
+              "L yoke / L hand": 3,
+              "L yoke / L thumb": 8,
+              "R yoke / R arm": 154
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 108,
+          "head": 0,
+          "limb": 108,
+          "pairs": {
+            "L yoke / L arm": 99,
+            "R yoke / R arm": 30
+          },
+          "times": 42,
+          "long": {
+            "total": 108,
+            "added": 107,
+            "cleared": 0,
+            "addedPair": 107,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 98,
+              "R yoke / R arm": 30
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 108,
+            "added": 0,
+            "cleared": 395,
+            "addedPair": 0,
+            "clearedPair": 409,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 343,
+              "R yoke / R arm": 154
+            }
+          }
+        }
+      }
+    },
+    "56": {
+      "long": {
+        "checks": {},
+        "original": {
+          "anyBody": 9268,
+          "head": 9268,
+          "limb": 101,
+          "pairs": {
+            "L yoke / Head": 7944,
+            "L yoke / L arm": 1,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 57,
+            "L yoke / Neck": 1324,
+            "R yoke / Head": 7944,
+            "R yoke / Neck": 1324
+          },
+          "times": 9,
+          "long": {
+            "total": 101,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 101,
+            "added": 0,
+            "cleared": 510,
+            "addedPair": 0,
+            "clearedPair": 540,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 446,
+              "L yoke / L hand": 10,
+              "L yoke / L thumb": 20,
+              "R yoke / R arm": 186
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 9268,
+          "head": 9268,
+          "limb": 1,
+          "pairs": {
+            "L yoke / Head": 7944,
+            "L yoke / L arm": 1,
+            "L yoke / Neck": 1324,
+            "R yoke / Head": 7944,
+            "R yoke / Neck": 1324
+          },
+          "times": 1,
+          "long": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 1,
+            "added": 0,
+            "cleared": 509,
+            "addedPair": 0,
+            "clearedPair": 510,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 446,
+              "R yoke / R arm": 186
+            }
+          }
+        }
+      },
+      "short": {
+        "checks": {},
+        "original": {
+          "anyBody": 611,
+          "head": 0,
+          "limb": 611,
+          "pairs": {
+            "L yoke / L arm": 447,
+            "L yoke / L hand": 94,
+            "L yoke / L thumb": 77,
+            "R yoke / R arm": 186
+          },
+          "times": 77,
+          "long": {
+            "total": 611,
+            "added": 510,
+            "cleared": 0,
+            "addedPair": 540,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 446,
+              "L yoke / L hand": 10,
+              "L yoke / L thumb": 20,
+              "R yoke / R arm": 186
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 611,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          }
+        },
+        "midpoint": {
+          "anyBody": 510,
+          "head": 0,
+          "limb": 510,
+          "pairs": {
+            "L yoke / L arm": 447,
+            "R yoke / R arm": 186
+          },
+          "times": 69,
+          "long": {
+            "total": 510,
+            "added": 509,
+            "cleared": 0,
+            "addedPair": 510,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 446,
+              "R yoke / R arm": 186
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 510,
+            "added": 0,
+            "cleared": 0,
+            "addedPair": 0,
+            "clearedPair": 0,
+            "addedNames": {},
+            "clearedNames": {}
+          }
+        }
+      },
+      "three": {
+        "checks": {},
+        "original": {
+          "anyBody": 251,
+          "head": 0,
+          "limb": 251,
+          "pairs": {
+            "L yoke / L arm": 131,
+            "L yoke / L hand": 92,
+            "L yoke / L thumb": 71,
+            "R yoke / R arm": 49
+          },
+          "times": 50,
+          "long": {
+            "total": 251,
+            "added": 150,
+            "cleared": 0,
+            "addedPair": 171,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 130,
+              "L yoke / L hand": 8,
+              "L yoke / L thumb": 14,
+              "R yoke / R arm": 49
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 251,
+            "added": 0,
+            "cleared": 360,
+            "addedPair": 0,
+            "clearedPair": 393,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 316,
+              "L yoke / L hand": 2,
+              "L yoke / L thumb": 6,
+              "R yoke / R arm": 137
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 150,
+          "head": 0,
+          "limb": 150,
+          "pairs": {
+            "L yoke / L arm": 131,
+            "R yoke / R arm": 49
+          },
+          "times": 42,
+          "long": {
+            "total": 150,
+            "added": 149,
+            "cleared": 0,
+            "addedPair": 149,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 130,
+              "R yoke / R arm": 49
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 150,
+            "added": 0,
+            "cleared": 360,
+            "addedPair": 0,
+            "clearedPair": 385,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 316,
+              "R yoke / R arm": 137
+            }
+          }
+        }
+      },
+      "five": {
+        "checks": {},
+        "original": {
+          "anyBody": 1513,
+          "head": 1324,
+          "limb": 212,
+          "pairs": {
+            "L yoke / L arm": 101,
+            "L yoke / L hand": 91,
+            "L yoke / L thumb": 69,
+            "L yoke / Neck": 1324,
+            "R yoke / Neck": 1324,
+            "R yoke / R arm": 32
+          },
+          "times": 50,
+          "long": {
+            "total": 212,
+            "added": 111,
+            "cleared": 0,
+            "addedPair": 129,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 100,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 12,
+              "R yoke / R arm": 32
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 212,
+            "added": 0,
+            "cleared": 399,
+            "addedPair": 0,
+            "clearedPair": 426,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 346,
+              "L yoke / L hand": 3,
+              "L yoke / L thumb": 8,
+              "R yoke / R arm": 154
+            }
+          }
+        },
+        "midpoint": {
+          "anyBody": 1427,
+          "head": 1324,
+          "limb": 111,
+          "pairs": {
+            "L yoke / L arm": 101,
+            "L yoke / Neck": 1324,
+            "R yoke / Neck": 1324,
+            "R yoke / R arm": 32
+          },
+          "times": 42,
+          "long": {
+            "total": 111,
+            "added": 110,
+            "cleared": 0,
+            "addedPair": 110,
+            "clearedPair": 0,
+            "addedNames": {
+              "L yoke / L arm": 100,
+              "R yoke / R arm": 32
+            },
+            "clearedNames": {}
+          },
+          "short": {
+            "total": 111,
+            "added": 0,
+            "cleared": 399,
+            "addedPair": 0,
+            "clearedPair": 415,
+            "addedNames": {},
+            "clearedNames": {
+              "L yoke / L arm": 346,
+              "R yoke / R arm": 154
+            }
+          }
+        }
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4382,
+      "28": {
+        "long": {
+          "checks": {},
+          "original": {
+            "anyBody": 4382,
+            "head": 4382,
+            "limb": 3,
+            "pairs": {
+              "L yoke / Head": 3756,
+              "L yoke / L thumb": 3,
+              "L yoke / Neck": 626,
+              "R yoke / Head": 3756,
+              "R yoke / Neck": 626
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 4382,
+            "head": 4382,
+            "limb": 0,
+            "pairs": {
+              "L yoke / Head": 3756,
+              "L yoke / Neck": 626,
+              "R yoke / Head": 3756,
+              "R yoke / Neck": 626
+            },
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        },
+        "short": {
+          "checks": {},
+          "original": {
+            "anyBody": 17,
+            "head": 0,
+            "limb": 17,
+            "pairs": {
+              "L yoke / L arm": 5,
+              "L yoke / L thumb": 3,
+              "R yoke / R arm": 10
+            },
+            "times": 9,
+            "long": {
+              "total": 17,
+              "added": 14,
+              "cleared": 0,
+              "addedPair": 14,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 17,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          },
+          "midpoint": {
+            "anyBody": 14,
+            "head": 0,
+            "limb": 14,
+            "pairs": {
+              "L yoke / L arm": 5,
+              "R yoke / R arm": 10
+            },
+            "times": 8,
+            "long": {
+              "total": 14,
+              "added": 14,
+              "cleared": 0,
+              "addedPair": 14,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 14,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          }
+        },
+        "three": {
+          "checks": {},
+          "original": {
+            "anyBody": 3,
+            "head": 0,
+            "limb": 3,
+            "pairs": {
+              "L yoke / L thumb": 3
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 0,
+            "head": 0,
+            "limb": 0,
+            "pairs": {},
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        },
+        "five": {
+          "checks": {},
+          "original": {
+            "anyBody": 3,
+            "head": 0,
+            "limb": 3,
+            "pairs": {
+              "L yoke / L thumb": 3
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 0,
+            "head": 0,
+            "limb": 0,
+            "pairs": {},
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        }
+      },
+      "56": {
+        "long": {
+          "checks": {},
+          "original": {
+            "anyBody": 4382,
+            "head": 4382,
+            "limb": 3,
+            "pairs": {
+              "L yoke / Head": 3756,
+              "L yoke / L thumb": 3,
+              "L yoke / Neck": 626,
+              "R yoke / Head": 3756,
+              "R yoke / Neck": 626
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 4382,
+            "head": 4382,
+            "limb": 0,
+            "pairs": {
+              "L yoke / Head": 3756,
+              "L yoke / Neck": 626,
+              "R yoke / Head": 3756,
+              "R yoke / Neck": 626
+            },
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        },
+        "short": {
+          "checks": {},
+          "original": {
+            "anyBody": 17,
+            "head": 0,
+            "limb": 17,
+            "pairs": {
+              "L yoke / L arm": 5,
+              "L yoke / L thumb": 3,
+              "R yoke / R arm": 10
+            },
+            "times": 9,
+            "long": {
+              "total": 17,
+              "added": 14,
+              "cleared": 0,
+              "addedPair": 14,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 17,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          },
+          "midpoint": {
+            "anyBody": 14,
+            "head": 0,
+            "limb": 14,
+            "pairs": {
+              "L yoke / L arm": 5,
+              "R yoke / R arm": 10
+            },
+            "times": 8,
+            "long": {
+              "total": 14,
+              "added": 14,
+              "cleared": 0,
+              "addedPair": 14,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 14,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          }
+        },
+        "three": {
+          "checks": {},
+          "original": {
+            "anyBody": 3,
+            "head": 0,
+            "limb": 3,
+            "pairs": {
+              "L yoke / L thumb": 3
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 0,
+            "head": 0,
+            "limb": 0,
+            "pairs": {},
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        },
+        "five": {
+          "checks": {},
+          "original": {
+            "anyBody": 628,
+            "head": 626,
+            "limb": 3,
+            "pairs": {
+              "L yoke / L thumb": 3,
+              "L yoke / Neck": 626,
+              "R yoke / Neck": 626
+            },
+            "times": 1,
+            "long": {
+              "total": 3,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 3,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 626,
+            "head": 626,
+            "limb": 0,
+            "pairs": {
+              "L yoke / Neck": 626,
+              "R yoke / Neck": 626
+            },
+            "times": 0,
+            "long": {
+              "total": 0,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 0,
+              "added": 0,
+              "cleared": 14,
+              "addedPair": 0,
+              "clearedPair": 14,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 5,
+                "R yoke / R arm": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 4886,
+      "28": {
+        "long": {
+          "checks": {},
+          "original": {
+            "anyBody": 4886,
+            "head": 4886,
+            "limb": 98,
+            "pairs": {
+              "L yoke / Head": 4188,
+              "L yoke / L arm": 1,
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 53,
+              "L yoke / Neck": 698,
+              "R yoke / Head": 4188,
+              "R yoke / Neck": 698
+            },
+            "times": 8,
+            "long": {
+              "total": 98,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 98,
+              "added": 0,
+              "cleared": 489,
+              "addedPair": 0,
+              "clearedPair": 520,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 436,
+                "L yoke / L hand": 10,
+                "L yoke / L thumb": 21,
+                "R yoke / R arm": 174
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 4886,
+            "head": 4886,
+            "limb": 1,
+            "pairs": {
+              "L yoke / Head": 4188,
+              "L yoke / L arm": 1,
+              "L yoke / Neck": 698,
+              "R yoke / Head": 4188,
+              "R yoke / Neck": 698
+            },
+            "times": 1,
+            "long": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 1,
+              "added": 0,
+              "cleared": 488,
+              "addedPair": 0,
+              "clearedPair": 489,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 436,
+                "R yoke / R arm": 174
+              }
+            }
+          }
+        },
+        "short": {
+          "checks": {},
+          "original": {
+            "anyBody": 587,
+            "head": 0,
+            "limb": 587,
+            "pairs": {
+              "L yoke / L arm": 437,
+              "L yoke / L hand": 94,
+              "L yoke / L thumb": 74,
+              "R yoke / R arm": 174
+            },
+            "times": 68,
+            "long": {
+              "total": 587,
+              "added": 489,
+              "cleared": 0,
+              "addedPair": 520,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 436,
+                "L yoke / L hand": 10,
+                "L yoke / L thumb": 21,
+                "R yoke / R arm": 174
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 587,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          },
+          "midpoint": {
+            "anyBody": 489,
+            "head": 0,
+            "limb": 489,
+            "pairs": {
+              "L yoke / L arm": 437,
+              "R yoke / R arm": 174
+            },
+            "times": 61,
+            "long": {
+              "total": 489,
+              "added": 488,
+              "cleared": 0,
+              "addedPair": 489,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 436,
+                "R yoke / R arm": 174
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 489,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          }
+        },
+        "three": {
+          "checks": {},
+          "original": {
+            "anyBody": 245,
+            "head": 0,
+            "limb": 245,
+            "pairs": {
+              "L yoke / L arm": 130,
+              "L yoke / L hand": 92,
+              "L yoke / L thumb": 68,
+              "R yoke / R arm": 47
+            },
+            "times": 49,
+            "long": {
+              "total": 245,
+              "added": 147,
+              "cleared": 0,
+              "addedPair": 169,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 129,
+                "L yoke / L hand": 8,
+                "L yoke / L thumb": 15,
+                "R yoke / R arm": 47
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 245,
+              "added": 0,
+              "cleared": 342,
+              "addedPair": 0,
+              "clearedPair": 373,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 307,
+                "L yoke / L hand": 2,
+                "L yoke / L thumb": 6,
+                "R yoke / R arm": 127
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 147,
+            "head": 0,
+            "limb": 147,
+            "pairs": {
+              "L yoke / L arm": 130,
+              "R yoke / R arm": 47
+            },
+            "times": 42,
+            "long": {
+              "total": 147,
+              "added": 146,
+              "cleared": 0,
+              "addedPair": 146,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 129,
+                "R yoke / R arm": 47
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 147,
+              "added": 0,
+              "cleared": 342,
+              "addedPair": 0,
+              "clearedPair": 365,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 307,
+                "R yoke / R arm": 127
+              }
+            }
+          }
+        },
+        "five": {
+          "checks": {},
+          "original": {
+            "anyBody": 206,
+            "head": 0,
+            "limb": 206,
+            "pairs": {
+              "L yoke / L arm": 99,
+              "L yoke / L hand": 91,
+              "L yoke / L thumb": 66,
+              "R yoke / R arm": 30
+            },
+            "times": 49,
+            "long": {
+              "total": 206,
+              "added": 108,
+              "cleared": 0,
+              "addedPair": 127,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 98,
+                "L yoke / L hand": 7,
+                "L yoke / L thumb": 13,
+                "R yoke / R arm": 30
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 206,
+              "added": 0,
+              "cleared": 381,
+              "addedPair": 0,
+              "clearedPair": 406,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 338,
+                "L yoke / L hand": 3,
+                "L yoke / L thumb": 8,
+                "R yoke / R arm": 144
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 108,
+            "head": 0,
+            "limb": 108,
+            "pairs": {
+              "L yoke / L arm": 99,
+              "R yoke / R arm": 30
+            },
+            "times": 42,
+            "long": {
+              "total": 108,
+              "added": 107,
+              "cleared": 0,
+              "addedPair": 107,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 98,
+                "R yoke / R arm": 30
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 108,
+              "added": 0,
+              "cleared": 381,
+              "addedPair": 0,
+              "clearedPair": 395,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 338,
+                "R yoke / R arm": 144
+              }
+            }
+          }
+        }
+      },
+      "56": {
+        "long": {
+          "checks": {},
+          "original": {
+            "anyBody": 4886,
+            "head": 4886,
+            "limb": 98,
+            "pairs": {
+              "L yoke / Head": 4188,
+              "L yoke / L arm": 1,
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 54,
+              "L yoke / Neck": 698,
+              "R yoke / Head": 4188,
+              "R yoke / Neck": 698
+            },
+            "times": 8,
+            "long": {
+              "total": 98,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 98,
+              "added": 0,
+              "cleared": 496,
+              "addedPair": 0,
+              "clearedPair": 526,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 441,
+                "L yoke / L hand": 10,
+                "L yoke / L thumb": 20,
+                "R yoke / R arm": 176
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 4886,
+            "head": 4886,
+            "limb": 1,
+            "pairs": {
+              "L yoke / Head": 4188,
+              "L yoke / L arm": 1,
+              "L yoke / Neck": 698,
+              "R yoke / Head": 4188,
+              "R yoke / Neck": 698
+            },
+            "times": 1,
+            "long": {
+              "total": 1,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 1,
+              "added": 0,
+              "cleared": 495,
+              "addedPair": 0,
+              "clearedPair": 496,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 441,
+                "R yoke / R arm": 176
+              }
+            }
+          }
+        },
+        "short": {
+          "checks": {},
+          "original": {
+            "anyBody": 594,
+            "head": 0,
+            "limb": 594,
+            "pairs": {
+              "L yoke / L arm": 442,
+              "L yoke / L hand": 94,
+              "L yoke / L thumb": 74,
+              "R yoke / R arm": 176
+            },
+            "times": 68,
+            "long": {
+              "total": 594,
+              "added": 496,
+              "cleared": 0,
+              "addedPair": 526,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 441,
+                "L yoke / L hand": 10,
+                "L yoke / L thumb": 20,
+                "R yoke / R arm": 176
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 594,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          },
+          "midpoint": {
+            "anyBody": 496,
+            "head": 0,
+            "limb": 496,
+            "pairs": {
+              "L yoke / L arm": 442,
+              "R yoke / R arm": 176
+            },
+            "times": 61,
+            "long": {
+              "total": 496,
+              "added": 495,
+              "cleared": 0,
+              "addedPair": 496,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 441,
+                "R yoke / R arm": 176
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 496,
+              "added": 0,
+              "cleared": 0,
+              "addedPair": 0,
+              "clearedPair": 0,
+              "addedNames": {},
+              "clearedNames": {}
+            }
+          }
+        },
+        "three": {
+          "checks": {},
+          "original": {
+            "anyBody": 248,
+            "head": 0,
+            "limb": 248,
+            "pairs": {
+              "L yoke / L arm": 131,
+              "L yoke / L hand": 92,
+              "L yoke / L thumb": 68,
+              "R yoke / R arm": 49
+            },
+            "times": 49,
+            "long": {
+              "total": 248,
+              "added": 150,
+              "cleared": 0,
+              "addedPair": 171,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 130,
+                "L yoke / L hand": 8,
+                "L yoke / L thumb": 14,
+                "R yoke / R arm": 49
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 248,
+              "added": 0,
+              "cleared": 346,
+              "addedPair": 0,
+              "clearedPair": 379,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 311,
+                "L yoke / L hand": 2,
+                "L yoke / L thumb": 6,
+                "R yoke / R arm": 127
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 150,
+            "head": 0,
+            "limb": 150,
+            "pairs": {
+              "L yoke / L arm": 131,
+              "R yoke / R arm": 49
+            },
+            "times": 42,
+            "long": {
+              "total": 150,
+              "added": 149,
+              "cleared": 0,
+              "addedPair": 149,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 130,
+                "R yoke / R arm": 49
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 150,
+              "added": 0,
+              "cleared": 346,
+              "addedPair": 0,
+              "clearedPair": 371,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 311,
+                "R yoke / R arm": 127
+              }
+            }
+          }
+        },
+        "five": {
+          "checks": {},
+          "original": {
+            "anyBody": 885,
+            "head": 698,
+            "limb": 209,
+            "pairs": {
+              "L yoke / L arm": 101,
+              "L yoke / L hand": 91,
+              "L yoke / L thumb": 66,
+              "L yoke / Neck": 698,
+              "R yoke / Neck": 698,
+              "R yoke / R arm": 32
+            },
+            "times": 49,
+            "long": {
+              "total": 209,
+              "added": 111,
+              "cleared": 0,
+              "addedPair": 129,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 100,
+                "L yoke / L hand": 7,
+                "L yoke / L thumb": 12,
+                "R yoke / R arm": 32
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 209,
+              "added": 0,
+              "cleared": 385,
+              "addedPair": 0,
+              "clearedPair": 412,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 341,
+                "L yoke / L hand": 3,
+                "L yoke / L thumb": 8,
+                "R yoke / R arm": 144
+              }
+            }
+          },
+          "midpoint": {
+            "anyBody": 801,
+            "head": 698,
+            "limb": 111,
+            "pairs": {
+              "L yoke / L arm": 101,
+              "L yoke / Neck": 698,
+              "R yoke / Neck": 698,
+              "R yoke / R arm": 32
+            },
+            "times": 42,
+            "long": {
+              "total": 111,
+              "added": 110,
+              "cleared": 0,
+              "addedPair": 110,
+              "clearedPair": 0,
+              "addedNames": {
+                "L yoke / L arm": 100,
+                "R yoke / R arm": 32
+              },
+              "clearedNames": {}
+            },
+            "short": {
+              "total": 111,
+              "added": 0,
+              "cleared": 385,
+              "addedPair": 0,
+              "clearedPair": 401,
+              "addedNames": {},
+              "clearedNames": {
+                "L yoke / L arm": 341,
+                "R yoke / R arm": 144
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -45,7 +45,7 @@ const shoulderView=(()=>{
   function draw(tile,scene,g,option,pitch=0){
     const canvas=tile.querySelector('canvas'),ctx=canvas.getContext('2d'),{width:w,height:h}=canvas;
     const parts=[],faces=[],names=new Set();
-    const center=g.spine.point(0,g.U-4,0);
+    const center=g.spine.point(0,g.U+(typeof option==='number'?12:-4),0);
     function paint(part,color,twice=false){
       const mesh=m.normals({...part,color,positions:part.positions.map((v,i)=>
         (i%3===1?162:0)+4.2*(v-center[i%3]))});
@@ -57,7 +57,8 @@ const shoulderView=(()=>{
     paint(scene.zones.find(z=>z.name==='Chest'),'#158278');
     for(const panel of scene.panels)paint(panel,'#27516e',true);
     for(const z of scene.zones.filter(z=>z.name.endsWith('yoke'))){
-      const strip=shoulderFront.move(z,g,option),mesh=paint(strip,'#ffb830',true);
+      const strip=typeof option==='number'?shoulderBlend.move(z,g,option):shoulderFront.move(z,g,option);
+      const mesh=paint(strip,'#ffb830',true);
       const hits=rigAudit.crossingFaces(strip,scene.body);
       if(hits.length)names.add(z.name[0]);
       for(const i of hits)faces.push(mesh.indices.slice(3*i,3*i+3).map(j=>mesh.positions.slice(3*j,3*j+3)));
@@ -113,6 +114,6 @@ const shoulderView=(()=>{
     toggle.onchange=update;
     update();
   }
-  return {resize,panel,mount};
+  return {resize,panel,mount,draw};
 })();
 if(typeof module!=='undefined')module.exports=shoulderView;

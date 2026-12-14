@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Does a shoulder setting chosen at rest still work in motion?",
-  "brief": "A shorter curve left more room for the head on 14 virtual builds. It also brought back some arm and thumb crossings. We will check those builds against recorded climbs before changing the main model.",
+  "focus": "Check the mannequin before changing the harness",
+  "brief": "On 12 of the 14 models that needed a shoulder adjustment, the head already cuts into the torso. Moving it up or down alone made that problem more common across the survey. We will check the head shape next.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 159,
+      "title": "Can a different head shape preserve the measured heights?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The drawing uses a fixed head size relative to stature. The same survey includes head breadth and length, cervicale height and stature.",
+      "next": "Keep the two measured heights fixed. Test paired head extents separately from the top torso outline. Check ring order, overlap, shoulder contacts and held-out head circumference error at both resolutions before any motion replay. Preserve failures and report aggregates only.",
+      "source": "choice-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 158,
+      "title": "Does a different height reference fix the head?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Using vertical landmarks reduced median crown error from 23 to 10 mm but increased head and torso crossings from 210 to 411. Only two of the 14 original switches persisted.",
+      "next": "Keep the old geometry as a control and test the shape of the head and upper torso together.",
+      "source": "choice-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 157,
+      "title": "Does the mannequin intersect itself?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The head crossed the torso on 12 of the 14 changed builds before movement. Only 178 of 4,690 moving head conflicts at the lower pivot lacked this overlap.",
+      "next": "Check how the model positions the head across the full survey.",
+      "source": "choice-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 156,
+      "title": "Does the head stay clear as it turns?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "With three settings the rigid head stayed clear. Rotating it using the recorded markers flagged 4,690 or 4,065 of 6,314 drawings, depending on the assumed pivot.",
+      "next": "Separate head and torso overlap from shoulder crossings.",
+      "source": "choice-motion.md",
+      "ask": ""
+    },
+    {
+      "id": 155,
+      "title": "Do more settings help at standing?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "All three menus changed the same 14 of 5,428 builds. Five settings let two head conflicts return on the finer model. Three held up for both of those builds.",
+      "next": "Check what changes when the head moves relative to the shoulders.",
+      "source": "choice-motion.md",
+      "ask": ""
+    },
+    {
       "id": 154,
       "title": "What do the arms do after the standing choice?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The longer shoulder curve clears more moving arms. On the 14 builds switched at standing, a persistent head crossing could mask the cost of a new arm crossing.",
-      "next": "Keep the 28-point choice fixed. Compare both shoulder curves on the affected builds with the 662 recorded poses, both wrist estimates and both ring resolutions. Count arm, hand and head pairs separately and preserve differences between clips. Publish aggregate differences only.",
-      "source": "shoulder-front.md",
+      "state": "Done",
+      "finding": "On the 14 changed builds, the short curve added arm or hand crossings in 503 of 9,268 drawings and cleared none. A middle setting reduced the extra count to 147. Using the wrist midpoint gave 502 and 146 respectively.",
+      "next": "Compare the same choices across the entire standing survey.",
+      "source": "choice-motion.md",
       "ask": ""
     },
     {
@@ -1564,6 +1614,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 158,
+      "text": "Compared three head origins on all 5,428 builds. Setting the crown exactly increased overlap to 1,110."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 157,
+      "text": "Repeated the check on the 13 original examples. None showed the standing overlap."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 156,
+      "text": "Kept 451 of 662 times for the main head comparison and reported all 508 complete samples separately."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 155,
+      "text": "Kept three virtual settings for comparison. No intermediate setting rescued the 25 builds blocked at both ends."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 154,
+      "text": "Scored arm and hand crossings separately from the fixed head in both recorded climbs."
+    },
     {
       "date": "2026-12-14",
       "id": 153,

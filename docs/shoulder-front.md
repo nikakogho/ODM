@@ -30,7 +30,7 @@ The [standing choice](../project/front-choice.json) tests an idealised adjustmen
 
 - **14 of 5,428 builds switched.** Across standing and right step, the count of builds with any harness issue went from 956 to 944. On the finer grid the same choices took it from 960 to 948. Three additional builds would have switched if sized on the finer grid.
 - **The choice traded head crossings for new arm and hand crossings.** Across the 16 grouped poses, 195 drawings lost their last harness issue. None gained a first issue. But there were 13 new left arm contacts, seven right arm contacts and four left thumb contacts with the strips. The totals agreed on both grids. Only changed builds needed rescoring. These are paired differences, not overall counts of issues.
-- The head and neck follow the torso rigidly. Removing a head conflict therefore repeats through many poses by construction. The next test needs to score arm crossings separately on recorded movements for the affected builds.
+- The head and neck follow the torso rigidly. Removing a head conflict therefore repeats through many poses by construction. The [recorded replay](choice-motion.md) scored arm crossings separately and uncovered a head and torso overlap in the mannequin.
 
 The viewer’s head example is synthetic. For clarity it reduces the middle model’s shoulder width by 8% and back length by 13%. It is excluded from the studies. The full-body viewer still uses the longer curve. The model cannot establish physical fit, material behaviour or load support. It does not test a physical adjustment mechanism.
 

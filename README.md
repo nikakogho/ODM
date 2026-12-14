@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare shoulder curves](http://127.0.0.1:8765/#shoulders).** Choosing a shorter curve on 14 of 5,428 virtual builds reduced head or neck crossings, but brought back arm and thumb contacts in some poses. The full-body viewer retains the longer curve while we check those [standing choices](docs/shoulder-front.md) in recorded motion.
+**[Tilt the model’s head](http://127.0.0.1:8765/#choice).** We paused the shoulder change because the head already intersects the torso on 12 of the 14 models that switched settings. Two other ways of positioning the head increased overlap across the survey. The [motion and height checks](docs/choice-motion.md) explain why head shape is next.
+
+**[Compare shoulder curves](http://127.0.0.1:8765/#shoulders).** Choosing a shorter curve on 14 of 5,428 virtual builds reduced head or neck crossings, but brought back arm and thumb contacts in some poses. The full-body viewer retains the longer curve as a reference for the [standing choices](docs/shoulder-front.md).
 
 **[Check the 60–120 kg range](http://127.0.0.1:8765/#range).** The current drawing flagged 956 of 5,428 builds standing or raising the right knee, compared with 943 for Lower bands. The inward shoulder curve introduced head and neck crossings that the 13 examples missed. [See the paired results](docs/current-survey.md).
 
