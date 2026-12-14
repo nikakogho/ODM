@@ -456,14 +456,17 @@ function gearWeight(){
     <div class="line"><h2>How heavy is the gear?</h2>${source('reference-weight.md','Video comparison')}</div>
     <p>JLaser shows a compact waist rig, then more equipment at the hips. I found no total weight in the video. ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=382s','Early drive')}  ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=861s','Later rig')}</p>
     <div class="traction-plot">
-      <h3>60 kg wearer + ${trial} kg simulated gear</h3>
+      <h3>Original test with a 60 kg wearer + ${trial} kg of gear</h3>
       <svg class="traction-track" aria-hidden="true" viewBox="0 0 ${trial} 20" preserveAspectRatio="none">
         <rect width="${trial}" height="20" fill="#91b9ce"/><rect width="${mid}" height="20" fill="#206782"/>
       </svg>
       <div class="traction-key"><span>About ${Math.round(mid)} kg assigned to parts</span><span>About ${Math.round(trial-mid)} kg unassigned</span></div>
     </div>
     <p>The old winding design added up to <b>${ledger.archivedKg.toFixed(1)} kg</b>. The current ${trial} kg is a test case. We still need a complete weight estimate. Gearboxes, brakes and limiters account for about ${Math.round(mid-ledger.commonKg)} kg alone.</p>
-    <div class="line"><h3>Can we make it lighter?</h3>${source('drive-comparison.md','Weight and cost')}</div>
+    <div class="line"><h3>30 kg balances at rest. Fit is still a problem.</h3>${source('light-balance.md','Fit and balance')}</div>
+    <p>Only ${data['light-balance'].clear.length} of ${Object.keys(data['light-balance'].standing).length} body shapes cleared the boxes in all 17 poses. The same two boxes overlapped the shoulder straps on every other shape while standing.</p>
+    ${dividedView.lighter(data)}
+    <div class="line"><h3>What if we keep the old 60/40 split?</h3>${source('drive-comparison.md','Weight and cost')}</div>
     <div class="trial-people" role="group" aria-label="Compare equipment allowances">Gear
       ${drives.trialsKg.map((v,i)=>`<button data-gear-trial="${i}" aria-pressed="${v===30}">${v} kg</button>`).join('')}
     </div>
@@ -482,7 +485,7 @@ function carriedMass(){
   };
   return `<section id="carried" class="card inset wide comparison-card">
     ${gearWeight()}
-    <div class="line"><h3>One contact loses its load during setup</h3>${source('loaded-study.md','Start study')}</div>
+    <div class="line"><h3>40 kg control loses contact during setup</h3>${source('loaded-study.md','Start study')}</div>
     <div id="loaded-check">
       <p>We put the short model directly into the balanced pose. All ${starts.matched} tests matched the calculation. Then we tried starting from the original pose with the wall contacts fixed in advance.</p>
       <p>Both contacts need to carry at least <b>10% of the wall force</b>. Here is how much the weaker contact carried.</p>
@@ -869,6 +872,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#light-check'),data,true,'light-balance');
     dividedView.mount($('#packed-check'),data,true,'packed-results');
     dividedView.mount($('#adjust-check'),data,true,'adjust-results');
     dividedView.mount($('#rear-check'),data,true,'rear-results');

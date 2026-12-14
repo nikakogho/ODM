@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Could the gear weigh 30 kg?",
-  "brief": "The upper body would carry 18 kg under the current split. Even moving all the electronics down leaves nearly 1 kg too much above. Next we will keep the upper layout and reduce the lower load in simulation.",
+  "focus": "The gear overlaps 12 of 13 body shapes",
+  "brief": "The 30 kg model balanced at rest, but the same two boxes crossed the shoulder straps on every shape except the short one. We are checking whether one adjustment could move the upper assembly clear.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 289,
+      "title": "Can the upper assembly shift as one piece for each body shape?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Both models use the same upper boxes. Only the short drawing clears them. The 30 kg case makes it possible to test alternative positions against the new balance results.",
+      "next": "Compare a common translation of all upper boxes for each shape. Preserve box spacing and report the displacement range. Check both meshes and test surviving positions against the 30 kg balance criteria. Stop at a shared solution or identify which groups need separate adjustments. No timed ascent.",
+      "source": "light-balance.md",
+      "ask": ""
+    },
+    {
+      "id": 288,
+      "title": "Do the same boxes clear all 13 shapes?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Only the short drawing cleared all 17 poses. In standing the two limiter boxes crossed both shoulder yokes on the other 12 shapes at both mesh resolutions.",
+      "next": "Check a single adjustment for the whole upper layout first.",
+      "source": "light-balance.md",
+      "ask": ""
+    },
+    {
       "id": 287,
       "title": "Does 30 kg balance if the upper layout stays at 24 kg?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Removing 10 kg of unassigned lower mass leaves 6 kg below. This preserves the upper boxes. The old 40 kg run remains the control.",
-      "next": "Reproduce the control and test static equilibrium at both gear estimates with 24 kg above and 6 kg below. Check both wearer endpoints with explicit shape assumptions. Stop at an equilibrium comparison or the first incompatible input. Keep installed mass and fit open.",
-      "source": "drive-comparison.md",
+      "state": "Done",
+      "finding": "Keeping 24 kg above and reducing the lower allowance to 6 kg gave static solutions at 161 of 162 sampled settings, versus 150 with 16 kg below. Starting line lengths were recalculated. The complete equipment mass remains unknown.",
+      "next": "Check the upper layout on the full set of body shapes before motion.",
+      "source": "light-balance.md",
       "ask": ""
     },
     {
@@ -2894,6 +2914,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 288,
+      "text": "Added all 13 standing shapes to the comparison. Both meshes flagged the same 12 shapes in each of 17 poses."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 287,
+      "text": "For the short 60 kg model with the heavier gear units, 8 of 9 positions balanced at 30 kg compared with 2 at 40 kg. No climb was run."
+    },
     {
       "date": "2026-12-14",
       "id": 286,

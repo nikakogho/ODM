@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare gear weights](http://127.0.0.1:8765/#carried).** The [JLaser footage](docs/reference-weight.md) shows several versions and gives no verified equipment weight. Our old winding estimate was 62.1 kg. The current simulation uses a 60 kg person plus 40 kg of equipment, including about 14 kg still unassigned. The [drive comparison](docs/drive-comparison.md) shows why a 30 kg trial needs a different distribution. The mechanical parts alone exceed the 18 kg upper allowance. Next we will keep the upper layout at 24 kg and test the effect of reducing the lower allowance from 16 to 6 kg.
+**[Compare the body shapes](http://127.0.0.1:8765/#carried).** The [30 kg static test](docs/light-balance.md) kept 24 kg above and reduced the lower allowance from 16 to 6 kg. The short 60 kg model balanced at eight of nine settings with the heavier gearbox estimate, up from two. Only one of 13 drawings cleared the boxes in all 17 poses. Next we will check whether the upper assembly can move as a unit to suit different bodies.
+
+The [JLaser footage](docs/reference-weight.md) gives no verified equipment weight. Our old winding estimate was 62.1 kg. Both 30 and 40 kg are simulation allowances. The [drive comparison](docs/drive-comparison.md) still leaves some parts unaccounted for.
 
 The [revised layout](docs/packed-study.md) balances at rest in the short model. In the [startup study](docs/loaded-study.md), one wall contact lost all load before the model settled. We have no successful climb with this layout.
 

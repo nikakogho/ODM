@@ -156,17 +156,39 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
+  function lighter(data){
+    const report=data['light-balance'],rows=report.rows.filter(r=>r.placed===Math.max(...report.rows.map(v=>v.placed)));
+    return `<div id="light-check"><div class="posture-grid"><div>
+      <label>Compare the short model with
+        <select>${data['rig-profiles'].profiles.filter(p=>p.id!=='short').map(p=>`<option value="${p.id}" ${p.id==='light'?'selected':''}>${p.label}</option>`).join('')}</select>
+      </label>
+      <div class="rim-pair">${['Short model','Comparison'].map(v=>`<div><b>${v}</b>
+        <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}</div>
+      <div class="filters" role="group" aria-label="Compare shapes">
+        ${['Back','Side','Front'].map(v=>`<button data-divided="${v.toLowerCase()}">${v}</button>`).join('')}
+      </div>
+      <p class="fine" data-divided-note aria-live="polite"></p>
+    </div><div class="posture-notes">
+      <h3>Balance at rest</h3>
+      <p>We kept 24 kg on the upper body and reduced the simulated load below. The table shows the short 60 kg model with the heavier gearbox estimate.</p>
+      <table><thead><tr><th>Gear</th><th>Below</th><th>Balanced settings</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr><td>${r.gear} kg</td><td>${r.gear-24} kg</td><td><b>${r.found} of ${report.settings}</b></td></tr>`).join('')}</tbody></table>
+      <p>We recalculated the starting line lengths for each load. The 30 kg case still needs a complete parts estimate and a motion test.</p>
+    </div></div></div>`;
+  }
   function mount(root,data,compare=false,source='cargo-results'){
     const v=data[compare?source:'divided-report'];
-    const p=data['rig-profiles'].profiles.find(r=>r.id===v.example.profile);
-    const stand=rigModel.standing(),weights=beltCurve.reference(p,28);
-    const ref=beltFront.prepare(rigPanels.simulate(p,stand,'wrap',{iterations:12,resolution:28,...rigBands.combined}),rigModel.shape(p,stand));
+    const light=source==='light-balance',stand=rigModel.standing(),select=root.querySelector('select');
+    const shapes=light?['short',select.value]:[v.example.profile,v.example.profile];
+    const poses=light?[stand,stand]:[compare?v.example.pose:stand,v.example.pose];
     const tiles=root.querySelectorAll('.rim-pair>div');
-    const scenes=[compare?v.example.pose:stand,v.example.pose].map((q,index)=>{
+    const scenes=poses.map((q,index)=>{
+      const p=data['rig-profiles'].profiles.find(r=>r.id===shapes[index]),weights=beltCurve.reference(p,28);
+      const ref=beltFront.prepare(rigPanels.simulate(p,stand,'wrap',{iterations:12,resolution:28,...rigBands.combined}),rigModel.shape(p,stand));
       const g=rigModel.shape(p,q),base=beltCurve.build(p,q,weights,data['belt-joint'].height,28);
       const joined=chestRim.join(chestRim.build(base,g),g,'direct');
       const scene=beltFront.change(joined,g,ref,13.5);
-      const volumes=dividedBoxes.boxes(p,q,compare?v.items[index]:v.items),hits=packSize.inspect(scene,volumes);
+      const volumes=dividedBoxes.boxes(p,q,light?data['packed-results'].items[1]:compare?v.items[index]:v.items),hits=packSize.inspect(scene,volumes);
       const crosses=r=>!!(r.body.length||r.harness.length);
       const objects=hits.flatMap(r=>carried.meshes(r.box,crosses(r)));
       const count=hits.filter(crosses).length;
@@ -181,15 +203,18 @@ const dividedView=(()=>{
         canvas.getContext('2d').putImageData(new ImageData(fitRender.draw(parts,w,h,yaw,.09),w,h),0,0);
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
-      root.querySelector('[data-divided-note]').textContent=source==='packed-results'?
+      root.querySelector('[data-divided-note]').textContent=light?
+        'Standing with the same parts. Red marks boxes that cross the body or harness. Body shape and wearer mass are separate tests.':source==='packed-results'?
         'Same pose on the short model. Both layouts clear the body here. Only the new one met the balance check with both weight estimates.':compare?
         'Same climbing pose and load. Red shows where the body and gear overlap.':view==='back'?
         'The overlaps in this frame are on the front. Turn the model to see them.':
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
     for(const b of root.querySelectorAll('[data-divided]'))b.onclick=()=>render(b.dataset.divided);
-    render(['rear-results','adjust-results','packed-results'].includes(source)?'back':compare?'side':'front');
+    if(light)select.onchange=()=>mount(root,data,true,source);
+    render(light?(root.querySelector('[data-divided][aria-pressed="true"]')?.dataset.divided||'back'):
+      ['rear-results','adjust-results','packed-results'].includes(source)?'back':compare?'side':'front');
   }
-  return {packed,adjust,rear,cargo,panel,lateral,flank,pair,mount};
+  return {lighter,packed,adjust,rear,cargo,panel,lateral,flank,pair,mount};
 })();
 if(typeof module!=='undefined')module.exports=dividedView;

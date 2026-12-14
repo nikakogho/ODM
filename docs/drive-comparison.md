@@ -42,11 +42,11 @@ We checked all 128 ways to distribute seven groups from the [refined layout](../
 
 Even moving the battery, controller and other electrical equipment down together leaves **18.76 to 18.96 kg** in motors, gear units, brakes and limiters. This exceeds both the 18 kg upper allowance and the 9.4 kg remaining below. No geometry search can rescue an intact group under those assumptions. The 60/40 allocation is a model choice.
 
-## What to test next
+## Changing the distribution
 
 At 30 kg the gear weighs half as much as a 60 kg wearer and a quarter as much as a 120 kg wearer. With the existing upper boxes, even the most generous 30 kg split assigns at least 77.53% to 78.20% above the hips, depending on gearbox mass. The [earlier motion comparison](approach-range.md) used a different split and 40 kg throughout.
 
-**Next, hold the upper layout at 24 kg and test 6 kg below instead of 16 kg.** This removes 10 kg of unassigned lower mass in the virtual model. It keeps every upper box in place. Compare equilibrium with the 40 kg control before running motion. The test cannot show that the missing functions fit in the remaining mass. No lighter configuration has passed the balance or motion checks. This is an unoccupied accounting comparison.
+The [30 kg follow-up](light-balance.md) kept 24 kg above and tested 6 kg below. The lighter model balanced at rest at more settings. The boxes still overlapped the body or harness on 12 of the 13 shapes. The missing functions have no complete weight estimate.
 
 ## Reproduce
 
