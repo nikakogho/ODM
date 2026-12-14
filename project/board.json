@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Test a smaller thigh band adjustment",
-  "brief": "Lowering the bands cleared standing clashes but introduced new hip crossings in one turn. A smaller change helped there, but the model’s own thighs overlapped. We’ll compare the full harness in poses where the legs stay apart.",
+  "focus": "Check two extra sizes during movement",
+  "brief": "A shorter and a longer setting improved both standing checks on 1,009 virtual builds. In motion, 237 got worse on at least one check. We’ll replay the recorded climbs before changing the design.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,73 @@
   ],
   "tasks": [
     {
+      "id": 181,
+      "title": "Do the two extra size options help in the recorded climbs?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "Both standing length checks improved on 799 shorter and 210 longer choices. The representative poses reversed some gains.",
+      "next": "Freeze those standing choices. Compare peak path and edge errors with the original linked choice on the 662 retained samples. Report each clip and each group separately, including reversals and missing samples. Start with the 210 longer choices.",
+      "source": "path-menu.md",
+      "ask": ""
+    },
+    {
+      "id": 180,
+      "title": "Is the new left hip fold reproducible?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The same intermediate setting folded at one sampled instant on four grids with every nonzero pass count tested. The fold disappeared without relaxation. The two coarsest grids disagreed on thigh overlap.",
+      "next": "Retain the exception. Do not promote the smaller shift or interpret the fold as a material prediction.",
+      "source": "step-replay.md",
+      "ask": ""
+    },
+    {
+      "id": 179,
+      "title": "Do two extra sizes help when the model moves?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Of 1,009 models that changed settings, 772 improved in motion on both checks. At least one check worsened on 237. The shorter choice accounted for all 178 that worsened on both.",
+      "next": "Replay both groups with the original settings as controls on recorded motion.",
+      "source": "path-menu.md",
+      "ask": ""
+    },
+    {
+      "id": 178,
+      "title": "Does adjusting only length help?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Lengthwise changes reduced the largest errors for many models but replacing all nine settings still made one or both standing checks worse on thousands of builds.",
+      "next": "Retain the original settings and try extra choices only when both standing measures improve.",
+      "source": "path-menu.md",
+      "ask": ""
+    },
+    {
+      "id": 177,
+      "title": "Which region needs more adjustment in the drawing?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "The best unrestricted scale for standing panel lengths was outside the old range on 2,484 upper sections and 213 hip sections. Widening the upper range reduced length error but often increased local distortion.",
+      "next": "Test a lengthwise change that preserves transverse dimensions.",
+      "source": "path-menu.md",
+      "ask": ""
+    },
+    {
+      "id": 176,
+      "title": "Can one setting control both upper and lower panels?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Three upper by three lower choices beat nine linked sizes for standing path error on 1,898 builds but did worse on 1,613. A separate check of local mesh edges favored linked settings.",
+      "next": "Compare different adjustment ranges for each region.",
+      "source": "path-menu.md",
+      "ask": ""
+    },
+    {
       "id": 175,
       "title": "Does the smaller shift help when the thighs stay apart?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The smaller shift cleared the standing bands. Its effect on the full harness in other poses is unknown.",
-      "next": "Freeze the five-choice setting for the same 228 builds. Compare with the current and full shifts at standing, 16 representative poses and 25 left-turn samples. Count new pairs, existing issues and gear separately with and without thigh overlap. Recheck changes on a finer grid.",
-      "source": "turn-check.md",
+      "state": "Done",
+      "finding": "The thighs stayed apart on both grids in 4,131 turn drawings. The smaller shift cleared 73 on both grids and the full shift cleared 116. Another drawing gained a hip fold with the smaller change.",
+      "next": "Keep the current drawing as reference. Isolate the fold and keep the full shift for comparison.",
+      "source": "step-replay.md",
       "ask": ""
     },
     {
@@ -1774,6 +1834,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 180,
+      "text": "Rebuilt the fold with five band positions, four body grids and six solver pass counts."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 179,
+      "text": "Tested shorter and longer alternatives separately. Better standing results sometimes reversed during movement."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 178,
+      "text": "Changed the middle reference along each panel axis. Reproduced the uniform controls before comparing both length measures."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 177,
+      "text": "Compared 20 ways of dividing nine settings between the upper and lower panels."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 176,
+      "text": "Extended the sizing study to 5,428 builds in 16 poses plus standing. Kept the two ways of measuring length separate."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 175,
+      "text": "Compared 57,456 full-body drawings with frozen standing settings. Separated drawings where the thighs overlapped or the grids disagreed."
+    },
     {
       "date": "2026-12-14",
       "id": 174,

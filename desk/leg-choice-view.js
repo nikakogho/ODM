@@ -12,7 +12,8 @@ const legChoiceView=(()=>{
         <button type="button" data-turn-grid="56" aria-pressed="false">Finer mesh</button>
       </div>
       <div class="turn-results" aria-live="polite"></div>
-      <p class="mass-note warn">The model’s own thighs overlapped in all 228 drawings at that moment. We’re checking the smaller adjustment in other poses before changing the design.</p>
+      <p class="mass-note warn">The model’s own thighs overlapped in all 228 drawings at that moment. We kept those cases separate in the wider replay.</p>
+      <p>In the ${data['step-replay'].leftTurns.full.bothApart.toLocaleString('en-GB')} turn drawings where the thighs stayed apart on both grids, the larger change cleared ${data['step-replay'].leftTurns.full.harnessClearedBoth} harness flags on both. The smaller change cleared ${data['step-replay'].leftTurns.small.harnessClearedBoth}. The smaller change also added a hip panel fold in a drawing where the grids disagreed about the thigh overlap. ${source('step-replay.md','Full comparison')}</p>
       <div class="line"><h3>How the standing adjustment works</h3>${source('hip-origin.md','Standing study')}</div>
       <p>Compare the same model with two band positions. The lines show the inner edges of the bands. Orange means the bands cross each other.</p>
       <div class="filters" role="group" aria-label="Standing example">${options.map(([key,label])=>

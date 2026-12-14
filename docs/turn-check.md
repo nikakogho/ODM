@@ -1,6 +1,6 @@
 # The standing choice in a left turn
 
-**Keep the current drawing as the reference.** A smaller shift deserves a wider replay. It cleared every standing band crossing in the selected group with fewer new hip crossings than the full shift at one difficult moment. But the model's own thighs crossed in all 228 drawings there with the original motion estimate. We can't tell from those drawings whether a person would have this conflict.
+**Keep the current drawing as the reference.** The [wider replay](step-replay.md) found a separate left hip panel fold with the smaller shift. It cleared every standing band crossing in the selected group with fewer new hip crossings than the full shift at one difficult moment. But the model's own thighs crossed in all 228 drawings there with the original motion estimate. We can't tell from those drawings whether a person would have this conflict.
 
 [Compare the results](http://127.0.0.1:8765/#legs). These are virtual, unoccupied checks. They do not assess pressure, loading, movement under a carried load, physical fit or suitability for human use.
 
@@ -43,7 +43,7 @@ This is a narrower comparison at the same recorded instant with the original wri
 
 We [repeated that instant](../project/turn-direction.json) with the [four direction estimates and two rotations](hip-origin.md) at both 28 and 56 points per ring. The model thighs crossed on all 228 builds under all 16 combinations. No build gained a right hip and thigh pair under every combination. With separate fitted origins and fixed rotation, the smaller adjustment instead introduced two right hip and pelvis crossings on the original grid and four on the finer one. The fitted origins change the estimated leg directions while the model's hip locations stay fixed.
 
-**Next decision.** Compare the smaller adjustment and full shift across the whole harness. Separate poses with overlapping thighs from poses where the thighs stay apart and preserve both sets of failures. Check the frozen standing choice on the 16 representative poses and the scheduled turns. A reduction confined to self-intersecting drawings would give little reason to change the reference design. All comparisons reuse existing data, with no independent validation of the selected settings.
+**Follow-up design.** Compare the smaller adjustment and full shift across the whole harness. Separate poses with overlapping thighs from poses where the thighs stay apart and preserve both sets of failures. Check the frozen standing choice on the 16 representative poses and the scheduled turns. A reduction confined to self-intersecting drawings would give little reason to change the reference design. All comparisons reuse existing data, with no independent validation of the selected settings.
 
 ## Repeat
 
