@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The lift starts with the feet 9 to 30 cm in the air",
-  "brief": "Lowering the model brings the feet to the floor. At fixed body angles the model cannot stay balanced as the lines take over. Next we will check whether changing posture can keep it balanced.",
+  "focus": "Changing posture helps, but the feet still need to move or grip",
+  "brief": "We found balanced poses from standing to full line support. The feet shifted about a centimetre in one model. Keeping them still worked only with a carefully chosen start. Next we will let the feet grip and slip in the same simulation.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 365,
+      "title": "What happens if the feet can grip and slip?",
+      "owner": 2,
+      "state": "Next",
+      "source": "posture-path.md",
+      "ask": "",
+      "finding": "Free contact lets the feet move. Locking the feet at a position chosen from the final pose hides the release problem.",
+      "next": "Start at the zero-line, zero-wall-load pose. Follow the same load fractions with a friction-limited horizontal floor reaction. Compare assumed friction cases, both directions of slip, refinement and any breaks. Stop before inferring a time history or control policy."
+    },
+    {
+      "id": 364,
+      "title": "Does the fitted foot position tolerate a small shift?",
+      "owner": 2,
+      "state": "Done",
+      "source": "posture-path.md",
+      "ask": "",
+      "finding": "Moving that position by 1 mm in either direction left 1.4 to 2.0 N of required horizontal force at zero vertical floor load in all 18 model comparisons.",
+      "next": "Avoid assuming a perfectly positioned foot. Test changing contact conditions."
+    },
+    {
+      "id": 363,
+      "title": "Can the feet stay in place if the floor resists sliding?",
+      "owner": 2,
+      "state": "Done",
+      "source": "posture-path.md",
+      "ask": "",
+      "finding": "All nine examples balanced with a sole edge fixed using advance knowledge of the final pose. They started with 75 to 124 N against the wall.",
+      "next": "Check shifts in both directions and refine near lift-off."
+    },
+    {
       "id": 362,
       "title": "Can the model change posture as its feet unload?",
       "owner": 2,
-      "state": "Next",
-      "source": "start-floor.md",
+      "state": "Done",
+      "source": "posture-path.md",
       "ask": "",
-      "finding": "At the fixed starting angles a wider sole helps early in the transfer but cannot offset the remaining pitch moment at full line support.",
-      "next": "Allow torso and lower segment pitch to vary in the static screen. Keep the frame fixed. Look for a connected set of states between floor and line support at 60, 90 and 120 kg. Report gaps and distinguish whole-body pitch from segment equilibrium before testing dynamics."
+      "finding": "Both simulated segments balanced at 201 support levels in all nine examples. Free feet moved 9.6 to 11.8 mm. The starting poses missed the earlier wall load split.",
+      "next": "Check whether fixing a sole edge can avoid this movement while keeping both wall rows loaded."
     },
     {
       "id": 361,
@@ -3644,6 +3674,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 364,
+      "text": "Refined the static calculation to 1,001 support fractions. Offsetting the fixed contact in either direction left a horizontal force at release."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 363,
+      "text": "Worked backwards from the final position. Keeping a sole edge fixed required an initial wall load even at zero line force."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 362,
+      "text": "Allowed both body segments to rotate, checked 1,809 free-foot states against the 3D solver and identified early wall row unloading."
+    },
     {
       "date": "2026-12-14",
       "id": 361,

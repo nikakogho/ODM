@@ -40,7 +40,7 @@ With rigid tilted soles only a narrow part of each foot touches. None of the sev
 
 At 100% the unbalanced moments range from 9.2 to 14.9 Nm. Changing the sole assumption cannot provide a balancing moment at zero floor force. Some lower shares also lost a wall row. Passing a pitch check alone cannot establish equilibrium of each body segment, a feasible control trajectory, a stable handoff or safe use. The discrete checks do not rule out intermediate solutions or a rotating body.
 
-Next we will let the torso and lower segment change angles and check for a continuous sequence of balanced virtual states. No changes to the original stop on unexpected ground force.
+The [next comparison](posture-path.md) allows the torso and lower segment to change angles at each support fraction. It leaves the original stop on unexpected ground force unchanged.
 
 ## Reproduce
 

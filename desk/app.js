@@ -153,6 +153,30 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function transferResult(kg,profile){
+  const d=data['posture-path'][kg][profile];
+  const rows=['1 mm back','Fitted position','1 mm forward'];
+  return `<p>With the feet free to move, the sole shifts ${d.travel.toFixed(1)} mm. Both wall rows meet the model’s load split only once the lines carry ${(d.share*100).toFixed(1)}% of the weight.</p>
+    <p>Holding the feet still requires a starting push against the wall of ${d.firstN.toFixed(1)} N in this model. At lift-off the floor can no longer supply any horizontal force.</p>
+    <strong>Horizontal force still needed at lift-off</strong>
+    ${rows.map((label,i)=>{
+      const v=Math.abs(d.lastN[i]);
+      return `<div class="scope-row"><span>${label}</span>
+        <svg viewBox="0 0 2.1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${v}" height="1" fill="#af5027"/></svg>
+        <b>${v.toFixed(2)} N</b></div>`;
+    }).join('')}`;
+}
+function transferPanel(){
+  return `<section id="transfer-study">
+    <h3>Can the feet stay in place?</h3>
+    <p>Compare three drawings at each wearer mass. Gear adds 30 kg. Each point tests static balance.</p>
+    <label>Wearer mass<select id="transfer-mass"><option value="60">60 kg</option><option value="90" selected>90 kg</option><option value="120">120 kg</option></select></label>
+    <label>Drawing<select id="transfer-shape"><option value="short">Shorter</option><option value="middle" selected>Middle</option><option value="tall">Taller</option></select></label>
+    <div id="transfer-bars" aria-live="polite">${transferResult('90','middle')}</div>
+    <p>The fitted position uses advance knowledge of lift-off. The 1 mm shifts test sensitivity. They do not set a physical tolerance.</p>
+    ${source('posture-path.md','Read the balance checks')}
+  </section>`;
+}
 function startGaps(kg){
   const profiles=data['start-floor'][kg];
   const rows=[['short','Shorter'],['middle','Middle'],['tall','Taller']];
@@ -1170,7 +1194,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${startPanel()}
+      ${transferPanel()}
+      <details class="source-list earlier-floor"><summary>Why the lift needs a different start</summary>${startPanel()}</details>
       <details class="source-list earlier-lift"><summary>Compare the lift with deeper bends</summary>${climbLengths()}</details>
       <details class="source-list earlier-sizes"><summary>Compare the original body measurements</summary>${spanPanel()}
         <p>Checking waist, thigh and back together flagged 17 of 5,428 held-out records with three groups. Seven matched a neighbouring group. Ten stayed outside all three.</p>
@@ -2126,6 +2151,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);
   if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);

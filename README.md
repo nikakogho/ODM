@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The virtual feet start 9–30 cm above the floor](docs/start-floor.md).** Lowering the model closes the gap but leaves a tipping moment at fixed angles. Next we will check whether changing posture can keep the model balanced as weight transfers from the feet to the lines. The [supported lift](docs/ascent-panels.md) skips that transition.
+**[The model can balance at each tested stage of entry](docs/posture-path.md)** if posture changes and the feet can slide about a centimetre. Fixing the feet depends on a position chosen from the final pose. The next check will let floor contact determine when they move. These are static calculations. The [simulated lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md).
 
 | Major step | Where it stands |
 | --- | --- |
