@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[All twelve supports still crossed the arms](docs/high-paths.md)**. The [higher pull points](docs/pull-locations.md) cleared the arms and the best bend reduced crossings by about a third. One recording exposed conflicts near the waist and another near the pull point. Check for a clear route at both ends before repeating startup.
+**[Two of 252 virtual routes avoided crossings](docs/end-routes.md)**. Both reached half a metre behind the waist centre. Even the better minimum arm gap was under 1 cm. The separate [balance model settled](docs/high-start.md) at both wearer masses. Replay the sideways disturbance before refining a support.
 
 ### Why this is the next decision
 

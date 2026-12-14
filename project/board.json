@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The supports still cross the arms",
-  "brief": "Raising the pull points cut arm crossings by about a third in the best drawing. All twelve routes still failed. We need a clear path at both ends before another simulated climb.",
+  "focus": "Two routes cleared the arms, barely",
+  "brief": "Only two of 252 routes avoided crossings. Both reach half a metre behind the waist centre and leave less than 1 cm at the closest point. The model balances at rest. A sideways turn is the next test.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 320,
+      "title": "Can the higher points resist a sideways turn?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The earlier raised model settled but failed all sixteen disturbed climbs. The new model has only passed startup.",
+      "next": "Repeat the pulse with straight controls, both directions, both command modes and both integration steps. Match the new starting geometry. Stop on faults and keep numerical failures visible before comparing timing or recovery.",
+      "source": "high-start.md",
+      "ask": ""
+    },
+    {
+      "id": 319,
+      "title": "Does the model settle at the higher pull points?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Both wearer masses passed at both settling steps with 40 kg of hypothetical gear. The two supports share the same pull points. Their mass and flex are still absent.",
+      "next": "Replay the disturbed climb before spending more time on the shapes.",
+      "source": "high-start.md",
+      "ask": ""
+    },
+    {
       "id": 318,
       "title": "Can a path leave both ends without crossing an arm?",
       "owner": 1,
-      "state": "Next",
-      "finding": "Every existing first segment failed on some of the same waist poses. The second segments failed together on other poses.",
-      "next": "Check arm containment at both waist origins. If clear, screen directions from both ends on the conflicting poses first. Reject blocked directions early and test survivors across both clips before connecting them. Stop if the fixed origins are occupied or no direction survives the bounded screen.",
-      "source": "high-paths.md",
+      "state": "Done",
+      "finding": "Two of 252 connected routes avoided intersections at both wearer starts. Both reached the 50 cm rear limit. The shorter one left a 9.5 mm minimum arm gap and the longer one 4.5 mm.",
+      "next": "Use the shorter route for comparison. Both routes need an allowance for thickness, body variation and equipment.",
+      "source": "end-routes.md",
       "ask": ""
     },
     {
@@ -3204,6 +3224,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 319,
+      "text": "All four virtual starts settled at the higher pull points. The earlier sideways failures remain unresolved."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 318,
+      "text": "Two connected routes survived the arm and wall checks, but neither left 10 mm everywhere."
+    },
     {
       "date": "2026-12-14",
       "id": 317,

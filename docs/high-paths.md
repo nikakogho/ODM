@@ -1,6 +1,6 @@
 # The pull points cleared the arms, but the supports still cross them
 
-**Defer the next startup simulation.** Moving the endpoints up reduced arm crossings by about a third for the best bend in the wider replay. Every one of the twelve routes still crossed an arm. The next comparison needs to change both how the route leaves the waist and how it reaches the pull point.
+**[A wider search found two clear centrelines](end-routes.md) and [startup has since been repeated](high-start.md).** Moving the endpoints up reduced arm crossings by about a third for the best bend in the wider replay. Every one of the twelve routes still crossed an arm. The next comparison needs to change both how the route leaves the waist and how it reaches the pull point.
 
 [Compare the routes on the dashboard](http://127.0.0.1:8765/#overview) | [Results](../project/high-paths.json) | [Endpoint comparison](pull-locations.md)
 

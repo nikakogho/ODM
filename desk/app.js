@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Find a route around the moving arms at both ends of the support.</span></li>
-    <li><b>Next test</b><span>Repeat startup if the full path clears the moving body.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether the higher pull points help the model resist a sideways turn.</span></li>
+    <li><b>Next test</b><span>Compare disturbed climbs against straight climbs before refining the supports.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -207,6 +207,33 @@ function clearanceResult(kg,probe){
         ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
     }).join('')}
     <p>This earlier marker check used the fixture centres. The newer waist comparison uses the actual line ends. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function routeGapResult(probe){
+  const cases=data['end-routes'];
+  const count=(kg,i)=>cases[kg].rows[i].within[probe];
+  return cases['60'].rows.map((r,i)=>{
+    const mm=Math.min(...r.armGapMm,...cases['120'].rows[i].armGapMm);
+    return `<div class="route-gap-row">
+      <b>${i?'Longer':'Shorter'} route · ${(r.longMm/1000).toFixed(2)} m per side</b>
+      <div class="waist-count"><span>Closest arm gap</span><b>${mm.toFixed(1)} mm</b></div>
+      <div class="waist-count"><span>60 kg start</span><b>${count(60,i)} flagged</b></div>
+      <div class="waist-count"><span>120 kg start</span><b>${count(120,i)} flagged</b></div>
+    </div>`;
+  }).join('');
+}
+function routeGapPanel(){
+  const starts=data['high-start'];
+  return `<details class="source-list route-gap-panel"><summary>How close do the two routes come to the arms?</summary>
+    <p>Only two of 252 bends avoided crossings. Both reach 50 cm behind the waist centre. The lengths below are the longest for each route across the body drawings.</p>
+    <label>Flag arm gaps up to<select id="route-probe">
+      ${[5,10,20,30].map((v,i)=>`<option value="${i}"${i===1?' selected':''}>${v} mm</option>`).join('')}
+    </select></label>
+    <div id="route-gap-result" aria-live="polite">${routeGapResult(1)}</div>
+    <p>Each count covers 100,984 drawings from two climbs by one person. These gaps show how little room remains for thickness or movement. The thresholds are comparison tools.</p>
+    <p>The separate balance model settled in ${starts.filter(r=>r.ready).length} of ${starts.length} starts with the higher points. It assumes the supports add no mass or flex.</p>
+    ${source('end-routes.md','See the route comparison')}
+    ${source('high-start.md','See the startup checks')}
+  </details>`;
 }
 function locationResult(height,field){
   const {cases,scenes}=data['pull-locations'];
@@ -269,7 +296,7 @@ function bendResult(i,height=450){
 }
 function bendPanel(){
   const {rows,best}=data['high-paths']['450']['60'];
-  return `<details class="source-list bend-panel"><summary>Where do the arms cross the support?</summary>
+  return `<details class="source-list bend-panel"><summary>Why did the earlier twelve routes fail?</summary>
     <p>The dashed line shows the route through the original lower point. Orange marks the last quarter of the section leading to the pull point.</p>
     <label>Pull point height<select id="bend-height">
       <option value="450">45 cm above waist</option><option value="300">30 cm above waist</option>
@@ -414,7 +441,7 @@ function drawRoutes(){
   });
 }
 function clearancePanel(){
-  return `<details class="source-list gap-panel"><summary>Why do the arms still get in the way?</summary>
+  return `<details class="source-list gap-panel"><summary>Why did the straight supports get in the way?</summary>
     <div class="pulse-choices"><label>Model start
       <select id="gap-person"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
       <label>Distance to check
@@ -511,6 +538,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${routeGapPanel()}
       ${locationPanel()}
       ${bendPanel()}
       ${waistPanel()}
@@ -1327,6 +1355,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='route-probe')$('#route-gap-result').innerHTML=routeGapResult(Number(e.target.value));
   if(['point-height','point-probe'].includes(e.target.id))
     $('#point-result').innerHTML=locationResult(Number($('#point-height').value),$('#point-probe').value);
   if(['bend-height','bend-option'].includes(e.target.id)){
