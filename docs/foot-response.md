@@ -1,6 +1,6 @@
 # One line length still allows several stances
 
-**Move on to a timed simulation of the first transfer off the floor.** The virtual body initially accelerates back after small shifts, but the foot can stay where it was moved. Using that first acceleration to select a unique starting pose would hide a real ambiguity in the model.
+The [timed transfer](timed-floor.md) now follows the model from standing. The virtual body initially accelerates back after small shifts, but the foot can stay where it was moved. Using that first acceleration to select a unique starting pose would hide a real ambiguity in the model.
 
 ## A concrete example
 

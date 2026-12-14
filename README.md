@@ -12,14 +12,14 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**The next milestone is a timed simulation from the floor.** The [half-metre lift](docs/ascent-panels.md) still [starts above the floor](docs/start-floor.md). Several stances balance at the [same line length](docs/slip-path.md), even after checking [small disturbances](docs/foot-response.md). Further static comparisons alone cannot show which stance the moving model reaches.
+**[The virtual feet cleared the floor](docs/timed-floor.md)** at 60, 90 and 120 kg in a three-second simulation with 30 kg of assumed gear. Each case finished about 1 cm up. We set line lengths directly. The next test is whether the drive model can reproduce that transition.
 
 | Major step | Where it stands |
 | --- | --- |
 | Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
 | Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
 | Simulate supported travel | [Three straight climbs](docs/lower-ascent.md) reached half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. |
-| Connect standing and climbing | Current priority. The simulation starts in support and [stops on unexpected floor contact](docs/floor-response.md). Entry, landing and recovery remain open. |
+| Connect standing and climbing | The first simulated lift-off runs separately from the half-metre climb. The [earlier controller stops on floor contact](docs/floor-response.md). Connecting them, landing and recovery remain open. |
 | Select hardware | Open. [Partial estimates](docs/line-inventory.md) reach 24.7–25.5 kg. The complete weight and cost are unknown. No human use has been approved. |
 
 <details>

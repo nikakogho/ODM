@@ -153,6 +153,36 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function timedResult(kg,index){
+  const rows=data['timed-floor'][kg];
+  const r=rows[index];
+  const bar=(name,field,scale,colour,unit)=>{
+    const points=rows.map((d,i)=>`${i},${Math.max(.5,31-d[field]*30/scale)}`).join(' ');
+    return `<div class="timed-row"><span>${name}</span><b>${Math.max(0,r[field]).toFixed(1)} ${unit}</b></div>
+      <svg viewBox="-2 -1 124 34" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="40" width="20" height="31" fill="#dce6ed"/>
+        <path d="M0 31H120" stroke="#b0c3cf" stroke-width=".4"/>
+        <polyline points="${points}" stroke="${colour}" fill="none" stroke-width="1"/>
+        <path d="M${index} 0V32" stroke="#102c44" stroke-width=".55"/>
+        <circle cx="${index}" cy="${Math.max(.5,31-r[field]*30/scale)}" r="1.65" fill="${colour}"/>
+      </svg>`;
+  };
+  return `<p>At the end of the shaded pause, the floor still carries <strong>${rows[60].loadN.toFixed(0)} N</strong>. After the model takes in another 10 mm of line, the feet finish <strong>${rows[120].gapMm.toFixed(1)} mm</strong> above the floor.</p>
+    ${bar('Weight on the floor','loadN',rows[0].loadN,'#ae6024','N')}
+    ${bar('Foot clearance','gapMm',11,'#167568','mm')}
+    <div class="timed-row"><span>0 s</span><span>1.5 s</span><span>3 s</span></div>`;
+}
+function timedPanel(){
+  return `<section id="timed-study">
+    <h3>From standing to feet clear</h3>
+    <p>One body drawing, 30 kg of gear and assumed floor friction of 0.3. The simulation sets line length directly. The drive still needs testing in the model.</p>
+    <label>Wearer mass<select id="timed-mass"><option value="60">60 kg</option><option value="90" selected>90 kg</option><option value="120">120 kg</option></select></label>
+    <div id="timed-result">${timedResult(90,60)}</div>
+    <label for="timed-index">Time in simulation <output id="timed-time">1.500 s</output></label>
+    <input id="timed-index" type="range" min="0" max="120" value="60" aria-valuetext="1.500 seconds">
+    ${source('timed-floor.md','How this run works and what remains open')}
+  </section>`;
+}
 function slipResult(kg,mu){
   const d=data['slip-path'].find(r=>r.profile==='middle'&&r.kg===Number(kg)&&r.mu===Number(mu));
   const v=d.duplicate;
@@ -1225,7 +1255,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${slipPanel()}
+      ${timedPanel()}
+      <details class="source-list earlier-slip"><summary>Why line length alone is ambiguous</summary>${slipPanel()}</details>
       <details class="source-list earlier-transfer"><summary>Compare free and fixed feet</summary>${transferPanel()}</details>
       <details class="source-list earlier-floor"><summary>Why the lift needs a different start</summary>${startPanel()}</details>
       <details class="source-list earlier-lift"><summary>Compare the lift with deeper bends</summary>${climbLengths()}</details>
@@ -2225,6 +2256,12 @@ document.addEventListener('click',e=>{
   if('role'in d){owner=d.role;filter='All';location.hash='work'}
 });
 main.addEventListener('input',e=>{
+  if(['timed-index','timed-mass'].includes(e.target.id)){
+    const slider=$('#timed-index'),time=(slider.valueAsNumber*.025).toFixed(3);
+    $('#timed-result').innerHTML=timedResult($('#timed-mass').value,slider.valueAsNumber);
+    $('#timed-time').textContent=time+' s';
+    slider.setAttribute('aria-valuetext',time+' seconds');
+  }
   if(e.target.id!=='pose-angle')return;
   const angle=e.target.valueAsNumber;
   for(const el of main.querySelectorAll('[data-diagram]')){

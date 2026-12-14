@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the simulated climb start from the floor?",
-  "brief": "The half-metre climb starts with the feet already clear. We found several balanced positions at the same line length. To see which one the body actually reaches, we need to simulate the transfer over time.",
+  "focus": "The simulated feet lifted about 1 cm from standing",
+  "brief": "All three virtual wearers cleared the floor. We set line lengths directly, so the drive still has to prove it can produce that motion. The half-metre climb remains a separate simulation.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 370,
+      "title": "Can the simulated drive reproduce lift-off?",
+      "owner": 2,
+      "state": "Next",
+      "source": "timed-floor.md",
+      "ask": "",
+      "finding": "Prescribing line length ignores motor response. The supported climb also assumes floor clearance and established wall contact from the start.",
+      "next": "Compare the timed transfer with the drive model at 90 kg plus 30 kg of gear. Keep state continuous and check response limits, wall and floor contact and the energy balance. Record any stop or mismatch before expanding the comparison."
+    },
+    {
       "id": 369,
       "title": "Can the model move from standing to lift-off in one timed run?",
       "owner": 2,
-      "state": "Next",
-      "source": "foot-response.md",
+      "state": "Done",
+      "source": "timed-floor.md",
       "ask": "",
-      "finding": "The current climb starts above the floor. Static poses and initial accelerations leave the actual sequence of contact changes open.",
-      "next": "Start with one unoccupied middle drawing at 90 kg and 30 kg of gear. Replay a continuous transfer with changing floor contact, compare two time steps and check force and energy consistency. Report the first unresolved contact event or whether the feet clear. Keep landing and hardware decisions separate."
+      "finding": "The floor still carried 116, 151 and 245 N after the first pause. With more take-up all three cases cleared the floor and finished about 10.1 mm up. Both time steps agreed on the contact sequence. The drive was bypassed.",
+      "next": "Check how the drive responds when floor support changes."
     },
     {
       "id": 368,
@@ -3714,6 +3724,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 369,
+      "text": "Replayed the first three seconds from standing for 60, 90 and 120 kg with 30 kg of assumed equipment. All six runs cleared the floor with prescribed line lengths. Added a time slider to the overview."
+    },
     {
       "date": "2026-12-14",
       "id": 368,
