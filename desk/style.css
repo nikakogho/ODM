@@ -164,7 +164,16 @@ time{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
 .head-errors svg{grid-column:1/-1;fill:#557894;height:10px}
 .head-errors>div:nth-child(3) svg{fill:#158278}
 @media(max-width:790px){.head-comparison{grid-template-columns:minmax(0,1fr);gap:8px}.head-comparison>div:first-child{padding:8px 0}.head-comparison .filters button{font-size:13px;padding:8px}}
-#sizes,#sharing{scroll-margin-top:12px}
+#chestjoin p,.join-result{max-width:750px}
+.join-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.join-pair>div{display:grid;text-align:center;padding:12px 4px;border-radius:10px;background:#eef3f6}
+.join-pair>div+div{background:#e7f4f0}
+.join-pair svg{width:100%;max-width:180px;margin:8px auto}
+.join-pair span{color:#475c69;font-size:13px;margin-top:6px}
+.join-pair b{font-size:22px;font-variant-numeric:tabular-nums}
+#chestjoin .filters{margin-bottom:12px}
+#chestjoin .filters button{padding:8px 10px}
+#chestjoin,#sizes,#sharing{scroll-margin-top:12px}
 #sharing p,.length-bars{max-width:750px}
 #sharing h3{margin:18px 0 4px}
 #sharing .fine{margin-top:4px}

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Check when the panels should share length",
-  "brief": "As the model bends, the front can shorten while the back lengthens. Letting them share length helped in typical poses. One recorded turn exposed errors that depended on how we tracked the torso. We’ll check when to leave the lengths alone.",
+  "focus": "Check the gap between the chest band and belt",
+  "brief": "Ending the panels at the edge of the chest band cleared the crossings we saw in two recorded climbs. In a separate step, three virtual builds still had panels cutting through the belt. We'll check how much room the panels have when the model bends.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 192,
+      "title": "Do the chest and waist bands leave room for the front panels?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The direct join still cuts through the belt in three right-step drawings. One also crosses the chest band.",
+      "next": "Compare band intersections, endpoint order and the direction the panels leave each rim on all 5,428 right steps. Retain the original and resampled controls. Separate band overlap from panel shape before changing the drawing.",
+      "source": "chest-rim.md",
+      "ask": ""
+    },
+    {
+      "id": 191,
+      "title": "Do the three belt crossings depend on the grid?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The same three models were flagged in six panel layouts. Five layouts also flagged a second panel on one model. Finer rings kept each result on the three affected models.",
+      "next": "Check what happens to the gap between the bands.",
+      "source": "chest-rim.md",
+      "ask": ""
+    },
+    {
+      "id": 190,
+      "title": "Does the new join work across body shapes?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "In the right step, crossings beyond the last row at the chest fell from 3,278 to one. Belt crossings rose from one model to three. All 5,428 had larger local length errors.",
+      "next": "Vary the triangle layout and the number of intervals along the panels.",
+      "source": "chest-rim.md",
+      "ask": ""
+    },
+    {
+      "id": 189,
+      "title": "Can the upper panels meet the chest band edge to edge?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Both new joins cleared chest crossings in the sampled climbs. With the direct join the worst local length error rose from 72.55% to 78.55%.",
+      "next": "Check the same geometry across the survey, especially the earlier right-step exception.",
+      "source": "chest-rim.md",
+      "ask": ""
+    },
+    {
+      "id": 188,
+      "title": "Can the drawing follow the new lengths?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Moving the interior points for 12 passes added a fold or belt crossing in 47 of 8,606 replay drawings. At 48 passes that rose to 253.",
+      "next": "Keep the original surfaces and inspect the existing overlap at the chest.",
+      "source": "panel-opposition.md",
+      "ask": ""
+    },
+    {
       "id": 187,
       "title": "When should the target lengths stay fixed?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The paired length change helps typical movements but depends on how the torso moves in a turn.",
-      "next": "Compare endpoint changes with the same and opposite signs. Test leaving each pair unchanged for same-direction movement and limiting the change to the smaller opposing amount. Recheck the selected turn, the representative poses and both clips. Keep the fixed and half-change controls.",
-      "source": "panel-share.md",
+      "state": "Done",
+      "finding": "Requiring all five paths on each panel to agree removed all increases in the two upper-panel errors on these samples. In the selected turn it left both pairs unchanged on 5,418 of 5,428 models using shoulders. Only one improved on both measures.",
+      "next": "Test what happens if the interior points actually move.",
+      "source": "panel-opposition.md",
       "ask": ""
     },
     {
@@ -1894,6 +1944,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 191,
+      "text": "Checked three panel resolutions, both directions for triangle diagonals and two finer rings on the affected drawings."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 190,
+      "text": "Checked the chest joins standing and stepping. The original exception still crossed both bands and had the largest local error."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 189,
+      "text": "Compared two ways to meet the chest band and isolated the effect of changing the band mesh on its own."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 188,
+      "text": "Kept changes to the panel interiors out of the main viewer after they introduced folds and belt crossings."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 187,
+      "text": "Tested three limits on sharing length. The last avoided increases in the sampled errors largely by leaving difficult cases alone."
+    },
     {
       "date": "2026-12-14",
       "id": 186,

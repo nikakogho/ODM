@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Compare moving panels](http://127.0.0.1:8765/#sharing).** Sharing some length between front and opposite back panels improved both upper-panel errors in 86,848 drawings of typical poses. A [recorded turn](docs/panel-share.md) exposed losses on 1,783 of 5,428 models. Only the virtual target lengths changed.
+**[Compare chest joins](http://127.0.0.1:8765/#chestjoin).** Ending the upper panels at the chest band's lower edge cleared panel crossings there in two sampled climbs. Local length errors rose. In a right step, [the same three models](docs/chest-rim.md) showed belt crossings across six panel layouts. The original drawing stays in the viewer.
+
+**[Compare moving panels](http://127.0.0.1:8765/#sharing).** Sharing some length between front and opposite back panels improved both upper-panel errors in 86,848 drawings of typical poses. A [recorded turn](docs/panel-share.md) exposed losses on 1,783 of 5,428 models. [Limiting the change](docs/panel-opposition.md) avoided those increases, often by keeping the original targets. Moving the panels themselves introduced folds and belt crossings.
 
 **[Compare size settings](http://127.0.0.1:8765/#sizes).** Two extra reference sizes improved both [standing checks](docs/path-menu.md) on 1,009 of 5,428 builds. Of these, 596 kept both gains in each climb. Reducing the change raised that count to 900. [See the paired results](docs/path-clips.md).
 

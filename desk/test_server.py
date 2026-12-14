@@ -109,6 +109,10 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['share-exception']['byModel']['shoulders']['both'], 1783)
         self.assertEqual(self.data['path-clips']['combined']['recorded'], 596)
         self.assertEqual(self.data['path-clips']['combined']['quarter'], 900)
+        self.assertEqual(self.data['panel-opposition'], 5418)
+        self.assertEqual(self.data['chest-rim']['step']['direct']['crossing'], 1)
+        self.assertEqual(self.data['chest-rim']['recorded']['remesh']['crossing'], 7835)
+        self.assertEqual(self.data['chest-rim']['standing']['original']['chest'], 169)
         self.assertEqual(self.data['share-grid']['survey']['partial']['bothBetter'], 86848)
         sizing = self.data['path-fallback']
         self.assertEqual(sizing['switched'], 1009)
@@ -169,7 +173,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

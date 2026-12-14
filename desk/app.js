@@ -53,6 +53,39 @@ function surveyChart(grid){
     <p>Shoulder strips crossed the model’s head or neck on more builds. The thigh bands crossed each other on ${n(all.issues.opposite.total)} builds. The counts overlap.</p>
     <p>These are two simulated poses per survey record. The model uses body dimensions. Weight groups are for comparison only. Real fit remains unverified. ${source('current-survey.md','Study')}</p>`;
 }
+function joinResult(key){
+  const group=data['chest-rim'][key],fmt=v=>v.toLocaleString('en-GB');
+  function drawing(id,label){
+    const earlier=id==='original',y=earlier?28:43,v=group[id];
+    return `<div><strong>${label}</strong>
+      <svg viewBox="0 0 170 118" aria-hidden="true">
+        <path fill="#dbe4e9" d="M20 4Q48 11 60 3H110Q122 11 150 4L137 42Q128 71 131 115H39Q42 71 33 42Z"/>
+        <rect x="27" y="17" width="116" height="26" rx="4" fill="#224460"/>
+        <path fill="#208678" d="M44 ${y}h24l4 ${94-y}H52ZM126 ${y}h-24l-4 ${94-y}h20Z"/>
+        <path d="M44 ${y}h24M102 ${y}h24" stroke="${earlier?'#ffac70':'#8ff0db'}" stroke-width="4"/>
+        <rect x="34" y="94" width="102" height="20" rx="4" fill="#224460"/>
+      </svg>
+      <span>Chest crossings</span><b>${fmt(v.crossing)}</b>
+      <span>Worst length error</span><b>${v.edge.toFixed(1)}%</b></div>`;
+  }
+  return `<div class="join-pair">${drawing('original','Overlap')}${drawing('direct','Edge to edge')}</div>
+    <p class="fine">Front view, simplified. Counts cover all four upper panels in ${fmt(group.n)} drawings. We count each drawing once when a panel cuts through the chest band beyond the last row of triangles. Changing only how we draw the curved band gives ${fmt(group.remesh.crossing)}.</p>
+    <p>${key==='step'?`The new panels also cut through the waist belt on <strong>${group.direct.hits} models</strong>, up from ${group.original.hits}. One model has crossings at both ends.`:key==='standing'?'Both use standing as the starting length. The chest band still crosses the arms on '+fmt(group.direct.chest)+' models.':'The recordings cover 13 example builds and 662 moments from one climber. In every drawing, the largest percentage change in a small section was higher with the new join.'}</p>`;
+}
+function joinPanel(){
+  return `<section class="card wide inset" id="chestjoin">
+    <div class="line"><h2>Where should the panels meet the chest band?</h2>${source('chest-rim.md','Study')}</div>
+    <p>We shortened the green panels to meet the bottom of the blue band. They crossed it less often, but smaller sections changed length more as the torso bent.</p>
+    <div class="filters" role="group" aria-label="Compare poses">
+      <button data-join-case="step" aria-pressed="true">Right step</button>
+      <button data-join-case="standing" aria-pressed="false">Standing</button>
+      <button data-join-case="recorded" aria-pressed="false">Climbs</button>
+    </div>
+    <div class="join-result" aria-live="polite">${joinResult('step')}</div>
+    <p class="fine">Error compares each small section with its own standing length. These drawings cannot establish physical fit or load capacity.</p>
+    <a class="link" href="#sharing">How sharing length works ${icon('arrow')}</a>
+  </section>`;
+}
 function shareResult(key){
   const group=data['share-grid'][key];
   const freq=v=>v.toLocaleString('en-GB');
@@ -77,6 +110,7 @@ function sharePanel(){
     <p class="fine">Lower is better. A 100% error can mean a section is twice its target length.</p>
     <div class="share-counts" aria-live="polite">${shareResult('survey')}</div>
     <p class="mass-note warn">In one recorded turn, the half change made at least one error worse on ${n.toLocaleString('en-GB')} of 5,428 models. Using chest markers instead of shoulders changed that count to ${data['share-exception'].byModel.chest.both}.</p>
+    <p>We then required all five paths on each panel to agree on which side shortened. That avoided every increase in this turn by leaving both pairs unchanged on ${data['panel-opposition'].toLocaleString('en-GB')} models and limiting the change on the other ten. ${source('panel-opposition.md','Results')}</p>
     <p class="fine">Only the target lengths in the simulation changed. No physical mechanism has been tested.</p>
     <a class="link" href="#sizes">Compare sizes chosen while standing ${icon('arrow')}</a>
   </section>`;
@@ -117,7 +151,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#sharing">Compare moving panels ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#chestjoin">Compare chest joins ${icon('arrow')}</a>
+        <a class="link" href="#sharing">Compare moving panels ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
         <a class="link" href="#legs">See what changed in a turn ${icon('arrow')}</a>
         <a class="link" href="#tracking">Compare head movement ${icon('arrow')}</a>
@@ -136,6 +171,7 @@ function overview(){
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
     `<div class="request"><span>${icon('check')}</span><div><b>Nothing needed from you</b><small>${money(c.nextSpend)} proposed spend</small></div></div>`}</section>
+    ${location.hash==='#chestjoin'?joinPanel():''}
     ${location.hash==='#sharing'?sharePanel():''}
     ${location.hash==='#sizes'?sizePanel():''}
     ${location.hash==='#range'?`<section class="card wide inset" id="range">
@@ -456,6 +492,14 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
+    if(location.hash==='#chestjoin'){
+      const options=main.querySelectorAll('[data-join-case]');
+      for(const button of options)button.onclick=()=>{
+        for(const choice of options)choice.setAttribute('aria-pressed',choice===button);
+        $('#chestjoin .join-result').innerHTML=joinResult(button.dataset.joinCase);
+      };
+      requestAnimationFrame(()=>$('#chestjoin')?.scrollIntoView({block:'start'}));
+    }
     if(location.hash==='#sharing'){
       const options=main.querySelectorAll('[data-share]');
       for(const button of options)button.onclick=()=>{

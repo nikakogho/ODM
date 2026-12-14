@@ -54,7 +54,7 @@ All three exceptions and both additional full-change exceptions came from one le
 
 With the shoulder estimate and half change, 143 builds had increased path errors and 1,675 had increased edge errors. The largest increases were 0.51 and 0.47 percentage points respectively. The counts overlap. No build regressed under every torso estimate. Selecting the chest model because it happens to remove these failures would ignore [prior marker evidence](torso-markers.md).
 
-This is an intentionally difficult sample. Its frequency in other movements or among wearers is unknown. The next question is whether the paired endpoints actually move in opposite directions at this instant, and whether leaving the targets unchanged when they move together helps elsewhere.
+This is an intentionally difficult sample. Its frequency in other movements or among wearers is unknown. The [follow-up comparison](panel-opposition.md) checks when to leave each pair unchanged and what happens when the panel interiors move.
 
 ## Repeat
 
