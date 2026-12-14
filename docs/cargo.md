@@ -43,7 +43,7 @@ The [static check](../scripts/cargo_pitch.py) reproduced the 40 kg controls at 6
 
 ## Is the whole idea ruled out?
 
-**No.** An [independent search](../scripts/cargo_space.py) allows continuous translations, including beside the body, inside the previous 620 mm wide region. It combines the [1 mm occupied cells](flank.md) from all three shapes and allows different equipment groups to occupy the same space. It gives each group its best possible forward bound independently. The [optimistic result](../project/cargo-space.json) reaches a bound of 38.38 to 42.25 mm behind the waist. Only three groups retain any possible centre in front of the waist. The motor pair reaches a forward bound of 227.5 mm, and each of the two smaller electronics boxes reaches 235 mm. The apparent space may disappear when those groups compete for it. Check their actual triangles and shared space next before changing the mass budget.
+**No.** An [independent search](../scripts/cargo_space.py) allows continuous translations, including beside the body, inside the previous 620 mm wide region. It combines the [1 mm occupied cells](flank.md) from all three shapes and allows different equipment groups to occupy the same space. It gives each group its best possible forward bound independently. The [optimistic result](../project/cargo-space.json) reaches a bound of 38.38 to 42.25 mm behind the waist. Only three groups retain any possible centre in front of the waist. The motor pair reaches a forward bound of 227.5 mm, and each of the two smaller electronics boxes reaches 235 mm. The apparent space may disappear when those groups compete for it. The [joint placement study](front-share.md) checks the remaining positions against moving triangles and each other.
 
 ## Reproduction
 

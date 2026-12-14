@@ -151,7 +151,7 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#carried">See where the gear gets in the way ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#carried">Compare the two front layouts ${icon('arrow')}</a>
         <a class="link" href="#packsize">Check equipment size and position ${icon('arrow')}</a>
         <a class="link" href="#beltfront">Compare belt shapes ${icon('arrow')}</a>
         <a class="link" href="#sizes">Compare size settings ${icon('arrow')}</a>
@@ -440,8 +440,11 @@ function carriedMass(){
     return row.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
   };
   return `<section id="carried" class="card inset wide comparison-card">
-    <div class="line"><h2>The rear layout clears the hands but fails the balance check</h2>${source('cargo.md','Study')}</div>
-    ${dividedView.cargo(data)}
+    <div class="line"><h2>Can the hands move past the gear?</h2>${source('front-share.md','Study')}</div>
+    ${dividedView.cargo(data,true)}
+    <details id="prior-cargo"><summary>Why moving everything behind the body failed</summary>
+      ${source('cargo.md','Earlier study')}${dividedView.cargo(data)}
+    </details>
     <details id="prior-range"><summary>Did one speed work at all seven weights?</summary>
       ${source('approach-range.md','Speed study')}${rangeStudy()}
     </details>
@@ -795,6 +798,7 @@ function render(){
     };
     balanceView.mount($('#balance-study'),data);
     postureView.mount($('#posture-check'),data);
+    dividedView.mount($('#front-check'),data,true,'front-recheck');
     dividedView.mount($('#cargo-check'),data,true);
     dividedView.mount($('#divided-check'),data);
   }

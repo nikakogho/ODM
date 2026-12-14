@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[See where the gear gets in the way](http://127.0.0.1:8765/#carried).** A layout that cleared the body in 23,730 drawings put the load too far behind the waist to balance. The [three-shape study](docs/cargo.md) leaves open whether the motors and electronics can share the space in front.
+**[Compare the new front layouts](http://127.0.0.1:8765/#carried).** Two arrangements cleared the recorded movement. The [four smaller boxes](docs/front-share.md) cannot recover the remaining balance gap alone with a shared layout. The seven rear positions are next.
+
+**[Earlier layout comparison](docs/cargo.md).** A layout that cleared the body in 23,730 drawings put the load too far behind the waist to balance. The [three-shape study](docs/cargo.md) explains why we tested splitting the equipment.
 
 **[Compare seven simulated wearer weights](docs/approach-range.md).** With 40 kg of virtual gear, the [slower climb](docs/approach-study.md) passed all 21 conditions at both time steps. The 60 kg model peaked at 56.67 cm against a 57.5 cm limit. Those runs assumed a centred load.
 

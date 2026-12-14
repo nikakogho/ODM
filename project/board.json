@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The gear clears the hands when it sits too far back to balance",
-  "brief": "None of three layouts passed both checks. We will test whether the motors and electronics can share the space in front without blocking movement.",
+  "focus": "Four boxes fit in front, but the load still sits too far back",
+  "brief": "Two layouts cleared the hands and body in all 23,730 drawings. The short model still missed the 60 kg balance check by at least 1.7 mm. We will test whether the rear boxes can sit closer.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 273,
+      "title": "Can the seven rear boxes move closer to the body?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "A clear front arrangement is available. The rear layout came from a coarse grid that may leave unused space.",
+      "next": "Hold the four front boxes from revision 3 fixed. Check the best rear positions against moving triangles and each other. Compare both mass endpoints with the static limits before a fresh balance solve.",
+      "source": "front-share.md",
+      "ask": ""
+    },
+    {
+      "id": 272,
+      "title": "How much balance could the four boxes recover?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Their best possible shift recovers at most 0.78 mm of the 1.72 mm gap on the short drawing at 60 kg. This assumes one shared arrangement and the other seven boxes fixed.",
+      "next": "Move the rear estimates or change the load assumptions before another ascent.",
+      "source": "front-share.md",
+      "ask": ""
+    },
+    {
+      "id": 271,
+      "title": "Do the four boxes clear movement together?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "All four original examples crossed moving surfaces. Two of five revisions had zero crossings in 23,730 drawings at both resolutions.",
+      "next": "Retain the clear example with the wider lateral gap.",
+      "source": "front-share.md",
+      "ask": ""
+    },
+    {
       "id": 270,
       "title": "Can the motors and both electronics boxes share the space in front?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The independent estimates allow each group to use the same space. Only three groups could sit ahead of the waist in this comparison.",
-      "next": "Use the combined three-profile masks and check the remaining front positions against actual moving triangles and each other. Stop at a static exclusion or replay a candidate that clears all drawings. Keep both mass endpoints and the remaining upper weight.",
-      "source": "cargo.md",
+      "state": "Done",
+      "finding": "The motor pair and both small electronics boxes cleared all three drawings together in two layouts. Both missed the short 60 kg balance check.",
+      "next": "Keep the failures as controls and check the remaining mass distribution.",
+      "source": "front-share.md",
       "ask": ""
     },
     {
@@ -2724,6 +2754,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 273,
+      "text": "Prioritised rear placement before changing the assumed inventory or mass."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 272,
+      "text": "Compared the front moment bound with both clear examples at both gear mass endpoints."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 271,
+      "text": "Replayed all nine layouts and kept failures, including two with only one crossing each."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 270,
+      "text": "Verified the moving triangle exclusions independently and checked all eight combinations of groups in front."
+    },
     {
       "date": "2026-12-14",
       "id": 270,

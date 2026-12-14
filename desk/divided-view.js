@@ -63,12 +63,12 @@ const dividedView=(()=>{
       </div></div>
     </div>`;
   }
-  function cargo(data){
-    const v=data['cargo-results'],num=n=>n.toLocaleString('en-GB');
-    return `<div id="cargo-check">
+  function cargo(data,revised=false){
+    const v=data[revised?'front-recheck':'cargo-results'],num=n=>n.toLocaleString('en-GB');
+    return `<div id="${revised?'front':'cargo'}-check">
       <div class="posture-grid"><div>
         <div class="rim-pair">
-          ${['Front and back','All behind'].map(label=>`<div><b>${label}</b>
+          ${(revised?['Original','Revised']:['Front and back','All behind']).map(label=>`<div><b>${label}</b>
             <canvas width="570" height="590" aria-hidden="true"></canvas><span></span></div>`).join('')}
         </div>
         <div class="filters" role="group" aria-label="Load position view">
@@ -76,16 +76,21 @@ const dividedView=(()=>{
         </div>
         <p class="fine" data-divided-note aria-live="polite"></p>
       </div><div class="posture-notes">
+        ${revised?`<h3>The hands now clear the boxes</h3>
+        <p>We moved the large battery box behind the body and kept four smaller boxes in front. Two revised layouts had <b>no detected overlap in ${num(v.frames)} drawings</b> across three body shapes.</p>
+        <h3>Still too far back at 60 kg</h3>
+        <p>The upper load centre sits at least ${(-v.best).toFixed(1)} mm behind the waist. The short model allows at most ${(-v.limit).toFixed(1)} mm. That leaves <b>${(v.limit-v.best).toFixed(1)} mm to recover</b> even with the most favourable weight estimate.</p>
+        <p class="fine">The gap between boxes is only ${v.gap} mm in the revised drawing. Sizes are estimates. Fit and balance remain unverified.</p>`:`
         <h3>Where do the hands go?</h3>
         <p>Both hands pass through the red box in this drawing. Across three body shapes and two recorded climbs, the first layout had overlaps in <b>${num(v.overlaps[0])} of ${num(v.frames)} drawings</b>.</p>
         <h3>Why the second layout fails</h3>
         <p>Moving all 11 boxes behind the body left ${num(v.overlaps[1])} crossings. Even with the missing upper weight placed as far forward as possible, the load centre was at least <b>${(-v.best/10).toFixed(1)} cm behind the waist</b>. The most generous balance check allowed ${(-v.limit/10).toFixed(1)} cm.</p>
-        <p class="fine">These are estimates for part of the 40 kg load. Other placements remain open.</p>
+        <p class="fine">These are estimates for part of the 40 kg load. Other placements remain open.</p>`}
       </div></div>
     </div>`;
   }
-  function mount(root,data,compare=false){
-    const v=data[compare?'cargo-results':'divided-report'];
+  function mount(root,data,compare=false,source='cargo-results'){
+    const v=data[compare?source:'divided-report'];
     const p=data['rig-profiles'].profiles.find(r=>r.id===v.example.profile);
     const stand=rigModel.standing(),weights=beltCurve.reference(p,28);
     const ref=beltFront.prepare(rigPanels.simulate(p,stand,'wrap',{iterations:12,resolution:28,...rigBands.combined}),rigModel.shape(p,stand));
@@ -110,7 +115,7 @@ const dividedView=(()=>{
       }
       for(const b of root.querySelectorAll('[data-divided]'))b.setAttribute('aria-pressed',b.dataset.divided===view);
       root.querySelector('[data-divided-note]').textContent=compare?
-        'Same climbing pose, same boxes. Red shows where the body and gear overlap.':view==='back'?
+        'Same climbing pose and load. Red shows where the body and gear overlap.':view==='back'?
         'The overlaps in this frame are on the front. Turn the model to see them.':
         'Red marks volumes crossed by a hand or forearm. Both drawings show the same body shape and equipment.';
     }
