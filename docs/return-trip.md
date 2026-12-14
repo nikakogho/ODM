@@ -25,7 +25,7 @@ We reused the model's settling controller with a gradually falling target. The r
 
 Both integration steps reproduced both holds. We checked 200 consecutive controller observations per hold, all four points throughout the integration, the shared commands, the energy residuals and the earlier contact checks. The earlier terminal label still describes an ascent. Its final test against +500 mm fails after a return, as expected. We retain that result and test +500 mm at the top and zero at the end. The two steps agreed within 0.031 mm on final height and 0.011 N on peak tension.
 
-The next question is how far the model moves after a simulated interruption while descending. Both time steps locate the fastest downward motion at 15.680 s for 60 kg and 14.735 s for 120 kg, about 24 to 25 cm above the start. We saved a hash of all frames strictly before each time so the next comparison can verify the approach. A planned return does not answer that question. This comparison cannot establish that the equipment exists at this mass or support human use.
+The [interrupted return comparison](descent-loss.md) measures how far the model moves after a simulated interruption while descending. Both time steps locate the fastest downward motion at 15.680 s for 60 kg and 14.735 s for 120 kg, about 24 to 25 cm above the start. We saved a hash of all frames strictly before each time so the next comparison can verify the approach. A planned return does not answer that question. This comparison cannot establish that the equipment exists at this mass or support human use.
 
 ## Reproduce
 

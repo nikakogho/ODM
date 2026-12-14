@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation climbed and came back down",
-  "brief": "Both virtual wearers finished within 7 mm of their starting height with 30 kg of assumed gear. The lighter case dipped 14 mm below the start and missed an earlier line tension threshold. We have yet to test a landing.",
+  "focus": "How far the model dropped after an interruption",
+  "brief": "With immediate detection, the simulated drop reached 4.5 cm at 60 kg and 7.8 cm at 120 kg. The coarsest 120 kg run failed an energy check. The two finer steps agreed. This leaves a real blackout and recovery untested.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 329,
+      "title": "Could a cheaper layout share the movement on both sides?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The simulation sends one shared request to two drives. The earlier turn comparison used recorded body motion. The four-contact simulation now has successful sideways runs with actual simulated line travel.",
+      "next": "Use the saved straight and sideways runs to compare movement and tension on the two sides. Quantify the error of forcing equal travel, including timing and both integration steps. Decide whether a simpler shared movement warrants a new simulation before changing the cost estimate.",
+      "source": "wide-contact.md",
+      "ask": ""
+    },
+    {
       "id": 328,
       "title": "What happens if power cuts out during descent?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The model can finish a planned return. Earlier interruptions tested different equipment or motion.",
-      "next": "Compare a virtual interruption near peak downward speed with the same uninterrupted trip at 60 and 120 kg. Keep the starting state and check the recorded drop, retained contact, final motion and numerical agreement. Preserve any early stop.",
-      "source": "return-trip.md",
+      "state": "Done",
+      "finding": "With immediate detection the simulated drop reached 4.5 cm at 60 kg and 7.8 cm at 120 kg. All four contacts stayed loaded. The coarsest 120 kg run failed an energy check. The two finer steps agreed.",
+      "next": "Keep these as model comparisons. Actual power isolation, detection delay, landing and recovery remain open.",
+      "source": "descent-loss.md",
       "ask": ""
     },
     {
@@ -3304,6 +3314,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 328,
+      "text": "Interrupted the straight descent at its fastest downward motion, matched each approach to its own control and checked the final second of motion. Preserved the 120 kg numerical failure. The two finer steps agreed."
+    },
     {
       "date": "2026-12-14",
       "id": 327,

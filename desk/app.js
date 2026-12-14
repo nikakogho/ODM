@@ -155,23 +155,32 @@ function returnPanel(){
       <output for="trip-time trip-kg"></output>
     </figure><div>
     <label>Wearer <select id="trip-kg"><option value="60">60 kg</option><option value="120">120 kg</option></select></label>
-    <p id="trip-note"></p>
+    <label class="loss-choice"><input id="trip-loss" type="checkbox"> Interrupt the drives on the way down</label>
+    <p id="trip-note" aria-live="polite"></p>
     <p>Both runs use 30 kg of assumed gear. The model stays supported throughout. Ground contact is disabled. Landing and physical fit are open.</p>
-    ${source('return-trip.md','Read the results and limits')}</div></div>
+    <div id="trip-doc"></div></div></div>
   </details>`;
 }
 function mountReturn(){
   const panel=$('.trip-panel'),mass=$('#trip-kg'),slider=$('#trip-time');
   const svg=panel.querySelector('svg'),out=panel.querySelector('output');
   function update(){
-    const r=data['return-trip'][mass.value],rows=r.plot;
+    const r=data['return-trip'][mass.value],loss=data['descent-loss'][mass.value];
+    const interrupted=$('#trip-loss').checked;
+    const rows=interrupted?r.plot.filter(p=>p[0]<loss.triggerS)
+      .concat(loss.plot.map(([t,drop])=>[loss.triggerS+t,null,loss.startMm-drop])):r.plot;
+    const target=interrupted?r.plot.filter(p=>p[0]>=loss.triggerS):r.plot.filter(p=>p[0]>=r.returnS);
+    panel.querySelector('.pulse-separate').textContent=interrupted?'Planned trip':'Return target';
+    svg.setAttribute('aria-label',interrupted?'Simulated height with a drive interruption during descent':'Simulated height for a complete return trip');
     const x=t=>48+t*12,y=v=>127-v*.2;
     const line=(series,i)=>series.map(row=>x(row[0])+','+y(row[i])).join(' ');
     const times=[0,5,10,15,20];
     svg.innerHTML=`<path d="M48 27H320 M48 77H320 M48 127H320" stroke="#c7d6dc" fill="none"/>
       ${[0,250,500].map(h=>`<text x="42" y="${y(h)+4}" text-anchor="end">${h/10} cm</text>`).join('')}
       ${times.map(t=>`<text x="${x(t)}" y="151" text-anchor="middle">${t} s</text>`).join('')}
-      <polyline fill="none" stroke="#99501f" stroke-dasharray="5 3" stroke-width="2" points="${line(rows.filter(p=>p[0]>=r.returnS),1)}"/>
+      <polyline fill="none" stroke="#99501f" stroke-dasharray="5 3" stroke-width="2" points="${line(target,interrupted?2:1)}"/>
+      ${interrupted?`<path d="M${x(loss.triggerS)} 22V132" stroke="#99501f" stroke-dasharray="2 3"/>
+        <text x="${x(loss.triggerS)}" y="15" text-anchor="middle" fill="#99501f">Drives off</text>`:''}
       <polyline fill="none" stroke="#11645a" stroke-width="2.6" points="${line(rows,2)}"/>
       <path data-time stroke="#485e70" d="M0 12V133"/>
       <circle data-position r="4.5" fill="#11645a" stroke="white" stroke-width="1.5"/>`;
@@ -182,21 +191,30 @@ function mountReturn(){
       svg.querySelector('[data-time]').setAttribute('transform',`translate(${x(t)},0)`);
       svg.querySelector('[data-position]').setAttribute('transform',`translate(${x(t)},${y(h)})`);
       out.textContent=`${t.toFixed(2)} s / ${(h/10).toFixed(1)} cm`+
-        (t>=r.returnS?` / Target ${(target/10).toFixed(1)} cm`:'');
+        (interrupted?(t>=loss.triggerS?` / Drop ${((loss.startMm-h)/10).toFixed(1)} cm`:''):
+          t>=r.returnS?` / Target ${(target/10).toFixed(1)} cm`:'');
     };
     slider.oninput();
+    $('#trip-doc').innerHTML=source(interrupted?'descent-loss.md':'return-trip.md','Read the results and limits');
+    if(interrupted){
+      const evidence=loss.verified?'Two simulation steps agree.':'The comparison remains unresolved.';
+      const coarse=loss.coarseFailed?' The coarsest run failed an energy check.':'';
+      $('#trip-note').textContent=`With immediate detection, the model dropped up to ${(loss.dropMm/10).toFixed(1)} cm. The simulation ends three seconds after the interruption. ${evidence}${coarse}`;
+      return;
+    }
     const note=r.tension.meetsOldLimit?'':` Line tension started at ${Math.round(r.tension.startN)} N, below the older ${r.tension.oldLimitN} N threshold.`;
     $('#trip-note').textContent=`The model dipped ${Math.abs(r.minRiseMm).toFixed(1)} mm below its start, then settled ${Math.abs(r.returnErrorMm).toFixed(1)} mm below it.${note}`;
   }
   mass.onchange=update;
+  $('#trip-loss').onchange=update;
   update();
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Test a power interruption during the simulated descent.</span></li>
-    <li><b>Next test</b><span>Measure how far the model drops and whether it holds at both weights.</span></li>
+    <li class="now"><b>Working now</b><span>Check whether a simpler drive could reduce weight and cost.</span></li>
+    <li><b>Next test</b><span>Compare how far each side actually moves during straight climbs and turns.</span></li>
     <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
   </ol>`;
 }

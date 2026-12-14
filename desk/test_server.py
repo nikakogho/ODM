@@ -212,7 +212,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'return-trip', 'guided-fit', 'contact-fit', 'wide-contact', 'light-pulse-response', 'twist-response', 'high-response', 'end-routes', 'high-start', 'high-paths', 'pull-locations', 'pull-occupancy', 'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'descent-loss', 'return-trip', 'guided-fit', 'contact-fit', 'wide-contact', 'light-pulse-response', 'twist-response', 'high-response', 'end-routes', 'high-start', 'high-paths', 'pull-locations', 'pull-occupancy', 'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
@@ -373,6 +373,13 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(gaps['scheduled'], 70)
         self.assertEqual(gaps['cases']['60']['linked']['rows'][-1]['windows'][1], 13)
         self.assertEqual(gaps['cases']['120']['reference']['rows'][-1]['windows'][1], 1)
+        loss = self.data['descent-loss']
+        self.assertEqual(set(loss),{'60','120'})
+        for kg,r in loss.items():
+            self.assertEqual(r['plot'][0],[0,0])
+            self.assertAlmostEqual(r['plot'][-1][0],3)
+            self.assertAlmostEqual(max(v for _,v in r['plot']),r['dropMm'],places=3)
+            self.assertEqual(r['coarseFailed'],kg=='120')
         trip = self.data['return-trip']
         self.assertEqual(set(trip),{'60','120'})
         for kg,r in trip.items():

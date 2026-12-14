@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The virtual system completed a climb and return](docs/return-trip.md)** at 60 and 120 kg with an assumed 30 kg of gear. Both models finished within 7 mm of the starting height. The lighter case fell below an older line tension threshold. Next, check an interruption during descent. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
+**[The simulation completed a climb and return](docs/return-trip.md)** at 60 and 120 kg with 30 kg of assumed gear. [Interrupting both drives during descent](docs/descent-loss.md) produced drops of about 4.5 and 7.8 cm with immediate detection. One coarse run failed an energy check. The model leaves ground contact disabled. Next, check whether the two sides could share movement as well as a command. Physical fit remains open. The [old harness dimensions](docs/waist-datum.md) disagree with all 13 drawings. [Compare both body positions](http://127.0.0.1:8765/#overview) to see how that changes [arm clearance](docs/guided-fit.md).
 
 ### Earlier fit comparisons
 
