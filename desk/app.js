@@ -146,6 +146,47 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function fixedRise(kg,mode){
+  const r=data['fixed-ascent'][kg][mode];
+  const x=t=>42+t*270/14000, y=h=>163-h*.24;
+  const line=r.trace.map(([t,h],i)=>(i?'L':'M')+x(t).toFixed(2)+' '+y(h).toFixed(2)).join(' ');
+  const margin=575-r.maxPeak;
+  return `<figure class="pulse-chart">
+    <figcaption>Height gained during the climb</figcaption>
+    <svg viewBox="0 0 326 189" role="img" aria-label="The model reached ${(r.peak/10).toFixed(1)} cm and finished at ${(r.final/10).toFixed(1)} cm.">
+      <g text-anchor="end"><text x="36" y="27">57.5</text><text x="36" y="48">50</text>
+        <text x="36" y="108">25</text><text x="36" y="167">0 cm</text></g>
+      <rect x="${x(1000*r.settleS)}" y="25" width="${x(1000*r.peakS)-x(1000*r.settleS)}" height="138" fill="#faeacb"/>
+      <path d="M42 103H312 M42 163H312" stroke="#d0dce1"/>
+      <path d="M42 25H312" stroke="#a44916" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <path d="M42 43H312" stroke="#586a9e" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <path d="${line}" fill="none" stroke="#11645a" stroke-width="2.6"/>
+      <circle cx="${x(r.end*1000)}" cy="${y(r.final)}" r="3.6" fill="#11645a"/>
+      <text x="42" y="182">0 s</text><text x="177" y="182" text-anchor="middle">7 s</text><text x="312" y="182" text-anchor="end">14 s</text>
+    </svg>
+    <div><b class="pulse-mid">Target 50 cm</b><b class="pulse-separate">Limit 57.5 cm</b></div>
+    <p class="fine">The shaded interval shows the ${(r.peakS-r.settleS).toFixed(2)} seconds the model continued rising after the controller switched to settling.</p>
+  </figure>
+  <div class="rise-summary">
+    <strong>${r.passed?'Held at the top':'Missed a simulation check'}</strong>
+    <p>The model rose ${(r.peak/10).toFixed(1)} cm, then settled at ${(r.final/10).toFixed(1)} cm. The run ended after ${r.end.toFixed(2)} seconds.</p>
+    <p class="rise-gap${margin<1?' tight':''}">${Math.abs(margin).toFixed(2)} mm ${margin>=0?'below':'above'} the simulated height limit at the higher of the two peaks.</p>
+    <p>The weaker row carried at least ${(Math.floor(1000*r.share)/10).toFixed(1)}% of the wall force.</p>
+  </div>`;
+}
+function fixedPanel(){
+  if(!data['fixed-ascent'])return '';
+  return `<details open class="source-list fixed-panel"><summary>Climb with one fixed frame</summary>
+    <p>All six starts use the same frame and line attachment positions. Starting distance and line lengths vary. The plot tracks the model's centre of mass.</p>
+    <div class="pulse-choices">
+      <label>Wearer <select id="fixed-person"><option value="60">60 kg</option><option value="90">90 kg</option><option value="120">120 kg</option></select></label>
+      <label>Assumed gear <select id="fixed-load"><option value="allocated">25 kg</option><option value="reference">30 kg</option></select></label>
+    </div>
+    <div id="fixed-result" class="return-grid" aria-live="polite">${fixedRise('60','allocated')}</div>
+    <p class="fine">The chart uses the finer time step. Both steps must pass. The limit applies only to this simulation.</p>
+    ${source('fixed-ascent.md','Compare all six climbs')}
+  </details>`;
+}
 function equalPanel(){
   return `<details open class="source-list equal-panel"><summary>What changes when the lines move together?</summary>
     <div class="return-grid">
@@ -943,6 +984,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${fixedPanel()}
       ${equalPanel()}
       ${returnPanel()}
       ${guidedView.panel()}
@@ -1884,6 +1926,8 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(['fixed-person','fixed-load'].includes(e.target.id))
+    $('#fixed-result').innerHTML=fixedRise($('#fixed-person').value,$('#fixed-load').value);
   if(['depth-person','depth-load'].includes(e.target.id))
     $('#depth-result').innerHTML=depthResult($('#depth-person').value,$('#depth-load').value);
   if(e.target.id==='shift-person')$('#shift-result').innerHTML=shiftTable(Number(e.target.value));

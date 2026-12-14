@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[One fixed frame](docs/fixed-entry.md)** held for all six virtual starts when the model [recalculated its starting distance and line lengths](docs/entry-distance.md). The next check is a straight ascent without changing that frame. Fit and adjustment for different body shapes remain open.
+**[One fixed frame completed all six straight climbs](docs/fixed-ascent.md)** at 60, 90 and 120 kg with 25 or 30 kg of gear. The lightest case peaked only 0.78 mm below the simulation limit. The full-body drawings still need to clear this frame.
+
+**[One fixed frame](docs/fixed-entry.md)** held for all six virtual starts when the model [recalculated its starting distance and line lengths](docs/entry-distance.md). Fit and adjustment for different body shapes remain open.
 
 In the [original starting pose](docs/contact-entry.md), with four wall points in place from the beginning, all six virtual cases eventually held. Only one maintained the required contact throughout. The [90 kg prediction](docs/midpoint.md) and the fixed frame both worked when starting already balanced.
 

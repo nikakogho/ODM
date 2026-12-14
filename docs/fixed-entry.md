@@ -31,6 +31,8 @@ With both positions fixed the weakest row stayed above 24.4%, against the compar
 
 The simulation begins with the two lines attached and under tension. Moving the body relative to the wall changes the initial forces even with a fixed frame. This is why a fixed frame can behave differently from the [fixed setting with unchanged line lengths](shared-depth.md). The comparison does not establish how to get into the starting pose or how to fit the torso and legs. The motion model changes mass while keeping segment proportions constant. It does not cover the full-body drawings, intermediate shapes, an ascent or a landing with this frame.
 
+The [straight climb comparison](fixed-ascent.md) continued directly from these holds with both positions fixed. All six virtual cases reached the top hold at both motion steps.
+
 ## Reproduce one case
 
 From the repository root, use Python with NumPy and the simulation dependencies. The [replay script](../scripts/replay_entry.py) reconstructs the four endpoint inputs in a temporary directory, checks them against the earlier hashes and compares every result field to the public record. It needs no prior climb traces. Choose `original`, `distance`, `frame` or `both`. The two gear modes are `reference` for 30 kg and `allocated` for 25 kg B.

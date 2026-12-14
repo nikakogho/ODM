@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "One fixed frame held for all six virtual starts",
-  "brief": "We kept the wall contacts and line attachments in the same place on the frame. The model still set its distance from the wall and line lengths separately. Next we will see whether the same frame works during a climb.",
+  "focus": "One fixed frame completed all six straight climbs in simulation",
+  "brief": "The model reached the top hold at 60, 90 and 120 kg with both gear loads. The lightest case came within 0.78 mm of the height limit. Next we will check whether the frame gets in the way of the arms or torso.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 346,
+      "title": "Does the fixed frame clear the arms and torso?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The straight climbs use a fixed frame. Earlier full-body checks used different points and left as little as 5.3 mm from an arm to a support centreline.",
+      "next": "Replay the six fine straight climbs against the 13 drawings with the same waist registration and held arm poses as the earlier comparison. Reuse the saved trajectories. Identify the limiting link, pose and drawing, count crossings, and stop before adding any assumed support thickness.",
+      "source": "guided-fit.md",
+      "ask": ""
+    },
+    {
       "id": 345,
       "title": "Can the fixed frame complete the half-metre climb?",
       "owner": 2,
-      "state": "Next",
-      "finding": "All six virtual starts held, but previous ascents used a different contact model and adjusted frame geometry.",
-      "next": "Start from the saved preparation method with fixed frame and line attachments. Verify the reconstructed initial state. Use unchanged drive commands and contact checks in a straight half-metre ascent at both motion steps. Start with the 60 kg model and 25 kg B load, then cover both gear loads and all three masses if the first pair passes. Stop at a failed case or a complete grid.",
-      "source": "fixed-entry.md",
+      "state": "Done",
+      "finding": "All 12 straight runs reached the top hold with one frame and one pair of line positions. The 60 kg model with 25 kg of gear peaked only 0.78 mm below the simulation limit. Starting distance and line lengths still varied.",
+      "next": "Keep the fixed frame for the body clearance check. The earlier adjusted layout had nearly the same peak. Test the narrow height margin before extending the motion claim.",
+      "source": "fixed-ascent.md",
       "ask": ""
     },
     {
@@ -3474,6 +3484,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 345,
+      "text": "Verified all six straight climbs at two time steps from the reconstructed holds. Independently checked 6,680 frames. Final rise differed by at most 0.011 mm across steps. The lightest case came closest to the height limit."
+    },
     {
       "date": "2026-12-14",
       "id": 344,
