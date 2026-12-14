@@ -41,7 +41,7 @@ The final option reduced the peak by more than one percentage point in 1,037 dra
 
 The [paired replay](../project/panel-spacing.json) reproduced the same 591 harness issues and zero Turn only equipment overlaps across the same drawings. A separate [contact check](../project/panel-pairs.json) compared all six connecting panels against the body, themselves and each other with 28 and 56 points per body ring. At each resolution 40 drawings had an intersection involving a panel. The individual surface pairs were unchanged by either spacing choice. All involved hip panels and hands, thumbs or forearms. Those 40 drawings are part of the larger harness count. The finer check only changes body resolution. It does not recheck every band or equipment surface.
 
-**Next address the distance between ends.** The largest shortening anywhere in the respaced mesh was still 49.60%. Test whether the assumed torso motion contributes to these changes before drawing conclusions about a new layout. These are geometric comparisons on two clips of one performer. They do not measure human fit, protection, load or material response.
+The largest shortening anywhere in the respaced mesh was still 49.60%. The [torso marker comparison](torso-markers.md) checks how sensitive those changes are to the way we estimate torso movement. These are geometric comparisons on two clips of one performer. They do not measure human fit, protection, load or material response.
 
 ## Reproduce
 

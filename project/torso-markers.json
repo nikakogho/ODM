@@ -1,0 +1,4952 @@
+{
+  "scope": "Test two torso references on the original clips with a cross-clip fixed-offset control.",
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/torso_markers.js": "40b16c38d1154b53655c956662d9a50441ae8b4806ba62813cf90cfc3f654465",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+    "scripts/torso_markers.py": "5f9721cbe6ca079ed4071eb1df53f7bea5d5dcf398c22bb7705c3d5ad7127ad9",
+    "project/panel-spacing.json": "6fccc1f7efcb74703c00d418c9c5f380cb2c89ab95d6e9fb392d755ecaafc65d"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "angles": {
+    "01_02": {
+      "missing": {
+        "RSHO": 0,
+        "LSHO": 0,
+        "CLAV": 1,
+        "C7": 0
+      },
+      "chest": {
+        "frameDegrees": {
+          "median": 3.77215,
+          "p95": 7.7183,
+          "max": 10.11252
+        },
+        "upDegrees": {
+          "median": 3.75746,
+          "p95": 7.71548,
+          "max": 10.11024
+        }
+      },
+      "offsetFrom": "01_04",
+      "adjusted": {
+        "frameDegrees": {
+          "median": 2.38674,
+          "p95": 6.69633,
+          "max": 8.97253
+        },
+        "upDegrees": {
+          "median": 2.38061,
+          "p95": 6.66335,
+          "max": 8.96546
+        }
+      },
+      "offsetDegrees": 1.54039
+    },
+    "01_04": {
+      "missing": {
+        "RSHO": 0,
+        "LSHO": 0,
+        "CLAV": 0,
+        "C7": 0
+      },
+      "chest": {
+        "frameDegrees": {
+          "median": 3.41334,
+          "p95": 6.8291,
+          "max": 8.10017
+        },
+        "upDegrees": {
+          "median": 3.40808,
+          "p95": 6.80224,
+          "max": 8.0935
+        }
+      },
+      "offsetFrom": "01_02",
+      "adjusted": {
+        "frameDegrees": {
+          "median": 2.71749,
+          "p95": 7.32201,
+          "max": 8.774
+        },
+        "upDegrees": {
+          "median": 2.71747,
+          "p95": 7.30459,
+          "max": 8.76403
+        }
+      },
+      "offsetDegrees": 3.12597
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "shoulders": {
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "respaced": {
+        "median": 20.2110283,
+        "p95": 40.96304616,
+        "worst": 57.50651583
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "newParts": {},
+      "front": {
+        "profile": "short",
+        "min": 0.50279738,
+        "max": 1.15954227,
+        "widest": {
+          "side": "R",
+          "column": 0,
+          "low": 0.50279738,
+          "high": 1.06674109,
+          "ratio": 2.12161226
+        }
+      },
+      "back": {
+        "profile": "short",
+        "min": 0.85620699,
+        "max": 1.4582543,
+        "widest": {
+          "side": "R",
+          "column": 4,
+          "low": 0.90000352,
+          "high": 1.42932817,
+          "ratio": 1.5881362
+        }
+      }
+    },
+    "chest": {
+      "peak": {
+        "median": 20.55606314,
+        "p95": 53.99650956,
+        "worst": 89.89788868
+      },
+      "respaced": {
+        "median": 20.55569231,
+        "p95": 43.62921781,
+        "worst": 53.98794845
+      },
+      "harness": {
+        "total": 613,
+        "added": 46,
+        "cleared": 24
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "newParts": {
+        "Waist": 32,
+        "band": 44,
+        "R yoke": 8,
+        "L yoke": 4,
+        "L hip": 11,
+        "body": 14,
+        "Chest": 2,
+        "R hip": 3
+      },
+      "front": {
+        "profile": "short",
+        "min": 0.51990066,
+        "max": 1.12771712,
+        "widest": {
+          "side": "L",
+          "column": 4,
+          "low": 0.5308011,
+          "high": 1.06373638,
+          "ratio": 2.00402066
+        }
+      },
+      "back": {
+        "profile": "short",
+        "min": 0.89122647,
+        "max": 1.44330893,
+        "widest": {
+          "side": "R",
+          "column": 4,
+          "low": 0.93645111,
+          "high": 1.43696307,
+          "ratio": 1.5344774
+        }
+      }
+    },
+    "adjusted": {
+      "peak": {
+        "median": 19.86788133,
+        "p95": 48.96566219,
+        "worst": 83.38219527
+      },
+      "respaced": {
+        "median": 19.86788133,
+        "p95": 41.31727142,
+        "worst": 51.92200875
+      },
+      "harness": {
+        "total": 636,
+        "added": 71,
+        "cleared": 26
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "newParts": {
+        "Waist": 44,
+        "band": 65,
+        "L yoke": 16,
+        "R yoke": 5,
+        "L hip": 11,
+        "body": 19,
+        "R hip": 8
+      },
+      "front": {
+        "profile": "short",
+        "min": 0.53496593,
+        "max": 1.14784083,
+        "widest": {
+          "side": "L",
+          "column": 4,
+          "low": 0.54132354,
+          "high": 1.08772756,
+          "ratio": 2.0093853
+        }
+      },
+      "back": {
+        "profile": "short",
+        "min": 0.86956678,
+        "max": 1.43000193,
+        "widest": {
+          "side": "R",
+          "column": 4,
+          "low": 0.91232475,
+          "high": 1.42731996,
+          "ratio": 1.56448673
+        }
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "shoulders": {
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "respaced": {
+          "median": 23.92639456,
+          "p95": 45.27500167,
+          "worst": 57.50651583
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.50279738,
+          "max": 1.11147973,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.52583988,
+            "high": 1.04090739,
+            "ratio": 1.97951396
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.91551311,
+          "max": 1.4582543,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.93254378,
+            "high": 1.36739116,
+            "ratio": 1.46630238
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 26.90825447,
+          "p95": 63.25540801,
+          "worst": 89.89788868
+        },
+        "respaced": {
+          "median": 26.88017922,
+          "p95": 46.68280441,
+          "worst": 53.98794845
+        },
+        "harness": {
+          "total": 173,
+          "added": 24,
+          "cleared": 4
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 21,
+          "band": 22,
+          "R yoke": 1,
+          "L hip": 11,
+          "body": 11,
+          "Chest": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.51990066,
+          "max": 1.07573498,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.5308011,
+            "high": 0.99985262,
+            "ratio": 1.88366718
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.95254787,
+          "max": 1.44330893,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.97135401,
+            "high": 1.3752386,
+            "ratio": 1.41579546
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 25.42321155,
+          "p95": 57.43912789,
+          "worst": 83.38219527
+        },
+        "respaced": {
+          "median": 25.44212563,
+          "p95": 44.30059397,
+          "worst": 51.92200875
+        },
+        "harness": {
+          "total": 176,
+          "added": 25,
+          "cleared": 2
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 19,
+          "band": 20,
+          "R yoke": 1,
+          "L hip": 11,
+          "body": 11
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.53496593,
+          "max": 1.08830012,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.54132354,
+            "high": 1.01603042,
+            "ratio": 1.87693744
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.94030879,
+          "max": 1.43000193,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.95806007,
+            "high": 1.36991813,
+            "ratio": 1.4298875
+          }
+        }
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "shoulders": {
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "respaced": {
+          "median": 18.34124132,
+          "p95": 34.07433111,
+          "worst": 42.35802178
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.59268586,
+          "max": 1.15954227,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.59311978,
+            "high": 1.09958358,
+            "ratio": 1.853898
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.85620699,
+          "max": 1.38228399,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.85620699,
+            "high": 1.33472243,
+            "ratio": 1.55887822
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 18.92378883,
+          "p95": 33.42281619,
+          "worst": 63.69133434
+        },
+        "respaced": {
+          "median": 18.93082369,
+          "p95": 33.02371605,
+          "worst": 46.61232873
+        },
+        "harness": {
+          "total": 440,
+          "added": 22,
+          "cleared": 20
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 7,
+          "band": 22,
+          "L yoke": 4,
+          "Waist": 11,
+          "R hip": 3,
+          "body": 3
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.5621235,
+          "max": 1.12771712,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.5621235,
+            "high": 1.03268725,
+            "ratio": 1.83711811
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.89122647,
+          "max": 1.40984518,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.89122647,
+            "high": 1.3137136,
+            "ratio": 1.47405136
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 17.85647905,
+          "p95": 30.43996383,
+          "worst": 52.51467527
+        },
+        "respaced": {
+          "median": 17.85647905,
+          "p95": 30.29683005,
+          "worst": 42.26229516
+        },
+        "harness": {
+          "total": 460,
+          "added": 46,
+          "cleared": 24
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 16,
+          "band": 45,
+          "R yoke": 4,
+          "Waist": 25,
+          "R hip": 8,
+          "body": 8
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.593321,
+          "max": 1.14784083,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.593321,
+            "high": 1.0681453,
+            "ratio": 1.80028232
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.86956678,
+          "max": 1.38126067,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.86956678,
+            "high": 1.31372954,
+            "ratio": 1.51078625
+          }
+        }
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "respaced": {
+          "median": 20.00766815,
+          "p95": 39.57048924,
+          "worst": 52.58905372
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "middle",
+          "min": 0.57148357,
+          "max": 1.13337521,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.57148357,
+            "high": 1.05777645,
+            "ratio": 1.85093062
+          }
+        },
+        "back": {
+          "profile": "middle",
+          "min": 0.88630681,
+          "max": 1.38272383,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91375263,
+            "high": 1.35974167,
+            "ratio": 1.4880851
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.34049945,
+          "p95": 52.51812162,
+          "worst": 69.50507665
+        },
+        "respaced": {
+          "median": 20.34049869,
+          "p95": 42.96794937,
+          "worst": 49.302132
+        },
+        "harness": {
+          "total": 35,
+          "added": 1,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "middle",
+          "min": 0.58801179,
+          "max": 1.10648574,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.59337365,
+            "high": 1.05207616,
+            "ratio": 1.77304157
+          }
+        },
+        "back": {
+          "profile": "middle",
+          "min": 0.91576939,
+          "max": 1.37166838,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94499198,
+            "high": 1.36482211,
+            "ratio": 1.44426846
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.77843713,
+          "p95": 47.54802484,
+          "worst": 64.11952597
+        },
+        "respaced": {
+          "median": 19.77843713,
+          "p95": 40.69997829,
+          "worst": 47.2731776
+        },
+        "harness": {
+          "total": 36,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 1,
+          "band": 2,
+          "L yoke": 1
+        },
+        "front": {
+          "profile": "middle",
+          "min": 0.60092358,
+          "max": 1.12389029,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.60299502,
+            "high": 1.07251294,
+            "ratio": 1.77864311
+          }
+        },
+        "back": {
+          "profile": "middle",
+          "min": 0.89722589,
+          "max": 1.36078283,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92414489,
+            "high": 1.35695697,
+            "ratio": 1.4683379
+          }
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "respaced": {
+          "median": 20.11020324,
+          "p95": 37.18459373,
+          "worst": 47.53145258
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "smaller-shorter",
+          "min": 0.5762424,
+          "max": 1.13780994,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.5762424,
+            "high": 1.05602347,
+            "ratio": 1.83260287
+          }
+        },
+        "back": {
+          "profile": "smaller-shorter",
+          "min": 0.87884911,
+          "max": 1.37776372,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91426794,
+            "high": 1.35357248,
+            "ratio": 1.48049869
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.49909607,
+          "p95": 42.28200978,
+          "worst": 54.56863251
+        },
+        "respaced": {
+          "median": 20.49909582,
+          "p95": 39.02614923,
+          "worst": 44.48008279
+        },
+        "harness": {
+          "total": 60,
+          "added": 4,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 3,
+          "band": 4,
+          "Waist": 1
+        },
+        "front": {
+          "profile": "smaller-shorter",
+          "min": 0.59247152,
+          "max": 1.11091881,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.59852743,
+            "high": 1.0526246,
+            "ratio": 1.75869066
+          }
+        },
+        "back": {
+          "profile": "smaller-shorter",
+          "min": 0.90838072,
+          "max": 1.36676827,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94512143,
+            "high": 1.35998379,
+            "ratio": 1.43895139
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.75783357,
+          "p95": 39.14974549,
+          "worst": 50.32726242
+        },
+        "respaced": {
+          "median": 19.75783357,
+          "p95": 37.31753801,
+          "worst": 42.66012415
+        },
+        "harness": {
+          "total": 59,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "smaller-shorter",
+          "min": 0.60435872,
+          "max": 1.12788853,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.60762221,
+            "high": 1.07258883,
+            "ratio": 1.76522322
+          }
+        },
+        "back": {
+          "profile": "smaller-shorter",
+          "min": 0.89030892,
+          "max": 1.35598624,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92476672,
+            "high": 1.35235357,
+            "ratio": 1.46237265
+          }
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "respaced": {
+          "median": 19.66765274,
+          "p95": 35.27354907,
+          "worst": 46.67518974
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "smaller-longer",
+          "min": 0.61230161,
+          "max": 1.12490751,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.61230161,
+            "high": 1.05133438,
+            "ratio": 1.71702044
+          }
+        },
+        "back": {
+          "profile": "smaller-longer",
+          "min": 0.89211844,
+          "max": 1.34194935,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92154172,
+            "high": 1.32044314,
+            "ratio": 1.43286311
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 19.93369738,
+          "p95": 41.170221,
+          "worst": 53.71941138
+        },
+        "respaced": {
+          "median": 19.93369701,
+          "p95": 37.72310984,
+          "worst": 43.79930489
+        },
+        "harness": {
+          "total": 43,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 1,
+          "band": 2,
+          "R yoke": 1
+        },
+        "front": {
+          "profile": "smaller-longer",
+          "min": 0.62757015,
+          "max": 1.10038504,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.63208478,
+            "high": 1.04729291,
+            "ratio": 1.65688677
+          }
+        },
+        "back": {
+          "profile": "smaller-longer",
+          "min": 0.91892683,
+          "max": 1.33255747,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.9496955,
+            "high": 1.32578551,
+            "ratio": 1.39601115
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.17176651,
+          "p95": 37.89563697,
+          "worst": 49.83624778
+        },
+        "respaced": {
+          "median": 19.17176689,
+          "p95": 35.34540661,
+          "worst": 41.59330044
+        },
+        "harness": {
+          "total": 44,
+          "added": 4,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 3,
+          "band": 4,
+          "R yoke": 1
+        },
+        "front": {
+          "profile": "smaller-longer",
+          "min": 0.63905603,
+          "max": 1.11599228,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.64097852,
+            "high": 1.065482,
+            "ratio": 1.66227413
+          }
+        },
+        "back": {
+          "profile": "smaller-longer",
+          "min": 0.90241461,
+          "max": 1.32287992,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.93107574,
+            "high": 1.31896173,
+            "ratio": 1.41659982
+          }
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "respaced": {
+          "median": 19.8757853,
+          "p95": 40.5233564,
+          "worst": 53.3649555
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "smaller-thigh",
+          "min": 0.58693592,
+          "max": 1.13029808,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.58693592,
+            "high": 1.05543095,
+            "ratio": 1.79820472
+          }
+        },
+        "back": {
+          "profile": "smaller-thigh",
+          "min": 0.88900699,
+          "max": 1.3682796,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91678515,
+            "high": 1.34579593,
+            "ratio": 1.46795127
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.24711398,
+          "p95": 57.81804949,
+          "worst": 76.11997052
+        },
+        "respaced": {
+          "median": 20.24711406,
+          "p95": 44.19444849,
+          "worst": 50.1241608
+        },
+        "harness": {
+          "total": 38,
+          "added": 1,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "smaller-thigh",
+          "min": 0.60292778,
+          "max": 1.10428555,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.6080272,
+            "high": 1.05023086,
+            "ratio": 1.72727611
+          }
+        },
+        "back": {
+          "profile": "smaller-thigh",
+          "min": 0.91742081,
+          "max": 1.35777997,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94681783,
+            "high": 1.3509658,
+            "ratio": 1.42684871
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.53060747,
+          "p95": 52.64824536,
+          "worst": 70.50896226
+        },
+        "respaced": {
+          "median": 19.53060747,
+          "p95": 41.76362162,
+          "worst": 48.20619445
+        },
+        "harness": {
+          "total": 39,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "smaller-thigh",
+          "min": 0.61539653,
+          "max": 1.1210283,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.61732272,
+            "high": 1.06984487,
+            "ratio": 1.73303984
+          }
+        },
+        "back": {
+          "profile": "smaller-thigh",
+          "min": 0.89965462,
+          "max": 1.34729956,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92682769,
+            "high": 1.34344566,
+            "ratio": 1.44950964
+          }
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "respaced": {
+          "median": 20.37975762,
+          "p95": 44.12763048,
+          "worst": 57.50651583
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "larger-shorter",
+          "min": 0.52942333,
+          "max": 1.14327062,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.52942333,
+            "high": 1.06450404,
+            "ratio": 2.01068593
+          }
+        },
+        "back": {
+          "profile": "larger-shorter",
+          "min": 0.8814533,
+          "max": 1.42313484,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.9054988,
+            "high": 1.39866452,
+            "ratio": 1.54463431
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.79274726,
+          "p95": 69.36100327,
+          "worst": 89.89788868
+        },
+        "respaced": {
+          "median": 20.72417468,
+          "p95": 47.94868702,
+          "worst": 53.98794845
+        },
+        "harness": {
+          "total": 34,
+          "added": 3,
+          "cleared": 5
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 3,
+          "L hip": 2,
+          "body": 2,
+          "band": 3,
+          "Chest": 2
+        },
+        "front": {
+          "profile": "larger-shorter",
+          "min": 0.54746076,
+          "max": 1.11407194,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.55338709,
+            "high": 1.0566642,
+            "ratio": 1.9094486
+          }
+        },
+        "back": {
+          "profile": "larger-shorter",
+          "min": 0.91360341,
+          "max": 1.4107171,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.93989057,
+            "high": 1.40342577,
+            "ratio": 1.49317996
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.19315401,
+          "p95": 62.66121856,
+          "worst": 83.38219527
+        },
+        "respaced": {
+          "median": 20.19315401,
+          "p95": 45.39829588,
+          "worst": 51.92200875
+        },
+        "harness": {
+          "total": 35,
+          "added": 4,
+          "cleared": 5
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 3,
+          "L hip": 2,
+          "body": 2,
+          "band": 4,
+          "L yoke": 1
+        },
+        "front": {
+          "profile": "larger-shorter",
+          "min": 0.56145267,
+          "max": 1.13319963,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.56376719,
+            "high": 1.07933136,
+            "ratio": 1.91449835
+          }
+        },
+        "back": {
+          "profile": "larger-shorter",
+          "min": 0.89301871,
+          "max": 1.39863953,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91678315,
+            "high": 1.39454796,
+            "ratio": 1.52113175
+          }
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "respaced": {
+          "median": 20.07370465,
+          "p95": 42.62731335,
+          "worst": 54.69069046
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "larger-longer",
+          "min": 0.55833031,
+          "max": 1.12679591,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.55833031,
+            "high": 1.06129611,
+            "ratio": 1.90083916
+          }
+        },
+        "back": {
+          "profile": "larger-longer",
+          "min": 0.89517111,
+          "max": 1.39700331,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91180813,
+            "high": 1.37556749,
+            "ratio": 1.50861508
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.25550524,
+          "p95": 64.74751985,
+          "worst": 81.73291536
+        },
+        "respaced": {
+          "median": 20.27042616,
+          "p95": 45.99338057,
+          "worst": 51.9245966
+        },
+        "harness": {
+          "total": 25,
+          "added": 2,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 1,
+          "body": 1,
+          "Waist": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "larger-longer",
+          "min": 0.57536729,
+          "max": 1.09946727,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.58022605,
+            "high": 1.05239812,
+            "ratio": 1.81377261
+          }
+        },
+        "back": {
+          "profile": "larger-longer",
+          "min": 0.92501345,
+          "max": 1.38593259,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94422366,
+            "high": 1.37876902,
+            "ratio": 1.46021443
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.70548173,
+          "p95": 58.6094354,
+          "worst": 75.96592671
+        },
+        "respaced": {
+          "median": 19.70548139,
+          "p95": 43.68549482,
+          "worst": 49.67936503
+        },
+        "harness": {
+          "total": 24,
+          "added": 2,
+          "cleared": 2
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 1,
+          "body": 1,
+          "Waist": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "larger-longer",
+          "min": 0.58838213,
+          "max": 1.11789336,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.59006702,
+            "high": 1.07397189,
+            "ratio": 1.82008459
+          }
+        },
+        "back": {
+          "profile": "larger-longer",
+          "min": 0.90541425,
+          "max": 1.37475966,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92220364,
+            "high": 1.37038818,
+            "ratio": 1.48599303
+          }
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "respaced": {
+          "median": 20.49613202,
+          "p95": 41.15318471,
+          "worst": 52.95835652
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "larger-thigh",
+          "min": 0.52443909,
+          "max": 1.14673601,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.52443909,
+            "high": 1.06451124,
+            "ratio": 2.0298091
+          }
+        },
+        "back": {
+          "profile": "larger-thigh",
+          "min": 0.87432839,
+          "max": 1.42845995,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.9044376,
+            "high": 1.40290691,
+            "ratio": 1.55113732
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.77382258,
+          "p95": 50.62472029,
+          "worst": 66.47931455
+        },
+        "respaced": {
+          "median": 20.77382034,
+          "p95": 43.13466074,
+          "worst": 49.25794205
+        },
+        "harness": {
+          "total": 46,
+          "added": 4,
+          "cleared": 3
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 3,
+          "L hip": 2,
+          "body": 2,
+          "band": 4,
+          "L yoke": 1
+        },
+        "front": {
+          "profile": "larger-thigh",
+          "min": 0.54247006,
+          "max": 1.11702737,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.54925242,
+            "high": 1.05828193,
+            "ratio": 1.9267679
+          }
+        },
+        "back": {
+          "profile": "larger-thigh",
+          "min": 0.90708908,
+          "max": 1.41551605,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.93924004,
+            "high": 1.40856308,
+            "ratio": 1.49968381
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.27518836,
+          "p95": 45.96740541,
+          "worst": 61.12989199
+        },
+        "respaced": {
+          "median": 20.27518836,
+          "p95": 41.44734628,
+          "worst": 46.99508805
+        },
+        "harness": {
+          "total": 45,
+          "added": 5,
+          "cleared": 5
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 2,
+          "body": 2,
+          "Waist": 2,
+          "band": 4,
+          "L yoke": 2
+        },
+        "front": {
+          "profile": "larger-thigh",
+          "min": 0.55680648,
+          "max": 1.13627883,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.55979401,
+            "high": 1.08113261,
+            "ratio": 1.93130436
+          }
+        },
+        "back": {
+          "profile": "larger-thigh",
+          "min": 0.88638594,
+          "max": 1.40326235,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91597448,
+            "high": 1.39961774,
+            "ratio": 1.52800954
+          }
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "respaced": {
+          "median": 20.86641903,
+          "p95": 42.70835041,
+          "worst": 56.20681786
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.50279738,
+          "max": 1.15954227,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.50279738,
+            "high": 1.06674109,
+            "ratio": 2.12161226
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.85620699,
+          "max": 1.4582543,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.90000352,
+            "high": 1.42932817,
+            "ratio": 1.5881362
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 21.24644012,
+          "p95": 60.19506121,
+          "worst": 78.96507198
+        },
+        "respaced": {
+          "median": 21.24643887,
+          "p95": 45.79823296,
+          "worst": 52.01979901
+        },
+        "harness": {
+          "total": 76,
+          "added": 9,
+          "cleared": 8
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 9,
+          "band": 9,
+          "L hip": 1,
+          "body": 3,
+          "R hip": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.51990066,
+          "max": 1.12771712,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.5308011,
+            "high": 1.06373638,
+            "ratio": 2.00402066
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.89122647,
+          "max": 1.44330893,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.93645111,
+            "high": 1.43696307,
+            "ratio": 1.5344774
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.60511794,
+          "p95": 54.25331474,
+          "worst": 72.82527588
+        },
+        "respaced": {
+          "median": 20.60511794,
+          "p95": 43.74481788,
+          "worst": 49.6238816
+        },
+        "harness": {
+          "total": 84,
+          "added": 16,
+          "cleared": 7
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 14,
+          "band": 15,
+          "L hip": 1,
+          "body": 4,
+          "L yoke": 1,
+          "R hip": 3
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.53496593,
+          "max": 1.14784083,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.54132354,
+            "high": 1.08772756,
+            "ratio": 2.0093853
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.86956678,
+          "max": 1.43000193,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91232475,
+            "high": 1.42731996,
+            "ratio": 1.56448673
+          }
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "respaced": {
+          "median": 19.85530994,
+          "p95": 38.44466383,
+          "worst": 51.07979261
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "tall",
+          "min": 0.586066,
+          "max": 1.12905386,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.586066,
+            "high": 1.05547525,
+            "ratio": 1.80094948
+          }
+        },
+        "back": {
+          "profile": "tall",
+          "min": 0.89003135,
+          "max": 1.36647786,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91672026,
+            "high": 1.34430829,
+            "ratio": 1.4664324
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.19531274,
+          "p95": 49.05186557,
+          "worst": 65.09320726
+        },
+        "respaced": {
+          "median": 20.1953128,
+          "p95": 41.65330751,
+          "worst": 47.88610361
+        },
+        "harness": {
+          "total": 46,
+          "added": 0,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "tall",
+          "min": 0.6022907,
+          "max": 1.10315361,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.60701516,
+            "high": 1.04999195,
+            "ratio": 1.72976232
+          }
+        },
+        "back": {
+          "profile": "tall",
+          "min": 0.91839656,
+          "max": 1.35612756,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94681738,
+            "high": 1.34931096,
+            "ratio": 1.4251016
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.50514483,
+          "p95": 44.54537243,
+          "worst": 59.99800401
+        },
+        "respaced": {
+          "median": 19.50514451,
+          "p95": 39.52230754,
+          "worst": 45.89041187
+        },
+        "harness": {
+          "total": 47,
+          "added": 1,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "tall",
+          "min": 0.61481592,
+          "max": 1.11989973,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.61642411,
+            "high": 1.0696064,
+            "ratio": 1.73517939
+          }
+        },
+        "back": {
+          "profile": "tall",
+          "min": 0.90061491,
+          "max": 1.34574809,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92675521,
+            "high": 1.34185726,
+            "ratio": 1.44790906
+          }
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "respaced": {
+          "median": 20.3740974,
+          "p95": 38.75731601,
+          "worst": 49.24992038
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "light",
+          "min": 0.55815894,
+          "max": 1.14595111,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.55815894,
+            "high": 1.05821478,
+            "ratio": 1.89590224
+          }
+        },
+        "back": {
+          "profile": "light",
+          "min": 0.87020629,
+          "max": 1.39661471,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91050904,
+            "high": 1.37079589,
+            "ratio": 1.50552693
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.84341025,
+          "p95": 44.86878679,
+          "worst": 58.44102397
+        },
+        "respaced": {
+          "median": 20.84341025,
+          "p95": 40.38894276,
+          "worst": 46.04112662
+        },
+        "harness": {
+          "total": 70,
+          "added": 6,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 3,
+          "L hip": 2,
+          "body": 2,
+          "band": 6,
+          "R yoke": 3
+        },
+        "front": {
+          "profile": "light",
+          "min": 0.57466613,
+          "max": 1.11776904,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.58191292,
+            "high": 1.05565884,
+            "ratio": 1.81411821
+          }
+        },
+        "back": {
+          "profile": "light",
+          "min": 0.90126233,
+          "max": 1.38480175,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94268912,
+            "high": 1.377903,
+            "ratio": 1.46167275
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.05079071,
+          "p95": 41.35631406,
+          "worst": 53.83884432
+        },
+        "respaced": {
+          "median": 20.05078984,
+          "p95": 38.73981246,
+          "worst": 43.61820324
+        },
+        "harness": {
+          "total": 74,
+          "added": 10,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 7,
+          "L hip": 2,
+          "body": 3,
+          "band": 10,
+          "L yoke": 1,
+          "R yoke": 2,
+          "R hip": 1
+        },
+        "front": {
+          "profile": "light",
+          "min": 0.58761061,
+          "max": 1.13536335,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.59174391,
+            "high": 1.07645172,
+            "ratio": 1.81911752
+          }
+        },
+        "back": {
+          "profile": "light",
+          "min": 0.88238846,
+          "max": 1.37340946,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92154813,
+            "high": 1.36985649,
+            "ratio": 1.48647309
+          }
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "respaced": {
+          "median": 20.20589715,
+          "p95": 43.89596882,
+          "worst": 56.55435015
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "heavy",
+          "min": 0.54951442,
+          "max": 1.13179936,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.54951442,
+            "high": 1.06191368,
+            "ratio": 1.93245824
+          }
+        },
+        "back": {
+          "profile": "heavy",
+          "min": 0.88829125,
+          "max": 1.40586858,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.9101224,
+            "high": 1.38320825,
+            "ratio": 1.51980465
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.4806323,
+          "p95": 66.95182513,
+          "worst": 85.96157414
+        },
+        "respaced": {
+          "median": 20.48063236,
+          "p95": 47.46115582,
+          "worst": 53.25675571
+        },
+        "harness": {
+          "total": 35,
+          "added": 3,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 3,
+          "L hip": 1,
+          "body": 1,
+          "band": 3
+        },
+        "front": {
+          "profile": "heavy",
+          "min": 0.56649495,
+          "max": 1.10376781,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.5724458,
+            "high": 1.05422584,
+            "ratio": 1.84161686
+          }
+        },
+        "back": {
+          "profile": "heavy",
+          "min": 0.91892795,
+          "max": 1.39400217,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94312297,
+            "high": 1.38720953,
+            "ratio": 1.47086814
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.02386651,
+          "p95": 60.59927187,
+          "worst": 79.82594501
+        },
+        "respaced": {
+          "median": 20.02386651,
+          "p95": 45.03722812,
+          "worst": 51.2313621
+        },
+        "harness": {
+          "total": 34,
+          "added": 3,
+          "cleared": 2
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 1,
+          "body": 1,
+          "Waist": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "heavy",
+          "min": 0.57983242,
+          "max": 1.12243911,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.58238617,
+            "high": 1.07613452,
+            "ratio": 1.84780232
+          }
+        },
+        "back": {
+          "profile": "heavy",
+          "min": 0.89905589,
+          "max": 1.38252557,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92081965,
+            "high": 1.3786568,
+            "ratio": 1.49720611
+          }
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "respaced": {
+          "median": 20.72661848,
+          "p95": 42.60743534,
+          "worst": 56.98220345
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "hip-broad",
+          "min": 0.51651388,
+          "max": 1.15229409,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.51651388,
+            "high": 1.06395546,
+            "ratio": 2.05987778
+          }
+        },
+        "back": {
+          "profile": "hip-broad",
+          "min": 0.85988401,
+          "max": 1.43891113,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.90346477,
+            "high": 1.41125717,
+            "ratio": 1.56205002
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 21.06893833,
+          "p95": 61.51848063,
+          "worst": 80.37529296
+        },
+        "respaced": {
+          "median": 21.06893834,
+          "p95": 46.21460387,
+          "worst": 52.91653333
+        },
+        "harness": {
+          "total": 72,
+          "added": 10,
+          "cleared": 2
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 2,
+          "body": 3,
+          "Waist": 7,
+          "band": 9,
+          "L yoke": 1,
+          "R yoke": 1,
+          "R hip": 1
+        },
+        "front": {
+          "profile": "hip-broad",
+          "min": 0.53299375,
+          "max": 1.12161807,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.54353892,
+            "high": 1.0615264,
+            "ratio": 1.9529906
+          }
+        },
+        "back": {
+          "profile": "hip-broad",
+          "min": 0.89365678,
+          "max": 1.42467656,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.93870663,
+            "high": 1.41861364,
+            "ratio": 1.5112428
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.51399035,
+          "p95": 55.37413628,
+          "worst": 74.244905
+        },
+        "respaced": {
+          "median": 20.51399035,
+          "p95": 43.48611305,
+          "worst": 50.58876497
+        },
+        "harness": {
+          "total": 81,
+          "added": 18,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 14,
+          "band": 16,
+          "L hip": 2,
+          "body": 6,
+          "R hip": 4,
+          "L yoke": 2
+        },
+        "front": {
+          "profile": "hip-broad",
+          "min": 0.54757169,
+          "max": 1.14105688,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.55379523,
+            "high": 1.08460252,
+            "ratio": 1.95849017
+          }
+        },
+        "back": {
+          "profile": "hip-broad",
+          "min": 0.87281251,
+          "max": 1.41201513,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91539524,
+            "high": 1.40947428,
+            "ratio": 1.53974395
+          }
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "shoulders": {
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "respaced": {
+          "median": 19.87960359,
+          "p95": 38.09945515,
+          "worst": 50.55413128
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "chest-broad",
+          "min": 0.58481105,
+          "max": 1.1331352,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.58481105,
+            "high": 1.05609219,
+            "ratio": 1.80586908
+          }
+        },
+        "back": {
+          "profile": "chest-broad",
+          "min": 0.89037347,
+          "max": 1.36902508,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.91569109,
+            "high": 1.34641848,
+            "ratio": 1.47038504
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.19898617,
+          "p95": 48.75007324,
+          "worst": 65.09004925
+        },
+        "respaced": {
+          "median": 20.19898621,
+          "p95": 41.11123524,
+          "worst": 47.34011965
+        },
+        "harness": {
+          "total": 33,
+          "added": 1,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "chest-broad",
+          "min": 0.60157158,
+          "max": 1.10712126,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.6055266,
+            "high": 1.04999068,
+            "ratio": 1.73401249
+          }
+        },
+        "back": {
+          "profile": "chest-broad",
+          "min": 0.91891749,
+          "max": 1.35898996,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.94593235,
+            "high": 1.35152059,
+            "ratio": 1.42877087
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.5540153,
+          "p95": 44.32340015,
+          "worst": 59.94353542
+        },
+        "respaced": {
+          "median": 19.5540153,
+          "p95": 38.97645635,
+          "worst": 45.35002914
+        },
+        "harness": {
+          "total": 34,
+          "added": 2,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "chest-broad",
+          "min": 0.61417893,
+          "max": 1.12381332,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.61503998,
+            "high": 1.06965346,
+            "ratio": 1.73916086
+          }
+        },
+        "back": {
+          "profile": "chest-broad",
+          "min": 0.90109059,
+          "max": 1.34849879,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.92581522,
+            "high": 1.34402276,
+            "ratio": 1.45171816
+          }
+        }
+      }
+    }
+  },
+  "byPose": {
+    "arms-low": {
+      "n": 3120,
+      "shoulders": {
+        "peak": {
+          "median": 16.80922423,
+          "p95": 20.97807077,
+          "worst": 37.83636861
+        },
+        "respaced": {
+          "median": 16.80922423,
+          "p95": 20.97807077,
+          "worst": 37.19228381
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.68452636,
+          "max": 1.09818325,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.68452636,
+            "high": 1.04123869,
+            "ratio": 1.52110825
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.90744733,
+          "max": 1.31387475,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.92221157,
+            "high": 1.27449243,
+            "ratio": 1.3819957
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 17.31913278,
+          "p95": 21.32876568,
+          "worst": 48.05027362
+        },
+        "respaced": {
+          "median": 17.31913227,
+          "p95": 21.32876568,
+          "worst": 42.30561479
+        },
+        "harness": {
+          "total": 66,
+          "added": 23,
+          "cleared": 14
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 22,
+          "band": 22,
+          "L hip": 9,
+          "body": 9,
+          "Chest": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.63632497,
+          "max": 1.07030221,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.65604453,
+            "high": 1.00478297,
+            "ratio": 1.53157739
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.93585388,
+          "max": 1.36098078,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.96967135,
+            "high": 1.30788213,
+            "ratio": 1.34878909
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 17.01930389,
+          "p95": 21.12253712,
+          "worst": 41.57715401
+        },
+        "respaced": {
+          "median": 17.01930389,
+          "p95": 21.12253712,
+          "worst": 39.1796048
+        },
+        "harness": {
+          "total": 79,
+          "added": 32,
+          "cleared": 10
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 28,
+          "band": 28,
+          "L hip": 9,
+          "body": 10,
+          "R hip": 1
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.66702278,
+          "max": 1.08871339,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.67239461,
+            "high": 1.03460303,
+            "ratio": 1.5386843
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.9186885,
+          "max": 1.33117312,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.94694638,
+            "high": 1.29843953,
+            "ratio": 1.3711859
+          }
+        }
+      }
+    },
+    "left-turn": {
+      "n": 325,
+      "shoulders": {
+        "peak": {
+          "median": 19.47417125,
+          "p95": 32.99004566,
+          "worst": 37.74397455
+        },
+        "respaced": {
+          "median": 19.48935898,
+          "p95": 32.99004542,
+          "worst": 37.7439738
+        },
+        "harness": {
+          "total": 22,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.69818357,
+          "max": 1.15954227,
+          "widest": {
+            "side": "L",
+            "column": 1,
+            "low": 0.71212367,
+            "high": 1.13720622,
+            "ratio": 1.59692238
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.85620699,
+          "max": 1.31457997,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.85620699,
+            "high": 1.26067633,
+            "ratio": 1.47239667
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 20.10816638,
+          "p95": 32.03981014,
+          "worst": 36.3593269
+        },
+        "respaced": {
+          "median": 20.12316775,
+          "p95": 32.24845226,
+          "worst": 36.35932557
+        },
+        "harness": {
+          "total": 25,
+          "added": 3,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 2,
+          "L hip": 2,
+          "body": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.70839996,
+          "max": 1.12771712,
+          "widest": {
+            "side": "L",
+            "column": 1,
+            "low": 0.74445521,
+            "high": 1.10396778,
+            "ratio": 1.48292035
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.89122647,
+          "max": 1.29659734,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.89122647,
+            "high": 1.22258927,
+            "ratio": 1.37180538
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 19.55388434,
+          "p95": 30.68012958,
+          "worst": 34.80189558
+        },
+        "respaced": {
+          "median": 19.56199097,
+          "p95": 30.8204489,
+          "worst": 34.80189418
+        },
+        "harness": {
+          "total": 23,
+          "added": 2,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L hip": 2,
+          "body": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.72355706,
+          "max": 1.14784083,
+          "widest": {
+            "side": "L",
+            "column": 2,
+            "low": 0.74363216,
+            "high": 1.10566532,
+            "ratio": 1.4868444
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.86956678,
+          "max": 1.28219103,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.86956678,
+            "high": 1.21288213,
+            "ratio": 1.39481194
+          }
+        }
+      }
+    },
+    "left-step": {
+      "n": 637,
+      "shoulders": {
+        "peak": {
+          "median": 26.96319549,
+          "p95": 38.22963899,
+          "worst": 47.95010433
+        },
+        "respaced": {
+          "median": 26.93760438,
+          "p95": 36.49338521,
+          "worst": 39.59533535
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.6042084,
+          "max": 1.03884971,
+          "widest": {
+            "side": "L",
+            "column": 1,
+            "low": 0.71116298,
+            "high": 1.00558032,
+            "ratio": 1.41399419
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.95319368,
+          "max": 1.37073627,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.95319368,
+            "high": 1.233714,
+            "ratio": 1.2942952
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 26.44172367,
+          "p95": 45.619503,
+          "worst": 52.5931109
+        },
+        "respaced": {
+          "median": 26.40854346,
+          "p95": 39.39626114,
+          "worst": 44.20895163
+        },
+        "harness": {
+          "total": 63,
+          "added": 0,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.55757924,
+          "max": 1.02883672,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.55757924,
+            "high": 0.84210269,
+            "ratio": 1.51028343
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.96412977,
+          "max": 1.40697948,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.96412977,
+            "high": 1.23454915,
+            "ratio": 1.28048027
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 24.81776358,
+          "p95": 41.55437745,
+          "worst": 47.58210443
+        },
+        "respaced": {
+          "median": 24.81776463,
+          "p95": 37.65091305,
+          "worst": 42.49874307
+        },
+        "harness": {
+          "total": 62,
+          "added": 0,
+          "cleared": 2
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.5746956,
+          "max": 1.04031202,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.5746956,
+            "high": 0.87583272,
+            "ratio": 1.52399413
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.95377802,
+          "max": 1.39266835,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.95377802,
+            "high": 1.22796285,
+            "ratio": 1.28747238
+          }
+        }
+      }
+    },
+    "left-tuck": {
+      "n": 481,
+      "shoulders": {
+        "peak": {
+          "median": 33.02135612,
+          "p95": 56.71489478,
+          "worst": 73.36657578
+        },
+        "respaced": {
+          "median": 32.5995212,
+          "p95": 43.89596882,
+          "worst": 48.4683686
+        },
+        "harness": {
+          "total": 28,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.56060996,
+          "max": 0.94798464,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.56060996,
+            "high": 0.89760036,
+            "ratio": 1.60111384
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.06446249,
+          "max": 1.42016542,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.09619251,
+            "high": 1.39918933,
+            "ratio": 1.2764084
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 37.13076517,
+          "p95": 64.78647012,
+          "worst": 78.54627381
+        },
+        "respaced": {
+          "median": 36.32255477,
+          "p95": 47.30806685,
+          "worst": 50.53357836
+        },
+        "harness": {
+          "total": 28,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.54687119,
+          "max": 0.95488057,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.54687119,
+            "high": 0.8777315,
+            "ratio": 1.60500593
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.05917326,
+          "max": 1.43147819,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.10088804,
+            "high": 1.40765609,
+            "ratio": 1.27865508
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 35.41329261,
+          "p95": 58.93317163,
+          "worst": 72.86145006
+        },
+        "respaced": {
+          "median": 34.60070123,
+          "p95": 44.77835285,
+          "worst": 48.1443322
+        },
+        "harness": {
+          "total": 28,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.56241943,
+          "max": 0.96219818,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.56241943,
+            "high": 0.91361465,
+            "ratio": 1.62443648
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.05254494,
+          "max": 1.41796235,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.07851299,
+            "high": 1.39867077,
+            "ratio": 1.29685111
+          }
+        }
+      }
+    },
+    "forward-lean": {
+      "n": 767,
+      "shoulders": {
+        "peak": {
+          "median": 25.99584243,
+          "p95": 34.84258443,
+          "worst": 47.72695149
+        },
+        "respaced": {
+          "median": 25.99583722,
+          "p95": 33.67789557,
+          "worst": 39.11873878
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.60867924,
+          "max": 0.95364699,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.62771689,
+            "high": 0.8750948,
+            "ratio": 1.39409152
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.04525035,
+          "max": 1.36379275,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 1.04525035,
+            "high": 1.25069825,
+            "ratio": 1.19655378
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 30.66568423,
+          "p95": 46.78628889,
+          "worst": 57.26338808
+        },
+        "respaced": {
+          "median": 30.42994264,
+          "p95": 40.17230478,
+          "worst": 43.86723141
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.57236577,
+          "max": 0.93691685,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.60235819,
+            "high": 0.87887679,
+            "ratio": 1.45906007
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.06458355,
+          "max": 1.397275,
+          "widest": {
+            "side": "R",
+            "column": 3,
+            "low": 1.11496398,
+            "high": 1.34907801,
+            "ratio": 1.20997452
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 29.00046223,
+          "p95": 42.61882597,
+          "worst": 51.6070893
+        },
+        "respaced": {
+          "median": 28.89254138,
+          "p95": 38.35342915,
+          "worst": 41.31727142
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.58847241,
+          "max": 0.95629916,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.61451727,
+            "high": 0.9093082,
+            "ratio": 1.47971137
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.04797752,
+          "max": 1.3832231,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.10222396,
+            "high": 1.35597629,
+            "ratio": 1.23021849
+          }
+        }
+      }
+    },
+    "right-turn": {
+      "n": 312,
+      "shoulders": {
+        "peak": {
+          "median": 31.21010783,
+          "p95": 43.20124061,
+          "worst": 52.0862387
+        },
+        "respaced": {
+          "median": 31.21010827,
+          "p95": 41.1727187,
+          "worst": 44.05668767
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.62866663,
+          "max": 0.9531528,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.62866663,
+            "high": 0.91420015,
+            "ratio": 1.45418909
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.0693104,
+          "max": 1.37094463,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 1.08498708,
+            "high": 1.32613711,
+            "ratio": 1.22226074
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 29.50290613,
+          "p95": 51.18809692,
+          "worst": 62.1083272
+        },
+        "respaced": {
+          "median": 29.56709625,
+          "p95": 44.35204765,
+          "worst": 47.28092024
+        },
+        "harness": {
+          "total": 8,
+          "added": 8,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 8,
+          "R hip": 3,
+          "body": 3,
+          "band": 8
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.59427806,
+          "max": 0.94794463,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.59891442,
+            "high": 0.89086556,
+            "ratio": 1.48746722
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.08485716,
+          "max": 1.40069748,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 1.11319732,
+            "high": 1.35536569,
+            "ratio": 1.21754308
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 27.64056006,
+          "p95": 45.67944056,
+          "worst": 57.53614153
+        },
+        "respaced": {
+          "median": 27.64055999,
+          "p95": 42.71943392,
+          "worst": 45.74205078
+        },
+        "harness": {
+          "total": 14,
+          "added": 14,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 14,
+          "R hip": 7,
+          "body": 7,
+          "band": 14
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.61011647,
+          "max": 0.96299902,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.61604249,
+            "high": 0.92934537,
+            "ratio": 1.50857349
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.05888958,
+          "max": 1.38668529,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 1.07583258,
+            "high": 1.34054086,
+            "ratio": 1.2460497
+          }
+        }
+      }
+    },
+    "right-step": {
+      "n": 910,
+      "shoulders": {
+        "peak": {
+          "median": 42.60548019,
+          "p95": 77.05825413,
+          "worst": 100.54343849
+        },
+        "respaced": {
+          "median": 38.08377639,
+          "p95": 51.28949235,
+          "worst": 57.50651583
+        },
+        "harness": {
+          "total": 102,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.50279738,
+          "max": 0.87468994,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.52583988,
+            "high": 0.79679036,
+            "ratio": 1.51527183
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.11593019,
+          "max": 1.4582543,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 1.13986925,
+            "high": 1.36739116,
+            "ratio": 1.19960352
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 47.13576112,
+          "p95": 74.97091358,
+          "worst": 89.89788868
+        },
+        "respaced": {
+          "median": 40.88807148,
+          "p95": 50.35904998,
+          "worst": 53.98794845
+        },
+        "harness": {
+          "total": 105,
+          "added": 3,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 3,
+          "band": 3
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.51990066,
+          "max": 0.87139727,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.5308011,
+            "high": 0.79093904,
+            "ratio": 1.49008552
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.11824154,
+          "max": 1.44330893,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 1.14290985,
+            "high": 1.3752386,
+            "ratio": 1.20327827
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 42.78382349,
+          "p95": 68.63120605,
+          "worst": 83.38219527
+        },
+        "respaced": {
+          "median": 38.82829824,
+          "p95": 47.87979404,
+          "worst": 51.92200875
+        },
+        "harness": {
+          "total": 104,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.53496593,
+          "max": 0.88345653,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.53496593,
+            "high": 0.79896894,
+            "ratio": 1.49349502
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.10860711,
+          "max": 1.43000193,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 1.13195363,
+            "high": 1.36991813,
+            "ratio": 1.2102246
+          }
+        }
+      }
+    },
+    "left-forward": {
+      "n": 260,
+      "shoulders": {
+        "peak": {
+          "median": 18.24381032,
+          "p95": 21.04051121,
+          "worst": 21.42560115
+        },
+        "respaced": {
+          "median": 18.24381032,
+          "p95": 21.04051121,
+          "worst": 21.42560115
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.81624302,
+          "max": 1.10567704,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 0.82668386,
+            "high": 1.06877031,
+            "ratio": 1.29284043
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.9004571,
+          "max": 1.17751381,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.9004571,
+            "high": 1.13222305,
+            "ratio": 1.25738699
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 18.56645058,
+          "p95": 21.089509,
+          "worst": 21.93171825
+        },
+        "respaced": {
+          "median": 18.56645058,
+          "p95": 21.05706805,
+          "worst": 21.93171823
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.79491758,
+          "max": 1.07024936,
+          "widest": {
+            "side": "L",
+            "column": 2,
+            "low": 0.80399016,
+            "high": 1.04429175,
+            "ratio": 1.29888623
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.92768125,
+          "max": 1.19860884,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.92768125,
+            "high": 1.16234413,
+            "ratio": 1.25295638
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 18.19592408,
+          "p95": 21.03002771,
+          "worst": 21.42560115
+        },
+        "respaced": {
+          "median": 18.19592408,
+          "p95": 21.03002771,
+          "worst": 21.42560115
+        },
+        "harness": {
+          "total": 15,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "Waist": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.81686473,
+          "max": 1.08939607,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 0.84087556,
+            "high": 1.08939607,
+            "ratio": 1.29554968
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.91662367,
+          "max": 1.17539442,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.91662367,
+            "high": 1.14990132,
+            "ratio": 1.25449665
+          }
+        }
+      }
+    },
+    "left-reach": {
+      "n": 117,
+      "shoulders": {
+        "peak": {
+          "median": 24.91098317,
+          "p95": 62.26996467,
+          "worst": 73.992766
+        },
+        "respaced": {
+          "median": 24.91107461,
+          "p95": 45.15334838,
+          "worst": 48.9521877
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.55550095,
+          "max": 1.14503264,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.57835249,
+            "high": 1.06495018,
+            "ratio": 1.84135141
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.8810226,
+          "max": 1.41528032,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.92152114,
+            "high": 1.33558769,
+            "ratio": 1.44932941
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 26.7035316,
+          "p95": 65.83750487,
+          "worst": 78.16734449
+        },
+        "respaced": {
+          "median": 26.70353244,
+          "p95": 46.57783413,
+          "worst": 50.20255485
+        },
+        "harness": {
+          "total": 15,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.55025272,
+          "max": 1.11473884,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.5645281,
+            "high": 1.03373406,
+            "ratio": 1.83114722
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.91463759,
+          "max": 1.42051935,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.95578201,
+            "high": 1.35055324,
+            "ratio": 1.41303479
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 23.84553422,
+          "p95": 59.54194966,
+          "worst": 70.7295058
+        },
+        "respaced": {
+          "median": 23.95175827,
+          "p95": 44.1385577,
+          "worst": 47.61550885
+        },
+        "harness": {
+          "total": 17,
+          "added": 4,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 4,
+          "band": 4
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.564924,
+          "max": 1.13564904,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.57832173,
+            "high": 1.06451769,
+            "ratio": 1.84070152
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.89196453,
+          "max": 1.40726819,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.9282167,
+            "high": 1.34171314,
+            "ratio": 1.44547403
+          }
+        }
+      }
+    },
+    "left-bent": {
+      "n": 78,
+      "shoulders": {
+        "peak": {
+          "median": 10.114948,
+          "p95": 11.73248307,
+          "worst": 12.34416699
+        },
+        "respaced": {
+          "median": 10.11494802,
+          "p95": 11.73248301,
+          "worst": 12.34416683
+        },
+        "harness": {
+          "total": 78,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.99490426,
+          "max": 1.11332786,
+          "widest": {
+            "side": "R",
+            "column": 3,
+            "low": 1.00514804,
+            "high": 1.03535697,
+            "ratio": 1.0300542
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.8945398,
+          "max": 1.00797957,
+          "widest": {
+            "side": "L",
+            "column": 2,
+            "low": 0.95608634,
+            "high": 0.98832312,
+            "ratio": 1.03371743
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 8.89174361,
+          "p95": 10.17688204,
+          "worst": 10.60185173
+        },
+        "respaced": {
+          "median": 8.89174361,
+          "p95": 10.17688204,
+          "worst": 10.60185091
+        },
+        "harness": {
+          "total": 78,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.96639471,
+          "max": 1.08671284,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.96639471,
+            "high": 1.00054241,
+            "ratio": 1.03533515
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.92150312,
+          "max": 1.03648184,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 0.99384992,
+            "high": 1.02914118,
+            "ratio": 1.03550965
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 9.09317582,
+          "p95": 10.22659312,
+          "worst": 10.83588628
+        },
+        "respaced": {
+          "median": 9.09317588,
+          "p95": 10.22659324,
+          "worst": 10.83588711
+        },
+        "harness": {
+          "total": 78,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 1.0041081,
+          "max": 1.0960344,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.0041081,
+            "high": 1.03767716,
+            "ratio": 1.03343172
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.91098134,
+          "max": 0.99892414,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 0.95568806,
+            "high": 0.99123505,
+            "ratio": 1.03719519
+          }
+        }
+      }
+    },
+    "right-reach": {
+      "n": 104,
+      "shoulders": {
+        "peak": {
+          "median": 33.50749129,
+          "p95": 46.81328885,
+          "worst": 53.93986181
+        },
+        "respaced": {
+          "median": 32.9578763,
+          "p95": 38.57846358,
+          "worst": 41.16146605
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.60431666,
+          "max": 0.86908932,
+          "widest": {
+            "side": "L",
+            "column": 2,
+            "low": 0.61808852,
+            "high": 0.83613206,
+            "ratio": 1.35277075
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.15287973,
+          "max": 1.37531813,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 1.16791406,
+            "high": 1.35305783,
+            "ratio": 1.15852517
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 33.14919152,
+          "p95": 41.91636255,
+          "worst": 47.22964111
+        },
+        "respaced": {
+          "median": 32.88891508,
+          "p95": 37.63613521,
+          "worst": 39.33802793
+        },
+        "harness": {
+          "total": 2,
+          "added": 2,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 2,
+          "band": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.62533955,
+          "max": 0.90645276,
+          "widest": {
+            "side": "L",
+            "column": 3,
+            "low": 0.63187486,
+            "high": 0.86099389,
+            "ratio": 1.3626019
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.11804479,
+          "max": 1.35607166,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 1.14343284,
+            "high": 1.34400549,
+            "ratio": 1.17541271
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 30.30196914,
+          "p95": 36.67123119,
+          "worst": 40.76103325
+        },
+        "respaced": {
+          "median": 30.153916,
+          "p95": 34.5609315,
+          "worst": 36.26829743
+        },
+        "harness": {
+          "total": 1,
+          "added": 1,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 1,
+          "band": 1
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.64538383,
+          "max": 0.91172511,
+          "widest": {
+            "side": "L",
+            "column": 2,
+            "low": 0.65533269,
+            "high": 0.88892396,
+            "ratio": 1.35644685
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.1139866,
+          "max": 1.33655853,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 1.13086471,
+            "high": 1.33150269,
+            "ratio": 1.17741997
+          }
+        }
+      }
+    },
+    "right-bent": {
+      "n": 52,
+      "shoulders": {
+        "peak": {
+          "median": 18.12629035,
+          "p95": 24.72841918,
+          "worst": 25.65554696
+        },
+        "respaced": {
+          "median": 18.12629035,
+          "p95": 24.72841891,
+          "worst": 25.65554598
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.79958391,
+          "max": 0.95910583,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.79958391,
+            "high": 0.91729349,
+            "ratio": 1.14721355
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.04521806,
+          "max": 1.21305554,
+          "widest": {
+            "side": "R",
+            "column": 3,
+            "low": 1.07354878,
+            "high": 1.19664372,
+            "ratio": 1.11466171
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 18.12629035,
+          "p95": 25.33344507,
+          "worst": 26.34949328
+        },
+        "respaced": {
+          "median": 18.12629035,
+          "p95": 25.33344469,
+          "worst": 26.34949206
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.7846936,
+          "max": 0.987463,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.81572315,
+            "high": 0.93445975,
+            "ratio": 1.14555993
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.01694929,
+          "max": 1.22787743,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.06343316,
+            "high": 1.18877398,
+            "ratio": 1.11786432
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 18.12629035,
+          "p95": 22.44904312,
+          "worst": 23.40101796
+        },
+        "respaced": {
+          "median": 18.12629035,
+          "p95": 22.44904301,
+          "worst": 23.40101699
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.8215376,
+          "max": 0.99779155,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 0.83696415,
+            "high": 0.95971768,
+            "ratio": 1.14666522
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.00829117,
+          "max": 1.19541786,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.03960134,
+            "high": 1.16910163,
+            "ratio": 1.12456726
+          }
+        }
+      }
+    },
+    "both-up": {
+      "n": 507,
+      "shoulders": {
+        "peak": {
+          "median": 13.26128143,
+          "p95": 24.37270683,
+          "worst": 29.29362919
+        },
+        "respaced": {
+          "median": 13.26128003,
+          "p95": 24.37270181,
+          "worst": 29.29361792
+        },
+        "harness": {
+          "total": 120,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.7069402,
+          "max": 0.98724581,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.70757524,
+            "high": 0.94076518,
+            "ratio": 1.32956204
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.01204297,
+          "max": 1.27872314,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.05970428,
+            "high": 1.27872314,
+            "ratio": 1.20667923
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 13.26740492,
+          "p95": 26.01340975,
+          "worst": 30.39354276
+        },
+        "respaced": {
+          "median": 13.26740605,
+          "p95": 26.01340651,
+          "worst": 30.39353348
+        },
+        "harness": {
+          "total": 113,
+          "added": 0,
+          "cleared": 7
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.69599075,
+          "max": 1.01342995,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.69607452,
+            "high": 0.95726857,
+            "ratio": 1.37523863
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.98937249,
+          "max": 1.28627702,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.01568942,
+            "high": 1.25069196,
+            "ratio": 1.23137244
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 11.01694099,
+          "p95": 22.92985691,
+          "worst": 26.89279526
+        },
+        "respaced": {
+          "median": 11.01694208,
+          "p95": 22.92985665,
+          "worst": 26.89279244
+        },
+        "harness": {
+          "total": 111,
+          "added": 3,
+          "cleared": 12
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 3,
+          "band": 3
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.73100991,
+          "max": 1.02451104,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.73100991,
+            "high": 0.99325689,
+            "ratio": 1.35874613
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.97900289,
+          "max": 1.25440314,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.01130089,
+            "high": 1.25440314,
+            "ratio": 1.24038568
+          }
+        }
+      }
+    },
+    "both-forward": {
+      "n": 364,
+      "shoulders": {
+        "peak": {
+          "median": 23.89134166,
+          "p95": 29.25789482,
+          "worst": 30.97004017
+        },
+        "respaced": {
+          "median": 23.89134009,
+          "p95": 29.25632404,
+          "worst": 30.97002608
+        },
+        "harness": {
+          "total": 92,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.6901544,
+          "max": 0.95276212,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.69074116,
+            "high": 0.87836669,
+            "ratio": 1.27162929
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.04545023,
+          "max": 1.29474658,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.12037557,
+            "high": 1.29474658,
+            "ratio": 1.15563621
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 23.61271242,
+          "p95": 30.34930863,
+          "worst": 32.36209947
+        },
+        "respaced": {
+          "median": 23.61270999,
+          "p95": 29.79295212,
+          "worst": 32.3620947
+        },
+        "harness": {
+          "total": 96,
+          "added": 5,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "R yoke": 3,
+          "band": 5,
+          "L yoke": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.6762985,
+          "max": 0.99861299,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.6762985,
+            "high": 0.93098465,
+            "ratio": 1.37658836
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.00211897,
+          "max": 1.30366833,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.03663498,
+            "high": 1.26660705,
+            "ratio": 1.22184479
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 20.606831,
+          "p95": 26.46118019,
+          "worst": 28.91620714
+        },
+        "respaced": {
+          "median": 20.60683181,
+          "p95": 26.46117779,
+          "worst": 28.91620097
+        },
+        "harness": {
+          "total": 102,
+          "added": 11,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {
+          "L yoke": 9,
+          "band": 11,
+          "R yoke": 2
+        },
+        "front": {
+          "profile": "short",
+          "min": 0.71076825,
+          "max": 1.01053021,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.71076825,
+            "high": 0.96732056,
+            "ratio": 1.36095072
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 0.99122446,
+          "max": 1.27221168,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 1.01123197,
+            "high": 1.24415788,
+            "ratio": 1.23033875
+          }
+        }
+      }
+    },
+    "hands-in": {
+      "n": 247,
+      "shoulders": {
+        "peak": {
+          "median": 19.71585936,
+          "p95": 25.30343982,
+          "worst": 28.26188724
+        },
+        "respaced": {
+          "median": 19.71585812,
+          "p95": 25.30343759,
+          "worst": 28.26187885
+        },
+        "harness": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.71724823,
+          "max": 0.91600347,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.71724823,
+            "high": 0.84659548,
+            "ratio": 1.18033819
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.08012915,
+          "max": 1.27017496,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.15491904,
+            "high": 1.27017496,
+            "ratio": 1.09979568
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 22.00286868,
+          "p95": 26.55791992,
+          "worst": 29.36347558
+        },
+        "respaced": {
+          "median": 22.0028675,
+          "p95": 26.55791266,
+          "worst": 29.36346384
+        },
+        "harness": {
+          "total": 1,
+          "added": 0,
+          "cleared": 1
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.7062491,
+          "max": 0.91674067,
+          "widest": {
+            "side": "R",
+            "column": 2,
+            "low": 0.7062491,
+            "high": 0.80521403,
+            "ratio": 1.14012752
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.07710064,
+          "max": 1.277027,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.18579377,
+            "high": 1.27593543,
+            "ratio": 1.07601799
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 18.88756469,
+          "p95": 23.01013933,
+          "worst": 25.6726845
+        },
+        "respaced": {
+          "median": 18.8875644,
+          "p95": 23.01013308,
+          "worst": 25.67268027
+        },
+        "harness": {
+          "total": 2,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.74317505,
+          "max": 0.92918836,
+          "widest": {
+            "side": "R",
+            "column": 1,
+            "low": 0.74317505,
+            "high": 0.84310036,
+            "ratio": 1.13445731
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.06743327,
+          "max": 1.24414687,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.15196756,
+            "high": 1.24387308,
+            "ratio": 1.07978135
+          }
+        }
+      }
+    },
+    "elbows-high": {
+      "n": 325,
+      "shoulders": {
+        "peak": {
+          "median": 10.41309367,
+          "p95": 15.80527844,
+          "worst": 18.72585974
+        },
+        "respaced": {
+          "median": 10.4130944,
+          "p95": 15.80527728,
+          "worst": 18.725857
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.81268537,
+          "max": 0.96139969,
+          "widest": {
+            "side": "R",
+            "column": 0,
+            "low": 0.81268537,
+            "high": 0.93102905,
+            "ratio": 1.14562054
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.0398715,
+          "max": 1.18030122,
+          "widest": {
+            "side": "L",
+            "column": 0,
+            "low": 1.06978832,
+            "high": 1.18030122,
+            "ratio": 1.10330352
+          }
+        }
+      },
+      "chest": {
+        "peak": {
+          "median": 16.10944214,
+          "p95": 20.34846875,
+          "worst": 22.54676207
+        },
+        "respaced": {
+          "median": 16.10943581,
+          "p95": 20.34846714,
+          "worst": 22.54676103
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.774477,
+          "max": 0.92224844,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.7867272,
+            "high": 0.88244614,
+            "ratio": 1.12166725
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.07457744,
+          "max": 1.21948049,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 1.10994261,
+            "high": 1.19975041,
+            "ratio": 1.08091212
+          }
+        }
+      },
+      "adjusted": {
+        "peak": {
+          "median": 13.27366985,
+          "p95": 17.11130229,
+          "worst": 18.90579386
+        },
+        "respaced": {
+          "median": 13.27366872,
+          "p95": 17.11130047,
+          "worst": 18.90579129
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "newParts": {},
+        "front": {
+          "profile": "short",
+          "min": 0.81084819,
+          "max": 0.93424609,
+          "widest": {
+            "side": "R",
+            "column": 4,
+            "low": 0.82357073,
+            "high": 0.91986668,
+            "ratio": 1.11692493
+          }
+        },
+        "back": {
+          "profile": "short",
+          "min": 1.06482649,
+          "max": 1.1862996,
+          "widest": {
+            "side": "L",
+            "column": 4,
+            "low": 1.07519773,
+            "high": 1.16675296,
+            "ratio": 1.08515199
+          }
+        }
+      }
+    }
+  }
+}

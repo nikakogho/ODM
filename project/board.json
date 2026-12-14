@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Why did one section of the back panel double in length?",
-  "brief": "Part of the change came from how the model drew the panel. Redistributing its points cut the largest change from 101% to 58% with the ends in the same places. We will check the recorded torso movement next.",
+  "focus": "Do the panels stay connected as the wearer moves?",
+  "brief": "We checked the model against three recorded points. The shoulders predicted both back points more closely, so we are keeping them as the reference. Next we will check whether the drawn panels pull away from the chest, waist or thigh bands.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,43 @@
   ],
   "tasks": [
     {
+      "id": 131,
+      "title": "Do the panel ends stay with the same points on the bands?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The model draws panels and bands as separate surfaces. A crossing check cannot show whether their connections remain together.",
+      "next": "For Lower bands, match each panel end to the corresponding band surface while standing. Track the same points in each pose, separating initial gaps, drift and nearest-surface distances. Include chest, waist and thighs on both sides. Check 13 builds and 16 grouped poses before the 662 recorded samples. Compare body resolutions where needed and keep geometric results separate from fit.",
+      "source": "rig-bands.md",
+      "ask": ""
+    },
+    {
+      "id": 130,
+      "title": "Check whether the front marker changes the decision",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The front to mid-back distance ranged from 226 to 474 mm between the 5th and 95th percentiles in the first clip. The ordering of prediction errors held using a median in training. The source of the variation is unresolved.",
+      "next": "Keep the shoulder reference and use the chest estimate as a sensitivity check. Check whether the drawn connections move apart.",
+      "source": "torso-markers.md",
+      "ask": ""
+    },
+    {
+      "id": 129,
+      "title": "Which torso model predicts unused marker positions?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The shoulder estimate predicted both back points more closely in each clip. Across clips the median errors were 15.9 and 17.6 mm versus 21.6 and 26.0 mm with the chest estimate. The chest estimate did better on the front marker.",
+      "next": "Check the unusually wide range of errors on the front marker before changing the reference.",
+      "source": "torso-markers.md",
+      "ask": ""
+    },
+    {
       "id": 128,
       "title": "How much does the assumed torso direction change the result?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The model uses shoulder markers to estimate torso direction. The source clips also have clavicle and upper back markers. These can test sensitivity before changing the panel shape.",
-      "next": "Compare the original shoulder midpoint with the midpoint of CLAV and C7 in the same pelvic frame. Check angle offsets by clip and marker completeness. Preserve original arm and leg vectors. On the 662 samples and 13 builds, compare front and back endpoint ranges, panel changes, harness issues and carried gear overlaps. Keep the original control and stop at this grid.",
-      "source": "panel-motion.md",
+      "state": "Done",
+      "finding": "Switching from shoulder to chest markers introduced 46 harness issues and cleared 24 across 8,606 drawings. Removing a fixed offset learned on the other clip still introduced 71. The largest front endpoint distance ratio remained at least 2.00. Equipment overlaps stayed at zero.",
+      "next": "Compare predictions at markers excluded from both ways of estimating torso direction. Keep arm and leg directions fixed.",
+      "source": "torso-markers.md",
       "ask": ""
     },
     {
@@ -1304,6 +1334,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 130,
+      "text": "Retained the shoulder reference for back movement. Kept the chest comparison and the uncertain front marker visible."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 129,
+      "text": "Used one recording to predict three separate marker positions in the other, then reversed the clips. Added a comparison to Evidence."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 128,
+      "text": "Compared three torso estimates on 662 recorded poses and 13 virtual builds. The location and number of crossings depended on the estimate."
+    },
     {
       "date": "2026-12-14",
       "id": 127,

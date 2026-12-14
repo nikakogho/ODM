@@ -49,10 +49,12 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#panels">Compare the back panel ${icon('arrow')}</a>
-        ${source('panel-motion.md','Motion study')}<a class="link" href="#sizing">Front panel</a>
-        ${source('band-settings.md','Size comparison')}<a class="link" href="#carried">Compare balance</a>
-        ${source('carried-middle.md','What the model can tell us')}${source('thigh-shape.md','Thigh study')}${source('combined.md','Full-body comparison')}${source('carried-motion.md','Video study')}</div>
+      <div class="motion-links"><a class="link" href="#torso">See the motion check ${icon('arrow')}</a>
+        <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
+        <a class="link" href="#carried">Compare balance</a></div>
+      <details class="source-list"><summary>Study notes</summary><div class="motion-links">
+        ${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -263,6 +265,7 @@ function evidence(){
   const {fixed,relaxed,relative}=data.lateral, widths=data['body-envelope'];
   const count=n=>n.toLocaleString('en-GB');
   return `<div class="columns">
+    ${torsoView.panel(data,source)}
     ${balanceFinding()}
     ${climbFindings()}
     <section class="card inset wide" id="clearance"></section>
@@ -352,7 +355,7 @@ let releaseMotion;
 function render(){
   releaseMotion?.();
   releaseMotion=null;
-  page=location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=location.hash==='#torso'?'Evidence':location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
@@ -373,6 +376,8 @@ function render(){
     mountAdjustment($('#adjustment'),data.adjustment,data['adjustment-shortcuts'].exampleLabels.slice(0,3));
   }
   if(page==='Evidence'){
+    torsoView.mount($('#torso'),data);
+    if(location.hash==='#torso')requestAnimationFrame(()=>window.scrollTo(0,0));
     chooseScene=mountClearance($('#clearance'),data.clearance,trialKg,kg=>{
       trialKg=kg;
       $('#mass-view').innerHTML=massView();

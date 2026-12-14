@@ -45,6 +45,20 @@
 .decision{display:flex;flex-wrap:wrap;align-content:center;align-items:center;row-gap:5px}
 .decision h2,.decision p,.decision .eyebrow{width:100%}
 .decision p{margin-top:4px}
+.decision .source-list{width:100%;margin-top:10px;padding:9px 0 0;color:#345974;font-size:14px}
+.source-list .motion-links{margin-top:10px}
+#torso{scroll-margin-top:75px}
+.torso-results{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:16px}
+.torso-results h3{margin:8px 0}
+.torso-results svg{display:block;margin-top:4px;width:100%;height:8px;background:#e1edf1;border-radius:3px;fill:#217b75}
+.torso-results td:last-child svg{fill:#48769e}
+.torso-results table{table-layout:fixed}
+.torso-results small{display:block;font-size:11px;color:#526b7b}
+.torso-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.torso-counts div{background:#edf7f5;color:#155f5b;border-radius:10px;padding:14px;font-size:14px}
+.torso-counts div+div{background:#eef4fa;color:#325474}
+.torso-counts b{display:block;font-size:clamp(16px,1.8vw,25px);margin-bottom:5px}
+@media(max-width:760px){.torso-results{grid-template-columns:minmax(0,1fr);gap:10px}.torso-counts div{padding:10px;font-size:13px}}
 .comparison-card h2{margin-top:8px;font-size:23px}
 .comparison-card table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .comparison-card th,.comparison-card td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
