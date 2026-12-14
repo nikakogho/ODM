@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check which movements fit during a guided climb with the hips facing the wall.</span></li>
-    <li><b>Next test</b><span>Replay the simulated climb with the body drawings and check for wall and support crossings.</span></li>
+    <li class="now"><b>Working now</b><span>Check how the belt and body line up with the frame.</span></li>
+    <li><b>Next test</b><span>Compare the two body positions against the full-body harness before choosing a route.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -639,6 +639,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${guidedView.panel()}
       ${rollPanel()}
       ${routeGapPanel()}
       ${locationPanel()}
@@ -1289,6 +1290,7 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     drawRoutes();
+    guidedView.mount($('.guided-panel'),data);
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
     if(location.hash==='#packsize'){
       packView.mount($('#packsize'),data);

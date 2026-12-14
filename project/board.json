@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The climb worked with the hips facing the wall",
-  "brief": "Four wall contacts kept the simulation steady. The recorded hip turns of one climber needed more movement than the model showed, and straight supports crossed the arms in some poses. We will check the guided climb itself.",
+  "focus": "Where the frame sits changes the fit",
+  "brief": "One layout cleared all 13 body drawings during the guided climb, but an arm came within about 5 mm of a support. Moving the drawing down about 11 cm put some arms through the frame.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 326,
+      "title": "Where should the harness sit relative to the simulated joint?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The waist pivot in the earlier drawing is 105.76 mm below the joint in the motion model. Changing between them changes arm clearance and foot height.",
+      "next": "Trace the original body and harness landmarks in the model. Check which waist position, if either, matches the 13 profiles. Keep uncertainty visible if the landmarks are not equivalent. Use existing inputs before any new simulation.",
+      "source": "guided-fit.md",
+      "ask": ""
+    },
+    {
       "id": 325,
       "title": "Can the guided climb leave room for the whole body?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The two-segment model completed the climb. It omits moving limbs and frame thickness. The playground motion is a poor match for its guided posture.",
-      "next": "Map the actual four-point simulation poses to the pelvis and torso drawings. Verify the mapping against the pull points and contact depths. Compare standing and simple arm postures on all 13 shapes for wall or support crossings, preserving any missing frames. Stop if the mapping cannot be validated.",
-      "source": "contact-fit.md",
+      "state": "Done",
+      "finding": "At the simulated joint height both wall links from the upper pull point cleared 13 body drawings in four held arm postures. One arm gap fell to 5.3 mm. With the earlier waist alignment, the upper link crossed arms on up to six shapes.",
+      "next": "Keep both positions visible. Check the assumed joint against existing harness and body landmarks.",
+      "source": "guided-fit.md",
       "ask": ""
     },
     {
@@ -3274,6 +3284,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 325,
+      "text": "Checked 6,676 saved frames across 12 unoccupied climbs. Added a rotatable view of the frame, four arm postures and two lower support routes. The belt alternative crossed an arm on all 13 drawings with arms low and joints aligned."
+    },
     {
       "date": "2026-12-14",
       "id": 324,

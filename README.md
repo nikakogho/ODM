@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The four contacts restrict hip movement](docs/contact-fit.md)**. Both virtual wearers [finished the half-metre climb](docs/wide-contact.md) with 30 kg of assumed gear. The model kept the frame nearly parallel to the wall. Recorded playground climbs involved much larger turns, and straight supports crossed the arms in some poses. Next check clearance during the simulated assisted climb itself.
+**[The guided climb depends on where the frame sits](docs/guided-fit.md)**. Joining both wall contacts on each side to the upper pull point cleared 13 drawings in four held postures when the body joints lined up. Moving the drawing down 10.6 cm introduced crossings. [Rotate the model](http://127.0.0.1:8765/#overview) to compare the two routes. The [recorded hip turns](docs/contact-fit.md) remain outside this comparison.
 
 ### Why this is the next decision
 

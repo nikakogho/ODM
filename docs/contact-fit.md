@@ -55,6 +55,8 @@ The original waist reference defines the drawing axes. We transformed the four l
 
 Pause searches for more bends using the unrestricted playground motion. First replay the saved simulation poses on the body drawings to see whether a guided half-metre ascent can leave room for hands, knees and the supports. Keep free hip movement as a separate question. Allowing movement between the pelvis and contact frame would also change the turning effect that helped the model settle.
 
+[The guided replay](guided-fit.md) checked four held arm positions through all twelve simulated climbs. The choice of body alignment changed which shapes cleared the frame.
+
 ## Reproduce
 
 With the [local motion inputs](end-routes.md) and [four-point results](wide-contact.md), use a fresh output path. The tests use the public summaries.
