@@ -46,6 +46,8 @@ With two central contacts the tension difference explains most of the initial tu
 
 Next check where the four points and their supports would go relative to the arms, torso and [existing paths](end-routes.md) in the body drawings. Count missing and incompatible wall registrations separately.
 
+[The fit comparison](contact-fit.md) found that recorded hip turns exceed the movement seen in the model. Straight connections also crossed the drawn arms.
+
 ## Reproduce
 
 Use the [earlier quiet and 40 kg runs](high-response.md), the [30 kg runs](light-pulse-response.md) and fresh output paths. Unit tests use the public summaries.

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Four wall contacts let both virtual wearers finish](docs/wide-contact.md)**. At 60 and 120 kg, the model climbed half a metre and held after both sideways turns with 30 kg of assumed gear. Now check whether an 80 cm span fits around the arms and [existing support paths](docs/end-routes.md). Intermediate weights and actual hardware remain open.
+**[The four contacts restrict hip movement](docs/contact-fit.md)**. Both virtual wearers [finished the half-metre climb](docs/wide-contact.md) with 30 kg of assumed gear. The model kept the frame nearly parallel to the wall. Recorded playground climbs involved much larger turns, and straight supports crossed the arms in some poses. Next check clearance during the simulated assisted climb itself.
 
 ### Why this is the next decision
 

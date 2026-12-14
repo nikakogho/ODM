@@ -150,8 +150,8 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Check whether the four wall contacts can fit around a moving body.</span></li>
-    <li><b>Next test</b><span>Compare the space for supports across 13 body shapes. Keep missing poses visible.</span></li>
+    <li class="now"><b>Working now</b><span>Check which movements fit during a guided climb with the hips facing the wall.</span></li>
+    <li><b>Next test</b><span>Replay the simulated climb with the body drawings and check for wall and support crossings.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
 }
@@ -486,6 +486,23 @@ function twistChart(){
     ${source('twist-response.md','See the extended observation')}
   </figure>`;
 }
+function contactFit(){
+  const d=data['contact-fit'];
+  function row(kg){
+    const moves=Object.values(d.motion[kg]).map(r=>r.raw);
+    const bound=Math.min(...moves.map(r=>r.lowerBoundMm[0]));
+    return `<tr><th scope="row">${kg} kg</th><td>${d.layouts[kg].maxDepth.toFixed(1)} mm</td><td>≥ ${Math.floor(bound*10)/10} mm</td></tr>`;
+  }
+  const moves=Object.values(d.motion[60]).map(r=>r.raw);
+  const windows=moves.reduce((total,r)=>total+r.windows,0);
+  return `<h3>Can the hips turn freely?</h3>
+    <p>The simulation kept the contact frame nearly parallel to the wall. If the frame follows a climber’s hips, one corner can move away while another presses in.</p>
+    <table class="fit-result"><thead><tr><th scope="col">Wearer</th><th scope="col">Simulated<br>compression</th><th scope="col">Needed for<br>recorded turns</th></tr></thead>
+      <tbody>${row(60)}${row(120)}</tbody></table>
+    <p>Even the easiest of ${windows.toLocaleString('en-US')} overlapping one-second clips needed more movement than we saw in simulation. These came from one person climbing without the rig. The table compares the simulated maximum with a lower bound for the recorded movement. Actual hardware travel is unknown.</p>
+    <p>Keeping the hips square also leaves a fit problem. On all 13 body shapes a straight support to the lower contact crossed an arm in at least one pose.</p>
+    ${source('contact-fit.md','Check the motion and arm overlaps')}`;
+}
 function contactComparison(){
   const two=data['light-pulse-response'].pairs, four=data['wide-contact'].pairs;
   function result(cases,kg){
@@ -506,7 +523,7 @@ function contactComparison(){
     </svg>
     <table class="contact-result"><thead><tr><th scope="col">Wearer</th><th scope="col">Two points</th><th scope="col">Four points</th></tr></thead>
       <tbody>${[60,120].map(kg=>`<tr><th scope="row">${kg} kg</th><td>${result(two,kg)}</td><td>${result(four,kg)}</td></tr>`).join('')}</tbody></table>
-    <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. We have yet to fit their supports around the moving body.</p>
+    <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. The forces came from virtual points. Their supporting frame was absent.</p>
     ${source('wide-contact.md','See the motion and contact checks')}`;
 }
 function loadComparison(){
@@ -525,7 +542,8 @@ function loadComparison(){
     ${source('light-pulse-response.md','See the gear comparison')}`;
 }
 function rollPanel(){
-  return `<details class="source-list turn-panel roll-panel"><summary>Compare wall contacts, gear and pull height</summary>
+  return `<details class="source-list turn-panel roll-panel"><summary>Wall contact, fit and climbing motion</summary>
+    ${contactFit()}
     ${contactComparison()}
     <h3>Earlier tests with two wall contacts</h3>
     ${loadComparison()}

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Both virtual wearers finished the climb",
-  "brief": "Four wall contacts reduced the twist. With 30 kg of assumed gear, the 60 and 120 kg models both climbed half a metre and held after a sideways turn. The new layout spans 80 cm. We still need to see if it fits.",
+  "focus": "The climb worked with the hips facing the wall",
+  "brief": "Four wall contacts kept the simulation steady. The recorded hip turns of one climber needed more movement than the model showed, and straight supports crossed the arms in some poses. We will check the guided climb itself.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 325,
+      "title": "Can the guided climb leave room for the whole body?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The two-segment model completed the climb. It omits moving limbs and frame thickness. The playground motion is a poor match for its guided posture.",
+      "next": "Map the actual four-point simulation poses to the pelvis and torso drawings. Verify the mapping against the pull points and contact depths. Compare standing and simple arm postures on all 13 shapes for wall or support crossings, preserving any missing frames. Stop if the mapping cannot be validated.",
+      "source": "contact-fit.md",
+      "ask": ""
+    },
+    {
       "id": 324,
       "title": "Do the four wall contacts leave room for movement?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The contact points span 80 cm. The virtual climb omits the frame that would hold them there.",
-      "next": "Place the four contacts relative to the lower body at each start. Check the space for supports against body and arm motion on 13 shapes, separating missing or incompatible wall registrations. Stop if the mappings disagree or the supports cross the body.",
-      "source": "wide-contact.md",
+      "state": "Done",
+      "finding": "The 80 cm frame stayed almost parallel to the wall in the simulation. Every recorded one-second playground window required more contact travel than we saw in the model. Even with the hips square, straight supports crossed the arms in some poses.",
+      "next": "Pause routing around unrestricted movements. Check the poses actually used during the virtual guided climb.",
+      "source": "contact-fit.md",
       "ask": ""
     },
     {
@@ -3264,6 +3274,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 324,
+      "text": "Compared four wall contacts against 6,243 overlapping one-second windows from two playground climbs. Replayed 13 shapes with the pelvis aligned to the wall. Standing cleared the supports, but the arm movements exposed crossings."
+    },
     {
       "date": "2026-12-14",
       "id": 323,
