@@ -56,6 +56,10 @@
 #moment-result{margin:12px 0}
 #moment-result .line{gap:10px;margin-top:6px;font-variant-numeric:tabular-nums}
 .turn-panel h3{margin-top:18px}
+.route-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.route-pair figure{margin:0;text-align:center;font-size:14px;font-weight:650}
+.route-pair canvas{transform:scaleX(-1);width:100%;height:auto;display:block;margin-bottom:6px;background:linear-gradient(#edf4f6,#f6f9fb);border-radius:12px}
+@media(max-width:540px){.route-pair{grid-template-columns:1fr}}
 .gap-panel .pulse-choices{margin-top:16px}
 .gap-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px}
 .gap-legend span:before{content:"";display:inline-block;width:12px;height:9px;border-radius:2px;background:#246d79;margin-right:6px}

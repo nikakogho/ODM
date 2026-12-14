@@ -1,0 +1,1931 @@
+{
+  "sources": {
+    "scripts/turn_travel.py": "ff17046edef3f5edcda1bcbd43b38a94c475f0a3363e14471377ec2be04969be",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "scripts/span_replay.py": "ea62c6ce78bbe2abacb7ec32d942a3dda87a9736978445f01e86b7407920e6dd",
+    "scripts/motion_replay.py": "e083c5ed24375bcee23e31bc30a9c3845054c395fc8512d266a8637e9b04a224",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "work/span-motion-v1/summary.json": "7de26f18c7a8614979a10e2dd6681044e38e0a1834041b19ca1e46948d66a910",
+    "scripts/line_clearance.py": "5842da6d535c3f272b93796f46bab28e580061f3c0a58937622d41ae86d6d44a",
+    "scripts/central_pull.py": "a0a17835f149c60c610dc5ea6be6f1ce16294476d210b7386a5a30a58381e61b",
+    "project/turn-travel.json": "78c0a93c5fcbc97a2964d153c17d2235980814f035f13325601f80d680f485be",
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "project/raised-response.json": "0df3d6928a4f299fcf60acd192bfc66e14559f07d5247df2120ae51171ffee40",
+    "scripts/torso_routes.py": "5e52116a44012ffb13f55055463d78e9ed7c71033c5527698c5b6e1b807e9835",
+    "scripts/torso_routes.js": "fa88df259c3ab05de55bca838b48c6ec9fe09fe3d768e44e857ed8919e0a4b03",
+    "project/line-clearance.json": "df775dd4e88c53eae52d75a4996dc536201083f8829b6978c302bf0cb4c0668b",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d"
+  },
+  "probes": [
+    25,
+    50,
+    75
+  ],
+  "preview": {
+    "stand": [
+      {
+        "a": [
+          -131.04,
+          379,
+          -111.075
+        ],
+        "b": [
+          -746.6052034550864,
+          3357.0774199278976,
+          441.4742154083924
+        ],
+        "marks": []
+      },
+      {
+        "a": [
+          131.04,
+          379,
+          -111.075
+        ],
+        "b": [
+          746.6052034550742,
+          3357.077419928074,
+          441.47421540842606
+        ],
+        "marks": []
+      }
+    ],
+    "elbows-high": [
+      {
+        "a": [
+          -126.99691350867555,
+          394.0954661968348,
+          -41.36042440992781
+        ],
+        "b": [
+          -746.6052034550864,
+          3357.0774199278976,
+          441.4742154083924
+        ],
+        "marks": []
+      },
+      {
+        "a": [
+          134.6786782260704,
+          389.81651717363036,
+          -55.27091273806952
+        ],
+        "b": [
+          746.6052034550742,
+          3357.077419928074,
+          441.47421540842606
+        ],
+        "marks": [
+          {
+            "part": "R hand",
+            "at": 0.06811373189634815
+          },
+          {
+            "part": "R hand",
+            "at": 0.05264594821656761
+          },
+          {
+            "part": "R thumb",
+            "at": 0.058566514983523325
+          },
+          {
+            "part": "R thumb",
+            "at": 0.044612951996246465
+          }
+        ]
+      }
+    ]
+  },
+  "motion": {
+    "60": {
+      "elbows": {
+        "inWaistWindows": 304,
+        "previous": 77,
+        "retained": 77,
+        "intervals": 2,
+        "near50": 0,
+        "minArmMm": 56.28
+      },
+      "frames": 1693,
+      "windows": 32,
+      "rootsBeyond": 15,
+      "complete": 4,
+      "bodyBeyond": 177,
+      "routes": {
+        "waist": {
+          "beforeFilter": 184,
+          "arms": 184,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            32,
+            184,
+            646
+          ],
+          "windows": [
+            4,
+            13,
+            24
+          ],
+          "byClip": {
+            "01_02": 6,
+            "01_04": 7
+          },
+          "minArmMm": 0.58
+        },
+        "frontLink": {
+          "beforeFilter": 895,
+          "arms": 573,
+          "trunk": 176,
+          "head": 0,
+          "frames": [
+            429,
+            737,
+            1034
+          ],
+          "windows": [
+            22,
+            27,
+            30
+          ],
+          "byClip": {
+            "01_02": 10,
+            "01_04": 17
+          },
+          "minArmMm": 0.01
+        },
+        "frontDirect": {
+          "beforeFilter": 690,
+          "arms": 294,
+          "trunk": 461,
+          "head": 0,
+          "frames": [
+            461,
+            520,
+            777
+          ],
+          "windows": [
+            10,
+            11,
+            13
+          ],
+          "byClip": {
+            "01_02": 3,
+            "01_04": 8
+          },
+          "minArmMm": 0.23
+        },
+        "frontSideLink": {
+          "beforeFilter": 620,
+          "arms": 613,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            283,
+            613,
+            989
+          ],
+          "windows": [
+            18,
+            23,
+            26
+          ],
+          "byClip": {
+            "01_02": 8,
+            "01_04": 15
+          },
+          "minArmMm": 0.0
+        },
+        "frontSideDirect": {
+          "beforeFilter": 1320,
+          "arms": 587,
+          "trunk": 836,
+          "head": 0,
+          "frames": [
+            1139,
+            1142,
+            1232
+          ],
+          "windows": [
+            23,
+            23,
+            28
+          ],
+          "byClip": {
+            "01_02": 5,
+            "01_04": 18
+          },
+          "minArmMm": 1.03
+        },
+        "sideLink": {
+          "beforeFilter": 1117,
+          "arms": 1089,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            776,
+            1089,
+            1127
+          ],
+          "windows": [
+            23,
+            25,
+            26
+          ],
+          "byClip": {
+            "01_02": 10,
+            "01_04": 15
+          },
+          "minArmMm": 0.11
+        },
+        "sideDirect": {
+          "beforeFilter": 1631,
+          "arms": 1368,
+          "trunk": 1603,
+          "head": 0,
+          "frames": [
+            1603,
+            1603,
+            1603
+          ],
+          "windows": [
+            30,
+            30,
+            30
+          ],
+          "byClip": {
+            "01_02": 10,
+            "01_04": 20
+          },
+          "minArmMm": 0.02
+        },
+        "rearSideLink": {
+          "beforeFilter": 1135,
+          "arms": 1107,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            759,
+            1107,
+            1123
+          ],
+          "windows": [
+            23,
+            25,
+            26
+          ],
+          "byClip": {
+            "01_02": 10,
+            "01_04": 15
+          },
+          "minArmMm": 0.17
+        },
+        "rearSideDirect": {
+          "beforeFilter": 316,
+          "arms": 70,
+          "trunk": 316,
+          "head": 0,
+          "frames": [
+            316,
+            316,
+            317
+          ],
+          "windows": [
+            10,
+            10,
+            10
+          ],
+          "byClip": {
+            "01_02": 3,
+            "01_04": 7
+          },
+          "minArmMm": 27.79
+        },
+        "rearLink": {
+          "beforeFilter": 1094,
+          "arms": 1066,
+          "trunk": 2,
+          "head": 0,
+          "frames": [
+            644,
+            1066,
+            1120
+          ],
+          "windows": [
+            22,
+            25,
+            26
+          ],
+          "byClip": {
+            "01_02": 10,
+            "01_04": 15
+          },
+          "minArmMm": 0.33
+        },
+        "rearDirect": {
+          "beforeFilter": 76,
+          "arms": 0,
+          "trunk": 76,
+          "head": 0,
+          "frames": [
+            76,
+            76,
+            76
+          ],
+          "windows": [
+            1,
+            1,
+            1
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 1
+          },
+          "minArmMm": 74.01
+        },
+        "backShoulderDirect": {
+          "beforeFilter": 0,
+          "arms": 0,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            0,
+            0,
+            17
+          ],
+          "windows": [
+            0,
+            0,
+            2
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 0
+          },
+          "minArmMm": 56.28
+        },
+        "slopeDirect": {
+          "beforeFilter": 18,
+          "arms": 18,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            0,
+            18,
+            169
+          ],
+          "windows": [
+            0,
+            1,
+            4
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 1
+          },
+          "minArmMm": 29.94
+        },
+        "crestDirect": {
+          "beforeFilter": 1872,
+          "arms": 1693,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            387,
+            1693,
+            1693
+          ],
+          "windows": [
+            4,
+            32,
+            32
+          ],
+          "byClip": {
+            "01_02": 12,
+            "01_04": 20
+          },
+          "minArmMm": 5.82
+        }
+      }
+    },
+    "120": {
+      "elbows": {
+        "inWaistWindows": 304,
+        "previous": 84,
+        "retained": 84,
+        "intervals": 2,
+        "near50": 3,
+        "minArmMm": 48.13
+      },
+      "frames": 1764,
+      "windows": 33,
+      "rootsBeyond": 11,
+      "complete": 5,
+      "bodyBeyond": 173,
+      "routes": {
+        "waist": {
+          "beforeFilter": 198,
+          "arms": 198,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            38,
+            198,
+            676
+          ],
+          "windows": [
+            4,
+            14,
+            24
+          ],
+          "byClip": {
+            "01_02": 7,
+            "01_04": 7
+          },
+          "minArmMm": 0.44
+        },
+        "frontLink": {
+          "beforeFilter": 932,
+          "arms": 609,
+          "trunk": 184,
+          "head": 0,
+          "frames": [
+            450,
+            778,
+            1080
+          ],
+          "windows": [
+            22,
+            28,
+            31
+          ],
+          "byClip": {
+            "01_02": 11,
+            "01_04": 17
+          },
+          "minArmMm": 0.07
+        },
+        "frontDirect": {
+          "beforeFilter": 722,
+          "arms": 303,
+          "trunk": 496,
+          "head": 0,
+          "frames": [
+            496,
+            555,
+            815
+          ],
+          "windows": [
+            11,
+            12,
+            14
+          ],
+          "byClip": {
+            "01_02": 4,
+            "01_04": 8
+          },
+          "minArmMm": 0.1
+        },
+        "frontSideLink": {
+          "beforeFilter": 651,
+          "arms": 646,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            297,
+            646,
+            1028
+          ],
+          "windows": [
+            19,
+            24,
+            27
+          ],
+          "byClip": {
+            "01_02": 9,
+            "01_04": 15
+          },
+          "minArmMm": 0.01
+        },
+        "frontSideDirect": {
+          "beforeFilter": 1365,
+          "arms": 620,
+          "trunk": 883,
+          "head": 0,
+          "frames": [
+            1187,
+            1191,
+            1283
+          ],
+          "windows": [
+            26,
+            26,
+            29
+          ],
+          "byClip": {
+            "01_02": 7,
+            "01_04": 19
+          },
+          "minArmMm": 1.22
+        },
+        "sideLink": {
+          "beforeFilter": 1162,
+          "arms": 1139,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            811,
+            1139,
+            1182
+          ],
+          "windows": [
+            24,
+            26,
+            27
+          ],
+          "byClip": {
+            "01_02": 11,
+            "01_04": 15
+          },
+          "minArmMm": 0.04
+        },
+        "sideDirect": {
+          "beforeFilter": 1690,
+          "arms": 1425,
+          "trunk": 1667,
+          "head": 0,
+          "frames": [
+            1667,
+            1667,
+            1667
+          ],
+          "windows": [
+            31,
+            31,
+            31
+          ],
+          "byClip": {
+            "01_02": 11,
+            "01_04": 20
+          },
+          "minArmMm": 0.0
+        },
+        "rearSideLink": {
+          "beforeFilter": 1181,
+          "arms": 1158,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            811,
+            1158,
+            1176
+          ],
+          "windows": [
+            24,
+            26,
+            27
+          ],
+          "byClip": {
+            "01_02": 11,
+            "01_04": 15
+          },
+          "minArmMm": 0.04
+        },
+        "rearSideDirect": {
+          "beforeFilter": 350,
+          "arms": 71,
+          "trunk": 350,
+          "head": 0,
+          "frames": [
+            350,
+            350,
+            351
+          ],
+          "windows": [
+            10,
+            10,
+            11
+          ],
+          "byClip": {
+            "01_02": 3,
+            "01_04": 7
+          },
+          "minArmMm": 26.84
+        },
+        "rearLink": {
+          "beforeFilter": 1142,
+          "arms": 1118,
+          "trunk": 4,
+          "head": 0,
+          "frames": [
+            690,
+            1119,
+            1174
+          ],
+          "windows": [
+            23,
+            26,
+            27
+          ],
+          "byClip": {
+            "01_02": 11,
+            "01_04": 15
+          },
+          "minArmMm": 0.02
+        },
+        "rearDirect": {
+          "beforeFilter": 77,
+          "arms": 0,
+          "trunk": 77,
+          "head": 0,
+          "frames": [
+            77,
+            77,
+            77
+          ],
+          "windows": [
+            1,
+            1,
+            1
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 1
+          },
+          "minArmMm": 73.12
+        },
+        "backShoulderDirect": {
+          "beforeFilter": 3,
+          "arms": 3,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            0,
+            3,
+            25
+          ],
+          "windows": [
+            0,
+            1,
+            2
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 1
+          },
+          "minArmMm": 48.13
+        },
+        "slopeDirect": {
+          "beforeFilter": 25,
+          "arms": 25,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            0,
+            25,
+            184
+          ],
+          "windows": [
+            0,
+            1,
+            5
+          ],
+          "byClip": {
+            "01_02": 0,
+            "01_04": 1
+          },
+          "minArmMm": 29.7
+        },
+        "crestDirect": {
+          "beforeFilter": 1938,
+          "arms": 1764,
+          "trunk": 0,
+          "head": 0,
+          "frames": [
+            396,
+            1764,
+            1764
+          ],
+          "windows": [
+            4,
+            33,
+            33
+          ],
+          "byClip": {
+            "01_02": 13,
+            "01_04": 20
+          },
+          "minArmMm": 5.84
+        }
+      }
+    }
+  },
+  "drawing32": {
+    "60": {
+      "scenes": 221,
+      "insideWall": 82,
+      "routes": {
+        "waist": {
+          "any": 5,
+          "standing": 2,
+          "profiles": 2,
+          "poses": 3,
+          "byPose": {
+            "arms-low": 1,
+            "left-turn": 2,
+            "stand": 2
+          },
+          "insideWall": 3,
+          "parts": {
+            "arms": 5,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontLink": {
+          "any": 85,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-bent": 1,
+            "left-forward": 13,
+            "left-reach": 3,
+            "left-turn": 13,
+            "right-bent": 3,
+            "right-reach": 13,
+            "right-turn": 13
+          },
+          "insideWall": 21,
+          "parts": {
+            "arms": 71,
+            "trunk": 27,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontDirect": {
+          "any": 117,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "both-forward": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 3,
+            "trunk": 117,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideLink": {
+          "any": 66,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-bent": 1,
+            "right-turn": 13
+          },
+          "insideWall": 18,
+          "parts": {
+            "arms": 66,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideDirect": {
+          "any": 157,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 13,
+          "byPose": {
+            "both-forward": 13,
+            "both-up": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 11,
+            "left-forward": 12,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-bent": 4,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 32,
+          "parts": {
+            "arms": 140,
+            "trunk": 142,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideLink": {
+          "any": 78,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 78,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideDirect": {
+          "any": 207,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 16,
+          "byPose": {
+            "arms-low": 13,
+            "both-forward": 13,
+            "both-up": 13,
+            "elbows-high": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 12,
+            "left-turn": 13,
+            "right-bent": 13,
+            "right-reach": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 82,
+          "parts": {
+            "arms": 193,
+            "trunk": 207,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 52,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideDirect": {
+          "any": 46,
+          "standing": 12,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "elbows-high": 12,
+            "left-bent": 13,
+            "left-turn": 9,
+            "stand": 12
+          },
+          "insideWall": 37,
+          "parts": {
+            "arms": 13,
+            "trunk": 34,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 52,
+            "trunk": 2,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearDirect": {
+          "any": 22,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 2,
+          "byPose": {
+            "elbows-high": 9,
+            "left-bent": 13
+          },
+          "insideWall": 22,
+          "parts": {
+            "arms": 9,
+            "trunk": 13,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "backShoulderDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "slopeDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "crestDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "hands-in": 13
+          },
+          "insideWall": 10,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        }
+      }
+    },
+    "120": {
+      "scenes": 221,
+      "insideWall": 92,
+      "routes": {
+        "waist": {
+          "any": 5,
+          "standing": 2,
+          "profiles": 2,
+          "poses": 3,
+          "byPose": {
+            "arms-low": 1,
+            "left-turn": 2,
+            "stand": 2
+          },
+          "insideWall": 3,
+          "parts": {
+            "arms": 5,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontLink": {
+          "any": 86,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-bent": 2,
+            "left-forward": 13,
+            "left-reach": 3,
+            "left-turn": 13,
+            "right-bent": 3,
+            "right-reach": 13,
+            "right-turn": 13
+          },
+          "insideWall": 25,
+          "parts": {
+            "arms": 72,
+            "trunk": 27,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontDirect": {
+          "any": 117,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "both-forward": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 15,
+          "parts": {
+            "arms": 4,
+            "trunk": 117,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideLink": {
+          "any": 66,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-bent": 1,
+            "right-turn": 13
+          },
+          "insideWall": 21,
+          "parts": {
+            "arms": 66,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideDirect": {
+          "any": 152,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 13,
+          "byPose": {
+            "both-forward": 13,
+            "both-up": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 11,
+            "left-forward": 9,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-bent": 2,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 39,
+          "parts": {
+            "arms": 140,
+            "trunk": 135,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideLink": {
+          "any": 78,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 78,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideDirect": {
+          "any": 207,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 16,
+          "byPose": {
+            "arms-low": 13,
+            "both-forward": 13,
+            "both-up": 13,
+            "elbows-high": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 12,
+            "left-turn": 13,
+            "right-bent": 13,
+            "right-reach": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 92,
+          "parts": {
+            "arms": 194,
+            "trunk": 207,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 52,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideDirect": {
+          "any": 47,
+          "standing": 12,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "elbows-high": 12,
+            "left-bent": 13,
+            "left-turn": 10,
+            "stand": 12
+          },
+          "insideWall": 37,
+          "parts": {
+            "arms": 14,
+            "trunk": 35,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 52,
+            "trunk": 2,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearDirect": {
+          "any": 24,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 2,
+          "byPose": {
+            "elbows-high": 11,
+            "left-bent": 13
+          },
+          "insideWall": 24,
+          "parts": {
+            "arms": 11,
+            "trunk": 13,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "backShoulderDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "slopeDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "crestDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "hands-in": 13
+          },
+          "insideWall": 10,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        }
+      }
+    }
+  },
+  "drawing64": {
+    "60": {
+      "scenes": 221,
+      "insideWall": 82,
+      "routes": {
+        "waist": {
+          "any": 5,
+          "standing": 2,
+          "profiles": 2,
+          "poses": 3,
+          "byPose": {
+            "arms-low": 1,
+            "left-turn": 2,
+            "stand": 2
+          },
+          "insideWall": 3,
+          "parts": {
+            "arms": 5,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontLink": {
+          "any": 85,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-bent": 1,
+            "left-forward": 13,
+            "left-reach": 3,
+            "left-turn": 13,
+            "right-bent": 3,
+            "right-reach": 13,
+            "right-turn": 13
+          },
+          "insideWall": 21,
+          "parts": {
+            "arms": 71,
+            "trunk": 27,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontDirect": {
+          "any": 117,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "both-forward": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 3,
+            "trunk": 117,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideLink": {
+          "any": 66,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-bent": 1,
+            "right-turn": 13
+          },
+          "insideWall": 18,
+          "parts": {
+            "arms": 66,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideDirect": {
+          "any": 158,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 14,
+          "byPose": {
+            "arms-low": 1,
+            "both-forward": 13,
+            "both-up": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 11,
+            "left-forward": 12,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-bent": 4,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 33,
+          "parts": {
+            "arms": 140,
+            "trunk": 143,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideLink": {
+          "any": 78,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 78,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideDirect": {
+          "any": 207,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 16,
+          "byPose": {
+            "arms-low": 13,
+            "both-forward": 13,
+            "both-up": 13,
+            "elbows-high": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 12,
+            "left-turn": 13,
+            "right-bent": 13,
+            "right-reach": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 82,
+          "parts": {
+            "arms": 193,
+            "trunk": 207,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 52,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideDirect": {
+          "any": 48,
+          "standing": 12,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "elbows-high": 12,
+            "left-bent": 13,
+            "left-turn": 11,
+            "stand": 12
+          },
+          "insideWall": 37,
+          "parts": {
+            "arms": 13,
+            "trunk": 36,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 52,
+            "trunk": 2,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearDirect": {
+          "any": 23,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 2,
+          "byPose": {
+            "elbows-high": 10,
+            "left-bent": 13
+          },
+          "insideWall": 23,
+          "parts": {
+            "arms": 10,
+            "trunk": 13,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "backShoulderDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "slopeDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "crestDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "hands-in": 13
+          },
+          "insideWall": 10,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        }
+      }
+    },
+    "120": {
+      "scenes": 221,
+      "insideWall": 92,
+      "routes": {
+        "waist": {
+          "any": 5,
+          "standing": 2,
+          "profiles": 2,
+          "poses": 3,
+          "byPose": {
+            "arms-low": 1,
+            "left-turn": 2,
+            "stand": 2
+          },
+          "insideWall": 3,
+          "parts": {
+            "arms": 5,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontLink": {
+          "any": 86,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-bent": 2,
+            "left-forward": 13,
+            "left-reach": 3,
+            "left-turn": 13,
+            "right-bent": 3,
+            "right-reach": 13,
+            "right-turn": 13
+          },
+          "insideWall": 25,
+          "parts": {
+            "arms": 72,
+            "trunk": 27,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontDirect": {
+          "any": 117,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 9,
+          "byPose": {
+            "both-forward": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 15,
+          "parts": {
+            "arms": 4,
+            "trunk": 117,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideLink": {
+          "any": 66,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "forward-lean": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-bent": 1,
+            "right-turn": 13
+          },
+          "insideWall": 21,
+          "parts": {
+            "arms": 66,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "frontSideDirect": {
+          "any": 156,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 13,
+          "byPose": {
+            "both-forward": 13,
+            "both-up": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 11,
+            "left-forward": 11,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 13,
+            "right-bent": 4,
+            "right-reach": 13,
+            "right-step": 13,
+            "right-turn": 13
+          },
+          "insideWall": 40,
+          "parts": {
+            "arms": 140,
+            "trunk": 141,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideLink": {
+          "any": 78,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 6,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-turn": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 78,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "sideDirect": {
+          "any": 207,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 16,
+          "byPose": {
+            "arms-low": 13,
+            "both-forward": 13,
+            "both-up": 13,
+            "elbows-high": 13,
+            "forward-lean": 13,
+            "hands-in": 13,
+            "left-bent": 13,
+            "left-forward": 13,
+            "left-reach": 13,
+            "left-step": 13,
+            "left-tuck": 12,
+            "left-turn": 13,
+            "right-bent": 13,
+            "right-reach": 13,
+            "right-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 92,
+          "parts": {
+            "arms": 194,
+            "trunk": 207,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 52,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearSideDirect": {
+          "any": 49,
+          "standing": 12,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "elbows-high": 12,
+            "left-bent": 13,
+            "left-turn": 12,
+            "stand": 12
+          },
+          "insideWall": 38,
+          "parts": {
+            "arms": 14,
+            "trunk": 37,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearLink": {
+          "any": 52,
+          "standing": 13,
+          "profiles": 13,
+          "poses": 4,
+          "byPose": {
+            "arms-low": 13,
+            "left-bent": 13,
+            "left-turn": 13,
+            "stand": 13
+          },
+          "insideWall": 41,
+          "parts": {
+            "arms": 52,
+            "trunk": 3,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "rearDirect": {
+          "any": 24,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 2,
+          "byPose": {
+            "elbows-high": 11,
+            "left-bent": 13
+          },
+          "insideWall": 24,
+          "parts": {
+            "arms": 11,
+            "trunk": 13,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "backShoulderDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "slopeDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "elbows-high": 13
+          },
+          "insideWall": 13,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        },
+        "crestDirect": {
+          "any": 13,
+          "standing": 0,
+          "profiles": 13,
+          "poses": 1,
+          "byPose": {
+            "hands-in": 13
+          },
+          "insideWall": 10,
+          "parts": {
+            "arms": 13,
+            "trunk": 0,
+            "head": 0,
+            "lower": 0
+          }
+        }
+      }
+    }
+  },
+  "changedParts": {
+    "waist": 0,
+    "frontLink": 0,
+    "frontDirect": 0,
+    "frontSideLink": 0,
+    "frontSideDirect": 7,
+    "sideLink": 0,
+    "sideDirect": 0,
+    "rearSideLink": 0,
+    "rearSideDirect": 4,
+    "rearLink": 1,
+    "rearDirect": 1,
+    "backShoulderDirect": 0,
+    "slopeDirect": 0,
+    "crestDirect": 0
+  }
+}

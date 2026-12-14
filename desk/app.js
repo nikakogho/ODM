@@ -150,7 +150,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li class="now"><b>Working now</b><span>Compare support paths around the arms and torso.</span></li>
+    <li class="now"><b>Working now</b><span>Check the hand crossing during recorded reaches.</span></li>
     <li><b>Next test</b><span>Check one complete layout through movement, startup, climb and stop.</span></li>
     <li><b>Still open</b><span>Interruption, descent, recovery and independent review. No human testing.</span></li>
   </ol>`;
@@ -207,6 +207,54 @@ function clearanceResult(kg,probe){
         ${counts.map((v,k)=>`<div aria-label="${k?'With support':'Line alone'}"><svg aria-hidden="true" viewBox="0 0 ${n} 8" preserveAspectRatio="none"><rect width="${v}" height="8"/></svg><b>${v} / ${n}</b></div>`).join('')}</div>`;
     }).join('')}
     <p>The higher points shorten the free line. A straight support back to the waist occupies much of the space it leaves. These gaps are comparisons only. Missing motion and body thickness remain unknown.</p>`;
+}
+function routePanel(){
+  return `<details class="source-list route-panel"><summary>Where does the line cross the hand?</summary>
+    <p>These two drawings show the same path from behind the shoulder. The red ring marks where the line crosses the right hand and thumb in the raised pose.</p>
+    <div class="route-pair">${[['stand','Standing'],['elbows-high','Elbows raised']].map(([id,label])=>
+      `<figure><canvas width="720" height="560" data-route="${id}" role="img" aria-label="${label}, ${id==='stand'?'no surface crossing':'line crosses right hand and thumb'}"></canvas><figcaption>${label}</figcaption></figure>`).join('')}</div>
+    <p>Middle body drawing, 120 kg simulation start. The coloured lines are drawn over the figure. Only the red ring indicates a calculated crossing.</p>
+    <p id="route-coverage"></p>
+    ${source('torso-routes.md','Compare all 14 paths and limitations')}
+  </details>`;
+}
+function drawRoutes(){
+  const m=rigModel, profile=data['rig-profiles'].profiles.find(p=>p.id==='middle');
+  const study=data['torso-routes'];
+  const panel=$('.route-panel');
+  panel.addEventListener('toggle',()=>{
+    if(!panel.open||panel.dataset.drawn)return;
+    for(const canvas of panel.querySelectorAll('canvas')){
+      const id=canvas.dataset.route;
+      const pose=id==='stand'?m.standing():data['rig-poses'].poses.find(q=>q.id===id);
+      const shape=m.shape(profile,pose), scene=m.figure(shape,64);
+      const parts=[...scene.body,...scene.zones.filter(p=>p.name.endsWith('yoke')||p.name==='Chest')];
+      const yaw=-.22, w=canvas.width,h=canvas.height,scale=Math.min(w/570,h/735),zoom=.97;
+      const meshes=parts.map(p=>m.normals({...p,positions:p.positions.map((v,i)=>{
+        const mm=(v-shape.spine.o[i%3])*profile.stature/640;
+        return i%3===1?162+(mm-412)*zoom:mm*zoom;
+      })}));
+      const ctx=canvas.getContext('2d');
+      ctx.putImageData(new ImageData(fitRender.draw(meshes,w,h,yaw,0),w,h),0,0);
+      const point=([x,y,z])=>[w/2-scale*zoom*(Math.cos(yaw)*x+Math.sin(yaw)*z),h/2-scale*zoom*(y-412)];
+      for(const {a,b,marks} of study.preview[id]){
+        ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(...point(a));ctx.lineTo(...point(b));
+        ctx.strokeStyle='#ffffff';ctx.lineWidth=11;ctx.stroke();
+        ctx.strokeStyle='#006c74';ctx.lineWidth=6;ctx.stroke();
+        ctx.fillStyle='#006c74';ctx.beginPath();ctx.arc(...point(a),10,0,2*Math.PI);ctx.fill();
+        if(marks.length){
+          const mid=marks.reduce((s,f)=>s+f.at,0)/marks.length;
+          ctx.beginPath();ctx.arc(...point(m.mix(a,b,mid)),51,0,2*Math.PI);
+          ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.stroke();
+          ctx.strokeStyle='#c82b23';ctx.lineWidth=7;ctx.stroke();
+        }
+      }
+    }
+    const [lo,hi]=['60','120'].map(kg=>study.elbows[kg].retained);
+    $('#route-coverage').textContent='Of 304 recorded frames in this pose group, '+lo+' remained at the 60 kg start and '+hi+' at 120 kg. The recordings have no thumb markers.';
+    panel.dataset.drawn='true';
+  });
 }
 function clearancePanel(){
   return `<details class="source-list gap-panel"><summary>Why do the arms still get in the way?</summary>
@@ -306,6 +354,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">See the arm overlaps ${icon('arrow')}</a></div>
+      ${routePanel()}
       ${clearancePanel()}
       ${rollPanel()}
       ${turnPanel()}
@@ -949,6 +998,7 @@ function render(){
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
+    drawRoutes();
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
     if(location.hash==='#packsize'){
       packView.mount($('#packsize'),data);

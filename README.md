@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The support still crowds the arms](docs/line-clearance.md)** in the virtual replay. Raising the lines by 30 cm removed most close approaches. Adding straight supports to the original waist points erased the gain. Compare routes from the torso next. Most of the recorded motion did not fit the virtual wall.
+**[A line behind the shoulder crossed the hand](docs/torso-routes.md)** in the middle drawing with raised elbows. All 13 body drawings showed an arm or hand crossing in that pose. The marker replay rarely flagged the same route, but it omitted most of that movement. Check hand shape and motion together before a new climb test.
+
+**[The support still crowds the arms](docs/line-clearance.md)** in the virtual replay. Raising the lines by 30 cm removed most close approaches. Adding straight supports to the original waist points erased the gain. Most of the recorded motion did not fit the virtual wall.
 
 **[Higher pull points delayed the tilt fault](docs/raised-response.md)** by 0.27–1.20 seconds. All eight straight climbs finished, but all 16 sideways tests still failed.
 

@@ -17,7 +17,7 @@ Counts below are non-overlapping one-second intervals with at least one observed
 
 In the original comparison, forearms were close in 179 of 183 flagged frames at the lighter start and 185 of 198 at the heavier one. At 30 cm, the three remaining flagged frames at the heavier start involved the right upper arm. Including the supports brought the counts back to 184 and 198 frames. No hand segment triggered the 50 mm comparison in the original or 30 cm free-line cases. The hand model ends at a marker and omits fingers and grasp.
 
-At the initial pose the higher points lie almost exactly on the original lines. A straight support therefore recreates the original path by construction. During movement the support follows the waist while the upper line ends at a fixed point. The similarity persists through the replay. The next useful comparison is a different path from the torso, including trunk and limb volume. No attachment strength or load transfer was calculated.
+At the initial pose the higher points lie almost exactly on the original lines. A straight support therefore recreates the original path by construction. During movement the support follows the waist while the upper line ends at a fixed point. The similarity persists through the replay. The [next comparison](torso-routes.md) checks paths from the torso against drawn body surfaces and recorded movement. No attachment strength or load transfer was calculated.
 
 ## How much motion survived?
 

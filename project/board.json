@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Higher lines still need room for support",
-  "brief": "Raising the lines by 30 cm kept them farther from moving arms. Adding a straight support back to the waist erased that benefit. We will compare paths from the torso before running more climb simulations.",
+  "focus": "A raised hand can cross the line",
+  "brief": "A path behind the shoulder looked promising while standing. With elbows raised, it crossed an arm or hand on all 13 body drawings. The motion recordings missed most of that pose after filtering. We are checking whether the crossing persists during a reach.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 307,
+      "title": "Does the hand crossing persist in individual reaches?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "The rear shoulder route crossed the raised pose on all 13 drawings. The hands in the drawings extend along the forearm. The marker comparison uses a single hand segment and omits the thumb.",
+      "next": "Replay the raised-elbow group with the earlier measured hand directions and drawn hand surfaces. Separate pose averaging, wrist direction and wall exclusions on identical frames. Keep the waist comparison. Stop once the conflict survives the alternative or a specific route warrants a coupled test.",
+      "source": "torso-routes.md",
+      "ask": ""
+    },
+    {
       "id": 306,
       "title": "Can the torso support the higher points without crowding the arms?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The straight link back to waist height occupied much of the same space as the old line. The climbing model cannot see the link.",
-      "next": "Compare direct routes from the existing torso geometry with the original waist route. Include both arms, the trunk and the whole path. Check the body drawings as well as the recorded movement. Stop at a repeatable obstruction or a candidate for a coupled motion test. Preserve gaps in coverage.",
-      "source": "line-clearance.md",
+      "state": "Done",
+      "finding": "All 14 paths had a conflict in at least one drawing. The rear shoulder route had only 0 and 3 flagged movement frames at the 50 mm probe, but only 77 and 84 of 304 frames with raised elbows survived filtering. The middle drawing shows a right hand and thumb crossing.",
+      "next": "Compare complete drawn hands with the marker segments in the same frames before another balance run.",
+      "source": "torso-routes.md",
       "ask": ""
     },
     {
@@ -3084,6 +3094,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 306,
+      "text": "Screened 14 paired routes on the moving marker data and 13 body drawings. Added two projected views of the shoulder route, with a computed hand crossing. Kept the waist comparison and paused motion tests of new pull points until the reach is checked."
+    },
     {
       "date": "2026-12-14",
       "id": 305,
