@@ -4,6 +4,8 @@
 
 [Compare the examples](http://127.0.0.1:8765/#budget) | [Inputs](../project/geared-inputs.json) | [Results](../project/geared-screen.json) | [Previous inventory](basket-limits.md)
 
+The [line inventory check](line-inventory.md) compares these figures with the 50 m available in the straight climb simulation. Two of the three partial estimates then exceed 25 kg.
+
 ## What makes the difference?
 
 The earlier 32.11 to 32.31 kg estimate includes two motors, two gearboxes and two brakes totaling 13.8 to 14 kg. Test an optimistic accounting assumption that two geared motors include those functions. Keep 18.309 kg for power, electronics, limiters, frame, rollers, one full-body EXPERT M/L harness and 40 m of rope. No mass credit for other functions. The power and electronics allowances are placeholders. None of the old controller or battery behavior transfers to these examples.

@@ -147,31 +147,32 @@ function sizePanel(){
   </section>`;
 }
 function fixedRise(kg,mode){
-  const r=data['fixed-ascent'][kg][mode];
+  const r=data['fixed-ascent'][kg][mode],s=data['slower-climb'][kg][mode];
   const x=t=>42+t*270/14000, y=h=>163-h*.24;
-  const line=r.trace.map(([t,h],i)=>(i?'L':'M')+x(t).toFixed(2)+' '+y(h).toFixed(2)).join(' ');
-  const margin=575-r.maxPeak;
+  const line=q=>q.trace.map(([t,h],i)=>(i?'L':'M')+x(t).toFixed(2)+' '+y(h).toFixed(2)).join(' ');
+  const margin=q=>(575-q.maxPeak).toFixed(2);
+  const change=s.end-r.end;
   return `<figure class="pulse-chart">
-    <figcaption>Height gained during the climb</figcaption>
-    <svg viewBox="0 0 326 189" role="img" aria-label="The model reached ${(r.peak/10).toFixed(1)} cm and finished at ${(r.final/10).toFixed(1)} cm.">
+    <figcaption>Height gained at two requested speeds</figcaption>
+    <svg viewBox="0 0 326 189" role="img" aria-label="At 13.5 cm/s the model peaked at ${(r.peak/10).toFixed(1)} cm. At 12 cm/s it peaked at ${(s.peak/10).toFixed(1)} cm.">
       <g text-anchor="end"><text x="36" y="27">57.5</text><text x="36" y="48">50</text>
         <text x="36" y="108">25</text><text x="36" y="167">0 cm</text></g>
-      <rect x="${x(1000*r.settleS)}" y="25" width="${x(1000*r.peakS)-x(1000*r.settleS)}" height="138" fill="#faeacb"/>
       <path d="M42 103H312 M42 163H312" stroke="#d0dce1"/>
       <path d="M42 25H312" stroke="#a44916" stroke-width="1.8" stroke-dasharray="5 3"/>
       <path d="M42 43H312" stroke="#586a9e" stroke-width="1.5" stroke-dasharray="2 3"/>
-      <path d="${line}" fill="none" stroke="#11645a" stroke-width="2.6"/>
-      <circle cx="${x(r.end*1000)}" cy="${y(r.final)}" r="3.6" fill="#11645a"/>
+      <path d="${line(r)}" fill="none" stroke="#755781" stroke-width="2.4" stroke-dasharray="7 3"/>
+      <path d="${line(s)}" fill="none" stroke="#11645a" stroke-width="2.6"/>
+      <circle cx="${x(s.end*1000)}" cy="${y(s.final)}" r="3.6" fill="#11645a"/>
       <text x="42" y="182">0 s</text><text x="177" y="182" text-anchor="middle">7 s</text><text x="312" y="182" text-anchor="end">14 s</text>
     </svg>
-    <div><b class="pulse-mid">Target 50 cm</b><b class="pulse-separate">Limit 57.5 cm</b></div>
-    <p class="fine">The shaded interval shows the ${(r.peakS-r.settleS).toFixed(2)} seconds the model continued rising after the controller switched to settling.</p>
+    <div><b class="rise-original">13.5 cm/s</b><b class="pulse-shared">12 cm/s</b></div>
+    <p class="fine">The target is 50 cm. The orange line marks the 57.5 cm simulation limit.</p>
   </figure>
   <div class="rise-summary">
-    <strong>${r.passed?'Held at the top':'Missed a simulation check'}</strong>
-    <p>The model rose ${(r.peak/10).toFixed(1)} cm, then settled at ${(r.final/10).toFixed(1)} cm. The run ended after ${r.end.toFixed(2)} seconds.</p>
-    <p class="rise-gap${margin<1?' tight':''}">${Math.abs(margin).toFixed(2)} mm ${margin>=0?'below':'above'} the simulated height limit at the higher of the two peaks.</p>
-    <p>The weaker row carried at least ${(Math.floor(1000*r.share)/10).toFixed(1)}% of the wall force.</p>
+    <strong>${s.passed&&r.passed?'Both climbs held at the top':'A climb missed a simulation check'}</strong>
+    <p>At 12 cm/s the model peaked ${(r.peak-s.peak).toFixed(1)} mm lower. It finished ${Math.abs(change).toFixed(3)} seconds ${change>=0?'later':'earlier'}.</p>
+    <p class="rise-gap${r.maxPeak>574?' tight':''}">The gap below the height limit grew from ${margin(r)} mm to <b>${margin(s)} mm</b>, using the higher peak for each speed.</p>
+    <p>At the lower request the model settled at ${(s.final/10).toFixed(1)} cm and completed the hold after ${s.end.toFixed(3)} seconds.</p>
   </div>`;
 }
 function frameFit(kg,mode,pose){
@@ -192,14 +193,14 @@ function fixedPanel(){
     </div>
     <div id="fixed-result" class="return-grid" aria-live="polite">${fixedRise('60','allocated')}</div>
     <p class="fine">The chart uses the finer time step. Both steps must pass. The limit applies only to this simulation.</p>
-    ${source('fixed-ascent.md','Compare all six climbs')}
-    <h3>Where do the arms come closest?</h3>
+    ${source('slower-climb.md','Compare the speeds')} · ${source('fixed-ascent.md','Original climbs')}
+    <h3>Arm clearance at the original 13.5 cm/s</h3>
     <div class="pulse-choices"><label>Held pose <select id="frame-pose">
       <option value="hands-in">Hands in</option><option value="arms-low">Arms low</option>
       <option value="elbows-high">Elbows high</option><option value="stand">Standing</option>
     </select></label></div>
     <div id="frame-result" aria-live="polite">${frameFit('60','allocated','hands-in')}</div>
-    <p class="fine">Uses the wearer and gear selected above. Gaps are measured to link and line centrelines at saved times. Each drawing follows the same recorded motion.</p>
+    <p class="fine">The slower runs have no body replay yet. Gaps are measured to link and line centrelines at saved times. Each drawing follows the same recorded motion.</p>
     ${source('frame-fit.md','See the tightest pose across all six climbs')}
   </details>`;
 }
@@ -396,7 +397,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>Goal defined</b><span>Adjustable full-body rig for 60–120 kg wearers. Carry the drive and battery.</span></li>
     <li><b>Models ready</b><span>13 body shapes and a separate half-metre climb simulation. Real fit is unknown.</span></li>
-    <li><b>Weight check</b><span>Compared 25 and 30 kg of gear in simulation. The full parts list is still open.</span></li>
+    <li><b>Weight check</b><span>25 and 30 kg are assumptions. Two partial estimates already exceed 25 kg with 50 m of line.</span></li>
     <li class="now"><b>Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>Still open</b><span>Fit, equipment weight, cost, landing and recovery. No human testing.</span></li>
   </ol>`;
@@ -1595,12 +1596,16 @@ function weightStudy(){
 }
 function gearedResult(index){
   const d=data['geared-screen'],r=d.integrated[index],price=r.prices[0];
+  const inv=data['line-inventory'],full=inv.rows.find(q=>q.seller===r.seller);
   const label=r.ratedNm===null?`The listing gives ${r.otherNm} Nm without saying whether that is a continuous rating.`:
-    `The listing gives ${r.seller==='Xrobo'?'about ':''}${r.ratedNm} Nm rated torque. For a 120 kg wearer, the ideal estimate is ${r.ideal120Nm.toFixed(2)} Nm per side with all the rope, or ${r.dry120Nm.toFixed(2)} Nm without its weight.${r.seller==='Xrobo'?' That is too close to call.':''}`;
+    `The listing gives ${r.seller==='Xrobo'?'about ':''}${r.ratedNm} Nm rated torque. For a 120 kg wearer, the ideal estimate is ${r.ideal120Nm.toFixed(2)} Nm per side with 40 m of rope, or ${r.dry120Nm.toFixed(2)} Nm without its weight.${r.seller==='Xrobo'?' That is too close to call.':''}`;
   return `<div class="geared-stats">
-    <div><span>Partial gear weight</span><strong>${r.partialKg.toFixed(1)} kg</strong></div>
+    <div><span>Gear with 40 m</span><strong>${r.partialKg.toFixed(1)} kg</strong></div>
     <div><span>New items priced</span><strong>${money(price.newUsd)}</strong></div>
     <div><span>Including past spending</span><strong>${money(price.withPaidUsd)}</strong></div></div>
+    <p class="line-balance"><strong>With ${inv.availableM} m the partial weight is ${full.partialKg.toFixed(2)} kg.</strong>
+    That is ${Math.abs(full.room25Kg).toFixed(2)} kg ${full.room25Kg<0?'over':'under'} 25 kg before missing parts.
+    Two stock lengths would bring the listed items to ${money(full.twoStockNewUsd)} new or ${money(full.twoStockWithPaidUsd)} including past spending.</p>
     <p>${label} The earlier simulation with 30 kg of gear reached ${d.peakNm.toFixed(2)} Nm of line load on one side during ascent.</p>`;
 }
 function gearLoads(person){
@@ -1628,7 +1633,7 @@ function driveWindow(index,fraction){
     'The ratio needed for torque would require more speed than we assumed available.';
   return `<div class="geared-stats">
     <div><span>${esc(row.seller)} comparison</span><strong>${verdict}</strong></div>
-    <div><span>Room left at 25 kg</span><strong>${Math.round(row.remainingAt25Kg*1000)} g</strong></div></div>
+    <div><span>Room at 25 kg with 40 m</span><strong>${Math.round(row.remainingAt25Kg*1000)} g</strong></div></div>
     <p>${detail} The weight left must cover both sides and every missing part.</p>`;
 }
 function drivePanel(){
@@ -1647,7 +1652,8 @@ function gearedPanel(){
   const d=data['geared-screen'];
   return `<section class="card inset wide" id="geared-study">
     <div class="line"><h2>Could the rig weigh closer to 25 kg?</h2>${source('geared-screen.md','Evidence')}</div>
-    <p>Compare two compact geared motors with the separate motors, gears and brakes in the ${d.originalKg[0].toFixed(1)} to ${d.originalKg[1].toFixed(1)} kg estimate. Both examples count one M/L harness and 40 m of rope.</p>
+    <p>Compare two compact geared motors with the separate motors, gears and brakes in the ${d.originalKg[0].toFixed(1)} to ${d.originalKg[1].toFixed(1)} kg estimate. These figures count one M/L harness and 40 m of rope.</p>
+    <p>The simulation tracks 25 m on each side. Counting all 50 m adds 0.82 kg. One priced length is 45.72 m. ${source('line-inventory.md','Check the inventory')}</p>
     <label for="geared-choice">Catalogue example</label>
     <select id="geared-choice">${d.integrated.map((r,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(r.seller)}</option>`).join('')}</select>
     <div id="geared-result" aria-live="polite">${gearedResult(1)}</div>

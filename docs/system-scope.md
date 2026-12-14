@@ -14,7 +14,7 @@ The [second comparison](rig-comparison.md) adds six moving surfaces between the 
 | --- | --- |
 | Can we promise one adjustable size? | No. The best single size in the [two distinct height charts](harness-height.md) missed 1,346 of 5,428 survey heights. Keep base size selection separate from adjustment when putting the harness on. |
 | Which harness should we buy? | None yet. Three [commercial families](full-body-catalogue.md) offer useful comparisons. No published chart covers all measured heights and confirms waist and leg fit. |
-| How much equipment would the wearer carry? | The [current simulations](light-gear.md) assume 25 or 30 kg of gear. The [compact drive estimate](geared-screen.md) already accounts for 23.9 to 24.7 kg before missing items. We have no measured total. The earlier [66.743 kg](span-motion.md) and [62.143 kg](carried-mass.md) cases remain historical comparisons. |
+| How much equipment would the wearer carry? | The [current simulations](light-gear.md) assume 25 or 30 kg of gear. The [compact drive estimate](geared-screen.md) accounts for 23.9 to 24.7 kg with 40 m of line. Matching [all 50 m in the simulation](line-inventory.md) gives 24.7 to 25.5 kg before missing items. We have no measured total. The earlier [66.743 kg](span-motion.md) and [62.143 kg](carried-mass.md) cases remain historical comparisons. |
 | Does the full-body illustration establish stability? | No. A different mass split and rebalanced start changed the two tilt outcomes, but the 120 kg case still failed the contact share check. The mannequin only models geometry. |
 
 ## What would change the decision

@@ -212,7 +212,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'frame-fit', 'fixed-ascent', 'fixed-entry', 'entry-distance', 'contact-entry', 'midpoint', 'shared-depth', 'soft-contact', 'start-shift', 'charge-replay', 'return-energy', 'drive-window', 'floor-response', 'sole-return', 'light-gear', 'geared-screen', 'basket-limits', 'single-motor', 'equal-motion', 'descent-loss', 'return-trip', 'guided-fit', 'contact-fit', 'wide-contact', 'light-pulse-response', 'twist-response', 'high-response', 'end-routes', 'high-start', 'high-paths', 'pull-locations', 'pull-occupancy', 'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'line-inventory', 'slower-climb', 'frame-fit', 'fixed-ascent', 'fixed-entry', 'entry-distance', 'contact-entry', 'midpoint', 'shared-depth', 'soft-contact', 'start-shift', 'charge-replay', 'return-energy', 'drive-window', 'floor-response', 'sole-return', 'light-gear', 'geared-screen', 'basket-limits', 'single-motor', 'equal-motion', 'descent-loss', 'return-trip', 'guided-fit', 'contact-fit', 'wide-contact', 'light-pulse-response', 'twist-response', 'high-response', 'end-routes', 'high-start', 'high-paths', 'pull-locations', 'pull-occupancy', 'fixed-bends', 'arm-gaps', 'bent-support', 'endpoint-review', 'rear-start', 'waist-route', 'shoulder-travel', 'reach-paths', 'torso-routes', 'line-clearance', 'raised-response', 'pulse-response', 'common-command', 'roll-timing', 'roll-response', 'central-pull', 'turn-travel', 'drive-prices', 'system-screen', 'slide-ranges', 'shift-study', 'light-balance', 'drive-comparison', 'reference-weight', 'loaded-study', 'packed-study', 'adjust-study', 'side-study', 'rear-study', 'front-share', 'cargo', 'approach-range', 'approach-study', 'traction-motion', 'traction-support', 'traction-ledger', 'weight-study', 'pair-clearance', 'flank', 'divided', 'posture', 'spatial-start', 'segment-results', 'pack-tilt', 'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',
@@ -515,6 +515,11 @@ class DeskTests(unittest.TestCase):
                 self.assertEqual(poses['hands-in']['gap'],25.20741 if close else 31)
                 self.assertIn(poses['hands-in']['earlier'],(0,1,2))
                 climb = self.data['fixed-ascent'][kg][mode]
+                slow = self.data['slower-climb'][kg][mode]
+                self.assertTrue(slow['passed'])
+                self.assertLess(slow['maxPeak'],climb['maxPeak'])
+                self.assertLessEqual(slow['end'],14)
+                self.assertEqual(slow['trace'][-1][0],round(slow['end']*1000))
                 self.assertEqual(climb['trace'][0][0],0)
                 self.assertEqual(climb['trace'][-1][0],round(climb['end']*1000))
                 self.assertAlmostEqual(climb['trace'][-1][1],climb['final'],delta=.001)
@@ -572,6 +577,12 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(light['60'][1]['fraction'],[0,0])
         self.assertEqual(len(light['60']),3)
         geared = self.data['geared-screen']
+        lines = self.data['line-inventory']
+        self.assertEqual(lines['availableM'],50)
+        for old,new in zip(geared['integrated'],lines['rows'],strict=True):
+            self.assertEqual(old['seller'],new['seller'])
+            self.assertAlmostEqual(old['partialKg']+.82,new['partialKg'])
+            self.assertAlmostEqual(old['prices'][0]['newUsd']+209.95,new['twoStockNewUsd'])
         self.assertAlmostEqual(geared['peakNm'],22.04817,places=4)
         self.assertEqual(len(geared['integrated']),3)
         self.assertEqual(geared['integrated'][1]['prices'][0]['withPaidUsd'],1338.72)

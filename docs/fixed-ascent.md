@@ -4,6 +4,8 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) | [Paired results](../project/fixed-ascent.json) | [Simulation](../scripts/fixed_climb.py) | [Independent checks](../scripts/fixed_ascent_report.py)
 
+The [speed comparison](slower-climb.md) repeats this grid with a lower cruise request from the same six starts.
+
 ## Peak and final heights are different
 
 The target is a 500 mm rise of the moving system's centre of mass. The solver allows up to 575 mm during motion, then requires a finish within 10 mm of the target. The table uses the finer motion step. The durations include the top hold and exclude the earlier four-second preparation.

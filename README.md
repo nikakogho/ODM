@@ -12,7 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[One fixed frame completed all six straight climbs](docs/fixed-ascent.md)** at 60, 90 and 120 kg with 25 or 30 kg of gear. The lightest case peaked only 0.78 mm below the simulation limit. [Replaying 13 drawings](docs/frame-fit.md) found a minimum 25.2 mm arm gap to the support centrelines when aligned at the model joint. The earlier waist alignment produced crossings. Next we will test a slower climb against the same height and time limits.
+**[Two partial estimates exceed 25 kg](docs/line-inventory.md)** when we count all 50 m of line in the simulation. The previous estimate counted 40 m. Next we will check whether 30 kg balances with 7.01 kg on the lower segment.
+
+**[A slower climb reduced overshoot](docs/slower-climb.md)** in all six cases. The smallest gap below the simulation height limit increased from 0.78 to 15.19 mm. Every run finished within 11.74 seconds.
+
+**[One fixed frame completed all six straight climbs](docs/fixed-ascent.md)** at 60, 90 and 120 kg with 25 or 30 kg of gear. The lightest case peaked only 0.78 mm below the simulation limit. [Replaying 13 drawings](docs/frame-fit.md) found a minimum 25.2 mm arm gap to the support centrelines when aligned at the model joint. The earlier waist alignment produced crossings. The drawings follow the original speed only.
 
 **[One fixed frame](docs/fixed-entry.md)** held for all six virtual starts when the model [recalculated its starting distance and line lengths](docs/entry-distance.md). Fit and adjustment for different body shapes remain open.
 

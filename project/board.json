@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The fixed frame cleared the drawings when aligned at the model joint",
-  "brief": "The closest arm came within 25.2 mm of a support centreline in the straight climbs. Moving the drawings lower caused crossings. Physical fit is open. Next we will test whether slowing down keeps the lightest case farther from the height limit.",
+  "focus": "Counting all 50 m of line puts two estimates over 25 kg",
+  "brief": "The slower virtual climbs finished with more room below the height limit. The budget counted 10 m less line than the model tracks. Next we will check whether 30 kg still balances when more of it sits below the waist.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 349,
+      "title": "Can the 30 kg model carry 7.01 kg on its lower segment?",
+      "owner": 2,
+      "state": "Next",
+      "source": "line-inventory.md",
+      "ask": "",
+      "finding": "The 30 kg model previously put only 6 kg below. The new bookkeeping moves 1.01 kg from the upper segment to the lower one.",
+      "next": "Keep total gear at 30 kg, with 22.99 kg above and 7.01 kg below. Use the same fixed frame and starting distance rule. Test the four-second virtual hold at the endpoint wearer masses at both preparation steps before any slower climb. Stop at the first failed pair and identify the limiting check."
+    },
+    {
       "id": 347,
       "title": "Can a slower climb reduce overshoot and still finish on time?",
       "owner": 2,
-      "state": "Next",
-      "finding": "With 60 kg of wearer and 25 kg of assumed gear the model nearly reached its 575 mm height limit. Both solver steps completed the hold before 14 seconds.",
-      "next": "Compare a 0.120 m/s cruise request with 0.135 m/s from the same prepared lightest case at both solver steps. Keep all checks and the 14 second deadline. Stop on a failed pair or no reduction at either step. Otherwise check the other five cases before recommending a change.",
-      "source": "fixed-ascent.md",
+      "state": "Done",
+      "finding": "All six straight climbs peaked lower at both time steps. The lightest model had 15.19 mm below the simulation limit instead of 0.78 mm. It finished in 11.74 seconds.",
+      "next": "Use 0.120 m/s as the next virtual cruise request. Keep the earlier trajectories for comparison. The lower speed has no body clearance replay yet.",
+      "source": "slower-climb.md",
+      "ask": ""
+    },
+    {
+      "id": 348,
+      "title": "Do the weight estimate and the simulation count the same line length?",
+      "owner": 3,
+      "state": "Done",
+      "finding": "The earlier estimate counted 40 m. The solver tracks 50 m. At the archived mass per metre this adds 0.82 kg. Two partial estimates exceed 25 kg. Charging all line, the harness and rollers below needs 7.01 kg on that segment.",
+      "next": "Keep 25 kg as a sensitivity case. Compare a 30 kg split allowing 7.01 kg below. Physical placement, actual inventory and remaining costs stay open.",
+      "source": "line-inventory.md",
       "ask": ""
     },
     {
@@ -3494,6 +3514,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 348,
+      "text": "Checked both sides in the saved frames at both speeds. At 50 m, the one-stock price comparison falls 4.28 m short. Two stock lengths add $209.95 in the archived example. No purchases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 347,
+      "text": "Matched all 12 starts to the original runs and verified the two cruise requests. The slower grid finished within the unchanged time, height and contact limits."
+    },
     {
       "date": "2026-12-14",
       "id": 346,
