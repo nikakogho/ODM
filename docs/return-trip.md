@@ -27,6 +27,8 @@ Both integration steps reproduced both holds. We checked 200 consecutive control
 
 The [interrupted return comparison](descent-loss.md) measures how far the model moves after a simulated interruption while descending. Both time steps locate the fastest downward motion at 15.680 s for 60 kg and 14.735 s for 120 kg, about 24 to 25 cm above the start. We saved a hash of all frames strictly before each time so the next comparison can verify the approach. A planned return does not answer that question. This comparison cannot establish that the equipment exists at this mass or support human use.
 
+The [foot clearance replay](sole-return.md) compares the soles against the original ground and a separate floor at their standing start. Neither surface applied force during these runs.
+
 ## Reproduce
 
 Use the quiet archive from the [earlier roll runs](roll-response.md) and fresh paths. The offline tests use public files only.

@@ -193,6 +193,32 @@ function mountEqual(){
   kg.onchange=sign.onchange=update;
   update();
 }
+function solePanel(){
+  return `<section class="sole-study">
+    <div class="line"><h3>Would the feet touch down?</h3>${source('sole-return.md','Floor check')}</div>
+    <p id="sole-ground"></p>
+    <label>Body drawing <select id="sole-profile">${data['rig-profiles'].profiles.map(p=>
+      `<option value="${esc(p.id)}" ${p.id==='middle'?'selected':''}>${esc(p.label)}</option>`).join('')}</select></label>
+    <div id="sole-result" aria-live="polite"></div>
+    <p class="fine">The line marks a hypothetical floor at the starting soles. Each picture shows the lower foot at its lowest point on return. The simulation applies no floor force, so a crossing shows where its motion would need to change.</p>
+  </section>`;
+}
+function drawSoles(kg){
+  const p=data['sole-return'][kg][$('#sole-profile').value];
+  $('#sole-ground').textContent=`The original ground stayed at least ${p.ground.toFixed(1)} mm below the standing feet. Moving the floor up to the starting soles makes leg position matter.`;
+  const foot=(key,title)=>{
+    const y=p.minimum[key],amount=Math.abs(y).toFixed(1)+' mm '+(y<0?'below':'above');
+    const shape=p.outlines[key].map(([x,h])=>(150+x)+','+(156-h)).join(' ');
+    return `<figure><figcaption>${title}</figcaption>
+      <svg viewBox="0 0 300 190" role="img" aria-label="${title}, ${amount} the hypothetical floor">
+        <rect x="0" y="156" width="300" height="34" fill="#dfe9e9"/>
+        <polygon points="${shape}" fill="${y<0?'#e3bea1':'#acd8cd'}" stroke="${y<0?'#924815':'#11645a'}" stroke-width="2"/>
+        <path d="M0 156H300" stroke="#254158" stroke-width="2.5" stroke-dasharray="9 4"/>
+      </svg><b>${amount}</b></figure>`;
+  };
+  $('#sole-result').innerHTML=`<div class="sole-pair">${foot('stand','Standing legs')}${foot('left-step','Left step')}</div>
+    <p>With standing legs the soles crossed that level between ${p.cross[0].toFixed(2)} and ${p.cross[1].toFixed(2)} seconds. With the step held, they stayed above it.</p>`;
+}
 function returnPanel(){
   return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
     <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
@@ -206,6 +232,7 @@ function returnPanel(){
     <p id="trip-note" aria-live="polite"></p>
     <p>Both runs use 30 kg of assumed gear. The model stays supported throughout. Ground contact is disabled. Landing and physical fit are open.</p>
     <div id="trip-doc"></div></div></div>
+    ${solePanel()}
   </details>`;
 }
 function mountReturn(){
@@ -214,6 +241,8 @@ function mountReturn(){
   function update(){
     const r=data['return-trip'][mass.value],loss=data['descent-loss'][mass.value];
     const interrupted=$('#trip-loss').checked;
+    panel.querySelector('.sole-study').hidden=interrupted;
+    if(!interrupted)drawSoles(mass.value);
     const rows=interrupted?r.plot.filter(p=>p[0]<loss.triggerS)
       .concat(loss.plot.map(([t,drop])=>[loss.triggerS+t,null,loss.startMm-drop])):r.plot;
     const target=interrupted?r.plot.filter(p=>p[0]>=loss.triggerS):r.plot.filter(p=>p[0]>=r.returnS);
@@ -254,6 +283,7 @@ function mountReturn(){
   }
   mass.onchange=update;
   $('#trip-loss').onchange=update;
+  $('#sole-profile').onchange=()=>drawSoles(mass.value);
   update();
 }
 function projectSteps(){

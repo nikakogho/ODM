@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Five kilos less made a small difference",
-  "brief": "With 25 kg of gear, all 24 simulated climbs finished. At 120 kg the peak turning load on one side fell about 3%. That still leaves the cheaper drive unverified. Next we will check where the feet meet the floor on return.",
+  "focus": "The return ends with the feet still in the air",
+  "brief": "With 30 kg of gear, the standing feet stayed at least 6 cm above the original ground. Put a virtual floor at their starting height and they pass through it by 7 to 14 mm. Next we will let the floor push back in the simulation.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 335,
+      "title": "Can the return simulation react when the feet touch?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The return has no floor reaction. The current ground option estimates force from a target acceleration without testing the foot surfaces.",
+      "next": "Compare the middle standing drawing with a held step on the same virtual floor. Test two assumed floor stiffnesses and no force at both masses and steps. Check when force begins, energy and the final hold. Stop if the approach changes before contact or the model cannot account for the force.",
+      "source": "sole-return.md",
+      "ask": ""
+    },
+    {
       "id": 334,
       "title": "Where would the feet meet the floor?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The original supported return ends near its starting height but the simulation has no ground reaction. Body height alone cannot show when either foot would reach the floor.",
-      "next": "Use the existing 30 kg return and the foot surfaces of the full-body drawings. Compare the earliest floor crossing and lowest clearance for both wearer masses and both steps relative to each starting sole height. Keep body alignment and leg posture explicit. Stop at a mismatch or a bounded geometric result.",
-      "source": "return-trip.md",
+      "state": "Done",
+      "finding": "In the 30 kg return, all 13 standing drawings cleared the original ground with the waist at the joint. A floor at the starting soles cut into the feet by 14 mm at 60 kg and 7 mm at 120 kg. Holding a left step cleared it in every case. Both simulation steps agree.",
+      "next": "Test whether the simulated return changes with an upward force only when the feet reach that level.",
+      "source": "sole-return.md",
       "ask": ""
     },
     {
@@ -3364,6 +3374,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 334,
+      "text": "Checked both feet over four recorded trips. A return to the initial body height does not establish touchdown. The old waist alignment even starts one drawing below ground."
+    },
     {
       "date": "2026-12-14",
       "id": 333,
