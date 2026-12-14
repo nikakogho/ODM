@@ -4,7 +4,8 @@ const {writeFileSync}=require('node:fs');
 const {draw}=require('../desk/fit-render');
 const revised=process.argv.includes('--hip');
 const motion=process.argv.includes('--motion');
-const rig=process.argv.includes('--rig');
+const pack=process.argv.includes('--carried');
+const rig=pack||process.argv.includes('--rig');
 const whole=rig||motion||process.argv.includes('--whole');
 const meshes=whole?require('../desk/body-map').scene():require('./export_fit').reference(revised);
 const width=whole?340:480,height=whole?530:552,stride=9*width+1;
@@ -23,9 +24,15 @@ for(const [k,yaw] of (whole?[Math.PI,2.02,.23]:[.54,Math.PI/2,Math.PI+.32]).entr
     const profile=require('../project/rig-profiles.json').profiles[0],poses=require('../project/rig-poses.json').poses;
     const pose=[model.standing(),poses[2],poses[10]][k];
     const bands=require('../desk/rig-bands');
-    scene=panels.view(bands.shoulders(bands.simulate(profile,pose),model.shape(profile,pose),-1));
+    const g=model.shape(profile,pose),drawing=bands.shoulders(bands.simulate(profile,pose),g,-1);
+    if(pack){
+      const carried=require('../desk/carried');
+      for(const {box,body,harness} of carried.inspect(drawing,g,['pelvis','trunk','sides'][k]))
+        drawing.zones.push(...carried.meshes(box,body.length||harness.length));
+    }
+    scene=panels.view(drawing);
   }
-  const pixels=draw(scene,width*2,height*2,rig?[2.86,2.29,.04][k]:motion?[2.9,2.17,1.26][k]:yaw,whole?.04:.14);
+  const pixels=draw(scene,width*2,height*2,pack?[.45,1.32,3.34][k]:rig?[2.86,2.29,.04][k]:motion?[2.9,2.17,1.26][k]:yaw,whole?.04:.14);
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const dx=x/width-.5,dy=y/height-.5;
     const shadow=Math.exp(-((dx/.29)**2)-((dy-(whole ? .37 : k===2 ? .34 : .43))/.041)**2);
@@ -46,7 +53,7 @@ function chunk(name,data){
   return Buffer.concat([number(data.length),content,number(crc32(content))]);
 }
 const header=Buffer.concat([number(width*3),number(height),Buffer.from([8,2,0,0,0])]);
-const name=rig?'rig-comparison':motion?'full-body-motion':whole?'full-body-map':'fit-shell-'+(revised?'v2':'v1');
+const name=pack?'carried':rig?'rig-comparison':motion?'full-body-motion':whole?'full-body-map':'fit-shell-'+(revised?'v2':'v1');
 writeFileSync(__dirname+'/../concepts/'+name+'.png',Buffer.concat([
   Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('IDAT',deflateSync(rgb)),chunk('IEND',Buffer.alloc(0))
 ]));

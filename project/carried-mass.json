@@ -1,0 +1,184 @@
+{
+  "scope": "Drive and power travel with the person. Archived groups are estimates only.",
+  "sources": {
+    "scope": "project/climb-scope.json",
+    "oldBoundary": "project/site-boundary.json",
+    "ledger": "project/mass-bridge.json",
+    "owned": "project/mass-evidence.json",
+    "simulation": "project/body-balance.json"
+  },
+  "componentDigest": "ae55b100dc3809bb6ded9be4c86a992054448d18c8e7efdf638a1d103c12c842",
+  "owned": {
+    "asOf": "2026-12-13",
+    "units": 5,
+    "measuredUnits": 0,
+    "motorReferenceAlreadyIncludedKg": 2.8,
+    "measuredTotalKg": null
+  },
+  "driveKg": 30.836784339,
+  "powerKg": 4.5,
+  "driveAndPowerKg": 35.336784339,
+  "driveAndPowerEntries": [
+    {
+      "label": "Motor family",
+      "group": "Drive and holding",
+      "qty": 2,
+      "unitKg": 1.4,
+      "kg": 2.8,
+      "basis": "published_family"
+    },
+    {
+      "label": "Drive class",
+      "group": "Drive and holding",
+      "qty": 2,
+      "unitKg": 4.5,
+      "kg": 9.0,
+      "basis": "published_class"
+    },
+    {
+      "label": "Limiter proxy",
+      "group": "Drive and holding",
+      "qty": 2,
+      "unitKg": 2.48,
+      "kg": 4.96,
+      "basis": "historical_catalogue"
+    },
+    {
+      "label": "Drum estimate",
+      "group": "Drive and holding",
+      "qty": 2,
+      "unitKg": 1.049684645,
+      "kg": 2.099369291,
+      "basis": "geometry"
+    },
+    {
+      "label": "Disc estimate",
+      "group": "Drive and holding",
+      "qty": 2,
+      "unitKg": 1.008707524,
+      "kg": 2.017415048,
+      "basis": "geometry"
+    },
+    {
+      "label": "Caliper class",
+      "group": "Drive and holding",
+      "qty": 4,
+      "unitKg": 2.49,
+      "kg": 9.96,
+      "basis": "published_class"
+    },
+    {
+      "label": "Power allowance",
+      "group": "Power and electronics",
+      "qty": 1,
+      "unitKg": 2.5,
+      "kg": 2.5,
+      "basis": "allocated"
+    },
+    {
+      "label": "Controller and cooling allowance",
+      "group": "Power and electronics",
+      "qty": 1,
+      "unitKg": 0.8,
+      "kg": 0.8,
+      "basis": "allocated"
+    },
+    {
+      "label": "Other electrical allowance",
+      "group": "Power and electronics",
+      "qty": 1,
+      "unitKg": 1.2,
+      "kg": 1.2,
+      "basis": "allocated"
+    }
+  ],
+  "otherRetainedKg": 26.806217571,
+  "harnessAllowanceKg": 2.0,
+  "lineAllowanceKg": 0.6,
+  "otherCarrierKg": 24.206217571,
+  "retainedKg": 62.14300191,
+  "historicalComparisonKg": 40,
+  "gapAboveComparisonKg": 22.14300191,
+  "differenceAfterDriveAndPowerKg": 4.663215661,
+  "differenceAfterHarnessAndLineKg": 2.063215661,
+  "scenarios": {
+    "historicalTrial": [
+      {
+        "personKg": 60,
+        "equipmentKg": 40,
+        "combinedKg": 100
+      },
+      {
+        "personKg": 90,
+        "equipmentKg": 40,
+        "combinedKg": 130
+      },
+      {
+        "personKg": 120,
+        "equipmentKg": 40,
+        "combinedKg": 160
+      }
+    ],
+    "retained": [
+      {
+        "personKg": 60,
+        "equipmentKg": 62.14300191,
+        "combinedKg": 122.14300191
+      },
+      {
+        "personKg": 90,
+        "equipmentKg": 62.14300191,
+        "combinedKg": 152.14300191
+      },
+      {
+        "personKg": 120,
+        "equipmentKg": 62.14300191,
+        "combinedKg": 182.14300191
+      }
+    ],
+    "historicalSimulation": [
+      {
+        "personKg": 60,
+        "equipmentKg": 66.74300191,
+        "combinedKg": 126.74300191
+      },
+      {
+        "personKg": 90,
+        "equipmentKg": 66.74300191,
+        "combinedKg": 156.74300191
+      },
+      {
+        "personKg": 120,
+        "equipmentKg": 66.74300191,
+        "combinedKg": 186.74300191
+      }
+    ],
+    "actual": [
+      {
+        "personKg": 60,
+        "equipmentKg": null,
+        "combinedKg": null
+      },
+      {
+        "personKg": 90,
+        "equipmentKg": null,
+        "combinedKg": null
+      },
+      {
+        "personKg": 120,
+        "equipmentKg": null,
+        "combinedKg": null
+      }
+    ]
+  },
+  "wearableKg": null,
+  "siteKg": null,
+  "unresolved": [
+    "Current drive and energy inventory and measured masses",
+    "Electronics bundles and potential overlap with owned items",
+    "Current body interface and additional contact equipment",
+    "Replacement preattached connection, independent restraint and site provision",
+    "Travelling line fraction and site versus carried allocation for other functions",
+    "Mass distribution and centre of mass"
+  ]
+}

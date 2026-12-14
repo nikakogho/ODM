@@ -50,8 +50,8 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#fit">Compare measurements ${icon('arrow')}</a>
-        ${source('harness-research.md','Research summary')}${source('body-balance.md','Balance results')}</div>
+      <div class="motion-links"><a class="link" href="#carried">Carried mass ${icon('arrow')}</a>
+        ${source('carried-motion.md','Video and harness study')}${source('carried-balance.md','Balance results')}</div>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -292,17 +292,28 @@ function evidence(){
     <aside class="card inset"><h2>Reference footage</h2><p>The wearer braces against a wall and makes foot contact during the exterior climb. The edit leaves contact forces and repeatability unknown.</p>
     ${link('https://www.youtube.com/watch?v=8ouS7G6k04A&t=992s','Watch at 16:32')}<h3>Project boundary</h3><p>Unoccupied research only. No software result or task status clears equipment for lifting people.</p>${source('system-scope.md','Full project scope')}</aside></div>`;
 }
-function siteOptions(){
-  const estimate=data['site-boundary'];
-  if(!estimate)return '';
-  const drive=estimate.scenarios[1];
-  return `<section class="card inset wide comparison-card">
-    <div class="line"><h2>What if the drive stays at the site?</h2>${source('site-boundary.md','Assumptions')}</div>
-    <p>The moving subtotal falls to ${drive.carriedKg.toFixed(1)} kg on paper. The same ${estimate.retainedKg.toFixed(1)} kg of equipment still has to be accounted for, plus any new parts. Costs and actual weights are unknown.</p>
-    <table><thead><tr><th>At the site</th><th>Moving</th><th>Stationary</th></tr></thead>
-    <tbody>${estimate.scenarios.map((r,i)=>`<tr><th>${['None of these groups','Drive and holding','Also power and electronics'][i]}</th>
-      <td>${r.carriedKg.toFixed(1)} kg</td><td>${r.siteKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
-    <p>The climb simulations used 66.743 kg of equipment. Changing which parts move requires a separate model.</p>
+function carriedMass(){
+  const estimate=data['carried-mass'];
+  const runs=data['carried-balance'].rows;
+  const share=(person,sign)=>{
+    const row=runs.find(r=>r.kg===person&&r.sign===sign&&r.variant==='retained');
+    const mark=(row.case.support.minimum_share*100).toFixed(2)+'%';
+    return row.case.checks.row_share?mark:`<strong>${mark} · Low</strong>`;
+  };
+  return `<section id="carried" class="card inset wide comparison-card">
+    <div class="line"><h2>Drive and power travel with the wearer</h2>${source('carried-mass.md','Mass assumptions')}</div>
+    <p>The archived drive, holding system and electrical groups account for ${estimate.driveAndPowerKg.toFixed(1)} kg. The other retained entries add ${estimate.otherRetainedKg.toFixed(1)} kg. Actual equipment mass is unknown.</p>
+    <table><thead><tr><th>Person</th><th>Estimated gear</th><th>Combined</th></tr></thead>
+    <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
+      <td>${r.equipmentKg.toFixed(1)} kg</td><td>${r.combinedKg.toFixed(1)} kg</td></tr>`).join('')}</tbody></table>
+    <p>These are comparison loads from an earlier inventory. The estimate includes the entire line. The motor pair is counted once.</p>
+    <details><summary>How did the model balance?</summary>
+      <p>Minimum share of wall force at the less loaded contact. The model checks for at least 10% with and without a simulated forward disturbance.</p>
+      <table><thead><tr><th>Person</th><th>Steady</th><th>Disturbed</th></tr></thead>
+      <tbody>${estimate.scenarios.retained.map(r=>`<tr><th>${r.personKg} kg</th>
+        <td>${share(r.personKg,0)}</td><td>${share(r.personKg,1)}</td></tr>`).join('')}</tbody></table>
+      <p>The climb model assumes a mass distribution independently of the 3D viewer. ${source('carried-balance.md','Simulation details')}</p>
+    </details>
   </section>`;
 }
 function budget(){
@@ -319,7 +330,7 @@ function budget(){
    ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>
    <aside class="card inset"><div class="eyebrow">Optional parts</div><h2 class="big">${weights.referenceCount} of ${weights.unitCount} have listed weights</h2>
    <p>Only the ${weights.modelMotorPairKg} kg motor pair matches a separate model entry. No owned part has a measured mass on file.</p>${source('mass-evidence.md','Supplier weights')}</aside>
-   ${siteOptions()}
+   ${carriedMass()}
    <section class="card inset wide"><div class="line"><h2>Optional inventory</h2>${source('cost-review.md','Purchase review')}</div><p>${esc(c.paidBasis)}</p>
    ${c.inventory.map(x=>`<div class="item"><div class="line">${link(x.source,x.qty+' × '+x.name)}<b>${money(x.paid)}</b></div><p>${esc(x.note)}</p></div>`).join('')}</section>
    <section class="card inset wide"><h2>Future costs</h2><p>Open a line for the missing information. Unknown amounts stay out of estimates.</p>
@@ -335,7 +346,7 @@ let releaseMotion;
 function render(){
   releaseMotion?.();
   releaseMotion=null;
-  page=['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
+  page=location.hash==='#carried'?'Budget':['#controls','#vest'].includes(location.hash)?'Fit':pages.find(p=>p.toLowerCase()===location.hash.slice(1))||'Overview';
   $('nav').innerHTML=pages.map(p=>`<a href="#${p.toLowerCase()}" ${page===p?'aria-current="page"':''}>${icon(p)}${p}</a>`).join('');
   const title={Overview:'Project overview',Work:'All work',Fit:'Fit and adjustment',Evidence:'Evidence',Budget:'Budget',Team:'Team'};
   document.title='ODM · '+title[page];
@@ -360,6 +371,7 @@ function render(){
     });
   }
   if(location.hash==='#controls')requestAnimationFrame(()=>$('#adjustment')?.scrollIntoView());
+  if(location.hash==='#carried')requestAnimationFrame(()=>$('#carried')?.scrollIntoView({block:'center'}));
 }
 function drawer(title,html){
   modal.innerHTML=`<div class="head"><h2 id="drawerTitle">${title}</h2><button aria-label="Close" data-close>${icon('close')}</button></div>${html}`;

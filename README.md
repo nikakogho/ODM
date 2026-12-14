@@ -1,14 +1,18 @@
 # ODM · full-body climbing assistance
 
-The goal is a low-cost, full-body system for contact-assisted climbing. A wearer in the 60–120 kg range should be able to adjust it when putting it on. Equipment mass is separate. Owned parts are optional.
+The goal is a low-cost, full-body system for contact-assisted climbing. A wearer in the 60–120 kg range should be able to adjust it when putting it on. **The wearer carries both the drive and its power supply.** Equipment mass is separate. Owned parts are optional.
 
 **[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
-![Full-body virtual design in standing, stepping and raised-arm poses](concepts/rig-comparison.png)
+![Two abstract blocks following the pelvis, following the torso during a step, and overlapping the hip panels at the sides](concepts/carried.png)
 
 On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-bands.md) and the [earlier panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
 
 ## Current decision
+
+**Keep both rear layouts in the virtual comparison.** The blocks represent unmeasured equipment space. The two [rear positions](docs/carried-space.md) agree while standing and diverge during a step. The side blocks overlap the hip panels on both recordings. The [harness chapter](docs/carried-motion.md) prompted a new waist shift control on the dashboard. Try it with a raised knee and compare with standing.
+
+**The 120 kg balance check still fails.** The [retained equipment](docs/carried-mass.md) adds up to 62.143 kg in the all-moving comparison. Actual worn mass is unknown. In the [updated balance study](docs/carried-balance.md), separate from the block drawings, the less loaded contact dropped to 8.60% of the total wall reaction during the disturbance. The simulation requires 10%.
 
 **Use closer shoulder strips as the virtual reference.** Counting the bands as well as the connecting panels exposed problems in 6,663 of 8,606 drawings with the earlier extended curve. Shaping the bands around the torso and changing hip movement reduced that to 2,803. Moving the shoulder strips closer reduced it to 1,389. [Arm outlines](docs/rig-arms.md) and thigh shape strongly affect these counts.
 
@@ -48,7 +52,7 @@ Each mass used a separately calibrated position and angle. The simulation adds 6
 | Would shifting both points work? | [Only in an ideal calculation](docs/span-offset.md) with independently chosen forces. A shift with unchanged forces breaks the original balance. |
 | Where do the arms go? | [Two postures of one mannequin](docs/articulated-overlay.md) gave opposite answers in all 3,697 frames. [Survey arm lengths](docs/arm-reach.md) alone cannot settle real fit. [Compare both poses](http://127.0.0.1:8765/#fit). |
 | Does knowing the weight tell us how to balance the load? | [Changing the turning moment at the same mass](docs/span-sensitivity.md) broke the initial balance. Readjusting recovered 12 of 14 changed starts. |
-| Could less equipment travel with the load? | [Assigning the drive to the site](docs/site-boundary.md) leaves 31.306 kg of retained estimates moving. The combined subtotal is unchanged. Extra hardware and site costs remain unknown. |
+| Can the drive or power stay at the site? | No. The [earlier site comparison](docs/site-boundary.md) is historical. Both travel with the wearer. |
 | Can everyone start on the same settings? | [One unchanged setting](docs/contact-start.md) failed to reproduce six starting poses. [Shifting and tilting a pair with the same spacing](docs/contact-span.md) recovered all seven known starting balances. |
 | What keeps the load upright? | The simulation moves the point where the wall pushes back. [Freezing its height relative to the centre of mass](docs/contact-passive.md) triggered the tilt limit in every comparison. [Two finer runs](docs/contact-refine.md) confirmed the 120 kg tilt failure after the coarse run failed a numerical check. |
 | How far does it climb? | In the [seven archived simulations](docs/motion-replay.md) two lines already attached above the load lift it about half a metre with ideal wall support. The model includes 66.743 kg of equipment. |
