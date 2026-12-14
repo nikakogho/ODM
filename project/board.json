@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Going down still used battery energy",
-  "brief": "The simulated battery gained charge while the target moved down. Settling at the bottom used more than it gained. Next we will check whether a nearly full battery could accept that returning power.",
+  "focus": "A nearly full virtual battery could not take all the returning power",
+  "brief": "Both recorded trips exceeded the battery model at 96.5% starting charge. The design still needs to account for the surplus energy. Next we will check how sensitive the four wall contacts are to the starting position.",
   "roles": [
     {
       "name": "Project lead",
@@ -26,10 +26,10 @@
       "id": 338,
       "title": "Can a nearly full battery accept the returning power?",
       "owner": 2,
-      "state": "Next",
-      "finding": "Our energy comparison starts at about 80% charge. The virtual battery model tapers charge acceptance. The 30 kg return briefly puts energy back into the pack.",
-      "next": "Replay the saved bus demand through the existing battery model for both wearer masses. First reproduce the original current and charge. Then compare higher initial charge and identify the first mismatch, energy that cannot be assigned and sensitivity to time step. Keep this a fixed demand check and stop at the first unsupported transition.",
-      "source": "return-energy.md",
+      "state": "Done",
+      "finding": "At 96.5% initial charge both normal trips exceeded what the model could accept. At least 139.6 J and 156.4 J would need another destination if demand stayed fixed. At 96% only the heavier case exceeded the limit.",
+      "next": "Keep energy handling open in the mass and cost inventory. These results concern fixed virtual demand. No charge setting follows.",
+      "source": "charge-replay.md",
       "ask": ""
     },
     {
@@ -574,11 +574,11 @@
     },
     {
       "id": 283,
-      "title": "How close must the starting pose be to keep both contacts loaded?",
+      "title": "How much starting position error can the four contacts tolerate?",
       "owner": 2,
-      "state": "Parked",
-      "finding": "The start can be imposed but the original pose fails during preparation. A change in gear mass could change the balanced pose.",
-      "next": "After the weight comparison, test offsets from the solved poses at both time steps. Check the 10% threshold throughout. Stop before a climb.",
+      "state": "Next",
+      "finding": "The earlier 40 kg setup lost contact before settling. We now have balanced virtual starts for two wearer masses and three 25 or 30 kg gear layouts. The effect of a small position error is unknown.",
+      "next": "Use the saved starts and keep the wall points fixed to the body. Compare small initial shifts toward and away from the wall at both integration steps. Require positive force at all four points and at least 10% on the weaker row throughout preparation. Stop at a failure or a bounded comparison before ascent.",
       "source": "loaded-study.md",
       "ask": ""
     },
@@ -3404,6 +3404,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 283,
+      "text": "Reopened the preparation question after the 25 and 30 kg comparisons. The current model uses four wall points and a higher pull location."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 338,
+      "text": "Reproduced the battery history for ten trips and checked six higher starting charges. The near-full cases exposed missing energy handling. The earlier failed interruption remains flagged."
+    },
     {
       "date": "2026-12-14",
       "id": 337,

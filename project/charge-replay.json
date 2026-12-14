@@ -1,0 +1,1608 @@
+{
+  "sources": {
+    "project/roll-response.json": "c358b6fb8628cad526e28735e0ad8b0141d7c9ebd895e77c1b763ca7f5779dea",
+    "scripts/roll_probe.py": "5e5c9c6dce11589fce4750aeea30b5b7db6b72ad08ffa364c461ce57c2ac0625",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/e04_split_drive.py": "d1ad28edc19d5a0407e38edcd293328c51da1face0c67307d8b5582bbd31d948",
+    "simulation/scripts/run_e04_campaign.py": "da3f7a93bf4f55fefbc547425167728e8d20bc3efb4905132482a8f3425a1144",
+    "scripts/contact_assisted_screen.py": "3a51ae5756664f347790e64613fd0217485c5692927d70423165baacbb656d35",
+    "scripts/roll_timing.py": "735d7e4ee61396c6fe23adb5ad9cfba26fab2a15600e84508bf741546fa0ce13",
+    "project/roll-timing.json": "98e50c0297ceff2c8a2b8aa0cb46e5d1a57af66163d1aa72a426e47b22132bd8",
+    "scripts/common_cases.py": "d597240f69717a2745913d18af2454da464cd62a43d140147cec556395d9bec2",
+    "scripts/common_partial.py": "cf82aada2ab9646d941b0e8d73052f89ff285c16758ea8294d779c33a539197d",
+    "scripts/common_command.py": "214cd8af6a8eb61cbaa1e9ab7e2d3f0e96b1ee8b0ade0b8cfe73c24394e1731d",
+    "project/common-command.json": "fff8f34bda507be7d3afd5374ca5fafb30183ad416c432b32443b011e197c9a4",
+    "scripts/pulse_cases.py": "8cd959caf3e54f9041aeb05bfd5e04c06efec2fc0fe2a401a754d81c6952a5bc",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "project/pulse-response.json": "a08eac7050c478a6fcf6530b2df8afce354383dc9c99f0942871348df79fe42f",
+    "scripts/pulse_geometry.py": "b0d2fdb5ccc1e258c1e2e8b0efcd01ebbe419400af4f093ae4ae07a68fc8de55",
+    "simulation/src/odm_sim/stage08a_multibody_3d.py": "8365946ebf4564641359066bcb0a0e9f26bf130412d1580e81074633a7711f7e",
+    "project/pulse-geometry.json": "bf1537820ca4b2f31c87005ab4ce826cf057417c73dba6aef530d4afa02f206e",
+    "scripts/raised_cases.py": "3c1c7b918eeea07f7bb343657de37bc09b8d6a5f04078381436fcb0256026185",
+    "simulation/src/odm_sim/e02_engineering_inputs.py": "76dfe320803cfc5cc9e19b581c7c84d96f71f27bcf01f33c181e52f0b9a11ce2",
+    "scripts/span_motion.py": "2711d35e9f1220f55f01590b9deab809bf2f834adc067af9d9e9cdf5e2529ee1",
+    "scripts/high_cases.py": "eb35c304394168a750f96faacbd74181bec68d917315b0d4e3bcb2fa9d8c41d1",
+    "project/high-start.json": "a3888c91a5b1788f17b4d4f397419860c0eca18db19eb36b23d21d7449f296c6",
+    "project/high-response.json": "b0acbb8d1ba50114374349d21335d93e1fd78d15b75a3bfb1286643edd41ebc8",
+    "scripts/light_pulse_cases.py": "65c0d8683b560a5d10063d0fa9ccdfa269983e35e9f94aa701839324c14b406a",
+    "scripts/light_pulse_response.py": "7912e49cb175206c70eee55f4817454d47ef5ce2e963c90b74d42d2092bd537a",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "project/light-pulse-response.json": "9fd9aa20a7c8729aafd7bbf01974954dfb2a4719b8ee07f4db61a8e1740acf0b",
+    "scripts/wide_contact_cases.py": "cbe7fa1abc7dccb9159eefa6a606955313adee15aeee35e08543688dc558841d",
+    "scripts/wide_contact.py": "e1ca586086d7d815d3fed6c38e245fd5798e9091aa3b6261f2c4c6143b467090",
+    "project/wide-contact.json": "3163076fdc61a14a53ceaed9b8999f3c48dd4feeffb8afdc46d0405c593fb867",
+    "scripts/return_cases.py": "7caf630d0dab32b7f3ca1b30b6c5e1bf11c53feddf5b3d76ca280415a7ade57a",
+    "scripts/return_trip.py": "f85d55113490f20b150b7ee71f76028615d53ceed4d6deb0b847e79e48c93ba0",
+    "project/return-trip.json": "845449c06d958cfc88cb55372097ead1525b207f2e7720441739ddb09d47db06",
+    "scripts/descent_loss_cases.py": "115170eaf348bcb2989fc89382ccbbb5cc14619cfd858dfe43024d1953b92c3c",
+    "scripts/descent_refine.py": "1adf35dfb80306bf17145a30fa407313367eea1aa96202de343a20778243e7ff",
+    "scripts/descent_loss.py": "9687bbf987dd9ccb045be59b50887be4007014f51750aa3901df4630c8570298",
+    "project/descent-loss.json": "db91ebaecd2cc13eab34d30d09106d2f6ec92cbf48789d6d0a6b08669aa92abe",
+    "scripts/return_energy_cases.py": "696338a78780fc988d27722a9c02aae537877d347531f7829c6707eaccf2d82d",
+    "scripts/return_energy.py": "912d5c258f3e5ad657652f49779f245db555ccbc5f14a0a7bb79d66ddedcfc08",
+    "project/return-energy.json": "3bdd26a3d70f4190b091f4fa6b6cb72f02a4742a2fce3d9395bdfc0694d0cab3",
+    "scripts/charge_replay.py": "c8954ab37ed52f09fd6b82ef315ee90e8b649b165d773ba4da1a6c64cd64962c",
+    "simulation/src/odm_sim/stage05_control.py": "e7e7a680c3d44973a4ac6fedf575610e896e3247ba4e2b86feb3953f8a9e3984",
+    "simulation/src/odm_sim/stage12a_shared_timeline.py": "d323e5f239db3bf42d2e9c00ef52a148b469903ee0be2719d275b14a949e84cf",
+    "simulation/scenarios/stage_12a1_shared_timeline.json": "711486a0aed7cd76d3854e81e03da96198cb2e0dcefe38fb6eba60c49b3590b2"
+  },
+  "plan": {
+    "start": [
+      0.9,
+      0.95,
+      0.96,
+      0.965,
+      0.98,
+      1.0
+    ],
+    "toleranceW": 1e-07,
+    "scope": "Archived demand from both virtual axes. Stop before any unmatched interval."
+  },
+  "rows": [
+    {
+      "kg": 60,
+      "dt": 0.0005,
+      "mode": "control",
+      "sourceNumerical": true,
+      "traceHash": "bee929cfa3f06c356bb2eb9f5648fc8c5b26458e53f289529ae804e9c1430510",
+      "n": 43180,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 43180,
+        "lastSoc": 0.798382291878128,
+        "drawJ": 1269.8131653866144,
+        "chargeJ": 143.73972136100022,
+        "first": null,
+        "maxCurrentErrorA": 3.419486915845482e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 43180,
+          "lastSoc": 0.8993916877148476,
+          "drawJ": 1269.4468076061387,
+          "chargeJ": 143.75126492066164,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.8991815149073477,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 43180,
+          "lastSoc": 0.9494005984565899,
+          "drawJ": 1269.2773906925781,
+          "chargeJ": 143.7566097581845,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.9491956936929227,
+            "ceilingW": 166.84127675682416,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 43180,
+          "lastSoc": 0.9594023492045818,
+          "drawJ": 1269.2443985074708,
+          "chargeJ": 143.7576511020336,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.9591984707042862,
+            "ceilingW": 56.055730369634375,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 15948,
+          "lastSoc": 0.9644710570630177,
+          "drawJ": 997.5466317117981,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.9641998520312646,
+            "ceilingW": 0.9444952779183203,
+            "minimumMissingJ": 139.63367577987015,
+            "minimumPeakMissingW": 50.057024774906516,
+            "aboveCeilingS": 4.3165000000000004
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 15948,
+          "lastSoc": 0.9794733610706203,
+          "drawJ": 997.5016782433414,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.9792039675927756,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 143.93745103462066,
+            "minimumPeakMissingW": 51.00152005282484,
+            "aboveCeilingS": 4.727
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 15948,
+          "lastSoc": 0.9994764018758912,
+          "drawJ": 997.4426504311044,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.6229636457388,
+            "offeredBusJ": 143.93745103462066,
+            "minSoc": 0.9992093895994738,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 143.93745103462066,
+            "minimumPeakMissingW": 51.00152005282484,
+            "aboveCeilingS": 4.727
+          }
+        }
+      ]
+    },
+    {
+      "kg": 60,
+      "dt": 0.0005,
+      "mode": "loss",
+      "sourceNumerical": true,
+      "traceHash": "c3aa1ab2bb9faddc3d23a326ceb7dd03b4112d5d6677d58377f50dee097c146b",
+      "n": 37360,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 37360,
+        "lastSoc": 0.7984042217705323,
+        "drawJ": 1155.8948496362575,
+        "chargeJ": 69.19392739978642,
+        "first": null,
+        "maxCurrentErrorA": 3.419486915845482e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 37360,
+          "lastSoc": 0.8994129536034521,
+          "drawJ": 1155.5452582265607,
+          "chargeJ": 69.19932243707731,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.899255146723963,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 37360,
+          "lastSoc": 0.9494215503892434,
+          "drawJ": 1155.383599205717,
+          "chargeJ": 69.20182040306199,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.9492680494887662,
+            "ceilingW": 166.0372066921234,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 37360,
+          "lastSoc": 0.9594232394647757,
+          "drawJ": 1155.3521181225894,
+          "chargeJ": 69.20230708491457,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.959270576584792,
+            "ceilingW": 55.259847937584496,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 15948,
+          "lastSoc": 0.9644710570630177,
+          "drawJ": 997.5466317117981,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.9642718336003868,
+            "ceilingW": 0.15268548512660002,
+            "minimumMissingJ": 68.89898666800826,
+            "minimumPeakMissingW": 50.73458824828103,
+            "aboveCeilingS": 2.517
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 15948,
+          "lastSoc": 0.9794733610706203,
+          "drawJ": 997.5016782433414,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.9792755787862854,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 69.28633270440439,
+            "minimumPeakMissingW": 50.887273733407625,
+            "aboveCeilingS": 2.556
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 15948,
+          "lastSoc": 0.9994764018758912,
+          "drawJ": 997.4426504311044,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 15948,
+            "timeS": 7.974,
+            "requestW": 0.00476353330273227,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00476353330273227,
+            "unassignedStepJ": 2.381766651366135e-06,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.9897411486554,
+            "offeredBusJ": 69.28633270440439,
+            "minSoc": 0.9992805128474002,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 69.28633270440439,
+            "minimumPeakMissingW": 50.887273733407625,
+            "aboveCeilingS": 2.556
+          }
+        }
+      ]
+    },
+    {
+      "kg": 60,
+      "dt": 0.00025,
+      "mode": "control",
+      "sourceNumerical": true,
+      "traceHash": "9e5c7cc7571b1014b9d07a979f1fa87dc9faa44b692f7d7db3aa1f3cab570d6b",
+      "n": 86340,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 86340,
+        "lastSoc": 0.7983826239461949,
+        "drawJ": 1269.2070410958786,
+        "chargeJ": 143.7297879005132,
+        "first": null,
+        "maxCurrentErrorA": 3.419486915845482e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 86340,
+          "lastSoc": 0.8993920098590382,
+          "drawJ": 1268.8407870278586,
+          "chargeJ": 143.74132983121004,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.8991819065327841,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 86340,
+          "lastSoc": 0.9494009159044811,
+          "drawJ": 1268.6714181097059,
+          "chargeJ": 143.74667391441056,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.9491960785313374,
+            "ceilingW": 166.83700004945064,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 86340,
+          "lastSoc": 0.9594026657296573,
+          "drawJ": 1268.6384352738048,
+          "chargeJ": 143.74771511128662,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.9591988542134283,
+            "ceilingW": 56.05149721104284,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 31894,
+          "lastSoc": 0.9644710947070293,
+          "drawJ": 997.4756401590462,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.964200234879208,
+            "ceilingW": 0.9402837810724975,
+            "minimumMissingJ": 139.64371008003775,
+            "minimumPeakMissingW": 50.055905163055,
+            "aboveCeilingS": 4.31675
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 31894,
+          "lastSoc": 0.9794733985519366,
+          "drawJ": 997.4306874633687,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.979204348470732,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 143.92748963517377,
+            "minimumPeakMissingW": 50.996188944127496,
+            "aboveCeilingS": 4.7255
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 31894,
+          "lastSoc": 0.999476439142442,
+          "drawJ": 997.3716606667637,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1263.0186056264909,
+            "offeredBusJ": 143.92748963517377,
+            "minSoc": 0.9992097678821029,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 143.92748963517377,
+            "minimumPeakMissingW": 50.996188944127496,
+            "aboveCeilingS": 4.7255
+          }
+        }
+      ]
+    },
+    {
+      "kg": 60,
+      "dt": 0.00025,
+      "mode": "loss",
+      "sourceNumerical": true,
+      "traceHash": "766bec2965b894828bf735ce03a35a8078d1e7e6b7de1d58a5c98eded9dc75dc",
+      "n": 74720,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 74720,
+        "lastSoc": 0.7984043701567506,
+        "drawJ": 1155.650465703772,
+        "chargeJ": 69.21595792725614,
+        "first": null,
+        "maxCurrentErrorA": 3.419486915845482e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 74720,
+          "lastSoc": 0.8994130975572148,
+          "drawJ": 1155.300919609745,
+          "chargeJ": 69.22135484693031,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.8992553045719123,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 74720,
+          "lastSoc": 0.9494216922453649,
+          "drawJ": 1155.1392815651175,
+          "chargeJ": 69.22385368449048,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.9492682046013526,
+            "ceilingW": 166.03548301078416,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 74720,
+          "lastSoc": 0.9594233809087175,
+          "drawJ": 1155.1078045684221,
+          "chargeJ": 69.22434053615387,
+          "first": null,
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.959270731161643,
+            "ceilingW": 55.25814180795162,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 31894,
+          "lastSoc": 0.9644710947070293,
+          "drawJ": 997.4756401590462,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.9642719879107554,
+            "ceilingW": 0.15098808595691474,
+            "minimumMissingJ": 68.92542143781269,
+            "minimumPeakMissingW": 50.732454708523754,
+            "aboveCeilingS": 2.51675
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 31894,
+          "lastSoc": 0.9794733985519366,
+          "drawJ": 997.4306874633687,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.9792757323026913,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 69.30839547706847,
+            "minimumPeakMissingW": 50.88344279448067,
+            "aboveCeilingS": 2.55525
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 31894,
+          "lastSoc": 0.999476439142442,
+          "drawJ": 997.3716606667637,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 31894,
+            "timeS": 7.9735000000000005,
+            "requestW": 0.00110668666793412,
+            "acceptedW": 0.0,
+            "unassignedW": 0.00110668666793412,
+            "unassignedStepJ": 2.7667166698353004e-07,
+            "limitA": 0.0,
+            "phase": "ascent"
+          },
+          "bound": {
+            "drawBusJ": 1149.7461310514564,
+            "offeredBusJ": 69.30839547706847,
+            "minSoc": 0.9992806653178118,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 69.30839547706847,
+            "minimumPeakMissingW": 50.88344279448067,
+            "aboveCeilingS": 2.55525
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.0005,
+      "mode": "control",
+      "sourceNumerical": true,
+      "traceHash": "f8bf9ee8e3dc6a9f7bcd95e4ee1f8a497e1854a9449bc96f6241b8ece81b2551",
+      "n": 39230,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 39230,
+        "lastSoc": 0.7978204116162918,
+        "drawJ": 2321.550517090985,
+        "chargeJ": 186.77694875619602,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 39230,
+          "lastSoc": 0.8988470401612422,
+          "drawJ": 2320.205818346302,
+          "chargeJ": 186.7986405237066,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.8985103065468024,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 39230,
+          "lastSoc": 0.9488640915252742,
+          "drawJ": 2319.584614227007,
+          "chargeJ": 186.8086849407648,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.9485361215942708,
+            "ceilingW": 174.17273082465124,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 27874,
+          "lastSoc": 0.9588692623602949,
+          "drawJ": 2167.3607355439603,
+          "chargeJ": 38.137118189235125,
+          "first": {
+            "index": 27874,
+            "timeS": 13.937000000000001,
+            "requestW": 59.60027848868863,
+            "acceptedW": 59.596772026981604,
+            "unassignedW": 0.003506461707026176,
+            "unassignedStepJ": 1.753230853513088e-06,
+            "limitA": 1.0237094139042335,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.9585411776102128,
+            "ceilingW": 63.31252666902863,
+            "minimumMissingJ": 9.27155837056758,
+            "minimumPeakMissingW": 9.970014646788357,
+            "aboveCeilingS": 1.3965
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 25698,
+          "lastSoc": 0.9638507948098585,
+          "drawJ": 2167.302107390718,
+          "chargeJ": 0.18146322337523554,
+          "first": {
+            "index": 25698,
+            "timeS": 12.849,
+            "requestW": 4.792127592257967,
+            "acceptedW": 4.784136110137475,
+            "unassignedW": 0.007991482120491611,
+            "unassignedStepJ": 3.9957410602458056e-06,
+            "limitA": 0.08219978093673025,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.9635436925437232,
+            "ceilingW": 8.164155881718695,
+            "minimumMissingJ": 156.42903807612709,
+            "minimumPeakMissingW": 65.11838543409829,
+            "aboveCeilingS": 3.642
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 25546,
+          "lastSoc": 0.9788557461445271,
+          "drawJ": 2167.1277805576806,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 25546,
+            "timeS": 12.773,
+            "requestW": 0.007653508464144919,
+            "acceptedW": 0.0,
+            "unassignedW": 0.007653508464144919,
+            "unassignedStepJ": 3.82675423207246e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.978551185584581,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.14884064670449,
+            "minimumPeakMissingW": 73.28254131581699,
+            "aboveCeilingS": 3.882
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 25546,
+          "lastSoc": 0.9988624070373022,
+          "drawJ": 2166.8989219892205,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 25546,
+            "timeS": 12.773,
+            "requestW": 0.007653508464144919,
+            "acceptedW": 0.0,
+            "unassignedW": 0.007653508464144919,
+            "unassignedStepJ": 3.82675423207246e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.075756345466,
+            "offeredBusJ": 187.14884064670449,
+            "minSoc": 0.9985610571789378,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.14884064670449,
+            "minimumPeakMissingW": 73.28254131581699,
+            "aboveCeilingS": 3.882
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.0005,
+      "mode": "loss",
+      "sourceNumerical": false,
+      "traceHash": "e4a3c51e97ca4f5c19697f4b63e4540cb16e6536ff48586830a0a30781b7ff6a",
+      "n": 35470,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 35470,
+        "lastSoc": 0.7978361611160465,
+        "drawJ": 2199.3465056089112,
+        "chargeJ": 92.84445400610626,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 35470,
+          "lastSoc": 0.8988622986090736,
+          "drawJ": 2198.0332041919346,
+          "chargeJ": 92.85514097732684,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.8985892021957157,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 35470,
+          "lastSoc": 0.948879118239285,
+          "drawJ": 2197.426521226974,
+          "chargeJ": 92.86008958483694,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.9486136490750378,
+            "ceilingW": 173.31080716688527,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 27874,
+          "lastSoc": 0.9588692623602949,
+          "drawJ": 2167.3607355439603,
+          "chargeJ": 38.137118189235125,
+          "first": {
+            "index": 27874,
+            "timeS": 13.937000000000001,
+            "requestW": 59.60027848868863,
+            "acceptedW": 59.596772026981604,
+            "unassignedW": 0.003506461707026176,
+            "unassignedStepJ": 1.753230853513088e-06,
+            "limitA": 1.0237094139042335,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.9586184371319243,
+            "ceilingW": 62.45938049323519,
+            "minimumMissingJ": 5.012222303415397,
+            "minimumPeakMissingW": 10.812466799992166,
+            "aboveCeilingS": 0.707
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 25698,
+          "lastSoc": 0.9638507948098585,
+          "drawJ": 2167.302107390718,
+          "chargeJ": 0.18146322337523554,
+          "first": {
+            "index": 25698,
+            "timeS": 12.849,
+            "requestW": 4.792127592257967,
+            "acceptedW": 4.784136110137475,
+            "unassignedW": 0.007991482120491611,
+            "unassignedStepJ": 3.9957410602458056e-06,
+            "limitA": 0.08219978093673025,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.9636208187793205,
+            "ceilingW": 7.315375725527349,
+            "minimumMissingJ": 79.07306541674298,
+            "minimumPeakMissingW": 65.9564715677,
+            "aboveCeilingS": 1.849
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 25546,
+          "lastSoc": 0.9788557461445271,
+          "drawJ": 2167.1277805576806,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 25546,
+            "timeS": 12.773,
+            "requestW": 0.007653508464144919,
+            "acceptedW": 0.0,
+            "unassignedW": 0.007653508464144919,
+            "unassignedStepJ": 3.82675423207246e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.978627914706928,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.02766884936264,
+            "minimumPeakMissingW": 73.27184729322735,
+            "aboveCeilingS": 1.9665000000000001
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 25546,
+          "lastSoc": 0.9988624070373022,
+          "drawJ": 2166.8989219892205,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 25546,
+            "timeS": 12.773,
+            "requestW": 0.007653508464144919,
+            "acceptedW": 0.0,
+            "unassignedW": 0.007653508464144919,
+            "unassignedStepJ": 3.82675423207246e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.4030110287836,
+            "offeredBusJ": 93.02766884936264,
+            "minSoc": 0.9986372631348198,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.02766884936264,
+            "minimumPeakMissingW": 73.27184729322735,
+            "aboveCeilingS": 1.9665000000000001
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.00025,
+      "mode": "control",
+      "sourceNumerical": true,
+      "traceHash": "4a95c93b843bee1db4e281535773b79ab7a8bf9e22c9d19e1e22075f85f9fa2b",
+      "n": 78460,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 78460,
+        "lastSoc": 0.7978204690306389,
+        "drawJ": 2321.436657251521,
+        "chargeJ": 186.76616579119363,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 78460,
+          "lastSoc": 0.8988470958206662,
+          "drawJ": 2320.092045889742,
+          "chargeJ": 186.7878545962841,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.8985103794197475,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 78460,
+          "lastSoc": 0.9488641463554134,
+          "drawJ": 2319.470882189261,
+          "chargeJ": 186.79789764132045,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.9485361932034401,
+            "ceilingW": 174.17193467792913,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 55748,
+          "lastSoc": 0.9588693193461768,
+          "drawJ": 2167.2617000726195,
+          "chargeJ": 38.145384167632564,
+          "first": {
+            "index": 55748,
+            "timeS": 13.937000000000001,
+            "requestW": 59.59772743041797,
+            "acceptedW": 59.59614483840825,
+            "unassignedW": 0.001582592009718553,
+            "unassignedStepJ": 3.956480024296383e-07,
+            "limitA": 1.023698643572567,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.9585412489718687,
+            "ceilingW": 63.31173862997805,
+            "minimumMissingJ": 9.264729792463314,
+            "minimumPeakMissingW": 9.96449034176051,
+            "aboveCeilingS": 1.3960000000000001
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 51396,
+          "lastSoc": 0.9638508477498133,
+          "drawJ": 2167.203074489379,
+          "chargeJ": 0.18225784849187782,
+          "first": {
+            "index": 51396,
+            "timeS": 12.849,
+            "requestW": 4.794668028820383,
+            "acceptedW": 4.7835537547244495,
+            "unassignedW": 0.011114274095933574,
+            "unassignedStepJ": 2.7785685239833936e-06,
+            "limitA": 0.08218977528530286,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.9635437637822629,
+            "ceilingW": 8.163371875519857,
+            "minimumMissingJ": 156.4206837843453,
+            "minimumPeakMissingW": 65.1128570962187,
+            "aboveCeilingS": 3.64225
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 51092,
+          "lastSoc": 0.9788557984325316,
+          "drawJ": 2167.0287552997697,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 51092,
+            "timeS": 12.773,
+            "requestW": 0.01021871300251931,
+            "acceptedW": 0.0,
+            "unassignedW": 0.01021871300251931,
+            "unassignedStepJ": 2.5546782506298274e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.978551256456308,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.13800678278045,
+            "minimumPeakMissingW": 73.27622897173856,
+            "aboveCeilingS": 3.882
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 51092,
+          "lastSoc": 0.998862459021121,
+          "drawJ": 2166.7999067695114,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 51092,
+            "timeS": 12.773,
+            "requestW": 0.01021871300251931,
+            "acceptedW": 0.0,
+            "unassignedW": 0.01021871300251931,
+            "unassignedStepJ": 2.5546782506298274e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2298.963376372939,
+            "offeredBusJ": 187.13800678278045,
+            "minSoc": 0.9985611275674172,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.13800678278045,
+            "minimumPeakMissingW": 73.27622897173856,
+            "aboveCeilingS": 3.882
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.00025,
+      "mode": "loss",
+      "sourceNumerical": true,
+      "traceHash": "5f55b86f8b116eee12c9482668e057f1a02c67274e491c70376c6b9e5badb45b",
+      "n": 70940,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 70940,
+        "lastSoc": 0.7978362340605628,
+        "drawJ": 2199.241077243962,
+        "chargeJ": 92.86998043368239,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 70940,
+          "lastSoc": 0.898862369356144,
+          "drawJ": 2197.9278333578563,
+          "chargeJ": 92.8806699069,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.8985892699201129,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 70940,
+          "lastSoc": 0.9488791879469679,
+          "drawJ": 2197.3211770175735,
+          "chargeJ": 92.88561967289924,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.9486137156250398,
+            "ceilingW": 173.3100673063958,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 55748,
+          "lastSoc": 0.9588693193461768,
+          "drawJ": 2167.2617000726195,
+          "chargeJ": 38.145384167632564,
+          "first": {
+            "index": 55748,
+            "timeS": 13.937000000000001,
+            "requestW": 59.59772743041797,
+            "acceptedW": 59.59614483840825,
+            "unassignedW": 0.001582592009718553,
+            "unassignedStepJ": 3.956480024296383e-07,
+            "limitA": 1.023698643572567,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.958618503451918,
+            "ceilingW": 62.45864816715132,
+            "minimumMissingJ": 5.012265709589326,
+            "minimumPeakMissingW": 10.807214338153521,
+            "aboveCeilingS": 0.70675
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 51396,
+          "lastSoc": 0.9638508477498133,
+          "drawJ": 2167.203074489379,
+          "chargeJ": 0.18225784849187782,
+          "first": {
+            "index": 51396,
+            "timeS": 12.849,
+            "requestW": 4.794668028820383,
+            "acceptedW": 4.7835537547244495,
+            "unassignedW": 0.011114274095933574,
+            "unassignedStepJ": 2.7785685239833936e-06,
+            "limitA": 0.08218977528530286,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.9636208849849054,
+            "ceilingW": 7.3146471471401435,
+            "minimumMissingJ": 79.0955728071066,
+            "minimumPeakMissingW": 65.95121535816469,
+            "aboveCeilingS": 1.84925
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 51092,
+          "lastSoc": 0.9788557984325316,
+          "drawJ": 2167.0287552997697,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 51092,
+            "timeS": 12.773,
+            "requestW": 0.01021871300251931,
+            "acceptedW": 0.0,
+            "unassignedW": 0.01021871300251931,
+            "unassignedStepJ": 2.5546782506298274e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.9786279805716421,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.0532381445663,
+            "minimumPeakMissingW": 73.26586250530484,
+            "aboveCeilingS": 1.96675
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 51092,
+          "lastSoc": 0.998862459021121,
+          "drawJ": 2166.7999067695114,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 51092,
+            "timeS": 12.773,
+            "requestW": 0.01021871300251931,
+            "acceptedW": 0.0,
+            "unassignedW": 0.01021871300251931,
+            "unassignedStepJ": 2.5546782506298274e-06,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.298562316771,
+            "offeredBusJ": 93.0532381445663,
+            "minSoc": 0.9986373285504625,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.0532381445663,
+            "minimumPeakMissingW": 73.26586250530484,
+            "aboveCeilingS": 1.96675
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.000125,
+      "mode": "control",
+      "sourceNumerical": true,
+      "traceHash": "4dbf0450b2d53629073c93ca9d4c11dcd6746a8a46d1fed57f64abac81e256c9",
+      "n": 156920,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 156920,
+        "lastSoc": 0.7978202679980237,
+        "drawJ": 2321.7930681834464,
+        "chargeJ": 186.76171625466526,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 156920,
+          "lastSoc": 0.8988469008431058,
+          "drawJ": 2320.4483087144154,
+          "chargeJ": 186.78340382953738,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.89851014992414,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 156920,
+          "lastSoc": 0.9488639542418157,
+          "drawJ": 2319.827076536554,
+          "chargeJ": 186.79344630468827,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.9485359676877875,
+            "ceilingW": 174.17444194842636,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 111497,
+          "lastSoc": 0.9588691331832231,
+          "drawJ": 2167.623410267566,
+          "chargeJ": 38.15660565367335,
+          "first": {
+            "index": 111497,
+            "timeS": 13.937125,
+            "requestW": 59.60064849927678,
+            "acceptedW": 59.59819375428344,
+            "unassignedW": 0.002454744993336533,
+            "unassignedStepJ": 3.068431241670666e-07,
+            "limitA": 1.023733828370762,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.9585410242356993,
+            "ceilingW": 63.314220367324275,
+            "minimumMissingJ": 9.257922863845657,
+            "minimumPeakMissingW": 9.959338144406324,
+            "aboveCeilingS": 1.39575
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 102791,
+          "lastSoc": 0.9638506557763162,
+          "drawJ": 2167.56477747507,
+          "chargeJ": 0.18201180740911121,
+          "first": {
+            "index": 102791,
+            "timeS": 12.848875,
+            "requestW": 4.787510338905955,
+            "acceptedW": 4.7856655209074805,
+            "unassignedW": 0.0018448179984744684,
+            "unassignedStepJ": 2.3060224980930855e-07,
+            "limitA": 0.08222605827623458,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.963543539433818,
+            "ceilingW": 8.165840912384539,
+            "minimumMissingJ": 156.40705448881732,
+            "minimumPeakMissingW": 65.10771759934606,
+            "aboveCeilingS": 3.642375
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 102183,
+          "lastSoc": 0.9788556074283215,
+          "drawJ": 2167.3904368470344,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 102183,
+            "timeS": 12.772875,
+            "requestW": 0.0029837938179371193,
+            "acceptedW": 0.0,
+            "unassignedW": 0.0029837938179371193,
+            "unassignedStepJ": 3.729742272421399e-07,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.9785510332630507,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.13353606067838,
+            "minimumPeakMissingW": 73.2735585117306,
+            "aboveCeilingS": 3.8821250000000003
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 102183,
+          "lastSoc": 0.9988622691239069,
+          "drawJ": 2167.161560167329,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 102183,
+            "timeS": 12.772875,
+            "requestW": 0.0029837938179371193,
+            "acceptedW": 0.0,
+            "unassignedW": 0.0029837938179371193,
+            "unassignedStepJ": 3.729742272421399e-07,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2299.3172897207573,
+            "offeredBusJ": 187.13353606067838,
+            "minSoc": 0.9985609058960307,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 187.13353606067838,
+            "minimumPeakMissingW": 73.2735585117306,
+            "aboveCeilingS": 3.8821250000000003
+          }
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "dt": 0.000125,
+      "mode": "loss",
+      "sourceNumerical": true,
+      "traceHash": "0bb76337b6adca1387eacc80372c82c17e62e68e34b7a9053ad9fa6e30646cf8",
+      "n": 141880,
+      "baseline": {
+        "start": 0.7990094400281942,
+        "completed": 141880,
+        "lastSoc": 0.7978360411037827,
+        "drawJ": 2199.599995104253,
+        "chargeJ": 92.88253262379327,
+        "first": null,
+        "maxCurrentErrorA": 3.4638958368304884e-14,
+        "maxChargeError": 0.0
+      },
+      "trials": [
+        {
+          "start": 0.9,
+          "completed": 141880,
+          "lastSoc": 0.8988621822227434,
+          "drawJ": 2198.2865900607353,
+          "chargeJ": 92.89322339049185,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.8985890389594936,
+            "ceilingW": 532.3050000000001,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.95,
+          "completed": 141880,
+          "lastSoc": 0.9488790035675663,
+          "drawJ": 2197.6798592131922,
+          "chargeJ": 92.8981737553583,
+          "first": null,
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.948613488669462,
+            "ceilingW": 173.31259045392426,
+            "minimumMissingJ": 0.0,
+            "minimumPeakMissingW": 0.0,
+            "aboveCeilingS": 0.0
+          }
+        },
+        {
+          "start": 0.96,
+          "completed": 111497,
+          "lastSoc": 0.9588691331832231,
+          "drawJ": 2167.623410267566,
+          "chargeJ": 38.15660565367335,
+          "first": {
+            "index": 111497,
+            "timeS": 13.937125,
+            "requestW": 59.60064849927678,
+            "acceptedW": 59.59819375428344,
+            "unassignedW": 0.002454744993336533,
+            "unassignedStepJ": 3.068431241670666e-07,
+            "limitA": 1.023733828370762,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.9586182772807381,
+            "ceilingW": 62.46114562009428,
+            "minimumMissingJ": 5.010360798378655,
+            "minimumPeakMissingW": 10.802199219125434,
+            "aboveCeilingS": 0.70675
+          }
+        },
+        {
+          "start": 0.965,
+          "completed": 102791,
+          "lastSoc": 0.9638506557763162,
+          "drawJ": 2167.56477747507,
+          "chargeJ": 0.18201180740911121,
+          "first": {
+            "index": 102791,
+            "timeS": 12.848875,
+            "requestW": 4.787510338905955,
+            "acceptedW": 4.7856655209074805,
+            "unassignedW": 0.0018448179984744684,
+            "unassignedStepJ": 2.3060224980930855e-07,
+            "limitA": 0.08222605827623458,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.9636206592038945,
+            "ceilingW": 7.317131819299532,
+            "minimumMissingJ": 79.10139416660631,
+            "minimumPeakMissingW": 65.94621301992018,
+            "aboveCeilingS": 1.8495000000000001
+          }
+        },
+        {
+          "start": 0.98,
+          "completed": 102183,
+          "lastSoc": 0.9788556074283215,
+          "drawJ": 2167.3904368470344,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 102183,
+            "timeS": 12.772875,
+            "requestW": 0.0029837938179371193,
+            "acceptedW": 0.0,
+            "unassignedW": 0.0029837938179371193,
+            "unassignedStepJ": 3.729742272421399e-07,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.9786277559531033,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.06581247763312,
+            "minimumPeakMissingW": 73.26334483921971,
+            "aboveCeilingS": 1.96725
+          }
+        },
+        {
+          "start": 1.0,
+          "completed": 102183,
+          "lastSoc": 0.9988622691239069,
+          "drawJ": 2167.161560167329,
+          "chargeJ": 0.0,
+          "first": {
+            "index": 102183,
+            "timeS": 12.772875,
+            "requestW": 0.0029837938179371193,
+            "acceptedW": 0.0,
+            "unassignedW": 0.0029837938179371193,
+            "unassignedStepJ": 3.729742272421399e-07,
+            "limitA": 0.0,
+            "phase": "lowering"
+          },
+          "bound": {
+            "drawBusJ": 2177.654763895575,
+            "offeredBusJ": 93.06581247763312,
+            "minSoc": 0.9986371054633927,
+            "ceilingW": 0.0,
+            "minimumMissingJ": 93.06581247763312,
+            "minimumPeakMissingW": 73.26334483921971,
+            "aboveCeilingS": 1.96725
+          }
+        }
+      ]
+    }
+  ]
+}

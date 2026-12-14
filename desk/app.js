@@ -242,6 +242,17 @@ function tripEnergy(kg,interrupted){
   return `<div class="line"><h3>${title}</h3>${source('return-energy.md','Energy check')}</div>
     <div class="geared-stats">${values}</div><p class="fine">${note}</p>`;
 }
+function chargeView(){
+  if(!data['charge-replay'])return '';
+  const options=data['charge-replay']['60'].control.map(({percent})=>
+    `<option value="${percent}" ${percent===96?'selected':''}>${percent}%</option>`).join('');
+  return `<section class="charge-view">
+    <div class="line"><h3>What if the battery starts nearly full?</h3>${source('charge-replay.md','Replay')}</div>
+    <label>Starting charge <select id="charge-start">${options}</select></label>
+    <p id="charge-outcome" aria-live="polite"></p>
+    <p class="fine">This separate check keeps the recorded power demand fixed. The trip above starts near 80% charge. Changing this setting leaves its motion and energy figures unchanged.</p>
+  </section>`;
+}
 function returnPanel(){
   return `<details open class="source-list trip-panel"><summary>See the return trip</summary>
     <div class="return-grid"><figure class="pulse-chart"><figcaption>Height above the supported start</figcaption>
@@ -256,13 +267,26 @@ function returnPanel(){
     <p>Both runs use 30 kg of assumed gear. The model stays supported throughout. Ground contact is disabled. Landing and physical fit are open.</p>
     <div id="trip-doc"></div></div></div>
     <section id="trip-energy" aria-live="polite"></section>
+    ${chargeView()}
     ${solePanel()}
   </details>`;
 }
 function mountReturn(){
   const panel=$('.trip-panel'),mass=$('#trip-kg'),slider=$('#trip-time');
   const svg=panel.querySelector('svg'),out=panel.querySelector('output');
+  const charge=$('#charge-start');
+  function drawCharge(){
+    if(!charge)return;
+    const rows=data['charge-replay'][mass.value][$('#trip-loss').checked?'loss':'control'];
+    const r=rows.find(x=>x.percent===Number(charge.value));
+    const phase=r.phase==='ascent'?'before the return':'on the way down';
+    $('#charge-outcome').textContent=r.time===null?
+      'The virtual battery accepted the full power history at this starting charge.':
+      `The model could no longer accept all the returning power ${r.time.toFixed(3)} s into the trip, ${phase}. Across the recorded trip, at least ${(Math.floor(r.missing*10)/10).toFixed(1)} J would need another destination.`;
+  }
+  if(charge)charge.onchange=drawCharge;
   function update(){
+    drawCharge();
     const r=data['return-trip'][mass.value],loss=data['descent-loss'][mass.value];
     const interrupted=$('#trip-loss').checked;
     panel.querySelector('.sole-study').hidden=interrupted;

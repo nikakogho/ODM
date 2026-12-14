@@ -60,6 +60,8 @@ The [recorder](../scripts/return_energy_cases.py) reads the original simulation 
 
 The [audit](../scripts/return_energy.py) checks both line lengths, both motor and controller balances, the battery current and state of charge, body work and the original energy residuals. It matches every replay to the saved frame hash and requires identical energy histories before each interruption. The signed battery work equals net line work plus the change in rotor kinetic energy and losses in gears, friction, brakes, windings, controllers and battery. The line calculation uses the tension difference. Tail work is added separately when comparing with the body calculation.
 
+The [starting charge comparison](charge-replay.md) replays the recorded electrical demand with a nearly full pack. Both wearer cases expose energy the model cannot assign.
+
 ## Reproduce
 
 Use the original quiet archive described in the [return study](return-trip.md) and fresh output paths. The [tests](../scripts/test_return_energy.py) use only tracked files.
