@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Back on the floor, but the lines still carry too much at 120 kg",
-  "brief": "All three virtual climbers made the half-metre round trip. At 120 kg each line still carried 159 N instead of 40 N. We are checking drive performance, weight and cost before refining the landing.",
+  "focus": "The robot joint estimate leaves $67 for all missing costs",
+  "brief": "Two robot joints and a battery bring the partial project cost to $1,933 with the regular rope price. Braking, cooling, protection and other costs are still missing. The historical $2,000 comparison is a guide. No purchase is planned.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 378,
+      "title": "What would stopping and holding add to the weight and cost?",
+      "owner": 3,
+      "state": "Next",
+      "source": "joint-cost.md",
+      "ask": "",
+      "finding": "Even the sale example leaves $122.43 for all gaps. The archived $727.10 brake pair is too expensive for that comparison.",
+      "next": "Compare documented alternatives against the virtual return and interruption evidence. Distinguish holding from stopping, preserve missing prices, and stop at a credible cost range or a specific gap requiring another architecture. Do not assume that a robot drive brakes or supports a person."
+    },
+    {
       "id": 377,
       "title": "Can a priced wearable drive and power supply cover the climb?",
       "owner": 3,
-      "state": "Next",
-      "source": "stance-return.md",
+      "state": "Done",
+      "source": "joint-cost.md",
       "ask": "",
-      "finding": "No complete match yet. The compact examples have about 4.5 kg and $450 left for gaps against the assumed mass and historical budget.",
-      "next": "Compare documented output, duration, carried mass and complete costs on one consistent scope. Check existing options first. Stop at a supported candidate or the specific constraint requiring a redesign. Keep unpriced items open. Then revisit body differences, landing, startup and recovery."
+      "finding": "A robot joint pair and pack list for $663.33. The partial inventory exceeds 20.79 kg and needs $1,516.27 in new items at the regular 200 ft price. Low-speed operation, heat removal, braking and battery compatibility are unverified.",
+      "next": "Keep the 30 kg simulation assumption. Treat this as a cost comparison only. Check stopping and holding before refining the wearable layout."
     },
     {
       "id": 376,
@@ -3794,6 +3804,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 377,
+      "text": "Checked six virtual returns against two robot joint manuals. Matching the same 50 m inventory with a longer stock length reduced the estimate by $144.95 at regular price. Only $67.44 remains against the historical target before unpriced functions."
+    },
     {
       "date": "2026-12-14",
       "id": 376,

@@ -12,15 +12,15 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[All three wearer masses came back down, but the 120 kg case still relied heavily on the lines](docs/stance-return.md).** The six adjusted runs finished. At 120 kg the feet recovered only 83% of their original support. We are checking drive performance, weight and cost before refining the landing.
+**[The lighter drive example leaves $67.44 against the historical $2,000 comparison](docs/joint-cost.md).** The partial cost includes the $416.29 already paid. Braking, cooling, protection and other costs remain unresolved. We are checking what stopping and holding would add before refining the layout.
 
 | Major step | Where it stands |
 | --- | --- |
 | Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
 | Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
 | Simulate supported travel | [Three straight climbs](docs/lower-ascent.md) reached half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. |
-| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The [adjusted return](docs/stance-return.md) reaches the final pause. Returning to the original stance, starting from slack and recovery remain open. |
-| Select hardware | Open. [Partial estimates](docs/line-inventory.md) reach 24.7–25.5 kg. The complete weight and cost are unknown. No human use has been approved. |
+| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The [adjusted return](docs/stance-return.md) reaches the final pause. At 120 kg the feet regain 83% of their starting support. Returning to the original stance, starting from slack and recovery remain open. |
+| Select hardware | Open. [Earlier examples](docs/line-inventory.md) reach 24.7–25.5 kg. The [robot joint comparison](docs/joint-cost.md) exceeds 20.79 kg before missing parts. The complete weight and cost are unknown. No human use has been approved. |
 
 <details>
 <summary>Earlier decisions, tests and limitations</summary>

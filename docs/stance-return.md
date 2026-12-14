@@ -37,7 +37,7 @@ As before, use the line tension less the assumed 40 N tail tension, times the mo
 
 The [50 m inventory](line-inventory.md) already counts 25.45 and 25.53 kg for the two examples with a stated rating. They leave 4.55 and 4.47 kg within the simulated 30 kg. The listed purchases would add $1,133.65 and $1,132.38 respectively, bringing the partial project cost to $1,549.94 and $1,548.67 including the $416.29 already spent. That leaves about $450 against the historical $2,000 comparison. Neither amount includes all power, control, protection, site or review costs. Mass includes placeholders for power and electronics. Neither weight nor price is complete.
 
-**Decision.** Pause refinement of this idealised landing. Test whether one documented drive and power combination can cover the modelled demand with a credible weight and cost. If the available evidence falls short, identify which constraint forces a redesign before extending the motion study to more body shapes and disturbances. Keep startup from slack and interrupted returns open.
+**Decision.** Pause refinement of this idealised landing. The [robot joint comparison](joint-cost.md) checks published drive and power data against this motion, weight and cost. If the available evidence falls short, identify which constraint forces a redesign before extending the motion study to more body shapes and disturbances. Keep startup from slack and interrupted returns open.
 
 ## Reproduce
 

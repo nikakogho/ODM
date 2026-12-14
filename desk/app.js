@@ -2065,11 +2065,29 @@ function driveBasket(){
     <p class="fine">A separate, unverified powered ascender listing would cost ${money(p.integrated[1].pairUsd)} for two even if the discount applied twice. Its weight and functions are unknown.</p>
   </section>`;
 }
+function jointPanel(){
+  const j=data['joint-cost'];
+  return `<section class="card inset wide" id="joint-study">
+    <div class="line"><h2>How much is left for the missing parts?</h2>${source('joint-cost.md','Sources')}</div>
+    <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
+    <label for="joint-price">Rope price for the same 50 m inventory</label>
+    <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
+    <div id="joint-result" aria-live="polite">${jointResult('regular')}</div>
+    <p>The partial weight exceeds ${j.partialOverKg.toFixed(2)} kg. Braking, cooling, integration, protection and review remain open. No purchase proposed.</p>
+  </section>`;
+}
+function jointResult(key){
+  const j=data['joint-cost'],r=j.rows[key];
+  return `<div class="line fine"><span>Rope included below</span><b>${money(r.ropeUsd)}</b></div>
+    <div class="line fine"><span>Listed new costs</span><b>${money(r.newUsd)}</b></div>
+    <div class="line fine"><span>Including ${money(j.paidUsd)} paid</span><b>${money(r.withPaidUsd)}</b></div>
+    <p><strong>${money(Math.abs(r.roomUsd))} ${r.roomUsd<0?'over':'left against'} the historical ${money(c.target)} comparison.</strong> Counts one example harness and two limiter allowances. Complete cost unknown.</p>`;
+}
 function budget(){
   const options=data['cost-options'];
   const bridge=data['mass-bridge'],weights=data['mass-evidence'];
   const scope=data['climb-scope'];
-  return `<div class="columns">${gearedPanel()}${driveBasket()}<section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
+  return `<div class="columns">${jointPanel()}${gearedPanel()}${driveBasket()}<section class="card inset"><div class="line"><h2>Separate bench study costs</h2>${source('cost-options.md','Cost review')}</div>
    <p>${esc(options.recommendation)} Prices from ${date(options.asOf)} include the same optional $155 measurement example. Fabrication, testing, delivery and the rest of the wearable remain unpriced.</p>
    ${options.options.map(o=>`<details><summary>${esc(o.name)} <span>+${money(o.subtotal)}</span></summary><p>${esc(o.note)}</p>
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
@@ -2192,6 +2210,7 @@ function render(){
       if($('#window-result'))$('#window-result').innerHTML=driveWindow($('#geared-choice').value,$('#window-share').value);
     };
     if($('#window-share'))$('#window-share').onchange=refreshWindow;
+    $('#joint-price').onchange=e=>$('#joint-result').innerHTML=jointResult(e.target.value);
     $('#geared-choice').onchange=e=>{
       $('#geared-result').innerHTML=gearedResult(e.target.value);
       refreshWindow();
