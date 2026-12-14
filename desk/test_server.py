@@ -97,6 +97,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['band-settings']['moving']['n'], 208)
         self.assertEqual(self.data['band-replay']['sampled']['n'], 8606)
         self.assertTrue(self.data['panel-spacing']['sampled']['full']['retained'])
+        self.assertEqual(self.data['band-joins']['sampled']['28']['upperWaist']['drift']['changed'], 3802)
+        self.assertEqual(self.data['waist-ring']['sampled']['shared']['upper']['total'], 2760)
         self.assertEqual(self.data['torso-markers']['sampled']['n'], 8606)
         self.assertEqual(self.data['torso-holdout']['pooled']['T10']['n'], 662)
         self.assertEqual(self.data['carried-space']['sampled']['n'], 8606)
@@ -123,12 +125,12 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(comparison['survey']['either']['harness']['total'], 943)
         thighs = self.data['thigh-shape']['all']['standing']['1.2']
         self.assertEqual((thighs['bands'], thighs['both'], thighs['bandsOnly']), (694, 466, 228))
-        for name in ('torso-view.js', 'panel-spacing.js', 'balance-view.js', 'thigh-view.js', 'chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
+        for name in ('rig-joins.js', 'waist-ring.js', 'join-view.js', 'torso-view.js', 'panel-spacing.js', 'balance-view.js', 'thigh-view.js', 'chest-view.js', 'arm-view.js', 'hand.js', 'hand-view.js', 'fixed.js', 'carried.js', 'rig-model.js', 'rig-panels.js', 'rig-audit.js', 'leg-audit.js', 'rig-view.js', 'rig-bands.js',
                      'system-view.js', 'body-map.js', 'body-motion.js', 'system-view.css'):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

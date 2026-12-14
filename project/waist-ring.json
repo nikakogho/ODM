@@ -1,0 +1,3430 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/waist_ring.js": "e57df001772cdec23a09bc45705cd068b35821122524194ad3c430c827b9432e",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/waist_ring.py": "3e2961751d6d5085d5408c23a5ce2edcdd46f9f17fb4de6433dba203a318270d",
+    "desk/rig-joins.js": "7080e95cfc847927c6decb821d111b75dc691399308186cf3a314e93e48a2364",
+    "project/band-joins.json": "c1dbae070d803718de6db1041d0eeda835d0b634bc3714f55c68e281c6a29f0c",
+    "desk/waist-ring.js": "bb77472599ce40a3db0841499d13e770f3d24453130bb902194d35847ddb0262",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "n": 8606,
+    "raw": {
+      "drift": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0,
+        "nonzero": 0
+      },
+      "gap": {
+        "median": 0.31978734,
+        "p95": 0.36125705,
+        "worst": 0.36125705,
+        "nonzero": 8606
+      },
+      "midpoint": {
+        "median": 0.24297002,
+        "p95": 0.27447813,
+        "worst": 0.27447813,
+        "nonzero": 8606
+      }
+    },
+    "base": {
+      "drift": {
+        "median": 0,
+        "p95": 5.06350713,
+        "worst": 6.70499302,
+        "nonzero": 3802
+      },
+      "gap": {
+        "median": 0.34712999,
+        "p95": 4.45280732,
+        "worst": 5.70178992,
+        "nonzero": 8606
+      },
+      "midpoint": {
+        "median": 0.26374458,
+        "p95": 4.45287378,
+        "worst": 5.78472859,
+        "nonzero": 8606
+      },
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "upper": {
+        "total": 8606,
+        "added": 0,
+        "cleared": 0
+      },
+      "hip": {
+        "total": 8606,
+        "added": 0,
+        "cleared": 0
+      },
+      "beyond": {
+        "total": 3066,
+        "added": 0,
+        "cleared": 0
+      },
+      "issues": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      }
+    },
+    "middle": {
+      "drift": {
+        "median": 0,
+        "p95": 0.1690633,
+        "worst": 0.97411697,
+        "nonzero": 551
+      },
+      "gap": {
+        "median": 0.31978734,
+        "p95": 0.36125705,
+        "worst": 0.69980037,
+        "nonzero": 8606
+      },
+      "midpoint": {
+        "median": 0.24297002,
+        "p95": 0.27447813,
+        "worst": 0.4035068,
+        "nonzero": 8606
+      },
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "upper": {
+        "total": 8606,
+        "added": 1,
+        "cleared": 0
+      },
+      "hip": {
+        "total": 8606,
+        "added": 0,
+        "cleared": 0
+      },
+      "beyond": {
+        "total": 2642,
+        "added": 0,
+        "cleared": 1224
+      },
+      "issues": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      }
+    },
+    "shared": {
+      "drift": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0,
+        "nonzero": 0
+      },
+      "gap": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0,
+        "nonzero": 0
+      },
+      "midpoint": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0,
+        "nonzero": 0
+      },
+      "peak": {
+        "median": 20.20879927,
+        "p95": 48.60387716,
+        "worst": 100.54343849
+      },
+      "gear": {
+        "total": 0,
+        "added": 0,
+        "cleared": 0
+      },
+      "harness": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      },
+      "upper": {
+        "total": 2760,
+        "added": 1,
+        "cleared": 8566
+      },
+      "hip": {
+        "total": 8606,
+        "added": 0,
+        "cleared": 0
+      },
+      "beyond": {
+        "total": 2636,
+        "added": 6,
+        "cleared": 1232
+      },
+      "issues": {
+        "total": 591,
+        "added": 0,
+        "cleared": 0
+      }
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "n": 4069,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.36125705,
+          "worst": 0.36125705,
+          "nonzero": 4069
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.27447813,
+          "worst": 0.27447813,
+          "nonzero": 4069
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0.87174534,
+          "p95": 5.64098083,
+          "worst": 6.70499302,
+          "nonzero": 2373
+        },
+        "gap": {
+          "median": 0.6509138,
+          "p95": 4.93337368,
+          "worst": 5.70178992,
+          "nonzero": 4069
+        },
+        "midpoint": {
+          "median": 0.57140645,
+          "p95": 4.95481271,
+          "worst": 5.78472859,
+          "nonzero": 4069
+        },
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 4069,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 4069,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1765,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.38684036,
+          "worst": 0.97411697,
+          "nonzero": 478
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.37375439,
+          "worst": 0.69980037,
+          "nonzero": 4069
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.27491373,
+          "worst": 0.4035068,
+          "nonzero": 4069
+        },
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 4069,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 4069,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1459,
+          "added": 0,
+          "cleared": 960
+        },
+        "issues": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 23.92639392,
+          "p95": 59.37894417,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 1528,
+          "added": 0,
+          "cleared": 4038
+        },
+        "hip": {
+          "total": 4069,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1457,
+          "added": 2,
+          "cleared": 957
+        },
+        "issues": {
+          "total": 153,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "01_04": {
+      "n": 4537,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.36125705,
+          "worst": 0.36125705,
+          "nonzero": 4537
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.27447813,
+          "worst": 0.27447813,
+          "nonzero": 4537
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 3.34368441,
+          "worst": 5.5519517,
+          "nonzero": 1429
+        },
+        "gap": {
+          "median": 0.33601208,
+          "p95": 2.98292502,
+          "worst": 4.96047735,
+          "nonzero": 4537
+        },
+        "midpoint": {
+          "median": 0.25529735,
+          "p95": 2.67048835,
+          "worst": 4.88359732,
+          "nonzero": 4537
+        },
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 4537,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 4537,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1301,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.41561435,
+          "nonzero": 73
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.36125705,
+          "worst": 0.47748184,
+          "nonzero": 4537
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.27447813,
+          "worst": 0.3631648,
+          "nonzero": 4537
+        },
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 4537,
+          "added": 1,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 4537,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1183,
+          "added": 0,
+          "cleared": 264
+        },
+        "issues": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 18.34124292,
+          "p95": 34.62072305,
+          "worst": 55.73284405
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 1232,
+          "added": 1,
+          "cleared": 4528
+        },
+        "hip": {
+          "total": 4537,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 1179,
+          "added": 4,
+          "cleared": 275
+        },
+        "issues": {
+          "total": 438,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.31978734,
+          "worst": 0.31978734,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.24297002,
+          "worst": 0.24297002,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.39288757,
+          "worst": 6.13353136,
+          "nonzero": 295
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 4.76183037,
+          "worst": 5.27933483,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 4.73172309,
+          "worst": 5.39126273,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 220,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.00447159,
+          "worst": 0.66118844,
+          "nonzero": 34
+        },
+        "gap": {
+          "median": 0.31978734,
+          "p95": 0.31978734,
+          "worst": 0.42623559,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.24297002,
+          "p95": 0.24297002,
+          "worst": 0.32820904,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 201,
+          "added": 0,
+          "cleared": 90
+        },
+        "issues": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.00766815,
+          "p95": 45.35439804,
+          "worst": 77.77734276
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 208,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 200,
+          "added": 1,
+          "cleared": 90
+        },
+        "issues": {
+          "total": 34,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "smaller-shorter": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.2954111,
+          "p95": 0.2954111,
+          "worst": 0.2954111,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22444928,
+          "p95": 0.22444928,
+          "worst": 0.22444928,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 4.60939603,
+          "worst": 6.70499302,
+          "nonzero": 241
+        },
+        "gap": {
+          "median": 0.2954111,
+          "p95": 3.93552788,
+          "worst": 5.70178992,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22444928,
+          "p95": 3.86850879,
+          "worst": 5.78472859,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 179,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.51058917,
+          "nonzero": 6
+        },
+        "gap": {
+          "median": 0.2954111,
+          "p95": 0.2954111,
+          "worst": 0.32830506,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22444928,
+          "p95": 0.22444928,
+          "worst": 0.22444928,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 131,
+          "added": 0,
+          "cleared": 54
+        },
+        "issues": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.11020324,
+          "p95": 38.29397742,
+          "worst": 61.93653921
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 135,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 131,
+          "added": 1,
+          "cleared": 54
+        },
+        "issues": {
+          "total": 57,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "smaller-longer": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.29097412,
+          "p95": 0.29097412,
+          "worst": 0.29097412,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22107813,
+          "p95": 0.22107813,
+          "worst": 0.22107813,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 4.77782771,
+          "worst": 6.40435664,
+          "nonzero": 279
+        },
+        "gap": {
+          "median": 0.29097412,
+          "p95": 4.14969189,
+          "worst": 5.50175751,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22107813,
+          "p95": 4.07953921,
+          "worst": 5.62976093,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 169,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.3272457,
+          "nonzero": 11
+        },
+        "gap": {
+          "median": 0.29097412,
+          "p95": 0.29097412,
+          "worst": 0.29097412,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.22107813,
+          "p95": 0.22107813,
+          "worst": 0.2273856,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 136,
+          "added": 0,
+          "cleared": 52
+        },
+        "issues": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 19.66765274,
+          "p95": 36.5639999,
+          "worst": 60.32438142
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 138,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 136,
+          "added": 0,
+          "cleared": 52
+        },
+        "issues": {
+          "total": 41,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "smaller-thigh": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.3098786,
+          "p95": 0.3098786,
+          "worst": 0.3098786,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23544149,
+          "p95": 0.23544149,
+          "worst": 0.23544149,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0.07863746,
+          "p95": 5.33846924,
+          "worst": 5.97654943,
+          "nonzero": 342
+        },
+        "gap": {
+          "median": 0.3098786,
+          "p95": 4.68714343,
+          "worst": 5.15455453,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23544149,
+          "p95": 4.77238977,
+          "worst": 5.26858321,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 268,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.24637131,
+          "worst": 0.70741304,
+          "nonzero": 72
+        },
+        "gap": {
+          "median": 0.3098786,
+          "p95": 0.3535458,
+          "worst": 0.45205675,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23544149,
+          "p95": 0.27491373,
+          "worst": 0.33621413,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 253,
+          "added": 0,
+          "cleared": 128
+        },
+        "issues": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 19.8757853,
+          "p95": 50.11684224,
+          "worst": 84.72101035
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 268,
+          "added": 0,
+          "cleared": 654
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 253,
+          "added": 0,
+          "cleared": 129
+        },
+        "issues": {
+          "total": 37,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "larger-shorter": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.34712999,
+          "p95": 0.34712999,
+          "worst": 0.34712999,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26374458,
+          "p95": 0.26374458,
+          "worst": 0.26374458,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.03445279,
+          "worst": 5.51707637,
+          "nonzero": 321
+        },
+        "gap": {
+          "median": 0.34712999,
+          "p95": 4.40215174,
+          "worst": 4.75901845,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26374458,
+          "p95": 4.48742428,
+          "worst": 4.86958583,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 297,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.36597384,
+          "worst": 0.81161328,
+          "nonzero": 79
+        },
+        "gap": {
+          "median": 0.34712999,
+          "p95": 0.41669333,
+          "worst": 0.52555887,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26374458,
+          "p95": 0.32106923,
+          "worst": 0.36908725,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 1,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 284,
+          "added": 0,
+          "cleared": 127
+        },
+        "issues": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.38141034,
+          "p95": 59.67352785,
+          "worst": 100.54343849
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 291,
+          "added": 1,
+          "cleared": 649
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 281,
+          "added": 1,
+          "cleared": 131
+        },
+        "issues": {
+          "total": 36,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "larger-longer": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.36125705,
+          "p95": 0.36125705,
+          "worst": 0.36125705,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.27447813,
+          "p95": 0.27447813,
+          "worst": 0.27447813,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 4.74646969,
+          "worst": 5.21496297,
+          "nonzero": 323
+        },
+        "gap": {
+          "median": 0.36125705,
+          "p95": 4.13122382,
+          "worst": 4.49288253,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.27447813,
+          "p95": 4.21851816,
+          "worst": 4.6591331,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 297,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.34555524,
+          "worst": 0.75242671,
+          "nonzero": 88
+        },
+        "gap": {
+          "median": 0.36125705,
+          "p95": 0.43670952,
+          "worst": 0.48845234,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.27447813,
+          "p95": 0.33630142,
+          "worst": 0.37632443,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 277,
+          "added": 0,
+          "cleared": 117
+        },
+        "issues": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.04823111,
+          "p95": 55.60522677,
+          "worst": 92.18116962
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 291,
+          "added": 0,
+          "cleared": 657
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 278,
+          "added": 1,
+          "cleared": 114
+        },
+        "issues": {
+          "total": 24,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "larger-thigh": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.33432142,
+          "p95": 0.33432142,
+          "worst": 0.33432142,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25401281,
+          "p95": 0.25401281,
+          "worst": 0.25401281,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 4.99899335,
+          "worst": 6.27097967,
+          "nonzero": 243
+        },
+        "gap": {
+          "median": 0.33432142,
+          "p95": 4.36649053,
+          "worst": 5.45225468,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25401281,
+          "p95": 4.2906915,
+          "worst": 5.525898,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 216,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.58738437,
+          "nonzero": 18
+        },
+        "gap": {
+          "median": 0.33432142,
+          "p95": 0.33432142,
+          "worst": 0.42353966,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25401281,
+          "p95": 0.25401281,
+          "worst": 0.32976836,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 165,
+          "added": 0,
+          "cleared": 73
+        },
+        "issues": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.49613202,
+          "p95": 43.90339216,
+          "worst": 74.99249094
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 173,
+          "added": 0,
+          "cleared": 660
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 165,
+          "added": 0,
+          "cleared": 76
+        },
+        "issues": {
+          "total": 45,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "short": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.34484869,
+          "p95": 0.34484869,
+          "worst": 0.34484869,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26201129,
+          "p95": 0.26201129,
+          "worst": 0.26201129,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.66129693,
+          "worst": 6.40678013,
+          "nonzero": 297
+        },
+        "gap": {
+          "median": 0.34484869,
+          "p95": 4.96078122,
+          "worst": 5.51979509,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26201129,
+          "p95": 5.07658469,
+          "worst": 5.58427902,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 259,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.30745168,
+          "worst": 0.97411697,
+          "nonzero": 50
+        },
+        "gap": {
+          "median": 0.34484869,
+          "p95": 0.34484869,
+          "worst": 0.69980037,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26201129,
+          "p95": 0.26201129,
+          "worst": 0.4035068,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 198,
+          "added": 0,
+          "cleared": 123
+        },
+        "issues": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.86641932,
+          "p95": 51.5358025,
+          "worst": 89.42675585
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 212,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 197,
+          "added": 0,
+          "cleared": 124
+        },
+        "issues": {
+          "total": 75,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "tall": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.30467382,
+          "p95": 0.30467382,
+          "worst": 0.30467382,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23148697,
+          "p95": 0.23148697,
+          "worst": 0.23148697,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.20758492,
+          "worst": 6.05505136,
+          "nonzero": 293
+        },
+        "gap": {
+          "median": 0.30467382,
+          "p95": 4.59684154,
+          "worst": 5.31764148,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23148697,
+          "p95": 4.52808303,
+          "worst": 5.35839445,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 200,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.65249495,
+          "nonzero": 25
+        },
+        "gap": {
+          "median": 0.30467382,
+          "p95": 0.30467382,
+          "worst": 0.37901541,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23148697,
+          "p95": 0.23148697,
+          "worst": 0.29319717,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 177,
+          "added": 0,
+          "cleared": 78
+        },
+        "issues": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 19.85530994,
+          "p95": 42.43152993,
+          "worst": 72.81512694
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 189,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 177,
+          "added": 0,
+          "cleared": 78
+        },
+        "issues": {
+          "total": 47,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "light": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.30875714,
+          "p95": 0.30875714,
+          "worst": 0.30875714,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23458942,
+          "p95": 0.23458942,
+          "worst": 0.23458942,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 4.77801408,
+          "worst": 6.67874268,
+          "nonzero": 248
+        },
+        "gap": {
+          "median": 0.30875714,
+          "p95": 4.08316372,
+          "worst": 5.65538539,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23458942,
+          "p95": 4.01343219,
+          "worst": 5.75999721,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 190,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.59182918,
+          "nonzero": 11
+        },
+        "gap": {
+          "median": 0.30875714,
+          "p95": 0.30875714,
+          "worst": 0.39836912,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23458942,
+          "p95": 0.23458942,
+          "worst": 0.23458942,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 141,
+          "added": 0,
+          "cleared": 61
+        },
+        "issues": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.3740974,
+          "p95": 39.68399908,
+          "worst": 66.18683766
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 145,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 141,
+          "added": 1,
+          "cleared": 61
+        },
+        "issues": {
+          "total": 65,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "heavy": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.35383179,
+          "p95": 0.35383179,
+          "worst": 0.35383179,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26883652,
+          "p95": 0.26883652,
+          "worst": 0.26883652,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0.00174534,
+          "p95": 4.84665241,
+          "worst": 5.33781665,
+          "nonzero": 331
+        },
+        "gap": {
+          "median": 0.35383179,
+          "p95": 4.23136965,
+          "worst": 4.62766581,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26883652,
+          "p95": 4.31540134,
+          "worst": 4.79034361,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 301,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.35622263,
+          "worst": 0.73574978,
+          "nonzero": 89
+        },
+        "gap": {
+          "median": 0.35383179,
+          "p95": 0.4352624,
+          "worst": 0.48525457,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.26883652,
+          "p95": 0.33630225,
+          "worst": 0.37449228,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 277,
+          "added": 0,
+          "cleared": 124
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.20589715,
+          "p95": 57.6578236,
+          "worst": 96.17631504
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 290,
+          "added": 0,
+          "cleared": 657
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 277,
+          "added": 1,
+          "cleared": 124
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "hip-broad": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.33601208,
+          "p95": 0.33601208,
+          "worst": 0.33601208,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25529735,
+          "p95": 0.25529735,
+          "worst": 0.25529735,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.5084832,
+          "worst": 6.12807218,
+          "nonzero": 294
+        },
+        "gap": {
+          "median": 0.33601208,
+          "p95": 4.80323876,
+          "worst": 5.18054596,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25529735,
+          "p95": 4.82354073,
+          "worst": 5.36032795,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 259,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0.24169396,
+          "worst": 0.94843586,
+          "nonzero": 42
+        },
+        "gap": {
+          "median": 0.33601208,
+          "p95": 0.33601208,
+          "worst": 0.59317715,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.25529735,
+          "p95": 0.25529735,
+          "worst": 0.37944614,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 225,
+          "added": 0,
+          "cleared": 109
+        },
+        "issues": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 20.72661848,
+          "p95": 52.53453675,
+          "worst": 90.96360587
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 234,
+          "added": 0,
+          "cleared": 655
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 223,
+          "added": 0,
+          "cleared": 111
+        },
+        "issues": {
+          "total": 64,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "chest-broad": {
+      "n": 662,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.30413404,
+          "p95": 0.30413404,
+          "worst": 0.30413404,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23107685,
+          "p95": 0.23107685,
+          "worst": 0.23107685,
+          "nonzero": 662
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 5.35960139,
+          "worst": 6.18758179,
+          "nonzero": 295
+        },
+        "gap": {
+          "median": 0.30413404,
+          "p95": 4.76975274,
+          "worst": 5.45126085,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23107685,
+          "p95": 4.69113154,
+          "worst": 5.44441007,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 211,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.63737832,
+          "nonzero": 26
+        },
+        "gap": {
+          "median": 0.30413404,
+          "p95": 0.30413404,
+          "worst": 0.39154845,
+          "nonzero": 662
+        },
+        "midpoint": {
+          "median": 0.23107685,
+          "p95": 0.23107685,
+          "worst": 0.30053497,
+          "nonzero": 662
+        },
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 177,
+          "added": 0,
+          "cleared": 88
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 19.87960359,
+          "p95": 42.22275475,
+          "worst": 72.65031884
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 186,
+          "added": 0,
+          "cleared": 662
+        },
+        "hip": {
+          "total": 662,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 177,
+          "added": 0,
+          "cleared": 88
+        },
+        "issues": {
+          "total": 33,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    }
+  },
+  "viewer": {
+    "standing": {
+      "n": 13,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.3197873415337713,
+          "p95": 0.3612570493355609,
+          "worst": 0.3612570493355609,
+          "nonzero": 13
+        },
+        "midpoint": {
+          "median": 0.24297001691537842,
+          "p95": 0.2744781296435125,
+          "worst": 0.2744781296435125,
+          "nonzero": 13
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.3197873415337713,
+          "p95": 0.3612570493355609,
+          "worst": 0.3612570493355609,
+          "nonzero": 13
+        },
+        "midpoint": {
+          "median": 0.24297001691537842,
+          "p95": 0.2744781296435125,
+          "worst": 0.2744781296435125,
+          "nonzero": 13
+        },
+        "peak": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.3197873415337713,
+          "p95": 0.3612570493355609,
+          "worst": 0.3612570493355609,
+          "nonzero": 13
+        },
+        "midpoint": {
+          "median": 0.24297001691537196,
+          "p95": 0.2744781296435061,
+          "worst": 0.2744781296435061,
+          "nonzero": 13
+        },
+        "peak": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 7.105427357601002e-15,
+          "p95": 7.944109290391274e-15,
+          "worst": 7.944109290391274e-15,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    },
+    "moving": {
+      "n": 208,
+      "raw": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0.3197873415337713,
+          "p95": 0.3612570493355609,
+          "worst": 0.3612570493355609,
+          "nonzero": 208
+        },
+        "midpoint": {
+          "median": 0.24297001691537842,
+          "p95": 0.2744781296435125,
+          "worst": 0.2744781296435125,
+          "nonzero": 208
+        }
+      },
+      "base": {
+        "drift": {
+          "median": 0.16542197839510786,
+          "p95": 4.167243290294916,
+          "worst": 5.4616846708018985,
+          "nonzero": 109
+        },
+        "gap": {
+          "median": 0.3612570493355609,
+          "p95": 3.741867733381855,
+          "worst": 4.890110239070454,
+          "nonzero": 208
+        },
+        "midpoint": {
+          "median": 0.2744781296435125,
+          "p95": 3.660336567254793,
+          "worst": 4.826751610132169,
+          "nonzero": 208
+        },
+        "peak": {
+          "median": 21.222983072172646,
+          "p95": 37.341883956026535,
+          "worst": 52.006013677028704
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 208,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 208,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 48,
+          "added": 0,
+          "cleared": 0
+        },
+        "issues": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "middle": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0.455577558451877,
+          "nonzero": 4
+        },
+        "gap": {
+          "median": 0.3197873415337713,
+          "p95": 0.3612570493355609,
+          "worst": 0.3612570493355609,
+          "nonzero": 208
+        },
+        "midpoint": {
+          "median": 0.24297001691537196,
+          "p95": 0.2744781296435061,
+          "worst": 0.2744781296435061,
+          "nonzero": 208
+        },
+        "peak": {
+          "median": 21.222983072172646,
+          "p95": 37.341883956026535,
+          "worst": 52.006013677028704
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 208,
+          "added": 0,
+          "cleared": 0
+        },
+        "hip": {
+          "total": 208,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 34,
+          "added": 0,
+          "cleared": 27
+        },
+        "issues": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        }
+      },
+      "shared": {
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "gap": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "nonzero": 0
+        },
+        "midpoint": {
+          "median": 7.105427357601002e-15,
+          "p95": 7.944109290391274e-15,
+          "worst": 7.944109290391274e-15,
+          "nonzero": 0
+        },
+        "peak": {
+          "median": 21.222983072172646,
+          "p95": 37.341883956026535,
+          "worst": 52.006013677028704
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "harness": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        },
+        "upper": {
+          "total": 38,
+          "added": 0,
+          "cleared": 208
+        },
+        "hip": {
+          "total": 208,
+          "added": 0,
+          "cleared": 0
+        },
+        "beyond": {
+          "total": 34,
+          "added": 0,
+          "cleared": 27
+        },
+        "issues": {
+          "total": 13,
+          "added": 0,
+          "cleared": 0
+        }
+      }
+    }
+  }
+}

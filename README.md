@@ -12,9 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[See where the panels meet the waist](http://127.0.0.1:8765/#joins).** Drawing the belt and panels through the same points removed drift in 3,802 drawings. The [new crossing check](docs/band-joins.md) still found panels cutting through the belt on all 13 standing builds. Keep this as a comparison and test ending the panels at the belt edges next.
+
 **Keep the shoulder markers as the reference for torso movement.** They predicted two other back markers more closely in both clips. The [chest comparison](docs/torso-markers.md) did better at the front and exposed 46 additional drawings with a crossing or fold. [Compare recordings](http://127.0.0.1:8765/#torso).
 
-**Separate panel movement from the way the model draws it.** [Compare the back panel](http://127.0.0.1:8765/#panels). Moving the interior points cut the worst edge change from 100.54% to 57.51% with the same endpoints. The [recorded pose comparison](docs/panel-motion.md) still has 591 harness issues. Next check whether the panels stay connected to the moving bands.
+**Separate panel movement from the way the model draws it.** [Compare the back panel](http://127.0.0.1:8765/#panels). Moving the interior points cut the worst edge change from 100.54% to 57.51% with the same endpoints. The [recorded pose comparison](docs/panel-motion.md) still has 591 harness issues.
 
 **Check how the chest and waist move relative to each other.** [See the front panel change length](http://127.0.0.1:8765/#sizing). Nine linked sizes improved the standing comparison on nine of 13 builds versus separate upper and lower choices. During motion, all four tested approaches missed larger changes in the recordings. [Read the results](docs/band-settings.md).
 

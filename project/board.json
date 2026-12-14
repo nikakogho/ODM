@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Do the panels stay connected as the wearer moves?",
-  "brief": "We checked the model against three recorded points. The shoulders predicted both back points more closely, so we are keeping them as the reference. Next we will check whether the drawn panels pull away from the chest, waist or thigh bands.",
+  "focus": "Can the panels meet the belt without passing through it?",
+  "brief": "The new drawing keeps the front and back panels attached at the waist. But even standing still, the panels pass through the belt. Next we will try ending them at the belt edges.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 133,
+      "title": "Can the panels meet the belt without passing through it?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "Connecting the ends still lets the surfaces cross, even on all 13 standing builds. The current model puts both ends inside the height of the belt.",
+      "next": "Test a drawing that ends the upper panels at the top rim and the hip panels at the bottom rim. Match the edges before contouring. Start with standing and the 208 grouped drawings. Compare intersections for each side and panel, folds, equipment overlaps and edge changes against the original and the shared row. Retain only a change that removes standing crossings without introducing new issues, then check recorded poses.",
+      "source": "band-joins.md",
+      "ask": ""
+    },
+    {
+      "id": 132,
+      "title": "Can we draw a shared edge without moving the panels?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "An extra belt row left 551 drawings with drift. Matching the panel edges eliminated it by construction. Upper panels still crossed the belt in 2,760 drawings and hip panels in all 8,606. Six drawings gained a crossing on a panel beyond its first strip next to the belt.",
+      "next": "Keep the shared edge as a comparison only. Preserve the original viewer until the crossing problem is addressed.",
+      "source": "band-joins.md",
+      "ask": ""
+    },
+    {
       "id": 131,
       "title": "Do the panel ends stay with the same points on the bands?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The model draws panels and bands as separate surfaces. A crossing check cannot show whether their connections remain together.",
-      "next": "For Lower bands, match each panel end to the corresponding band surface while standing. Track the same points in each pose, separating initial gaps, drift and nearest-surface distances. Include chest, waist and thighs on both sides. Check 13 builds and 16 grouped poses before the 662 recorded samples. Compare body resolutions where needed and keep geometric results separate from fit.",
-      "source": "rig-bands.md",
+      "state": "Done",
+      "finding": "At the waist, the upper panels shifted relative to the belt in 109 of 208 grouped drawings and 3,802 of 8,606 recorded-pose drawings. Doubling the ring resolution left 3,806. Chest, hip and thigh ends had initial offsets but no detected drift.",
+      "next": "Separate contour correction from the way the belt is drawn between points.",
+      "source": "band-joins.md",
       "ask": ""
     },
     {
@@ -1334,6 +1354,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 133,
+      "text": "Next compare meeting the belt at its rims with overlapping the belt."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 132,
+      "text": "Compared two waist meshes with the original. The separate panel-to-belt check exposed crossings missed by the old harness count."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 131,
+      "text": "Tracked 60 panel endpoints at two resolutions. Only the upper panels moved relative to their band at the waist."
+    },
     {
       "date": "2026-12-14",
       "id": 130,

@@ -1,0 +1,6198 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/band_joins.js": "a4e9b317b52204c317ff539ca465a211f9602ed36a03c102c157f4e42ae2a40c",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/band_joins.py": "f9a5245a1413a1424d007f0d43157368869c5aa6dc868585d1d13da616cac634",
+    "desk/rig-joins.js": "7080e95cfc847927c6decb821d111b75dc691399308186cf3a314e93e48a2364"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "sampled": {
+    "28": {
+      "chest": {
+        "tracked": {
+          "median": 0.30527851,
+          "p95": 0.33208547,
+          "worst": 0.33208547,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "L front",
+            "column": 0
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "larger-shorter",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "L back",
+            "column": 0
+          }
+        },
+        "closest": {
+          "median": 0.30527851,
+          "p95": 0.33208547,
+          "worst": 0.33208547,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "L front",
+            "column": 0
+          }
+        }
+      },
+      "upperWaist": {
+        "tracked": {
+          "median": 0.34712999,
+          "p95": 4.91211882,
+          "worst": 6.52171281,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 1
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 5.06350713,
+          "worst": 6.70499302,
+          "changed": 3802,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 1
+          }
+        },
+        "closest": {
+          "median": 0.34712999,
+          "p95": 4.45280732,
+          "worst": 5.70178992,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 1
+          }
+        }
+      },
+      "lowerWaist": {
+        "tracked": {
+          "median": 0.98788527,
+          "p95": 0.99008626,
+          "worst": 0.99008626,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 2
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "middle",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 4
+          }
+        },
+        "closest": {
+          "median": 0.98788527,
+          "p95": 0.99008626,
+          "worst": 0.99008626,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 2
+          }
+        }
+      },
+      "thigh": {
+        "tracked": {
+          "median": 1.02525827,
+          "p95": 1.02774984,
+          "worst": 1.02774984,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "short",
+            "clip": "01_04",
+            "pose": "hands-in",
+            "panel": "L hip",
+            "column": 4
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "L hip",
+            "column": 2
+          }
+        },
+        "closest": {
+          "median": 1.02525827,
+          "p95": 1.02774984,
+          "worst": 1.02774984,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "short",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R hip",
+            "column": 4
+          }
+        }
+      }
+    },
+    "56": {
+      "chest": {
+        "tracked": {
+          "median": 0.08036399,
+          "p95": 0.08712593,
+          "worst": 0.08712593,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "forward-lean",
+            "panel": "L front",
+            "column": 0
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R back",
+            "column": 1
+          }
+        },
+        "closest": {
+          "median": 0.08036399,
+          "p95": 0.08712593,
+          "worst": 0.08712593,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_04",
+            "pose": "both-forward",
+            "panel": "L front",
+            "column": 0
+          }
+        }
+      },
+      "upperWaist": {
+        "tracked": {
+          "median": 0.08112923,
+          "p95": 4.95854657,
+          "worst": 6.54725422,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 0
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 5.01075675,
+          "worst": 6.58848334,
+          "changed": 3806,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 0
+          }
+        },
+        "closest": {
+          "median": 0.08112923,
+          "p95": 4.44754267,
+          "worst": 5.7028287,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "smaller-shorter",
+            "clip": "01_02",
+            "pose": "right-step",
+            "panel": "R front",
+            "column": 0
+          }
+        }
+      },
+      "lowerWaist": {
+        "tracked": {
+          "median": 0.99694882,
+          "p95": 0.99750939,
+          "worst": 0.99750939,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 2
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "middle",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 4
+          }
+        },
+        "closest": {
+          "median": 0.99694882,
+          "p95": 0.99750939,
+          "worst": 0.99750939,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "R hip",
+            "column": 2
+          }
+        }
+      },
+      "thigh": {
+        "tracked": {
+          "median": 1.01239462,
+          "p95": 1.0135764,
+          "worst": 1.0135764,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "short",
+            "clip": "01_02",
+            "pose": "left-tuck",
+            "panel": "R hip",
+            "column": 4
+          }
+        },
+        "drift": {
+          "median": 0,
+          "p95": 0,
+          "worst": 0,
+          "changed": 0,
+          "worstCase": {
+            "profile": "larger-longer",
+            "clip": "01_02",
+            "pose": "arms-low",
+            "panel": "L hip",
+            "column": 2
+          }
+        },
+        "closest": {
+          "median": 1.01239462,
+          "p95": 1.0135764,
+          "worst": 1.0135764,
+          "changed": 8606,
+          "worstCase": {
+            "profile": "short",
+            "clip": "01_04",
+            "pose": "arms-low",
+            "panel": "L hip",
+            "column": 0
+          }
+        }
+      }
+    },
+    "n": 8606,
+    "harness": 591,
+    "gear": 0,
+    "peak": {
+      "median": 20.20879927,
+      "p95": 48.60387716,
+      "worst": 100.54343849
+    }
+  },
+  "byClip": {
+    "01_02": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.30527851,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.30527851,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.73152343,
+            "p95": 5.49394424,
+            "worst": 6.52171281,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0.87174534,
+            "p95": 5.64098083,
+            "worst": 6.70499302,
+            "changed": 2373,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.6509138,
+            "p95": 4.93337368,
+            "worst": 5.70178992,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98788527,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98788527,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02525827,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.02525827,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08036399,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.08036399,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.82102119,
+            "p95": 5.52814684,
+            "worst": 6.54725422,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0.88036021,
+            "p95": 5.57519849,
+            "worst": 6.58848334,
+            "changed": 2376,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.74333228,
+            "p95": 4.88280793,
+            "worst": 5.7028287,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99694882,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99694882,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01239462,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.01239462,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 4069,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 4069,
+      "harness": 153,
+      "gear": 0,
+      "peak": {
+        "median": 23.92639392,
+        "p95": 59.37894417,
+        "worst": 100.54343849
+      }
+    },
+    "01_04": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.30527851,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "right-bent",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.30527851,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "right-reach",
+              "panel": "L back",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.33601208,
+            "p95": 3.22074375,
+            "worst": 5.42130038,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 3.34368441,
+            "worst": 5.5519517,
+            "changed": 1429,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.33601208,
+            "p95": 2.98292502,
+            "worst": 4.96047735,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98788527,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98788527,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02525827,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "hands-in",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.02525827,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08036399,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.08036399,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "both-forward",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07989074,
+            "p95": 3.35665608,
+            "worst": 5.49782604,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 3.41353616,
+            "worst": 5.5519517,
+            "changed": 1430,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07989074,
+            "p95": 3.12094109,
+            "worst": 4.99400818,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99694882,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99694882,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "left-bent",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01239462,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.01239462,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 4537,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 4537,
+      "harness": 438,
+      "gear": 0,
+      "peak": {
+        "median": 18.34124292,
+        "p95": 34.62072305,
+        "worst": 55.73284405
+      }
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.30527851,
+            "p95": 0.30527851,
+            "worst": 0.30527851,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.30527851,
+            "p95": 0.30527851,
+            "worst": 0.30527851,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.31978734,
+            "p95": 5.24137823,
+            "worst": 5.9184638,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.39288757,
+            "worst": 6.13353136,
+            "changed": 295,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.31978734,
+            "p95": 4.76183037,
+            "worst": 5.27933483,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98812724,
+            "p95": 0.98812724,
+            "worst": 0.98812724,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98812724,
+            "p95": 0.98812724,
+            "worst": 0.98812724,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02525827,
+            "p95": 1.02525827,
+            "worst": 1.02525827,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.02525827,
+            "p95": 1.02525827,
+            "worst": 1.02525827,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08036399,
+            "p95": 0.08036399,
+            "worst": 0.08036399,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "right-reach",
+              "panel": "L back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.08036399,
+            "p95": 0.08036399,
+            "worst": 0.08036399,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07390303,
+            "p95": 5.25958794,
+            "worst": 5.88755932,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.30963947,
+            "worst": 5.93567479,
+            "changed": 295,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07390303,
+            "p95": 4.67782446,
+            "worst": 5.30814658,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99701059,
+            "p95": 0.99701059,
+            "worst": 0.99701059,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99701059,
+            "p95": 0.99701059,
+            "worst": 0.99701059,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01239462,
+            "p95": 1.01239462,
+            "worst": 1.01239462,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 1.01239462,
+            "p95": 1.01239462,
+            "worst": 1.01239462,
+            "changed": 662,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 34,
+      "gear": 0,
+      "peak": {
+        "median": 20.00766815,
+        "p95": 45.35439804,
+        "worst": 77.77734276
+      }
+    },
+    "smaller-shorter": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.28545943,
+            "p95": 0.28545943,
+            "worst": 0.28545943,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 0.28545943,
+            "p95": 0.28545943,
+            "worst": 0.28545943,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "L back",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.2954111,
+            "p95": 4.50016955,
+            "worst": 6.52171281,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.60939603,
+            "worst": 6.70499302,
+            "changed": 241,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.2954111,
+            "p95": 3.93552788,
+            "worst": 5.70178992,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98674801,
+            "p95": 0.98674801,
+            "worst": 0.98674801,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98674801,
+            "p95": 0.98674801,
+            "worst": 0.98674801,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0238862,
+            "p95": 1.0238862,
+            "worst": 1.0238862,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_04",
+              "pose": "left-tuck",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "L hip",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 1.0238862,
+            "p95": 1.0238862,
+            "worst": 1.0238862,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.07523329,
+            "p95": 0.07523329,
+            "worst": 0.07523329,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.07523329,
+            "p95": 0.07523329,
+            "worst": 0.07523329,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.06873013,
+            "p95": 4.56409561,
+            "worst": 6.54725422,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.60939603,
+            "worst": 6.58848334,
+            "changed": 242,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.06873013,
+            "p95": 3.97044372,
+            "worst": 5.7028287,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99665808,
+            "p95": 0.99665808,
+            "worst": 0.99665808,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99665808,
+            "p95": 0.99665808,
+            "worst": 0.99665808,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01174553,
+            "p95": 1.01174553,
+            "worst": 1.01174553,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 1.01174553,
+            "p95": 1.01174553,
+            "worst": 1.01174553,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 57,
+      "gear": 0,
+      "peak": {
+        "median": 20.11020324,
+        "p95": 38.29397742,
+        "worst": 61.93653921
+      }
+    },
+    "smaller-longer": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.28445488,
+            "p95": 0.28445488,
+            "worst": 0.28445488,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R back",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.28445488,
+            "p95": 0.28445488,
+            "worst": 0.28445488,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L back",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.29097412,
+            "p95": 4.66978932,
+            "worst": 6.22776632,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.77782771,
+            "worst": 6.40435664,
+            "changed": 279,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.29097412,
+            "p95": 4.14969189,
+            "worst": 5.50175751,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98717859,
+            "p95": 0.98717859,
+            "worst": 0.98717859,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98717859,
+            "p95": 0.98717859,
+            "worst": 0.98717859,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02298629,
+            "p95": 1.02298629,
+            "worst": 1.02298629,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.02298629,
+            "p95": 1.02298629,
+            "worst": 1.02298629,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.07509785,
+            "p95": 0.07509785,
+            "worst": 0.07509785,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_04",
+              "pose": "left-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.07509785,
+            "p95": 0.07509785,
+            "worst": 0.07509785,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.06756404,
+            "p95": 4.73300513,
+            "worst": 6.30278305,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.77782771,
+            "worst": 6.34279495,
+            "changed": 279,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.06756404,
+            "p95": 4.18187696,
+            "worst": 5.52270019,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99676825,
+            "p95": 0.99676825,
+            "worst": 0.99676825,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99676825,
+            "p95": 0.99676825,
+            "worst": 0.99676825,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01132058,
+            "p95": 1.01132058,
+            "worst": 1.01132058,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.01132058,
+            "p95": 1.01132058,
+            "worst": 1.01132058,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-longer",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 41,
+      "gear": 0,
+      "peak": {
+        "median": 19.66765274,
+        "p95": 36.5639999,
+        "worst": 60.32438142
+      }
+    },
+    "smaller-thigh": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.3040244,
+            "p95": 0.3040244,
+            "worst": 0.3040244,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "left-tuck",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L front",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 0.3040244,
+            "p95": 0.3040244,
+            "worst": 0.3040244,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.3098786,
+            "p95": 5.11701971,
+            "worst": 5.76140023,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0.07863746,
+            "p95": 5.33846924,
+            "worst": 5.97654943,
+            "changed": 342,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.3098786,
+            "p95": 4.68714343,
+            "worst": 5.15455453,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98784765,
+            "p95": 0.98784765,
+            "worst": 0.98784765,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98784765,
+            "p95": 0.98784765,
+            "worst": 0.98784765,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02393469,
+            "p95": 1.02393469,
+            "worst": 1.02393469,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "left-forward",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.02393469,
+            "p95": 1.02393469,
+            "worst": 1.02393469,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08010931,
+            "p95": 0.08010931,
+            "worst": 0.08010931,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.08010931,
+            "p95": 0.08010931,
+            "worst": 0.08010931,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07171754,
+            "p95": 5.12914291,
+            "worst": 5.72451374,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0.11468023,
+            "p95": 5.17774029,
+            "worst": 5.77156645,
+            "changed": 343,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.07171754,
+            "p95": 4.59158637,
+            "worst": 4.96066855,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99693922,
+            "p95": 0.99693922,
+            "worst": 0.99693922,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99693922,
+            "p95": 0.99693922,
+            "worst": 0.99693922,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01176845,
+            "p95": 1.01176845,
+            "worst": 1.01176845,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.01176845,
+            "p95": 1.01176845,
+            "worst": 1.01176845,
+            "changed": 662,
+            "worstCase": {
+              "profile": "smaller-thigh",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 37,
+      "gear": 0,
+      "peak": {
+        "median": 19.8757853,
+        "p95": 50.11684224,
+        "worst": 84.72101035
+      }
+    },
+    "larger-shorter": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.32424544,
+            "p95": 0.32424544,
+            "worst": 0.32424544,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.32424544,
+            "p95": 0.32424544,
+            "worst": 0.32424544,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.34712999,
+            "p95": 4.85218194,
+            "worst": 5.27487285,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 3
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.03445279,
+            "worst": 5.51707637,
+            "changed": 321,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 0.34712999,
+            "p95": 4.40215174,
+            "worst": 4.75901845,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 3
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98886986,
+            "p95": 0.98886986,
+            "worst": 0.98886986,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98886986,
+            "p95": 0.98886986,
+            "worst": 0.98886986,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02702239,
+            "p95": 1.02702239,
+            "worst": 1.02702239,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.02702239,
+            "p95": 1.02702239,
+            "worst": 1.02702239,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08524393,
+            "p95": 0.08524393,
+            "worst": 0.08524393,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_04",
+              "pose": "left-tuck",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.08524393,
+            "p95": 0.08524393,
+            "worst": 0.08524393,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07989074,
+            "p95": 4.87903339,
+            "worst": 5.23214289,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.93463976,
+            "worst": 5.28605179,
+            "changed": 322,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.07989074,
+            "p95": 4.32597179,
+            "worst": 4.67542576,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99719994,
+            "p95": 0.99719994,
+            "worst": 0.99719994,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99719994,
+            "p95": 0.99719994,
+            "worst": 0.99719994,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.013231,
+            "p95": 1.013231,
+            "worst": 1.013231,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.013231,
+            "p95": 1.013231,
+            "worst": 1.013231,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-shorter",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 36,
+      "gear": 0,
+      "peak": {
+        "median": 20.38141034,
+        "p95": 59.67352785,
+        "worst": 100.54343849
+      }
+    },
+    "larger-longer": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.33208547,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 0.33208547,
+            "p95": 0.33208547,
+            "worst": 0.33208547,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.36125705,
+            "p95": 4.50699213,
+            "worst": 4.94385151,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.74646969,
+            "worst": 5.21496297,
+            "changed": 323,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.36125705,
+            "p95": 4.13122382,
+            "worst": 4.49288253,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "right-turn",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99008626,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99008626,
+            "p95": 0.99008626,
+            "worst": 0.99008626,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02674707,
+            "p95": 1.02674707,
+            "worst": 1.02674707,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.02674707,
+            "p95": 1.02674707,
+            "worst": 1.02674707,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08712593,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.08712593,
+            "p95": 0.08712593,
+            "worst": 0.08712593,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_04",
+              "pose": "both-forward",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.08250002,
+            "p95": 4.53719867,
+            "worst": 5.02000547,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.59901636,
+            "worst": 5.07865961,
+            "changed": 324,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.08250002,
+            "p95": 4.15248998,
+            "worst": 4.56333121,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "right-turn",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99750939,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99750939,
+            "p95": 0.99750939,
+            "worst": 0.99750939,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01310034,
+            "p95": 1.01310034,
+            "worst": 1.01310034,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.01310034,
+            "p95": 1.01310034,
+            "worst": 1.01310034,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 24,
+      "gear": 0,
+      "peak": {
+        "median": 20.04823111,
+        "p95": 55.60522677,
+        "worst": 92.18116962
+      }
+    },
+    "larger-thigh": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.30967932,
+            "p95": 0.30967932,
+            "worst": 0.30967932,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.30967932,
+            "p95": 0.30967932,
+            "worst": 0.30967932,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L back",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.33432142,
+            "p95": 4.87283828,
+            "worst": 6.12305361,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.99899335,
+            "worst": 6.27097967,
+            "changed": 243,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.33432142,
+            "p95": 4.36649053,
+            "worst": 5.45225468,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98824009,
+            "p95": 0.98824009,
+            "worst": 0.98824009,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98824009,
+            "p95": 0.98824009,
+            "worst": 0.98824009,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02709492,
+            "p95": 1.02709492,
+            "worst": 1.02709492,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "left-turn",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_04",
+              "pose": "right-reach",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.02709492,
+            "p95": 1.02709492,
+            "worst": 1.02709492,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_04",
+              "pose": "left-turn",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08136537,
+            "p95": 0.08136537,
+            "worst": 0.08136537,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_04",
+              "pose": "left-tuck",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.08136537,
+            "p95": 0.08136537,
+            "worst": 0.08136537,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07721529,
+            "p95": 4.94655747,
+            "worst": 6.19180307,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.99899335,
+            "worst": 6.24031671,
+            "changed": 243,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07721529,
+            "p95": 4.39980324,
+            "worst": 5.46319421,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99703938,
+            "p95": 0.99703938,
+            "worst": 0.99703938,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99703938,
+            "p95": 0.99703938,
+            "worst": 0.99703938,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01326542,
+            "p95": 1.01326542,
+            "worst": 1.01326542,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "R hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.01326542,
+            "p95": 1.01326542,
+            "worst": 1.01326542,
+            "changed": 662,
+            "worstCase": {
+              "profile": "larger-thigh",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 45,
+      "gear": 0,
+      "peak": {
+        "median": 20.49613202,
+        "p95": 43.90339216,
+        "worst": 74.99249094
+      }
+    },
+    "short": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.32905123,
+            "p95": 0.32905123,
+            "worst": 0.32905123,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "hands-in",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.32905123,
+            "p95": 0.32905123,
+            "worst": 0.32905123,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.34484869,
+            "p95": 5.49245634,
+            "worst": 6.17538645,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.66129693,
+            "worst": 6.40678013,
+            "changed": 297,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.34484869,
+            "p95": 4.96078122,
+            "worst": 5.51979509,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98687287,
+            "p95": 0.98687287,
+            "worst": 0.98687287,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98687287,
+            "p95": 0.98687287,
+            "worst": 0.98687287,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02774984,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "hands-in",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.02774984,
+            "p95": 1.02774984,
+            "worst": 1.02774984,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08632846,
+            "p95": 0.08632846,
+            "worst": 0.08632846,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "left-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "both-forward",
+              "panel": "L back",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.08632846,
+            "p95": 0.08632846,
+            "worst": 0.08632846,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.08018707,
+            "p95": 5.5111876,
+            "worst": 5.93351172,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.56251446,
+            "worst": 5.98411384,
+            "changed": 297,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.08018707,
+            "p95": 4.88219391,
+            "worst": 5.31775061,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99669003,
+            "p95": 0.99669003,
+            "worst": 0.99669003,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99669003,
+            "p95": 0.99669003,
+            "worst": 0.99669003,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0135764,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.0135764,
+            "p95": 1.0135764,
+            "worst": 1.0135764,
+            "changed": 662,
+            "worstCase": {
+              "profile": "short",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 75,
+      "gear": 0,
+      "peak": {
+        "median": 20.86641932,
+        "p95": 51.5358025,
+        "worst": 89.42675585
+      }
+    },
+    "tall": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.29184132,
+            "p95": 0.29184132,
+            "worst": 0.29184132,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "left-reach",
+              "panel": "R back",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 0.29184132,
+            "p95": 0.29184132,
+            "worst": 0.29184132,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.30467382,
+            "p95": 5.09349716,
+            "worst": 5.94655372,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.20758492,
+            "worst": 6.05505136,
+            "changed": 293,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.30467382,
+            "p95": 4.59684154,
+            "worst": 5.31764148,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98805437,
+            "p95": 0.98805437,
+            "worst": 0.98805437,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98805437,
+            "p95": 0.98805437,
+            "worst": 0.98805437,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02395977,
+            "p95": 1.02395977,
+            "worst": 1.02395977,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.02395977,
+            "p95": 1.02395977,
+            "worst": 1.02395977,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.07690352,
+            "p95": 0.07690352,
+            "worst": 0.07690352,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "right-reach",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "R back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.07690352,
+            "p95": 0.07690352,
+            "worst": 0.07690352,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07043739,
+            "p95": 5.16019083,
+            "worst": 6.01011079,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.20758492,
+            "worst": 6.05505136,
+            "changed": 293,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07043739,
+            "p95": 4.62132893,
+            "worst": 5.33124665,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99699199,
+            "p95": 0.99699199,
+            "worst": 0.99699199,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99699199,
+            "p95": 0.99699199,
+            "worst": 0.99699199,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0117803,
+            "p95": 1.0117803,
+            "worst": 1.0117803,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_04",
+              "pose": "right-reach",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 1.0117803,
+            "p95": 1.0117803,
+            "worst": 1.0117803,
+            "changed": 662,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "01_02",
+              "pose": "left-reach",
+              "panel": "L hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 47,
+      "gear": 0,
+      "peak": {
+        "median": 19.85530994,
+        "p95": 42.43152993,
+        "worst": 72.81512694
+      }
+    },
+    "light": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.29601564,
+            "p95": 0.29601564,
+            "worst": 0.29601564,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "left-turn",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.29601564,
+            "p95": 0.29601564,
+            "worst": 0.29601564,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.30875714,
+            "p95": 4.66452976,
+            "worst": 6.48640214,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.77801408,
+            "worst": 6.67874268,
+            "changed": 248,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.30875714,
+            "p95": 4.08316372,
+            "worst": 5.65538539,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98617388,
+            "p95": 0.98617388,
+            "worst": 0.98617388,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98617388,
+            "p95": 0.98617388,
+            "worst": 0.98617388,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02506053,
+            "p95": 1.02506053,
+            "worst": 1.02506053,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.02506053,
+            "p95": 1.02506053,
+            "worst": 1.02506053,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.07799183,
+            "p95": 0.07799183,
+            "worst": 0.07799183,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.07799183,
+            "p95": 0.07799183,
+            "worst": 0.07799183,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07201405,
+            "p95": 4.73112347,
+            "worst": 6.47967807,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 4.77801408,
+            "worst": 6.52154,
+            "changed": 248,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.07201405,
+            "p95": 4.10601472,
+            "worst": 5.58983306,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99651101,
+            "p95": 0.99651101,
+            "worst": 0.99651101,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99651101,
+            "p95": 0.99651101,
+            "worst": 0.99651101,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01230099,
+            "p95": 1.01230099,
+            "worst": 1.01230099,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.01230099,
+            "p95": 1.01230099,
+            "worst": 1.01230099,
+            "changed": 662,
+            "worstCase": {
+              "profile": "light",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 65,
+      "gear": 0,
+      "peak": {
+        "median": 20.3740974,
+        "p95": 39.68399908,
+        "worst": 66.18683766
+      }
+    },
+    "heavy": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.32677848,
+            "p95": 0.32677848,
+            "worst": 0.32677848,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.32677848,
+            "p95": 0.32677848,
+            "worst": 0.32677848,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.35383179,
+            "p95": 4.62103802,
+            "worst": 5.0820858,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0.00174534,
+            "p95": 4.84665241,
+            "worst": 5.33781665,
+            "changed": 331,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.35383179,
+            "p95": 4.23136965,
+            "worst": 4.62766581,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "right-turn",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98948258,
+            "p95": 0.98948258,
+            "worst": 0.98948258,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98948258,
+            "p95": 0.98948258,
+            "worst": 0.98948258,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02735354,
+            "p95": 1.02735354,
+            "worst": 1.02735354,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 1.02735354,
+            "p95": 1.02735354,
+            "worst": 1.02735354,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08570137,
+            "p95": 0.08570137,
+            "worst": 0.08570137,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.08570137,
+            "p95": 0.08570137,
+            "worst": 0.08570137,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.08112923,
+            "p95": 4.61507672,
+            "worst": 5.16420503,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0.00515824,
+            "p95": 4.67520595,
+            "worst": 5.22063798,
+            "changed": 331,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.08112923,
+            "p95": 4.1987509,
+            "worst": 4.69158982,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "right-turn",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99735592,
+            "p95": 0.99735592,
+            "worst": 0.99735592,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99735592,
+            "p95": 0.99735592,
+            "worst": 0.99735592,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01338819,
+            "p95": 1.01338819,
+            "worst": 1.01338819,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.01338819,
+            "p95": 1.01338819,
+            "worst": 1.01338819,
+            "changed": 662,
+            "worstCase": {
+              "profile": "heavy",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 33,
+      "gear": 0,
+      "peak": {
+        "median": 20.20589715,
+        "p95": 57.6578236,
+        "worst": 96.17631504
+      }
+    },
+    "hip-broad": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.31101164,
+            "p95": 0.31101164,
+            "worst": 0.31101164,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "L back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.31101164,
+            "p95": 0.31101164,
+            "worst": 0.31101164,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "L back",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.33601208,
+            "p95": 5.35755227,
+            "worst": 5.90552799,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.5084832,
+            "worst": 6.12807218,
+            "changed": 294,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.33601208,
+            "p95": 4.80323876,
+            "worst": 5.18054596,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98681773,
+            "p95": 0.98681773,
+            "worst": 0.98681773,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98681773,
+            "p95": 0.98681773,
+            "worst": 0.98681773,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02748147,
+            "p95": 1.02748147,
+            "worst": 1.02748147,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.02748147,
+            "p95": 1.02748147,
+            "worst": 1.02748147,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_04",
+              "pose": "elbows-high",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08156968,
+            "p95": 0.08156968,
+            "worst": 0.08156968,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_04",
+              "pose": "arms-low",
+              "panel": "L back",
+              "column": 2
+            }
+          },
+          "closest": {
+            "median": 0.08156968,
+            "p95": 0.08156968,
+            "worst": 0.08156968,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07815182,
+            "p95": 5.35964775,
+            "worst": 5.69904543,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.41251749,
+            "worst": 5.75067714,
+            "changed": 294,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07815182,
+            "p95": 4.63142134,
+            "worst": 5.16886713,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "left-tuck",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99667592,
+            "p95": 0.99667592,
+            "worst": 0.99667592,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99667592,
+            "p95": 0.99667592,
+            "worst": 0.99667592,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01344894,
+            "p95": 1.01344894,
+            "worst": 1.01344894,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.01344894,
+            "p95": 1.01344894,
+            "worst": 1.01344894,
+            "changed": 662,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 64,
+      "gear": 0,
+      "peak": {
+        "median": 20.72661848,
+        "p95": 52.53453675,
+        "worst": 90.96360587
+      }
+    },
+    "chest-broad": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.2995865,
+            "p95": 0.2995865,
+            "worst": 0.2995865,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_04",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.2995865,
+            "p95": 0.2995865,
+            "worst": 0.2995865,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.30413404,
+            "p95": 5.24586441,
+            "worst": 6.07944337,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.35960139,
+            "worst": 6.18758179,
+            "changed": 295,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.30413404,
+            "p95": 4.76975274,
+            "worst": 5.45126085,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.98788527,
+            "p95": 0.98788527,
+            "worst": 0.98788527,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.98788527,
+            "p95": 0.98788527,
+            "worst": 0.98788527,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.02407729,
+            "p95": 1.02407729,
+            "worst": 1.02407729,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.02407729,
+            "p95": 1.02407729,
+            "worst": 1.02407729,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.07911593,
+            "p95": 0.07911593,
+            "worst": 0.07911593,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "L front",
+              "column": 1
+            }
+          },
+          "closest": {
+            "median": 0.07911593,
+            "p95": 0.07911593,
+            "worst": 0.07911593,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_04",
+              "pose": "right-turn",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07037445,
+            "p95": 5.31237306,
+            "worst": 6.14280775,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 5.35960139,
+            "worst": 6.18758179,
+            "changed": 295,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.07037445,
+            "p95": 4.75526003,
+            "worst": 5.46233391,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.99694882,
+            "p95": 0.99694882,
+            "worst": 0.99694882,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.99694882,
+            "p95": 0.99694882,
+            "worst": 0.99694882,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.01183585,
+            "p95": 1.01183585,
+            "worst": 1.01183585,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_04",
+              "pose": "hands-in",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_02",
+              "pose": "forward-lean",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 1.01183585,
+            "p95": 1.01183585,
+            "worst": 1.01183585,
+            "changed": 662,
+            "worstCase": {
+              "profile": "chest-broad",
+              "clip": "01_04",
+              "pose": "both-up",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 662,
+      "harness": 33,
+      "gear": 0,
+      "peak": {
+        "median": 19.87960359,
+        "p95": 42.22275475,
+        "worst": 72.65031884
+      }
+    }
+  },
+  "viewer": {
+    "standing": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.3052785135931903,
+            "p95": 0.3320854724269805,
+            "worst": 0.3320854724269805,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.30527851359319036,
+            "p95": 0.3320854724269805,
+            "worst": 0.3320854724269805,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.31978734153377136,
+            "p95": 0.3612570493355609,
+            "worst": 0.3612570493355609,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 1
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.3197873415337713,
+            "p95": 0.3612570493355609,
+            "worst": 0.3612570493355609,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 1
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.9878852675075956,
+            "p95": 0.9900862560801643,
+            "worst": 0.9900862560801643,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.9878852675075955,
+            "p95": 0.9900862560801643,
+            "worst": 0.9900862560801643,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.025258270327647,
+            "p95": 1.0277498445717024,
+            "worst": 1.0277498445717024,
+            "changed": 13,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.025258270327647,
+            "p95": 1.0277498445717024,
+            "worst": 1.0277498445717024,
+            "changed": 13,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "L hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08036399192641012,
+            "p95": 0.08712593363044635,
+            "worst": 0.08712593363044635,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R front",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.08036399192641011,
+            "p95": 0.08712593363044635,
+            "worst": 0.08712593363044635,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.07390303270651102,
+            "p95": 0.08250002306415537,
+            "worst": 0.08250002306415537,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.07390303270651101,
+            "p95": 0.08250002306415535,
+            "worst": 0.08250002306415535,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R back",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.9969488241587179,
+            "p95": 0.9975093941346497,
+            "worst": 0.9975093941346497,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.9969488241587179,
+            "p95": 0.9975093941346498,
+            "worst": 0.9975093941346498,
+            "changed": 13,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0123946215780526,
+            "p95": 1.0135764004315806,
+            "worst": 1.0135764004315806,
+            "changed": 13,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 1.0123946215780526,
+            "p95": 1.0135764004315806,
+            "worst": 1.0135764004315806,
+            "changed": 13,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "stand",
+              "panel": "L hip",
+              "column": 0
+            }
+          }
+        }
+      },
+      "n": 13,
+      "harness": 0,
+      "gear": 0,
+      "peak": {
+        "median": 0,
+        "p95": 0,
+        "worst": 0
+      }
+    },
+    "moving": {
+      "28": {
+        "chest": {
+          "tracked": {
+            "median": 0.3052785135931888,
+            "p95": 0.3320854724269837,
+            "worst": 0.33208547242700137,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 3.78373860493149e-14,
+            "p95": 5.2152817056888175e-14,
+            "worst": 6.19533025912593e-14,
+            "changed": 0,
+            "worstCase": {
+              "profile": "tall",
+              "clip": "viewer",
+              "pose": "left-bent",
+              "panel": "L back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.30527851359318825,
+            "p95": 0.33208547242698283,
+            "worst": 0.3320854724269998,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "L front",
+              "column": 0
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.3612570493355609,
+            "p95": 4.056164224405399,
+            "worst": 5.330155824454184,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0.16542197839510786,
+            "p95": 4.167243290294916,
+            "worst": 5.4616846708018985,
+            "changed": 109,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.3612570493355609,
+            "p95": 3.741867733381855,
+            "worst": 4.890110239070454,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.9878852675075956,
+            "p95": 0.9900862560801643,
+            "worst": 0.9900862560801643,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.9878852675075955,
+            "p95": 0.9900862560801643,
+            "worst": 0.9900862560801643,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0252582703276538,
+            "p95": 1.027749844571711,
+            "worst": 1.0277498445717208,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-reach",
+              "panel": "L hip",
+              "column": 4
+            }
+          },
+          "drift": {
+            "median": 2.3619800355122387e-14,
+            "p95": 3.716314034345946e-14,
+            "worst": 4.443088582587773e-14,
+            "changed": 0,
+            "worstCase": {
+              "profile": "light",
+              "clip": "viewer",
+              "pose": "hands-in",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.0252582703276536,
+            "p95": 1.0277498445717117,
+            "worst": 1.027749844571724,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-bent",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "56": {
+        "chest": {
+          "tracked": {
+            "median": 0.08036399192641264,
+            "p95": 0.08712593363044911,
+            "worst": 0.08712593363046235,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "L front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 3.8641754468595393e-14,
+            "p95": 5.477706574752753e-14,
+            "worst": 7.125003688539304e-14,
+            "changed": 0,
+            "worstCase": {
+              "profile": "hip-broad",
+              "clip": "viewer",
+              "pose": "left-reach",
+              "panel": "R back",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.08036399192641627,
+            "p95": 0.08712593363044911,
+            "worst": 0.0871259336304556,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 4
+            }
+          }
+        },
+        "upperWaist": {
+          "tracked": {
+            "median": 0.11005944013170502,
+            "p95": 4.1211818701223475,
+            "worst": 5.407171805999053,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 0.1654219783951172,
+            "p95": 4.167243290294916,
+            "worst": 5.461684670801894,
+            "changed": 109,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          },
+          "closest": {
+            "median": 0.09314891010631818,
+            "p95": 3.8022688898130625,
+            "worst": 4.926618772793693,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-step",
+              "panel": "R front",
+              "column": 0
+            }
+          }
+        },
+        "lowerWaist": {
+          "tracked": {
+            "median": 0.9969488241587179,
+            "p95": 0.9975093941346497,
+            "worst": 0.9975093941346497,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          },
+          "drift": {
+            "median": 0,
+            "p95": 0,
+            "worst": 0,
+            "changed": 0,
+            "worstCase": {
+              "profile": "middle",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 4
+            }
+          },
+          "closest": {
+            "median": 0.9969488241587179,
+            "p95": 0.9975093941346498,
+            "worst": 0.9975093941346498,
+            "changed": 208,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "arms-low",
+              "panel": "R hip",
+              "column": 2
+            }
+          }
+        },
+        "thigh": {
+          "tracked": {
+            "median": 1.0123946215780522,
+            "p95": 1.0135764004315932,
+            "worst": 1.0135764004316055,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "left-tuck",
+              "panel": "L hip",
+              "column": 0
+            }
+          },
+          "drift": {
+            "median": 2.420713813440026e-14,
+            "p95": 3.79323201676452e-14,
+            "worst": 5.0011652162529623e-14,
+            "changed": 0,
+            "worstCase": {
+              "profile": "larger-longer",
+              "clip": "viewer",
+              "pose": "right-reach",
+              "panel": "L hip",
+              "column": 3
+            }
+          },
+          "closest": {
+            "median": 1.0123946215780548,
+            "p95": 1.0135764004315966,
+            "worst": 1.013576400431608,
+            "changed": 208,
+            "worstCase": {
+              "profile": "short",
+              "clip": "viewer",
+              "pose": "right-turn",
+              "panel": "R hip",
+              "column": 4
+            }
+          }
+        }
+      },
+      "n": 208,
+      "harness": 13,
+      "gear": 0,
+      "peak": {
+        "median": 21.222983072172646,
+        "p95": 37.341883956026535,
+        "worst": 52.006013677028704
+      }
+    }
+  }
+}
