@@ -199,7 +199,8 @@ const rigView=(()=>{
           i%3===1?162+scale*(x-center):x*scale)}));
       }
       find('output').textContent=t===0?'Standing':t===1?'Full pose':slider.value+'%';
-      find('.rig-note').textContent=copy[l];
+      find('.rig-note').textContent=copy[l]+(q.id==='left-bent'&&t===1?
+        ' In this pose the drawn left thumb also crosses the torso. The shoulder result is uncertain.':'');
       find('.rig-mass').textContent='· '+p.massKg.toFixed(1)+' kg';
       const replay=data['rig-replay'];
       const sample=data['rig-bands'].byProfile[p.id];
