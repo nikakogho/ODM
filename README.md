@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Getting into position](docs/contact-entry.md)** is still unresolved. With four wall points in place from the beginning, all six virtual cases eventually held. Only one maintained the required contact throughout. The [90 kg prediction](docs/midpoint.md) and the fixed frame both worked when starting already balanced.
+**[One fixed frame](docs/fixed-entry.md)** held for all six virtual starts when the model [recalculated its starting distance and line lengths](docs/entry-distance.md). The next check is a straight ascent without changing that frame. Fit and adjustment for different body shapes remain open.
+
+In the [original starting pose](docs/contact-entry.md), with four wall points in place from the beginning, all six virtual cases eventually held. Only one maintained the required contact throughout. The [90 kg prediction](docs/midpoint.md) and the fixed frame both worked when starting already balanced.
 
 **[One adjustment for both rows](docs/shared-depth.md)** kept all four wall points loaded in 12 of 12 simulated holds after [softening the contacts](docs/soft-contact.md). The fixed average held in eight. Each setting used prior knowledge of the balanced position. Next we will check a prediction for 90 kg.
 

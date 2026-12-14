@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Five of six models missed contact at the start",
-  "brief": "All six settled into a hold. Only the 120 kg model with 30 kg of gear met the contact rule from the first instant. We will test whether changing the starting distance prevents the gap and reduces the initial force spike.",
+  "focus": "One fixed frame held for all six virtual starts",
+  "brief": "We kept the wall contacts and line attachments in the same place on the frame. The model still set its distance from the wall and line lengths separately. Next we will see whether the same frame works during a climb.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,33 @@
   ],
   "tasks": [
     {
+      "id": 345,
+      "title": "Can the fixed frame complete the half-metre climb?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "All six virtual starts held, but previous ascents used a different contact model and adjusted frame geometry.",
+      "next": "Start from the saved preparation method with fixed frame and line attachments. Verify the reconstructed initial state. Use unchanged drive commands and contact checks in a straight half-metre ascent at both motion steps. Start with the 60 kg model and 25 kg B load, then cover both gear loads and all three masses if the first pair passes. Stop at a failed case or a complete grid.",
+      "source": "fixed-entry.md",
+      "ask": ""
+    },
+    {
+      "id": 344,
+      "title": "Can one fixed frame and one pair of line positions cover the six starts?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "One fixed frame and one pair of line attachment positions kept all four points loaded in every virtual preparation at 60, 90 and 120 kg with both equipment loads. The weakest row carried at least 24.4%. Starting distance and line lengths still varied.",
+      "next": "Carry the fixed geometry into a straight ascent. Keep the calibrated frame as a comparator. The hold does not establish fit or climbing performance.",
+      "source": "fixed-entry.md",
+      "ask": ""
+    },
+    {
       "id": 343,
       "title": "Can a different starting distance prevent the contact gap?",
       "owner": 2,
-      "state": "Next",
-      "finding": "The original pose left both rows clear of the wall at 60 and 90 kg. The simulation then produced a short force spike as contact began.",
-      "next": "Use the initial line reactions to predict a single starting distance for each virtual case before solving the motion. Retain the frame, orientations and attachment positions. Compare against all six original preparations at the same three steps, preserving failed starts and peak sensitivity. Stop before ascent.",
-      "source": "contact-entry.md",
+      "state": "Done",
+      "finding": "All six virtual starts kept contact for four seconds after changing the initial distance and resetting both line lengths. At 60 kg with 25 kg of gear the peak on one row fell from 280.9 to 78.9 N. At 120 kg with 30 kg of gear it rose from 80.5 to 90.4 N.",
+      "next": "Check whether the separate frame adjustment and line attachment settings are still needed with this initialization.",
+      "source": "entry-distance.md",
       "ask": ""
     },
     {
@@ -3454,6 +3474,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 344,
+      "text": "Tested the fixed frame alone, then fixed both line positions. All 30 new preparations held. The six identical midpoint runs were reused. Added public replay inputs for individual cases."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 343,
+      "text": "Predicted each starting distance from the initial forces, recomputed line lengths and ran 18 preparations. All met the contact rule. Five of the six peak row forces fell and one rose."
+    },
     {
       "date": "2026-12-14",
       "id": 342,

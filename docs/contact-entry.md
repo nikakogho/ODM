@@ -28,6 +28,8 @@ The 60 and 90 kg cases began with both rows clear of the wall. At 60 kg with 25 
 - The active preparation previously used to obtain the balanced starts is absent from these four seconds. No floor or brace reacts. We changed no contact rule and kept the failed initial evaluations. A separate diagnostic checks contact throughout the final second plus final speed, rotation, acceleration and joint closure. All six passed this later check. This does not clear any failed start for ascent.
 - At 1, 0.5 and 0.25 ms steps each run checks the accepted state and all four Runge-Kutta stages per step, then the final state. The 13 further initialization audit calls stay outside that count. The first qualifying times agreed within 1 ms. The force spike is more sensitive. At 60 kg with 25 kg of gear, the largest accepted row force rose from 260.4 to 270.7 to 280.9 N as the step shrank. Intermediate stage maxima were 282.7, 282.1 and 282.1 N. The accepted peak is not converged.
 
+The [distance comparison](entry-distance.md) retained the failures above as controls. Changing the starting position and resetting the lines kept all four points in contact. The [fixed frame test](fixed-entry.md) then removed the mass-specific frame and attachment adjustments.
+
 ## Reproduce
 
 Use the [midpoint inputs](midpoint.md#reproduce), the original endpoint trajectories and a fresh output path. Tests read the public results.

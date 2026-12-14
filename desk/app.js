@@ -715,18 +715,25 @@ function contactComparison(){
     <p>Both models carried 30 kg of assumed gear. Passing requires both turn directions at both time steps. All four points stayed loaded. The forces came from virtual points. Their supporting frame was absent.</p>
     ${source('wide-contact.md','See the motion and contact checks')}`;
 }
-function entryPlot(kg,mode){
-  const r=data['contact-entry'][kg][mode];
-  const top=Math.ceil(r.peakN/50)*50;
+function entryComparison(kg,mode){
+  const base=data['contact-entry'][kg][mode], changed=data['entry-distance'][kg][mode];
+  const top=Math.ceil(Math.max(base.peakN,changed.peakN)/50)*50;
+  const shift=changed.shiftMm;
+  return `<h3>Changing the starting distance</h3>
+    <p>The model moved ${Math.abs(shift).toFixed(1)} mm ${shift>=0?'closer to':'farther from'} the wall and reset tension in both lines. The frame setting stayed the same.</p>
+    <div class="entry-pair">
+      ${entryPlot(base,'Original start',top)}
+      ${entryPlot(changed,'Repositioned',top)}
+    </div>
+    <p>Both charts show the first half second, sampled every 5 ms. A dot marks the highest force on one row if it occurred in that window. Peaks use the finest time step over four seconds.</p>`;
+}
+function entryPlot(r,title,top){
   const peakVisible=r.peakMs<=500;
-  const spread=r.peakMax-r.peakMin>=.1?` Peaks ranged from ${r.peakMin.toFixed(1)} to ${r.peakMax.toFixed(1)} N across time steps.`:'';
+  const spread=r.peakMax-r.peakMin>=.1?` Across time steps the peak ranged from ${r.peakMin.toFixed(1)} to ${r.peakMax.toFixed(1)} N.`:'';
   const path=i=>r.samples.map((p,n)=>(n?'L':'M')+(37+p[0]*.53).toFixed(1)+' '+(124-p[i]/top*108).toFixed(2)).join(' ');
-  return `<h3>Starting from the original pose</h3>
-    <p>${r.continuous?'Both rows carried enough force from the first instant.':
-      'The model missed the continuous contact test. Both rows first carried enough force after '+r.firstMs+' ms.'}
-      ${r.lateHold?'Contact held through the final second at all three time steps.':'The final hold needs review.'}</p>
-    <figure class="pulse-chart entry-chart">
-      <figcaption>Wall force in the first half second</figcaption>
+  const outcome=r.continuous?'Held from the start':r.firstMs===null?'Never held':r.firstMs>0?'First met the rule at '+r.firstMs+' ms':'Lost contact or load share';
+  return `<figure class="pulse-chart entry-chart">
+      <figcaption>${title}<br><span>${outcome}</span></figcaption>
       <svg viewBox="0 0 316 151" role="img" aria-label="Row forces, peak of ${Math.round(r.peakN)} newtons on one row during preparation">
         <path d="M37 16H302 M37 70H302 M37 124H302" stroke="#d0dce1" fill="none"/>
         <text x="31" y="20" text-anchor="end">${top}</text><text x="31" y="74" text-anchor="end">${top/2}</text>
@@ -737,8 +744,26 @@ function entryPlot(kg,mode){
         ${peakVisible?`<circle cx="${37+r.peakMs*.53}" cy="${124-r.peakN/top*108}" r="4" stroke="white" fill="#142f45"/>`:''}
       </svg>
       <div><b class="pulse-shared">Lower row (N)</b><b class="pulse-separate">Upper row (N)</b></div>
-    </figure>
-    <p>${peakVisible?'The dot marks the peak':'The peak fell outside the plot'} at ${r.peakMs} ms. One row reached ${r.peakN.toFixed(1)} N at the finest time step. The lines sample every 5 ms.${spread}</p>`;
+      <p><strong>${r.peakN.toFixed(1)} N</strong> peak at ${r.peakMs} ms.${spread}</p>
+      <p>${r.lateHold?'Held for the final second at all three time steps.':'The final hold needs review.'}</p>
+    </figure>`;
+}
+function compareEntryFrames(kg,mode){
+  const options=[
+    ['Adjusted frame',data['entry-distance'][kg][mode]],
+    ['Fixed frame',data['fixed-entry'].frame[kg][mode]],
+    ['Both fixed',data['fixed-entry'].both[kg][mode]]
+  ];
+  return `<h3>Can we simplify the frame?</h3>
+    <p>All six cases held with one frame and one pair of line attachment positions. The model still resets its distance and line lengths for each case.</p>
+    <table class="frame-result" aria-label="Contact during preparation">
+      <thead><tr><th scope="col">Layout</th><th scope="col">Contact</th><th scope="col">Min. share</th><th scope="col">Peak</th></tr></thead>
+      <tbody>${options.map(([label,r])=>`<tr><th scope="row">${label}</th>
+        <td class="${r.continuous?'shift-passed':'shift-separation'}">${r.continuous?'Held':'Failed'}</td>
+        <td>${(r.minShare*100).toFixed(1)}%</td><td>${r.peakN.toFixed(1)} N</td></tr>`).join('')}</tbody>
+    </table>
+    <p>Minimum share is the least either row carried across all three time steps. Peak is the highest force on one row at the finest step.${kg==='90'?' Both fixed layouts are identical at 90 kg.':''}</p>
+    ${source('fixed-entry.md','See the fixed frame comparison')}`;
 }
 function depthResult(kg,mode){
   const variants=kg==='90'?data.midpoint[kg][mode]:{...data['soft-contact'][kg][mode],...data['shared-depth'][kg][mode]};
@@ -751,16 +776,16 @@ function depthResult(kg,mode){
     });
     return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
   });
-  return `${entryPlot(kg,mode)}<h3>Starting already balanced</h3>
+  return `${entryComparison(kg,mode)}${compareEntryFrames(kg,mode)}<h3>Starting already balanced</h3>
     <table aria-label="Weakest row share at ${kg} kg with ${mode==='allocated'?25:30} kg of gear">
     <thead><tr><th scope="col">Rows</th><th scope="col">2 mm away</th><th scope="col">Start</th><th scope="col">2 mm closer</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table>`;
 }
 function depthPanel(){
-  if(!data['shared-depth']||!data['soft-contact']||!data['contact-entry'])return '';
+  if(!data['shared-depth']||!data['soft-contact']||!data['contact-entry']||!data['entry-distance']||!data['fixed-entry'])return '';
   return `<section class="shift-panel depth-panel">
     <h3>Can the model get into position?</h3>
-    <p>Two rows of wall contacts move together. Compare starting with them in place against adding them after the model is already balanced. Both lines start attached and under tension.</p>
+    <p>The virtual body starts with both lines attached. Four points must stay loaded and each row must carry at least 10% of the wall force.</p>
     <div class="pulse-choices">
       <label>Wearer <select id="depth-person"><option value="60">60 kg</option><option value="90">90 kg</option><option value="120">120 kg</option></select></label>
       <label>Gear <select id="depth-load"><option value="allocated">25 kg B</option><option value="reference">30 kg</option></select></label>
@@ -768,6 +793,7 @@ function depthPanel(){
     <div id="depth-result" aria-live="polite">${depthResult('60','allocated')}</div>
     <p>Each percentage shows the smallest share of wall force carried by either row during a four-second hold. Both time steps had to pass. <b>Low</b> means below 10%. <b>Lost</b> means a point unloaded.</p>
     <p>At 60 and 120 kg we knew the balance position beforehand. At 90 kg we predicted the setting from those two cases. The fixed frame also held at 90 kg.</p>
+    ${source('entry-distance.md','Compare both starting distances')}
     ${source('contact-entry.md','See how contact began')}
     ${source('midpoint.md','Check the prediction for 90 kg')}
     ${source('shared-depth.md','Compare the three settings')}
