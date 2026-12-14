@@ -40,7 +40,7 @@ Across 0.5 and 0.25 ms steps, the largest differences in final rise and peak ten
 
 The model puts 55% of wearer mass on the lower segment and adds gear separately. It recalculates segment inertia using the same radii of gyration. It does not locate individual items. Weight alone cannot tell us how a harness fits. The earlier [body overlay](frame-fit.md) used different motion. These virtual runs start already attached and cover no turns, interruptions, ground transition or human use.
 
-The next test will vary the distance from the joint to the upper centre of mass. The [13 drawings](rig-profiles.md) span waist-to-shoulder heights of 348 to 420.5 mm. Their ratios to the middle drawing give a sensitivity range only. They do not establish an anatomical centre of mass.
+The [balance check](torso-hold.md) varies the distance from the joint to the upper centre of mass. The [13 drawings](rig-profiles.md) span waist-to-shoulder heights of 348 to 420.5 mm. Their ratios to the middle drawing give a sensitivity range only. They do not establish an anatomical centre of mass.
 
 ## Reproduce
 

@@ -152,6 +152,46 @@ function sizePanel(){
     <a class="link" href="#sizing">See how a panel changes length ${icon('arrow')}</a>
   </section>`;
 }
+function spanResults(mm){
+  const d=data['size-spans'],r=d.sensitivity[mm];
+  const widths=d.rangesMm.map(([a,b])=>b-a);
+  const rows=[{fraction:1,worstMm:widths},r.two,r.three].map((v,i)=>{
+    const pct=100*v.fraction;
+    const limit=v.worstMm.findIndex((s,j)=>s/widths[j]===v.fraction);
+    const text=i?['Waist','Thigh','Back'][limit]+' · '+v.worstMm[limit]+' mm':'All dimensions';
+    return `<div class="span-row"><strong>${i+1} ${i?'groups':'group'}</strong>
+      <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${pct}" height="1" fill="${i?'#167568':'#8192a2'}"/></svg>
+      <b>${pct.toFixed(1)}%</b><small>${text}</small></div>`;
+  });
+  const message=mm?`With this uncertainty, ${r.three.ambiguous.toLocaleString('en-GB')} records could change groups under the three-group rule and ${r.two.ambiguous.toLocaleString('en-GB')} under the two-group rule.`:
+    'With the recorded measurements, back length limits the two-group result. Waist limits the three-group result.';
+  return rows.join('')+`<p>${message}</p>`;
+}
+function spanPanel(){
+  const d=data['size-spans'];
+  return `<section id="size-spans">
+    <h3>How much variation remains within a size?</h3>
+    <p>We split ${d.n.toLocaleString('en-GB')} survey records by thigh circumference and back length. The bars show the widest remaining range across waist, thigh and back, as a share of that measurement’s original range. Shorter is better.</p>
+    <label>Allow for measurement error when choosing a group
+      <select id="span-error">${[0,1,5,9,10,20,23,30,50].map(v=>`<option value="${v}">${v?'±'+v+' mm':'None'}</option>`).join('')}</select>
+    </label>
+    <div id="span-results" aria-live="polite">${spanResults(0)}</div>
+    <p class="fine">The millimetres show a difference between body measurements. Actual harness adjustment and fit are still unknown.</p>
+    ${source('size-spans.md','Compare the grouping rules')}
+  </section>`;
+}
+function torsoPanel(){
+  const d=data['torso-hold'];
+  return `<details class="source-list" id="torso-check"><summary>Does upper body balance affect the start?</summary>
+    <p>We moved the upper centre of mass closer to the joint and farther away. The distances use proportions from drawings. Each start recalculates the line lengths and wall distance.</p>
+    <p>Smallest share of wall force carried by either row during the four-second hold</p>
+    <table><thead><tr><th>Wearer</th><th>Closer</th><th>Original</th><th>Farther</th></tr></thead>
+      <tbody>${['60','120'].map(kg=>`<tr><th scope="row">${kg} kg</th>${d[kg].map(v=>`<td>${v.continuous?(100*v.minShare).toFixed(1)+'%':'Failed'}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p>The simulation requires at least 10%. This check covers the start only.</p>
+    ${source('torso-hold.md','See the balance check')}
+  </details>`;
+}
 function lowerResults(mode){
   const revised=mode==='lower';
   const holds=revised?data['lower-hold']:data['fixed-entry'].both;
@@ -1040,7 +1080,9 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
-      ${lowerPanel()}
+      ${spanPanel()}
+      ${torsoPanel()}
+      <details class="source-list lower-panel"><summary>Compare two ways to carry 30 kg</summary>${lowerPanel()}</details>
       ${fixedPanel()}
       ${equalPanel()}
       ${returnPanel()}
@@ -1988,6 +2030,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='reach-kg')$('#reach-result').innerHTML=reachResult(e.target.value);
   if(['gap-person','gap-probe'].includes(e.target.id))
     $('#gap-result').innerHTML=clearanceResult($('#gap-person').value,Number($('#gap-probe').value));
+  if(e.target.id==='span-error')$('#span-results').innerHTML=spanResults(Number(e.target.value));
   if(e.target.id==='lower-split')$('#lower-results').innerHTML=lowerResults(e.target.value);
   if(['fixed-person','fixed-load','frame-pose'].includes(e.target.id))
     $('#frame-result').innerHTML=frameFit($('#fixed-person').value,$('#fixed-load').value,$('#frame-pose').value);

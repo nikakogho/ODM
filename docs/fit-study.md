@@ -4,6 +4,8 @@
 
 Among 17 people measured at **70.0 kg**, waist circumference ranged from **775 to 1,000 mm** and back waist length from **400 to 488 mm**. A weight setting alone would miss this variation.
 
+The [joint comparison](size-spans.md) tests the best possible two groups across waist, thigh and back together, then compares three groups and measurement uncertainty.
+
 ## What changes with two sizes?
 
 Each cell gives the widest observed within-group span in millimetres, calculated as maximum minus minimum. These are differences in body measurements. They cannot directly specify equipment dimensions or adjustment travel.

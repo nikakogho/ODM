@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "The revised 30 kg split completed all three virtual climbs",
-  "brief": "Moving 1.01 kg of gear lower changed the starting balance. The model still reached the top at 60, 90 and 120 kg. All three use the same body dimensions. Next we will vary torso length separately from weight.",
+  "focus": "Three base sizes could reduce the adjustment needed",
+  "brief": "Across 5,428 survey records, three groups reduced the widest remaining measurement range to 74% of the original. Even the best two groups needed 87%. That advantage shrinks when measurements vary. Physical fit is still open.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 353,
+      "title": "Would a second choice near a size boundary help?",
+      "owner": 1,
+      "state": "Next",
+      "source": "size-spans.md",
+      "ask": "",
+      "finding": "Seven of the 17 three-group misses had another dimensional match. Each extra base size also adds stock cost.",
+      "next": "Use the same five folds and frozen group ranges. Compare one choice with a neighbouring option near a cutoff. Count avoidable misses, records needing a second check and misses no group resolves. Compare the extra stock allowance under the archived budget separately, without mapping virtual groups to specific products."
+    },
+    {
       "id": 351,
       "title": "Does a shorter or longer torso change the starting balance?",
       "owner": 1,
-      "state": "Next",
-      "source": "lower-ascent.md",
+      "state": "Done",
+      "source": "torso-hold.md",
       "ask": "",
-      "finding": "The three successful wearer masses share one body geometry. The drawings span 348 to 420.5 mm from waist to shoulder. They have not affected the simulated motion.",
-      "next": "Use the extreme and middle shoulder heights in the 13 drawings as ratios for a sensitivity check on the upper centre of mass distance from the joint. Keep mass, inertia and frame fixed. Compare both extremes at 60 and 120 kg against the revised 30 kg holds at all three steps. Report any loss of contact and stop before ascent. Treat the ratios as a proxy only."
+      "finding": "All 12 changed holds kept contact at 60 and 120 kg. Moving the upper centre of mass either way reduced the weakest row share. Its lowest value was 23.6%. The shoulder heights only supplied ratios.",
+      "next": "Keep the original 30 kg model as a reference. Changing one distance cannot establish harness fit. Move the sizing decision to paired measurements."
+    },
+    {
+      "id": 352,
+      "title": "How much adjustment can a second base size save across three measurements?",
+      "owner": 1,
+      "state": "Done",
+      "source": "size-spans.md",
+      "ask": "",
+      "finding": "The best two groups retain 86.8% of the original range on the most demanding measurement. Three groups selected by thigh and back bring this to 73.6%. Of 17 omitted records outside the selected ranges in five folds, seven matched another group.",
+      "next": "Keep three groups as a virtual option and two as the comparison. Check whether a second choice helps when selection readings vary, and what extra stock could cost."
     },
     {
       "id": 350,
@@ -3534,6 +3554,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 352,
+      "text": "Bounded the best two groups across three paired measurements on 5,428 records. Checked three groups, varied both selection readings and repeated the analysis with records left out. Physical fit stays open."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 351,
+      "text": "Compared two upper centre distances with the original 280 mm at both endpoint masses and three preparation steps. All 12 new virtual starts held. No new climb was assumed."
+    },
     {
       "date": "2026-12-14",
       "id": 350,
