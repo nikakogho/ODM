@@ -22,7 +22,7 @@ TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-mo
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion')
 SOURCES = ['rig-profiles.md', 'rig-poses.md', 'rig-adjust.md', 'rig-comparison.md', 'rig-replay.md', 'rig-population.md',
            'rig-bands.md', 'rig-failures.md', 'rig-arms.md', 'rig-coverage.md',
-           'carried-space.md', 'carried-mass.md', 'carried-motion.md', 'carried-balance.md',
+           'fixed-survey.md', 'carried-peak.md', 'carried-space.md', 'carried-mass.md', 'carried-motion.md', 'carried-balance.md',
            'harness-research.md', 'harness-measurements.md', 'harness-chart.md', 'harness-motion-sources.md',
            'harness-design-sources.md', 'harness-shoulders.md',
            'body-regions.md', 'body-registration.md', 'body-lateral.md', 'body-start.md', 'body-balance.md', 'body-sections.md', 'body-motion.md', 'body-crossings.md', 'body-sizes.md', 'system-scope.md', 'full-body-evidence.md', 'full-body-catalogue.md', 'harness-height.md',

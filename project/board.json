@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the same equipment follow different builds?",
-  "brief": "The previous drawing scaled the blocks with height. We are holding their size constant and measuring how far the back panels shift relative to them.",
+  "focus": "What happens when the back panels move?",
+  "brief": "Both original rear layouts cleared two poses across 5,428 builds. Following the panels more closely during a step can create new overlaps. We are checking which part of that motion causes them.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,23 @@
   ],
   "tasks": [
     {
+      "id": 96,
+      "title": "Check panel rotation without the fitted translation",
+      "owner": 2,
+      "state": "Active",
+      "finding": "Following four points closely introduced equipment overlaps.",
+      "next": "Compare rotation alone with torso motion on both recordings, including every complete frame skipped by the original sampling schedule.",
+      "source": "",
+      "ask": ""
+    },
+    {
       "id": 95,
       "title": "Check the missing peak line tension comparison",
       "owner": 2,
-      "state": "Active",
-      "finding": "The two step sizes agreed on the contact result. The earlier output omitted peak line tension.",
-      "next": "Recover the peak from unchanged simulation cases and compare it at both time steps.",
-      "source": "",
+      "state": "Done",
+      "finding": "All four runs reproduced. Peak tension differed by at most 0.032 N across time steps. The disturbed 120 kg case still falls to 8.60% against a 10% minimum.",
+      "next": "Keep the contact failure visible alongside the numerical agreement.",
+      "source": "carried-peak.md",
       "ask": ""
     },
     {
@@ -46,10 +56,10 @@
       "id": 93,
       "title": "Keep equipment size constant across builds",
       "owner": 2,
-      "state": "Active",
-      "finding": "The earlier blocks shrank or grew with the mannequin.",
-      "next": "Compare both assumptions in standing and right step across the paired survey.",
-      "source": "",
+      "state": "Done",
+      "finding": "Across 5,428 sets of measurements in two poses the original rear layouts stayed clear and the side layout still overlapped in every case.",
+      "next": "Use common block dimensions and keep stature scaling as a control.",
+      "source": "fixed-survey.md",
       "ask": ""
     },
     {
@@ -57,7 +67,7 @@
       "title": "Repeat the carried balance comparison",
       "owner": 2,
       "state": "Done",
-      "finding": "Both time steps place the smaller contact at 8.60% under disturbance at 120 kg. The model checks for 10%. Peak tension agreement remains unverified.",
+      "finding": "Both time steps place the smaller contact at 8.60% under disturbance at 120 kg. The model checks for 10%. The peak comparison is now recorded in task 95.",
       "next": "Keep the 120 kg result flagged. The model still needs evidence for the mass and position of actual worn equipment.",
       "source": "carried-balance.md",
       "ask": ""
@@ -974,6 +984,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 95,
+      "text": "Reproduced all four 120 kg cases to recover peak tension. Numerical agreement leaves the contact failure unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 93,
+      "text": "Kept both rear layouts for motion checks after a paired comparison of the two block sizes."
+    },
     {
       "date": "2026-12-14",
       "id": 94,

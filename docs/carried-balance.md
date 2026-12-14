@@ -27,7 +27,7 @@ At each mass, the model recomputes inertia and settles a new equilibrium with th
 | Quiet | 31.63180% | 31.63145% | 0.00382 mm |
 | Disturbed | 8.60048% | 8.59999% | 0.00381 mm |
 
-The disturbed result changed by less than 0.0005 percentage points. Neither time step reached the 10% threshold. In both comparisons, the sampled peak angle differed by less than 0.00000034 radians and the rise difference remained below the existing 2 mm budget. The primary record omitted peak line tension. The [separate script](../scripts/carried_step.py) therefore leaves the 2 N tension comparison unresolved. Full numerical agreement has not been established.
+The disturbed result changed by less than 0.0005 percentage points. Neither time step reached the 10% threshold. In both comparisons, the sampled peak angle differed by less than 0.00000034 radians and the rise difference remained below the existing 2 mm budget. The primary record omitted peak line tension. A [four-case rerun](carried-peak.md) reproduced the archived records and recovered both peak comparisons. The largest difference was 0.032 N, within the 2 N tolerance. The separate contact-share failure remains.
 
 ## Scope and reproduction
 
