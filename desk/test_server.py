@@ -109,6 +109,13 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.data['share-exception']['byModel']['shoulders']['both'], 1783)
         self.assertEqual(self.data['path-clips']['combined']['recorded'], 596)
         self.assertEqual(self.data['path-clips']['combined']['quarter'], 900)
+        rear = self.data['pack-rear']
+        self.assertEqual(rear['original'][0],3611)
+        self.assertEqual(rear['alternative'][0],114)
+        self.assertEqual(rear['replay'][0],18)
+        for k in ('original','alternative','replay'):
+            self.assertEqual(len(rear[k]),rear['firstMm']+1)
+            self.assertEqual(rear[k][-1],0)
         self.assertEqual(self.data['pack-frames']['pivot']['bottom']['any'], 18)
         self.assertEqual(self.data['pack-frames']['n'], 102830)
         self.assertAlmostEqual(self.data['pack-offset']['60']['up'], 40.30042)
@@ -185,7 +192,7 @@ class DeskTests(unittest.TestCase):
             self.assertIn(name.encode(), home)
             self.assertEqual(self.request('/'+name)[0], 200)
         for name in ('thigh-shape', 'combined', 'chest-edges', 'arm-sections', 'leg-conflicts', 'leg-drop', 'leg-gap', 'hand-coverage', 'hand-replay', 'waist-axis', 'waist-tilt', 'waist-joint', 'fixed-motion', 'fixed-between', 'fixed-survey',
-                     'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
+                     'pack-rise', 'pack-frames', 'pack-offset', 'block-volume', 'belt-front', 'chest-rim', 'panel-opposition', 'panel-share', 'path-clips', 'step-replay', 'path-menu', 'turn-check', 'hip-origin', 'head-motion', 'choice-motion', 'shoulder-front', 'panel-exception', 'current-survey', 'belt-curve', 'shoulder-map', 'waist-width', 'waist-rims', 'band-joins', 'torso-markers', 'panel-motion', 'band-settings', 'carried-middle', 'carried-reverse', 'carried-split', 'carried-peak', 'carried-space', 'carried-mass', 'carried-motion', 'carried-balance',
                      'rig-comparison', 'rig-adjust', 'rig-replay', 'rig-profiles', 'rig-poses',
                      'full-body-catalogue', 'system-scope', 'full-body-evidence', 'harness-height',
                      'body-motion', 'body-sizes', 'body-balance', 'body-sections', 'body-crossings',

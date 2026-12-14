@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Find the lowest position that clears the thighs and pelvis",
-  "brief": "Raising the boxes stopped the thigh overlaps in the replay. We found 18 shoulder overlaps that depend on how we track the hips. Next we will check whether a smaller lift works with less change to the centre of mass.",
+  "focus": "Check what happens when the boxes shift or tilt",
+  "brief": "Adjusting height alone left overlaps. Moving the raised boxes slightly farther back cleared the tested drawings. We still need to model what holds them there and how much they move.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,13 +23,63 @@
   ],
   "tasks": [
     {
+      "id": 211,
+      "title": "What happens if the boxes shift or tilt?",
+      "owner": 1,
+      "state": "Next",
+      "finding": "A small change in position made thousands of overlaps disappear. The model assumes perfect alignment and leaves the space between the boxes and harness empty.",
+      "next": "Vary translation and rotation relative to the panels on the challenging poses. Identify the first regions to overlap and compare extra space with the shift in centre of mass. Keep the two hip estimates separate.",
+      "source": "pack-rise.md",
+      "ask": ""
+    },
+    {
+      "id": 210,
+      "title": "Do the same changes work between survey poses?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "On the 13 examples across all 7,910 complete times, moving the raised pair back 4 mm removed all detected equipment overlaps under both motions. The survey needed more space.",
+      "next": "Keep the larger displacement as a virtual control. Check variation beyond fixed movement.",
+      "source": "pack-rise.md",
+      "ask": ""
+    },
+    {
+      "id": 209,
+      "title": "Does more room behind the back change the result?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Moving the raised pair back 10 mm left two survey models with conflicts. At 11 mm none remained across the eight poses, both grids, both motions and both hip estimates. This assumes empty space between the boxes and harness.",
+      "next": "Check the same displacement on the full recorded motion.",
+      "source": "pack-rise.md",
+      "ask": ""
+    },
+    {
+      "id": 208,
+      "title": "Would individual height adjustment solve the problem?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "Even choosing a separate height for each model with advance knowledge of all eight poses left 3,516 models with conflicts using the original hip estimate and 110 with the alternative.",
+      "next": "Retain height for comparison and vary the distance behind the wearer.",
+      "source": "pack-rise.md",
+      "ask": ""
+    },
+    {
+      "id": 207,
+      "title": "What changes when more body shapes try the hardest poses?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "Five additional poses exposed lower-body overlaps on 41 of 5,428 survey models at the earlier 127 mm result. At full height, harness crossings affected 3,611 models with one hip estimate and 114 with the other.",
+      "next": "Keep both tracking estimates in comparisons. Test whether a separate setting for each model can resolve the conflicts.",
+      "source": "pack-rise.md",
+      "ask": ""
+    },
+    {
       "id": 206,
       "title": "How far do the boxes need to rise to clear the thighs and pelvis?",
       "owner": 1,
-      "state": "Next",
-      "finding": "The halfway position crossed the pelvis in two sampled drawings with panel rotation. It crossed the left thigh on 138 survey models in the bent-elbow pose. The highest position moved a large mass up and left a few shoulder flags.",
-      "next": "Compare intermediate heights on the full recordings and the survey poses. Find the lowest tested rise that matches the thigh and pelvis results on both grids under both motions. Count any new shoulder or waist cases and compare the change in centre of mass.",
-      "source": "pack-frames.md",
+      "state": "Done",
+      "finding": "A 127 mm rise removed detected lower-body crossings on the three survey poses and the full replay of 13 example builds. It kept the 18 shoulder and one waist flags. The survey poses underestimated the rise needed in motion on 12 builds.",
+      "next": "Transfer the limiting moments to the survey before choosing a height.",
+      "source": "pack-rise.md",
       "ask": ""
     },
     {
@@ -2084,6 +2134,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 210,
+      "text": "Verified the rearward comparison against every complete recorded time on 13 builds. The survey remained the stricter test."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 209,
+      "text": "Added an interactive comparison of rearward movement and the two hip estimates to the equipment view."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 208,
+      "text": "Checked every height between the original centre and the raised position. Individual height choices still left overlaps in every mass band with the original hip estimate."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 207,
+      "text": "Replayed five challenging moments across the survey and repeated three with an extra waist marker."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 206,
+      "text": "Compared the full range of heights on both mesh grids and verified the earlier sampled and complete counts."
+    },
     {
       "date": "2026-12-14",
       "id": 205,

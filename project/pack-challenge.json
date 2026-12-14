@@ -1,0 +1,838 @@
+{
+  "sources": {
+    "scripts/block_volume.py": "227e9681db2f55cfa60536c729eb10c32e4bff13abc2606c7e82a57dac8d0f90",
+    "scripts/block_volume.js": "a5261efa3799ae96a4fa8aff176b6c57eba771c445e89179decce2bba65f6a8b",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/carried-mass.json": "1930977ed85b5c9c762312d67be440c2b6774b1b4c2490379de9c6bc15315a7f",
+    "scripts/carried_mass.py": "1a1d53fd9e0bae275a3facb81b11bd2836015316fce1c4979222924bc830132c",
+    "scripts/climb_scope.py": "50b9f0cf78f34c85679a3b03a225836831b24d5231dabee87ab2c78453470e1a",
+    "scripts/mass_bridge.py": "434e703fe58a8508ab004308d421e1a34acdd81e250c59d203ecf4ea3cd19044",
+    "work/n10-disconnect-package-v2/candidate.json": "d6dee110c5249c0b0a8465630c946f600dfc54d9228faaabc13bb8ed1954cc7c",
+    "work/n10-battery-layout-v1/candidate.json": "5d52e310cd4d2fdaf48174df5d6fe495b5a9f806d2fdf75028a1bbdd6a4698ea",
+    "scripts/block_fit.py": "a7c6836aa8c31897a46b5fd2d25b5bbc403ff684b8636997258e7aa42f7ae6f5",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/thigh_choice.js": "6acb7c304e7a69c2674483e96d90bc33806386e3390792b5f2267476ac0afcac",
+    "scripts/thigh_choice.py": "29518842c9917fcfbd935bd7c206fbe171387a25e1559c359007c17fbe1376f4",
+    "desk/thigh-choice.js": "1b5d931947b182045403e45a1ebaf94fccc16fba49776ec91cac194291c0b724",
+    "desk/leg-audit.js": "deccbf34e06d1b7e7fa00a15b08500a6b86c660c9f5fbf086ba7acfe28234470",
+    "scripts/waist_rims.js": "55b07ee599f9274c1572a487a4119cae986a82e37a5608c4bd792b9ee29522c6",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "scripts/rig_adjust.js": "36db02031bfc3f484f15e571a0ebac2cbe75c0bffbf530bbb90cad3b9511ba32",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/thigh-shape.json": "cf8953984ddaf4a9dc39a816aca2a16db3e97f061966beda003d1495f813b6a9",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf",
+    "scripts/turn_check.py": "0f4d41214f381e53b80e44a2b80915c247495808c4eb68b2a37baee87a4c01a8",
+    "scripts/turn_check.js": "7e25e4b1dad2841d3fd9596417c9351cfc3f729bb1b5a352efefdd6083d9971c",
+    "scripts/leg_drop.js": "064d4d54714bfc68346457c5eafb44dd1e53326b69fb440d29e4f7b2f527fb87",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "project/leg-drop.json": "7d44e484dd718359c30327840a1cc7ee2cbc3108bd1008d1c23fd6949ca1f384",
+    "project/thigh-choice.json": "c1e8d0351aabacda643b8aabb7b4bfe377a5c0a866437617db9709a2cabcfcfc",
+    "scripts/path_run.py": "4fce722d49ff0cb17475dc4611012c65c9c420303c77a0757119936ff31e1986",
+    "scripts/path_menu.js": "e1c2a7f421df58714aee01b70374dba995e4c8732e634123178c7fa0e29dfe90",
+    "scripts/band_settings.js": "351d70bf8e179bb75ac8ce6839676c4f8d39f7a96886d5fdd97ebb8d4fd228b1",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/path_menu.py": "8793dbd1592bd8a83fcc95b96ea6fad6d72b627d4d46354a4ddbb64e31a38aa4",
+    "scripts/path_span.py": "d0ded16e37967385a0a0699f418bcc9f2b02da62e83ec0afcb7f8df0b274c764",
+    "project/path-menu.json": "b104fd2ea54690b69c9fdbdbfbc880c047acc61d9f39c4b256325d9d38d4621d",
+    "work/fit-forms-v1/protocol.json": "b812e54871640d834d54bb490eb3397c46bee73bc81e8cb798504a0b91616abf",
+    "scripts/path_axis.js": "d6238942476dde64664db4229b70f04b5f4d08275683e5bb6a22c3507d1092f6",
+    "scripts/axis_run.py": "6554c13519724bef3faba59910674aed15e6a424355f325c08644bdae2a46b52",
+    "project/path-span.json": "dd5750bd3891ae2a88cfe05928bd4aebd71f6f7b80a329b9dd6cb24989f06131",
+    "scripts/path_axis.py": "f580df4a0b82141514bdb6652907b060a7e209b7c947ca986f857f48839a0222",
+    "scripts/path_fallback.py": "54af0335d4c3e84e79a7afdb0ffbb253706503df9738e75872722b27b39cae4a",
+    "project/path-axis.json": "4fc94cf41a96bce7fcfa3cefb314ed8629a636022311f6cf71c4bf4e97913ca6",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "scripts/path_clips.js": "3c876fbdddf41705d36a3c1131651caf760202ae35543c560ac842e4dc46be0e",
+    "scripts/clip_run.py": "922e9a03513f39859d2ef803ae2781d72027266954a694350e69188e74aae3a7",
+    "project/path-fallback.json": "d57f074167bc8c1e0054eb57119f0e8193e20fa194bacb7b208a2be1aec468f4",
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/torso_markers.js": "40b16c38d1154b53655c956662d9a50441ae8b4806ba62813cf90cfc3f654465",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+    "scripts/torso_markers.py": "5f9721cbe6ca079ed4071eb1df53f7bea5d5dcf398c22bb7705c3d5ad7127ad9",
+    "project/panel-spacing.json": "6fccc1f7efcb74703c00d418c9c5f380cb2c89ab95d6e9fb392d755ecaafc65d",
+    "scripts/share_run.py": "e3847c6d186ff42e955ec48feceff7da4fb1de86c403e41259adb86f3213d04c",
+    "scripts/panel_share.js": "fe2060e6ca0e0af8d5ee5e11beb7573082ded7fac43f4998725fa9b8cf552f7a",
+    "project/torso-markers.json": "9901219ed7b3368af67b5fe60f8c971d6cff72e0ba33867616e2edac9881200d",
+    "scripts/share_grid.js": "c948dceec8ee8f313ac7cad06556c17dc2e2be2c33fe3f43edf5a25592ae046a",
+    "scripts/grid_run.py": "7c397d890e26ac0cb5f04bcfb58ba5fa8fe8daab95fefe3f1ec02f284959f855",
+    "desk/panel-lengths.js": "ee7ee1809e062e61eb4b06ba9fc5c419685d69e1623fa46105ca434712b06fb2",
+    "scripts/share_exception.js": "c64c5172120509fa26a401a50357b2b7737c2147e107d51860c3da84da4e8cb9",
+    "scripts/exception_run.py": "ac9025cc15398899a964d0b0800c31cdbb02a249c8f6a523a0d0bdf824b5787b",
+    "project/share-grid.json": "4cfb4cd8377742c5f660b94746d109d0c7e50fa40a44c0e49d0510a92cfe29d8",
+    "scripts/share_grid.py": "bd8a8a9c26831a7ba4b4bb8207867a6c4be12d30449df5dd20683468ecdf4fc6",
+    "scripts/share_exception.py": "ac82630df9b042346589881fabd9b35de13d68e537a7fe049db875b2522b84e4",
+    "scripts/panel_opposition.js": "dce64b94adb007d9e09d100ed89fb71edf76718eca98e10b40a53a37fadb358f",
+    "scripts/opposition_run.py": "87b768fe686ea3ba88f15691d1c48da97f4dddd2394ce400719006954288b073",
+    "desk/panel-opposition.js": "2f643135c51370773c479fb6c3574b23bc82b7935fa673e458702762abf9db1f",
+    "project/share-exception.json": "099fe216ac75dfaa37e425a6c763bed14a00251317f5626a98f00fe88406aa16",
+    "scripts/panel_opposition.py": "aba8a0bcfc4ae06dfd3011937e0b2bee0def334dfdf6b08483e47580af2ca5b7",
+    "desk/panel-relax.js": "7a36350f16a0aa189d7a839e0b702abc4518b42259c2b59f676d427fc6b39697",
+    "scripts/relax_panels.js": "f8a3a849e9120faaebc276c24fb51182cc3c1748bab648de29fe38b509674a04",
+    "scripts/relax_run.py": "9bedd118de20e10e8e0d9929f2111578688433b901c855de5ef89716600e6553",
+    "project/panel-opposition.json": "907a61fa75aebcc5e001b13141be054d6229abdc5cdf0e93dfad3cb64cbab10d",
+    "desk/chest-rim.js": "19851b0d048a9a0664bdfcf80c5e398142e6c11deff47ec6bc6dd68e3ccdd087",
+    "scripts/chest_rim.js": "730a113b8d6180e596960528480eb91b2ad3deb834b607cb7e84928c37029728",
+    "scripts/chest_run.py": "112c3231c4ed4b79411b9d38c4b1879bf9044a7f0683af346edbba0305f22847",
+    "scripts/relax_panels.py": "3d128ef20c6796a141e4e0aba1feebe3a4e8fcef949ce50ddbae753bfc4e5aaa",
+    "project/relax-panels.json": "81a78fb7997f33dd1ac93c237f9806c6bef3f456beee5242cf55da79ae73421a",
+    "scripts/chest_rim.py": "370d8a495b71f20fbe83b57492d8629b5137e35dad4cf27cd9f6a120f139edb4",
+    "scripts/chest_sample.py": "517d38102cf554181e74465f8daa86b5aff92342e36f0594cf4576f4b346638f",
+    "scripts/rim_sample.py": "8aaa8af39b5d44b139edb9de78906bf7b921873824f2c7561782199cadfa469e",
+    "project/rim-sample.json": "b6ed53b4d83aada6efbc710d101c56a104100cee023e94d9f35ae41b30bf8fe0",
+    "scripts/density_run.py": "a18a43c13c829abd973cc44e050e3e0923abc92f78625a22eeb6135b95808de5",
+    "scripts/rim_density.js": "31a3d5acd076b490b16bbdc4154472e83db10b0b083387d3dda1baedffdabfb2",
+    "scripts/rim_density.py": "8014ccdf43e5dd8f4636cca13585f79f9757d99dcf94646362452198aafedf69",
+    "project/rim-density.json": "17207482f5e994fc7614ff1276ec1fc0bd3deb00ad85c97a47524f302db53a17",
+    "scripts/order_run.py": "e9bc379774580e90b7b4b3fe860cc399759968eb6be2d4117e76e2c45a0e81b9",
+    "scripts/band_order.js": "ba3975bf1f1f670eb963001bf916d93b2c9fa1043e7cd5f1f91968cb6b325e75",
+    "desk/belt-front.js": "e97c1364229f598a5b24cea8bf112b914de262e59b65cd652c78e34fca410c1e",
+    "scripts/front_run.py": "ce92ef0997b2773e27d4695258fad7943cac8648acd33689da7eae5d3b15720e",
+    "scripts/belt_front.js": "0b88c257aece33172f6d09f1a228a92f2a12fa5df62110805c6e551a3bfa6067",
+    "scripts/band_order.py": "2f13597eb8f0432ed82942aeacb175cf1ddfd68bbe807e1f7165fe7641ea3e5a",
+    "scripts/belt_front.py": "bd7f8c11d75ea34b1f135af7add9a56bc110f2f9fbe4181544a5fc4638122520",
+    "project/band-order.json": "6100b598eb4807a6921cb0f1693b57c17bdca0d1eac5f0324025c1538fa0cfc3",
+    "scripts/front_motion.js": "a3e2e2b4b297c2ffbcf3d5cd088aa1c59b274c2e708eccf0a4765db8109ded0c",
+    "scripts/front_trials.py": "d926ca70d3d4855dd301ca173387af4b817f036ed7455c969544cd330c4c45af",
+    "project/belt-front.json": "cc1a2fecc1017840a6545e2abcd1c9c93f87461a4bdec80c2779e8c2cbac1b77",
+    "scripts/front_motion.py": "55a43c034cf87c2c8711c82e27375fe7a0f8cd8e335fce1d8b3a3999dfe70c0e",
+    "project/chest-rim.json": "b5d05cef30ae5ffad3682308403eb1525d4dd89c8a453fb3e4add26e7032d1f7",
+    "scripts/space_trials.py": "468f0c6d4b799282ba65330418f5eed2688c893c6a8b97369872af2c8ef9bb3c",
+    "scripts/pack_motion.js": "e7ea7cc1b3469f3b76b2b4131f1ad06a81349cc721653006030e22f0f5dbaab9",
+    "desk/pack-size.js": "b0cb63680c00ef71c7bf146c2174cb88a8dcd3e9c6b6685b8147e3204a920b9e",
+    "project/block-fit.json": "8a63703598d4767c6604f3b05dc5ac4a02157b5f98e2769a0ee856f83cbcac26",
+    "project/front-motion.json": "19ee6c9c539da6e2127775ec11e7271afe1427a9c70bfa939e6403c720b501a6",
+    "scripts/pack_motion.py": "d30eb3618036a5a7acd8d74007fbf5dc01286b2f3800563695eeac94ac6bb638",
+    "project/pack-motion.json": "15cfb42f2e357890b8517ce662613aaa8d3e8989af287b879bba0db698511a0a",
+    "scripts/pack_pose.js": "d62e05c44b3b8bf1b2ea606c0aa7b657ab618916e5685cc580835378921e5d0b",
+    "scripts/pack_screen.py": "504529299a22ed2f9be254aed1384bbeb09b8f93801a307e43604e684cd0de4d",
+    "scripts/pack_pose.py": "a3a2147e66a8a7f9a557a9c966e3e6f58dea0df0847d2ae8be0ec87777b5aba5",
+    "scripts/height_trials.py": "b1627a86a37046809ab2e7b8011bd904adca69df9155f21da6634f619839e8c7",
+    "scripts/pack_height.js": "48b1d6d09ba27d68beeac21eb594ff519c401db247cdf8823b99f938557ead39",
+    "project/pack-pose.json": "fc9278cff6ca64a9cfcfb5329b989a5f63daac94f5652c8d827f64eee48b6373",
+    "scripts/pack_height.py": "47e51192556e59f4db360d818d08ef7125ca3425ca746f9c7a3176a9e93d3f90",
+    "scripts/fixed_between.py": "d9ca3658993f077f16674d95a0ee865d8b68d8cd79ad8962baee4f68a9eda35d",
+    "scripts/fixed_between.js": "e8cf350e41d96a5d29c8b2662bbefd86ded7c063e0908bfb27386d4a087f424c",
+    "scripts/fixed_motion.py": "572e493a8969d72554d7cae5dc0e89df27ac8a4f69a25dc6207ed10e61b08b36",
+    "scripts/pack_frames.js": "a3d08d18d083146819d0164591088d26b248accd7c35e42479f476f38a77e251",
+    "scripts/frame_trials.py": "3e370f8549e961b23dc840cf430c0bc385796bff580b2a083954b198ec480947",
+    "project/pack-height.json": "cc566546efbb73de2c35ba94ab48382a3878abc2e679e8b9886be9b8a2fc5c6b",
+    "scripts/pack_frames.py": "8103b9b8ebe7b28bbce5eacf4e6026aa1544421d3e6ecbd40b41f345667cfae2",
+    "scripts/pack_offset.py": "1eda7b8dc2d29320ca21edb8080e2112d0949e706a041626668160d0bbd659fd",
+    "project/pack-frames.json": "f5f1906c87c1addc33afb4c1f7a832f5049a2e3c3d551e9b26ae6a9b69a28ffa",
+    "scripts/rise_trials.py": "686a00cb744c3e42b3c6cca164dcbfa4d46229a676c33685aa9b5cf4701d4825",
+    "scripts/rise_windows.js": "1532e1f0c70e1e4c8d421824ff729fc3d4ff9cdd734604d96a3d2b651510cf01",
+    "project/pack-offset.json": "b563dfca6053fae4aaea3cc8747792414c54310c6af2d1a10a1006623b399e94",
+    "scripts/pack_rise.py": "f65f52d4ee2b5c0aad208749363fb8d455b51b6c6c1dd4fb83ff3428f711b0cf",
+    "scripts/pack_markers.py": "9e139155b4ca9bfc29c7fffb3890294250b976616e5f5bcd1331725f0ee32c71",
+    "project/pack-rise.json": "c8fe5416f84dc84aeb2d539b10103136485e0ee32bfc9feffa3d1d98f2646431",
+    "project/pack-markers.json": "78e3b9695fa9544ef40561b5be500a992a58de0b0e9ca452c6c068fb03806944",
+    "scripts/challenge_trials.py": "d9e92eb6aee551ffd2628b320e00870ba73b66500e4ef1ea65123046db2b7d54",
+    "scripts/rise_challenge.js": "398112dda9907aad957e904f50b6180620bb389b2ecdc74934883a961f5a5c31",
+    "scripts/pack_challenge.py": "ae67dc8287c3d4849afad2e0cb96e30882c267486fd8ffb51a9ac5c24f5fbc95"
+  },
+  "examples": {
+    "middle": {
+      "replayMm": 40.75439,
+      "representativeMm": 31.22756
+    },
+    "smaller-shorter": {
+      "replayMm": 54.19771,
+      "representativeMm": 44.06403
+    },
+    "smaller-longer": {
+      "replayMm": 44.1871,
+      "representativeMm": 34.61763
+    },
+    "smaller-thigh": {
+      "replayMm": 27.44998,
+      "representativeMm": 7.86615
+    },
+    "larger-shorter": {
+      "replayMm": 110.37186,
+      "representativeMm": 26.39397
+    },
+    "larger-longer": {
+      "replayMm": 0,
+      "representativeMm": 0
+    },
+    "larger-thigh": {
+      "replayMm": 109.43182,
+      "representativeMm": 44.81029
+    },
+    "short": {
+      "replayMm": 62.61729,
+      "representativeMm": 48.37541
+    },
+    "tall": {
+      "replayMm": 25.04301,
+      "representativeMm": 14.69022
+    },
+    "light": {
+      "replayMm": 86.57477,
+      "representativeMm": 57.81615
+    },
+    "heavy": {
+      "replayMm": 15.4175,
+      "representativeMm": 1.7342
+    },
+    "hip-broad": {
+      "replayMm": 89.12642,
+      "representativeMm": 48.97617
+    },
+    "chest-broad": {
+      "replayMm": 40.0833,
+      "representativeMm": 30.35573
+    }
+  },
+  "n": 5428,
+  "poses": {
+    "01_04-7": {
+      "0": {
+        "any": 4533,
+        "lower": 4533,
+        "byName": {
+          "L thigh": 4309,
+          "L thigh band": 1033,
+          "Pelvis": 2129,
+          "R thigh": 562,
+          "R thigh band": 217
+        }
+      },
+      "127": {
+        "any": 37,
+        "lower": 37,
+        "byName": {
+          "Pelvis": 37
+        }
+      },
+      "139.3": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      }
+    },
+    "01_04-14": {
+      "0": {
+        "any": 4571,
+        "lower": 4571,
+        "byName": {
+          "L thigh": 4360,
+          "L thigh band": 1043,
+          "Pelvis": 2045,
+          "R thigh": 369,
+          "R thigh band": 164
+        }
+      },
+      "127": {
+        "any": 25,
+        "lower": 25,
+        "byName": {
+          "Pelvis": 25
+        }
+      },
+      "139.3": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      }
+    },
+    "01_02-1238": {
+      "0": {
+        "any": 2883,
+        "lower": 0,
+        "byName": {
+          "L yoke": 1905,
+          "R back": 637,
+          "Waist": 1374
+        }
+      },
+      "127": {
+        "any": 3134,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2234,
+          "R back": 637,
+          "Waist": 1374
+        }
+      },
+      "139.3": {
+        "any": 3134,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2234,
+          "R back": 637,
+          "Waist": 1374
+        }
+      }
+    },
+    "01_02-1239": {
+      "0": {
+        "any": 2625,
+        "lower": 0,
+        "byName": {
+          "L yoke": 1695,
+          "R back": 559,
+          "Waist": 1260
+        }
+      },
+      "127": {
+        "any": 2883,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2028,
+          "R back": 559,
+          "Waist": 1260
+        }
+      },
+      "139.3": {
+        "any": 2883,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2028,
+          "R back": 559,
+          "Waist": 1260
+        }
+      }
+    },
+    "01_02-1383": {
+      "0": {
+        "any": 3408,
+        "lower": 2777,
+        "byName": {
+          "L yoke": 1646,
+          "Pelvis": 26,
+          "R back": 205,
+          "R thigh": 2743,
+          "R thigh band": 177,
+          "Waist": 1758
+        }
+      },
+      "127": {
+        "any": 3035,
+        "lower": 5,
+        "byName": {
+          "L yoke": 2055,
+          "Pelvis": 4,
+          "R back": 205,
+          "R thigh": 4,
+          "Waist": 1758
+        }
+      },
+      "139.3": {
+        "any": 3035,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2055,
+          "R back": 205,
+          "Waist": 1758
+        }
+      }
+    },
+    "01_02-1238-four": {
+      "0": {
+        "any": 97,
+        "lower": 0,
+        "byName": {
+          "L yoke": 39,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "127": {
+        "any": 114,
+        "lower": 0,
+        "byName": {
+          "L yoke": 56,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "139.3": {
+        "any": 114,
+        "lower": 0,
+        "byName": {
+          "L yoke": 56,
+          "R back": 5,
+          "Waist": 58
+        }
+      }
+    },
+    "01_02-1239-four": {
+      "0": {
+        "any": 83,
+        "lower": 0,
+        "byName": {
+          "L yoke": 36,
+          "R back": 3,
+          "Waist": 47
+        }
+      },
+      "127": {
+        "any": 97,
+        "lower": 0,
+        "byName": {
+          "L yoke": 50,
+          "R back": 3,
+          "Waist": 47
+        }
+      },
+      "139.3": {
+        "any": 97,
+        "lower": 0,
+        "byName": {
+          "L yoke": 50,
+          "R back": 3,
+          "Waist": 47
+        }
+      }
+    },
+    "01_02-1383-four": {
+      "0": {
+        "any": 5,
+        "lower": 1,
+        "byName": {
+          "R thigh": 1,
+          "Waist": 4
+        }
+      },
+      "127": {
+        "any": 4,
+        "lower": 0,
+        "byName": {
+          "Waist": 4
+        }
+      },
+      "139.3": {
+        "any": 4,
+        "lower": 0,
+        "byName": {
+          "Waist": 4
+        }
+      }
+    }
+  },
+  "cases": {
+    "0": {
+      "earlier": {
+        "any": 4046,
+        "lower": 4046,
+        "byName": {
+          "L thigh": 3779,
+          "L thigh band": 856,
+          "Pelvis": 1407,
+          "R thigh": 90,
+          "R thigh band": 66
+        }
+      },
+      "extra": {
+        "any": 4833,
+        "lower": 4577,
+        "byName": {
+          "L thigh": 4360,
+          "L thigh band": 1046,
+          "L yoke": 2264,
+          "Pelvis": 2129,
+          "R back": 637,
+          "R thigh": 2743,
+          "R thigh band": 256,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 4833,
+        "lower": 4577,
+        "byName": {
+          "L thigh": 4360,
+          "L thigh band": 1046,
+          "L yoke": 2264,
+          "Pelvis": 2129,
+          "R back": 637,
+          "R thigh": 2743,
+          "R thigh band": 256,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 4580,
+        "lower": 4577,
+        "byName": {
+          "L thigh": 4360,
+          "L thigh band": 1046,
+          "L yoke": 39,
+          "Pelvis": 2129,
+          "R back": 5,
+          "R thigh": 562,
+          "R thigh band": 217,
+          "Waist": 58
+        }
+      },
+      "newModels": 787,
+      "bothEstimates": 4580
+    },
+    "69.65": {
+      "earlier": {
+        "any": 1473,
+        "lower": 1473,
+        "byName": {
+          "L thigh": 172,
+          "Pelvis": 1401
+        }
+      },
+      "extra": {
+        "any": 4181,
+        "lower": 2502,
+        "byName": {
+          "L thigh": 412,
+          "L yoke": 2647,
+          "Pelvis": 2108,
+          "R back": 637,
+          "R thigh": 1179,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 4181,
+        "lower": 2502,
+        "byName": {
+          "L thigh": 412,
+          "L yoke": 2647,
+          "Pelvis": 2108,
+          "R back": 637,
+          "R thigh": 1179,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 2275,
+        "lower": 2221,
+        "byName": {
+          "L thigh": 412,
+          "L yoke": 56,
+          "Pelvis": 2108,
+          "R back": 5,
+          "R thigh": 4,
+          "Waist": 58
+        }
+      },
+      "newModels": 2708,
+      "bothEstimates": 2275
+    },
+    "111": {
+      "earlier": {
+        "any": 214,
+        "lower": 214,
+        "byName": {
+          "Pelvis": 214
+        }
+      },
+      "extra": {
+        "any": 3822,
+        "lower": 1032,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 1011,
+          "R back": 637,
+          "R thigh": 95,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3822,
+        "lower": 1032,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 1011,
+          "R back": 637,
+          "R thigh": 95,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 1076,
+        "lower": 1011,
+        "byName": {
+          "L yoke": 56,
+          "Pelvis": 1011,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3608,
+      "bothEstimates": 1076
+    },
+    "120": {
+      "earlier": {
+        "any": 18,
+        "lower": 18,
+        "byName": {
+          "Pelvis": 18
+        }
+      },
+      "extra": {
+        "any": 3635,
+        "lower": 251,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 249,
+          "R back": 637,
+          "R thigh": 18,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3635,
+        "lower": 251,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 249,
+          "R back": 637,
+          "R thigh": 18,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 336,
+        "lower": 249,
+        "byName": {
+          "L yoke": 56,
+          "Pelvis": 249,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3617,
+      "bothEstimates": 336
+    },
+    "126": {
+      "earlier": {
+        "any": 1,
+        "lower": 1,
+        "byName": {
+          "Pelvis": 1
+        }
+      },
+      "extra": {
+        "any": 3613,
+        "lower": 56,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 55,
+          "R back": 637,
+          "R thigh": 5,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3613,
+        "lower": 56,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 55,
+          "R back": 637,
+          "R thigh": 5,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 157,
+        "lower": 52,
+        "byName": {
+          "L yoke": 56,
+          "Pelvis": 52,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3612,
+      "bothEstimates": 157
+    },
+    "127": {
+      "earlier": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      },
+      "extra": {
+        "any": 3612,
+        "lower": 41,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 40,
+          "R back": 637,
+          "R thigh": 4,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3612,
+        "lower": 41,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 40,
+          "R back": 637,
+          "R thigh": 4,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 145,
+        "lower": 37,
+        "byName": {
+          "L yoke": 56,
+          "Pelvis": 37,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3612,
+      "bothEstimates": 145
+    },
+    "130": {
+      "earlier": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      },
+      "extra": {
+        "any": 3612,
+        "lower": 12,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 11,
+          "R back": 637,
+          "R thigh": 1,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3612,
+        "lower": 12,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 11,
+          "R back": 637,
+          "R thigh": 1,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 121,
+        "lower": 8,
+        "byName": {
+          "L yoke": 56,
+          "Pelvis": 8,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3612,
+      "bothEstimates": 121
+    },
+    "135": {
+      "earlier": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      },
+      "extra": {
+        "any": 3611,
+        "lower": 1,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 1,
+          "R back": 637,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3611,
+        "lower": 1,
+        "byName": {
+          "L yoke": 2648,
+          "Pelvis": 1,
+          "R back": 637,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 114,
+        "lower": 0,
+        "byName": {
+          "L yoke": 56,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3611,
+      "bothEstimates": 114
+    },
+    "139.3": {
+      "earlier": {
+        "any": 0,
+        "lower": 0,
+        "byName": {}
+      },
+      "extra": {
+        "any": 3611,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2648,
+          "R back": 637,
+          "Waist": 1758
+        }
+      },
+      "joint": {
+        "any": 3611,
+        "lower": 0,
+        "byName": {
+          "L yoke": 2648,
+          "R back": 637,
+          "Waist": 1758
+        }
+      },
+      "four": {
+        "any": 114,
+        "lower": 0,
+        "byName": {
+          "L yoke": 56,
+          "R back": 5,
+          "Waist": 58
+        }
+      },
+      "newModels": 3611,
+      "bothEstimates": 114
+    }
+  }
+}

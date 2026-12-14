@@ -2,6 +2,8 @@
 
 **The higher position removes the detected thigh overlaps but leaves shoulder overlaps.** With the deep boxes turning with the back panels, the count fell from 608 to 18 drawings. Sampling every twelfth frame missed all 18. Keep the higher position for comparison and retain the shoulder cases. The [mass comparison](pack-offset.md) shows the cost of moving the gear up.
 
+The [follow-up comparison](pack-rise.md) tested individual height settings and the space behind the back on more builds.
+
 [Compare the drawings](http://127.0.0.1:8765/#packsize). The preview uses a representative pose. The counts below come from the two [recorded climbs](rig-replay.md) with the [same harness and boxes](block-volume.md) as the sample.
 
 ## All complete frames

@@ -1,4 +1,4 @@
-// Both tiles share one camera and bounding scale. Only the equipment volume differs.
+// Both tiles share one camera and bounding scale. Move only the larger pair.
 const packView=(()=>{
   const choices={turned:'Deep',smallest:'Wide',leastDepth:'Flat'};
   function panel(data,source){
@@ -17,13 +17,19 @@ const packView=(()=>{
         <button data-pack-pose="bend" aria-pressed="false">Bent elbow</button>
         <button data-pack-pose="side" aria-pressed="false">Side view</button>
       </div>
-      <label class="pack-adjust"><input type="checkbox"> Align the bottom edges instead of the centres</label>
+      <label class="pack-adjust"><input type="checkbox" checked> Raise the boxes to line up the bottom edges</label>
+      <div class="pack-slide">
+        <label for="rear-shift">Move the deep boxes back <output for="rear-shift"></output></label>
+        <input type="range" min="0" max="${data['pack-rear'].firstMm}" step="1" value="0" id="rear-shift">
+        <p class="fine">Survey models with an overlap, out of 5,428</p>
+        ${['Original hip estimate','Extra hip marker'].map(label=>`<div class="pack-series"><span>${label}</span><strong></strong><div><i></i></div></div>`).join('')}
+      </div>
       <div class="pack-results" aria-live="polite"></div>
       <div class="pack-mass">
         <label>Wearer <select aria-label="Wearer mass">${Object.keys(data['pack-offset']).map(k=>`<option value="${k}">${k} kg</option>`).join('')}</select></label>
         <span aria-live="polite"></span>
       </div>
-      <div class="motion-links">${source('pack-frames.md','All frames')}${source('pack-offset.md','Mass assumptions')}</div>
+      <div class="motion-links">${source('pack-rise.md','Position study')}${source('pack-frames.md','All frames')}${source('pack-offset.md','Mass assumptions')}</div>
       <p class="fine">The larger boxes can hold the estimated pieces as loose rectangular shapes. Working connections, support and real equipment sizes remain unknown. The red highlight marks a crossing in this drawing.</p>
       <a class="link" href="#carried">Compare equipment mass</a>
     </section>`;
@@ -42,17 +48,29 @@ const packView=(()=>{
     let pose='stand',choice='turned';
     const align=root.querySelector('.pack-adjust input');
     const mass=root.querySelector('.pack-mass'),wearer=mass.querySelector('select');
-    wearer.onchange=align.onchange=render;
+    const slide=root.querySelector('.pack-slide'),shift=slide.querySelector('input'),study=data['pack-rear'];
+    shift.oninput=wearer.onchange=align.onchange=render;
     function render(){
       const q=pose==='stand'?standing:data['rig-poses'].poses.find(q=>q.id==='left-bent');
       const scene=q===standing?stand:build(q);
       const base=packSize.base(p,q,scene,neutral,'pivot');
       const hits={},extra=[];
+      const adjustable=choice==='turned'&&align.checked;
+      const mm=adjustable?Number(shift.value):0;
+      slide.hidden=!adjustable;
+      slide.querySelector('output').textContent=mm+' mm';
+      shift.setAttribute('aria-valuetext',mm+' millimetres');
+      for(const [i,key] of ['original','alternative'].entries()){
+        const row=slide.querySelectorAll('.pack-series')[i],value=study[key][mm];
+        row.querySelector('strong').textContent=value.toLocaleString('en-GB');
+        row.querySelector('i').style.width=(value/5428*100)+'%';
+      }
       for(const [key,v] of Object.entries(options)){
         const boxes=packSize.resize(base,p,v.mm);
         if(align.checked)for(const [i,b] of boxes.entries()){
           const dy=b.half[1]-base[i].half[1];
           b.center=rigModel.add(b.center,rigModel.mul(b.axes[1],dy));
+          if(key==='turned')b.center=rigModel.add(b.center,rigModel.mul(b.axes[2],-mm*640/p.stature));
         }
         const items=packSize.inspect(scene,boxes);
         hits[key]=items.some(r=>r.body.length||r.harness.length);
@@ -65,7 +83,7 @@ const packView=(()=>{
       for(const [i,key] of ['viewer',choice].entries()){
         const tile=tiles[i],canvas=tile.querySelector('canvas'),{width:w,height:h}=canvas;
         const parts=meshes.filter(p=>!p.variant||p.variant===key).map(z=>({...z,
-          positions:z.positions.map((x,j)=>j%3===1?162+1.65*(x-150):1.65*x)}));
+          positions:z.positions.map((x,j)=>j%3===1?162+1.32*(x-238):1.32*x)}));
         canvas.getContext('2d').putImageData(new ImageData(fitRender.draw(parts,w,h,angle,.09),w,h),0,0);
         tile.querySelector('b').textContent=(choices[key]||'Original')+' · '+options[key].litres.toFixed(1)+' L';
         tile.querySelector('span').textContent=hits[key]?'Overlap':'No overlap';
@@ -76,14 +94,19 @@ const packView=(()=>{
       const count=k=>(k==='viewer'?counts[k].any:data['pack-height'].recorded[k][offset]).toLocaleString('en-GB');
       const bend=data['pack-height']['left-bent'][choice][offset].toLocaleString('en-GB');
       const deep=choice==='turned',all=data['pack-frames'];
-      const full=all.pivot[offset].any.toLocaleString('en-GB');
-      const result=deep
-        ? `<p>The deep boxes overlapped the body or harness in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings. ${align.checked?'All involved the left shoulder strip between sampled frames. A second way of estimating hip orientation found none on the subset it could check.':'Most involved the left thigh. Try raising the boxes with the checkbox above.'}</p>`
+      const full=(adjustable?study.replay[mm]:all.pivot[offset].any).toLocaleString('en-GB');
+      const result=adjustable
+        ? `<p class="fine">We checked eight poses with two ways of tracking the hips. The second uses an extra marker in three poses. Each count includes both box motions. ${mm===study.firstMm?'Both counts reach zero here. Real clearances are unknown.':'Slide right to see how much the position matters.'}</p>
+           <p>In the full replay on 13 builds, the boxes overlapped in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings with panel rotation.</p>`
+        : deep
+        ? `<p>The deep boxes overlapped the body or harness in <b>${full} of ${all.n.toLocaleString('en-GB')}</b> drawings. Most involved the left thigh. Try raising the boxes with the checkbox above.</p>`
         : `<p>Sampling every twelfth frame, the larger boxes overlapped the body or harness in <b>${count(choice)} of ${counts[choice].n.toLocaleString('en-GB')}</b> drawings. The original pair showed <b>${count('viewer')}</b>.</p>`;
       mass.hidden=!deep;
       const d=data['pack-offset'][wearer.value];
-      mass.querySelector('span').textContent=`Raising the deep boxes shifts the combined centre of mass up by about ${Math.round(d.up)} mm in the standing model. This assumes 35.3 kg in the boxes and 62.1 kg of gear in total.`;
-      root.querySelector('.pack-results').innerHTML=`${result}
+      mass.querySelector('span').textContent=adjustable
+        ? `Standing model · The combined centre of mass moves up ${d.up.toFixed(1)} mm and back ${(d.fraction*mm).toFixed(1)} mm from the centred deep pair. We assume 35.3 kg in the boxes and 62.1 kg of gear in total.`
+        : `Raising the deep boxes would move the combined centre of mass up by about ${Math.round(d.up)} mm in the standing model with 35.3 kg in the boxes and 62.1 kg of gear in total.`;
+      root.querySelector('.pack-results').innerHTML=adjustable?result:`${result}
         <p>In the bent-elbow pose, the larger boxes overlapped on <b>${bend} of 5,428</b> survey models.</p>
         <p class="fine">The preview shows the middle build. The counts use 13 builds and ${deep?'all 7,910 complete':'662 sampled'} moments from one climber. Both boxes turn with the back panels.</p>`;
     }
