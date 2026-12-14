@@ -12,7 +12,7 @@ We use [paired survey dimensions](rig-profiles.md) within 60–120 kg. Each reco
 | Right knee raised | 44 | 59 | 15 | 0 | 65 |
 | Either | 943 | 956 | 13 | 0 | 960 |
 
-At 56 points per ring the earlier model flagged 946 builds in either pose. The current drawing added 15 and cleared one. Both resolutions showed zero equipment overlaps. The broad harness count includes panel or band crossings with the body, folds, panel overlaps, degenerate surfaces and the two thigh bands crossing each other. A separate check found one current drawing with a panel crossing the belt in the step at each resolution. One panel fold also appeared at each resolution. These totals alone do not establish whether the same drawing was involved.
+At 56 points per ring the earlier model flagged 946 builds in either pose. The current drawing added 15 and cleared one. Both resolutions showed zero equipment overlaps. The broad harness count includes panel or band crossings with the body, folds, panel overlaps, degenerate surfaces and the two thigh bands crossing each other. A separate check found one current drawing with a panel crossing the belt in the step at each resolution. One panel fold also appeared at each resolution. The [paired follow-up](panel-exception.md) found both events in the same right-step drawing on all three grids.
 
 ### Where the differences came from
 

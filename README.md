@@ -12,11 +12,13 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Compare shoulder curves](http://127.0.0.1:8765/#shoulders).** Choosing a shorter curve on 14 of 5,428 virtual builds reduced head or neck crossings, but brought back arm and thumb contacts in some poses. The full-body viewer retains the longer curve while we check those [standing choices](docs/shoulder-front.md) in recorded motion.
+
 **[Check the 60–120 kg range](http://127.0.0.1:8765/#range).** The current drawing flagged 956 of 5,428 builds standing or raising the right knee, compared with 943 for Lower bands. The inward shoulder curve introduced head and neck crossings that the 13 examples missed. [See the paired results](docs/current-survey.md).
 
 **[Compare the two belt edges](http://127.0.0.1:8765/#belt).** The curve cleared all 76 sampled belt-to-thigh crossings with the hip panels fixed. In 94,224 additional drawings it reduced 903 crossings to ten. [See the four remaining timestamps](docs/belt-curve.md).
 
-**[Compare the shoulder curves](http://127.0.0.1:8765/#shoulders).** Moving the front of each strip inward reduced flagged full-body drawings from 588 to 223 across 8,606 virtual comparisons. A finer replay left 224. Keep the [middle shift](docs/shoulder-map.md) as a simulation reference. The model leaves less room beside the neck and cannot establish physical fit.
+**[Check the panel fold](docs/panel-exception.md).** The right front panel folded in the same drawing where both front panels crossed the belt. All three grids showed the same exception. The lower edge change left it unchanged.
 
 **[Compare belt widths](http://127.0.0.1:8765/#width).** Keep the full-width rim as a reference. Lowering the top edge by a quarter of the belt width cleared 12 flagged drawings. A finer model exposed three new back crossings. [See both resolutions](docs/waist-width.md).
 

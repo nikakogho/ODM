@@ -61,16 +61,17 @@ function overview(){
       <div class="eyebrow">Current decision</div>
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
-      <div class="motion-links"><a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a>
+      <div class="motion-links"><a class="link" href="#shoulders">Compare shoulder curves ${icon('arrow')}</a>
+        <a class="link" href="#range">Check the 60–120 kg range ${icon('arrow')}</a>
         <a class="link" href="#belt">Compare belt edges ${icon('arrow')}</a></div>
       <details class="source-list"><summary>Earlier comparisons</summary><div class="motion-links">
-        <a class="link" href="#shoulders">Shoulder curves</a><a class="link" href="#width">Belt widths</a><a class="link" href="#rims">Belt edges</a>
+        <a class="link" href="#width">Belt widths</a><a class="link" href="#rims">Belt edges</a>
         <a class="link" href="#joins">Waist close-up</a>
         <a class="link" href="#torso">Torso motion</a>
         <a class="link" href="#panels">Back panel</a><a class="link" href="#sizing">Front panel</a>
         <a class="link" href="#carried">Compare balance</a></div></details>
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
-        ${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
+        ${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
     </section>
     <section class="card summary">${spend()}

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-14",
   "mission": "Contact-assisted climbing",
-  "focus": "Can the shoulders leave more room for the neck?",
-  "brief": "The new shoulder curve helped during recorded climbs, but crossed the head or neck on more builds. We will test a smaller change near the arms. The belt curve still helped between samples.",
+  "focus": "Does a shoulder setting chosen at rest still work in motion?",
+  "brief": "A shorter curve left more room for the head on 14 virtual builds. It also brought back some arm and thumb crossings. We will check those builds against recorded climbs before changing the main model.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,23 +23,53 @@
   ],
   "tasks": [
     {
+      "id": 154,
+      "title": "What do the arms do after the standing choice?",
+      "owner": 2,
+      "state": "Next",
+      "finding": "The longer shoulder curve clears more moving arms. On the 14 builds switched at standing, a persistent head crossing could mask the cost of a new arm crossing.",
+      "next": "Keep the 28-point choice fixed. Compare both shoulder curves on the affected builds with the 662 recorded poses, both wrist estimates and both ring resolutions. Count arm, hand and head pairs separately and preserve differences between clips. Publish aggregate differences only.",
+      "source": "shoulder-front.md",
+      "ask": ""
+    },
+    {
+      "id": 153,
+      "title": "Can we select the shoulder curve when putting the rig on?",
+      "owner": 1,
+      "state": "Done",
+      "finding": "A virtual standing check switched 14 builds and cleared 12 across standing and the right step. The grouped poses exposed 24 new arm or thumb contacts even though no drawing gained its first issue.",
+      "next": "Use the standing setting without changing it in motion. Check the newly exposed contacts separately.",
+      "source": "shoulder-front.md",
+      "ask": ""
+    },
+    {
+      "id": 152,
+      "title": "What does changing both shoulder strips do to the whole drawing?",
+      "owner": 2,
+      "state": "Done",
+      "finding": "The shorter curve cleared 12 survey builds but added 63 flagged drawings in recorded motion. Neither layout overlapped the equipment blocks.",
+      "next": "Keep both controls. Test a choice made once at standing.",
+      "source": "shoulder-front.md",
+      "ask": ""
+    },
+    {
       "id": 151,
       "title": "Is the new panel fold also the belt crossing?",
       "owner": 2,
-      "state": "Next",
-      "finding": "One right-step drawing showed a panel crossing the belt at each resolution. The current model also added a fold.",
-      "next": "Locate both events in memory. Compare the same survey cases and panels at three resolutions, distinguish the rim change from the curve and publish aggregates only.",
-      "source": "current-survey.md",
+      "state": "Done",
+      "finding": "The same one of 5,428 right-step drawings had both events at all three resolutions. Both front panels crossed the belt. A triangle in the right front panel also participated in the fold.",
+      "next": "Keep the exception visible. Review how the front panels meet the upper rim when revising their shape.",
+      "source": "panel-exception.md",
       "ask": ""
     },
     {
       "id": 150,
       "title": "Can the shoulder strips clear the arms without crowding the neck?",
       "owner": 1,
-      "state": "Next",
-      "finding": "On the revised drawing each strip crosses the body on 39 survey builds, up from 25. The earlier change helped on recorded arm movements.",
-      "next": "Freeze the head and neck portion of each strip at its earlier shape. Change only the lower front. Compare named contact pairs on the survey and recorded clips at two resolutions. Retain both controls if new head or neck crossings persist.",
-      "source": "current-survey.md",
+      "state": "Done",
+      "finding": "Moving only two front rows avoided the added head and neck crossings. The shorter curve had 141 shoulder conflicts in motion, compared with 78 for the longer one and 443 before either change.",
+      "next": "Compare the full drawing and test whether selecting the curve while standing can keep the arm benefit.",
+      "source": "shoulder-front.md",
       "ask": ""
     },
     {
@@ -1534,6 +1564,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-14",
+      "id": 153,
+      "text": "Froze a shoulder choice on each virtual build and checked it on a finer grid. Three additional builds would have switched if sized there."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 152,
+      "text": "Compared full-body drawings on two grids. The shorter curve helped in the survey but gave up arm clearance in motion."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 151,
+      "text": "Matched the panel fold and belt crossing on the same drawing. The lower belt curve did not change the result."
+    },
+    {
+      "date": "2026-12-14",
+      "id": 150,
+      "text": "Tested three shorter shoulder curves across the survey and recorded movements. The two-row change preserved the most arm room among these alternatives."
+    },
     {
       "date": "2026-12-14",
       "id": 149,

@@ -1,0 +1,7545 @@
+{
+  "sources": {
+    "scripts/band_replay.py": "2e56ad71337ac6de4efa708c81ddb288624ec05655cb3f9a07f84fb9226557cf",
+    "scripts/band_replay.js": "a91fd5baa9d40e5394ce4a74dcad0f7a05e07c7d770e999f21c9fb39e24820c6",
+    "project/band-settings.json": "27feb084f84944dd788dc7845e5b14bf0e75a2fc5b1f5a5326f49e45123dad64",
+    "scripts/rig_replay.py": "20530330863ca6b6c0ae74f6b8c1d7f37b4ef5d300a06dd12f53e3b6a56b6800",
+    "scripts/rig_replay.js": "7d67d9d4e826f54b1fc935f92f05ac45fc3d033c2c89986af5e297646309405a",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "scripts/rig_poses.py": "a58c6c3b993d551f645102bff0d738f56e3dce02567bc19dbcc83ccb7a0005e3",
+    "scripts/body_lateral.py": "f9a9f06551defb0991b9f720b737a2745606c53bec47fe2b49584c4c0805b7e1",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "work/body-lateral-v1/protocol.json": "f9f5a8ece394489d91c13d3716def286ee4ffe6f8a93a5a376ade88b6b48f355",
+    "scripts/panel_motion.py": "757044365a43052b50e79c93eb5ca18fdf2aec4085efdd05cf0797c985d0a212",
+    "scripts/front_joint.js": "57a8ad018ec3db6533e9f5d852078811efe5c2dd35481d5e5679fe9fdcdfccbb",
+    "project/band-replay.json": "6307c89c83ffa905669a805cc4c89ac8d58cba824fa0f6cad668b6b07ab455ff",
+    "scripts/panel_motion.js": "c2a8151680f84defbd1cf0d829386933e7a1b7cd127400fcd7f624079203df22",
+    "project/panel-motion.json": "e077f3728f6e5029f1ab18f48ffdecdef878f07e963ce832e39a36d8c0e8858b",
+    "scripts/shoulder_map.py": "ec728e6416d199265fff56ed2e19804a06482d6e9c94e029030d721c8bdcf32b",
+    "scripts/hand_replay.py": "1f0c007d8be8b87d26006294745310812e819b1c64ccde293868fb5ab10cbad2",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "scripts/rig_arms.js": "815a58441796df2dd82fb195d9a44865ca46ddf8574955b67552f1bb52d356de",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "project/rig-bands.json": "15ddc08aee7d9c1f0820d7dd3d3e9ae214a892a99c32e05f9b665a6dbbf65186",
+    "project/waist-width.json": "a522c56729c9b69b94e9aa1989c2db9c7912c6856e7ba7b5c90138e26b9832c5",
+    "project/wrist-replay.json": "ca2974dda06237c6c9fd547c0e0f2d710556c4823d9c83a55bfd04bcb4bb1420",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "project/shoulder-joint.json": "8e5e8752007fc6deb7d63b9fa42979d30825b357b70cb5ecf0a90a62b0c43648",
+    "project/rim-grid.json": "300dd51099423dcdca0016e99004bfb1946d352e3ef086fc88e0aaf93503b65f",
+    "scripts/belt_map.py": "09d7c716319429001c388999e4407f78d64975c86ea4dac8fc3f2f3c36de11a2",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/belt_curve.py": "d7ecf8cef3b13018b67a251ad6895dbb37ec566c4dc23938fb34c608274e2496",
+    "project/belt-map.json": "5e2d78ff6165d8c1d8081e6b3527395f054f57d995ee6c0e1c44e075ad64664e",
+    "scripts/belt_curve.js": "767936401902290b4b916445e4ae8a30d503d5c398d3b853d02fc4e81f40be44",
+    "project/belt-curve.json": "81a2ed8e4963fdaa78e4c469f61994c8f0746ddde9f1597f8d081b44147137d0",
+    "scripts/belt_joint.py": "0f2c5e397cbfc7c2a0a06114385432807cbda8ae20fc4ab41f3d1af92c981fff",
+    "scripts/waist_rims.js": "55b07ee599f9274c1572a487a4119cae986a82e37a5608c4bd792b9ee29522c6",
+    "scripts/waist_ring.js": "e57df001772cdec23a09bc45705cd068b35821122524194ad3c430c827b9432e",
+    "desk/rig-joins.js": "7080e95cfc847927c6decb821d111b75dc691399308186cf3a314e93e48a2364",
+    "desk/waist-ring.js": "bb77472599ce40a3db0841499d13e770f3d24453130bb902194d35847ddb0262",
+    "scripts/panel_spacing.js": "fb0e203e089dec867d9ae4db9bbc664cc7b6e7bb38314e897dd764fd32321c57",
+    "desk/panel-spacing.js": "d57ed419e6b548a35c91638dc44cb54e86e11ff083ebe49d33c6850153a6bdb6",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/front_joint.py": "64831e0dba212df74a6dd24cf7b4dbaff15c6ce8f448e462b51dac6f61620c76",
+    "scripts/shoulder_front.js": "01b81eb0b4cf799aa089073294f1cdac50a041ee0e740f9503d1ffb4c8a92145",
+    "desk/shoulder-front.js": "bdad26017db04708fbd62586b3ebbad415d1146353c2b7e9acb6048b5986bbe7",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "project/shoulder-shape.json": "0228cee39a5b363ceca7267d4d449f9d83fec40754e0c6becd56302fe6b19704",
+    "project/shoulder-fine.json": "d41c1c752cc61e7e682420d29d17d8cddec3815da1c9f562b645d6a61d45fb07"
+  },
+  "schedule": {
+    "01_02": {
+      "planned": 363,
+      "omitted": 50,
+      "kept": 313
+    },
+    "01_04": {
+      "planned": 359,
+      "omitted": 10,
+      "kept": 349
+    }
+  },
+  "viewer": {
+    "standing": {
+      "28": {
+        "n": 13,
+        "base": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 13,
+        "base": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 13
+    },
+    "moving": {
+      "28": {
+        "n": 208,
+        "base": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 12
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 208,
+        "base": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 13
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 13,
+              "L yoke / L thumb": 12
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 208
+    }
+  },
+  "sampled": {
+    "28": {
+      "n": 8606,
+      "base": {
+        "harness": {
+          "total": 512,
+          "added": 365,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 443,
+          "pairs": {
+            "R yoke / R arm": 124,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 228,
+            "L yoke / L forearm": 1
+          },
+          "added": 403,
+          "addedNames": {
+            "R yoke / R arm": 124,
+            "L yoke / L thumb": 50,
+            "L yoke / L arm": 228,
+            "L yoke / L hand": 6,
+            "L yoke / L forearm": 1
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "harness": {
+          "total": 147,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 78,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 31
+          },
+          "added": 0,
+          "addedNames": {}
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "one": {
+        "harness": {
+          "total": 507,
+          "added": 360,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 438,
+          "pairs": {
+            "R yoke / R arm": 119,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 228,
+            "L yoke / L forearm": 1
+          },
+          "added": 398,
+          "addedNames": {
+            "R yoke / R arm": 119,
+            "L yoke / L thumb": 50,
+            "L yoke / L arm": 228,
+            "L yoke / L hand": 6,
+            "L yoke / L forearm": 1
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "half": {
+        "harness": {
+          "total": 217,
+          "added": 70,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 148,
+          "pairs": {
+            "L yoke / L hand": 83,
+            "L yoke / L thumb": 73,
+            "L yoke / L arm": 51,
+            "R yoke / R arm": 6
+          },
+          "added": 99,
+          "addedNames": {
+            "L yoke / L thumb": 42,
+            "L yoke / L arm": 51,
+            "R yoke / R arm": 6,
+            "L yoke / L hand": 5
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "two": {
+        "harness": {
+          "total": 210,
+          "added": 63,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 141,
+          "pairs": {
+            "L yoke / L hand": 83,
+            "L yoke / L thumb": 69,
+            "L yoke / L arm": 46,
+            "R yoke / R arm": 4
+          },
+          "added": 88,
+          "addedNames": {
+            "L yoke / L thumb": 38,
+            "L yoke / L arm": 46,
+            "R yoke / R arm": 4,
+            "L yoke / L hand": 5
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      }
+    },
+    "56": {
+      "n": 8606,
+      "base": {
+        "harness": {
+          "total": 523,
+          "added": 372,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 450,
+          "pairs": {
+            "R yoke / R arm": 128,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 231,
+            "L yoke / L forearm": 1
+          },
+          "added": 410,
+          "addedNames": {
+            "R yoke / R arm": 128,
+            "L yoke / L thumb": 50,
+            "L yoke / L arm": 231,
+            "L yoke / L hand": 6,
+            "L yoke / L forearm": 1
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "medium": {
+        "harness": {
+          "total": 151,
+          "added": 0,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 78,
+          "pairs": {
+            "L yoke / L hand": 78,
+            "L yoke / L thumb": 31
+          },
+          "added": 0,
+          "addedNames": {}
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "one": {
+        "harness": {
+          "total": 518,
+          "added": 367,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 445,
+          "pairs": {
+            "R yoke / R arm": 123,
+            "L yoke / L hand": 84,
+            "L yoke / L thumb": 81,
+            "L yoke / L arm": 231,
+            "L yoke / L forearm": 1
+          },
+          "added": 405,
+          "addedNames": {
+            "R yoke / R arm": 123,
+            "L yoke / L thumb": 50,
+            "L yoke / L arm": 231,
+            "L yoke / L hand": 6,
+            "L yoke / L forearm": 1
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "half": {
+        "harness": {
+          "total": 225,
+          "added": 74,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 152,
+          "pairs": {
+            "L yoke / L hand": 83,
+            "L yoke / L thumb": 73,
+            "L yoke / L arm": 55,
+            "R yoke / R arm": 6
+          },
+          "added": 103,
+          "addedNames": {
+            "L yoke / L thumb": 42,
+            "L yoke / L arm": 55,
+            "R yoke / R arm": 6,
+            "L yoke / L hand": 5
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      },
+      "two": {
+        "harness": {
+          "total": 219,
+          "added": 68,
+          "cleared": 0
+        },
+        "gear": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "fold": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "other": {
+          "total": 0,
+          "added": 0,
+          "cleared": 0
+        },
+        "contacts": {
+          "total": 146,
+          "pairs": {
+            "L yoke / L hand": 83,
+            "L yoke / L thumb": 69,
+            "L yoke / L arm": 51,
+            "R yoke / R arm": 4
+          },
+          "added": 93,
+          "addedNames": {
+            "L yoke / L thumb": 38,
+            "L yoke / L arm": 51,
+            "R yoke / R arm": 4,
+            "L yoke / L hand": 5
+          }
+        },
+        "adjacent": {
+          "total": 0,
+          "pairs": {},
+          "added": 0,
+          "addedNames": {}
+        }
+      }
+    },
+    "n": 8606
+  },
+  "byClip": {
+    "01_02": {
+      "28": {
+        "n": 4069,
+        "base": {
+          "harness": {
+            "total": 85,
+            "added": 73,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 73,
+            "pairs": {
+              "R yoke / R arm": 67,
+              "L yoke / L arm": 6
+            },
+            "added": 73,
+            "addedNames": {
+              "R yoke / R arm": 67,
+              "L yoke / L arm": 6
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 12,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 83,
+            "added": 71,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 71,
+            "pairs": {
+              "R yoke / R arm": 65,
+              "L yoke / L arm": 6
+            },
+            "added": 71,
+            "addedNames": {
+              "R yoke / R arm": 65,
+              "L yoke / L arm": 6
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 12,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 4069,
+        "base": {
+          "harness": {
+            "total": 90,
+            "added": 76,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 76,
+            "pairs": {
+              "R yoke / R arm": 70,
+              "L yoke / L arm": 6
+            },
+            "added": 76,
+            "addedNames": {
+              "R yoke / R arm": 70,
+              "L yoke / L arm": 6
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 14,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 89,
+            "added": 75,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 75,
+            "pairs": {
+              "R yoke / R arm": 69,
+              "L yoke / L arm": 6
+            },
+            "added": 75,
+            "addedNames": {
+              "R yoke / R arm": 69,
+              "L yoke / L arm": 6
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 14,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 14,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 4069
+    },
+    "01_04": {
+      "28": {
+        "n": 4537,
+        "base": {
+          "harness": {
+            "total": 427,
+            "added": 292,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 370,
+            "pairs": {
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 81,
+              "L yoke / L arm": 222,
+              "R yoke / R arm": 57,
+              "L yoke / L forearm": 1
+            },
+            "added": 330,
+            "addedNames": {
+              "L yoke / L thumb": 50,
+              "L yoke / L arm": 222,
+              "R yoke / R arm": 57,
+              "L yoke / L hand": 6,
+              "L yoke / L forearm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 135,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 78,
+            "pairs": {
+              "L yoke / L hand": 78,
+              "L yoke / L thumb": 31
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 424,
+            "added": 289,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 367,
+            "pairs": {
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 81,
+              "L yoke / L arm": 222,
+              "R yoke / R arm": 54,
+              "L yoke / L forearm": 1
+            },
+            "added": 327,
+            "addedNames": {
+              "L yoke / L thumb": 50,
+              "L yoke / L arm": 222,
+              "R yoke / R arm": 54,
+              "L yoke / L hand": 6,
+              "L yoke / L forearm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 205,
+            "added": 70,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 148,
+            "pairs": {
+              "L yoke / L hand": 83,
+              "L yoke / L thumb": 73,
+              "L yoke / L arm": 51,
+              "R yoke / R arm": 6
+            },
+            "added": 99,
+            "addedNames": {
+              "L yoke / L thumb": 42,
+              "L yoke / L arm": 51,
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 5
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 198,
+            "added": 63,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 141,
+            "pairs": {
+              "L yoke / L hand": 83,
+              "L yoke / L thumb": 69,
+              "L yoke / L arm": 46,
+              "R yoke / R arm": 4
+            },
+            "added": 88,
+            "addedNames": {
+              "L yoke / L thumb": 38,
+              "L yoke / L arm": 46,
+              "R yoke / R arm": 4,
+              "L yoke / L hand": 5
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 4537,
+        "base": {
+          "harness": {
+            "total": 433,
+            "added": 296,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 374,
+            "pairs": {
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 81,
+              "L yoke / L arm": 225,
+              "R yoke / R arm": 58,
+              "L yoke / L forearm": 1
+            },
+            "added": 334,
+            "addedNames": {
+              "L yoke / L thumb": 50,
+              "L yoke / L arm": 225,
+              "R yoke / R arm": 58,
+              "L yoke / L hand": 6,
+              "L yoke / L forearm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 137,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 78,
+            "pairs": {
+              "L yoke / L hand": 78,
+              "L yoke / L thumb": 31
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 429,
+            "added": 292,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 370,
+            "pairs": {
+              "L yoke / L hand": 84,
+              "L yoke / L thumb": 81,
+              "L yoke / L arm": 225,
+              "R yoke / R arm": 54,
+              "L yoke / L forearm": 1
+            },
+            "added": 330,
+            "addedNames": {
+              "L yoke / L thumb": 50,
+              "L yoke / L arm": 225,
+              "R yoke / R arm": 54,
+              "L yoke / L hand": 6,
+              "L yoke / L forearm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 211,
+            "added": 74,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 152,
+            "pairs": {
+              "L yoke / L hand": 83,
+              "L yoke / L thumb": 73,
+              "L yoke / L arm": 55,
+              "R yoke / R arm": 6
+            },
+            "added": 103,
+            "addedNames": {
+              "L yoke / L thumb": 42,
+              "L yoke / L arm": 55,
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 5
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 205,
+            "added": 68,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 146,
+            "pairs": {
+              "L yoke / L hand": 83,
+              "L yoke / L thumb": 69,
+              "L yoke / L arm": 51,
+              "R yoke / R arm": 4
+            },
+            "added": 93,
+            "addedNames": {
+              "L yoke / L thumb": 38,
+              "L yoke / L arm": 51,
+              "R yoke / R arm": 4,
+              "L yoke / L hand": 5
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 4537
+    }
+  },
+  "byBuild": {
+    "middle": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 33,
+            "added": 24,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 30,
+            "pairs": {
+              "R yoke / R arm": 8,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 28,
+            "addedNames": {
+              "R yoke / R arm": 8,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 33,
+            "added": 24,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 30,
+            "pairs": {
+              "R yoke / R arm": 8,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 28,
+            "addedNames": {
+              "R yoke / R arm": 8,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 1
+            },
+            "added": 5,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 1
+            },
+            "added": 4,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 34,
+            "added": 25,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 31,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 29,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 34,
+            "added": 25,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 31,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 29,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 1
+            },
+            "added": 5,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 1
+            },
+            "added": 4,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "smaller-shorter": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 57,
+            "added": 49,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 55,
+            "pairs": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 17,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 52,
+            "addedNames": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 17,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 8,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 56,
+            "added": 48,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 54,
+            "pairs": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 16,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 51,
+            "addedNames": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 16,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 22,
+            "added": 14,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 20,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 2
+            },
+            "added": 17,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 20,
+            "added": 12,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 18,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 10,
+              "R yoke / R arm": 1
+            },
+            "added": 15,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 10,
+              "R yoke / R arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 57,
+            "added": 49,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 55,
+            "pairs": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 17,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 52,
+            "addedNames": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 17,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 8,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 56,
+            "added": 48,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 54,
+            "pairs": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 16,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 51,
+            "addedNames": {
+              "L yoke / L arm": 31,
+              "R yoke / R arm": 16,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 23,
+            "added": 15,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 21,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 12,
+              "R yoke / R arm": 2
+            },
+            "added": 18,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 12,
+              "R yoke / R arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 21,
+            "added": 13,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 19,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 1
+            },
+            "added": 16,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "smaller-longer": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 41,
+            "added": 33,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 39,
+            "pairs": {
+              "R yoke / R arm": 12,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 20
+            },
+            "added": 36,
+            "addedNames": {
+              "R yoke / R arm": 12,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 20
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 8,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 41,
+            "added": 33,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 39,
+            "pairs": {
+              "R yoke / R arm": 12,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 20
+            },
+            "added": 36,
+            "addedNames": {
+              "R yoke / R arm": 12,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 20
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 13,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 4
+            },
+            "added": 8,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 4,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 10,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 3
+            },
+            "added": 7,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 43,
+            "added": 35,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 41,
+            "pairs": {
+              "R yoke / R arm": 13,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 21
+            },
+            "added": 38,
+            "addedNames": {
+              "R yoke / R arm": 13,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 21
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 8,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 43,
+            "added": 35,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 41,
+            "pairs": {
+              "R yoke / R arm": 13,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 21
+            },
+            "added": 38,
+            "addedNames": {
+              "R yoke / R arm": 13,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 21
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 14,
+            "added": 6,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 12,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 5
+            },
+            "added": 9,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 5
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 13,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 4
+            },
+            "added": 8,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "smaller-thigh": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 37,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 10,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 17
+            },
+            "added": 32,
+            "addedNames": {
+              "R yoke / R arm": 10,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 17
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 36,
+            "added": 27,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 33,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 17
+            },
+            "added": 31,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 17
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 12,
+            "added": 3,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 9,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 2
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 3,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 9,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 2
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 37,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 10,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 17
+            },
+            "added": 32,
+            "addedNames": {
+              "R yoke / R arm": 10,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 17
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 37,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 10,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 17
+            },
+            "added": 32,
+            "addedNames": {
+              "R yoke / R arm": 10,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 17
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 12,
+            "added": 3,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 9,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 2
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 3,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 9,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 2
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "larger-shorter": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 25,
+            "added": 15,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 21,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            },
+            "added": 17,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 25,
+            "added": 15,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 21,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            },
+            "added": 17,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 25,
+            "added": 15,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 21,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            },
+            "added": 17,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 25,
+            "added": 15,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 21,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            },
+            "added": 17,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 11,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "larger-longer": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 20,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 20,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 20,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 20,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "larger-thigh": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 31,
+            "added": 20,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 26,
+            "pairs": {
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 13
+            },
+            "added": 24,
+            "addedNames": {
+              "R yoke / R arm": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 13
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 11,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 31,
+            "added": 20,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 26,
+            "pairs": {
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 13
+            },
+            "added": 24,
+            "addedNames": {
+              "R yoke / R arm": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 13
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 12,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 5
+            },
+            "added": 3,
+            "addedNames": {
+              "L yoke / L thumb": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 33,
+            "added": 20,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 26,
+            "pairs": {
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 13
+            },
+            "added": 24,
+            "addedNames": {
+              "R yoke / R arm": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 13
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 33,
+            "added": 20,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 26,
+            "pairs": {
+              "R yoke / R arm": 6,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 13
+            },
+            "added": 24,
+            "addedNames": {
+              "R yoke / R arm": 6,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 13
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 14,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 5
+            },
+            "added": 3,
+            "addedNames": {
+              "L yoke / L thumb": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 14,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "short": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 55,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 18
+            },
+            "added": 31,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 18
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 27,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 55,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 18
+            },
+            "added": 31,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 18
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 32,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 32,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 55,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 18
+            },
+            "added": 31,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 18
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 27,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 55,
+            "added": 28,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 34,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 18
+            },
+            "added": 31,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L forearm": 1,
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 18
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 32,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 32,
+            "added": 5,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 11,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 4
+            },
+            "added": 6,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "tall": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 47,
+            "added": 38,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 44,
+            "pairs": {
+              "R yoke / R arm": 13,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 24
+            },
+            "added": 41,
+            "addedNames": {
+              "R yoke / R arm": 13,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 24
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 47,
+            "added": 38,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 44,
+            "pairs": {
+              "R yoke / R arm": 13,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 24
+            },
+            "added": 41,
+            "addedNames": {
+              "R yoke / R arm": 13,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 24
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 17,
+            "added": 8,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 14,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 7
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 7
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 16,
+            "added": 7,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 13,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 6
+            },
+            "added": 10,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 49,
+            "added": 40,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 46,
+            "pairs": {
+              "R yoke / R arm": 15,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 24
+            },
+            "added": 43,
+            "addedNames": {
+              "R yoke / R arm": 15,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 24
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 48,
+            "added": 39,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 45,
+            "pairs": {
+              "R yoke / R arm": 14,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 24
+            },
+            "added": 42,
+            "addedNames": {
+              "R yoke / R arm": 14,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 24
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 18,
+            "added": 9,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 15,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 8
+            },
+            "added": 12,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 8
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 17,
+            "added": 8,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 14,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 7
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 7
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "light": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 63,
+            "added": 53,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 59,
+            "pairs": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 20,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 56,
+            "addedNames": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 20,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 61,
+            "added": 51,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 57,
+            "pairs": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 18,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 54,
+            "addedNames": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 18,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 29,
+            "added": 19,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 25,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 4
+            },
+            "added": 22,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 27,
+            "added": 17,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 23,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 13,
+              "R yoke / R arm": 3
+            },
+            "added": 20,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 13,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 63,
+            "added": 53,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 59,
+            "pairs": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 20,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 56,
+            "addedNames": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 20,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 61,
+            "added": 51,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 57,
+            "pairs": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 18,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 54,
+            "addedNames": {
+              "L yoke / L arm": 32,
+              "R yoke / R arm": 18,
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 29,
+            "added": 19,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 25,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 4
+            },
+            "added": 22,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 28,
+            "added": 18,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 24,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 3
+            },
+            "added": 21,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 14,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "heavy": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 21,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 11,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 20,
+            "added": 9,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 15,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 2
+            },
+            "added": 10,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 12,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 12,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 23,
+            "added": 10,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 16,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 13,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 22,
+            "added": 9,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 15,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 2
+            },
+            "added": 10,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 6,
+              "R yoke / R arm": 2
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 14,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 14,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4
+            },
+            "added": 2,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "hip-broad": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 49,
+            "added": 33,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 39,
+            "pairs": {
+              "R yoke / R arm": 11,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 21
+            },
+            "added": 37,
+            "addedNames": {
+              "R yoke / R arm": 11,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 21
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 16,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 49,
+            "added": 33,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 39,
+            "pairs": {
+              "R yoke / R arm": 11,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 21
+            },
+            "added": 37,
+            "addedNames": {
+              "R yoke / R arm": 11,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 21
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 25,
+            "added": 9,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 15,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 8
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 8
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 24,
+            "added": 8,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 14,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 7
+            },
+            "added": 9,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 7
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 50,
+            "added": 34,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 40,
+            "pairs": {
+              "R yoke / R arm": 11,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 22
+            },
+            "added": 38,
+            "addedNames": {
+              "R yoke / R arm": 11,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 22
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 16,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 2
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 50,
+            "added": 34,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 40,
+            "pairs": {
+              "R yoke / R arm": 11,
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 22
+            },
+            "added": 38,
+            "addedNames": {
+              "R yoke / R arm": 11,
+              "L yoke / L thumb": 5,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 22
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 25,
+            "added": 9,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 15,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 5,
+              "L yoke / L arm": 8
+            },
+            "added": 11,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 8
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 24,
+            "added": 8,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 14,
+            "pairs": {
+              "L yoke / L hand": 7,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 7
+            },
+            "added": 9,
+            "addedNames": {
+              "L yoke / L thumb": 2,
+              "L yoke / L hand": 1,
+              "L yoke / L arm": 7
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    },
+    "chest-broad": {
+      "28": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 33,
+            "added": 24,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 30,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 14
+            },
+            "added": 27,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 14
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 33,
+            "added": 24,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 30,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 14
+            },
+            "added": 27,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 14
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 10,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7
+            },
+            "added": 4,
+            "addedNames": {
+              "L yoke / L thumb": 4
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 10,
+            "added": 1,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 7,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6
+            },
+            "added": 3,
+            "addedNames": {
+              "L yoke / L thumb": 3
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "56": {
+        "n": 662,
+        "base": {
+          "harness": {
+            "total": 34,
+            "added": 25,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 31,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 28,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "medium": {
+          "harness": {
+            "total": 9,
+            "added": 0,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 6,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 3
+            },
+            "added": 0,
+            "addedNames": {}
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "one": {
+          "harness": {
+            "total": 34,
+            "added": 25,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 31,
+            "pairs": {
+              "R yoke / R arm": 9,
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 15
+            },
+            "added": 28,
+            "addedNames": {
+              "R yoke / R arm": 9,
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 15
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "half": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 7,
+              "L yoke / L arm": 1
+            },
+            "added": 5,
+            "addedNames": {
+              "L yoke / L thumb": 4,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        },
+        "two": {
+          "harness": {
+            "total": 11,
+            "added": 2,
+            "cleared": 0
+          },
+          "gear": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "fold": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "other": {
+            "total": 0,
+            "added": 0,
+            "cleared": 0
+          },
+          "contacts": {
+            "total": 8,
+            "pairs": {
+              "L yoke / L hand": 6,
+              "L yoke / L thumb": 6,
+              "L yoke / L arm": 1
+            },
+            "added": 4,
+            "addedNames": {
+              "L yoke / L thumb": 3,
+              "L yoke / L arm": 1
+            }
+          },
+          "adjacent": {
+            "total": 0,
+            "pairs": {},
+            "added": 0,
+            "addedNames": {}
+          }
+        }
+      },
+      "n": 662
+    }
+  }
+}

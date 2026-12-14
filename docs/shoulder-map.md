@@ -2,7 +2,7 @@
 
 **Keep the middle shift for the next virtual comparison.** It removed 365 of 443 shoulder crossings in the original drawings. The largest shift helped more with wider arms, but left less room around the neck and did no better at the original arm width.
 
-[Compare the curves](http://127.0.0.1:8765/#shoulders). The first view uses arms drawn 15% wider to show a crossing in the arms-forward pose. For an example that depends on the wrist estimate, choose Bent elbow and toggle the wrist midpoint. The full-body viewer keeps its earlier reference.
+[Compare the later two-row alternative](http://127.0.0.1:8765/#shoulders). The dashboard now compares this study’s middle shift with a [shorter curve](shoulder-front.md). For an example that depends on the wrist estimate, choose Bent elbow and toggle the wrist midpoint. The full-body viewer keeps its earlier reference.
 
 ## Where the surfaces met
 

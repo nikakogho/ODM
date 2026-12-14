@@ -1,0 +1,1057 @@
+{
+  "sources": {
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "scripts/rig_bands.js": "5252c41efd4d1d9964eb3213147e428f77b49919705f9ed7030907903749b1f2",
+    "scripts/rig_audit.js": "70526bca23124bbe15792fbc45dc1dc380977ed3c5f34ae0a726e8425d8f673b",
+    "scripts/rig_coverage.js": "4a160797bfe7869d0e71db7ae264ced3792618f14e0c291f547952f3912f1aa9",
+    "scripts/rig_profiles.py": "933d7d0c3e4c145e72ed675ede188e344b19af5eacd6196300b8e71c21c4b0d3",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/fixed.js": "b852bdff15fd403f04eb669f39c4a954b7874cc79fe5d3fda1dd5b060b801460",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "scripts/combined.py": "ec86fecd231c7d42313946288c8a3c465f0ca5187cd294acc923f22955e41576",
+    "scripts/rig_coverage.py": "028460530063de27cc533c8f0f78f1b808a2ad05eb49237dfc054856a80fe6f4",
+    "scripts/belt_map.js": "ed0d24a8f5833ba29c242719bcd3f44448979b9c68692ebc742851d53b9c0167",
+    "scripts/shoulder_map.js": "5186f01d4fa8e59286b11d1069dfb01d84fc878e9d56525d0cef6698d2012753",
+    "scripts/current_survey.py": "22140b0881394ce1e4a4b9bd601412f8cad2b0af6a30f20e8c26acef8328bc88",
+    "scripts/current_survey.js": "945c73a6a2ab4649c9aa1ef23e3457ee528734d2bb357b474b75206a0ead10e7",
+    "scripts/fit_study.py": "7895b9f1b3d90fa8cde05db1c2639e4a5587800a654baca7c8ef77ead6a1f896",
+    "scripts/fit_forms.py": "4ac151a720bae29a395bf13a8fd6da5c8d84961db3e69b00d7f0e44f79621c1d",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "project/combined.json": "8861d639bc9c34caed8a9159c2e9588406b4f026f4d687284568124064590c66",
+    "scripts/front_survey.py": "03f0649ebb06fc01f4704b060c97a81fdb562d89051aa19c7ca228fc28fed5c4",
+    "scripts/front_survey.js": "55c309ec34fce2350e19fa3a84dbd65940ab2af070f07463579e60d6ecf44f39",
+    "scripts/shoulder_front.js": "01b81eb0b4cf799aa089073294f1cdac50a041ee0e740f9503d1ffb4c8a92145",
+    "scripts/shoulder_shape.js": "16be9073e0198d0d1fce9b8ea37ea7a22c6f5f092ad41603b1e4081dacf19f51",
+    "desk/shoulder-front.js": "bdad26017db04708fbd62586b3ebbad415d1146353c2b7e9acb6048b5986bbe7",
+    "project/current-survey.json": "398af1845b6b75e9241690d0df966bef951754e12452b74decdb12f0d479feaf"
+  },
+  "revision": "da756f4cf2561eb049459232f5fe376f214f8c0a",
+  "28": {
+    "standing": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 39,
+        "added": 14,
+        "cleared": 0,
+        "addedPair": 15,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 39,
+        "newHeadOrNeck": 15
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    },
+    "rightStep": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 39,
+        "added": 14,
+        "cleared": 0,
+        "addedPair": 15,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 39,
+        "newHeadOrNeck": 15
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    },
+    "either": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 39,
+        "added": 14,
+        "cleared": 0,
+        "addedPair": 15,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 28,
+            "added": 13,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 12,
+            "added": 2,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 39,
+        "newHeadOrNeck": 15
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    }
+  },
+  "56": {
+    "standing": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 42,
+        "added": 17,
+        "cleared": 0,
+        "addedPair": 18,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 42,
+        "newHeadOrNeck": 18
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    },
+    "rightStep": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 42,
+        "added": 17,
+        "cleared": 0,
+        "addedPair": 18,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 42,
+        "newHeadOrNeck": 18
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    },
+    "either": {
+      "n": 5428,
+      "base": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "medium": {
+        "total": 42,
+        "added": 17,
+        "cleared": 0,
+        "addedPair": 18,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 29,
+            "added": 14,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 14,
+            "added": 4,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 42,
+        "newHeadOrNeck": 18
+      },
+      "one": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 1,
+            "added": 0,
+            "cleared": 0
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "half": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      },
+      "two": {
+        "total": 25,
+        "added": 0,
+        "cleared": 0,
+        "addedPair": 0,
+        "pairs": {
+          "L yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "L yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Head": {
+            "total": 15,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / Neck": {
+            "total": 10,
+            "added": 0,
+            "cleared": 0
+          },
+          "R yoke / R arm": {
+            "total": 0,
+            "added": 0,
+            "cleared": 1
+          }
+        },
+        "headOrNeck": 25,
+        "newHeadOrNeck": 0
+      }
+    }
+  }
+}
