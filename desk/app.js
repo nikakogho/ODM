@@ -396,7 +396,21 @@ function panelEndResult(id){
   const caption=id==='middle'?'Both reproduce the reference drawing.':
     id==='chest-broad'?'Here even the best possible rigid placement with two settings must miss by more than the one-scale example.':
     'Separate width and length brought the endpoints closer. Some mismatch remains.';
-  return `<h3>Largest miss at either end</h3>
+  const joined=data['panel-waist'][id];
+  const note=id==='middle'?'Both choices use the original panel.':
+    id==='chest-broad'?'One scale worked better in motion. The upright scores differ by less than 0.001 percentage points.':
+    'Separate settings reduced the largest edge error in both poses.';
+  return `<h3>What changed when we joined the waist?</h3>
+    <p>${note}</p>
+    <div class="stock-check"><table aria-label="Largest panel edge errors before and after joining the waist">
+      <thead><tr><th scope="col">Edge error</th><th scope="col">One scale</th><th scope="col">Width + length</th></tr></thead>
+      <tbody>${[['Upright before','before','upright'],['Upright joined','after','upright'],['Moving, unchanged','after','moving']].map(([label,phase,key])=>
+        `<tr><th scope="row">${label}</th><td>${joined.uniform[phase][key].toFixed(2)}%</td><td>${joined.separate[phase][key].toFixed(2)}%</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>The largest error in motion stayed the same because we moved whole columns of points together. Their lengths stayed fixed. This replay uses the 120 kg model with 30 kg of equipment and the original weight split.</p>
+    ${source('panel-waist.md','Compare both weight splits')}
+    <h3>Before joining the waist</h3>
+    <p>Only the middle drawing lined up exactly when we rotated and moved each rigid panel. The bars show the largest miss at either end.</p>
     ${bars.map(([label,r])=>`<div class="scope-row"><span>${label}</span>
       <svg viewBox="0 0 13 1" preserveAspectRatio="none" aria-hidden="true">
         <rect width="${r.endMax}" height="1" fill="#8dbbae"/><rect width="${r.bound}" height="1" fill="#126455"/>
@@ -411,9 +425,9 @@ function panelEndResult(id){
 }
 function panelEnds(){
   const d=data['panel-ends'];
-  return `<details class="source-list" id="panel-ends"><summary>Do the resized panels line up?</summary>
+  return `<details class="source-list" id="panel-ends"><summary>What happens when the panels meet the belt?</summary>
     <section>
-      <p>Only the middle drawing lined up exactly. We rotated and moved each upright panel without bending it. The waist joins the belt. The upper end overlaps the chest band.</p>
+      <p>We matched the bottom of each panel to the belt and let the top move. The percentages show how far edge lengths in the drawing differ from the chosen panel. Physical fit remains untested.</p>
       <label>Drawing <select id="ends-drawing">${d.drawings.map(r=>`<option value="${esc(r.id)}" ${r.id==='chest-broad'?'selected':''}>${esc(r.label)}</option>`).join('')}</select></label>
       <div id="ends-result" aria-live="polite">${panelEndResult('chest-broad')}</div>
       ${source('panel-ends.md','Check the geometry and limits')}

@@ -25,9 +25,9 @@ A rigid placement preserves distances between points. If two reference points ar
 
 Both strategies had positive bounds on every panel outside the middle drawing. With two scales, every such panel had a bound of at least 0.44 mm. The distances within the waist row alone also differed. On eight drawings at least one adjacent pair of waist points was farther apart than the corresponding resized edge length. The largest shortfall was 1.07 mm. This check keeps the point correspondence fixed.
 
-## What to try next
+## Follow-up
 
-Hold the five shared waist points at their original positions. Keep the upper overlap free to move. Compare how much this changes the target lengths and the earlier advantage in upright and moving poses. Check the broad-chest case separately.
+The [joined waist comparison](panel-waist.md) held the five shared waist points at their original positions and let the upper end move. It retained the broad-chest counterexample.
 
 These distances use the drawing's stature conversion. The calculation assumes rigid panels, excludes material behaviour and tests no physical fit tolerance. An exact mismatch in the drawing does not establish that a flexible harness would fail. The calculation cannot authorise use.
 

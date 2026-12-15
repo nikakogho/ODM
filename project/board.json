@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The resized panels came closer, but only the reference lined up exactly.",
-  "brief": "The largest endpoint mismatch fell from 12.92 to 3.38 mm across the upright drawings. The broad-chest example got worse. Next, hold the waist join fixed and see how the panels change.",
+  "focus": "Matching the waist kept the motion improvement on 11 of 13 drawings.",
+  "brief": "Separate width and length settings still helped most drawings, but the broad-chest example did better with one scale. So far we used movement from a 120 kg model. Next, compare both ends of the wearer range.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 413,
+      "title": "Does the same adjustment help at 60 and 120 kg?",
+      "owner": 2,
+      "state": "Next",
+      "source": "panel-waist.md",
+      "ask": "",
+      "finding": "The existing ascent records cover both endpoint masses and two sole shapes with 30 kg of equipment. Their saved traces lack the two segment angles. Only the shorter sole at 120 kg supplied the current entry replay.",
+      "next": "Recover the first three seconds of angles for both sole shapes at 60 and 120 kg with the original equipment split. Verify against the existing ascent traces and the 120 kg shorter-sole control. Hold each joined drawing fixed across runs, keep all 13 drawings independent of wearer mass and report any reversals. Stop at a failed control or the paired comparison. Keep this virtual."
+    },
+    {
       "id": 412,
       "title": "Does keeping the waist join fixed preserve the improvement?",
       "owner": 1,
-      "state": "Next",
-      "source": "panel-ends.md",
+      "state": "Done",
+      "source": "panel-waist.md",
       "ask": "",
-      "finding": "The original waist points are shared. Under separate scaling, eight drawings need more spacing between at least one neighbouring pair than the resized edge supplies. The upper panel ends overlap the chest band.",
-      "next": "Rebuild both upright choices on all 13 drawings. Keep the original five waist points per panel, let the upper overlap move and compare the change in edge errors upright and through the recorded entry. Keep baseline controls, report the broad-chest exception and check for folds. Stop after the paired comparison or a broken interface."
+      "finding": "Both settings matched all five waist points per panel. Separate settings still helped 11 of 13 drawings. The worst upright error with separate settings rose from 5.06% to 10.11%. All moving peaks came from lengthwise edges, which the waist correction preserved.",
+      "next": "Keep both choices because the broad-chest drawing did better with one scale. Pause corrections that only shift whole columns. They cannot reduce the current peak in motion. Chest overlap and physical fit remain unknown."
     },
     {
       "id": 411,
@@ -4144,6 +4154,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 412,
+      "text": "Matched the shared waist on 104 upright panel grids. No projected folds appeared. The largest moving error on every replay came from an unchanged lengthwise edge. Crosswise and diagonal errors did change."
+    },
     {
       "date": "2026-12-15",
       "id": 411,
