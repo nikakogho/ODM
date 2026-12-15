@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation returned to the right height. Can the feet take the weight?",
-  "brief": "Both layouts came back within 6 mm of the start. The lines still carried the weight. Changing leg position alone moved the feet from below the starting floor to above it.",
+  "focus": "The feet touched down, but the lines kept most of the weight.",
+  "brief": "The earlier frame returned almost all the starting load to the feet. With the wider frame the feet took back only about a third. Next, check whether the final stance can support the starting load.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 457,
+      "title": "Can the final stance support the original load distribution?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-floor.md",
+      "ask": "",
+      "finding": "The resting length estimate changed between the two readings. The earlier stance calculation assumed a rear pivot. The wider frame finished tilted forward.",
+      "next": "Rebuild the final sole position using the observed contact edge. Check static balance, friction and joint constraints at the original tension before changing the motion request. Compare the estimates with feasible equilibria and retain unbracketed or infeasible cases."
+    },
+    {
+      "id": 456,
+      "title": "Does removing the pause prevent the early touchdown?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-floor.md",
+      "ask": "",
+      "finding": "Starting the next ramp earlier let the short 120 kg near-wall case finish. The low foot support remained.",
+      "next": "Keep this timing change separate from the unchanged controls."
+    },
+    {
       "id": 455,
       "title": "Can the feet regain support and keep it?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-trip.md",
+      "state": "Done",
+      "source": "nine-floor.md",
       "ask": "",
-      "finding": "The wider frame has a verified supported return. The earlier floor model briefly lost contact again even when the final load looked right.",
-      "next": "Use the revised load distribution and line origins in the virtual floor model. Recheck the earlier control first, then compare the two contrasting bodies. Track regained support through the final second, later contact loss and horizontal foot travel. Stop at a mismatch or a repeatable result across two step sizes."
+      "finding": "The earlier floor controls reproduced exactly. With the revised frame, the feet recovered only about a third of their starting support in completed runs. Both time steps stopped the near-wall short case when the feet touched down again during lift-off.",
+      "next": "Check the failed lift separately. Diagnose the missing foot support before choosing either layout."
     },
     {
       "id": 454,
@@ -4574,6 +4594,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 456,
+      "text": "Removed only the outbound pause on the failed lift. The trip completed but the feet still recovered only about a third of their starting support."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 455,
+      "text": "Reproduced four earlier controls. Completed revised returns left most weight on the lines. The short 120 kg near-wall case lost clearance during lift-off at both time steps."
+    },
     {
       "date": "2026-12-15",
       "id": 454,

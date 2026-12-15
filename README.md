@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The simulated return ended within 6 mm of the starting height](docs/nine-trip.md).** The standing foot drawings went below the starting floor. Holding a step kept them above it. Next, let the virtual floor take weight and check for renewed contact loss. Arm clearance remains unresolved.
+**[The wider frame left most of the weight on the lines](docs/nine-floor.md).** In a separate simulation with a floor, the feet regained only about a third of their starting support. Next, check whether the final stance can support the original load distribution.
+
+[The earlier simulated return ended within 6 mm of the starting height](docs/nine-trip.md). Its floor exerted no force. Arm clearance remains unresolved.
 
 [Both layouts completed a half-metre virtual ascent on two body models](docs/nine-rise.md). They rose 4.3 to 5.8 cm past the target before settling.
 

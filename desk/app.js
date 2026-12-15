@@ -1080,7 +1080,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
     <li><b>2 · Climb</b><span>The wider frame climbed half a metre on two virtual bodies at 60 and 120 kg with 30 kg of assumed gear.</span></li>
-    <li><b>3 · Return</b><span>The body returned near its starting height. Only an earlier design has been tested with a simulated floor taking weight.</span></li>
+    <li><b>3 · Return</b><span>The wider design got back to floor level, but most of the weight stayed on the lines.</span></li>
     <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;
@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${floorReplay()}
       ${tripReplay()}
       ${riseReplay()}
       ${holdReplay()}
@@ -2499,6 +2500,33 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function floorReplay(){
+  const d=data['nine-floor'];
+  if(!d)return '';
+  const bars=d.examples.map(({kg,old,wide},i)=>{
+    const y=16+i*89;
+    return `<text x="6" y="${y}" font-weight="bold">${kg===60?'Tall':'Short'} model · ${kg} kg</text>
+      ${[['Earlier',old,'#647987'],['Wider',wide,'#ac4824']].map(([name,value,color],j)=>{
+        const top=y+10+26*j;
+        return `<text x="6" y="${top+13}">${name}</text>
+          <rect x="65" y="${top}" width="193" height="16" fill="#edf2f5"/>
+          <rect x="65" y="${top}" width="${value*1.93}" height="16" fill="${color}"/>
+          <text x="323" y="${top+13}" text-anchor="end">${value.toFixed(1)}%</text>`;
+      }).join('')}`;
+  }).join('');
+  return `<details id="nine-floor" class="source-list">
+    <summary>How much weight did the feet take back?</summary>
+    <p>The lines carried most of the weight even after the feet touched down. This floor simulation uses a different movement model from the earlier height check.</p>
+    <figure class="twist-chart">
+      <figcaption>Foot support at the end, as a share of its starting value</figcaption>
+      <svg viewBox="0 0 332 171" role="img" aria-label="${d.examples.map(r=>r.kg+' kg, earlier '+r.old.toFixed(1)+'%, wider '+r.wide.toFixed(1)+'%').join('. ')}">${bars}</svg>
+    </figure>
+    <p>The chart uses the wider frame with its original upper connection. Moving that connection closer to the wall caused the short model to touch down again during lift-off.</p>
+    <p>${d.earlier==null?'Removing a pause still left the trip incomplete.':'Removing a pause let that model finish the trip. Its feet regained '+d.earlier.toFixed(1)+'% of their starting support.'}</p>
+    ${source('nine-floor.md','Compare the floor and line loads')}
+  </details>`;
+}
+
 function tripReplay(){
   const d=data['nine-trip'];
   if(!d)return '';
